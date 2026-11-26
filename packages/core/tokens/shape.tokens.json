@@ -22,7 +22,7 @@
       }
     },
     "radius-card": {
-      "$value": "0.875rem",
+      "$value": "0.75rem",
       "$type": "dimension",
       "$extensions": {
         "org.glimstone": {
@@ -36,7 +36,7 @@
       }
     },
     "radius-control": {
-      "$value": "0.5rem",
+      "$value": "0.375rem",
       "$type": "dimension",
       "$extensions": {
         "org.glimstone": {
@@ -50,7 +50,7 @@
       }
     },
     "radius-pill": {
-      "$value": "0.5rem",
+      "$value": "0.375rem",
       "$type": "dimension",
       "$extensions": {
         "org.glimstone": {

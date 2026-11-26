@@ -37,7 +37,7 @@ function block(selector: string): Record<string, string> {
 
 test('the corners are a step softer, and only round makes the pressable things pills', () => {
   const soft = block(':root,\n:root[data-shape="soft"]');
-  assert.deepEqual([soft['--radius-card'], soft['--radius-control'], soft['--radius-pill']], ['0.875rem', '0.5rem', '0.5rem']);
+  assert.deepEqual([soft['--radius-card'], soft['--radius-control'], soft['--radius-pill']], ['0.75rem', '0.375rem', '0.375rem']);
   const round = block(':root[data-shape="round"]');
   assert.deepEqual([round['--radius-card'], round['--radius-control'], round['--radius-pill']], ['1.5rem', '1rem', '9999px']);
   for (const shape of ['soft', 'square', 'leaf']) assert.notEqual(block(shape === 'soft' ? ':root,\n:root[data-shape="soft"]' : `:root[data-shape="${shape}"]`)['--radius-pill'], '9999px', shape);

@@ -40,7 +40,7 @@ export const SPEECHES: { id: Speech; name: string; glyph: string }[] = [
 // so the morph has no dead stretch while a huge radius clamps.
 export const RADII: Record<Corner, { card: string; control: string; pill: string }> = {
   square: { card: "0rem", control: "0rem", pill: "0rem" },
-  soft: { card: "0.875rem", control: "0.5rem", pill: "0.5rem" },
+  soft: { card: "0.75rem", control: "0.375rem", pill: "0.375rem" },
   round: { card: "1.5rem", control: "1rem", pill: "1.5rem" },
 };
 

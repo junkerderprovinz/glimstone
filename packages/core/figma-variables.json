@@ -1257,7 +1257,7 @@
   {
    "variableId": "variable:shape.radius-card",
    "modeId": "mode:Shape:Soft",
-   "value": 14
+   "value": 12
   },
   {
    "variableId": "variable:shape.radius-card",
@@ -1272,7 +1272,7 @@
   {
    "variableId": "variable:shape.radius-control",
    "modeId": "mode:Shape:Soft",
-   "value": 8
+   "value": 6
   },
   {
    "variableId": "variable:shape.radius-control",
@@ -1287,7 +1287,7 @@
   {
    "variableId": "variable:shape.radius-pill",
    "modeId": "mode:Shape:Soft",
-   "value": 8
+   "value": 6
   },
   {
    "variableId": "variable:shape.radius-pill",
