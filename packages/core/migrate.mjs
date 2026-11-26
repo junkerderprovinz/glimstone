@@ -62,6 +62,26 @@ function badgeShapeLeft(text) {
   return left;
 }
 
+const SHAPE_ALIAS = /(?:^[ \t]*\/\*\*(?:(?!\*\/)[\s\S])*\*\/\r?\n)?^[ \t]*export type BadgeShape\b[^;]*;\r?\n(?:[ \t]*\r?\n)?/m;
+
+/**
+ * BadgeShape becomes BadgeForm. A copy of GlimStone's sources declares both, so
+ * there the alias goes, and a name list that held both keeps one.
+ */
+function badgeShapeType(text) {
+  if (/\btype BadgeForm\b\s*=/.test(text)) text = text.replace(SHAPE_ALIAS, '');
+  return text
+    .replace(/\bBadgeShape\b/g, 'BadgeForm')
+    .replace(/\b(?:import|export)(?:\s+type)?\s*\{[^{}]*\}/g, (list) => {
+      let seen = false;
+      return list.replace(/,\s*(?:type\s+)?BadgeForm\b|\bBadgeForm\b/g, (name) => {
+        const again = seen && name.startsWith(',');
+        seen = true;
+        return again ? '' : name;
+      });
+    });
+}
+
 /** A Vue listener on ToastViewport for the old event name becomes one for the new name. */
 function toastEvent(from, to) {
   const listener = new RegExp(`(\\s(?:@|v-on:))${from}(?=[.=\\s/>])`, 'g');
@@ -207,7 +227,7 @@ const statusHovers = ['ok', 'fail', 'warn'].flatMap((tone) => {
 
 export const TRANSFORMS = [
   { name: 'Badge shape', rewrite: badgeShape, report: badgeShapeLeft },
-  { name: 'BadgeShape', rewrite: (text) => text.replace(/\bBadgeShape\b/g, 'BadgeForm') },
+  { name: 'BadgeShape', rewrite: badgeShapeType },
   { name: 'AboutCard', report: firstUse('AboutCard', "AboutCard went in 5.0.0: move to InfoTile by hand, which adds the version rows' sub-lines, the other components, Check for updates and the bug report.") },
   { name: 'DropdownListbox', report: firstUse('DropdownListbox', 'DropdownListbox went in 5.0.0: move to Select by hand, which keeps focus on its trigger.') },
   { name: 'ToastViewport enter', rewrite: toastEvent('enter', 'mouse-enter') },

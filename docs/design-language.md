@@ -2078,6 +2078,7 @@ GlimStone 5 changes the look far more than the API, so an app on 4.9 keeps build
 4. **Take away the frames the app drew.** A border or a ring the app's own CSS puts round a card, a field, a list or a menu stands alone in a language that draws none ("The palette"). The step, the light engine's edge and the elevation part them.
 5. **Let the engines carry what the app set by hand.** A state button filled solid, a disabled control dimmed with `opacity`, a transition with a time or a curve of its own, and a font list of the app's own each fight the new look. Take the components' tones, the motion tokens (`transitions.test.ts` shows how to hold an app to them) and `--font-sans`, and import IBM Plex Sans at the entry ("Adopting GlimStone in another app").
 6. **Offer the two new axes where the app has a Look page.** Light and glyph style need no work to look right: without a setting an app gets the edge light and filled glyphs. To let people choose, add the two selectors, apply the stored values at the root with `applyLight()` and `applyGlyphs()`, and pass them to `cacheAppearance()` after the density, so a reload opens in them ("The user-owned axes").
+7. **Give the app's tests what jsdom leaves out.** A select, a window and a toast leave with an animation and measure themselves, so they call `Element.getAnimations()`, `Element.scrollTo()` and `ResizeObserver`, none of which jsdom has. A test setup that runs the components under jsdom stubs the three once, with `getAnimations()` returning an empty list.
 
 ## Adopting GlimStone in another app
 
