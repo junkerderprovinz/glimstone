@@ -1,3 +1,16 @@
+## 5.0.0
+
+- The ground, the surfaces and the text are stone, written from the same token files as the web. `GlimTheme`'s `carbon*` colours are `stone*` now (`carbonBg` is `stoneGround`), and the old getters and constructor arguments are gone. `glimstone-migrate` rewrites them in Dart, so run it before moving up.
+- `withAccent` tints the stone with the picked accent the way the browser does, and `glimThemeData` takes `accent`, `light`, `glyphs`, `layout` and `motion`. `GlimDerived.hover` sits on the stone as `--hover` does, so a hover on the phone matches the web's.
+- `GlimTheme` gains `surfaceOverlay`, `toggleKnob`, `tileRest`, `scrollbarThumb`, the field steps `fieldRest`, `fieldHover`, `fieldFocus`, `fieldPart` and `fieldPartStrong`, and the state washes `statusOkWash` and `statusOkWashHover` with their fail and warn kin. A state `GlimButton` is a wash of its hue.
+- `GlimEngines`, a `ThemeExtension` beside `GlimTheme`, holds the light (`off`, `edge`, `glow` and the hidden `stone`), the glyph style (`filled` or `line`), the layout (`cards` or `flat`) and the motion level. Reduced motion stills every level but storm, as on the web.
+- `GlimCard` carries the raised step as the light engine lights it, keeps its room but draws no surface without cards, and stands a visible step off the black under OLED. `GlimWell` nests its corner inside the card, `GlimGrain` lays the stone level's grain, and `GlimSwitch` keeps its knob 3px inside the track, off, on and pressed.
+- `GlimGlyph` draws the filled glyph or its Lucide line drawing, as `GlimEngines.glyphs` asks. The line drawings come under the ISC licence in `LICENSE-lucide.txt`.
+- The package ships IBM Plex Sans with its SIL Open Font License in `fonts/OFL.txt`, and it is the face of `glimThemeData`. `GlimType` holds the family, the fallbacks, the three weights and the tracking per size. An app that needs Devanagari, Arabic, Hebrew or Thai ships Noto itself.
+- `statusOkHover`, `statusFailHover`, `statusWarnHover` and `carbonHover` are gone, and so are `GlimTheme`'s `statusOkBg`, `statusFailBg`, `statusWarnBg` and `statusWarnBgSoft` arguments, since the washes are worked out from the solids. `glimstone-migrate` turns `carbonHover` into `hover` and reports the state hovers.
+- `GlimTheme.inkMix` and the `focusRing` argument of `GlimTheme` and `copyWith` are gone, as 4.5.0 announced. Use `inkLightness`, and read the ring from `GlimDerived.focusRing`. `glimstone-migrate` still rewrites both.
+- The example app takes the accent, light, glyphs and motion from its address, and the site's Flutter demos show the switch and the card.
+
 ## 4.9.2
 
 - No changes for Flutter. The sign-in rows, MultiSelect and the office marks are in the web packages.
