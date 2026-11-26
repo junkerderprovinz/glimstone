@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatTime, parseTime, segmentText, stepSegment, timeKey, timeRangeValue, typeDigit } from '../src/timePicker.ts';
+import { clockColumn, clockColumnKey, clockIndex, formatTime, parseTime, segmentText, showChosen, stepSegment, timeKey, timeRangeValue, timeWheel, typeDigit } from '../src/timePicker.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 test('a time travels as two-digit hours and minutes', () => {
@@ -100,7 +100,62 @@ test('a range travels as its start and its end, each null while a segment is emp
   assert.deepEqual(timeRangeValue([8, 0, null, 0]), ['08:00', null]);
 });
 
+test('the wheel counts a segment, up later and down earlier', () => {
+  assert.deepEqual(timeWheel([8, 30], 0, -100), [9, 30]);
+  assert.deepEqual(timeWheel([8, 30], 0, 100), [7, 30]);
+  assert.deepEqual(timeWheel([23, 30], 0, -3), [0, 30]);
+});
+
+test('the wheel counts the minutes by their step, round the clock', () => {
+  assert.deepEqual(timeWheel([8, 45], 1, -1.5, 15), [8, 0]);
+  assert.deepEqual(timeWheel([8, 7], 1, 40, 15), [8, 0]);
+  assert.deepEqual(timeWheel([8, 0, 17, 0], 3, 100, 15), [8, 0, 17, 45]);
+});
+
+test('a wheel that only moves sideways leaves the segments to the page', () => {
+  assert.equal(timeWheel([8, 30], 0, 0), null);
+});
+
+test('the clock offers every hour, and the minutes on the step grid', () => {
+  assert.deepEqual(clockColumn(0), Array.from({ length: 24 }, (_, i) => i));
+  assert.equal(clockColumn(1).length, 60);
+  assert.deepEqual(clockColumn(1, 15), [0, 15, 30, 45]);
+  assert.deepEqual(clockColumn(3, 10), [0, 10, 20, 30, 40, 50]);
+  assert.deepEqual(clockColumn(2, 15).length, 24);
+});
+
+test('a column opens at its value, the step below one off the grid, the top for an empty segment', () => {
+  assert.equal(clockIndex([0, 15, 30, 45], 30), 2);
+  assert.equal(clockIndex([0, 15, 30, 45], 40), 2);
+  assert.equal(clockIndex([0, 15, 30, 45], null), 0);
+});
+
+test('the arrows walk a column and stop at its ends, Home and End go to them', () => {
+  assert.equal(clockColumnKey(24, 3, 'ArrowDown'), 4);
+  assert.equal(clockColumnKey(24, 3, 'ArrowUp'), 2);
+  assert.equal(clockColumnKey(24, 23, 'ArrowDown'), 23);
+  assert.equal(clockColumnKey(24, 0, 'ArrowUp'), 0);
+  assert.equal(clockColumnKey(24, 9, 'Home'), 0);
+  assert.equal(clockColumnKey(4, 1, 'End'), 3);
+  assert.equal(clockColumnKey(24, 9, 'a'), null);
+});
+
+test('a column scrolls its chosen option into the middle', () => {
+  const chosen = { offsetTop: 300, offsetHeight: 36 };
+  const column = { clientHeight: 216, scrollTop: 0, querySelector: (q: string) => (q === '[aria-selected="true"]' ? chosen : null) };
+  showChosen(column as unknown as HTMLElement);
+  assert.equal(column.scrollTop, 300 - (216 - 36) / 2);
+});
+
+test('a column without a chosen option scrolls to the one the focus would take', () => {
+  const stop = { offsetTop: 100, offsetHeight: 36 };
+  const column = { clientHeight: 216, scrollTop: 50, querySelector: (q: string) => (q === '[tabindex="0"]' ? stop : null) };
+  showChosen(column as unknown as HTMLElement);
+  assert.equal(column.scrollTop, 100 - (216 - 36) / 2);
+});
+
 test('the time picker speaks every language the components do', () => {
   assert.equal(componentText('de').timePicker.hour, 'Stunden');
+  assert.equal(componentText('de').timePicker.pick, 'Uhrzeit wählen');
   assert.equal(componentText('en').timePicker.to, 'to');
 });

@@ -47,7 +47,7 @@ export const fa: ComponentWords = {
   floatingPanel: { minimize: "کوچک کردن", maximize: "بزرگ کردن", restore: "بازگردانی", close: "بستن" },
   signaturePad: { area: "امضا", clear: "پاک کردن" },
   passwordField: { show: "نمایش", hide: "پنهان کردن", confirm: "تأیید رمز عبور", mismatch: "رمزهای عبور یکسان نیستند", again: "یک بار دیگر" },
-  timePicker: { hour: "ساعت", minute: "دقیقه", start: "شروع", end: "پایان", to: "تا" },
+  timePicker: { hour: "ساعت", minute: "دقیقه", start: "شروع", end: "پایان", to: "تا", pick: "انتخاب زمان" },
   versionCard: {
     title: "نسخه",
     hint: "نسخهٔ {app}، وضعیت به‌روزرسانی‌ها و آنچه این نسخه آورده است.",

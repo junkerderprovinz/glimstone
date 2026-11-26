@@ -63,7 +63,7 @@ export const ro: ComponentWords = {
   floatingPanel: { minimize: "Minimizează", maximize: "Maximizează", restore: "Restaurează", close: "Închide" },
   signaturePad: { area: "Semnătură", clear: "Șterge" },
   passwordField: { show: "Arată", hide: "Ascunde", confirm: "Confirmă parola", mismatch: "Parolele nu coincid", again: "Încă o dată" },
-  timePicker: { hour: "Ore", minute: "Minute", start: "Început", end: "Sfârșit", to: "până la" },
+  timePicker: { hour: "Ore", minute: "Minute", start: "Început", end: "Sfârșit", to: "până la", pick: "Alege o oră" },
   versionCard: {
     title: "Versiune",
     hint: "Versiunea {app}, stadiul actualizărilor și ce a adus această versiune.",

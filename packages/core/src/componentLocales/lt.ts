@@ -63,7 +63,7 @@ export const lt: ComponentWords = {
   floatingPanel: { minimize: "Sumažinti", maximize: "Padidinti", restore: "Atkurti", close: "Uždaryti" },
   signaturePad: { area: "Parašas", clear: "Išvalyti" },
   passwordField: { show: "Rodyti", hide: "Slėpti", confirm: "Patvirtinkite slaptažodį", mismatch: "Slaptažodžiai nesutampa", again: "Dar kartą" },
-  timePicker: { hour: "Valandos", minute: "Minutės", start: "Pradžia", end: "Pabaiga", to: "iki" },
+  timePicker: { hour: "Valandos", minute: "Minutės", start: "Pradžia", end: "Pabaiga", to: "iki", pick: "Pasirinkti laiką" },
   versionCard: {
     title: "Versija",
     hint: "{app} versija, atnaujinimų būsena ir ką atnešė ši versija.",

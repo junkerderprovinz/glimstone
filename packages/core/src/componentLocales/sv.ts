@@ -47,7 +47,7 @@ export const sv: ComponentWords = {
   floatingPanel: { minimize: "Minimera", maximize: "Maximera", restore: "Återställ", close: "Stäng" },
   signaturePad: { area: "Underskrift", clear: "Rensa" },
   passwordField: { show: "Visa", hide: "Dölj", confirm: "Bekräfta lösenordet", mismatch: "Lösenorden stämmer inte överens", again: "En gång till" },
-  timePicker: { hour: "Timmar", minute: "Minuter", start: "Start", end: "Slut", to: "till" },
+  timePicker: { hour: "Timmar", minute: "Minuter", start: "Start", end: "Slut", to: "till", pick: "Välj en tid" },
   versionCard: {
     title: "Version",
     hint: "Versionen av {app}, hur det står till med uppdateringarna och vad den här versionen förde med sig.",

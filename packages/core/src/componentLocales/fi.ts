@@ -47,7 +47,7 @@ export const fi: ComponentWords = {
   floatingPanel: { minimize: "Pienennä", maximize: "Suurenna", restore: "Palauta", close: "Sulje" },
   signaturePad: { area: "Allekirjoitus", clear: "Tyhjennä" },
   passwordField: { show: "Näytä", hide: "Piilota", confirm: "Vahvista salasana", mismatch: "Salasanat eivät täsmää", again: "Vielä kerran" },
-  timePicker: { hour: "Tunnit", minute: "Minuutit", start: "Alku", end: "Loppu", to: "-" },
+  timePicker: { hour: "Tunnit", minute: "Minuutit", start: "Alku", end: "Loppu", to: "-", pick: "Valitse kellonaika" },
   versionCard: {
     title: "Versio",
     hint: "Sovelluksen {app} versio, päivitysten tila ja mitä tämä versio toi.",

@@ -14,6 +14,8 @@ export interface TimePickerText {
   start: string;
   end: string;
   to: string;
+  /** The name of the button that opens the clock, and of the clock. */
+  pick: string;
 }
 
 export const TIME_PICKER_TEXT: TimePickerText = en.timePicker;
@@ -140,4 +142,54 @@ export function timeKey(values: readonly TimeSegmentValue[], at: number, key: st
     default:
       return null;
   }
+}
+
+
+/**
+ * The segments after a wheel notch over the segment at `at`: up counts it
+ * later and down earlier, as the arrows do. Only the sign is read, since a
+ * trackpad reports fractions. A wheel that moves only sideways gives null and
+ * leaves the page to scroll.
+ */
+export function timeWheel(values: readonly TimeSegmentValue[], at: number, deltaY: number, minuteStep = 1): TimeSegmentValue[] | null {
+  if (deltaY === 0) return null;
+  return timeKey(values, at, deltaY < 0 ? "ArrowUp" : "ArrowDown", "", minuteStep)!.values;
+}
+
+/** The options of the clock's column for the segment at `at`: every hour, or the minutes on the step's grid. */
+export function clockColumn(at: number, minuteStep = 1): number[] {
+  const step = at % 2 === 1 ? minuteStep : 1;
+  return Array.from({ length: Math.ceil(limit(at) / step) }, (_, i) => i * step);
+}
+
+/** Where a column opens: at its value, at the step below a value off the grid, at the top for an empty segment. */
+export function clockIndex(options: readonly number[], value: TimeSegmentValue): number {
+  const below = value === null ? 0 : options.filter((o) => o <= value).length;
+  return Math.max(0, below - 1);
+}
+
+/** Where a key moves the focus in a column of `length` options: the arrows a row, stopping at the ends, Home and End to them. */
+export function clockColumnKey(length: number, at: number, key: string): number | null {
+  switch (key) {
+    case "ArrowDown":
+      return Math.min(length - 1, at + 1);
+    case "ArrowUp":
+      return Math.max(0, at - 1);
+    case "Home":
+      return 0;
+    case "End":
+      return length - 1;
+    default:
+      return null;
+  }
+}
+
+/**
+ * Scrolls a column of the clock so its chosen option, or the one the focus
+ * would take, stands in the middle. It sets the column's own scroll rather
+ * than calling scrollIntoView, which would scroll the page under the popover too.
+ */
+export function showChosen(column: HTMLElement): void {
+  const option = column.querySelector<HTMLElement>('[aria-selected="true"]') ?? column.querySelector<HTMLElement>('[tabindex="0"]');
+  if (option) column.scrollTop = option.offsetTop - (column.clientHeight - option.offsetHeight) / 2;
 }

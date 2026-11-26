@@ -59,7 +59,7 @@ export const sk: ComponentWords = {
   floatingPanel: { minimize: "Minimalizovať", maximize: "Maximalizovať", restore: "Obnoviť", close: "Zavrieť" },
   signaturePad: { area: "Podpis", clear: "Vymazať" },
   passwordField: { show: "Zobraziť", hide: "Skryť", confirm: "Potvrdenie hesla", mismatch: "Heslá sa nezhodujú", again: "Ešte raz" },
-  timePicker: { hour: "Hodiny", minute: "Minúty", start: "Začiatok", end: "Koniec", to: "do" },
+  timePicker: { hour: "Hodiny", minute: "Minúty", start: "Začiatok", end: "Koniec", to: "do", pick: "Vybrať čas" },
   versionCard: {
     title: "Verzia",
     hint: "Verzia aplikácie {app}, stav aktualizácií a čo táto verzia priniesla.",

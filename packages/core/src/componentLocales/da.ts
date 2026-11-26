@@ -47,7 +47,7 @@ export const da: ComponentWords = {
   floatingPanel: { minimize: "Minimer", maximize: "Maksimer", restore: "Gendan", close: "Luk" },
   signaturePad: { area: "Underskrift", clear: "Ryd" },
   passwordField: { show: "Vis", hide: "Skjul", confirm: "Bekræft adgangskode", mismatch: "Adgangskoderne er ikke ens", again: "En gang til" },
-  timePicker: { hour: "Timer", minute: "Minutter", start: "Start", end: "Slut", to: "til" },
+  timePicker: { hour: "Timer", minute: "Minutter", start: "Start", end: "Slut", to: "til", pick: "Vælg et tidspunkt" },
   versionCard: {
     title: "Version",
     hint: "Versionen af {app}, hvor opdateringerne står, og hvad denne version bragte.",

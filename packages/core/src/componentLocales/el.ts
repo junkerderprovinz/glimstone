@@ -57,7 +57,7 @@ export const el: ComponentWords = {
   floatingPanel: { minimize: "Ελαχιστοποίηση", maximize: "Μεγιστοποίηση", restore: "Επαναφορά", close: "Κλείσιμο" },
   signaturePad: { area: "Υπογραφή", clear: "Καθαρισμός" },
   passwordField: { show: "Εμφάνιση", hide: "Απόκρυψη", confirm: "Επιβεβαίωση κωδικού", mismatch: "Οι κωδικοί δεν ταιριάζουν", again: "Άλλη μία φορά" },
-  timePicker: { hour: "Ώρες", minute: "Λεπτά", start: "Έναρξη", end: "Λήξη", to: "έως" },
+  timePicker: { hour: "Ώρες", minute: "Λεπτά", start: "Έναρξη", end: "Λήξη", to: "έως", pick: "Επιλογή ώρας" },
   versionCard: {
     title: "Έκδοση",
     hint: "Η έκδοση του {app}, πού βρίσκονται οι ενημερώσεις και τι έφερε αυτή η έκδοση.",

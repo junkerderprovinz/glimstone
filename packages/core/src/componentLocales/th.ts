@@ -47,7 +47,7 @@ export const th: ComponentWords = {
   floatingPanel: { minimize: "ย่อ", maximize: "ขยาย", restore: "คืนขนาด", close: "ปิด" },
   signaturePad: { area: "ลายเซ็น", clear: "ล้าง" },
   passwordField: { show: "แสดง", hide: "ซ่อน", confirm: "ยืนยันรหัสผ่าน", mismatch: "รหัสผ่านไม่ตรงกัน", again: "อีกครั้ง" },
-  timePicker: { hour: "ชั่วโมง", minute: "นาที", start: "เริ่ม", end: "สิ้นสุด", to: "ถึง" },
+  timePicker: { hour: "ชั่วโมง", minute: "นาที", start: "เริ่ม", end: "สิ้นสุด", to: "ถึง", pick: "เลือกเวลา" },
   versionCard: {
     title: "เวอร์ชัน",
     hint: "เวอร์ชันของ {app} สถานะการอัปเดต และสิ่งที่เวอร์ชันนี้นำมา",

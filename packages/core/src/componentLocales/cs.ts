@@ -54,7 +54,7 @@ export const cs: ComponentWords = {
   floatingPanel: { minimize: "Minimalizovat", maximize: "Maximalizovat", restore: "Obnovit", close: "Zavřít" },
   signaturePad: { area: "Podpis", clear: "Vymazat" },
   passwordField: { show: "Zobrazit", hide: "Skrýt", confirm: "Potvrzení hesla", mismatch: "Hesla se neshodují", again: "Ještě jednou" },
-  timePicker: { hour: "Hodiny", minute: "Minuty", start: "Začátek", end: "Konec", to: "do" },
+  timePicker: { hour: "Hodiny", minute: "Minuty", start: "Začátek", end: "Konec", to: "do", pick: "Vybrat čas" },
   versionCard: {
     title: "Verze",
     hint: "Verze aplikace {app}, stav aktualizací a co tato verze přinesla.",

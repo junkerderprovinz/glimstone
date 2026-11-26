@@ -52,7 +52,7 @@ export const vi: ComponentWords = {
   floatingPanel: { minimize: "Thu nhỏ", maximize: "Phóng to", restore: "Khôi phục", close: "Đóng" },
   signaturePad: { area: "Chữ ký", clear: "Xóa sạch" },
   passwordField: { show: "Hiện", hide: "Ẩn", confirm: "Xác nhận mật khẩu", mismatch: "Mật khẩu không khớp", again: "Nhập lại" },
-  timePicker: { hour: "Giờ", minute: "Phút", start: "Bắt đầu", end: "Kết thúc", to: "đến" },
+  timePicker: { hour: "Giờ", minute: "Phút", start: "Bắt đầu", end: "Kết thúc", to: "đến", pick: "Chọn giờ" },
   versionCard: {
     title: "Phiên bản",
     hint: "Phiên bản của {app}, tình trạng cập nhật và những gì phiên bản này mang lại.",
