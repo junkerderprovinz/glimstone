@@ -20,7 +20,7 @@
   },
   "files": ["dist", "vanilla", "service-marks", "storage-marks", "mcp-marks", "registry-marks", "vpn-marks", "download-marks", "captcha-marks", "office-marks", "transfer-marks", "identity-marks", "tokens", "tokens.css", "tailwind-theme.css", "figma-variables.json", "glyphs.json", "glyphs-line.json", "LICENSE-lucide.txt", "glyphs.md", "glyph-map.md", "check-bare-buttons.mjs", "check-drift.mjs", "drift-manifest.json", "migrate.mjs"],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node ../../scripts/gen-drift-manifest.mjs"
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && node ../../scripts/gen-drift-manifest.mjs"
   },
   "dependencies": {
     "@zag-js/select": "^1.48.0",
