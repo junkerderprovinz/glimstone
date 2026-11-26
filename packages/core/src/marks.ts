@@ -130,6 +130,12 @@ export const MARKS = {
     size: 14,
     body: '<path fill-rule="evenodd" d="M2.25 2H11.75A1.5 1.5 0 0 1 13.25 3.5V11.75A1.5 1.5 0 0 1 11.75 13.25H2.25A1.5 1.5 0 0 1 0.75 11.75V3.5A1.5 1.5 0 0 1 2.25 2ZM3.25 0.5H4.5V2H3.25ZM9.5 0.5H10.75V2H9.5ZM2.25 6H4.75V8.25H2.25ZM5.75 6H8.25V8.25H5.75ZM9.25 6H11.75V8.25H9.25ZM2.25 9.5H4.75V11.75H2.25ZM5.75 9.5H8.25V11.75H5.75Z"></path>',
   },
+  /** `IconClock` from the assortment: the end of a time field, which opens the clock. */
+  clock: {
+    viewBox: "2 2 20 20",
+    size: 14,
+    body: '<path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12S17.5 2 12 2M17 13H11V7H12.5V11.5H17V13Z"/>',
+  },
   /** The eyedropper of a ColorPicker, which takes a colour from anywhere on the screen. */
   eyedropper: {
     viewBox: "0 0 16 16",

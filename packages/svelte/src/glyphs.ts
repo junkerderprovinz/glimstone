@@ -50,6 +50,7 @@ export const IconSearch = markSnippet(MARKS.search);
 export const IconForward = markSnippet(MARKS.forward);
 export const IconUpload = markSnippet(MARKS.upload);
 export const IconCalendar = markSnippet(MARKS.calendar);
+export const IconClock = markSnippet(MARKS.clock);
 export const IconStar = markSnippet(MARKS.star);
 export const IconEyedropper = markSnippet(MARKS.eyedropper);
 export const IconPlay = markSnippet(MARKS.play);

@@ -408,6 +408,8 @@ abstract final class GlimGlyphs {
   static const cube = GlimGlyphData('IconCube', '0.5 0.5 13 13', r'''<path fill="currentColor" fill-rule="evenodd" d="M7 0.5L13 3.75V10.25L7 13.5L1 10.25V3.75ZM2.115 3.844L7 6.49L11.885 3.844L12.315 4.636L7.45 7.27V12.6H6.55V7.27L1.685 4.636Z"></path>''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></g>''');
   /// A calendar or contact card
   static const calendar = GlimGlyphData('IconCalendar', '0.625 0.5 12.75 12.75', r'''<path fill="currentColor" fill-rule="evenodd" d="M2.25 2H11.75A1.5 1.5 0 0 1 13.25 3.5V11.75A1.5 1.5 0 0 1 11.75 13.25H2.25A1.5 1.5 0 0 1 0.75 11.75V3.5A1.5 1.5 0 0 1 2.25 2ZM3.25 0.5H4.5V2H3.25ZM9.5 0.5H10.75V2H9.5ZM2.25 6H4.75V8.25H2.25ZM5.75 6H8.25V8.25H5.75ZM9.25 6H11.75V8.25H9.25ZM2.25 9.5H4.75V11.75H2.25ZM5.75 9.5H8.25V11.75H5.75Z"></path>''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></g>''');
+  /// A time of day, pick a time
+  static const clock = GlimGlyphData('IconClock', '2 2 20 20', r'''<path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12S17.5 2 12 2M17 13H11V7H12.5V11.5H17V13Z"></path>''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></g>''');
   /// A backup, temporary or unfinished file
   static const hourglass = GlimGlyphData('IconHourglass', '0.5 0.5 13 13', r'''<path fill="currentColor" fill-rule="evenodd" d="M2.625 0.5H11.375A0.625 0.625 0 0 1 12 1.125V1.125A0.625 0.625 0 0 1 11.375 1.75H2.625A0.625 0.625 0 0 1 2 1.125V1.125A0.625 0.625 0 0 1 2.625 0.5ZM2.625 12.25H11.375A0.625 0.625 0 0 1 12 12.875V12.875A0.625 0.625 0 0 1 11.375 13.5H2.625A0.625 0.625 0 0 1 2 12.875V12.875A0.625 0.625 0 0 1 2.625 12.25ZM3 1.75H11V3.2C11 5 8.4 6.2 8.4 7C8.4 7.8 11 9 11 10.8V12.25H3V10.8C3 9 5.6 7.8 5.6 7C5.6 6.2 3 5 3 3.2ZM4.4 2.9H9.6C9.3 4.1 7.5 5.1 7 5.7C6.5 5.1 4.7 4.1 4.4 2.9Z"></path>''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></g>''');
 
@@ -612,6 +614,7 @@ abstract final class GlimGlyphs {
     'IconMagnet': magnet,
     'IconCube': cube,
     'IconCalendar': calendar,
+    'IconClock': clock,
     'IconHourglass': hourglass,
   };
 }

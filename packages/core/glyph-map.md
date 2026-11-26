@@ -176,6 +176,7 @@
 | Health of the services | `IconHealth` |
 | Queued | `IconQueued` |
 | Time left on a captcha | `IconCaptchaTimer` |
+| A time of day, pick a time | `IconClock` |
 | Resolvers, download quality and format | `IconResolvers` |
 | What's new | `IconWhatsNew` |
 | An updates tab or section | `IconUpdate` |

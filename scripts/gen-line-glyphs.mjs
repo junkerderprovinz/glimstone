@@ -51,7 +51,7 @@ const LINE = {
   Install: "package-plus", Update: "refresh-cw", UpToDate: "circle-check-big", UpdateAvailable: "circle-arrow-up", ResetArrow: "rotate-ccw",
   FileRaw: "camera", FileDesign: "pen-tool", FilePlaylist: "list-music", FilePdf: "file-text", FileDoc: "file-type",
   FileSheet: "file-spreadsheet", FileSlides: "presentation", Book: "book", Disc: "disc", FileProgram: "package", Font: "type", Hash: "hash",
-  Magnet: "magnet", Cube: "box", Calendar: "calendar", Hourglass: "hourglass",
+  Magnet: "magnet", Cube: "box", Calendar: "calendar", Clock: "clock", Hourglass: "hourglass",
 };
 
 const names = new Set(glyphs.map((g) => g.name));

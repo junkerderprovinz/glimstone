@@ -57,6 +57,7 @@ export const IconSearch = () => <MarkSvg mark={MARKS.search} class="glim-mark" /
 export const IconForward = () => <MarkSvg mark={MARKS.forward} class="glim-mark" />;
 export const IconUpload = () => <MarkSvg mark={MARKS.upload} class="glim-mark" />;
 export const IconCalendar = () => <MarkSvg mark={MARKS.calendar} class="glim-mark" />;
+export const IconClock = () => <MarkSvg mark={MARKS.clock} class="glim-mark" />;
 export const IconStar = () => <MarkSvg mark={MARKS.star} class="glim-mark" />;
 export const IconPlay = () => <MarkSvg mark={MARKS.play} class="glim-mark" />;
 export const IconPause = () => <MarkSvg mark={MARKS.pause} class="glim-mark" />;
