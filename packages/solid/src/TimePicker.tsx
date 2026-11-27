@@ -1,23 +1,32 @@
-import { createEffect, createSignal, For, on, Show, type JSX } from "solid-js";
+import { createEffect, createSignal, For, on, onCleanup, onMount, Show, type JSX } from "solid-js";
 import {
   TIME_PICKER_TEXT,
+  clockColumn,
+  clockColumnKey,
+  clockIndex,
   formatTime,
   parseTime,
   segmentText,
+  showChosen,
   timeKey,
   timeRangeValue,
+  timeWheel,
+  wheelSegments,
   type TimePickerText,
   type TimeSegmentValue,
 } from "@glimstone/core";
 import { useFieldName } from "./fieldName.ts";
+import { IconCheck, IconClock } from "./glyphs.tsx";
+import { Popover } from "./Popover.tsx";
 
 export type { TimePickerText } from "@glimstone/core";
 
 // A time of day in one field of two segments, hours and minutes, and a span
-// of two times in one field. Each segment is a spin button: the arrows count
-// it round the clock, digits type it and move on once it is full, Backspace
-// empties it. A time is data, so the segments run left to right in every
-// language. Inside a FieldRow the row names it.
+// of two times in one field. Each segment is a spin button: the arrows and the
+// wheel count it round the clock, digits type it and move on once it is full,
+// Backspace empties it. The clock button at the end of a time opens its hours
+// and minutes as two lists to pick from. A time is data, so the segments run
+// left to right in every language. Inside a FieldRow the row names it.
 
 export interface TimePickerProps {
   label?: string;
@@ -112,6 +121,17 @@ function TimeShell(props: SharedProps & { "data-glim": string; values: TimeSegme
   const segments: HTMLSpanElement[] = [];
   const range = () => props.values.length > 2;
   let typed = "";
+  let root!: HTMLDivElement;
+
+  onMount(() =>
+    onCleanup(
+      wheelSegments(root, (at, deltaY) => {
+        const next = props.disabled ? null : timeWheel(props.values, at, deltaY, props.minuteStep ?? 1);
+        if (next) props.onValues(next);
+        return next !== null;
+      }),
+    ),
+  );
 
   function focus(at: number) {
     typed = "";
@@ -130,7 +150,7 @@ function TimeShell(props: SharedProps & { "data-glim": string; values: TimeSegme
 
   // A press beside the segments lands on the first empty one, as on a text field's padding.
   function onMouseDown(e: MouseEvent) {
-    if (props.disabled || (e.target as HTMLElement).closest(".glim-time-seg")) return;
+    if (props.disabled || (e.target as HTMLElement).closest(".glim-time-seg, .glim-time-pick, .glim-popover")) return;
     e.preventDefault();
     const empty = props.values.indexOf(null);
     focus(empty < 0 ? 0 : empty);
@@ -163,11 +183,20 @@ function TimeShell(props: SharedProps & { "data-glim": string; values: TimeSegme
         :
       </span>
       {segment(first + 1)}
+      <TimeClock
+        first={first}
+        values={props.values}
+        onValues={props.onValues}
+        minuteStep={props.minuteStep ?? 1}
+        disabled={props.disabled ?? false}
+        words={words()}
+      />
     </>
   );
 
   return (
     <div
+      ref={root}
       data-glim={props["data-glim"]}
       role="group"
       aria-label={fieldName()}
@@ -193,5 +222,129 @@ function TimeShell(props: SharedProps & { "data-glim": string; values: TimeSegme
       </Show>
       {props.children}
     </div>
+  );
+}
+
+/**
+ * The clock button at the end of one time and the clock it opens: the hours
+ * and the minutes on the step's grid, each a listbox. An hour picked keeps the
+ * clock open for the minutes, and a minute picked closes it.
+ */
+function TimeClock(props: {
+  first: number;
+  values: TimeSegmentValue[];
+  onValues: (values: TimeSegmentValue[]) => void;
+  minuteStep: number;
+  disabled: boolean;
+  words: TimePickerText;
+}) {
+  const [open, setOpen] = createSignal(false);
+  const [button, setButton] = createSignal<HTMLButtonElement>();
+  const [active, setActive] = createSignal([0, 0]);
+  const lists: HTMLDivElement[] = [];
+  // A press on the button while the clock is open closes it on the way down,
+  // so the click that follows must not open it again.
+  let pressedOpen = false;
+  const columns = () => [clockColumn(props.first), clockColumn(props.first + 1, props.minuteStep)];
+
+  createEffect(() => {
+    if (!open()) return;
+    const frame = requestAnimationFrame(() => lists.forEach(showChosen));
+    onCleanup(() => cancelAnimationFrame(frame));
+  });
+
+  function show() {
+    setActive(columns().map((options, c) => clockIndex(options, props.values[props.first + c] ?? null)));
+    setOpen(true);
+  }
+
+  function focusOption(c: number, i: number) {
+    setActive((now) => now.map((at, k) => (k === c ? i : at)));
+    (lists[c]?.children[i] as HTMLElement | undefined)?.focus();
+  }
+
+  function pick(c: number, i: number, byKey: boolean) {
+    const next = props.values.map((v, k) => (k === props.first + c ? columns()[c]![i]! : v));
+    if (next[props.first + c] !== props.values[props.first + c]) props.onValues(next);
+    setActive((now) => now.map((at, k) => (k === c ? i : at)));
+    if (c === 1) {
+      button()?.focus();
+      setOpen(false);
+    } else if (byKey) focusOption(1, active()[1]!);
+  }
+
+  function onColumnKey(c: number, e: KeyboardEvent) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      pick(c, active()[c]!, true);
+    } else if ((e.key === "ArrowRight" && c === 0) || (e.key === "ArrowLeft" && c === 1)) {
+      e.preventDefault();
+      focusOption(1 - c, active()[1 - c]!);
+    } else {
+      const to = clockColumnKey(columns()[c]!.length, active()[c]!, e.key);
+      if (to === null) return;
+      e.preventDefault();
+      focusOption(c, to);
+    }
+  }
+
+  return (
+    <>
+      <button
+        ref={setButton}
+        type="button"
+        aria-label={props.words.pick}
+        aria-haspopup="dialog"
+        aria-expanded={open()}
+        disabled={props.disabled}
+        class="glim-time-pick"
+        onPointerDown={() => (pressedOpen = open())}
+        onKeyDown={(e) => {
+          pressedOpen = false;
+          if (e.key === "ArrowDown" && !open()) {
+            e.preventDefault();
+            show();
+          }
+        }}
+        onClick={() => {
+          const closing = pressedOpen || open();
+          pressedOpen = false;
+          if (closing) setOpen(false);
+          else show();
+        }}
+      >
+        <IconClock />
+      </button>
+      <Popover open={open()} anchor={button() ?? null} label={props.words.pick} onClose={() => setOpen(false)} class="glim-time-panel">
+        <For each={columns()}>
+          {(options, c) => (
+            <div
+              ref={(el) => (lists[c()] = el)}
+              role="listbox"
+              aria-label={c() === 0 ? props.words.hour : props.words.minute}
+              class="glim-time-column"
+              onKeyDown={(e) => onColumnKey(c(), e)}
+            >
+              <For each={options}>
+                {(value, i) => (
+                  <div
+                    role="option"
+                    aria-selected={props.values[props.first + c()] === value}
+                    tabIndex={i() === active()[c()] ? 0 : -1}
+                    class="glim-time-option"
+                    onClick={() => pick(c(), i(), false)}
+                  >
+                    {segmentText(value)}
+                    <span class="glim-select-check" data-state={props.values[props.first + c()] === value ? "checked" : undefined}>
+                      <IconCheck />
+                    </span>
+                  </div>
+                )}
+              </For>
+            </div>
+          )}
+        </For>
+      </Popover>
+    </>
   );
 }

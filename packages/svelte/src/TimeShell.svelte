@@ -16,11 +16,13 @@
 </script>
 
 <script lang="ts">
-  import { TIME_PICKER_TEXT, segmentText, timeKey } from "@glimstone/core";
+  import { TIME_PICKER_TEXT, segmentText, timeKey, timeWheel, wheelSegments } from "@glimstone/core";
   import { useFieldName } from "./fieldName.js";
+  import TimeClock from "./TimeClock.svelte";
 
   // The field TimePicker and TimeRangePicker share: one or two times, each two
-  // segments, whose keys come from timePicker.ts in the core.
+  // segments and a clock button, whose keys and wheel come from timePicker.ts
+  // in the core.
   let { "data-glim": glim, label, values, onValues, minuteStep = 1, disabled = false, text, class: className, children }: TimeShellProps = $props();
 
   const fieldName = useFieldName(() => label);
@@ -28,6 +30,15 @@
   const range = $derived(values.length > 2);
   const segments: HTMLSpanElement[] = [];
   let typed = "";
+  let root: HTMLDivElement;
+
+  $effect(() =>
+    wheelSegments(root, (at, deltaY) => {
+      const next = disabled ? null : timeWheel(values, at, deltaY, minuteStep);
+      if (next) onValues(next);
+      return next !== null;
+    }),
+  );
 
   function focus(at: number) {
     typed = "";
@@ -46,7 +57,7 @@
 
   // A press beside the segments lands on the first empty one, as on a text field's padding.
   function onMouseDown(e: MouseEvent) {
-    if (disabled || (e.target as HTMLElement).closest(".glim-time-seg")) return;
+    if (disabled || (e.target as HTMLElement).closest(".glim-time-seg, .glim-time-pick, .glim-popover")) return;
     e.preventDefault();
     const empty = values.indexOf(null);
     focus(empty < 0 ? 0 : empty);
@@ -72,12 +83,20 @@
 {/snippet}
 
 {#snippet time(first: number)}
-  {@render segment(first)}<span class="glim-time-colon" aria-hidden="true">:</span>{@render segment(first + 1)}
+  {@render segment(first)}<span class="glim-time-colon" aria-hidden="true">:</span>{@render segment(first + 1)}<TimeClock
+    {first}
+    {values}
+    {onValues}
+    {minuteStep}
+    {disabled}
+    {words}
+  />
 {/snippet}
 
 <!-- The press on the group only hands the focus to a segment, which takes the keys. -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
+  bind:this={root}
   data-glim={glim}
   role="group"
   aria-label={fieldName()}

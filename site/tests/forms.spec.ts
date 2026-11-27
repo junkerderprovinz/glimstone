@@ -86,6 +86,111 @@ test.describe("TimePicker", () => {
     expect(await hours.evaluate((e) => getComputedStyle(e).outlineStyle)).toBe("none");
   });
 
+  test("[time-wheel] the wheel counts the segment that has the focus, the minutes by their step", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    const minutes = segment(start(page), "Minutes");
+    await minutes.focus();
+    await minutes.hover();
+    const top = await page.evaluate(() => scrollY);
+    await page.mouse.wheel(0, -100);
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:45");
+    await page.mouse.wheel(0, 100);
+    await page.mouse.wheel(0, 100);
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:15");
+    expect(await page.evaluate(() => scrollY)).toBe(top);
+    await segment(start(page), "Hours").hover();
+    await page.mouse.wheel(0, -100);
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:15");
+  });
+
+  const clock = (field: Locator) => field.getByRole("button", { name: "Pick a time", exact: true });
+  const panel = (page: Page) => page.getByRole("dialog", { name: "Pick a time", exact: true });
+  const column = (page: Page, name: "Hours" | "Minutes") => panel(page).getByRole("listbox", { name, exact: true });
+
+  test("[time-clock] the clock opens beside the field with the hours and the minutes on their step", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    await clock(start(page)).click();
+    await expect(column(page, "Hours").getByRole("option")).toHaveCount(24);
+    await expect(column(page, "Minutes").getByRole("option")).toHaveText(["00", "15", "30", "45"]);
+    await expect(column(page, "Hours").getByRole("option", { selected: true })).toHaveText("02");
+    await expect(column(page, "Minutes").getByRole("option", { selected: true })).toHaveText("30");
+    await expect(column(page, "Hours").getByRole("option", { name: "02" })).toBeFocused();
+    await expect(clock(start(page))).toHaveAttribute("aria-expanded", "true");
+  });
+
+  test("[time-clock-scroll] each column shows its chosen value as it opens", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    const quiet = demo(page).getByRole("group", { name: "Quiet hours", exact: true });
+    await clock(quiet.getByRole("group", { name: "Start" })).click();
+    const hours = column(page, "Hours");
+    const chosen = hours.getByRole("option", { selected: true });
+    await expect(chosen).toHaveText("22");
+    await expect.poll(() => hours.evaluate((e) => e.scrollTop)).toBeGreaterThan(0);
+    const [box, row] = await Promise.all([hours.boundingBox(), chosen.boundingBox()]);
+    expect(row!.y).toBeGreaterThanOrEqual(box!.y);
+    expect(row!.y + row!.height).toBeLessThanOrEqual(box!.y + box!.height);
+  });
+
+  test("[time-clock-pick] a press on an hour sets it, a press on a minute sets it and closes the clock", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    await clock(start(page)).click();
+    await column(page, "Hours").getByRole("option", { name: "07" }).click();
+    await expect(said(page, "start")).toHaveText("Runs daily at 07:30");
+    await expect(panel(page)).toBeVisible();
+    await column(page, "Minutes").getByRole("option", { name: "45" }).click();
+    await expect(said(page, "start")).toHaveText("Runs daily at 07:45");
+    await expect(panel(page)).toHaveCount(0);
+    await expect(clock(start(page))).toBeFocused();
+  });
+
+  test("[time-clock-keys] the keys open the clock, walk the columns, pick, and Escape gives the focus back", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    await segment(start(page), "Minutes").focus();
+    await page.keyboard.press("Tab");
+    await expect(clock(start(page))).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(column(page, "Hours").getByRole("option", { name: "02" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(said(page, "start")).toHaveText("Runs daily at 03:30");
+    await expect(column(page, "Minutes").getByRole("option", { name: "30" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(said(page, "start")).toHaveText("Runs daily at 03:45");
+    await expect(panel(page)).toHaveCount(0);
+    await expect(clock(start(page))).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(panel(page)).toBeVisible();
+    await page.keyboard.press("ArrowRight");
+    await expect(column(page, "Minutes").getByRole("option", { name: "45" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(panel(page)).toHaveCount(0);
+    await expect(clock(start(page))).toBeFocused();
+    await expect(said(page, "start")).toHaveText("Runs daily at 03:45");
+  });
+
+  test("[time-clock-toggle] a second press on the button closes the clock", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    await clock(start(page)).click();
+    await expect(panel(page)).toBeVisible();
+    await clock(start(page)).click();
+    await expect(panel(page)).toHaveCount(0);
+    await expect(clock(start(page))).toHaveAttribute("aria-expanded", "false");
+    await clock(start(page)).click();
+    await expect(panel(page)).toBeVisible();
+  });
+
+  test("[time-clock-range] each half of a span opens its own clock", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    const quiet = demo(page).getByRole("group", { name: "Quiet hours", exact: true });
+    await expect(quiet.getByRole("button", { name: "Pick a time" })).toHaveCount(2);
+    await clock(quiet.getByRole("group", { name: "End" })).click();
+    await expect(column(page, "Hours").getByRole("option", { selected: true })).toHaveText("07");
+    await column(page, "Hours").getByRole("option", { name: "06" }).click();
+    await column(page, "Minutes").getByRole("option", { name: "30" }).click();
+    await expect(said(page, "quiet")).toHaveText("Quiet from 22:00 to 06:30");
+  });
+
   test("[time-ltr] the segments run left to right in every language", async ({ page }) => {
     await open(page, "/components/time-picker");
     await page.evaluate(() => (document.documentElement.dir = "rtl"));

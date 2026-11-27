@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
-import { TIME_PICKER_TEXT, timeKey, type TimePickerText, type TimeSegmentValue } from "@glimstone/core";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { TIME_PICKER_TEXT, timeKey, timeWheel, wheelSegments, type TimePickerText, type TimeSegmentValue } from "@glimstone/core";
 import { useFieldName } from "./fieldName";
+import TimeClock from "./TimeClock.vue";
 import TimeSegment from "./TimeSegment.vue";
 
 // The field TimePicker and TimeRangePicker share: one or two times, each two
-// segments, whose keys come from timePicker.ts in the core.
+// segments and a clock button, whose keys and wheel come from timePicker.ts
+// in the core.
 const props = defineProps<{
   label?: string;
   values: TimeSegmentValue[];
@@ -38,11 +40,30 @@ function onKeyDown(at: number, e: KeyboardEvent) {
 
 // A press beside the segments lands on the first empty one, as on a text field's padding.
 function onMouseDown(e: MouseEvent) {
-  if (props.disabled || (e.target as HTMLElement).closest(".glim-time-seg")) return;
+  if (props.disabled || (e.target as HTMLElement).closest(".glim-time-seg, .glim-time-pick, .glim-popover")) return;
   e.preventDefault();
   const empty = props.values.indexOf(null);
   focus(empty < 0 ? 0 : empty);
 }
+
+let unwheel: (() => void) | undefined;
+onMounted(() => {
+  unwheel = wheelSegments(root.value!, (at, deltaY) => {
+    const next = props.disabled ? null : timeWheel(props.values, at, deltaY, props.minuteStep ?? 1);
+    if (next) emit("values", next);
+    return next !== null;
+  });
+});
+onBeforeUnmount(() => unwheel?.());
+
+const clock = (first: number) => ({
+  first,
+  values: props.values,
+  minuteStep: props.minuteStep ?? 1,
+  disabled: props.disabled,
+  words: words.value,
+  onValues: (next: TimeSegmentValue[]) => emit("values", next),
+});
 
 const segment = (at: number) => ({
   at,
@@ -70,6 +91,7 @@ const segment = (at: number) => ({
           <TimeSegment v-bind="segment(first)" />
           <span class="glim-time-colon" aria-hidden="true">:</span>
           <TimeSegment v-bind="segment(first + 1)" />
+          <TimeClock v-bind="clock(first)" />
         </span>
       </template>
     </template>
@@ -77,6 +99,7 @@ const segment = (at: number) => ({
       <TimeSegment v-bind="segment(0)" />
       <span class="glim-time-colon" aria-hidden="true">:</span>
       <TimeSegment v-bind="segment(1)" />
+      <TimeClock v-bind="clock(0)" />
     </template>
     <slot />
   </div>
