@@ -768,6 +768,7 @@ enum GlimShape {
 abstract final class GlimMetrics {
   static const double textStatus = 22;
   static const double textTitle = 16;
+  static const double textSection = 15;
   static const double textBody = 14;
   static const double textSubline = 13;
   static const double textMeta = 12;

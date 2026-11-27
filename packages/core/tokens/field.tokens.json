@@ -8,8 +8,8 @@
         "modes": [
           {
             "name": "nested",
-            "selector": ".glim-well,\n.glim-subcard",
-            "$description": "A well or a sub-card is a step lighter than the card in the dark and a step darker in the light, so its fields take a step more wash to stay apart from it."
+            "selector": ".glim-well",
+            "$description": "A well is a step lighter than the card in the dark and a step darker in the light, so its fields take a step more wash to stay apart from it."
           }
         ]
       }

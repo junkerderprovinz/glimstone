@@ -7,7 +7,7 @@
     },
     "radius-nested": {
       "$value": "max(0px, calc({shape.radius-card} - {space.space-3}))",
-      "$description": "The corner of a sub-card or a well inside a card: the card's own less the gap between them, so the two curves run side by side."
+      "$description": "The corner of a well inside a card: the card's own less the gap between them, so the two curves run side by side."
     },
     "page-gutter": {
       "$value": "{space.space-8}",
@@ -34,7 +34,7 @@
       "$extensions": {
         "org.glimstone": {
           "tailwind": "text-status",
-          "tailwindNote": "The type scale as text-status, text-title, text-body, text-subline and text-meta. Each key names its own runtime property, which works because @theme compiles into a cascade layer that the unlayered :root in tokens.css outranks.",
+          "tailwindNote": "The type scale as text-status, text-title, text-section, text-body, text-subline and text-meta. Each key names its own runtime property, which works because @theme compiles into a cascade layer that the unlayered :root in tokens.css outranks.",
           "note": "22px, the status head and a tile's one figure"
         }
       }
@@ -46,6 +46,16 @@
         "org.glimstone": {
           "tailwind": "text-title",
           "note": "16px, an emphasised row title, a window's title"
+        }
+      }
+    },
+    "text-section": {
+      "$value": "0.9375rem",
+      "$type": "dimension",
+      "$extensions": {
+        "org.glimstone": {
+          "tailwind": "text-section",
+          "note": "15px, the title of a group inside a card"
         }
       }
     },

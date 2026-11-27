@@ -345,7 +345,7 @@
     },
     "field-placeholder": {
       "$value": "oklch(from {colour.accent} 0.43 min(calc(c * 0.07), 0.011) h)",
-      "$description": "A field's placeholder. Muted text falls to 2.4:1 on a sub-card's surface3 field, so a placeholder takes the sub step, the dimmest that reads at 4.5:1 on every field fill.",
+      "$description": "A field's placeholder. Muted text falls to 2.4:1 on a well's surface3 field, so a placeholder takes the sub step, the dimmest that reads at 4.5:1 on every field fill.",
       "$extensions": {
         "org.glimstone": {
           "dark": "oklch(from {colour.accent} 0.8 min(calc(c * 0.05), 0.009) h)",

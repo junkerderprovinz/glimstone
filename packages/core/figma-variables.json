@@ -223,6 +223,13 @@
   },
   {
    "action": "CREATE",
+   "id": "variable:layout.text-section",
+   "name": "layout/text-section",
+   "variableCollectionId": "collection:Size",
+   "resolvedType": "FLOAT"
+  },
+  {
+   "action": "CREATE",
    "id": "variable:layout.text-body",
    "name": "layout/text-body",
    "variableCollectionId": "collection:Size",
@@ -676,7 +683,7 @@
    "name": "colour/field-placeholder",
    "variableCollectionId": "collection:Colour",
    "resolvedType": "COLOR",
-   "description": "A field's placeholder. Muted text falls to 2.4:1 on a sub-card's surface3 field, so a placeholder takes the sub step, the dimmest that reads at 4.5:1 on every field fill."
+   "description": "A field's placeholder. Muted text falls to 2.4:1 on a well's surface3 field, so a placeholder takes the sub step, the dimmest that reads at 4.5:1 on every field fill."
   },
   {
    "action": "CREATE",
@@ -1117,6 +1124,11 @@
    "variableId": "variable:layout.text-title",
    "modeId": "mode:Size:Value",
    "value": 16
+  },
+  {
+   "variableId": "variable:layout.text-section",
+   "modeId": "mode:Size:Value",
+   "value": 15
   },
   {
    "variableId": "variable:layout.text-body",

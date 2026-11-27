@@ -14,7 +14,7 @@ function declared(selector: string, property: string): string[] {
 test('a tile at rest stands on a quiet wash with a light edge, in a well as on a card', () => {
   assert.deepEqual(declared('.glim-sel-tile', 'background-color'), ['var(--tile-rest)']);
   assert.deepEqual(declared('.glim-sel-tile', 'box-shadow'), ['var(--elevation-tile)']);
-  assert.deepEqual(declared(':is(.glim-subcard, .glim-well) .glim-sel-tile:not(.glim-active)', 'background-color'), []);
+  assert.deepEqual(declared('.glim-well .glim-sel-tile:not(.glim-active)', 'background-color'), []);
 });
 
 test('a scrollbar is a faint thumb on no track, in every scroller', () => {
@@ -43,9 +43,9 @@ test('the corners are a step softer, and only round makes the pressable things p
   for (const shape of ['soft', 'square', 'leaf']) assert.notEqual(block(shape === 'soft' ? ':root,\n:root[data-shape="soft"]' : `:root[data-shape="${shape}"]`)['--radius-pill'], '9999px', shape);
 });
 
-test('a sub-card and a well sit inside the card on a concentric corner', () => {
+test('a well sits inside the card on a concentric corner', () => {
   assert.match(css, /--radius-nested: max\(0px, calc\(var\(--radius-card\) - var\(--space-3\)\)\);/);
-  for (const surface of ['.glim-subcard', '.glim-well']) assert.ok(declared(surface, 'border-radius').includes('var(--radius-nested)'), surface);
+  assert.ok(declared('.glim-well', 'border-radius').includes('var(--radius-nested)'));
 });
 
 test('where the browser draws squircles, the soft corners take one', () => {

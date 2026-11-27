@@ -1012,12 +1012,12 @@ const pw = componentText(lang).passwordField;
 export function SubCardPage() {
   return (
     <>
-      <p className="lead">A flat, filled group inside a card, with its section badge in the notch on its top edge.</p>
+      <p className="lead">A titled group that lies directly on its card, with no ground of its own.</p>
       <Head file="react/SubCard.tsx" />
       <Demo name="SubCardBasic" />
       <p>
-        A column of row tiles inside a sub-card lifts its resting tiles one surface and hovers them one more (rule 21),
-        so none of them vanishes into the sub-card's own fill.
+        A column of row tiles inside a sub-card looks as it does anywhere on the card, since the group adds no surface
+        for the tiles to stand off.
       </p>
       <Demo name="SubCardTiles" />
       <Usage
@@ -1026,18 +1026,15 @@ export function SubCardPage() {
       <H2>Rules</H2>
       <ul>
         <li>
-          A card never holds another card. Where a card lists things that each need to be seen as one, each becomes a
-          sub-card: the second surface at the card radius, without a shadow.
+          A card never holds another card, and the card is the only surface (rule 1). Where a card lists things that
+          each need to be seen as one, each becomes a sub-card: a group with no fill, no radius and no shadow.
         </li>
         <li>It replaces a fold-out. What used to hide behind a chevron stays in view.</li>
+        <li>Fields, buttons and selectors inside it take the card's own steps.</li>
         <li>
-          Fields, quiet buttons and bare selector segments inside it step up one surface, or they would vanish into its
-          fill.
-        </li>
-        <li>
-          Its title is a section badge in the notch, as a card's is (rule 11), and <code>end</code>, a slot in Vue, holds
-          what belongs to the whole group, such as its switch, at the end of that row. A group that needs no name goes
-          without one.
+          Its title is plain text at the 15px section size, weight 600, and <code>end</code>, a slot in Vue, holds what
+          belongs to the whole group, such as its switch, at the end of the title's line. A group that needs no name
+          goes without one.
         </li>
       </ul>
       <H2>Behaviour</H2>
@@ -1534,8 +1531,9 @@ export function PillPage() {
       </ul>
       <H2>In a well</H2>
       <p>
-        In a <code>glim-well</code> or a <a href="#/components/sub-card">SubCard</a> a pill steps up one surface, so it
-        does not vanish into the ground, and a state keeps its wash.
+        In a <code>glim-well</code> a pill steps up one surface, so it does not vanish into the ground, and a state
+        keeps its wash. A <a href="#/components/sub-card">SubCard</a> has no ground, so a pill in it stays as it is on
+        the card.
       </p>
       <Demo name="PillWell" />
       <H2>Behaviour</H2>

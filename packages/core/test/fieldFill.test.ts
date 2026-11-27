@@ -112,8 +112,8 @@ test('a field sits a little into its surface and takes the accent ink for its ca
   }
 });
 
-test('in a well or a sub-card the fields take the field steps declared there, not a fill of their own', () => {
-  assert.ok(rules.some((r) => r.selector === '.glim-well, .glim-subcard' && /--field-rest/.test(r.body)), 'no field steps for a well');
+test('in a well the fields take the field steps declared there, not a fill of their own', () => {
+  assert.ok(rules.some((r) => r.selector === '.glim-well' && /--field-rest/.test(r.body)), 'no field steps for a well');
   const own = rules.filter((r) => /\.glim-(well|subcard)\b/.test(r.selector) && FIELDS.some((f) => r.selector.includes(f)) && declared(r.body, 'background(?:-color)?'));
   assert.deepEqual(own.map((r) => r.selector), []);
 });

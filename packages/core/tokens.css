@@ -65,8 +65,8 @@
 }
 
 :root {
-  /* The corner of a sub-card or a well inside a card: the card's own less the
-     gap between them, so the two curves run side by side. */
+  /* The corner of a well inside a card: the card's own less the gap between
+     them, so the two curves run side by side. */
   --radius-nested: max(0px, calc(var(--radius-card) - var(--space-3)));
 
   /* The distance from the window edge to everything on it, and between the rail
@@ -94,6 +94,7 @@
      scale"). */
   --text-status: 1.375rem; /* 22px, the status head and a tile's one figure */
   --text-title: 1rem; /* 16px, an emphasised row title, a window's title */
+  --text-section: 0.9375rem; /* 15px, the title of a group inside a card */
   --text-body: 0.875rem; /* 14px */
   --text-subline: 0.8125rem; /* 13px, the text beside or under a name, a hint, a time */
   --text-meta: 0.75rem; /* 12px */
@@ -341,7 +342,7 @@
   --stone-text-muted: light-dark(oklch(from var(--accent) 0.52 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.67 min(calc(c * 0.07), 0.011) h));
   --sidebar-text: light-dark(oklch(from var(--accent) 0.32 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.88 min(calc(c * 0.05), 0.009) h));
 
-  /* A field's placeholder. Muted text falls to 2.4:1 on a sub-card's surface3
+  /* A field's placeholder. Muted text falls to 2.4:1 on a well's surface3
      field, so a placeholder takes the sub step, the dimmest that reads at 4.5:1
      on every field fill. */
   --field-placeholder: light-dark(oklch(from var(--accent) 0.43 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.8 min(calc(c * 0.05), 0.009) h));
@@ -530,11 +531,9 @@
   --field-part-strong: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.12));
 }
 
-/* A well or a sub-card is a step lighter than the card in the dark and a step
-   darker in the light, so its fields take a step more wash to stay apart from
-   it. */
-.glim-well,
-.glim-subcard {
+/* A well is a step lighter than the card in the dark and a step darker in the
+   light, so its fields take a step more wash to stay apart from it. */
+.glim-well {
   --field-rest: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.09));
   --field-hover: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.11));
 }
@@ -720,6 +719,7 @@
      large sizes close up and the smallest opens a little to stay legible. */
   --tracking-status: -0.012em;
   --tracking-title: -0.01em;
+  --tracking-section: -0.008em;
   --tracking-body: -0.006em;
   --tracking-subline: -0.003em;
   --tracking-meta: 0.01em;
@@ -760,7 +760,7 @@
    circles and stadiums. */
 @supports (corner-shape: superellipse(1.6)) {
   @layer components {
-    :root:not([data-shape="round"]) :is(.glim-card, .glim-panel, .glim-subcard, .glim-well, .glim-modal-card, .glim-window, .glim-menu, .glim-popover, .glim-btn, .glim-input, .glim-select-trigger, .glim-combobox-control) {
+    :root:not([data-shape="round"]) :is(.glim-card, .glim-panel, .glim-well, .glim-modal-card, .glim-window, .glim-menu, .glim-popover, .glim-btn, .glim-input, .glim-select-trigger, .glim-combobox-control) {
       corner-shape: superellipse(1.6);
     }
   }
@@ -2707,7 +2707,7 @@
   }
   /* What rests on surface3 lights one step further, or the hover would barely show. */
   .glim-btn-neutral:not(:disabled):is(:hover, :focus-visible),
-  :is(.glim-subcard, .glim-connection) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
+  .glim-connection .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
     background-color: var(--hover-raised);
   }
   :is(.glim-btn-neutral, .glim-btn-subtle):not(:disabled):is(:hover, :focus-visible) > .glim-btn-glyph,
@@ -3523,7 +3523,7 @@
   }
   .glim-combobox-control { padding-inline-end: var(--space-2); cursor: text; }
   /* A field, so the focus is the field's brightest step, not a ring (rule 14).
-     In a well or a sub-card the steps are declared again, a little deeper. */
+     In a well the steps are declared again, a little deeper. */
   .glim-select-trigger:focus-visible,
   .glim-combobox-control:focus-within {
     outline: none;
@@ -4236,16 +4236,11 @@
     height: var(--space-11);
     min-height: var(--space-11);
   }
-  /* The notch speaks loudest on a window and quietest on a sub-card. */
+  /* The notch speaks louder on a window than on a card. */
   :is(.glim-window-title, .glim-modal-title) .glim-badge--heading {
     --badge-h: 28px;
     --badge-px: var(--space-7);
     font-size: var(--text-subline);
-  }
-  .glim-subcard .glim-panel-heading .glim-badge--heading {
-    --badge-h: 18px;
-    --badge-px: var(--space-4);
-    padding-block: 0;
   }
 
   /* The sign-in page (SignInCard): one card, the same width in every app, and
@@ -5073,7 +5068,7 @@
      once they do not fit. */
   .glim-sel--inline { max-width: 100%; }
   /* The groove is surface3, one step off both parents a well may sit on, a
-     card and a sub-card; 4px is the thinnest ring that still reads as a
+     card and a well; 4px is the thinnest ring that still reads as a
      groove. */
   .glim-sel--well {
     gap: var(--space-2);
@@ -5549,41 +5544,54 @@
     color: var(--stone-text-muted);
   }
 
-  /* The sub-card (rule 1): a flat, filled group inside a card or a window, in
-     place of a card inside a card or a fold-out. Its title is a section badge
-     in the notch on its top edge (rule 11), so a titled one is `relative` for
-     the notch, keeps the badge's lower half clear of its first row, and
-     stands a little further from what comes before it, which the badge's
-     upper half reaches into. What belongs to the whole group stands at the
-     end of the heading's row. */
+  /* The sub-card (rule 1): a titled group that lies on its card, with no
+     ground, radius or notch of its own, so the card stays the one surface
+     and the group needs nothing stepped up inside it. Its title is plain text
+     at the section size, and what belongs to the whole group, such as its
+     switch, stands at the end of the title's line. A titled group keeps a
+     little more room from what comes before it, which is how a reader tells
+     where the group starts. */
   .glim-subcard {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
-    padding: var(--space-8);
-    border-radius: var(--radius-nested);
-    background-color: var(--stone-surface2);
+    min-width: 0;
   }
-  .glim-subcard--titled { padding-top: var(--space-9); }
   * + .glim-subcard--titled { margin-top: var(--space-4); }
+  .glim-subcard-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    min-height: var(--btn-h);
+  }
+  .glim-subcard-title {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    margin: 0;
+    color: var(--stone-text);
+    font-size: var(--text-section);
+    font-weight: 600;
+    line-height: 1.25rem;
+    letter-spacing: var(--tracking-section);
+  }
   .glim-subcard-end {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: var(--space-6);
+    margin-inline-start: auto;
   }
-  /* What carries surface2 at rest would vanish into the sub-card, so fields,
-     quiet buttons, bare selector segments and resting tiles step up one
-     surface, and hover one more (rule 21). A tile does so in a well too, and a
-     quiet button in a connection row, which is a well. */
-  :is(.glim-subcard, .glim-connection) .glim-btn--subtle,
-  .glim-subcard .glim-sel--chip .glim-sel-seg:not(.glim-active) {
+  /* A connection row is a well, so a quiet button there steps up one surface
+     and hovers one more (rule 21), and so does a resting tile in a well. */
+  .glim-connection .glim-btn--subtle {
     background-color: var(--stone-surface3);
   }
-  .glim-subcard .glim-sel--chip .glim-sel-seg:not(.glim-active):not(:disabled):hover,
-  :is(.glim-subcard, .glim-well) .glim-sel-tile:not(.glim-active):hover {
+  .glim-well .glim-sel-tile:not(.glim-active):hover {
     background-color: var(--hover-raised);
   }
 
@@ -5855,8 +5863,7 @@
   /* The data pill (Pill): one value of a row, quiet at rest, a step up in a
      well. A state takes the badge's table, so its ground and ink sit under
      :where() for the state classes to win. */
-  .glim-well,
-  .glim-subcard {
+  .glim-well {
     --pill-ground: var(--stone-surface3);
   }
   .glim-pill {
@@ -5876,7 +5883,7 @@
   }
 
   /* A text field (PasswordField, CopyField): borderless and filled (rule 14),
-     a step up the ramp on focus and inside a sub-card, like the number field.
+     a step up the ramp on focus and inside a well, like the number field.
      It fills its column; a width belongs to the wrapper around it. */
   .glim-input {
     width: 100%;
@@ -6065,7 +6072,7 @@
     cursor: text;
   }
   .glim-glyph-field:focus-within { background-color: var(--stone-surface3); }
-  :is(.glim-well, .glim-subcard) .glim-glyph-field:focus-within { background-color: var(--stone-hover-raised); }
+  .glim-well .glim-glyph-field:focus-within { background-color: var(--stone-hover-raised); }
   .glim-glyph-field-glyph {
     display: inline-grid;
     flex: none;
@@ -7831,7 +7838,7 @@
     cursor: pointer;
   }
   .glim-disclosure-trigger:hover { background-color: var(--hover); }
-  :is(.glim-well, .glim-subcard) .glim-disclosure-trigger:hover { background-color: var(--hover); }
+  .glim-well .glim-disclosure-trigger:hover { background-color: var(--hover); }
   .glim-disclosure-trigger:focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring);
     outline-offset: 2px;
@@ -7965,8 +7972,8 @@
     cursor: pointer;
   }
   .glim-page:hover { background-color: var(--hover); }
-  :is(.glim-well, .glim-subcard) .glim-page { background-color: var(--stone-surface3); }
-  :is(.glim-well, .glim-subcard) .glim-page:hover { background-color: var(--hover-raised); }
+  .glim-well .glim-page { background-color: var(--stone-surface3); }
+  .glim-well .glim-page:hover { background-color: var(--hover-raised); }
   .glim-page[data-selected] {
     background-color: var(--accent);
     color: var(--accent-contrast);
@@ -8180,7 +8187,7 @@
     cursor: pointer;
   }
   .glim-steps-trigger:hover { background-color: var(--hover); }
-  :is(.glim-well, .glim-subcard) .glim-steps-trigger:hover { background-color: var(--hover); }
+  .glim-well .glim-steps-trigger:hover { background-color: var(--hover); }
   .glim-steps-trigger[data-current] { cursor: default; }
   .glim-steps-trigger:focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring);
@@ -8276,7 +8283,7 @@
      guarantees to read against each other. The small controls opt out of the
      forcing so their two states stay apart. */
   @media (forced-colors: active) {
-    :is(.glim-card, .glim-well, .glim-subcard, .glim-panel, .glim-bubble, .glim-menu,
+    :is(.glim-card, .glim-well, .glim-panel, .glim-bubble, .glim-menu,
       .glim-select-content, .glim-popover, .glim-sheet-panel, .glim-modal-card, .glim-window,
       .glim-toast-card, .glim-notice, .glim-tile, .glim-sel--well, .glim-list) {
       border: 1px solid CanvasText;
@@ -9007,7 +9014,7 @@
     cursor: crosshair;
     touch-action: none;
   }
-  :is(.glim-well, .glim-subcard) .glim-signature-pad { background-color: var(--stone-surface3); }
+  .glim-well .glim-signature-pad { background-color: var(--stone-surface3); }
   .glim-signature-pad:focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring);
     outline-offset: 2px;
