@@ -2317,6 +2317,103 @@ test.describe("SidebarRow", () => {
   });
 });
 
+test.describe("SettingsNav", () => {
+  const nav = (page: Page) => stage(page, "SettingsNavBasic").getByRole("navigation", { name: "Settings" });
+  const row = (page: Page, name: string) => nav(page).getByRole("link", { name, exact: true });
+  const phone = (page: Page) => stage(page, "SettingsNavPhone");
+
+  test("[settings-current] the showing page is the current page, and no other", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    await expect(row(page, "General")).toHaveAttribute("aria-current", "page");
+    await expect(nav(page).locator('[aria-current="page"]')).toHaveCount(1);
+  });
+
+  test("[settings-chosen] the chosen page looks like the chosen rail row", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    const [chosen, rail] = await row(page, "General").evaluate((el) => {
+      const probe = document.createElement("a");
+      probe.className = "glim-nav-row glim-active";
+      el.after(probe);
+      const look = (e: Element) => {
+        const s = getComputedStyle(e);
+        return [s.backgroundColor, s.color, s.fontWeight];
+      };
+      const seen = [look(el), look(probe)];
+      probe.remove();
+      return seen;
+    });
+    expect(chosen).toEqual(rail);
+  });
+
+  test("[settings-glyph] a resting glyph is muted and takes its colour under the pointer", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    const glyph = row(page, "Look").locator("svg").first();
+    const muted = await row(page, "Look").evaluate((el) => {
+      const probe = document.createElement("span");
+      probe.style.color = "var(--stone-text-muted)";
+      el.append(probe);
+      const colour = getComputedStyle(probe).color;
+      probe.remove();
+      return colour;
+    });
+    expect(await glyph.evaluate((g) => getComputedStyle(g).color)).toBe(muted);
+    await row(page, "Look").hover();
+    await expect.poll(() => glyph.evaluate((g) => getComputedStyle(g).color)).not.toBe(muted);
+  });
+
+  test("[settings-group] each group is named by its title inside the named list", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    const sync = nav(page).getByRole("group", { name: "Sync" });
+    await expect(sync.getByRole("link")).toHaveText(["Sync", "Safety net", "Targets"]);
+  });
+
+  test("[settings-open] a click opens the page, and the row keeps its address", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    await expect(row(page, "Targets")).toHaveAttribute("href", "#/settings/targets");
+    await row(page, "Targets").click();
+    await expect(row(page, "Targets")).toHaveAttribute("aria-current", "page");
+    await expect(row(page, "General")).not.toHaveAttribute("aria-current", /.*/);
+    await expect(page).toHaveURL(/#\/components\/settings-nav/);
+  });
+
+  test("[settings-top] the first group starts on the column's top line and the list is sticky", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    const tops = await stage(page, "SettingsNavBasic").locator('[data-glim="SettingsNav"]').evaluate((root) => ({
+      root: root.getBoundingClientRect().top,
+      title: root.querySelector(".glim-settings-group-title")!.getBoundingClientRect().top,
+      position: getComputedStyle(root.querySelector(".glim-settings-nav")!).position,
+    }));
+    expect(Math.abs(tops.title - tops.root)).toBeLessThanOrEqual(1);
+    expect(tops.position).toBe("sticky");
+  });
+
+  test("[settings-phone-list] narrow and with no page chosen, the groups stand as cards of rows with chevrons", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    await expect(phone(page).locator(".glim-settings-page")).toBeHidden();
+    const groups = phone(page).locator(".glim-settings-group");
+    await expect(groups).toHaveCount(4);
+    expect(await groups.first().evaluate((g) => getComputedStyle(g).boxShadow)).not.toBe("none");
+    for (const chevron of await phone(page).locator(".glim-settings-chevron").all()) await expect(chevron).toBeVisible();
+  });
+
+  test("[settings-phone-page] narrow, a row opens its page under a back link", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    await phone(page).getByRole("link", { name: "Safety net", exact: true }).click();
+    await expect(phone(page).locator(".glim-settings-nav")).toBeHidden();
+    await expect(phone(page).getByText("The Safety net page.")).toBeVisible();
+    await expect(phone(page).getByRole("link", { name: "Settings", exact: true })).toBeVisible();
+  });
+
+  test("[settings-back] the back link leads to the list again", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    await phone(page).getByRole("link", { name: "Look", exact: true }).click();
+    await phone(page).getByRole("link", { name: "Settings", exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await expect(phone(page).locator(".glim-settings-nav")).toBeVisible();
+    await expect(phone(page).locator(".glim-settings-page")).toBeHidden();
+  });
+});
+
 test.describe("EmptyState", () => {
   test("[empty-text] the glyph is hidden, the words are read", async ({ page }) => {
     await open(page, "/components/empty-state");

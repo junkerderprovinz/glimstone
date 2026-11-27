@@ -475,14 +475,15 @@ export function SelectorPage() {
       <H2>Vertical tiles</H2>
       <Demo name="SelectorTiles" left />
       <p>
-        A settings area with many pages stands its tabs in a column beside the content. Each tile is a link to the
-        page's own address, so it opens in a new tab on a modified click; a plain click calls <code>onChange</code> for
-        the app's router. The tiles share the column's height above a 40px floor, a long name takes a second line, and
-        the column follows the rail's label mode and shows glyphs alone below 1024px.
+        <code>orientation="vertical"</code> stands the tabs in a column of tiles. A tile with an <code>href</code> is a
+        link to its own address, so it opens in a new tab on a modified click; a plain click calls <code>onChange</code>.
+        The tiles share the column's height above a 40px floor, a long name takes a second line, and the column follows
+        the rail's label mode and shows glyphs alone below 1024px. The pages of a settings area are not tiles: they are
+        the <a href="#/components/settings-nav">SettingsNav</a>.
       </p>
       <p>
-        The arrow keys only move the focus here, since every page change is a history entry. Enter, Space or a click
-        opens the page. A page with nothing on it yet is dimmed with <code>dim</code>, not hidden.
+        The arrow keys only move the focus here, since a tile with an address makes a history entry. Enter, Space or a
+        click chooses. A tile with nothing behind it yet is dimmed with <code>dim</code>, not hidden.
       </p>
       <H2>Accessibility</H2>
       <ul>
@@ -583,6 +584,68 @@ export function SidebarRowPage() {
       <ContractTable of="SidebarRow" />
       <H2>API</H2>
       <PropsTable of="SidebarRow" />
+    </>
+  );
+}
+
+export function SettingsNavPage() {
+  return (
+    <>
+      <p className="lead">The pages of a settings area as a light list beside the page, in groups under a small title.</p>
+      <Head file="react/SettingsNav.tsx" />
+      <Demo name="SettingsNavBasic" left />
+      <Usage
+        code={`import { SettingsNav } from "@glimstone/react";
+
+const groups = [
+  { title: "App", items: [{ id: "general", label: "General", glyph: <IconTabGeneral />, href: "/settings/general" }] },
+  { title: "About", items: [{ id: "info", label: "Info", glyph: <IconInfo />, href: "/settings/info" }] },
+];
+
+<SettingsNav label="Settings" groups={groups} value={page} onChange={setPage} backHref="/settings">
+  {pageContent}
+</SettingsNav>`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>
+          The list has a column of its own beside the page. It starts at the column's top with its first group, with no
+          heading and no search above it, and stays there while the page scrolls.
+        </li>
+        <li>
+          A row is a 16px glyph and a word, 36px high. Its glyph is muted at rest and takes its colour under the pointer.
+        </li>
+        <li>
+          The rows are rail rows, <code>.glim-nav-row</code> with <code>.glim-active</code>, so the chosen page looks
+          exactly like the chosen destination in the rail and changes with it.
+        </li>
+        <li>A group's title is short, in sentence case and muted. It names the group, so it is not a heading.</li>
+      </ul>
+      <H2>On a phone</H2>
+      <p>
+        Below 36rem of its own width the list and the page take turns. With no page chosen the groups stand as cards and
+        every row ends in a chevron. A row opens its page, and the page starts with a back link to the list, which calls{" "}
+        <code>onChange</code> with <code>null</code>. On a wider screen an app opens the page that was open last instead
+        of the bare list.
+      </p>
+      <Demo name="SettingsNavPhone" left />
+      <H2>Links or a callback</H2>
+      <p>
+        With an <code>href</code> a row is a link to the page's own address, so a modified click opens it beside the
+        current page and a bookmark lands on it. A plain click calls <code>onChange</code>, <code>v-model</code> in Vue,
+        for the app's router. Left without <code>onChange</code> the rows are plain links. Without an <code>href</code> a
+        row is a button.
+      </p>
+      <H2>Accessibility</H2>
+      <ul>
+        <li>The list is a navigation named by <code>label</code>, and each group a group named by its title.</li>
+        <li>The chosen row carries <code>aria-current="page"</code>.</li>
+        <li>The chevrons are hidden from screen readers. The back link is named by the label.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="SettingsNav" />
+      <H2>API</H2>
+      <PropsTable of="SettingsNav" />
     </>
   );
 }

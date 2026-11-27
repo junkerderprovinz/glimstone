@@ -386,8 +386,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: [],
         rules: [5, 21],
         text: {
-          en: "The vertical selector: rows one below the other with no dot and no box, picked means filled, in multiple choice too. With glyphs it is the column beside the pages of a settings area, where a page with nothing on it yet is dimmed, not hidden. On a sub-card or in a well the resting tiles step up one surface.",
-          de: "Der senkrechte Selektor: Zeilen untereinander ohne Punkt und Kästchen, gewählt heißt gefüllt, auch bei Mehrfachauswahl. Mit Glyphen ist er die Spalte neben den Seiten eines Einstellungsbereichs, dort ist eine Seite ohne Inhalt gedimmt, nicht versteckt. Auf einer Sub-Card oder in einer Mulde steigen die ruhenden Kacheln eine Fläche auf.",
+          en: "The vertical selector: rows one below the other with no dot and no box, picked means filled, in multiple choice too. A tile with nothing behind it yet is dimmed, not hidden. On a sub-card or in a well the resting tiles step up one surface. The pages of a settings area are the settings navigation, not tiles.",
+          de: "Der senkrechte Selektor: Zeilen untereinander ohne Punkt und Kästchen, gewählt heißt gefüllt, auch bei Mehrfachauswahl. Eine Kachel, hinter der noch nichts steht, ist gedimmt, nicht versteckt. Auf einer Sub-Card oder in einer Mulde steigen die ruhenden Kacheln eine Fläche auf. Die Seiten eines Einstellungsbereichs sind die Einstellungsnavigation, keine Kacheln.",
         },
         also: [{ en: "Row tile", de: "Zeilenkachel", abbr: "ZK", code: ".glim-sel-tile" }],
       },
@@ -984,6 +984,19 @@ export const GLOSSARY: GlossarySection[] = [
           de: "Ein Ziel in der Schiene, der Navigation links. Aktiv heißt gefüllt, nie ein Balken daneben. Die Schiene selbst ist eine Karte mit eigenem Flächen-Token.",
         },
         also: [{ en: "Rail", de: "Schiene", code: "--stone-sidebar" }],
+      },
+      {
+        id: "settings-nav",
+        en: "Settings navigation",
+        de: "Einstellungsnavigation",
+        proposal: true,
+        code: ["SettingsNav", ".glim-settings-nav", ".glim-settings-row"],
+        components: ["SettingsNav"],
+        rules: [5, 30],
+        text: {
+          en: "The pages of a settings area as a light list beside the page: a glyph and a word per row, in groups under a small muted title. It stays at the top while the page scrolls, and the chosen page looks like the chosen rail row. On a phone the groups stand as cards and each row leads to its page, which has a link back.",
+          de: "Die Seiten eines Einstellungsbereichs als leichte Liste neben der Seite: Glyphe und Wort je Zeile, in Gruppen unter einem kleinen, gedämpften Titel. Sie bleibt oben stehen, während die Seite scrollt, und die gewählte Seite sieht aus wie die gewählte Schienenzeile. Auf dem Handy stehen die Gruppen als Karten, jede Zeile führt zu ihrer Seite, und die hat einen Link zurück.",
+        },
       },
       {
         id: "sign-in-card",

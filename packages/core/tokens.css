@@ -5437,6 +5437,134 @@
     padding-inline: var(--space-2);
   }
 
+  /* The navigation of a settings area (SettingsNav; "The settings
+     navigation"): a light list in a column of its own that stays at the top
+     while the page beside it scrolls. Its rows are rail rows, smaller, so a
+     chosen page wears the rail's chosen look without a rule of its own. Below
+     36rem of its own width the list and the page take turns, as on a phone. */
+  .glim-settings {
+    container: glim-settings / inline-size;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+  /* The 4px all round are what the focus ring and the hover's nudge reach
+     into inside the scroll edge. The margin gives them back, so the first
+     title starts on the column's top line. */
+  .glim-settings-nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 13.5rem;
+    max-height: 100dvh;
+    margin: calc(-1 * var(--space-2));
+    padding: var(--space-2);
+    overflow-y: auto;
+  }
+  .glim-settings-group {
+    display: flex;
+    flex-direction: column;
+  }
+  .glim-settings-group-title {
+    padding: var(--space-7) var(--space-5) var(--space-2);
+    color: var(--stone-text-muted);
+    font-size: var(--text-meta);
+    font-weight: var(--font-weight-strong);
+    line-height: 1rem;
+  }
+  .glim-settings-group:first-child > .glim-settings-group-title { padding-block-start: 0; }
+  .glim-settings-row {
+    height: 2.25rem;
+    gap: var(--space-5);
+    padding-inline: var(--space-5);
+    border-radius: var(--radius-control);
+    color: var(--stone-text-sub);
+  }
+  .glim-settings-row > svg {
+    width: var(--glyph-m);
+    height: var(--glyph-m);
+  }
+  /* A resting glyph steps back, so the words carry the list. */
+  .glim-settings-row:not(.glim-active) > svg { color: var(--stone-text-muted); }
+  .glim-settings-row:not(.glim-active):hover > svg { color: var(--accent-glyph); }
+  .glim-settings-chevron { display: none; }
+  .glim-settings-page {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .glim-settings-back {
+    display: none;
+    align-items: center;
+    gap: var(--space-2);
+    height: 2rem;
+    margin: 0 0 var(--space-2);
+    margin-inline-start: calc(-1 * var(--space-3));
+    padding-inline: var(--space-3) var(--space-5);
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: transparent;
+    color: var(--stone-text-sub);
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .glim-settings-back:hover {
+    background-color: var(--hover);
+    color: var(--stone-text);
+  }
+  .glim-settings-back > svg {
+    width: var(--glyph-s);
+    height: var(--glyph-s);
+  }
+  :is(.glim-settings-back, .glim-settings-chevron):dir(rtl) > svg { scale: -1 1; }
+  /* The phone's two steps: without a chosen page the groups stand as cards of
+     rows that each lead on, and a page brings a back link to them. */
+  @container glim-settings (width < 36rem) {
+    .glim-settings[data-root] > .glim-settings-page,
+    .glim-settings:not([data-root]) > .glim-settings-nav { display: none; }
+    .glim-settings-nav {
+      position: static;
+      flex: 1 1 auto;
+      gap: var(--space-4);
+      width: auto;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+    .glim-settings-group {
+      padding: var(--space-2);
+      border-radius: var(--radius-card);
+      background-color: var(--stone-surface);
+      box-shadow: var(--elevation-raised), var(--hairline);
+    }
+    .glim-settings-group > .glim-settings-group-title,
+    .glim-settings-group:first-child > .glim-settings-group-title { padding: var(--space-4) var(--space-6) var(--space-1); }
+    .glim-settings-row {
+      height: 3rem;
+      padding-inline: var(--space-6);
+      color: var(--stone-text);
+    }
+    .glim-settings-chevron {
+      display: inline-flex;
+      margin-inline-start: auto;
+      color: var(--stone-text-muted);
+    }
+    .glim-settings-chevron > svg {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+    .glim-settings-back { display: inline-flex; }
+  }
+  @media (forced-colors: active) {
+    @container glim-settings (width < 36rem) {
+      .glim-settings-group { border: 1px solid CanvasText; }
+    }
+  }
+
   /* The number field's box (NumberField): the wrapper is the field's shell,
      so the digits can roll inside it. The width belongs to the input and has
      to be definite, since the arrows sit against its end. */
@@ -7257,7 +7385,7 @@
    `a, button { color: inherit }`, stands outside any layer and so outranks every
    rule in one. These take their colour back from the layer, where the ink on a
    filled one is the computed contrast (rule 45). */
-:is(a, button):is(.glim-btn, .glim-icon-btn, .glim-badge, .glim-sel-seg, .glim-sel-tile, .glim-nav-row, .glim-give-network, .glim-give-coin) {
+:is(a, button):is(.glim-btn, .glim-icon-btn, .glim-badge, .glim-sel-seg, .glim-sel-tile, .glim-nav-row, .glim-settings-back, .glim-give-network, .glim-give-coin) {
   color: revert-layer;
 }
 @layer components {

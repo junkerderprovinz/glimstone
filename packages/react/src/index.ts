@@ -44,6 +44,7 @@ export * from "./ProgressBar.tsx";
 export * from "./ReadmeButton.tsx";
 export * from "./RowMark.tsx";
 export * from "./Selector.tsx";
+export * from "./SettingsNav.tsx";
 export * from "./SidebarRow.tsx";
 export * from "./Sheet.tsx";
 export * from "./SignInCard.tsx";

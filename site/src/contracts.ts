@@ -257,6 +257,20 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "nav-count", when: "A row has a count", then: "The count is read in words and the bare figure is hidden." },
     ],
   },
+  SettingsNav: {
+    pattern: { name: "Link", url: `${APG}link/` },
+    rows: [
+      { id: "settings-current", when: "A page is showing", then: "Its row is a link with aria-current=\"page\", and no other row has it." },
+      { id: "settings-chosen", when: "A page is showing", then: "Its row wears the rail's chosen look, from the same rule." },
+      { id: "settings-glyph", when: "A row rests", then: "Its glyph is muted, and it takes its colour under the pointer." },
+      { id: "settings-group", when: "Always", then: "Each group is a group named by its title, and the list is a navigation named by the label." },
+      { id: "settings-open", when: "A row is clicked", then: "onChange hears its page. A modified click is left to the browser, which opens the address beside the current page." },
+      { id: "settings-top", when: "The list stands beside the page", then: "Its first group starts on the top line of its column and stays there while the page scrolls." },
+      { id: "settings-phone-list", when: "It is narrower than 36rem and no page is chosen", then: "Only the groups show, each a card whose rows end in a chevron." },
+      { id: "settings-phone-page", when: "It is narrower than 36rem and a page is chosen", then: "Only the page shows, under a back link with the label." },
+      { id: "settings-back", keys: ["Enter"], when: "The back link is pressed", then: "onChange hears null and the list shows again." },
+    ],
+  },
   EmptyState: {
     rows: [
       { id: "empty-text", when: "Always", then: "The glyph is hidden from screen readers; the title and the hint are read as text." },
