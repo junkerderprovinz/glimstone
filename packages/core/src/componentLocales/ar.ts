@@ -119,4 +119,11 @@ export const ar: ComponentWords = {
     installer: "المثبّت",
     unreleased: "{version}، ليس إصدارًا منشورًا",
   },
+  settingsNav: { moved: "{page}، المكان {index} من {count}", resetOrder: "استعادة ترتيب المربعات" },
+  layout: {
+    label: "التخطيط",
+    cards: "مع البطاقات",
+    flat: "بدون بطاقات",
+    hint: "تمنح البطاقات كل مجموعة من الإعدادات سطحًا خاصًا بها، وتجعل صفحات الإعدادات مربعات يمكن نقلها.",
+  },
 };

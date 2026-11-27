@@ -62,7 +62,7 @@ test("the panel lists every axis of the look", async ({ page }) => {
   inDepth();
   await open(page, "/");
   await openPanel(page);
-  for (const axis of ["theme", "oled", "accent", "rainbow", "contrast", "shape", "motion", "density", "labels"]) {
+  for (const axis of ["theme", "oled", "accent", "rainbow", "contrast", "layout", "shape", "motion", "density", "labels"]) {
     await expect(panel(page).locator(`[data-axis="${axis}"]`), axis).toBeVisible();
   }
   await page.keyboard.press("Escape");
@@ -72,7 +72,7 @@ test("the panel lists every axis of the look", async ({ page }) => {
 test("the copy button hands over the root attributes and the settings for the chosen look", async ({ page, context, browserName }) => {
   inDepth();
   if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await open(page, "/", { theme: "dark", oled: true, shape: "round", accent: "#1D99F3", rainbow: "reactive", motion: "wild", density: "compact", contrast: "more", labels: "glyph" });
+  await open(page, "/", { theme: "dark", oled: true, shape: "round", accent: "#1D99F3", rainbow: "reactive", motion: "wild", density: "compact", layout: "flat", contrast: "more", labels: "glyph" });
   await openPanel(page);
   await panel(page).locator('[data-look="copy"]').click();
   await expect(panel(page).locator('[data-look="copy"]')).toContainText("Copied");
@@ -88,6 +88,7 @@ test("the copy button hands over the root attributes and the settings for the ch
   data-oled
   data-rainbow="reactive"
   data-contrast="more"
+  data-layout="flat"
   data-shape="round"
   data-motion="wild"
   data-density="compact"
@@ -115,6 +116,7 @@ export const lookDefaults = {
     "#FF7EB6"
   ],
   contrast: "more",
+  layout: "flat",
   shape: "round",
   motion: "wild",
   density: "compact",

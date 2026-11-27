@@ -96,4 +96,11 @@ export const pl: ComponentWords = {
     installer: "Instalator",
     unreleased: "{version}, wersja niewydana",
   },
+  settingsNav: { moved: "{page}, miejsce {index} z {count}", resetOrder: "Przywróć kolejność kafelków" },
+  layout: {
+    label: "Układ",
+    cards: "Z kartami",
+    flat: "Bez kart",
+    hint: "Karty dają każdej grupie ustawień własną powierzchnię, a strony ustawień zamieniają w kafelki, które można przesuwać.",
+  },
 };

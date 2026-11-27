@@ -84,4 +84,11 @@ export const en: ComponentWords = {
     installer: "Installer",
     unreleased: "{version}, not a released build",
   },
+  settingsNav: { moved: "{page}, place {index} of {count}", resetOrder: "Reset tile order" },
+  layout: {
+    label: "Layout",
+    cards: "With cards",
+    flat: "Without cards",
+    hint: "Cards give every group of settings a surface of its own and turn the settings pages into tiles that can be moved.",
+  },
 };

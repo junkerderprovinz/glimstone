@@ -11,7 +11,7 @@ import { Charts } from "./pages/charts";
 import { Calibration } from "./pages/calibration";
 import { GlossaryPage } from "./pages/glossary";
 import { BehaviourGuide, ComboboxPage, MultiSelectPage, SelectPage, SliderPage } from "./pages/zag";
-import { ColourEngine, DensityEngine, LabelEngine, MotionEngine, ShapeEngine } from "./pages/engines";
+import { ColourEngine, DensityEngine, LabelEngine, LayoutEngine, MotionEngine, ShapeEngine } from "./pages/engines";
 import { BusyRingPage, SkeletonRowPage } from "./pages/loading";
 import { PopoverPage, SheetPage } from "./pages/overlay";
 import { ListTablePage } from "./pages/lists";
@@ -91,6 +91,7 @@ const PAGES: Page[] = [
   { path: "/engines/motion", title: "Motion", group: "Engines", Comp: MotionEngine },
   { path: "/engines/label", title: "Label", group: "Engines", Comp: LabelEngine },
   { path: "/engines/density", title: "Density", group: "Engines", Comp: DensityEngine },
+  { path: "/engines/layout", title: "Layout", group: "Engines", Comp: LayoutEngine },
   { path: "/components/accordion", title: "Accordion", group: "Components", Comp: AccordionPage, tag: "Zag" },
   { path: "/components/angle-slider", title: "AngleSlider", group: "Components", Comp: AngleSliderPage, tag: "Zag" },
   { path: "/components/avatar", title: "Avatar", group: "Components", Comp: AvatarPage, tag: "Zag" },

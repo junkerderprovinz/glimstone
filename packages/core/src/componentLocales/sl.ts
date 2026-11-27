@@ -96,4 +96,11 @@ export const sl: ComponentWords = {
     installer: "Namestitveni program",
     unreleased: "{version}, neizdana različica",
   },
+  settingsNav: { moved: "{page}, mesto {index} od {count}", resetOrder: "Ponastavi vrstni red ploščic" },
+  layout: {
+    label: "Postavitev",
+    cards: "S karticami",
+    flat: "Brez kartic",
+    hint: "Kartice vsaki skupini nastavitev dajo lastno površino, strani z nastavitvami pa spremenijo v ploščice, ki jih je mogoče premikati.",
+  },
 };

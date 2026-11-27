@@ -90,4 +90,11 @@ export const he: ComponentWords = {
     installer: "מתקין",
     unreleased: "{version}, לא גרסה שפורסמה",
   },
+  settingsNav: { moved: "{page}, מקום {index} מתוך {count}", resetOrder: "איפוס סדר האריחים" },
+  layout: {
+    label: "פריסה",
+    cards: "עם כרטיסים",
+    flat: "בלי כרטיסים",
+    hint: "כרטיסים נותנים לכל קבוצת הגדרות משטח משלה והופכים את דפי ההגדרות לאריחים שאפשר להזיז.",
+  },
 };

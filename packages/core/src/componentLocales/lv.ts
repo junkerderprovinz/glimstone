@@ -95,4 +95,11 @@ export const lv: ComponentWords = {
     installer: "Instalētājs",
     unreleased: "{version}, nepublicēta versija",
   },
+  settingsNav: { moved: "{page}, vieta {index} no {count}", resetOrder: "Atiestatīt flīžu secību" },
+  layout: {
+    label: "Izkārtojums",
+    cards: "Ar kartītēm",
+    flat: "Bez kartītēm",
+    hint: "Kartītes katrai iestatījumu grupai piešķir savu virsmu un iestatījumu lapas pārvērš flīzēs, kuras var pārvietot.",
+  },
 };

@@ -84,4 +84,11 @@ export const ja: ComponentWords = {
     installer: "インストーラー",
     unreleased: "{version}、公開されていないビルド",
   },
+  settingsNav: { moved: "{page}、{count} 件中 {index} 番目", resetOrder: "タイルの順序をリセット" },
+  layout: {
+    label: "レイアウト",
+    cards: "カードあり",
+    flat: "カードなし",
+    hint: "カードは設定のグループごとに専用の面を与え、設定ページを並べ替えられるタイルにします。",
+  },
 };

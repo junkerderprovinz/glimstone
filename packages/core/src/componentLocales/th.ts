@@ -84,4 +84,11 @@ export const th: ComponentWords = {
     installer: "ตัวติดตั้ง",
     unreleased: "{version} ไม่ใช่เวอร์ชันที่เผยแพร่",
   },
+  settingsNav: { moved: "{page} ตำแหน่ง {index} จาก {count}", resetOrder: "รีเซ็ตลำดับไทล์" },
+  layout: {
+    label: "เลย์เอาต์",
+    cards: "มีการ์ด",
+    flat: "ไม่มีการ์ด",
+    hint: "การ์ดทำให้การตั้งค่าแต่ละกลุ่มมีพื้นผิวของตัวเอง และเปลี่ยนหน้าการตั้งค่าเป็นไทล์ที่ย้ายได้",
+  },
 };

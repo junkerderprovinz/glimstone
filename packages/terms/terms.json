@@ -6928,6 +6928,340 @@
           "令牌"
         ]
       }
+    },
+    "card": {
+      "definition": "A raised surface on a page that holds one group of rows, its title in the notch on its top edge. The look setting Layout offers pages with cards and without. The English word also names a memory card or a bank card, so translations are held to the forbidden variants alone.",
+      "enforce": false,
+      "en": {
+        "singular": "card",
+        "plural": "cards",
+        "stems": [
+          "card",
+          "cards"
+        ]
+      },
+      "de": {
+        "singular": "Karte",
+        "plural": "Karten",
+        "gender": "f",
+        "stems": [
+          "karte"
+        ]
+      },
+      "ar": {
+        "singular": "بطاقة",
+        "plural": "بطاقات",
+        "gender": "f",
+        "stems": [
+          "بطاق"
+        ]
+      },
+      "bg": {
+        "singular": "карта",
+        "plural": "карти",
+        "gender": "f",
+        "stems": [
+          "карт"
+        ]
+      },
+      "ca": {
+        "singular": "targeta",
+        "plural": "targetes",
+        "gender": "f",
+        "stems": [
+          "target"
+        ]
+      },
+      "cs": {
+        "singular": "karta",
+        "plural": "karty",
+        "gender": "f",
+        "stems": [
+          "kart",
+          "karet"
+        ]
+      },
+      "da": {
+        "singular": "kort",
+        "plural": "kort",
+        "gender": "n",
+        "stems": [
+          "kort"
+        ]
+      },
+      "el": {
+        "singular": "κάρτα",
+        "plural": "κάρτες",
+        "gender": "f",
+        "stems": [
+          "κάρτ"
+        ]
+      },
+      "es": {
+        "singular": "tarjeta",
+        "plural": "tarjetas",
+        "gender": "f",
+        "stems": [
+          "tarjet"
+        ]
+      },
+      "et": {
+        "singular": "kaart",
+        "plural": "kaardid",
+        "stems": [
+          "kaart",
+          "kaard"
+        ]
+      },
+      "eu": {
+        "singular": "txartela",
+        "plural": "txartelak",
+        "stems": [
+          "txartel"
+        ]
+      },
+      "fa": {
+        "singular": "کارت",
+        "plural": "کارت‌ها",
+        "stems": [
+          "کارت"
+        ]
+      },
+      "fi": {
+        "singular": "kortti",
+        "plural": "kortit",
+        "stems": [
+          "kort"
+        ]
+      },
+      "fr": {
+        "singular": "carte",
+        "plural": "cartes",
+        "gender": "f",
+        "stems": [
+          "carte"
+        ]
+      },
+      "gl": {
+        "singular": "tarxeta",
+        "plural": "tarxetas",
+        "gender": "f",
+        "stems": [
+          "tarxet"
+        ]
+      },
+      "he": {
+        "singular": "כרטיס",
+        "plural": "כרטיסים",
+        "gender": "m",
+        "stems": [
+          "כרטיס"
+        ]
+      },
+      "hi": {
+        "singular": "कार्ड",
+        "plural": "कार्ड",
+        "gender": "m",
+        "stems": [
+          "कार्ड"
+        ]
+      },
+      "hr": {
+        "singular": "kartica",
+        "plural": "kartice",
+        "gender": "f",
+        "stems": [
+          "kartic"
+        ]
+      },
+      "hu": {
+        "singular": "kártya",
+        "plural": "kártyák",
+        "stems": [
+          "kártya",
+          "kártyá"
+        ]
+      },
+      "id": {
+        "singular": "kartu",
+        "plural": "kartu",
+        "stems": [
+          "kartu"
+        ]
+      },
+      "is": {
+        "singular": "spjald",
+        "plural": "spjöld",
+        "gender": "n",
+        "stems": [
+          "spjald",
+          "spjöld"
+        ]
+      },
+      "it": {
+        "singular": "scheda",
+        "plural": "schede",
+        "gender": "f",
+        "stems": [
+          "sched"
+        ]
+      },
+      "ja": {
+        "singular": "カード",
+        "plural": "カード",
+        "stems": [
+          "カード"
+        ]
+      },
+      "ko": {
+        "singular": "카드",
+        "plural": "카드",
+        "stems": [
+          "카드"
+        ]
+      },
+      "lt": {
+        "singular": "kortelė",
+        "plural": "kortelės",
+        "gender": "f",
+        "stems": [
+          "kortel"
+        ]
+      },
+      "lv": {
+        "singular": "kartīte",
+        "plural": "kartītes",
+        "gender": "f",
+        "stems": [
+          "kartīt"
+        ]
+      },
+      "ms": {
+        "singular": "kad",
+        "plural": "kad",
+        "stems": [
+          "kad"
+        ]
+      },
+      "nl": {
+        "singular": "kaart",
+        "plural": "kaarten",
+        "gender": "c",
+        "stems": [
+          "kaart"
+        ]
+      },
+      "no": {
+        "singular": "kort",
+        "plural": "kort",
+        "gender": "n",
+        "stems": [
+          "kort"
+        ]
+      },
+      "pl": {
+        "singular": "karta",
+        "plural": "karty",
+        "gender": "f",
+        "stems": [
+          "kart"
+        ]
+      },
+      "pt": {
+        "singular": "cartão",
+        "plural": "cartões",
+        "gender": "m",
+        "stems": [
+          "cartão",
+          "cartões"
+        ]
+      },
+      "ro": {
+        "singular": "card",
+        "plural": "carduri",
+        "gender": "n",
+        "stems": [
+          "card"
+        ]
+      },
+      "ru": {
+        "singular": "карточка",
+        "plural": "карточки",
+        "gender": "f",
+        "stems": [
+          "карточ"
+        ]
+      },
+      "sk": {
+        "singular": "karta",
+        "plural": "karty",
+        "gender": "f",
+        "stems": [
+          "kart",
+          "kariet"
+        ]
+      },
+      "sl": {
+        "singular": "kartica",
+        "plural": "kartice",
+        "gender": "f",
+        "stems": [
+          "kartic"
+        ]
+      },
+      "sr": {
+        "singular": "картица",
+        "plural": "картице",
+        "gender": "f",
+        "stems": [
+          "картиц"
+        ]
+      },
+      "sv": {
+        "singular": "kort",
+        "plural": "kort",
+        "gender": "n",
+        "stems": [
+          "kort"
+        ]
+      },
+      "th": {
+        "singular": "การ์ด",
+        "plural": "การ์ด",
+        "stems": [
+          "การ์ด"
+        ]
+      },
+      "tr": {
+        "singular": "kart",
+        "plural": "kartlar",
+        "stems": [
+          "kart"
+        ]
+      },
+      "uk": {
+        "singular": "картка",
+        "plural": "картки",
+        "gender": "f",
+        "stems": [
+          "картк",
+          "карток"
+        ]
+      },
+      "vi": {
+        "singular": "thẻ",
+        "plural": "thẻ",
+        "stems": [
+          "thẻ"
+        ]
+      },
+      "zh": {
+        "singular": "卡片",
+        "plural": "卡片",
+        "stems": [
+          "卡片"
+        ]
+      }
     }
   }
 }

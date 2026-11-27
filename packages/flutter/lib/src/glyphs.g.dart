@@ -200,6 +200,10 @@ abstract final class GlimGlyphs {
   static const rowMedium = GlimGlyphData('IconRowMedium', '0 0 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M0 2A1 1 0 0 1 1 1H13A1 1 0 0 1 13 3H1A1 1 0 0 1 0 2ZM0 7A1 1 0 0 1 1 6H13A1 1 0 0 1 13 8H1A1 1 0 0 1 0 7ZM0 12A1 1 0 0 1 1 11H13A1 1 0 0 1 13 13H1A1 1 0 0 1 0 12Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M21 9H3" /><path d="M21 15H3" /></g>''');
   /// Comfortable rows
   static const rowComfortable = GlimGlyphData('IconRowComfortable', '0 0 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M0 3A1.2 1.2 0 0 1 1.2 1.8H12.8A1.2 1.2 0 0 1 12.8 4.2H1.2A1.2 1.2 0 0 1 0 3ZM0 11A1.2 1.2 0 0 1 1.2 9.8H12.8A1.2 1.2 0 0 1 12.8 12.2H1.2A1.2 1.2 0 0 1 0 11Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 12h18" /></g>''');
+  /// Layout with cards
+  static const layoutCards = GlimGlyphData('IconLayoutCards', '0 0 14 14', r'''<path fill="currentColor" d="M1.6 0.5H12.4A1.6 1.6 0 0 1 14 2.1V4.9A1.6 1.6 0 0 1 12.4 6.5H1.6A1.6 1.6 0 0 1 0 4.9V2.1A1.6 1.6 0 0 1 1.6 0.5ZM1.6 7.5H12.4A1.6 1.6 0 0 1 14 9.1V11.9A1.6 1.6 0 0 1 12.4 13.5H1.6A1.6 1.6 0 0 1 0 11.9V9.1A1.6 1.6 0 0 1 1.6 7.5Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10" /><path d="M5 6h14" /><rect width="18" height="12" x="3" y="10" rx="2" /></g>''');
+  /// Layout without cards
+  static const layoutFlat = GlimGlyphData('IconLayoutFlat', '0 0.25 14 14', r'''<path fill="currentColor" d="M1.2 0.5H6.8A1.2 1.2 0 0 1 8 1.7V1.7A1.2 1.2 0 0 1 6.8 2.9H1.2A1.2 1.2 0 0 1 0 1.7V1.7A1.2 1.2 0 0 1 1.2 0.5ZM0.9 5.6H13.1A0.9 0.9 0 0 1 14 6.5V6.5A0.9 0.9 0 0 1 13.1 7.4H0.9A0.9 0.9 0 0 1 0 6.5V6.5A0.9 0.9 0 0 1 0.9 5.6ZM0.9 8.9H13.1A0.9 0.9 0 0 1 14 9.8V9.8A0.9 0.9 0 0 1 13.1 10.7H0.9A0.9 0.9 0 0 1 0 9.8V9.8A0.9 0.9 0 0 1 0.9 8.9ZM0.9 12.2H13.1A0.9 0.9 0 0 1 14 13.1V13.1A0.9 0.9 0 0 1 13.1 14H0.9A0.9 0.9 0 0 1 0 13.1V13.1A0.9 0.9 0 0 1 0.9 12.2Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H3" /><path d="M15 12H3" /><path d="M17 19H3" /></g>''');
   /// Light off, the plain shadows
   static const lightOff = GlimGlyphData('IconLightOff', '0 0 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M3.857 0.745A7 7 0 0 1 13.255 10.143L11.731 8.619A5 5 0 0 0 5.381 2.269ZM10.143 13.255A7 7 0 0 1 0.745 3.857L2.269 5.381A5 5 0 0 0 8.619 11.731ZM1.907 0.493L13.507 12.093A1 1 0 0 1 12.093 13.507L0.493 1.907A1 1 0 0 1 1.907 0.493Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5" /><path d="m2 2 20 20" /><path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></g>''');
   /// Light on the top edge of every raised surface
@@ -510,6 +514,8 @@ abstract final class GlimGlyphs {
     'IconRowCompact': rowCompact,
     'IconRowMedium': rowMedium,
     'IconRowComfortable': rowComfortable,
+    'IconLayoutCards': layoutCards,
+    'IconLayoutFlat': layoutFlat,
     'IconLightOff': lightOff,
     'IconLightEdge': lightEdge,
     'IconLightGlow': lightGlow,

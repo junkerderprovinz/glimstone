@@ -1,5 +1,5 @@
 import { Button } from "@glimstone/react";
-import { AccentControl, DensityControl, LabelControl, MotionControl, RainbowControl, ReactiveControl, ShapeControl, ThemeControl } from "../lookControls";
+import { AccentControl, DensityControl, LabelControl, LayoutControl, MotionControl, RainbowControl, ReactiveControl, ShapeControl, ThemeControl } from "../lookControls";
 import { SampleSurface } from "../sample";
 import { Callout, Code, ContractTable, Demo, H2, SourceLink } from "../ui";
 import { useLook } from "../look";
@@ -147,6 +147,36 @@ export function DensityEngine() {
         below. A list row, a placeholder row, a list table and a plain table read them, so they change together.
       </p>
       <Code code={`applyDensity("compact"); // or useDensity() in React and Vue`} />
+    </>
+  );
+}
+
+export function LayoutEngine() {
+  return (
+    <>
+      <p className="lead">
+        Whether what lies on a card gets a surface of its own: With cards, the look without a setting, or Without cards.
+        One attribute switches every sub-card and every settings navigation in the app.
+      </p>
+      <Live>
+        <LayoutControl label="Layout" />
+        <Attr name="data-layout" />
+      </Live>
+      <H2>With cards</H2>
+      <p>
+        A sub-card is a filled group in the second surface, its title a badge in the notch on its top edge, and the
+        buttons and fields inside it step up one surface so they stand off its fill. A settings area lists its pages
+        as a column of tiles without group titles, and the person can put them in an order of their own: hold a tile
+        and drag it, or move it with Alt and the up or down arrow.
+      </p>
+      <Demo name="SubCardBasic" />
+      <Demo name="SettingsNavBasic" left />
+      <H2>Without cards</H2>
+      <p>
+        A sub-card lies on its card under a plain title, and the settings pages are a light list in titled groups that
+        keep the app's order. Nothing there can be dragged.
+      </p>
+      <Code code={`applyLayout("flat"); // or useLayout() in every framework`} />
     </>
   );
 }

@@ -84,4 +84,11 @@ export const ko: ComponentWords = {
     installer: "설치 프로그램",
     unreleased: "{version}, 공개되지 않은 빌드",
   },
+  settingsNav: { moved: "{page}, {count}개 중 {index}번째", resetOrder: "타일 순서 초기화" },
+  layout: {
+    label: "레이아웃",
+    cards: "카드 사용",
+    flat: "카드 없음",
+    hint: "카드는 설정 그룹마다 고유한 면을 주고 설정 페이지를 옮길 수 있는 타일로 바꿉니다.",
+  },
 };

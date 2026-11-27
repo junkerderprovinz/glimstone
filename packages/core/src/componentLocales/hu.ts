@@ -89,4 +89,11 @@ export const hu: ComponentWords = {
     installer: "Telepítő",
     unreleased: "{version}, nem kiadott verzió",
   },
+  settingsNav: { moved: "{page}, {index}. hely / {count}", resetOrder: "Csempék sorrendjének visszaállítása" },
+  layout: {
+    label: "Elrendezés",
+    cards: "Kártyákkal",
+    flat: "Kártyák nélkül",
+    hint: "A kártyák minden beállításcsoportnak saját felületet adnak, a beállítási oldalakból pedig áthelyezhető csempék lesznek.",
+  },
 };

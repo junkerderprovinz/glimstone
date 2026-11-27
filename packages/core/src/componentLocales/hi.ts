@@ -84,4 +84,11 @@ export const hi: ComponentWords = {
     installer: "इंस्टॉलर",
     unreleased: "{version}, प्रकाशित संस्करण नहीं",
   },
+  settingsNav: { moved: "{page}, {count} में से स्थान {index}", resetOrder: "टाइलों का क्रम रीसेट करें" },
+  layout: {
+    label: "लेआउट",
+    cards: "कार्ड के साथ",
+    flat: "कार्ड के बिना",
+    hint: "कार्ड सेटिंग के हर समूह को अपनी अलग सतह देते हैं और सेटिंग पेजों को खिसकाई जा सकने वाली टाइलें बना देते हैं।",
+  },
 };

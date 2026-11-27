@@ -95,4 +95,11 @@ export const sr: ComponentWords = {
     installer: "Инсталер",
     unreleased: "{version}, није објављена верзија",
   },
+  settingsNav: { moved: "{page}, место {index} од {count}", resetOrder: "Врати редослед плочица" },
+  layout: {
+    label: "Распоред",
+    cards: "Са картицама",
+    flat: "Без картица",
+    hint: "Картице свакој групи подешавања дају сопствену површину, а странице подешавања претварају у плочице које могу да се померају.",
+  },
 };

@@ -84,4 +84,11 @@ export const sv: ComponentWords = {
     installer: "Installationsprogram",
     unreleased: "{version}, inte en utgiven version",
   },
+  settingsNav: { moved: "{page}, plats {index} av {count}", resetOrder: "Återställ rutornas ordning" },
+  layout: {
+    label: "Layout",
+    cards: "Med kort",
+    flat: "Utan kort",
+    hint: "Kort ger varje grupp av inställningar en egen yta och gör inställningssidorna till rutor som kan flyttas.",
+  },
 };

@@ -261,12 +261,16 @@ export const CONTRACTS: Record<string, Contract> = {
     pattern: { name: "Link", url: `${APG}link/` },
     rows: [
       { id: "settings-current", when: "A page is showing", then: "Its row is a link with aria-current=\"page\", and no other row has it." },
-      { id: "settings-chosen", when: "A page is showing", then: "Its row wears the rail's chosen look, from the same rule." },
+      { id: "settings-chosen", when: "A page is showing without cards", then: "Its row wears the rail's chosen look, from the same rule." },
       { id: "settings-glyph", when: "A row rests", then: "Its glyph is muted, and it takes its colour under the pointer." },
-      { id: "settings-group", when: "Always", then: "Each group is a group named by its title, and the list is a navigation named by the label." },
+      { id: "settings-group", when: "The layout is without cards", then: "Each group is a group named by its title, and the list is a navigation named by the label." },
+      { id: "settings-tiles", when: "The layout is with cards", then: "The pages stand as one column of tiles with no group titles, in the order given, and the chosen tile wears a chosen tile's look." },
       { id: "settings-open", when: "A row is clicked", then: "onChange hears its page. A modified click is left to the browser, which opens the address beside the current page." },
       { id: "settings-top", when: "The list stands beside the page", then: "Its first group starts on the top line of its column and stays there while the page scrolls." },
-      { id: "settings-phone-list", when: "It is narrower than 36rem and no page is chosen", then: "Only the groups show, each a card whose rows end in a chevron." },
+      { id: "settings-drag", when: "A tile is held and dragged with cards", then: "onReorder hears the whole new order, the click that ends the drag opens nothing, and the tiles stand in the new order." },
+      { id: "settings-move-keys", keys: ["Alt+ArrowUp", "Alt+ArrowDown"], when: "A tile has the focus with cards", then: "It moves one place, keeps the focus, and a screen reader hears its new place." },
+      { id: "settings-fixed", when: "The layout is without cards, or there is no onReorder", then: "Neither a drag nor the keys move anything, and the groups keep the app's order." },
+      { id: "settings-phone-list", when: "It is narrower than 36rem and no page is chosen", then: "Only the pages show: without cards each group is a card whose rows end in a chevron, with cards the tiles stand across the width." },
       { id: "settings-phone-page", when: "It is narrower than 36rem and a page is chosen", then: "Only the page shows, under a back link with the label." },
       { id: "settings-back", keys: ["Enter"], when: "The back link is pressed", then: "onChange hears null and the list shows again." },
     ],
@@ -491,7 +495,7 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   Pill: {
     rows: [
-      { id: "pill-well", when: "It stands in a well", then: "It steps up one surface, and a state pill keeps its wash. In a sub-card it keeps the card's step." },
+      { id: "pill-well", when: "It stands in a well", then: "It steps up one surface, and a state pill keeps its wash. In a sub-card it steps up with cards and keeps the card's step without them." },
       { id: "pill-status", when: "It shows a state", then: "It takes the same wash, ink and 6px dot as a badge of that state." },
     ],
   },
@@ -620,10 +624,12 @@ export const CONTRACTS: Record<string, Contract> = {
   SubCard: {
     rows: [
       { id: "subcard-region", when: "Always", then: "A region named by its title alone." },
-      { id: "subcard-title", when: "It has a title", then: "The title is plain text at the 15px section size, weight 600, with no badge and no notch." },
-      { id: "subcard-end", when: "It has something at its end, such as a switch", then: "That stands at the end of the title's line, above the group's content." },
+      { id: "subcard-badge", when: "It has a title, with cards", then: "The title is a filled section badge, 18px tall, in the notch across the group's top edge." },
+      { id: "subcard-filled", when: "The layout is with cards", then: "It is filled in the second surface at the nested corner, so a quiet button inside it steps up one surface." },
+      { id: "subcard-title", when: "It has a title, without cards", then: "The title is plain text at the 15px section size, weight 600, with no badge and no notch." },
+      { id: "subcard-end", when: "It has something at its end, such as a switch", then: "That stands at the end of a line above the group's content: the title's line without cards, a line of its own under the notch with cards." },
       { id: "subcard-no-title", when: "It has no title", then: "It draws no heading." },
-      { id: "subcard-flat", when: "Always", then: "It has no ground, radius or shadow of its own, so a quiet button inside it keeps the card's step." },
+      { id: "subcard-flat", when: "The layout is without cards", then: "It has no ground, radius or shadow of its own, so a quiet button inside it keeps the card's step." },
     ],
   },
   Fortress: {

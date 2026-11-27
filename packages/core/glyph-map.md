@@ -237,4 +237,6 @@ Every segment of the Look selectors has a glyph of its own.
 | Row height selector, Compact | `IconRowCompact` |
 | Row height selector, Medium | `IconRowMedium` |
 | Row height selector, Comfortable | `IconRowComfortable` |
+| Layout selector, With cards | `IconLayoutCards` |
+| Layout selector, Without cards | `IconLayoutFlat` |
 | Accent row, the swatch that takes the system's colour | `IconAccentSystem` |

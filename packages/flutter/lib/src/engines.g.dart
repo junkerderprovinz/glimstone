@@ -508,6 +508,13 @@ enum GlimGlyphStyle { filled, line }
 
 const glimDefaultGlyphs = GlimGlyphStyle.filled;
 
+/// Whether what lies on a card is drawn as surfaces of its own, as `Layout`
+/// in the core: with cards a group is a filled inset under a badge, without
+/// them it lies on its card.
+enum GlimLayout { cards, flat }
+
+const glimDefaultLayout = GlimLayout.cards;
+
 /// The house type: the face this package ships, the fallbacks an app ships
 /// for the scripts it does not draw, three weights and a tracking per size.
 abstract final class GlimType {
@@ -521,6 +528,7 @@ abstract final class GlimType {
   /// The tracking of each size, in ems.
   static const trackingStatus = -0.012;
   static const trackingTitle = -0.01;
+  static const trackingSection = -0.008;
   static const trackingBody = -0.006;
   static const trackingSubline = -0.003;
   static const trackingMeta = 0.01;

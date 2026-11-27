@@ -84,4 +84,11 @@ export const et: ComponentWords = {
     installer: "Paigaldaja",
     unreleased: "{version}, avaldamata versioon",
   },
+  settingsNav: { moved: "{page}, koht {index} / {count}", resetOrder: "Lähtesta paanide järjekord" },
+  layout: {
+    label: "Paigutus",
+    cards: "Kaartidega",
+    flat: "Kaartideta",
+    hint: "Kaardid annavad igale seadete rühmale oma pinna ja muudavad seadete lehed paanideks, mida saab liigutada.",
+  },
 };

@@ -100,4 +100,11 @@ export const it: ComponentWords = {
     installer: "Programma di installazione",
     unreleased: "{version}, non è una versione pubblicata",
   },
+  settingsNav: { moved: "{page}, posizione {index} di {count}", resetOrder: "Ripristina l'ordine dei riquadri" },
+  layout: {
+    label: "Layout",
+    cards: "Con schede",
+    flat: "Senza schede",
+    hint: "Le schede danno a ogni gruppo di impostazioni una superficie propria e trasformano le pagine delle impostazioni in riquadri spostabili.",
+  },
 };

@@ -91,4 +91,11 @@ export const cs: ComponentWords = {
     installer: "Instalátor",
     unreleased: "{version}, nevydaná verze",
   },
+  settingsNav: { moved: "{page}, místo {index} z {count}", resetOrder: "Obnovit pořadí dlaždic" },
+  layout: {
+    label: "Rozvržení",
+    cards: "S kartami",
+    flat: "Bez karet",
+    hint: "Karty dávají každé skupině nastavení vlastní plochu a ze stránek nastavení dělají dlaždice, které lze přesouvat.",
+  },
 };

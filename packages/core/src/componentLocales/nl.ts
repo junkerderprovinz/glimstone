@@ -89,4 +89,11 @@ export const nl: ComponentWords = {
     installer: "Installatieprogramma",
     unreleased: "{version}, geen uitgebrachte versie",
   },
+  settingsNav: { moved: "{page}, plaats {index} van {count}", resetOrder: "Volgorde van tegels herstellen" },
+  layout: {
+    label: "Indeling",
+    cards: "Met kaarten",
+    flat: "Zonder kaarten",
+    hint: "Kaarten geven elke groep instellingen een eigen vlak en maken van de instellingspagina's tegels die je kunt verplaatsen.",
+  },
 };

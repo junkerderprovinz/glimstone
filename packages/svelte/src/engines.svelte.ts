@@ -2,12 +2,14 @@ import {
   applyAccent,
   applyDensity,
   applyGlyphs,
+  applyLayout,
   applyLight,
   applyMotion,
   applyRainbow,
   applyShape,
   DEFAULT_DENSITY,
   DEFAULT_GLYPHS,
+  DEFAULT_LAYOUT,
   DEFAULT_LIGHT,
   DEFAULT_MOTION,
   DEFAULT_SHAPE,
@@ -20,6 +22,7 @@ import {
   subscribeRainbow,
   type Density,
   type GlyphStyle,
+  type Layout,
   type LabelAxis,
   type LabelMode,
   type Light,
@@ -99,6 +102,11 @@ export function useLight(): Box<Light> {
 /** Whether the glyphs are drawn filled or as lines. */
 export function useGlyphs(): Box<GlyphStyle> {
   return follow(() => (document.documentElement.getAttribute("data-glyphs") as GlyphStyle | null) ?? DEFAULT_GLYPHS, watchRoot("data-glyphs"), applyGlyphs);
+}
+
+/** Whether what lies on a card is drawn with cards or without. */
+export function useLayout(): Box<Layout> {
+  return follow(() => (document.documentElement.getAttribute("data-layout") as Layout | null) ?? DEFAULT_LAYOUT, watchRoot("data-layout"), applyLayout);
 }
 
 /** The row density of lists and tables. */

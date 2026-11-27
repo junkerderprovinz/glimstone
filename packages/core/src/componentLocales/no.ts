@@ -89,4 +89,11 @@ export const no: ComponentWords = {
     installer: "Installasjonsprogram",
     unreleased: "{version}, ikke en utgitt versjon",
   },
+  settingsNav: { moved: "{page}, plass {index} av {count}", resetOrder: "Tilbakestill rekkefølgen på flisene" },
+  layout: {
+    label: "Oppsett",
+    cards: "Med kort",
+    flat: "Uten kort",
+    hint: "Kort gir hver gruppe innstillinger sin egen flate og gjør innstillingssidene til fliser som kan flyttes.",
+  },
 };

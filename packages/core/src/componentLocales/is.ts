@@ -84,4 +84,11 @@ export const is: ComponentWords = {
     installer: "Uppsetningarforrit",
     unreleased: "{version}, ekki útgefin útgáfa",
   },
+  settingsNav: { moved: "{page}, sæti {index} af {count}", resetOrder: "Endurstilla röð reita" },
+  layout: {
+    label: "Uppsetning",
+    cards: "Með spjöldum",
+    flat: "Án spjalda",
+    hint: "Spjöld gefa hverjum stillingahópi eigin flöt og breyta stillingasíðunum í reiti sem má færa.",
+  },
 };

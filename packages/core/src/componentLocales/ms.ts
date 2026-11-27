@@ -94,4 +94,11 @@ export const ms: ComponentWords = {
     installer: "Pemasang",
     unreleased: "{version}, bukan versi yang dikeluarkan",
   },
+  settingsNav: { moved: "{page}, kedudukan {index} daripada {count}", resetOrder: "Tetapkan semula susunan jubin" },
+  layout: {
+    label: "Susun atur",
+    cards: "Dengan kad",
+    flat: "Tanpa kad",
+    hint: "Kad memberi setiap kumpulan tetapan permukaannya sendiri dan menjadikan halaman tetapan jubin yang boleh dialihkan.",
+  },
 };

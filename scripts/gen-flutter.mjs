@@ -5,7 +5,7 @@
 //
 // Run from the repository root: node scripts/gen-flutter.mjs [--check]
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { DEFAULT_LIGHT, DEFAULT_MOTION, LIGHT_LEVELS, LIGHT_STORED, MOTION_LEVELS, MOTION_STORED } from "../packages/core/src/appearance.ts";
+import { DEFAULT_LAYOUT, DEFAULT_LIGHT, DEFAULT_MOTION, LAYOUTS, LIGHT_LEVELS, LIGHT_STORED, MOTION_LEVELS, MOTION_STORED } from "../packages/core/src/appearance.ts";
 import { DEFAULT_GLYPHS, GLYPH_STYLES, glyphArt } from "../packages/core/src/glyphStyle.ts";
 import { srgbOf } from "../packages/core/src/oklab.ts";
 
@@ -471,6 +471,13 @@ const glimDefaultMotion = GlimMotion.${DEFAULT_MOTION};
 enum GlimGlyphStyle { ${enumOf(GLYPH_STYLES)} }
 
 const glimDefaultGlyphs = GlimGlyphStyle.${DEFAULT_GLYPHS};
+
+/// Whether what lies on a card is drawn as surfaces of its own, as \`Layout\`
+/// in the core: with cards a group is a filled inset under a badge, without
+/// them it lies on its card.
+enum GlimLayout { ${enumOf(LAYOUTS)} }
+
+const glimDefaultLayout = GlimLayout.${DEFAULT_LAYOUT};
 
 /// The house type: the face this package ships, the fallbacks an app ships
 /// for the scripts it does not draw, three weights and a tracking per size.

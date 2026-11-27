@@ -4,6 +4,8 @@ import {
   DEFAULT_ACCENT,
   RAINBOW,
   DENSITIES,
+  LAYOUTS,
+  componentText,
   MOTION_LEVELS,
   SHAPES,
   LABEL_MODES,
@@ -13,6 +15,7 @@ import {
   subscribeSystemAccent,
   systemAccent,
   type Density,
+  type Layout,
   type LabelMode,
   type SelectorSize,
 } from "@glimstone/core";
@@ -92,6 +95,23 @@ export function MotionControl({ label, size }: Named) {
       value={motion}
       onChange={(motion) => setLook({ motion })}
       items={MOTION_LEVELS.map((m) => ({ id: m, label: cap(m), glyph: <Glyph name={`IconMotion${cap(m)}`} /> }))}
+    />
+  );
+}
+
+const LAYOUT_GLYPHS: Record<Layout, string> = { cards: "IconLayoutCards", flat: "IconLayoutFlat" };
+const LAYOUT_WORDS = componentText("en").layout;
+
+export function LayoutControl({ label, size }: Named) {
+  const { layout } = useLook();
+  return (
+    <Selector
+      label={label}
+      size={size}
+      activation="manual"
+      value={layout}
+      onChange={(layout) => setLook({ layout })}
+      items={LAYOUTS.map((l) => ({ id: l, label: LAYOUT_WORDS[l], glyph: <Glyph name={LAYOUT_GLYPHS[l]} /> }))}
     />
   );
 }

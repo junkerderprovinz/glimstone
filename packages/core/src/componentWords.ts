@@ -132,4 +132,12 @@ export interface ComponentWords {
     /** "{version}". */
     unreleased: string;
   };
+  settingsNav: {
+    /** Heard after a page is moved from the keyboard, with "{page}", "{index}" and "{count}". */
+    moved: string;
+    /** The button an app offers to put the pages back in its own order. */
+    resetOrder: string;
+  };
+  /** The look setting that draws what lies on a card as surfaces of its own or not. */
+  layout: { label: string; cards: string; flat: string; hint: string };
 }

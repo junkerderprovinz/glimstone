@@ -100,4 +100,11 @@ export const pt: ComponentWords = {
     installer: "Instalador",
     unreleased: "{version}, não é uma versão publicada",
   },
+  settingsNav: { moved: "{page}, posição {index} de {count}", resetOrder: "Repor a ordem dos mosaicos" },
+  layout: {
+    label: "Disposição",
+    cards: "Com cartões",
+    flat: "Sem cartões",
+    hint: "Os cartões dão a cada grupo de definições uma superfície própria e tornam as páginas de definições em mosaicos que se podem mover.",
+  },
 };

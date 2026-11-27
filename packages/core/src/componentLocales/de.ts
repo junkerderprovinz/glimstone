@@ -84,4 +84,11 @@ export const de: ComponentWords = {
     installer: "Installer",
     unreleased: "{version}, kein veröffentlichter Stand",
   },
+  settingsNav: { moved: "{page}, Platz {index} von {count}", resetOrder: "Reihenfolge der Kacheln zurücksetzen" },
+  layout: {
+    label: "Layout",
+    cards: "Mit Karten",
+    flat: "Ohne Karten",
+    hint: "Karten geben jeder Gruppe von Einstellungen eine eigene Fläche und machen die Einstellungsseiten zu Kacheln, die sich verschieben lassen.",
+  },
 };

@@ -89,4 +89,11 @@ export const eu: ComponentWords = {
     installer: "Instalatzailea",
     unreleased: "{version}, argitaratu gabeko bertsioa",
   },
+  settingsNav: { moved: "{page}, {index}. tokia {count}(e)tik", resetOrder: "Berrezarri lauzen ordena" },
+  layout: {
+    label: "Diseinua",
+    cards: "Txartelekin",
+    flat: "Txartelik gabe",
+    hint: "Txartelek ezarpen talde bakoitzari bere azalera ematen diote, eta ezarpen orriak mugi daitezkeen lauza bihurtzen dituzte.",
+  },
 };

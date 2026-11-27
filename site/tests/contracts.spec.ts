@@ -2323,18 +2323,61 @@ test.describe("SidebarRow", () => {
 });
 
 test.describe("SettingsNav", () => {
+  const FLAT = { layout: "flat" };
   const nav = (page: Page) => stage(page, "SettingsNavBasic").getByRole("navigation", { name: "Settings" });
   const row = (page: Page, name: string) => nav(page).getByRole("link", { name, exact: true });
   const phone = (page: Page) => stage(page, "SettingsNavPhone");
+  const texts = (links: Locator) => links.evaluateAll((els) => els.map((e) => e.textContent!.trim()));
+  const names = (page: Page) => texts(nav(page).getByRole("link"));
+  const DEFAULT_ORDER = ["General", "Look", "Notifications", "Sync", "Safety net", "Targets", "Security", "Apps", "Info"];
 
-  test("[settings-current] the showing page is the current page, and no other", async ({ page }) => {
-    await open(page, "/components/settings-nav");
-    await expect(row(page, "General")).toHaveAttribute("aria-current", "page");
-    await expect(nav(page).locator('[aria-current="page"]')).toHaveCount(1);
-  });
+  for (const look of [undefined, FLAT]) {
+    const named = look ? "without cards" : "with cards";
+    test(`[settings-current] the showing page is the current page, and no other, ${named}`, async ({ page }) => {
+      await open(page, "/components/settings-nav", look);
+      await expect(row(page, "General")).toHaveAttribute("aria-current", "page");
+      await expect(nav(page).locator('[aria-current="page"]')).toHaveCount(1);
+    });
+
+    test(`[settings-glyph] a resting glyph is muted and takes its colour under the pointer, ${named}`, async ({ page }) => {
+      await open(page, "/components/settings-nav", look);
+      const glyph = row(page, "Look").locator("svg").first();
+      const muted = await row(page, "Look").evaluate((el) => {
+        const probe = document.createElement("span");
+        probe.style.color = "var(--stone-text-muted)";
+        el.append(probe);
+        const colour = getComputedStyle(probe).color;
+        probe.remove();
+        return colour;
+      });
+      expect(await glyph.evaluate((g) => getComputedStyle(g).color)).toBe(muted);
+      await row(page, "Look").hover();
+      await expect.poll(() => glyph.evaluate((g) => getComputedStyle(g).color)).not.toBe(muted);
+    });
+
+    test(`[settings-open] a click opens the page, and the row keeps its address, ${named}`, async ({ page }) => {
+      await open(page, "/components/settings-nav", look);
+      await expect(row(page, "Targets")).toHaveAttribute("href", "#/settings/targets");
+      await row(page, "Targets").click();
+      await expect(row(page, "Targets")).toHaveAttribute("aria-current", "page");
+      await expect(row(page, "General")).not.toHaveAttribute("aria-current", /.*/);
+      await expect(page).toHaveURL(/#\/components\/settings-nav/);
+    });
+
+    test(`[settings-top] the first page starts on the column's top line and the list is sticky, ${named}`, async ({ page }) => {
+      await open(page, "/components/settings-nav", look);
+      const tops = await stage(page, "SettingsNavBasic").locator('[data-glim="SettingsNav"]').evaluate((root) => ({
+        root: root.getBoundingClientRect().top,
+        first: root.querySelector(".glim-settings-nav > *")!.getBoundingClientRect().top,
+        position: getComputedStyle(root.querySelector(".glim-settings-nav")!).position,
+      }));
+      expect(Math.abs(tops.first - tops.root)).toBeLessThanOrEqual(1);
+      expect(tops.position).toBe("sticky");
+    });
+  }
 
   test("[settings-chosen] the chosen page looks like the chosen rail row", async ({ page }) => {
-    await open(page, "/components/settings-nav");
+    await open(page, "/components/settings-nav", FLAT);
     const [chosen, rail] = await row(page, "General").evaluate((el) => {
       const probe = document.createElement("a");
       probe.className = "glim-nav-row glim-active";
@@ -2350,54 +2393,111 @@ test.describe("SettingsNav", () => {
     expect(chosen).toEqual(rail);
   });
 
-  test("[settings-glyph] a resting glyph is muted and takes its colour under the pointer", async ({ page }) => {
-    await open(page, "/components/settings-nav");
-    const glyph = row(page, "Look").locator("svg").first();
-    const muted = await row(page, "Look").evaluate((el) => {
-      const probe = document.createElement("span");
-      probe.style.color = "var(--stone-text-muted)";
-      el.append(probe);
-      const colour = getComputedStyle(probe).color;
-      probe.remove();
-      return colour;
-    });
-    expect(await glyph.evaluate((g) => getComputedStyle(g).color)).toBe(muted);
-    await row(page, "Look").hover();
-    await expect.poll(() => glyph.evaluate((g) => getComputedStyle(g).color)).not.toBe(muted);
-  });
-
   test("[settings-group] each group is named by its title inside the named list", async ({ page }) => {
-    await open(page, "/components/settings-nav");
+    await open(page, "/components/settings-nav", FLAT);
     const sync = nav(page).getByRole("group", { name: "Sync" });
     await expect(sync.getByRole("link")).toHaveText(["Sync", "Safety net", "Targets"]);
   });
 
-  test("[settings-open] a click opens the page, and the row keeps its address", async ({ page }) => {
+  test("[settings-tiles] with cards the pages are one column of tiles, and the chosen one wears a chosen tile's look", async ({ page }) => {
     await open(page, "/components/settings-nav");
-    await expect(row(page, "Targets")).toHaveAttribute("href", "#/settings/targets");
-    await row(page, "Targets").click();
-    await expect(row(page, "Targets")).toHaveAttribute("aria-current", "page");
-    await expect(row(page, "General")).not.toHaveAttribute("aria-current", /.*/);
-    await expect(page).toHaveURL(/#\/components\/settings-nav/);
+    await expect(nav(page).getByRole("group")).toHaveCount(0);
+    await expect(nav(page).locator(".glim-settings-group-title")).toHaveCount(0);
+    expect(await names(page)).toEqual(DEFAULT_ORDER);
+    const look = await row(page, "General").evaluate((el) => {
+      const probe = document.createElement("a");
+      probe.className = "glim-sel-tile glim-active";
+      el.parentElement!.append(probe);
+      const of = (e: Element) => {
+        const s = getComputedStyle(e);
+        return [s.backgroundColor, s.backgroundImage, s.color, s.fontWeight];
+      };
+      const seen = { tile: of(el), probe: of(probe), rest: getComputedStyle(el.nextElementSibling!).backgroundColor };
+      probe.remove();
+      return seen;
+    });
+    expect(look.tile).toEqual(look.probe);
+    expect(look.rest).not.toBe("rgba(0, 0, 0, 0)");
+    const gaps = await nav(page).evaluate((n) => {
+      const [a, b] = [...n.children].map((c) => c.getBoundingClientRect());
+      return b!.top - a!.bottom;
+    });
+    expect(gaps).toBe(4);
   });
 
-  test("[settings-top] the first group starts on the column's top line and the list is sticky", async ({ page }) => {
+  test("[settings-drag] with cards a dragged tile lands where it is dropped and opens nothing", async ({ page }) => {
     await open(page, "/components/settings-nav");
-    const tops = await stage(page, "SettingsNavBasic").locator('[data-glim="SettingsNav"]').evaluate((root) => ({
-      root: root.getBoundingClientRect().top,
-      title: root.querySelector(".glim-settings-group-title")!.getBoundingClientRect().top,
-      position: getComputedStyle(root.querySelector(".glim-settings-nav")!).position,
-    }));
-    expect(Math.abs(tops.title - tops.root)).toBeLessThanOrEqual(1);
-    expect(tops.position).toBe("sticky");
+    await centre(nav(page));
+    const from = (await row(page, "Targets").boundingBox())!;
+    const to = (await row(page, "General").boundingBox())!;
+    await page.mouse.move(from.x + 40, from.y + from.height / 2);
+    await page.mouse.down();
+    for (let i = 1; i <= 10; i++) await page.mouse.move(from.x + 40, from.y + from.height / 2 + ((to.y - from.y - 8) * i) / 10);
+    await expect(nav(page)).toHaveClass(/glim-drag-armed/);
+    await page.mouse.up();
+    await expect.poll(() => names(page)).toEqual(["Targets", ...DEFAULT_ORDER.filter((n) => n !== "Targets")]);
+    await expect(row(page, "General")).toHaveAttribute("aria-current", "page");
+    await expect(nav(page)).not.toHaveClass(/glim-drag-armed/);
+    await stage(page, "SettingsNavBasic").getByRole("button", { name: "Reset tile order" }).click();
+    await expect.poll(() => names(page)).toEqual(DEFAULT_ORDER);
+  });
+
+  test("[settings-move-keys] with cards Alt and an arrow move the focused tile one place", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    await row(page, "Look").focus();
+    await page.keyboard.press("Alt+ArrowUp");
+    await expect.poll(() => names(page)).toEqual(["Look", "General", ...DEFAULT_ORDER.slice(2)]);
+    await expect(row(page, "Look")).toBeFocused();
+    await expect(page.locator('[data-glim-announce="polite"]', { hasText: "Look, place 1 of 9" })).toHaveCount(1);
+    await page.keyboard.press("Alt+ArrowUp");
+    expect(await names(page)).toEqual(["Look", "General", ...DEFAULT_ORDER.slice(2)]);
+    await page.keyboard.press("Alt+ArrowDown");
+    await page.keyboard.press("Alt+ArrowDown");
+    await expect.poll(() => names(page)).toEqual(["General", "Notifications", "Look", ...DEFAULT_ORDER.slice(3)]);
+    await expect(row(page, "Look")).toBeFocused();
+    await expect(row(page, "Look")).toHaveAttribute("aria-keyshortcuts", "Alt+ArrowUp Alt+ArrowDown");
+  });
+
+  test("[settings-fixed] without cards neither a drag nor the keys move a page", async ({ page }) => {
+    await open(page, "/components/settings-nav", FLAT);
+    await centre(nav(page));
+    await row(page, "Look").focus();
+    await page.keyboard.press("Alt+ArrowUp");
+    const from = (await row(page, "Targets").boundingBox())!;
+    await page.mouse.move(from.x + 40, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(from.x + 40, from.y - 120, { steps: 8 });
+    await expect(nav(page)).not.toHaveClass(/glim-drag-armed/);
+    await page.mouse.up();
+    expect(await names(page)).toEqual(DEFAULT_ORDER);
+    await expect(row(page, "Look")).not.toHaveAttribute("aria-keyshortcuts", /.*/);
+  });
+
+  test("[settings-fixed] with cards but no onReorder the tiles keep their order", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    const tiles = phone(page).getByRole("navigation", { name: "Settings" });
+    await tiles.getByRole("link", { name: "Look", exact: true }).focus();
+    await page.keyboard.press("Alt+ArrowUp");
+    expect(await texts(tiles.getByRole("link"))).toEqual(DEFAULT_ORDER);
+    await expect(tiles).not.toHaveClass(/glim-settings-tiles--reorder/);
   });
 
   test("[settings-phone-list] narrow and with no page chosen, the groups stand as cards of rows with chevrons", async ({ page }) => {
-    await open(page, "/components/settings-nav");
+    await open(page, "/components/settings-nav", FLAT);
     await expect(phone(page).locator(".glim-settings-page")).toBeHidden();
     const groups = phone(page).locator(".glim-settings-group");
     await expect(groups).toHaveCount(4);
     expect(await groups.first().evaluate((g) => getComputedStyle(g).boxShadow)).not.toBe("none");
+    for (const chevron of await phone(page).locator(".glim-settings-chevron").all()) await expect(chevron).toBeVisible();
+  });
+
+  test("[settings-phone-list] narrow and with cards, the tiles stand across the width with chevrons", async ({ page }) => {
+    await open(page, "/components/settings-nav");
+    await expect(phone(page).locator(".glim-settings-page")).toBeHidden();
+    await expect(phone(page).locator(".glim-settings-group")).toHaveCount(0);
+    const [list, tile] = await phone(page).locator(".glim-settings-nav").evaluate((n) => [n.getBoundingClientRect(), n.firstElementChild!.getBoundingClientRect()].map((r) => ({ w: r.width, h: r.height })));
+    expect(Math.abs(tile!.w - list!.w)).toBeLessThanOrEqual(1);
+    expect(tile!.h).toBe(48);
     for (const chevron of await phone(page).locator(".glim-settings-chevron").all()) await expect(chevron).toBeVisible();
   });
 
@@ -2436,6 +2536,22 @@ test.describe("EmptyState", () => {
 });
 
 test.describe("SubCard", () => {
+  const FLAT = { layout: "flat" };
+  const retention = (page: Page) => stage(page, "SubCardBasic").getByRole("region", { name: "Retention", exact: true });
+  // What a token resolves to where the element stands.
+  const token = (el: Locator, property: string, value: string) =>
+    el.evaluate(
+      (e, [p, v]) => {
+        const probe = document.createElement("span");
+        probe.style.setProperty(p!, v!);
+        e.append(probe);
+        const got = getComputedStyle(probe).getPropertyValue(p!);
+        probe.remove();
+        return got;
+      },
+      [property, value],
+    );
+
   test("[subcard-no-title] no title, no heading", async ({ page }) => {
     await open(page, "/components/sub-card");
     const plain = stage(page, "SubCardBasic").locator(".glim-subcard:not(:has(h3))");
@@ -2449,9 +2565,38 @@ test.describe("SubCard", () => {
     await expect(stage(page, "SubCardBasic").getByRole("region", { name: "Commands", exact: true })).toHaveCount(1);
   });
 
-  test("[subcard-title] the title is plain text at the section size", async ({ page }) => {
+  test("[subcard-badge] with cards the title is a filled badge in the notch", async ({ page }) => {
     await open(page, "/components/sub-card");
-    const sub = stage(page, "SubCardBasic").getByRole("region", { name: "Retention", exact: true });
+    const sub = retention(page);
+    const heading = sub.getByRole("heading", { name: "Retention" });
+    const look = await heading.evaluate((h) => {
+      const s = getComputedStyle(h);
+      return { size: s.fontSize, ground: s.backgroundColor, ink: s.color };
+    });
+    expect(look.size).toBe("12px");
+    expect(look.ground).toBe(await token(sub, "background-color", "var(--accent)"));
+    expect(look.ink).toBe(await token(sub, "color", "var(--accent-contrast)"));
+    const [box, title] = [await sub.boundingBox(), await heading.boundingBox()];
+    expect(Math.abs(title!.y + title!.height / 2 - box!.y)).toBeLessThan(1.5);
+    expect(title!.height).toBeGreaterThanOrEqual(18);
+  });
+
+  test("[subcard-filled] with cards the group is filled and a quiet button in it steps up", async ({ page }) => {
+    await open(page, "/components/sub-card");
+    const sub = stage(page, "SubCardBasic").locator(".glim-subcard").first();
+    const look = await sub.evaluate((e) => {
+      const s = getComputedStyle(e);
+      return { ground: s.backgroundColor, radius: s.borderTopLeftRadius };
+    });
+    expect(look.ground).toBe(await token(sub, "background-color", "var(--stone-surface2)"));
+    expect(look.radius).toBe(await token(sub, "border-top-left-radius", "var(--radius-nested)"));
+    const button = stage(page, "SubCardBasic").locator(".glim-subcard .glim-btn--subtle").first();
+    expect(await button.evaluate((b) => getComputedStyle(b).backgroundColor)).toBe(await token(sub, "background-color", "var(--stone-surface3)"));
+  });
+
+  test("[subcard-title] without cards the title is plain text at the section size", async ({ page }) => {
+    await open(page, "/components/sub-card", FLAT);
+    const sub = retention(page);
     await expect(sub.locator(".glim-badge")).toHaveCount(0);
     const look = await sub.getByRole("heading", { name: "Retention" }).evaluate((h) => {
       const s = getComputedStyle(h);
@@ -2460,9 +2605,9 @@ test.describe("SubCard", () => {
     expect(look).toEqual({ size: "15px", weight: "600", ground: "rgba(0, 0, 0, 0)" });
   });
 
-  test("[subcard-end] the end of the heading's row holds the switch", async ({ page }) => {
-    await open(page, "/components/sub-card");
-    const sub = stage(page, "SubCardBasic").getByRole("region", { name: "Retention", exact: true });
+  test("[subcard-end] without cards the end of the title's line holds the switch", async ({ page }) => {
+    await open(page, "/components/sub-card", FLAT);
+    const sub = retention(page);
     const [box, title, end, content] = [
       await sub.boundingBox(),
       await sub.getByRole("heading", { name: "Retention" }).boundingBox(),
@@ -2474,8 +2619,22 @@ test.describe("SubCard", () => {
     expect(end!.y + end!.height).toBeLessThanOrEqual(content!.y);
   });
 
-  test("[subcard-flat] the group lies on the card, and a quiet button in it keeps the card's step", async ({ page }) => {
+  test("[subcard-end] with cards the switch ends a line of its own under the notch", async ({ page }) => {
     await open(page, "/components/sub-card");
+    const sub = retention(page);
+    const [box, title, end, content] = [
+      await sub.boundingBox(),
+      await sub.getByRole("heading", { name: "Retention" }).boundingBox(),
+      await sub.getByRole("switch", { name: "Prune" }).boundingBox(),
+      await sub.locator(".glim-num-field").boundingBox(),
+    ];
+    expect(Math.abs(box!.x + box!.width - 16 - (end!.x + end!.width))).toBeLessThan(1.5);
+    expect(end!.y).toBeGreaterThanOrEqual(title!.y + title!.height);
+    expect(end!.y + end!.height).toBeLessThanOrEqual(content!.y);
+  });
+
+  test("[subcard-flat] without cards the group lies on the card, and a quiet button in it keeps the card's step", async ({ page }) => {
+    await open(page, "/components/sub-card", FLAT);
     const sub = stage(page, "SubCardBasic").locator(".glim-subcard").first();
     const look = await sub.evaluate((e) => {
       const s = getComputedStyle(e);
@@ -2505,17 +2664,19 @@ test.describe("Pill", () => {
     expect(pill.size).toBe("6px");
   });
 
-  test("[pill-well] it steps up in a well, and a state keeps its wash", async ({ page }) => {
-    await open(page, "/components/pill");
-    const ground = (place: string, cls: string) => stage(page, "PillWell").locator(`${place} .${cls}`).first().evaluate((e) => getComputedStyle(e).backgroundColor);
-    const plain = await ground("[data-plain]", "glim-pill");
-    const well = await ground("[data-well]", "glim-pill");
-    const sub = await ground(".glim-subcard", "glim-pill");
-    expect(well).not.toBe(plain);
-    expect(sub).toBe(plain);
-    const washed = await ground("[data-well]", "glim-pill--ok");
-    expect(washed).not.toBe(well);
-  });
+  for (const layout of ["cards", "flat"]) {
+    test(`[pill-well] it steps up in a well, and a state keeps its wash, ${layout === "cards" ? "with" : "without"} cards`, async ({ page }) => {
+      await open(page, "/components/pill", { layout });
+      const ground = (place: string, cls: string) => stage(page, "PillWell").locator(`${place} .${cls}`).first().evaluate((e) => getComputedStyle(e).backgroundColor);
+      const plain = await ground("[data-plain]", "glim-pill");
+      const well = await ground("[data-well]", "glim-pill");
+      const sub = await ground(".glim-subcard", "glim-pill");
+      expect(well).not.toBe(plain);
+      expect(sub).toBe(layout === "cards" ? well : plain);
+      const washed = await ground("[data-well]", "glim-pill--ok");
+      expect(washed).not.toBe(well);
+    });
+  }
 });
 
 test.describe("Card", () => {
