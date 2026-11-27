@@ -112,12 +112,6 @@ function showBeside(popover: HTMLElement, anchor: HTMLElement, name: string): ()
 }
 
 /**
- * Shows a sheet modal. Escape and a press on the scrim call `onClose`, which
- * the caller answers by closing it, and focus goes back to the control that
- * asked. Tab wraps inside it, where a modal <dialog> alone lets it out to the
- * browser. Returns the cleanup.
- */
-/**
  * Lets a closing surface leave on its own exit animation. A framework takes
  * the element away at once, so the returned cleanup, run as it goes, puts an
  * inert copy back where it stood, marks it `data-leaving` for the stylesheet
@@ -172,6 +166,12 @@ export function leavingRef(): (el: unknown) => void {
   };
 }
 
+/**
+ * Shows a sheet modal. Escape and a press on the scrim call `onClose`, which
+ * the caller answers by closing it, and focus goes back to the control that
+ * asked. Tab wraps inside it, where a modal <dialog> alone lets it out to the
+ * browser. Returns the cleanup.
+ */
 export function openSheet(dialog: HTMLDialogElement, onClose: () => void): () => void {
   const asker = focusedAsker();
   dialog.showModal();
