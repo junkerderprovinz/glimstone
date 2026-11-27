@@ -1,12 +1,17 @@
 <script lang="ts">
-  import { Card, FieldRow, FieldRowGroup, Selector, TextField, Toggle } from "@glimstone/svelte";
+  import { Card, FieldRow, FieldRowGroup, Selector, SettingsNav, TextField, Toggle } from "@glimstone/svelte";
   import { oledRefusal } from "@glimstone/core";
   import { glyph } from "../../svelte/glyph";
 
-  const PAGES = [
-    { id: "general", label: "General", glyph: glyph("IconTabGeneral") },
-    { id: "look", label: "Look", glyph: glyph("IconTabLook") },
-    { id: "notifications", label: "Notifications", glyph: glyph("IconNotifications") },
+  const GROUPS = [
+    {
+      title: "App",
+      items: [
+        { id: "general", label: "General", glyph: glyph("IconTabGeneral") },
+        { id: "look", label: "Look", glyph: glyph("IconTabLook") },
+      ],
+    },
+    { title: "Alerts", items: [{ id: "notifications", label: "Notifications", glyph: glyph("IconNotifications") }] },
   ];
 
   const THEMES = [
@@ -21,7 +26,7 @@
   ];
 
   // Every change takes effect as it is made, so the page has no Save button.
-  let page = $state("general");
+  let page = $state<string | null>("general");
   let name = $state("Atlas");
   let autostart = $state(true);
   let updates = $state(true);
@@ -32,9 +37,8 @@
   let weekly = $state(false);
 </script>
 
-<div style="display: flex; flex-wrap: wrap; gap: 24px; width: 100%; min-height: 360px">
-  <Selector label="Settings pages" orientation="vertical" items={PAGES} bind:value={page} />
-  <div style="flex: 1 1 20rem; min-width: 0; display: grid; align-content: start; gap: 40px; padding-top: 12px">
+<SettingsNav label="Settings" groups={GROUPS} value={page} onChange={(id) => (page = id)} style="width: 100%; min-height: 360px">
+  <div style="display: grid; align-content: start; gap: 40px; padding-top: 12px">
     {#if page === "general"}
       <Card title="General">
         <FieldRowGroup>
@@ -80,4 +84,4 @@
       </Card>
     {/if}
   </div>
-</div>
+</SettingsNav>

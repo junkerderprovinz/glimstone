@@ -54,6 +54,7 @@ export { default as ProgressBar, type ProgressBarProps } from "./ProgressBar.sve
 export { default as ReadmeButton, type ReadmeBrand, type ReadmeButtonProps, type ReadmePart } from "./ReadmeButton.svelte";
 export { default as RowMark, type RowMarkProps } from "./RowMark.svelte";
 export { default as Selector, selectorTabId, type SelectMode, type SelectorActivation, type SelectorItem, type SelectorOrientation, type SelectorProps, type SelectorSize, type SelectorVariant } from "./Selector.svelte";
+export { default as SettingsNav, type SettingsNavGroup, type SettingsNavItem, type SettingsNavProps } from "./SettingsNav.svelte";
 export { default as Sheet, type SheetProps } from "./Sheet.svelte";
 export { default as SidebarRow, type SidebarCount, type SidebarRowProps } from "./SidebarRow.svelte";
 export { default as SignInCard, type ResetAnswer, type SignInAnswer, type SignInCardProps, type SignInCardService, type SignInLabelKeys, type SignInText } from "./SignInCard.svelte";

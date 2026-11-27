@@ -1,18 +1,17 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ACCENTS, type LabelMode } from "@glimstone/core";
-import { Button, Card, FieldRow, FieldRowGroup, ListRow, Meter, ProgressBar, Selector, ToastCard, Toggle } from "@glimstone/react";
+import { Button, Card, FieldRow, FieldRowGroup, ListRow, Meter, ProgressBar, Selector, SettingsNav, ToastCard, Toggle } from "@glimstone/react";
 import { Glyph } from "../glyph";
 import type { Stop } from "./relay";
 import { CORNERS, PACES, SPEECHES, scopeOf, type Corner, type Pace, type Speech, type WindowLook } from "./story";
 
 const still = () => {};
 
-const PAGES = [
-  { id: "general", name: "General", glyph: "IconTabGeneral" },
-  { id: "look", name: "Look", glyph: "IconTabLook" },
-  { id: "storage", name: "Storage", glyph: "IconTabStorage" },
-  { id: "security", name: "Security", glyph: "IconTabSecurity" },
-  { id: "info", name: "Info", glyph: "IconInfo" },
+const page = (id: string, label: string, glyph: string) => ({ id, label, glyph: <Glyph name={glyph} /> });
+const GROUPS = [
+  { title: "App", items: [page("general", "General", "IconTabGeneral"), page("look", "Look", "IconTabLook")] },
+  { title: "Backups", items: [page("storage", "Storage", "IconTabStorage"), page("security", "Security", "IconTabSecurity")] },
+  { title: "About", items: [page("info", "Info", "IconInfo")] },
 ];
 
 const RUNS = [
@@ -80,91 +79,98 @@ export function StageWindow({ look, taken, onPick, toast, replay, onRun, aim, pr
         <span className="la-window-where">Look</span>
       </div>
       <div className="la-window-body" ref={body}>
-        <div className="la-window-rail la-take accent-scope" style={scopeOf(taken.rail)} data-la-stop="rail">
-          <Selector label="Settings pages" orientation="vertical" labels={LABELS[look.speech]} items={asItems(PAGES)} value="look" onChange={still} />
-        </div>
-        <div className="la-window-main">
-          <div className="la-take accent-scope" style={scopeOf(look)}>
-            <Card title="Look">
-              <FieldRowGroup>
-                <FieldRow label="Accent">
-                  <div className="la-swatches" role="radiogroup" aria-label="Accent" data-la-src="accent">
-                    {ACCENTS.map((a, i) => (
-                      <button
-                        key={a.hex}
-                        type="button"
-                        role="radio"
-                        aria-checked={a.hex === look.accent}
-                        aria-label={a.name}
-                        title={a.name}
-                        data-swatch={i}
-                        className="la-swatch"
-                        style={{ "--la-swatch": a.hex } as CSSProperties}
-                        onClick={() => onPick({ accent: a.hex })}
-                      />
-                    ))}
+        <SettingsNav
+          className="la-window-settings la-take accent-scope"
+          style={scopeOf(taken.rail)}
+          data-la-stop="rail"
+          label="Settings"
+          groups={GROUPS}
+          value="look"
+          onChange={still}
+        >
+          <div className="la-window-main">
+            <div className="la-take accent-scope" style={scopeOf(look)}>
+              <Card title="Look">
+                <FieldRowGroup>
+                  <FieldRow label="Accent">
+                    <div className="la-swatches" role="radiogroup" aria-label="Accent" data-la-src="accent">
+                      {ACCENTS.map((a, i) => (
+                        <button
+                          key={a.hex}
+                          type="button"
+                          role="radio"
+                          aria-checked={a.hex === look.accent}
+                          aria-label={a.name}
+                          title={a.name}
+                          data-swatch={i}
+                          className="la-swatch"
+                          style={{ "--la-swatch": a.hex } as CSSProperties}
+                          onClick={() => onPick({ accent: a.hex })}
+                        />
+                      ))}
+                    </div>
+                  </FieldRow>
+                  <FieldRow label="Corners">
+                    <div className="la-src" data-la-src="corner">
+                      <Selector<"one", Corner> inline label="Corners" labels={LABELS[look.speech]} items={asItems(CORNERS)} value={look.corner} onChange={(corner) => onPick({ corner })} />
+                    </div>
+                  </FieldRow>
+                  <FieldRow label="Motion">
+                    <div className="la-src" data-la-src="pace">
+                      <Selector<"one", Pace> inline label="Motion" labels={LABELS[look.speech]} items={asItems(PACES)} value={look.pace} onChange={(pace) => onPick({ pace })} />
+                    </div>
+                  </FieldRow>
+                  <FieldRow label="Labels">
+                    <div className="la-src" data-la-src="speech">
+                      <Selector<"one", Speech> inline label="Labels" labels={LABELS[look.speech]} items={asItems(SPEECHES)} value={look.speech} onChange={(speech) => onPick({ speech })} />
+                    </div>
+                  </FieldRow>
+                </FieldRowGroup>
+              </Card>
+            </div>
+            <div className="la-take accent-scope" style={scopeOf(taken.backups)} data-la-stop="backups">
+              <Card title="Backups">
+                <div className="la-window-stack">
+                  <Toggle checked={nightly} onChange={setNightly} label="Every night at 02:00" />
+                  <div className={`la-window-wide la-meters${replay ? " is-replay" : ""}`} data-la-stop="meters" key={replay}>
+                    <Meter value={0.42} label="disk1" valueText="2.3 TB free of 4 TB" />
+                    <ProgressBar value={0.64} label="Copying to the archive" valueText="2.6 GB of 4 GB" />
                   </div>
-                </FieldRow>
-                <FieldRow label="Corners">
-                  <div className="la-src" data-la-src="corner">
-                    <Selector<"one", Corner> inline label="Corners" labels={LABELS[look.speech]} items={asItems(CORNERS)} value={look.corner} onChange={(corner) => onPick({ corner })} />
+                  <div className="la-window-actions">
+                    <div className="la-src" data-la-stop="restore">
+                      <Spoken speech={taken.restore.speech} label="Restore" glyph="IconRestore" />
+                    </div>
+                    <div className="la-src" data-la-stop="run">
+                      <Spoken speech={taken.run.speech} label="Run now" glyph="IconPlay" tone="accent" onClick={onRun} />
+                    </div>
                   </div>
-                </FieldRow>
-                <FieldRow label="Motion">
-                  <div className="la-src" data-la-src="pace">
-                    <Selector<"one", Pace> inline label="Motion" labels={LABELS[look.speech]} items={asItems(PACES)} value={look.pace} onChange={(pace) => onPick({ pace })} />
-                  </div>
-                </FieldRow>
-                <FieldRow label="Labels">
-                  <div className="la-src" data-la-src="speech">
-                    <Selector<"one", Speech> inline label="Labels" labels={LABELS[look.speech]} items={asItems(SPEECHES)} value={look.speech} onChange={(speech) => onPick({ speech })} />
-                  </div>
-                </FieldRow>
-              </FieldRowGroup>
-            </Card>
-          </div>
-          <div className="la-take accent-scope" style={scopeOf(taken.backups)} data-la-stop="backups">
-            <Card title="Backups">
-              <div className="la-window-stack">
-                <Toggle checked={nightly} onChange={setNightly} label="Every night at 02:00" />
-                <div className={`la-window-wide la-meters${replay ? " is-replay" : ""}`} data-la-stop="meters" key={replay}>
-                  <Meter value={0.42} label="disk1" valueText="2.3 TB free of 4 TB" />
-                  <ProgressBar value={0.64} label="Copying to the archive" valueText="2.6 GB of 4 GB" />
                 </div>
-                <div className="la-window-actions">
-                  <div className="la-src" data-la-stop="restore">
-                    <Spoken speech={taken.restore.speech} label="Restore" glyph="IconRestore" />
-                  </div>
-                  <div className="la-src" data-la-stop="run">
-                    <Spoken speech={taken.run.speech} label="Run now" glyph="IconPlay" tone="accent" onClick={onRun} />
-                  </div>
+              </Card>
+            </div>
+            <div className="la-window-runs la-window-wide la-take accent-scope" style={scopeOf(taken.runs)} data-la-stop="runs">
+              <Card title="Last runs">
+                <div className="la-window-rows">
+                  {RUNS.map((r) => (
+                    <ListRow
+                      key={r.name}
+                      name={r.name}
+                      meta={r.meta}
+                      tile={<Glyph name={r.glyph} />}
+                      status={r.skipped ? { tone: "warn", label: "Skipped" } : undefined}
+                      value={
+                        <>
+                          {r.size}
+                          {"\u202f"}
+                          <small>{r.unit}</small>
+                        </>
+                      }
+                    />
+                  ))}
                 </div>
-              </div>
-            </Card>
+              </Card>
+            </div>
           </div>
-          <div className="la-window-runs la-window-wide la-take accent-scope" style={scopeOf(taken.runs)} data-la-stop="runs">
-            <Card title="Last runs">
-              <div className="la-window-rows">
-                {RUNS.map((r) => (
-                  <ListRow
-                    key={r.name}
-                    name={r.name}
-                    meta={r.meta}
-                    tile={<Glyph name={r.glyph} />}
-                    status={r.skipped ? { tone: "warn", label: "Skipped" } : undefined}
-                    value={
-                      <>
-                        {r.size}
-                        {"\u202f"}
-                        <small>{r.unit}</small>
-                      </>
-                    }
-                  />
-                ))}
-              </div>
-            </Card>
-          </div>
-        </div>
+        </SettingsNav>
         <span className="la-window-toast la-toast-spot" data-la-stop="toast" aria-hidden="true" />
         {toast > 0 && (
           <div className="la-window-toast" key={toast}>

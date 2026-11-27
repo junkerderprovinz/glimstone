@@ -26,6 +26,7 @@ const COMPONENTS = {
   Selector: "react/Selector.tsx",
   NumberField: "react/NumberField.tsx",
   SidebarRow: "react/SidebarRow.tsx",
+  SettingsNav: "react/SettingsNav.tsx",
   EmptyState: "react/EmptyState.tsx",
   SubCard: "react/SubCard.tsx",
   Window: "react/Window.tsx",

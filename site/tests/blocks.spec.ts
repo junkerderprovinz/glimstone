@@ -7,7 +7,7 @@ const block = (page: Page, name: string) => page.locator(`[data-demo="${name}"][
 
 const PARTS: Record<string, string[]> = {
   SignInPage: ["SignInCard"],
-  SettingsPage: ["Selector", "Card", "FieldRow", "Toggle"],
+  SettingsPage: ["SettingsNav", "Selector", "Card", "FieldRow", "Toggle"],
   ListPage: ["ListRow", "TextField"],
   InfoPage: ["InfoTile", "InfoVersionCard", "InfoComponentsCard", "InfoHelpCard", "InfoAboutCard"],
   UploadArea: ["Card", "ListRow"],
@@ -74,9 +74,9 @@ test("[skeleton-match] the list page's skeleton ends its value bar where the fig
   expect(Math.abs(waiting - shown)).toBeLessThanOrEqual(1);
 });
 
-test("the settings page switches its cards with the tiles", async ({ page }) => {
+test("the settings page switches its cards with its list of pages", async ({ page }) => {
   const settings = block(page, "SettingsPage");
-  await settings.getByRole("tab", { name: "Notifications" }).or(settings.getByRole("radio", { name: "Notifications" })).click();
+  await settings.getByRole("navigation", { name: "Settings" }).getByRole("button", { name: "Notifications" }).click();
   await expect(settings.getByText("A summary every week")).toBeVisible();
 });
 

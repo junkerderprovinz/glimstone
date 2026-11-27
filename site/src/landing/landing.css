@@ -282,15 +282,15 @@ html:has(.la) {
 .la-window-where::before { content: "/"; margin-inline-end: 0.625rem; opacity: 0.5; }
 .la-window-body {
   position: relative;
-  display: grid;
-  grid-template-columns: 10.5rem minmax(0, 1fr);
-  gap: 1.75rem;
   padding: 2rem 1.75rem 2.25rem;
 }
+.la-window-settings { gap: 1.75rem; }
+.la-window .glim-settings-nav { width: 10.5rem; }
+/* The window is a picture of a settings page, never the phone's list. */
+.la-window .glim-settings-back { display: none; }
 .la-window-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .la-window-stack, .la-meters { display: grid; gap: 1.375rem; }
 .la-window-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
-.la-window-rail { align-self: start; }
 .la-window .glim-sel--inline { width: auto !important; contain: none; }
 /* The gliding thumb copies the accent when it moves, so here it reads the
    walking accent directly or it would lag one colour behind. */
@@ -302,8 +302,8 @@ html:has(.la) {
   .la-window-runs { display: none; }
 }
 @container (max-width: 44rem) {
-  .la-window-body { grid-template-columns: minmax(0, 1fr); padding: 1.25rem 1rem 1.5rem; }
-  .la-window-rail { display: none; }
+  .la-window-body { padding: 1.25rem 1rem 1.5rem; }
+  .la-window .glim-settings-nav { display: none; }
 }
 @container (max-width: 30rem) {
   .la-window-wide { display: none; }
