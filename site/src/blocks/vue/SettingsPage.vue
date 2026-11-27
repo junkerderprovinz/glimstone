@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Card, FieldRow, FieldRowGroup, Selector, TextField, Toggle } from "@glimstone/vue";
+import { Card, FieldRow, FieldRowGroup, Selector, SettingsNav, TextField, Toggle } from "@glimstone/vue";
 import { oledRefusal } from "@glimstone/core";
 import { glyph } from "../../vue/glyph";
 
-const PAGES = [
-  { id: "general", label: "General", glyph: glyph("IconTabGeneral") },
-  { id: "look", label: "Look", glyph: glyph("IconTabLook") },
-  { id: "notifications", label: "Notifications", glyph: glyph("IconNotifications") },
+const GROUPS = [
+  {
+    title: "App",
+    items: [
+      { id: "general", label: "General", glyph: glyph("IconTabGeneral") },
+      { id: "look", label: "Look", glyph: glyph("IconTabLook") },
+    ],
+  },
+  { title: "Alerts", items: [{ id: "notifications", label: "Notifications", glyph: glyph("IconNotifications") }] },
 ];
 
 const THEMES = [
@@ -22,7 +27,7 @@ const CHANNELS = [
 ];
 
 // Every change takes effect as it is made, so the page has no Save button.
-const page = ref("general");
+const page = ref<string | null>("general");
 const name = ref("Atlas");
 const autostart = ref(true);
 const updates = ref(true);
@@ -34,9 +39,8 @@ const weekly = ref(false);
 </script>
 
 <template>
-  <div style="display: flex; flex-wrap: wrap; gap: 24px; width: 100%; min-height: 360px">
-    <Selector v-model="page" label="Settings pages" orientation="vertical" :items="PAGES" />
-    <div style="flex: 1 1 20rem; min-width: 0; display: grid; align-content: start; gap: 40px; padding-top: 12px">
+  <SettingsNav v-model="page" label="Settings" :groups="GROUPS" style="width: 100%; min-height: 360px">
+    <div style="display: grid; align-content: start; gap: 40px; padding-top: 12px">
       <template v-if="page === 'general'">
         <Card title="General">
           <FieldRowGroup>
@@ -80,5 +84,5 @@ const weekly = ref(false);
         </FieldRowGroup>
       </Card>
     </div>
-  </div>
+  </SettingsNav>
 </template>

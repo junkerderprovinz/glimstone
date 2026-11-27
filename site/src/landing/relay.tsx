@@ -20,7 +20,7 @@ const ROUTES: Record<Field, Exclude<Stop, "page">[]> = {
 // sent it.
 type Side = "top" | "bottom" | "right" | "left";
 const LANDING: Record<Exclude<Stop, "page" | "head">, { at: string; from: Side }> = {
-  rail: { at: '[aria-selected="true"]', from: "left" },
+  rail: { at: '.glim-settings-nav [aria-current="page"]', from: "left" },
   backups: { at: ".glim-toggle-track", from: "top" },
   runs: { at: ".glim-panel-heading .glim-badge", from: "right" },
   meters: { at: ".glim-progress", from: "right" },

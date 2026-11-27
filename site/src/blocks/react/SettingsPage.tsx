@@ -1,12 +1,17 @@
 import { useState } from "react";
-import { Card, FieldRow, FieldRowGroup, Selector, TextField, Toggle } from "@glimstone/react";
+import { Card, FieldRow, FieldRowGroup, Selector, SettingsNav, TextField, Toggle } from "@glimstone/react";
 import { oledRefusal } from "@glimstone/core";
 import { Glyph } from "../../glyph";
 
-const PAGES = [
-  { id: "general", label: "General", glyph: <Glyph name="IconTabGeneral" /> },
-  { id: "look", label: "Look", glyph: <Glyph name="IconTabLook" /> },
-  { id: "notifications", label: "Notifications", glyph: <Glyph name="IconNotifications" /> },
+const GROUPS = [
+  {
+    title: "App",
+    items: [
+      { id: "general", label: "General", glyph: <Glyph name="IconTabGeneral" /> },
+      { id: "look", label: "Look", glyph: <Glyph name="IconTabLook" /> },
+    ],
+  },
+  { title: "Alerts", items: [{ id: "notifications", label: "Notifications", glyph: <Glyph name="IconNotifications" /> }] },
 ];
 
 const THEMES = [
@@ -22,7 +27,7 @@ const CHANNELS = [
 
 // Every change takes effect as it is made, so the page has no Save button.
 export default function SettingsPage() {
-  const [page, setPage] = useState("general");
+  const [page, setPage] = useState<string | null>("general");
   const [name, setName] = useState("Atlas");
   const [autostart, setAutostart] = useState(true);
   const [updates, setUpdates] = useState(true);
@@ -32,9 +37,8 @@ export default function SettingsPage() {
   const [failures, setFailures] = useState(true);
   const [weekly, setWeekly] = useState(false);
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 24, width: "100%", minHeight: 360 }}>
-      <Selector label="Settings pages" orientation="vertical" items={PAGES} value={page} onChange={setPage} />
-      <div style={{ flex: "1 1 20rem", minWidth: 0, display: "grid", alignContent: "start", gap: 40, paddingTop: 12 }}>
+    <SettingsNav label="Settings" groups={GROUPS} value={page} onChange={setPage} style={{ width: "100%", minHeight: 360 }}>
+      <div style={{ display: "grid", alignContent: "start", gap: 40, paddingTop: 12 }}>
         {page === "general" && (
           <>
             <Card title="General">
@@ -84,6 +88,6 @@ export default function SettingsPage() {
           </Card>
         )}
       </div>
-    </div>
+    </SettingsNav>
   );
 }

@@ -124,7 +124,7 @@ export function TabsPage() {
       <ul>
         <li>With <code>activation</code> left automatic the strip is a tablist, and the arrows choose as they move.</li>
         <li>Each segment is a tab with a panel of its own, which <code>selectorTabId()</code> names.</li>
-        <li>A settings area with many pages turns the strip on its side, as the vertical tiles.</li>
+        <li>A settings area with many pages lists them beside the page instead, in the <a href="#/components/settings-nav">SettingsNav</a>.</li>
       </ul>
       <p>
         Everything else is on the <a href="#/components/selector">Selector</a> page: its two stylings, its keys and its

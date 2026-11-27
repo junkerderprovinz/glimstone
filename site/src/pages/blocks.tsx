@@ -62,7 +62,7 @@ export const BLOCK_FRAMEWORKS: BlockFramework[] = [
 
 export const BLOCKS = [
   { name: "SignInPage", title: "Sign-in page", lead: "The first screen of an app with a password: the card, the passkey and the way back in." },
-  { name: "SettingsPage", title: "Settings page", lead: "Tiles down the side, cards beside them, and every change saved as it is made." },
+  { name: "SettingsPage", title: "Settings page", lead: "The pages in a list down the side, cards beside them, and every change saved as it is made." },
   { name: "ListPage", title: "List page", lead: "A filter, a list that loads, and an empty state for each way of having nothing to show." },
   { name: "InfoPage", title: "Info tile", lead: "The last tile in Settings: every version, the ways to get help, and who made the app." },
   { name: "UploadArea", title: "Upload area", lead: "A place to drop files or choose them, with each upload's progress under it." },

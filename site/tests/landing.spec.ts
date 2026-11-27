@@ -35,14 +35,14 @@ test("with motion on, the colour word takes the pick once the light has carried 
   await expect(word(page)).toHaveText("teal", { timeout: 4000 });
 });
 
-// What each segment, tile and button of the window shows: its words, its glyph.
+// What each segment and button of the window shows: its words, its glyph.
 const strips = (page: Page) =>
   stageWindow(page).evaluate((win) => {
     const visible = (el: Element | null | undefined) => !!el && el.getBoundingClientRect().width > 4;
     return [
-      ...[...win.querySelectorAll(".glim-sel-seg, .glim-sel-tile")].map((s) => ({
+      ...[...win.querySelectorAll(".glim-sel-seg")].map((s) => ({
         name: s.getAttribute("aria-label") ?? s.textContent?.trim() ?? "",
-        words: visible(s.querySelector(".glim-sel-label, .glim-sel-tile-label, .glim-label-reactive")),
+        words: visible(s.querySelector(".glim-sel-label, .glim-label-reactive")),
         glyph: visible(s.querySelector("svg")),
       })),
       ...[...win.querySelectorAll(".la-window-actions .glim-btn")].map((b) => ({
@@ -73,8 +73,8 @@ async function followsTheWindow(page: Page) {
     await expect
       .poll(async () => (await strips(page)).filter((p) => p.words !== words || p.glyph !== glyph).map((p) => p.name), { message: option })
       .toEqual([]);
-    // Five pages in the list, three selectors of three and two buttons.
-    expect((await strips(page)).length, option).toBe(16);
+    // Three selectors of three and two buttons. The page list keeps its words in every setting.
+    expect((await strips(page)).length, option).toBe(11);
   }
 }
 

@@ -1,12 +1,17 @@
 import { createSignal, Match, Switch } from "solid-js";
-import { Card, FieldRow, FieldRowGroup, Selector, TextField, Toggle } from "@glimstone/solid";
+import { Card, FieldRow, FieldRowGroup, Selector, SettingsNav, TextField, Toggle } from "@glimstone/solid";
 import { oledRefusal } from "@glimstone/core";
 import { glyph } from "../../solid/glyph";
 
-const PAGES = [
-  { id: "general", label: "General", glyph: () => glyph("IconTabGeneral") },
-  { id: "look", label: "Look", glyph: () => glyph("IconTabLook") },
-  { id: "notifications", label: "Notifications", glyph: () => glyph("IconNotifications") },
+const GROUPS = [
+  {
+    title: "App",
+    items: [
+      { id: "general", label: "General", glyph: () => glyph("IconTabGeneral") },
+      { id: "look", label: "Look", glyph: () => glyph("IconTabLook") },
+    ],
+  },
+  { title: "Alerts", items: [{ id: "notifications", label: "Notifications", glyph: () => glyph("IconNotifications") }] },
 ];
 
 const THEMES = [
@@ -22,7 +27,7 @@ const CHANNELS = [
 
 // Every change takes effect as it is made, so the page has no Save button.
 export default function SettingsPage() {
-  const [page, setPage] = createSignal("general");
+  const [page, setPage] = createSignal<string | null>("general");
   const [name, setName] = createSignal("Atlas");
   const [autostart, setAutostart] = createSignal(true);
   const [updates, setUpdates] = createSignal(true);
@@ -32,9 +37,8 @@ export default function SettingsPage() {
   const [failures, setFailures] = createSignal(true);
   const [weekly, setWeekly] = createSignal(false);
   return (
-    <div style={{ display: "flex", "flex-wrap": "wrap", gap: "24px", width: "100%", "min-height": "360px" }}>
-      <Selector label="Settings pages" orientation="vertical" items={PAGES} value={page()} onChange={setPage} />
-      <div style={{ flex: "1 1 20rem", "min-width": 0, display: "grid", "align-content": "start", gap: "40px", "padding-top": "12px" }}>
+    <SettingsNav label="Settings" groups={GROUPS} value={page()} onChange={setPage} style={{ width: "100%", "min-height": "360px" }}>
+      <div style={{ display: "grid", "align-content": "start", gap: "40px", "padding-top": "12px" }}>
         <Switch>
           <Match when={page() === "general"}>
             <Card title="General">
@@ -89,6 +93,6 @@ export default function SettingsPage() {
           </Match>
         </Switch>
       </div>
-    </div>
+    </SettingsNav>
   );
 }
