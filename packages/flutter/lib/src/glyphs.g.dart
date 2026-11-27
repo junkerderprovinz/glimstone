@@ -200,6 +200,18 @@ abstract final class GlimGlyphs {
   static const rowMedium = GlimGlyphData('IconRowMedium', '0 0 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M0 2A1 1 0 0 1 1 1H13A1 1 0 0 1 13 3H1A1 1 0 0 1 0 2ZM0 7A1 1 0 0 1 1 6H13A1 1 0 0 1 13 8H1A1 1 0 0 1 0 7ZM0 12A1 1 0 0 1 1 11H13A1 1 0 0 1 13 13H1A1 1 0 0 1 0 12Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M21 9H3" /><path d="M21 15H3" /></g>''');
   /// Comfortable rows
   static const rowComfortable = GlimGlyphData('IconRowComfortable', '0 0 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M0 3A1.2 1.2 0 0 1 1.2 1.8H12.8A1.2 1.2 0 0 1 12.8 4.2H1.2A1.2 1.2 0 0 1 0 3ZM0 11A1.2 1.2 0 0 1 1.2 9.8H12.8A1.2 1.2 0 0 1 12.8 12.2H1.2A1.2 1.2 0 0 1 0 11Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 12h18" /></g>''');
+  /// Light off, the plain shadows
+  static const lightOff = GlimGlyphData('IconLightOff', '0 0 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M3.857 0.745A7 7 0 0 1 13.255 10.143L11.731 8.619A5 5 0 0 0 5.381 2.269ZM10.143 13.255A7 7 0 0 1 0.745 3.857L2.269 5.381A5 5 0 0 0 8.619 11.731ZM1.907 0.493L13.507 12.093A1 1 0 0 1 12.093 13.507L0.493 1.907A1 1 0 0 1 1.907 0.493Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5" /><path d="m2 2 20 20" /><path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></g>''');
+  /// Light on the top edge of every raised surface
+  static const lightEdge = GlimGlyphData('IconLightEdge', '0.212 -1.387 13.576 13.576', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M3.2 7A3.8 3.8 0 1 0 10.8 7A3.8 3.8 0 1 0 3.2 7ZM0.239 5.188A7 7 0 0 1 13.761 5.188A0.85 0.85 0 0 1 12.119 5.628A5.3 5.3 0 0 0 1.881 5.628A0.85 0.85 0 0 1 0.239 5.188Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21h1" /><path d="M21 14v1" /><path d="M21 19a2 2 0 0 1-2 2" /><path d="M21 9v1" /><path d="M3 14v1" /><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2" /><path d="M3 9v1" /><path d="M5 21a2 2 0 0 1-2-2" /><path d="M9 21h1" /></g>''');
+  /// Glow, light on the accent fills as well
+  static const lightGlow = GlimGlyphData('IconLightGlow', '0 0 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M3.2 7A3.8 3.8 0 1 0 10.8 7A3.8 3.8 0 1 0 3.2 7ZM0 7A7 7 0 1 0 14 7A7 7 0 1 0 0 7ZM1.7 7A5.3 5.3 0 1 0 12.3 7A5.3 5.3 0 1 0 1.7 7Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /></g>''');
+  /// The stone, the hidden light level above glow
+  static const lightStone = GlimGlyphData('IconLightStone', '0 0.3 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M3.6 1.2H10.4L14 5.2H0ZM0 6.7H14L7 13.4Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 3 8 9l4 13 4-13-2.5-6" /><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" /><path d="M2 9h20" /></g>''');
+  /// Glyphs drawn filled
+  static const glyphsFilled = GlimGlyphData('IconGlyphsFilled', '0.3 0.3 13.4 13.4', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M7 0.3L10.948 4.371A5.5 5.5 0 1 1 3.052 4.371Z" />''');
+  /// Glyphs drawn as lines
+  static const glyphsLine = GlimGlyphData('IconGlyphsLine', '0.3 0.3 13.4 13.4', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M7 0.3L10.948 4.371A5.5 5.5 0 1 1 3.052 4.371ZM7 2.455L9.871 5.415A4 4 0 1 1 4.129 5.415Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" /></g>''');
   /// The accent takes the system's colour
   static const accentSystem = GlimGlyphData('IconAccentSystem', '0.5 0.5 13 13', r'''<path fill="currentColor" d="M0.793 11.793L6.893 5.693A1 1 0 0 1 8.307 7.107L2.207 13.207A1 1 0 0 1 0.793 11.793ZM10.5 0.5Q11 3 13.5 3.5Q11 4 10.5 6.5Q10 4 7.5 3.5Q10 3 10.5 0.5ZM3.75 2.25Q4.1 3.65 5.5 4Q4.1 4.35 3.75 5.75Q3.4 4.35 2 4Q3.4 3.65 3.75 2.25ZM11 9Q11.35 10.4 12.75 10.75Q11.35 11.1 11 12.5Q10.65 11.1 9.25 10.75Q10.65 10.4 11 9Z"></path>''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /><path d="m14 7 3 3" /><path d="M5 6v4" /><path d="M19 14v4" /><path d="M10 2v2" /><path d="M7 8H3" /><path d="M21 16h-4" /><path d="M11 3H9" /></g>''');
   /// Settings, open a setting
@@ -496,6 +508,12 @@ abstract final class GlimGlyphs {
     'IconRowCompact': rowCompact,
     'IconRowMedium': rowMedium,
     'IconRowComfortable': rowComfortable,
+    'IconLightOff': lightOff,
+    'IconLightEdge': lightEdge,
+    'IconLightGlow': lightGlow,
+    'IconLightStone': lightStone,
+    'IconGlyphsFilled': glyphsFilled,
+    'IconGlyphsLine': glyphsLine,
     'IconAccentSystem': accentSystem,
     'IconGear': gear,
     'IconDashboard': dashboard,

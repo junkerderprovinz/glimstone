@@ -48,6 +48,13 @@ test('a brand mark keeps its filled drawing in both styles', () => {
   for (const brand of ['IconGithub', 'IconDiscord', 'IconBitcoin']) assert.ok(!lines.some((l) => l.name === brand), brand);
 });
 
+test('the glyph style tiles tell filled from line in both styles', () => {
+  assert.ok(!lines.some((l) => l.name === 'IconGlyphsFilled'));
+  assert.ok(lines.some((l) => l.name === 'IconGlyphsLine'));
+  const outline = glyphs.find((g) => g.name === 'IconGlyphsLine')!;
+  assert.equal(outline.svg.match(/M/g)?.length, 2, 'the line tile draws an outline even when filled');
+});
+
 test('the package ships the line set and Lucide\'s licence beside it', () => {
   assert.ok(pkg.files.includes('glyphs-line.json'));
   assert.ok(pkg.files.includes('LICENSE-lucide.txt'));

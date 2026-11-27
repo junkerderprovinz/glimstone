@@ -16,6 +16,8 @@ const icons = join(dirname(createRequire(import.meta.url).resolve("lucide-static
 const glyphs = JSON.parse(readFileSync(join(root, "packages/core/glyphs.json"), "utf8"));
 
 // The GlimStone glyph, without its Icon prefix, and the Lucide icon that means the same.
+// GlyphsFilled has none: the Filled tile of the glyph style selector has to stay
+// solid under the line style, or the two tiles would look alike there.
 const LINE = {
   Eye: "eye", EyeOff: "eye-off", Refresh: "rotate-ccw", Retry: "refresh-cw", Upload: "upload", Import: "import", Download: "download",
   Export: "file-output", Search: "search", Play: "play", Pause: "pause", Stop: "square", Power: "power", Sleep: "moon-star",
@@ -32,6 +34,7 @@ const LINE = {
   CornerRound: "circle", CornerSoft: "square-round-corner", CornerSquare: "square", CornerLeaf: "leaf", MotionOff: "circle-off",
   MotionSubtle: "wind", MotionWild: "tornado", MotionStorm: "cloud-lightning", LabelText: "type", LabelTextGlyph: "text-cursor-input",
   LabelGlyph: "image", LabelReactive: "mouse-pointer-click", RowCompact: "rows-4", RowMedium: "rows-3", RowComfortable: "rows-2",
+  LightOff: "lightbulb-off", LightEdge: "square-dashed-top-solid", LightGlow: "sparkle", LightStone: "gem", GlyphsLine: "droplet",
   AccentSystem: "wand-sparkles", Gear: "settings", Dashboard: "layout-dashboard", Folder: "folder", FolderOpen: "folder-open",
   FolderAdd: "folder-plus", Archive: "archive", FileVideo: "file-video-camera", FileAudio: "file-music", FileImage: "file-image",
   FileSubtitles: "captions", FileText: "file-text", File: "file", Fleet: "boxes", Collector: "inbox", Accounts: "users", Network: "network",

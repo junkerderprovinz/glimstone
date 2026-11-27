@@ -262,7 +262,7 @@ A file manager tells a file's kind by its glyph before its name is read, so thes
 | `IconDiagnostics` | Diagnostics | Streamline `programming/bug.svg` |
 | `IconKeyboard` | Keyboard shortcuts | Streamline `computer-devices/keyboard.svg` |
 
-### Look settings, the segments of the Design, Corners, Motion, Labels and Row height selectors, and the system accent swatch
+### Look settings, the segments of the Design, Corners, Motion, Light, Glyphs, Labels and Row height selectors, and the system accent swatch
 
 | Name | Means | Source |
 | --- | --- | --- |
@@ -275,6 +275,12 @@ A file manager tells a file's kind by its glyph before its name is read, so thes
 | `IconMotionSubtle` | Gentle motion | Drawn for GlimStone |
 | `IconMotionWild` | Wild motion | Drawn for GlimStone |
 | `IconMotionStorm` | The storm, the hidden level above wild | Drawn for GlimStone |
+| `IconLightOff` | Light off, the plain shadows | Drawn for GlimStone |
+| `IconLightEdge` | Light on the top edge of every raised surface | Drawn for GlimStone |
+| `IconLightGlow` | Glow, light on the accent fills as well | Drawn for GlimStone |
+| `IconLightStone` | The stone, the hidden light level above glow | Drawn for GlimStone |
+| `IconGlyphsFilled` | Glyphs drawn filled | Drawn for GlimStone |
+| `IconGlyphsLine` | Glyphs drawn as lines | Drawn for GlimStone |
 | `IconLabelText` | Label mode, the words alone | Drawn for GlimStone |
 | `IconLabelTextGlyph` | Label mode, glyph and words | Drawn for GlimStone |
 | `IconLabelGlyph` | Label mode, the glyph alone | Drawn for GlimStone |
@@ -284,7 +290,7 @@ A file manager tells a file's kind by its glyph before its name is read, so thes
 | `IconRowComfortable` | Comfortable rows | Drawn for GlimStone |
 | `IconAccentSystem` | The accent takes the system's colour | Drawn for GlimStone |
 
-The Design selector's Dark and Light segments wear `IconMoon` and `IconSun` from the actions above, and System wears `IconThemeSystem`, a ring with one half filled. Each corner glyph is a frame drawn with the corners it names, so the four read as one family whatever corners the selector around them has. The motion glyphs are one line that swings further at each level, just as a level is the same animation with bigger numbers. `IconCornerLeaf` and `IconMotionStorm` belong to the hidden shape and the hidden level and stand only where the selector offers those. The four label glyphs draw a choice with a disc for the glyph and bars for the words: three bars for Text, a small disc before two bars for Text and glyph, a large disc alone for Glyph, and for Reactive a disc with a pointer arrow at its corner, since that mode opens the words under the pointer. The row glyphs are bars across the full width at three spacings, four close ones for Compact, three for Medium and two far apart for Comfortable. Only the gap between the bars sets the three apart. `IconAccentSystem` stands on the swatch before the accent presets that takes the colour from the device: a wand with a large spark at its tip and two small ones beside it.
+The Design selector's Dark and Light segments wear `IconMoon` and `IconSun` from the actions above, and System wears `IconThemeSystem`, a ring with one half filled. Each corner glyph is a frame drawn with the corners it names, so the four read as one family whatever corners the selector around them has. The motion glyphs are one line that swings further at each level, just as a level is the same animation with bigger numbers. The light glyphs keep one disc as the stone and let the light grow around it: `IconLightOff` is an empty ring with the slash of taking something away, `IconLightEdge` the disc with an arc over its top, and `IconLightGlow` the disc inside a full ring. `IconLightStone`, for the hidden level, is a cut gem. `IconGlyphsFilled` is a solid drop and `IconGlyphsLine` the same drop as an outline, and the filled drop has no line drawing, so the two segments look different under either style. `IconCornerLeaf`, `IconMotionStorm` and `IconLightStone` belong to the hidden shape, the hidden level and the hidden light and stand only where the selector offers those. The four label glyphs draw a choice with a disc for the glyph and bars for the words: three bars for Text, a small disc before two bars for Text and glyph, a large disc alone for Glyph, and for Reactive a disc with a pointer arrow at its corner, since that mode opens the words under the pointer. The row glyphs are bars across the full width at three spacings, four close ones for Compact, three for Medium and two far apart for Comfortable. Only the gap between the bars sets the three apart. `IconAccentSystem` stands on the swatch before the accent presets that takes the colour from the device: a wand with a large spark at its tip and two small ones beside it.
 
 **`IconGrip` is two columns of three dots**, the common handle for a row that drags.
 

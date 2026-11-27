@@ -223,6 +223,12 @@ Every segment of the Look selectors has a glyph of its own.
 | Motion selector, Subtle | `IconMotionSubtle` |
 | Motion selector, Wild | `IconMotionWild` |
 | Motion selector, the hidden storm | `IconMotionStorm` |
+| Light selector, Off | `IconLightOff` |
+| Light selector, Edge | `IconLightEdge` |
+| Light selector, Glow | `IconLightGlow` |
+| Light selector, the hidden stone | `IconLightStone` |
+| Glyphs selector, Filled | `IconGlyphsFilled` |
+| Glyphs selector, Line | `IconGlyphsLine` |
 | Labels selector, Text | `IconLabelText` |
 | Labels selector, Text and glyph | `IconLabelTextGlyph` |
 | Labels selector, Glyph | `IconLabelGlyph` |
