@@ -38,6 +38,10 @@ GlimWard: the 2016 fantasy series *Glimwarden* already uses exactly this word, i
 
 A sub-card was a filled group in `--stone-surface2` at a nested radius, with its own 18px badge in a notch on its top edge. Inside it a neutral button, a quiet button, a chip and a resting tile each stepped up to surface3 and hovered one more, a field took deeper steps, and a pill and a page button had rules of their own, so every component that could stand in one carried a second set of steps. Two levels of surface on one card read as nesting even without a shadow. The group lost its fill, radius and badge, and its title became plain text at a new 15px section size.
 
+## Rule 1 and the settings navigation: the layout setting
+
+The flat sub-card and the light list of the settings navigation came in together, and beside the filled groups and the tile column they replaced, neither look won outright. A page of flat groups was calmer but harder to scan, and the tile column had been the one place where the order of the settings pages could be the person's own. Both stayed, as the two values of a look setting, and the filled look became the default again. Reordering was kept to the tiles, since a list under group titles has an order the titles depend on.
+
 ## Rule 3: what is chosen is tinted
 
 A chosen nav row, tile and segment were filled with the accent, and an idle tab's glyph showed the accent at rest outside reactive mode. A settings page then carried a yellow rail row, a yellow tab, a yellow tile and a yellow segment in every card, and its one main action was the fifth yellow thing on the screen. Two ways out were drawn side by side: a short accent stroke before the chosen row, and a light tint of the accent with the words in its ink. The stroke is a vertical mark (rule 5) and loses its shape under the square corner setting, so the tint was taken. The glow the light engine had given the chosen segment came off with the fill, since a tint does not shed light.
