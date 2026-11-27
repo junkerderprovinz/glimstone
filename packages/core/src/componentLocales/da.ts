@@ -84,4 +84,11 @@ export const da: ComponentWords = {
     installer: "Installationsprogram",
     unreleased: "{version}, ikke en udgivet version",
   },
+  settingsNav: { moved: "{page}, plads {index} af {count}", resetOrder: "Nulstil rækkefølgen af fliser" },
+  layout: {
+    label: "Layout",
+    cards: "Med kort",
+    flat: "Uden kort",
+    hint: "Kort giver hver gruppe af indstillinger sin egen flade og gør indstillingssiderne til fliser, der kan flyttes.",
+  },
 };

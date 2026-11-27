@@ -100,4 +100,11 @@ export const ro: ComponentWords = {
     installer: "Program de instalare",
     unreleased: "{version}, nu este o versiune publicată",
   },
+  settingsNav: { moved: "{page}, locul {index} din {count}", resetOrder: "Resetează ordinea plăcilor" },
+  layout: {
+    label: "Aspect",
+    cards: "Cu carduri",
+    flat: "Fără carduri",
+    hint: "Cardurile dau fiecărui grup de setări o suprafață proprie și transformă paginile de setări în plăci care pot fi mutate.",
+  },
 };

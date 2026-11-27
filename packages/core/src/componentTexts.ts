@@ -29,6 +29,7 @@ import type { FloatingPanelText } from "./floatingPanel.ts";
 import type { SignaturePadText } from "./signaturePad.ts";
 import type { PasswordFieldText } from "./passwordField.ts";
 import type { TimePickerText } from "./timePicker.ts";
+import { settingsNavText, type SettingsNavText } from "./settingsNav.ts";
 import { componentsCardText, versionCardText, type ComponentsCardText, type VersionCardText } from "./versionCards.ts";
 import { en } from "./componentLocales/en.ts";
 import { de } from "./componentLocales/de.ts";
@@ -99,6 +100,9 @@ export interface ComponentText {
   timePicker: TimePickerText;
   versionCard: VersionCardText;
   componentsCard: ComponentsCardText;
+  settingsNav: SettingsNavText;
+  /** The words of the layout setting, for an app's Look page. */
+  layout: ComponentWords["layout"];
 }
 
 /** The words for a language tag such as `pt-BR`: its own, its base language's, or English. */
@@ -127,5 +131,7 @@ export function componentText(lang: string): ComponentText {
     timePicker: w.timePicker,
     versionCard: versionCardText(w.versionCard, code),
     componentsCard: componentsCardText(w.componentsCard),
+    settingsNav: settingsNavText(w.settingsNav, code),
+    layout: w.layout,
   };
 }

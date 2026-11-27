@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 
 import 'engines.g.dart';
 
-/// The light, glyph and motion engines the user picked, as a
+/// The light, glyph, layout and motion engines the user picked, as a
 /// [ThemeExtension] beside [GlimTheme]. The web keeps them on the root as
-/// `data-light`, `data-glyphs` and `data-motion`.
+/// `data-light`, `data-glyphs`, `data-layout` and `data-motion`.
 @immutable
 class GlimEngines extends ThemeExtension<GlimEngines> {
-  const GlimEngines({this.light = glimDefaultLight, this.glyphs = glimDefaultGlyphs, this.motion = glimDefaultMotion});
+  const GlimEngines({this.light = glimDefaultLight, this.glyphs = glimDefaultGlyphs, this.layout = glimDefaultLayout, this.motion = glimDefaultMotion});
 
   final GlimLight light;
   final GlimGlyphStyle glyphs;
+  final GlimLayout layout;
   final GlimMotion motion;
 
   static GlimEngines of(BuildContext context) => Theme.of(context).extension<GlimEngines>() ?? const GlimEngines();
@@ -28,8 +29,8 @@ class GlimEngines extends ThemeExtension<GlimEngines> {
   }
 
   @override
-  GlimEngines copyWith({GlimLight? light, GlimGlyphStyle? glyphs, GlimMotion? motion}) =>
-      GlimEngines(light: light ?? this.light, glyphs: glyphs ?? this.glyphs, motion: motion ?? this.motion);
+  GlimEngines copyWith({GlimLight? light, GlimGlyphStyle? glyphs, GlimLayout? layout, GlimMotion? motion}) =>
+      GlimEngines(light: light ?? this.light, glyphs: glyphs ?? this.glyphs, layout: layout ?? this.layout, motion: motion ?? this.motion);
 
   @override
   GlimEngines lerp(GlimEngines? other, double t) => other == null || t < 0.5 ? this : other;

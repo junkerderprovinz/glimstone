@@ -84,4 +84,11 @@ export const fa: ComponentWords = {
     installer: "نصب‌کننده",
     unreleased: "{version}، نسخهٔ منتشرنشده",
   },
+  settingsNav: { moved: "{page}، جایگاه {index} از {count}", resetOrder: "بازنشانی ترتیب کاشی‌ها" },
+  layout: {
+    label: "چیدمان",
+    cards: "با کارت‌ها",
+    flat: "بدون کارت",
+    hint: "کارت‌ها به هر گروه از تنظیمات سطحی جداگانه می‌دهند و صفحه‌های تنظیمات را به کاشی‌هایی جابه‌جاشدنی تبدیل می‌کنند.",
+  },
 };

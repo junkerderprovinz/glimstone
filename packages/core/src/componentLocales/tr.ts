@@ -84,4 +84,11 @@ export const tr: ComponentWords = {
     installer: "Yükleyici",
     unreleased: "{version}, yayımlanmamış sürüm",
   },
+  settingsNav: { moved: "{page}, {count} içinde {index}. sıra", resetOrder: "Döşeme sırasını sıfırla" },
+  layout: {
+    label: "Düzen",
+    cards: "Kartlarla",
+    flat: "Kartsız",
+    hint: "Kartlar her ayar grubuna kendi yüzeyini verir ve ayar sayfalarını taşınabilen döşemelere dönüştürür.",
+  },
 };

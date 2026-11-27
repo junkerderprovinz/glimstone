@@ -1,10 +1,11 @@
 import type { ComponentType } from "react";
-import { accentInks, accentSelectShares, CONTROL_AXES, contrastOn, DEFAULT_ACCENT, SYSTEM_ACCENT, type SelectorSize } from "@glimstone/core";
+import { accentInks, accentSelectShares, componentText, CONTROL_AXES, contrastOn, DEFAULT_ACCENT, SYSTEM_ACCENT, type SelectorSize } from "@glimstone/core";
 import type { Look } from "./look";
 import {
   AccentControl,
   ContrastControl,
   DensityControl,
+  LayoutControl,
   LabelControl,
   MotionControl,
   OledControl,
@@ -42,10 +43,11 @@ export interface LookAxis {
   store?: (look: Look) => Record<string, unknown>;
 }
 
-export const LOOK_GROUPS = ["Colour", "Layout"] as const;
+export const LOOK_GROUPS = ["Colour", "Shape and motion"] as const;
 export type LookGroup = (typeof LOOK_GROUPS)[number];
 
 const rainbowOn = (l: Look) => l.rainbow !== "off";
+const en = componentText("en");
 
 /** The colour at each rainbow position, rotation applied, as applyRainbow() sets it on the root. */
 export function rainbowColours(l: Look): string[] {
@@ -170,11 +172,21 @@ export const LOOK_AXES: LookAxis[] = [
     store: (l) => ({ contrast: l.contrast }),
   },
   {
+    id: "layout",
+    kind: "choice",
+    label: en.layout.label,
+    hint: en.layout.hint,
+    group: "Shape and motion",
+    Control: LayoutControl,
+    root: (l) => [["data-layout", l.layout]],
+    store: (l) => ({ layout: l.layout }),
+  },
+  {
     id: "shape",
     kind: "choice",
     label: "Corners",
     hint: "One setting rounds or squares every card, field and button.",
-    group: "Layout",
+    group: "Shape and motion",
     Control: ShapeControl,
     root: (l) => [["data-shape", l.shape]],
     store: (l) => ({ shape: l.shape }),
@@ -184,7 +196,7 @@ export const LOOK_AXES: LookAxis[] = [
     kind: "choice",
     label: "Motion",
     hint: "How far and how long things move. A device that asks for less motion gets less.",
-    group: "Layout",
+    group: "Shape and motion",
     Control: MotionControl,
     root: (l) => [["data-motion", l.motion]],
     store: (l) => ({ motion: l.motion }),
@@ -194,7 +206,7 @@ export const LOOK_AXES: LookAxis[] = [
     kind: "choice",
     label: "Density",
     hint: "How tall the rows of a list or a table stand.",
-    group: "Layout",
+    group: "Shape and motion",
     Control: DensityControl,
     root: (l) => [["data-density", l.density]],
     store: (l) => ({ density: l.density }),
@@ -204,7 +216,7 @@ export const LOOK_AXES: LookAxis[] = [
     kind: "choice",
     label: "Labels",
     hint: "Words, glyphs or both on buttons, the sidebar and tabs.",
-    group: "Layout",
+    group: "Shape and motion",
     Control: LabelControl,
     root: (l) => CONTROL_AXES.map((axis) => [`data-labels-${axis}`, l.labels]),
     store: (l) => ({ labels: Object.fromEntries(CONTROL_AXES.map((axis) => [axis, l.labels])) }),

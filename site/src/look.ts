@@ -2,12 +2,14 @@ import { useSyncExternalStore } from "react";
 import {
   applyAccent,
   applyDensity,
+  applyLayout,
   applyMotion,
   applyOled,
   applyRainbow,
   applyShape,
   DEFAULT_ACCENT,
   DEFAULT_DENSITY,
+  DEFAULT_LAYOUT,
   DEFAULT_MOTION,
   DEFAULT_SHAPE,
   RAINBOW,
@@ -18,6 +20,7 @@ import {
   setSystemAccent,
   watchBrowserAccent,
   type Density,
+  type Layout,
   type LabelMode,
   type Motion,
   type Shape,
@@ -40,6 +43,7 @@ export interface Look {
   palette: string[];
   motion: Motion;
   density: Density;
+  layout: Layout;
   contrast: Contrast;
   labels: LabelMode;
 }
@@ -56,6 +60,7 @@ const DEFAULT: Look = {
   palette: RAINBOW,
   motion: DEFAULT_MOTION,
   density: DEFAULT_DENSITY,
+  layout: DEFAULT_LAYOUT,
   contrast: "system",
   labels: DEFAULT_LABEL_MODE,
 };
@@ -80,6 +85,7 @@ function apply(l: Look) {
   applyAccent(l.accent);
   applyMotion(l.motion);
   applyDensity(l.density);
+  applyLayout(l.layout);
   applyRainbow({ on: l.rainbow !== "off", reactive: l.rainbow === "reactive", rotate: l.rotate, seed: l.seed, palette: l.palette });
   for (const axis of CONTROL_AXES) setLabelMode(axis, l.labels);
   labelModeChanged();

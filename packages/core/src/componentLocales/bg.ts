@@ -89,4 +89,11 @@ export const bg: ComponentWords = {
     installer: "Инсталатор",
     unreleased: "{version}, не е издадена версия",
   },
+  settingsNav: { moved: "{page}, място {index} от {count}", resetOrder: "Нулиране на реда на плочките" },
+  layout: {
+    label: "Оформление",
+    cards: "С карти",
+    flat: "Без карти",
+    hint: "Картите дават на всяка група настройки собствена повърхност и превръщат страниците с настройки в плочки, които могат да се местят.",
+  },
 };

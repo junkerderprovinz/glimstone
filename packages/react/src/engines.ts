@@ -3,12 +3,14 @@ import {
   applyAccent,
   applyDensity,
   applyGlyphs,
+  applyLayout,
   applyLight,
   applyMotion,
   applyRainbow,
   applyShape,
   DEFAULT_DENSITY,
   DEFAULT_GLYPHS,
+  DEFAULT_LAYOUT,
   DEFAULT_LIGHT,
   DEFAULT_MOTION,
   DEFAULT_SHAPE,
@@ -17,13 +19,14 @@ import {
   subscribeRainbow,
   type Density,
   type GlyphStyle,
+  type Layout,
   type Light,
   type Motion,
   type RainbowState,
   type Shape,
 } from "@glimstone/core";
 
-// The colour, shape, motion, light, glyph and density engines as hooks, the twins of the Vue
+// The colour, shape, motion, light, glyph, layout and density engines as hooks, the twins of the Vue
 // composables. Each value belongs to the document, not a component, so every
 // hook follows the document and writes back through the core, in the
 // [value, set] shape of useState.
@@ -56,6 +59,7 @@ const readShape = () => (document.documentElement.getAttribute("data-shape") as 
 const readMotion = () => (document.documentElement.getAttribute("data-motion") as Motion | null) ?? DEFAULT_MOTION;
 const readLight = () => (document.documentElement.getAttribute("data-light") as Light | null) ?? DEFAULT_LIGHT;
 const readGlyphs = () => (document.documentElement.getAttribute("data-glyphs") as GlyphStyle | null) ?? DEFAULT_GLYPHS;
+const readLayout = () => (document.documentElement.getAttribute("data-layout") as Layout | null) ?? DEFAULT_LAYOUT;
 const readDensity = () => (document.documentElement.getAttribute("data-density") as Density | null) ?? DEFAULT_DENSITY;
 const readAccent = () => document.documentElement.style.getPropertyValue("--accent");
 
@@ -75,6 +79,11 @@ export function useLight(): [Light, (next: Light) => void] {
 /** Whether the glyphs are drawn filled or as lines. */
 export function useGlyphs(): [GlyphStyle, (next: GlyphStyle) => void] {
   return [useRoot("data-glyphs", readGlyphs), applyGlyphs];
+}
+
+/** Whether what lies on a card is drawn with cards or without. */
+export function useLayout(): [Layout, (next: Layout) => void] {
+  return [useRoot("data-layout", readLayout), applyLayout];
 }
 
 /** The row density of lists and tables. */

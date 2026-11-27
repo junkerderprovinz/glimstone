@@ -95,4 +95,11 @@ export const ca: ComponentWords = {
     installer: "Instal·lador",
     unreleased: "{version}, no és una versió publicada",
   },
+  settingsNav: { moved: "{page}, posició {index} de {count}", resetOrder: "Restableix l'ordre dels mosaics" },
+  layout: {
+    label: "Disposició",
+    cards: "Amb targetes",
+    flat: "Sense targetes",
+    hint: "Les targetes donen a cada grup de paràmetres una superfície pròpia i converteixen les pàgines de configuració en mosaics que es poden moure.",
+  },
 };

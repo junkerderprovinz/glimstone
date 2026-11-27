@@ -94,4 +94,11 @@ export const gl: ComponentWords = {
     installer: "Instalador",
     unreleased: "{version}, non é unha versión publicada",
   },
+  settingsNav: { moved: "{page}, posición {index} de {count}", resetOrder: "Restablecer a orde dos mosaicos" },
+  layout: {
+    label: "Disposición",
+    cards: "Con tarxetas",
+    flat: "Sen tarxetas",
+    hint: "As tarxetas dan a cada grupo de axustes unha superficie propia e converten as páxinas de axustes en mosaicos que se poden mover.",
+  },
 };

@@ -203,6 +203,26 @@ export function applyLight(light: Light | string | undefined): void {
   document.documentElement.setAttribute('data-light', l);
 }
 
+/**
+ * Whether what lies on a card is drawn as surfaces of its own. With `cards` a
+ * settings area lists its pages as a column of tiles the person can reorder,
+ * and a sub-card is a filled group with its title in a notch; with `flat` the
+ * pages are a light list in titled groups and a sub-card lies on its card.
+ * The strings go into `data-layout` and storage like the other axes.
+ */
+export type Layout = 'cards' | 'flat';
+
+export const LAYOUTS: Layout[] = ['cards', 'flat'];
+
+/** Cards, because a filled group tells one set of settings from the next at a glance. */
+export const DEFAULT_LAYOUT: Layout = 'cards';
+
+/** Sets the attribute the layout rules key off. */
+export function applyLayout(layout: Layout | string | undefined): void {
+  const l: Layout = LAYOUTS.includes(layout as Layout) ? (layout as Layout) : DEFAULT_LAYOUT;
+  document.documentElement.setAttribute('data-layout', l);
+}
+
 /** How many taps on `glow`, once it is chosen, reveal the stone. */
 export const STONE_TAPS = 5;
 
@@ -519,10 +539,11 @@ interface Cached {
   density?: string;
   light?: string;
   glyphs?: string;
+  layout?: string;
 }
 
 /** `accent` is the setting, so the system mode is cached as SYSTEM_ACCENT. */
-export function cacheAppearance(shape: string, accent: string, rainbow?: RainbowState, density?: string, light?: string, glyphs?: string): void {
+export function cacheAppearance(shape: string, accent: string, rainbow?: RainbowState, density?: string, light?: string, glyphs?: string, layout?: string): void {
   try {
     // The conditional spreads omit a key under exactOptionalPropertyTypes
     // instead of storing it as undefined.
@@ -533,6 +554,7 @@ export function cacheAppearance(shape: string, accent: string, rainbow?: Rainbow
       ...(density !== undefined ? { density } : {}),
       ...(light !== undefined ? { light } : {}),
       ...(glyphs !== undefined ? { glyphs } : {}),
+      ...(layout !== undefined ? { layout } : {}),
     };
     localStorage.setItem(storageKey('appearance'), JSON.stringify(payload));
   } catch {
@@ -556,15 +578,17 @@ export function applyCachedAppearance(): void {
       applyDensity(DEFAULT_DENSITY);
       applyLight(DEFAULT_LIGHT);
       applyGlyphs(DEFAULT_GLYPHS);
+      applyLayout(DEFAULT_LAYOUT);
       applyAccent(undefined);
       applyRainbow(undefined);
       return;
     }
-    const { shape, accent, rainbow, density, light, glyphs } = JSON.parse(raw) as Cached;
+    const { shape, accent, rainbow, density, light, glyphs, layout } = JSON.parse(raw) as Cached;
     applyShape(shape);
     applyDensity(density);
     applyLight(light);
     applyGlyphs(glyphs);
+    applyLayout(layout);
     applyAccent(accent);
     applyRainbow(rainbow);
   } catch {
@@ -572,6 +596,7 @@ export function applyCachedAppearance(): void {
     applyDensity(DEFAULT_DENSITY);
     applyLight(DEFAULT_LIGHT);
     applyGlyphs(DEFAULT_GLYPHS);
+    applyLayout(DEFAULT_LAYOUT);
     applyRainbow(undefined);
   }
 }

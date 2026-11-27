@@ -94,4 +94,11 @@ export const id: ComponentWords = {
     installer: "Penginstal",
     unreleased: "{version}, bukan versi yang dirilis",
   },
+  settingsNav: { moved: "{page}, posisi {index} dari {count}", resetOrder: "Setel ulang urutan ubin" },
+  layout: {
+    label: "Tata letak",
+    cards: "Dengan kartu",
+    flat: "Tanpa kartu",
+    hint: "Kartu memberi setiap grup pengaturan permukaannya sendiri dan mengubah halaman pengaturan menjadi ubin yang dapat dipindahkan.",
+  },
 };

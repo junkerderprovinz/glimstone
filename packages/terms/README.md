@@ -34,6 +34,7 @@ for, and the variants it forbids. Each term opens with a definition.
 | `twoFactor` | two-factor authentication | Zwei-Faktor-Authentifizierung, never 2FA |
 | `session` | session | Sitzung, never Session |
 | `apiToken` | API token | API-Token |
+| `card` | card | Karte |
 
 A stem is the part every inflection shares: `kopi` finds the Polish "kopia
 zapasowa" and "kopii zapasowej" alike. In languages that build compounds
@@ -54,7 +55,9 @@ such as `wss://host` are not words and are left out. A translation that is
 the English text unchanged is left to the app's own tests.
 
 `permission` is held to its forbidden variants alone, because the English word
-also names file and system permissions.
+also names file and system permissions. `card` is too, since a memory card and
+a bank card go by the same word. It is there so the layout setting's "With
+cards" and "Without cards" say card the same way in every app.
 
 `serviceGroup` asks for its word only where the English says "group at the
 sign-in service" in full. A plain "group" asks for nothing, since a group of

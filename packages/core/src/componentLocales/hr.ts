@@ -95,4 +95,11 @@ export const hr: ComponentWords = {
     installer: "Instalacijski program",
     unreleased: "{version}, nije objavljena verzija",
   },
+  settingsNav: { moved: "{page}, mjesto {index} od {count}", resetOrder: "Vrati redoslijed pločica" },
+  layout: {
+    label: "Raspored",
+    cards: "S karticama",
+    flat: "Bez kartica",
+    hint: "Kartice svakoj skupini postavki daju vlastitu površinu, a stranice postavki pretvaraju u pločice koje se mogu premještati.",
+  },
 };

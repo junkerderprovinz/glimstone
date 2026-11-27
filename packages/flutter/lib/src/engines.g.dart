@@ -508,6 +508,13 @@ enum GlimGlyphStyle { filled, line }
 
 const glimDefaultGlyphs = GlimGlyphStyle.filled;
 
+/// Whether what lies on a card is drawn as surfaces of its own, as `Layout`
+/// in the core: with cards a group is a filled inset under a badge, without
+/// them it lies on its card.
+enum GlimLayout { cards, flat }
+
+const glimDefaultLayout = GlimLayout.cards;
+
 /// The house type: the face this package ships, the fallbacks an app ships
 /// for the scripts it does not draw, three weights and a tracking per size.
 abstract final class GlimType {

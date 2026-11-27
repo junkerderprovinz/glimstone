@@ -95,4 +95,11 @@ export const fr: ComponentWords = {
     installer: "Installateur",
     unreleased: "{version}, pas une version publiée",
   },
+  settingsNav: { moved: "{page}, position {index} sur {count}", resetOrder: "Rétablir l'ordre des tuiles" },
+  layout: {
+    label: "Disposition",
+    cards: "Avec cartes",
+    flat: "Sans cartes",
+    hint: "Les cartes donnent à chaque groupe de réglages sa propre surface et font des pages de réglages des tuiles déplaçables.",
+  },
 };

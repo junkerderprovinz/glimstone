@@ -101,4 +101,11 @@ export const uk: ComponentWords = {
     installer: "Інсталятор",
     unreleased: "{version}, неопублікована версія",
   },
+  settingsNav: { moved: "{page}, місце {index} з {count}", resetOrder: "Скинути порядок плиток" },
+  layout: {
+    label: "Макет",
+    cards: "З картками",
+    flat: "Без карток",
+    hint: "Картки дають кожній групі налаштувань власну поверхню і перетворюють сторінки налаштувань на плитки, які можна переміщувати.",
+  },
 };

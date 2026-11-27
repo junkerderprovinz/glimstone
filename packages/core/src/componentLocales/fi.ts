@@ -84,4 +84,11 @@ export const fi: ComponentWords = {
     installer: "Asennusohjelma",
     unreleased: "{version}, ei julkaistu versio",
   },
+  settingsNav: { moved: "{page}, paikka {index}/{count}", resetOrder: "Palauta ruutujen järjestys" },
+  layout: {
+    label: "Asettelu",
+    cards: "Kortein",
+    flat: "Ilman kortteja",
+    hint: "Kortit antavat jokaiselle asetusryhmälle oman pinnan ja tekevät asetussivuista ruutuja, joita voi siirtää.",
+  },
 };

@@ -527,9 +527,11 @@
   --field-part-strong: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.12));
 }
 
-/* A well is a step lighter than the card in the dark and a step darker in the
-   light, so its fields take a step more wash to stay apart from it. */
-.glim-well {
+/* A well, and a sub-card under the layout with cards, is a step lighter than
+   the card in the dark and a step darker in the light, so its fields take a
+   step more wash to stay apart from it. */
+.glim-well,
+:where(:root:not([data-layout="flat"])) .glim-subcard {
   --field-rest: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.09));
   --field-hover: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.11));
 }
@@ -760,7 +762,8 @@
    circles and stadiums. */
 @supports (corner-shape: superellipse(1.6)) {
   @layer components {
-    :root:not([data-shape="round"]) :is(.glim-card, .glim-panel, .glim-well, .glim-modal-card, .glim-window, .glim-menu, .glim-popover, .glim-btn, .glim-input, .glim-select-trigger, .glim-combobox-control) {
+    :root:not([data-shape="round"]) :is(.glim-card, .glim-panel, .glim-well, .glim-modal-card, .glim-window, .glim-menu, .glim-popover, .glim-btn, .glim-input, .glim-select-trigger, .glim-combobox-control),
+    :root:not([data-shape="round"]):not([data-layout="flat"]) .glim-subcard {
       corner-shape: superellipse(1.6);
     }
   }
@@ -2703,7 +2706,7 @@
   }
   /* What rests on surface3 lights one step further, or the hover would barely show. */
   .glim-btn-neutral:not(:disabled):is(:hover, :focus-visible),
-  .glim-connection .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
+  :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
     background-color: var(--hover-raised);
   }
   :is(.glim-btn-neutral, .glim-btn-subtle):not(:disabled):is(:hover, :focus-visible) > .glim-btn-glyph,
@@ -5560,8 +5563,21 @@
     height: var(--glyph-s);
   }
   :is(.glim-settings-back, .glim-settings-chevron):dir(rtl) > svg { scale: -1 1; }
+  /* With cards the pages are a column of row tiles ("Vertical tiles"), 4px
+     apart and with no group titles, in the person's order. A tile keeps its
+     40px floor rather than sharing the column's height, since the column is as
+     tall as its tiles. While it can be reordered a press holds the tile rather
+     than its words, and a long press on a link opens no menu. */
+  .glim-settings-tiles { gap: var(--space-2); }
+  .glim-settings-tile { flex: none; }
+  .glim-settings-tile > .glim-sel-tile-label { flex: 1 1 auto; }
+  .glim-settings-tiles--reorder > .glim-settings-tile {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
   /* The phone's two steps: without a chosen page the groups stand as cards of
-     rows that each lead on, and a page brings a back link to them. */
+     rows that each lead on, and a page brings a back link to them. With cards
+     the tiles stand across the width, a finger's height each. */
   @container glim-settings (width < 36rem) {
     .glim-settings[data-root] > .glim-settings-page,
     .glim-settings:not([data-root]) > .glim-settings-nav { display: none; }
@@ -5597,6 +5613,7 @@
       width: 0.75rem;
       height: 0.75rem;
     }
+    .glim-settings-tile { min-height: 3rem; }
     .glim-settings-back { display: inline-flex; }
   }
   @media (forced-colors: active) {
@@ -5784,12 +5801,57 @@
     gap: var(--space-6);
     margin-inline-start: auto;
   }
-  /* A connection row is a well, so a quiet button there steps up one surface
-     and hovers one more (rule 21), and so does a resting tile in a well. */
-  .glim-connection .glim-btn--subtle {
+  /* With cards, the default layout ("The layout setting"), a sub-card is a
+     filled inset group in surface2 at the nested corner, so its corners run
+     alongside the card's. Its title is a section badge in the notch on its top
+     edge (rule 11), 18px tall, so the group is `relative` for the notch, keeps
+     the badge's lower half clear of its first row and stands a little further
+     from what comes before it. What belongs to the whole group stands at the
+     end of a line of its own under the notch. */
+  :where(:root:not([data-layout="flat"])) .glim-subcard {
+    position: relative;
+    padding: var(--space-8);
+    border-radius: var(--radius-nested);
+    background-color: var(--stone-surface2);
+  }
+  :where(:root:not([data-layout="flat"])) .glim-subcard--titled { padding-top: var(--space-9); }
+  :where(:root:not([data-layout="flat"])) .glim-subcard-head { display: contents; }
+  :where(:root:not([data-layout="flat"])) .glim-subcard-title {
+    position: absolute;
+    top: 0;
+    z-index: var(--z-docked);
+    flex: none;
+    gap: var(--space-2);
+    max-width: calc(100% - 2 * var(--space-8));
+    min-height: 18px;
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-pill);
+    background-color: var(--accent);
+    box-shadow: var(--elevation-notch);
+    color: var(--accent-contrast);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+    translate: 0 -50%;
+  }
+  /* The "(i)" in the badge takes its ink, as it does in a card's notch. */
+  :where(:root:not([data-layout="flat"])) .glim-subcard-title .glim-info-icon {
+    color: inherit;
+    opacity: 1;
+  }
+  /* What carries surface2 at rest would vanish into the filled group, so quiet
+     buttons and bare selector segments step up one surface and hover one more
+     (rule 21), and so do resting tiles in it and in a well. A connection row is
+     a well, so a quiet button there does the same. */
+  :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn--subtle,
+  :where(:root:not([data-layout="flat"])) .glim-subcard .glim-sel--chip .glim-sel-seg:not(.glim-active) {
     background-color: var(--stone-surface3);
   }
-  .glim-well .glim-sel-tile:not(.glim-active):hover {
+  :where(:root:not([data-layout="flat"])) .glim-subcard .glim-sel--chip .glim-sel-seg:not(.glim-active):not(:disabled):hover,
+  :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-well) .glim-sel-tile:not(.glim-active):hover {
     background-color: var(--hover-raised);
   }
 
@@ -6061,7 +6123,8 @@
   /* The data pill (Pill): one value of a row, quiet at rest, a step up in a
      well. A state takes the badge's table, so its ground and ink sit under
      :where() for the state classes to win. */
-  .glim-well {
+  .glim-well,
+  :where(:root:not([data-layout="flat"])) .glim-subcard {
     --pill-ground: var(--stone-surface3);
   }
   .glim-pill {
@@ -6270,7 +6333,7 @@
     cursor: text;
   }
   .glim-glyph-field:focus-within { background-color: var(--stone-surface3); }
-  .glim-well .glim-glyph-field:focus-within { background-color: var(--stone-hover-raised); }
+  :is(.glim-well, :where(:root:not([data-layout="flat"])) .glim-subcard) .glim-glyph-field:focus-within { background-color: var(--stone-hover-raised); }
   .glim-glyph-field-glyph {
     display: inline-grid;
     flex: none;
@@ -8055,7 +8118,7 @@
     cursor: pointer;
   }
   .glim-disclosure-trigger:hover { background-color: var(--hover); }
-  .glim-well .glim-disclosure-trigger:hover { background-color: var(--hover); }
+  :is(.glim-well, :where(:root:not([data-layout="flat"])) .glim-subcard) .glim-disclosure-trigger:hover { background-color: var(--hover); }
   .glim-disclosure-trigger:focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring);
     outline-offset: 2px;
@@ -8189,8 +8252,8 @@
     cursor: pointer;
   }
   .glim-page:hover { background-color: var(--hover); }
-  .glim-well .glim-page { background-color: var(--stone-surface3); }
-  .glim-well .glim-page:hover { background-color: var(--hover-raised); }
+  :is(.glim-well, :where(:root:not([data-layout="flat"])) .glim-subcard) .glim-page { background-color: var(--stone-surface3); }
+  :is(.glim-well, :where(:root:not([data-layout="flat"])) .glim-subcard) .glim-page:hover { background-color: var(--hover-raised); }
   .glim-page[data-selected] {
     background-color: var(--accent);
     color: var(--accent-contrast);
@@ -8404,7 +8467,7 @@
     cursor: pointer;
   }
   .glim-steps-trigger:hover { background-color: var(--hover); }
-  .glim-well .glim-steps-trigger:hover { background-color: var(--hover); }
+  :is(.glim-well, :where(:root:not([data-layout="flat"])) .glim-subcard) .glim-steps-trigger:hover { background-color: var(--hover); }
   .glim-steps-trigger[data-current] { cursor: default; }
   .glim-steps-trigger:focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring);
@@ -8500,13 +8563,14 @@
      guarantees to read against each other. The small controls opt out of the
      forcing so their two states stay apart. */
   @media (forced-colors: active) {
-    :is(.glim-card, .glim-well, .glim-panel, .glim-bubble, .glim-menu,
+    :is(.glim-card, .glim-well, :where(:root:not([data-layout="flat"])) .glim-subcard, .glim-panel, .glim-bubble, .glim-menu,
       .glim-select-content, .glim-popover, .glim-sheet-panel, .glim-modal-card, .glim-window,
       .glim-toast-card, .glim-notice, .glim-tile, .glim-sel--well, .glim-list) {
       border: 1px solid CanvasText;
     }
     :is(.glim-input, .glim-num-field, .glim-glyph-field, .glim-combobox-control, .glim-select-trigger,
-      .glim-btn, .glim-badge, .glim-sel-seg, .glim-sel-tile, .glim-readme-btn, .glim-kbd) {
+      .glim-btn, .glim-badge, .glim-sel-seg, .glim-sel-tile, .glim-readme-btn, .glim-kbd,
+      :where(:root:not([data-layout="flat"])) .glim-subcard-title) {
       border: 1px solid ButtonText;
     }
     .glim-glyph-field .glim-glyph-field-input { border: 0; }
@@ -9231,7 +9295,7 @@
     cursor: crosshair;
     touch-action: none;
   }
-  .glim-well .glim-signature-pad { background-color: var(--stone-surface3); }
+  :is(.glim-well, :where(:root:not([data-layout="flat"])) .glim-subcard) .glim-signature-pad { background-color: var(--stone-surface3); }
   .glim-signature-pad:focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring);
     outline-offset: 2px;

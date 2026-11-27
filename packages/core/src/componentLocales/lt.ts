@@ -100,4 +100,11 @@ export const lt: ComponentWords = {
     installer: "Diegimo programa",
     unreleased: "{version}, neišleista versija",
   },
+  settingsNav: { moved: "{page}, vieta {index} iš {count}", resetOrder: "Atkurti plytelių tvarką" },
+  layout: {
+    label: "Išdėstymas",
+    cards: "Su kortelėmis",
+    flat: "Be kortelių",
+    hint: "Kortelės kiekvienai nustatymų grupei suteikia savo paviršių, o nustatymų puslapius paverčia plytelėmis, kurias galima perkelti.",
+  },
 };

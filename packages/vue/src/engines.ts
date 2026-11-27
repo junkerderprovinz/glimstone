@@ -1,4 +1,4 @@
-// The label, colour, motion, light, glyph and density engines as composables. Each value belongs to
+// The label, colour, motion, light, glyph, layout and density engines as composables. Each value belongs to
 // the document, not a component: a button and a nav row far apart in the tree
 // read the same mode, so every composable follows the document and writes back
 // through the core.
@@ -8,12 +8,14 @@ import {
   applyAccent,
   applyDensity,
   applyGlyphs,
+  applyLayout,
   applyLight,
   applyMotion,
   applyRainbow,
   applyShape,
   DEFAULT_DENSITY,
   DEFAULT_GLYPHS,
+  DEFAULT_LAYOUT,
   DEFAULT_LIGHT,
   DEFAULT_MOTION,
   DEFAULT_SHAPE,
@@ -26,6 +28,7 @@ import {
   subscribeRainbow,
   type Density,
   type GlyphStyle,
+  type Layout,
   type LabelAxis,
   type LabelMode,
   type Light,
@@ -92,6 +95,12 @@ export function useLight(): WritableComputedRef<Light> {
 export function useGlyphs(): WritableComputedRef<GlyphStyle> {
   const glyphs = rootValue("data-glyphs", () => (document.documentElement.getAttribute("data-glyphs") as GlyphStyle) ?? DEFAULT_GLYPHS);
   return computed({ get: () => glyphs.value, set: applyGlyphs });
+}
+
+/** Whether what lies on a card is drawn with cards or without. */
+export function useLayout(): WritableComputedRef<Layout> {
+  const layout = rootValue("data-layout", () => (document.documentElement.getAttribute("data-layout") as Layout) ?? DEFAULT_LAYOUT);
+  return computed({ get: () => layout.value, set: applyLayout });
 }
 
 export function useDensity(): WritableComputedRef<Density> {

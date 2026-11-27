@@ -57,8 +57,20 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["SubCard"],
         rules: [1, 11],
         text: {
-          en: "A titled group that lies directly on a card or a window, with no fill, no radius and no badge of its own. Its title is plain text at 15px, and end holds what belongs to the whole group, such as a switch, at the end of the title's line.",
-          de: "Eine Gruppe mit Titel, die direkt auf einer Karte oder einem Fenster liegt, ohne eigene Füllung, Rundung oder Badge. Ihr Titel ist schlichter Text in 15 px, und end hält, was zur ganzen Gruppe gehört, etwa einen Schalter, am Ende der Titelzeile.",
+          en: "A titled group inside a card or a window. With cards it is filled in the second surface under a badge in its notch, and what rests inside it steps up one surface. Without cards it lies directly on the card under a plain 15px title. end holds what belongs to the whole group, such as a switch.",
+          de: "Eine Gruppe mit Titel in einer Karte oder einem Fenster. Mit Karten ist sie in der zweiten Fläche gefüllt, unter einem Badge in ihrer Kerbe, und was darin ruht, steigt eine Fläche auf. Ohne Karten liegt sie direkt auf der Karte, unter einem schlichten Titel in 15 px. end hält, was zur ganzen Gruppe gehört, etwa einen Schalter.",
+        },
+      },
+      {
+        id: "layout",
+        en: "Layout",
+        de: "Layout",
+        code: ["data-layout", "applyLayout", "useLayout"],
+        components: [],
+        rules: [1],
+        text: {
+          en: "The look setting with two values, with cards and without cards, and with cards is the default. It decides whether a sub-card is filled and whether the settings navigation is a column of tiles that can be reordered or a light list in groups.",
+          de: "Die Einstellung fürs Aussehen mit zwei Werten, mit Karten und ohne Karten, und mit Karten ist der Standard. Sie entscheidet, ob eine Sub-Card gefüllt ist und ob die Einstellungsnavigation eine Spalte verschiebbarer Kacheln ist oder eine leichte Liste in Gruppen.",
         },
       },
       {
@@ -124,8 +136,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: [],
         rules: [11, 12],
         text: {
-          en: "Every heading is a filled badge in the accent, never bare text. Its place is the notch: half over the top edge of its card or window, flush with the content edge. A sub-card's title is plain text instead. The notch is that place, not an element of its own.",
-          de: "Jede Überschrift ist ein gefülltes Badge in der Akzentfarbe, nie nackter Text. Sein Platz ist die Kerbe: halb über der Oberkante seiner Karte oder seines Fensters, bündig mit der Inhaltskante. Der Titel einer Sub-Card ist dagegen schlichter Text. Die Kerbe ist dieser Platz, kein eigenes Element.",
+          en: "Every heading is a filled badge in the accent, never bare text. Its place is the notch: half over the top edge of its card or window, flush with the content edge. Without cards a sub-card's title is plain text instead. The notch is that place, not an element of its own.",
+          de: "Jede Überschrift ist ein gefülltes Badge in der Akzentfarbe, nie nackter Text. Sein Platz ist die Kerbe: halb über der Oberkante seiner Karte oder seines Fensters, bündig mit der Inhaltskante. Ohne Karten ist der Titel einer Sub-Card dagegen schlichter Text. Die Kerbe ist dieser Platz, kein eigenes Element.",
         },
         also: [
           { en: "Notch", de: "Kerbe", code: ".glim-badge--notch" },
@@ -386,8 +398,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: [],
         rules: [5, 21],
         text: {
-          en: "The vertical selector: rows one below the other with no dot and no box, picked means tinted, in multiple choice too. A tile with nothing behind it yet is dimmed, not hidden. In a well the resting tiles step up one surface. The pages of a settings area are the settings navigation, not tiles.",
-          de: "Der senkrechte Selektor: Zeilen untereinander ohne Punkt und Kästchen, gewählt heißt getönt, auch bei Mehrfachauswahl. Eine Kachel, hinter der noch nichts steht, ist gedimmt, nicht versteckt. In einer Mulde steigen die ruhenden Kacheln eine Fläche auf. Die Seiten eines Einstellungsbereichs sind die Einstellungsnavigation, keine Kacheln.",
+          en: "The vertical selector: rows one below the other with no dot and no box, picked means tinted, in multiple choice too. A tile with nothing behind it yet is dimmed, not hidden. In a well the resting tiles step up one surface. The settings navigation draws a settings area's pages as these tiles with cards.",
+          de: "Der senkrechte Selektor: Zeilen untereinander ohne Punkt und Kästchen, gewählt heißt getönt, auch bei Mehrfachauswahl. Eine Kachel, hinter der noch nichts steht, ist gedimmt, nicht versteckt. In einer Mulde steigen die ruhenden Kacheln eine Fläche auf. Mit Karten zeichnet die Einstellungsnavigation die Seiten eines Einstellungsbereichs als diese Kacheln.",
         },
         also: [{ en: "Row tile", de: "Zeilenkachel", abbr: "ZK", code: ".glim-sel-tile" }],
       },
@@ -990,12 +1002,12 @@ export const GLOSSARY: GlossarySection[] = [
         en: "Settings navigation",
         de: "Einstellungsnavigation",
         proposal: true,
-        code: ["SettingsNav", ".glim-settings-nav", ".glim-settings-row"],
+        code: ["SettingsNav", ".glim-settings-nav", ".glim-settings-row", ".glim-settings-tile"],
         components: ["SettingsNav"],
         rules: [5, 30],
         text: {
-          en: "The pages of a settings area as a light list beside the page: a glyph and a word per row, in groups under a small muted title. It stays at the top while the page scrolls, and the chosen page looks like the chosen rail row. On a phone the groups stand as cards and each row leads to its page, which has a link back.",
-          de: "Die Seiten eines Einstellungsbereichs als leichte Liste neben der Seite: Glyphe und Wort je Zeile, in Gruppen unter einem kleinen, gedämpften Titel. Sie bleibt oben stehen, während die Seite scrollt, und die gewählte Seite sieht aus wie die gewählte Schienenzeile. Auf dem Handy stehen die Gruppen als Karten, jede Zeile führt zu ihrer Seite, und die hat einen Link zurück.",
+          en: "The pages of a settings area in a column beside the page. With cards they are row tiles the person can drag or move with Alt and an arrow key. Without cards they are a light list in groups under a small muted title, in the app's order. It stays at the top while the page scrolls, and on a phone each page leads to its own, which has a link back.",
+          de: "Die Seiten eines Einstellungsbereichs in einer Spalte neben der Seite. Mit Karten sind es Zeilenkacheln, die man ziehen oder mit Alt und einer Pfeiltaste verschieben kann. Ohne Karten sind sie eine leichte Liste in Gruppen unter einem kleinen, gedämpften Titel, in der Reihenfolge der App. Sie bleibt oben stehen, während die Seite scrollt, und auf dem Handy führt jede Seite zu ihrer eigenen, die einen Link zurück hat.",
         },
       },
       {

@@ -89,4 +89,11 @@ export const vi: ComponentWords = {
     installer: "Trình cài đặt",
     unreleased: "{version}, không phải bản phát hành",
   },
+  settingsNav: { moved: "{page}, vị trí {index} trên {count}", resetOrder: "Đặt lại thứ tự ô" },
+  layout: {
+    label: "Bố cục",
+    cards: "Có thẻ",
+    flat: "Không có thẻ",
+    hint: "Thẻ cho mỗi nhóm cài đặt một bề mặt riêng và biến các trang cài đặt thành ô có thể di chuyển.",
+  },
 };

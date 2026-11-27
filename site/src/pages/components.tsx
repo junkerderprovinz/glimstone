@@ -595,7 +595,10 @@ export function SidebarRowPage() {
 export function SettingsNavPage() {
   return (
     <>
-      <p className="lead">The pages of a settings area as a light list beside the page, in groups under a small title.</p>
+      <p className="lead">
+        The pages of a settings area beside the page: tiles in the person's order with cards, a light list in groups
+        without them.
+      </p>
       <Head file="react/SettingsNav.tsx" />
       <Demo name="SettingsNavBasic" left />
       <Usage
@@ -606,29 +609,49 @@ const groups = [
   { title: "About", items: [{ id: "info", label: "Info", glyph: <IconInfo />, href: "/settings/info" }] },
 ];
 
-<SettingsNav label="Settings" groups={groups} value={page} onChange={setPage} backHref="/settings">
+<SettingsNav label="Settings" groups={groups} value={page} onChange={setPage} order={order} onReorder={setOrder} backHref="/settings">
   {pageContent}
 </SettingsNav>`}
       />
       <H2>Rules</H2>
       <ul>
         <li>
-          The list has a column of its own beside the page. It starts at the column's top with its first group, with no
-          heading and no search above it, and stays there while the page scrolls.
+          The pages have a column of their own beside the page. It starts at the column's top with its first page, with
+          no heading and no search above it, and stays there while the page scrolls.
+        </li>
+        <li>A glyph is muted at rest and takes its colour under the pointer.</li>
+      </ul>
+      <H2>With cards</H2>
+      <ul>
+        <li>
+          The pages are row tiles, <code>.glim-sel-tile</code>, 4px apart and with no group titles, and the chosen one
+          takes the tint every selection takes.
         </li>
         <li>
-          A row is a 16px glyph and a word, 36px high. Its glyph is muted at rest and takes its colour under the pointer.
+          With <code>onReorder</code> the person puts them in an order of their own: hold a tile and drag it, or move it
+          with Alt and the up or down arrow. <code>order</code> hands the stored order back, and a page it does not
+          know yet goes in after the page before it.
         </li>
         <li>
-          The rows are rail rows, <code>.glim-nav-row</code> with <code>.glim-active</code>, so the chosen page looks
-          exactly like the chosen destination in the rail and changes with it.
+          Offer "Reset tile order" (<code>text.resetOrder</code>) beside the layout setting while{" "}
+          <code>settingsNavReordered()</code> is true, and clear the order when it is pressed.
         </li>
-        <li>A group's title is short, in sentence case and muted. It names the group, so it is not a heading.</li>
+      </ul>
+      <H2>Without cards</H2>
+      <ul>
+        <li>
+          A row is a 16px glyph and a word, 36px high, and the rows are rail rows, <code>.glim-nav-row</code> with{" "}
+          <code>.glim-active</code>, so the chosen page looks exactly like the chosen destination in the rail.
+        </li>
+        <li>
+          A group's title is short, in sentence case and muted. It names the group, so it is not a heading. The groups
+          keep the app's order, and nothing can be dragged.
+        </li>
       </ul>
       <H2>On a phone</H2>
       <p>
-        Below 36rem of its own width the list and the page take turns. With no page chosen the groups stand as cards and
-        every row ends in a chevron. A row opens its page, and the page starts with a back link to the list, which calls{" "}
+        Below 36rem of its own width the pages and the page take turns. With no page chosen the tiles stand across the
+        width with cards, and the groups stand as cards without them, and every page ends in a chevron. A row opens its page, and the page starts with a back link to the list, which calls{" "}
         <code>onChange</code> with <code>null</code>. On a wider screen an app opens the page that was open last instead
         of the bare list.
       </p>
@@ -642,8 +665,15 @@ const groups = [
       </p>
       <H2>Accessibility</H2>
       <ul>
-        <li>The list is a navigation named by <code>label</code>, and each group a group named by its title.</li>
-        <li>The chosen row carries <code>aria-current="page"</code>.</li>
+        <li>
+          The pages are a navigation named by <code>label</code>. Without cards each group is a group named by its
+          title.
+        </li>
+        <li>The chosen page carries <code>aria-current="page"</code>.</li>
+        <li>
+          A tile that can be moved names its keys in <code>aria-keyshortcuts</code>, and after a move a screen reader
+          hears its new place (<code>text.moved</code>).
+        </li>
         <li>The chevrons are hidden from screen readers. The back link is named by the label.</li>
       </ul>
       <H2>Behaviour</H2>
@@ -1123,12 +1153,15 @@ const pw = componentText(lang).passwordField;
 export function SubCardPage() {
   return (
     <>
-      <p className="lead">A titled group that lies directly on its card, with no ground of its own.</p>
+      <p className="lead">
+        A titled group inside a card: filled under a badge with cards, lying on the card under a plain title without
+        them.
+      </p>
       <Head file="react/SubCard.tsx" />
       <Demo name="SubCardBasic" />
       <p>
-        A column of row tiles inside a sub-card looks as it does anywhere on the card, since the group adds no surface
-        for the tiles to stand off.
+        A column of row tiles inside a sub-card reads on either look: with cards its resting tiles step up one surface
+        off the fill, and without cards they rest on the card as they would anywhere.
       </p>
       <Demo name="SubCardTiles" />
       <Usage
@@ -1137,15 +1170,23 @@ export function SubCardPage() {
       <H2>Rules</H2>
       <ul>
         <li>
-          A card never holds another card, and the card is the only surface (rule 1). Where a card lists things that
-          each need to be seen as one, each becomes a sub-card: a group with no fill, no radius and no shadow.
+          A card never holds another card, and the card is the only raised surface (rule 1). Where a card lists things
+          that each need to be seen as one, each becomes a sub-card, drawn by the layout setting on the root.
+        </li>
+        <li>
+          With cards, the default, it is filled in the second surface at the nested corner, its title an 18px badge in
+          the notch on its top edge. Quiet buttons, bare segments and resting tiles inside it step up one surface, and
+          its fields take a well's deeper steps.
+        </li>
+        <li>
+          Without cards it has no fill, no radius and no shadow, its title is plain text at the 15px section size,
+          weight 600, and everything inside takes the card's own steps.
         </li>
         <li>It replaces a fold-out. What used to hide behind a chevron stays in view.</li>
-        <li>Fields, buttons and selectors inside it take the card's own steps.</li>
         <li>
-          Its title is plain text at the 15px section size, weight 600, and <code>end</code>, a slot in Vue, holds what
-          belongs to the whole group, such as its switch, at the end of the title's line. A group that needs no name
-          goes without one.
+          <code>end</code>, a slot in Vue, holds what belongs to the whole group, such as its switch: at the end of the
+          title's line without cards, at the end of a line of its own under the notch with cards. A group that needs no
+          name goes without one.
         </li>
       </ul>
       <H2>Behaviour</H2>

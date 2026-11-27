@@ -39,6 +39,16 @@ void main() {
     });
   });
 
+  group('layout', () {
+    test('cards is the layout without a setting, and copyWith keeps the others', () {
+      expect(const GlimEngines().layout, GlimLayout.cards);
+      expect(GlimLayout.values, [GlimLayout.cards, GlimLayout.flat]);
+      final flat = const GlimEngines().copyWith(layout: GlimLayout.flat);
+      expect(flat.layout, GlimLayout.flat);
+      expect(flat.light, GlimLight.edge);
+    });
+  });
+
   group('motion', () {
     test('subtle is the default and springs past its mark by under one per cent', () {
       expect(const GlimEngines().motion, GlimMotion.subtle);
