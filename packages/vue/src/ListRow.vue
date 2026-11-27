@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
-import { listRowStatus, type ListRowStatus } from "@glimstone/core";
+import { computed, ref, shallowRef, useAttrs } from "vue";
+import { listRowStatus, menuPointUnder, takePageHue, type ListRowStatus } from "@glimstone/core";
+import Button from "./Button.vue";
+import ContextMenu from "./ContextMenu.vue";
+import IconTipButton from "./IconTipButton.vue";
 import InfoBubble from "./InfoBubble.vue";
-import { MarkSvg } from "./glyphs";
+import { IconMore, MarkSvg } from "./glyphs";
+import type { ListRowAction, ListRowMenu } from "./windowParts";
 
-// One row of a list: a glyph tile, the name, badges and buttons that come in on
-// hover and focus (rule 6), in the slots `tile`, `badges` and `actions`, and the
+// One row of a list: a glyph tile, the name, badges, and at its end one quiet
+// action and a More button for the rest, both in view (rule 6), in the slots
+// `tile`, `badges` and `actions` and the props `action` and `menu`, and the
 // row's figure in the slot `value`, a column of fixed width at its end. A click
 // listener makes the whole row a way into its object, by keyboard too.
 const props = defineProps<{
@@ -16,20 +21,36 @@ const props = defineProps<{
   mono?: boolean;
   /** A quiet line under the name, such as when it was made or where it comes from. */
   meta?: string;
-  /** Keeps the buttons in view at rest, for a short list of the person's own things, where each row's buttons are the point. */
+  /** Lets the buttons drop under the name where the row is narrow, for a short list of the person's own things, where each row's buttons are the point. */
   steady?: boolean;
   /** A row that differs from the rest, as a mark in the state colour with
    *  neutral words. The normal case passes nothing and stays quiet. */
   status?: ListRowStatus;
+  /** The one action the row keeps in view, such as Run, as a quiet button. */
+  action?: ListRowAction;
+  /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
+  menu?: ListRowMenu;
 }>();
 const mark = computed(() => (props.status ? listRowStatus(props.status.tone).mark : undefined));
 const attrs = useAttrs();
 const opens = computed(() => !!attrs.onClick);
 const nameClass = computed(() => ["glim-list-row-name", { "glim-list-row-name--mono": props.mono }]);
 
+// The row narrows its action to the glyph below this window width, as a connection row does.
+const NARROW = 640;
+const menuAt = ref<{ x: number; y: number } | null>(null);
+const more = shallowRef<HTMLElement | null>(null);
+
 function press(e: KeyboardEvent) {
   e.preventDefault();
   (e.currentTarget as HTMLElement).click();
+}
+function toggleMenu(e: MouseEvent) {
+  more.value = e.currentTarget as HTMLElement;
+  menuAt.value = menuAt.value ? null : menuPointUnder(more.value);
+}
+function reach(e: Event) {
+  takePageHue(e.currentTarget as HTMLElement);
 }
 </script>
 
@@ -63,5 +84,30 @@ function press(e: KeyboardEvent) {
     </span>
     <span v-if="$slots.value" class="glim-list-row-value"><slot name="value" /></span>
     <span v-if="$slots.actions" class="glim-list-row-actions" @click.stop><slot name="actions" /></span>
+    <span v-if="action || menu" class="glim-list-row-end" @click.stop>
+      <Button
+        v-if="action"
+        tone="subtle"
+        :label="action.label"
+        :label-key="action.labelKey"
+        :glyph="action.glyph"
+        :disabled="action.disabled"
+        :compact-below="NARROW"
+        @click="action.onClick()"
+      />
+      <IconTipButton
+        v-if="menu"
+        :tip="menu.label"
+        aria-haspopup="menu"
+        :aria-expanded="menuAt !== null"
+        class="glim-btn-bare glim-icon-btn glim-list-row-more"
+        @pointerenter="reach"
+        @focusin="reach"
+        @click="toggleMenu"
+      >
+        <IconMore />
+      </IconTipButton>
+    </span>
+    <ContextMenu v-if="menu && menuAt" :x="menuAt.x" :y="menuAt.y" end :items="menu.items" :label="menu.label" :opener="more" @close="menuAt = null" />
   </div>
 </template>

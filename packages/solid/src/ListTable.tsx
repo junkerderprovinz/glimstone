@@ -3,6 +3,7 @@ import {
   ariaSort,
   columnValues,
   listKey,
+  listSections,
   listView,
   MARKS,
   nextSort,
@@ -42,6 +43,11 @@ export interface ListTableProps<T extends object> {
   onOpen?: (row: T) => void;
   /** The picked rows, in the list's order, after every change. */
   onSelect?: (rows: T[]) => void;
+  /** Puts the rows in sections, one per value, such as the instance a row
+   *  comes from, each under that value as a plain title in the one card. */
+  section?: (row: T) => string;
+  /** Draws every row on one line, leaving out the columns' `sub` lines. */
+  oneLine?: boolean;
 }
 
 export function ListTable<T extends object>(props: ListTableProps<T>) {
@@ -55,9 +61,16 @@ export function ListTable<T extends object>(props: ListTableProps<T>) {
   let searchField: HTMLInputElement | undefined;
   const hintId = createUniqueId();
 
-  const view = createMemo(() =>
-    listView(props.rows, { sort: sort(), filters: filters(), query: query() ?? "", search: props.search ?? [props.columns[0]!.key] }),
+  const grouped = createMemo(() =>
+    listSections(
+      props.rows,
+      listView(props.rows, { sort: sort(), filters: filters(), query: query() ?? "", search: props.search ?? [props.columns[0]!.key] }),
+      props.section,
+    ),
   );
+  const view = createMemo(() => grouped().sections.flatMap((s) => s.rows));
+  // Where each section starts in the view, so a row keeps one index across them.
+  const starts = createMemo(() => grouped().sections.map((_, p) => grouped().sections.slice(0, p).reduce((n, s) => n + s.rows.length, 0)));
   const keys = createMemo(() => view().map(props.rowKey));
   const selection = createMemo((): ListSelection => {
     const at = (key: string | null) => (key === null ? -1 : keys().indexOf(key));
@@ -79,7 +92,7 @@ export function ListTable<T extends object>(props: ListTableProps<T>) {
   createEffect(
     on(
       moved,
-      () => grid.querySelector<HTMLElement>(`tbody tr:nth-child(${selection().focus + 1}) > td`)?.focus(),
+      () => grid.querySelector<HTMLElement>(`tr[data-row="${selection().focus}"] > td`)?.focus(),
       { defer: true },
     ),
   );
@@ -174,21 +187,42 @@ export function ListTable<T extends object>(props: ListTableProps<T>) {
             </For>
           </tr>
         </thead>
-        <tbody onKeyDown={onKey}>
-          <For each={view()}>
-            {(row, i) => (
-              <tr aria-selected={selection().selected.includes(i())} class="glim-list-tr" onClick={(e) => onRowClick(e, i())} onDblClick={() => props.onOpen?.(row)}>
-                <For each={props.columns}>
-                  {(c, ci) => (
-                    <td tabindex={ci() === 0 ? (i() === selection().focus ? 0 : -1) : undefined} class={tableCellClass(c) || undefined}>
-                      {props.cell?.(row, c) ?? String((row as Record<string, unknown>)[c.key] ?? "")}
-                    </td>
-                  )}
-                </For>
-              </tr>
-            )}
-          </For>
-        </tbody>
+        <For each={grouped().sections}>
+          {(part, p) => (
+            <tbody onKeyDown={onKey}>
+              <Show when={grouped().titled}>
+                <tr class="glim-list-section">
+                  <th scope="rowgroup" colSpan={props.columns.length}>
+                    {part.title}
+                  </th>
+                </tr>
+              </Show>
+              <For each={part.rows}>
+                {(row, r) => {
+                  const i = () => starts()[p()]! + r();
+                  return (
+                    <tr data-row={i()} aria-selected={selection().selected.includes(i())} class="glim-list-tr" onClick={(e) => onRowClick(e, i())} onDblClick={() => props.onOpen?.(row)}>
+                      <For each={props.columns}>
+                        {(c, ci) => {
+                          const content = () => props.cell?.(row, c) ?? String((row as Record<string, unknown>)[c.key] ?? "");
+                          const sub = () => (props.oneLine || !c.sub ? "" : String((row as Record<string, unknown>)[c.sub] ?? ""));
+                          return (
+                            <td tabindex={ci() === 0 ? (i() === selection().focus ? 0 : -1) : undefined} class={tableCellClass(c) || undefined}>
+                              <Show when={sub()} fallback={content()}>
+                                <span class="glim-list-cell-main">{content()}</span>
+                                <span class="glim-list-cell-sub">{sub()}</span>
+                              </Show>
+                            </td>
+                          );
+                        }}
+                      </For>
+                    </tr>
+                  );
+                }}
+              </For>
+            </tbody>
+          )}
+        </For>
       </table>
       <Show when={view().length === 0}>
         <p class="glim-list-empty">{props.text.noMatch}</p>

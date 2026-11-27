@@ -1,14 +1,17 @@
-// The Vue names of what a Window, a menu, a tree and a picker are handed: the
-// core's models with a component for a glyph.
+// The Vue names of what a Window, a menu, a row, a tree and a picker are
+// handed: the core's models with a component for a glyph.
 
 import type { Component } from "vue";
 import type {
   ButtonTone,
   ConnectionAction as CoreConnectionAction,
+  ListRowAction as CoreListRowAction,
+  ListRowMenu as CoreListRowMenu,
   MenuEntry as CoreMenuEntry,
   MenuHead as CoreMenuHead,
   MenuItem as CoreMenuItem,
   PickItem,
+  StatusNeed as CoreStatusNeed,
   TreeNode as CoreTreeNode,
 } from "@glimstone/core";
 
@@ -18,6 +21,9 @@ export type MenuHead = CoreMenuHead<Component>;
 export type TreeNode = CoreTreeNode<Component>;
 export type PickerItem = PickItem<Component>;
 export type ConnectionAction = CoreConnectionAction<Component>;
+export type ListRowAction = CoreListRowAction<Component>;
+export type ListRowMenu = CoreListRowMenu<Component>;
+export type StatusNeed = CoreStatusNeed<Component>;
 
 export interface MenuBarMenu {
   label: string;

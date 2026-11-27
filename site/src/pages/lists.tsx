@@ -45,6 +45,39 @@ export function ListTablePage() {
         </li>
         <li>While loading it holds three <a href="#/components/skeleton-row">SkeletonRow</a>s instead.</li>
       </ul>
+      <H2>Sections and the one-line row</H2>
+      <Demo name="ListTableJobs" />
+      <Usage
+        code={`const columns: ListColumn[] = [
+  { key: "name", label: t("job"), sub: "route" },
+  { key: "schedule", label: t("schedule"), sub: "next" },
+  { key: "last", label: t("lastRun") },
+];
+
+<ListTable label={t("jobs")} columns={columns} rows={jobs} rowKey={(j) => j.id} text={text} section={(j) => j.instance} oneLine={rows === "one"} />`}
+      />
+      <ul>
+        <li>
+          <code>section</code> puts the rows of each source, such as each connected instance, under a plain title in the
+          one card, in the order the sources first come. Sorting, filtering and search work inside each section, and the
+          sections keep their order.
+        </li>
+        <li>
+          While every row comes from one source, no title is drawn, since it would only repeat the card's notch. A section
+          the filter empties goes away.
+        </li>
+        <li>
+          A column's <code>sub</code> names a field shown as a quiet second line under the value, such as the next run
+          under the schedule. <code>oneLine</code> leaves those lines out and draws every row on one line.
+        </li>
+        <li>
+          Arrows, Shift and Ctrl+A run through all sections as one list, and the section titles are no stops.
+        </li>
+        <li>
+          The grouped list is a second view of the list. Offer it only once there are at least two sources to group by,
+          and keep the familiar view as the default ("Lists" in the design language).
+        </li>
+      </ul>
       <H2>Behaviour</H2>
       <ContractTable of="ListTable" />
       <H2>API</H2>

@@ -63,6 +63,7 @@ const COMPONENTS = {
   InstanceCard: "react/InstanceCard.tsx",
   BusyRing: "react/BusyRing.tsx",
   SkeletonRow: "react/SkeletonRow.tsx",
+  StatusSummary: "react/StatusSummary.tsx",
   Popover: "react/Popover.tsx",
   Sheet: "react/Sheet.tsx",
   ListTable: "react/ListTable.tsx",

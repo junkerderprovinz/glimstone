@@ -1,6 +1,6 @@
 <script lang="ts">
   import { addToast, pauseToast, removeToast, resumeToast, type ToastEntry } from "@glimstone/core";
-  import { Card, IconButton, ListRow, ToastViewport, useConfirm } from "@glimstone/svelte";
+  import { Card, ListRow, ToastViewport, useConfirm } from "@glimstone/svelte";
   import { glyph } from "../../svelte/glyph";
 
   const SNAPSHOTS = ["14 October", "21 October", "28 October"];
@@ -30,17 +30,26 @@
   }
   const archive = glyph("IconArchive");
   const trash = glyph("IconTrash");
+  const folder = glyph("IconFolderOpen");
 </script>
 
 <div style="width: 100%; max-width: 560px; padding-top: 12px">
   <Card title="Snapshots">
     <div style="display: grid; gap: 2px">
       {#each snapshots as day (day)}
-        {#snippet actions()}
-          <IconButton tip={`Delete the snapshot from ${day}`} glyph={trash} onclick={() => remove(day)} />
-        {/snippet}
         {#snippet value()}{SIZES[day]}{"\u202f"}<small>GB</small>{/snippet}
-        <ListRow name={day} tile={archive} {value} {actions} />
+        <ListRow
+          name={day}
+          tile={archive}
+          {value}
+          menu={{
+            label: "More",
+            items: [
+              { label: "Show files", glyph: folder, onSelect: () => {} },
+              { label: "Delete", glyph: trash, onSelect: () => remove(day) },
+            ],
+          }}
+        />
       {/each}
     </div>
   </Card>

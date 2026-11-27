@@ -12,6 +12,8 @@ export interface ListColumn extends TableColumn {
   label: string;
   /** A ▾ in the header filters the rows by this column's values. */
   filter?: boolean;
+  /** The field shown as a quiet second line under the value, such as when a job runs next under its schedule. A list drawn on one line leaves it out. */
+  sub?: string;
 }
 
 /** The words a list needs from the app. */
@@ -95,6 +97,34 @@ export function listView<T extends object>(
   state: { sort: ListSort | null; filters: ListFilters; query: string; search: readonly string[] },
 ): readonly T[] {
   return sortRows(searchRows(filterRows(rows, state.filters), state.query, state.search), state.sort);
+}
+
+/** The rows of one source, such as one connected instance, under its title. */
+export interface ListSection<T> {
+  title: string;
+  rows: readonly T[];
+}
+
+/**
+ * The view's rows in sections, one per value `section` gives, in the order the
+ * values first come in `rows`, so sorting moves rows within their section and
+ * never the sections. A section the filter or the search empties is left out.
+ * The titles show only while the rows come from two sources or more: under a
+ * single one, the title would repeat what the card's notch says.
+ */
+export function listSections<T extends object>(
+  rows: readonly T[],
+  view: readonly T[],
+  section?: (row: T) => string,
+): { titled: boolean; sections: ListSection<T>[] } {
+  if (!section) return { titled: false, sections: [{ title: "", rows: view }] };
+  const bySource = new Map<string, T[]>();
+  for (const row of rows) if (!bySource.has(section(row))) bySource.set(section(row), []);
+  for (const row of view) bySource.get(section(row))?.push(row);
+  return {
+    titled: bySource.size > 1,
+    sections: [...bySource].filter(([, list]) => list.length > 0).map(([title, list]) => ({ title, rows: list })),
+  };
 }
 
 /** The picked rows by their place in the view, the row a Shift range starts

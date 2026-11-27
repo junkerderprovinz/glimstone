@@ -1,6 +1,6 @@
 import { createSignal, For, onCleanup } from "solid-js";
 import { addToast, pauseToast, removeToast, resumeToast, type ToastEntry } from "@glimstone/core";
-import { Card, IconButton, ListRow, ToastViewport, useConfirm } from "@glimstone/solid";
+import { Card, ListRow, ToastViewport, useConfirm } from "@glimstone/solid";
 import { Glyph } from "../../solid/glyph";
 
 const SNAPSHOTS = ["14 October", "21 October", "28 October"];
@@ -44,7 +44,13 @@ export default function ConfirmFlow() {
                     <small>GB</small>
                   </>
                 }
-                actions={<IconButton tip={`Delete the snapshot from ${day}`} glyph={<Glyph name="IconTrash" />} onClick={() => remove(day)} />}
+                menu={{
+                  label: "More",
+                  items: [
+                    { label: "Show files", glyph: <Glyph name="IconFolderOpen" />, onSelect: () => {} },
+                    { label: "Delete", glyph: <Glyph name="IconTrash" />, onSelect: () => remove(day) },
+                  ],
+                }}
               />
             )}
           </For>

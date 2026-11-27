@@ -73,6 +73,7 @@ export * from "./signInTile.ts";
 export * from "./notifyCard.ts";
 export { en as notifyCardTextEn } from "./notifyLocales/en.ts";
 export * from "./splitter.ts";
+export * from "./statusSummary.ts";
 export * from "./steps.ts";
 export * from "./storage.ts";
 export * from "./timePicker.ts";

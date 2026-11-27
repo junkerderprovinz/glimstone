@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onUnmounted, ref, shallowRef } from "vue";
 import { addToast, pauseToast, removeToast, resumeToast, type ToastEntry } from "@glimstone/core";
-import { Card, IconButton, ListRow, ToastViewport, useConfirm } from "@glimstone/vue";
+import { Card, ListRow, ToastViewport, useConfirm, type ListRowMenu } from "@glimstone/vue";
 import { glyph, Glyph } from "../../vue/glyph";
 
 const SNAPSHOTS = ["14 October", "21 October", "28 October"];
@@ -27,19 +27,22 @@ async function remove(day: string) {
   };
   toasts.value = addToast(toasts.value, toast, Date.now());
 }
-const trash = glyph("IconTrash");
+const menuOf = (day: string): ListRowMenu => ({
+  label: "More",
+  items: [
+    { label: "Show files", glyph: glyph("IconFolderOpen"), onSelect: () => {} },
+    { label: "Delete", glyph: glyph("IconTrash"), onSelect: () => remove(day) },
+  ],
+});
 </script>
 
 <template>
   <div style="width: 100%; max-width: 560px; padding-top: 12px">
     <Card title="Snapshots">
       <div style="display: grid; gap: 2px">
-        <ListRow v-for="day in snapshots" :key="day" :name="day">
+        <ListRow v-for="day in snapshots" :key="day" :name="day" :menu="menuOf(day)">
           <template #tile><Glyph name="IconArchive" /></template>
           <template #value>{{ SIZES[day] }}&#x202f;<small>GB</small></template>
-          <template #actions>
-            <IconButton :tip="`Delete the snapshot from ${day}`" :glyph="trash" @click="remove(day)" />
-          </template>
         </ListRow>
       </div>
     </Card>

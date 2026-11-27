@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Card, EmptyState, IconButton, ListRow, SkeletonRow, TextField } from "@glimstone/svelte";
+  import { Button, Card, EmptyState, ListRow, SkeletonRow, TextField } from "@glimstone/svelte";
   import { glyph } from "../../svelte/glyph";
 
   interface Backup {
@@ -30,6 +30,7 @@
   }
   const archive = glyph("IconArchive");
   const trash = glyph("IconTrash");
+  const folder = glyph("IconFolderOpen");
 </script>
 
 {#snippet clear()}
@@ -52,10 +53,19 @@
       <div style="display: grid; gap: 2px">
         {#each shown as b (b.name)}
           {#snippet value()}{b.size.split(" ")[0]}{"\u202f"}<small>{b.size.split(" ")[1]}</small>{/snippet}
-          {#snippet actions()}
-            <IconButton tip={`Delete ${b.name}`} glyph={trash} onclick={() => (backups = backups.filter((x) => x !== b))} />
-          {/snippet}
-          <ListRow name={b.name} tile={archive} status={b.failed ? { tone: "fail", label: "Failed" } : undefined} {value} {actions} />
+          <ListRow
+            name={b.name}
+            tile={archive}
+            status={b.failed ? { tone: "fail", label: "Failed" } : undefined}
+            {value}
+            menu={{
+              label: "More",
+              items: [
+                { label: "Show files", glyph: folder, onSelect: () => {} },
+                { label: "Delete", glyph: trash, onSelect: () => (backups = backups.filter((x) => x !== b)) },
+              ],
+            }}
+          />
         {/each}
       </div>
     {:else if backups.length}

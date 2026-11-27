@@ -1,5 +1,5 @@
 import { createSignal, For, Match, onCleanup, Switch } from "solid-js";
-import { Button, Card, EmptyState, IconButton, ListRow, SkeletonRow, TextField } from "@glimstone/solid";
+import { Button, Card, EmptyState, ListRow, SkeletonRow, TextField } from "@glimstone/solid";
 import { Glyph } from "../../solid/glyph";
 
 interface Backup {
@@ -61,13 +61,13 @@ export default function ListPage() {
                     tile={<Glyph name="IconArchive" />}
                     status={b.failed ? { tone: "fail", label: "Failed" } : undefined}
                     value={<Size of={b.size} />}
-                    actions={
-                      <IconButton
-                        tip={`Delete ${b.name}`}
-                        glyph={<Glyph name="IconTrash" />}
-                        onClick={() => setBackups((list) => list.filter((x) => x !== b))}
-                      />
-                    }
+                    menu={{
+                      label: "More",
+                      items: [
+                        { label: "Show files", glyph: <Glyph name="IconFolderOpen" />, onSelect: () => {} },
+                        { label: "Delete", glyph: <Glyph name="IconTrash" />, onSelect: () => setBackups((list) => list.filter((x) => x !== b)) },
+                      ],
+                    }}
                   />
                 )}
               </For>

@@ -5495,6 +5495,85 @@
     color: var(--stone-text-muted);
   }
 
+  /* The state of things at the top of an overview (StatusSummary, rule 33):
+     one sentence beside its mark on the page, and under it, in one card, only
+     the counts that want something, each lit like a row with its action at
+     the end. With nothing waiting the sentence stands alone. */
+  .glim-status-summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .glim-status-summary-line {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .glim-status-summary-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+  }
+  .glim-status-summary-mark > svg {
+    width: var(--glyph-l);
+    height: var(--glyph-l);
+  }
+  .glim-status-summary[data-tone="ok"] .glim-status-summary-mark { background-color: var(--status-ok-bg); color: var(--status-ok-text); }
+  .glim-status-summary[data-tone="warn"] .glim-status-summary-mark { background-color: var(--status-warn-bg); color: var(--status-warn-text); }
+  .glim-status-summary[data-tone="fail"] .glim-status-summary-mark { background-color: var(--status-fail-bg); color: var(--status-fail-text); }
+  .glim-status-summary-title {
+    margin: 0;
+    font-size: var(--text-title);
+    font-weight: 600;
+    color: var(--stone-text);
+  }
+  .glim-status-summary-detail {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
+  }
+  .glim-status-summary-needs {
+    display: grid;
+    margin: 0;
+    padding: var(--space-4);
+    list-style: none;
+  }
+  .glim-status-summary-need {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    min-height: var(--row-h);
+    padding-block: var(--space-2);
+    padding-inline: var(--row-pad) var(--space-4);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+  }
+  .glim-status-summary-need:hover { background-color: var(--hover); }
+  .glim-status-summary-need:hover > .glim-btn-subtle:not(:disabled, :hover, :focus-visible) { background-color: var(--hover-raised); }
+  .glim-status-summary-count {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    min-width: 1.75rem;
+    height: 1.5rem;
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-subline);
+    font-weight: 600;
+  }
+  .glim-status-summary-count[data-tone="warn"] { background-color: var(--status-warn-bg-strong); color: var(--status-warn-text); }
+  .glim-status-summary-count[data-tone="fail"] { background-color: var(--status-fail-bg); color: var(--status-fail-text); }
+  .glim-status-summary-label {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  @media (forced-colors: active) {
+    :is(.glim-status-summary-mark, .glim-status-summary-count) { border: 1px solid CanvasText; }
+  }
+
   /* The sub-card (rule 1): a flat, filled group inside a card or a window, in
      place of a card inside a card or a fold-out. Its title is a section badge
      in the notch on its top edge (rule 11), so a titled one is `relative` for
@@ -6181,8 +6260,9 @@
     color: var(--accent-contrast);
   }
 
-  /* One row of a list (ListRow). The buttons stand at their place while out of
-     sight, so a hover moves nothing, and a row without hover shows them (rule 6). */
+  /* One row of a list (ListRow). Its quiet action, its More button and any
+     control of its own stay in view, on a screen with a pointer and on one
+     without (rule 6). */
   .glim-list-row {
     display: flex;
     align-items: center;
@@ -6295,32 +6375,37 @@
     color: var(--stone-text-muted);
     font-size: var(--text-meta);
   }
-  .glim-list-row-actions {
+  :is(.glim-list-row-actions, .glim-list-row-end) {
     display: flex;
     flex: none;
+    align-items: center;
     gap: var(--space-1);
-    opacity: 0;
   }
-  .glim-list-row:is(:hover, :focus-within) > .glim-list-row-actions { opacity: 1; }
   /* A switch among the buttons is a setting, not one more button, so it keeps
      its distance from them. */
   .glim-list-row-actions > .glim-toggle:not(:last-child) { margin-inline-end: var(--space-6); }
   /* The lit row already wears --hover, which a quiet button would hover to and
      vanish into, so under the pointer it fills with the accent, as the row's
      tile does. */
-  .glim-list-row:is(:hover, :focus-within) > .glim-list-row-actions .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
+  .glim-list-row:is(:hover, :focus-within) > :is(.glim-list-row-actions, .glim-list-row-end) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
     background-color: var(--accent);
     color: var(--accent-contrast);
   }
-  .glim-list-row:is(:hover, :focus-within) > .glim-list-row-actions .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) > .glim-btn-glyph {
+  .glim-list-row:is(:hover, :focus-within) > :is(.glim-list-row-actions, .glim-list-row-end) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) > .glim-btn-glyph {
     color: var(--accent-contrast);
+  }
+  /* At rest on the lit row the quiet action steps up to --hover-raised, as
+     everything resting on a lit ground does (rule 21), and the More button
+     takes the same step while it is reached or its menu is open. */
+  .glim-list-row:is(:hover, :focus-within) > .glim-list-row-end > .glim-btn-subtle:not(:disabled, :hover, :focus-visible),
+  .glim-icon-btn.glim-list-row-more:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    background-color: var(--hover-raised);
   }
   /* Buttons that always show take room the name needs on a phone, so they drop
      under it, still at the end, before the name is squeezed. */
   .glim-list-row--steady { flex-wrap: wrap; }
   .glim-list-row--steady > .glim-list-row-text { flex: 1 1 12rem; }
-  .glim-list-row--steady > .glim-list-row-actions {
-    opacity: 1;
+  .glim-list-row--steady > :is(.glim-list-row-actions, .glim-list-row-end) {
     flex-wrap: wrap;
     justify-content: flex-end;
     max-width: 100%;
@@ -6344,9 +6429,6 @@
     color: var(--stone-text-sub);
     font-size: var(--text-subline);
     overflow-wrap: anywhere;
-  }
-  @media (hover: none) {
-    .glim-list-row-actions { opacity: 1; }
   }
   .glim-list-row { container: list-row / inline-size; }
   @container list-row (max-width: 30rem) {
@@ -7271,7 +7353,6 @@
   @media (prefers-reduced-motion: no-preference) {
     .glim-checkbox-box,
     .glim-rowmark { transition: background-color var(--motion-control-dur) var(--motion-ease); }
-    .glim-list-row-actions { transition: opacity var(--motion-control-dur) var(--motion-ease); }
     .glim-tree-toggle > svg { transition: rotate var(--motion-control-dur) var(--motion-ease); }
   }
 }
@@ -7647,6 +7728,26 @@
     outline-offset: -2px;
   }
   .glim-list-tr > td.glim-table-end { text-align: end; }
+  /* A cell with a quiet second line under its value, such as when a job runs
+     next under its schedule. The row grows to two lines, and a list drawn on
+     one line leaves the second out. */
+  :is(.glim-list-cell-main, .glim-list-cell-sub) { display: block; }
+  .glim-list-tr > td:has(> .glim-list-cell-sub) { padding-block: var(--space-3); }
+  .glim-list-cell-sub {
+    color: var(--stone-text-sub);
+    font-size: var(--text-subline);
+  }
+  .glim-list-tr[aria-selected="true"] .glim-list-cell-sub { color: inherit; }
+  /* One section per source inside the one card, under a plain title in the
+     sub-line size: a notch would make each section a card of its own. */
+  .glim-list-section > th {
+    padding: var(--space-6) var(--space-5) var(--space-2);
+    color: var(--stone-text-sub);
+    font-size: var(--text-subline);
+    font-weight: 600;
+    text-align: start;
+  }
+  tbody:first-of-type > .glim-list-section > th { padding-top: var(--space-2); }
   /* The (i) stands in room the last column keeps free at the header's end,
      outside the table, so it adds nothing to that column's name. */
   .glim-list-info {

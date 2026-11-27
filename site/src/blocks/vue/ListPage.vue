@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
-import { Button, Card, EmptyState, IconButton, ListRow, SkeletonRow, TextField } from "@glimstone/vue";
+import { Button, Card, EmptyState, ListRow, SkeletonRow, TextField, type ListRowMenu } from "@glimstone/vue";
 import { glyph, Glyph } from "../../vue/glyph";
 
 interface Backup {
@@ -29,7 +29,13 @@ function add() {
   filter.value = "";
 }
 const remove = (b: Backup) => (backups.value = backups.value.filter((x) => x !== b));
-const trash = glyph("IconTrash");
+const menuOf = (b: Backup): ListRowMenu => ({
+  label: "More",
+  items: [
+    { label: "Show files", glyph: glyph("IconFolderOpen"), onSelect: () => {} },
+    { label: "Delete", glyph: glyph("IconTrash"), onSelect: () => remove(b) },
+  ],
+});
 </script>
 
 <template>
@@ -45,12 +51,9 @@ const trash = glyph("IconTrash");
         <SkeletonRow :badge="false" value :actions="1" />
       </div>
       <div v-else-if="shown.length" style="display: grid; gap: 2px">
-        <ListRow v-for="b in shown" :key="b.name" :name="b.name" :status="b.failed ? { tone: 'fail', label: 'Failed' } : undefined">
+        <ListRow v-for="b in shown" :key="b.name" :name="b.name" :status="b.failed ? { tone: 'fail', label: 'Failed' } : undefined" :menu="menuOf(b)">
           <template #tile><Glyph name="IconArchive" /></template>
           <template #value>{{ b.size.split(" ")[0] }}&#x202f;<small>{{ b.size.split(" ")[1] }}</small></template>
-          <template #actions>
-            <IconButton :tip="`Delete ${b.name}`" :glyph="trash" @click="remove(b)" />
-          </template>
         </ListRow>
       </div>
       <EmptyState v-else-if="backups.length" nested :glyph="glyph('IconFilter')" title="No backups match the filter">

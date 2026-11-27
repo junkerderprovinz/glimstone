@@ -160,6 +160,12 @@ export const MARKS = {
     size: 16,
     body: '<path fill-rule="evenodd" d="M0 1.5C0 0.671573 0.671573 0 1.5 0H4c0.82843 0 1.5 0.671573 1.5 1.5v11c0 0.8284 -0.67157 1.5 -1.5 1.5H1.5C0.671573 14 0 13.3284 0 12.5v-11ZM10 0c-0.82843 0 -1.5 0.671573 -1.5 1.5v11c0 0.8284 0.67157 1.5 1.5 1.5h2.5c0.8284 0 1.5 -0.6716 1.5 -1.5v-11c0 -0.828427 -0.6716 -1.5 -1.5 -1.5H10Z" clip-rule="evenodd" stroke-width="1"></path>',
   },
+  /** `IconMore` from the assortment: the button that opens a row's other actions. */
+  more: {
+    viewBox: "0 0 14 14",
+    size: 16,
+    body: '<path fill-rule="evenodd" d="M7 14c3.866 0 7-3.134 7-7 0-3.866-3.134-7-7-7-3.866 0-7 3.134-7 7 0 3.866 3.134 7 7 7ZM4 8c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1Zm4-1c0 .552-.448 1-1 1s-1-.448-1-1 .448-1 1-1 1 .448 1 1Zm2 1c.552 0 1-.448 1-1s-.448-1-1-1-1 .448-1 1 .448 1 1 1Z" clip-rule="evenodd"/>',
+  },
   /** `IconResetArrow` from the assortment: put a timer or a pad back to where it started. */
   resetArrow: {
     viewBox: "1.5 1 13 13",

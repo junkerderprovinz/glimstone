@@ -763,10 +763,10 @@ export const GLOSSARY: GlossarySection[] = [
         proposal: true,
         code: ["ListRow", ".glim-list-row"],
         components: ["ListRow"],
-        rules: [6, 16],
+        rules: [6],
         text: {
-          en: "Glyph tile, name, value display and state badge at the end, and buttons that come in on hover and focus. With a click the whole row opens.",
-          de: "Glyphenkachel, Name, Wertanzeige und Plakette am Ende und Knöpfe, die erst bei Hover und Fokus kommen. Mit Klick öffnet die ganze Zeile.",
+          en: "Glyph tile, name, value display and state badge, and at the end one quiet action and a More button for the rest, both always in view. With a click the whole row opens.",
+          de: "Glyphenkachel, Name, Wertanzeige und Plakette, am Ende eine leise Aktion und ein Mehr-Knopf für alles andere, beide immer sichtbar. Mit Klick öffnet die ganze Zeile.",
         },
       },
       {
@@ -825,8 +825,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["ListTable"],
         rules: [7],
         text: {
-          en: "The list of a list page with its tools inside it: a click on a heading sorts, a ▾ filters by a column's values, typing floats a search into the list, and rows are picked as in a file manager. Enter or a double click opens a row.",
-          de: "Die Liste einer Listenseite mit ihren Werkzeugen darin: ein Klick auf eine Überschrift sortiert, ein ▾ filtert nach den Werten einer Spalte, Tippen holt eine Suche in die Liste, und Zeilen werden wie im Dateimanager gewählt. Enter oder ein Doppelklick öffnet eine Zeile.",
+          en: "The list of a list page with its tools inside it: a click on a heading sorts, a ▾ filters by a column's values, typing floats a search into the list, and rows are picked as in a file manager. Enter or a double click opens a row. Rows from several sources can stand in sections under plain titles.",
+          de: "Die Liste einer Listenseite mit ihren Werkzeugen darin: ein Klick auf eine Überschrift sortiert, ein ▾ filtert nach den Werten einer Spalte, Tippen holt eine Suche in die Liste, und Zeilen werden wie im Dateimanager gewählt. Enter oder ein Doppelklick öffnet eine Zeile. Zeilen aus mehreren Quellen können in Abschnitten unter schlichten Titeln stehen.",
         },
       },
       {
@@ -951,7 +951,7 @@ export const GLOSSARY: GlossarySection[] = [
         de: "Rechtsklick-Menü",
         code: ["ContextMenu", ".glim-menu"],
         components: ["ContextMenu"],
-        rules: [42],
+        rules: [42, 54],
         text: {
           en: "A menu at a point. Opened with the pointer, it shows its focus only once a key is pressed. Drawn in place here, and the button opens the real one.",
           de: "Ein Menü an einem Punkt. Mit der Maus geöffnet zeigt es seinen Fokus erst, wenn eine Taste kommt. Hier an Ort und Stelle gezeichnet, der Knopf öffnet das echte.",
@@ -965,7 +965,7 @@ export const GLOSSARY: GlossarySection[] = [
         proposal: true,
         code: ["MenuBar", ".glim-menubar"],
         components: ["MenuBar"],
-        rules: [42],
+        rules: [42, 54],
         text: {
           en: "The bar with File, Edit and View. Each of its menus is a context menu at its entry.",
           de: "Die Leiste mit Datei, Bearbeiten und Ansicht. Jedes Menü daraus ist ein Rechtsklick-Menü an seinem Eintrag.",
@@ -1067,6 +1067,19 @@ export const GLOSSARY: GlossarySection[] = [
     en: "Feedback",
     de: "Rückmeldung",
     entries: [
+      {
+        id: "status-summary",
+        en: "Status summary",
+        de: "Lagezeile",
+        proposal: true,
+        code: ["StatusSummary", ".glim-status-summary"],
+        components: ["StatusSummary"],
+        rules: [33],
+        text: {
+          en: "The top of an overview: one sentence on how things stand, with its mark, and under it only what waits for you, each count with its button. When nothing waits, the sentence stands alone.",
+          de: "Der Kopf einer Übersicht: ein Satz zur Lage mit seiner Marke, darunter nur, was auf dich wartet, jede Zahl mit ihrem Knopf. Wartet nichts, steht der Satz allein.",
+        },
+      },
       {
         id: "toast",
         en: "Toast",
