@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clockColumn, clockColumnKey, clockIndex, formatTime, parseTime, segmentText, showChosen, stepSegment, timeKey, timeRangeValue, timeWheel, typeDigit } from '../src/timePicker.ts';
+import { clockColumn, clockColumnKey, clockIndex, formatTime, parseTime, segmentText, showChosen, stepSegment, timeKey, timeRangeValue, timeWheel, typeDigit, wheelSegments } from '../src/timePicker.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 test('a time travels as two-digit hours and minutes', () => {
@@ -114,6 +114,56 @@ test('the wheel counts the minutes by their step, round the clock', () => {
 
 test('a wheel that only moves sideways leaves the segments to the page', () => {
   assert.equal(timeWheel([8, 30], 0, 0), null);
+});
+
+// A field of two segments, the second one focused, and a wheel turned over one of them.
+function wheelField(focused: number) {
+  const doc: { activeElement: unknown } = { activeElement: null };
+  const segments = [0, 1].map(() => ({ closest: (q: string) => (q === '.glim-time-seg' ? segment : null) }) as { closest: (q: string) => unknown });
+  let segment: unknown;
+  let listener: ((e: unknown) => void) | undefined;
+  const root = {
+    ownerDocument: doc,
+    querySelectorAll: () => segments,
+    addEventListener: (_: string, fn: (e: unknown) => void) => (listener = fn),
+    removeEventListener: () => (listener = undefined),
+  };
+  doc.activeElement = segments[focused];
+  const turn = (over: number, deltaY: number) => {
+    segment = segments[over];
+    const e = { target: segments[over], deltaY, prevented: false, preventDefault: () => (e.prevented = true) };
+    listener?.(e);
+    return e.prevented;
+  };
+  return { root: root as unknown as HTMLElement, turn, attached: () => listener !== undefined };
+}
+
+test('the wheel counts the segment that has the focus and keeps the page still', () => {
+  const field = wheelField(1);
+  const counted: [number, number][] = [];
+  wheelSegments(field.root, (at, deltaY) => (counted.push([at, deltaY]), true));
+  assert.equal(field.turn(1, -100), true);
+  assert.deepEqual(counted, [[1, -100]]);
+});
+
+test('a wheel over a segment without the focus scrolls the page', () => {
+  const field = wheelField(1);
+  let counted = false;
+  wheelSegments(field.root, () => (counted = true));
+  assert.equal(field.turn(0, -100), false);
+  assert.equal(counted, false);
+});
+
+test('a wheel the field does not count scrolls the page', () => {
+  const field = wheelField(0);
+  wheelSegments(field.root, () => false);
+  assert.equal(field.turn(0, 100), false);
+});
+
+test('the wheel lets go of the field when it is detached', () => {
+  const field = wheelField(0);
+  wheelSegments(field.root, () => true)();
+  assert.equal(field.attached(), false);
 });
 
 test('the clock offers every hour, and the minutes on the step grid', () => {

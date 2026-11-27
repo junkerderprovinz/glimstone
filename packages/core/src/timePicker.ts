@@ -156,6 +156,22 @@ export function timeWheel(values: readonly TimeSegmentValue[], at: number, delta
   return timeKey(values, at, deltaY < 0 ? "ArrowUp" : "ArrowDown", "", minuteStep)!.values;
 }
 
+/**
+ * Lets the wheel count a segment of the field at `root` while that segment
+ * has the focus, as in a number field (rule 14), so a page scrolled past the
+ * field never changes it. `count` says whether it counted, and only then does
+ * the page stay still. Returns the detach.
+ */
+export function wheelSegments(root: HTMLElement, count: (at: number, deltaY: number) => boolean): () => void {
+  const onWheel = (e: WheelEvent) => {
+    const segment = (e.target as Element).closest(".glim-time-seg");
+    if (!segment || segment !== root.ownerDocument.activeElement) return;
+    if (count([...root.querySelectorAll(".glim-time-seg")].indexOf(segment), e.deltaY)) e.preventDefault();
+  };
+  root.addEventListener("wheel", onWheel, { passive: false });
+  return () => root.removeEventListener("wheel", onWheel);
+}
+
 /** The options of the clock's column for the segment at `at`: every hour, or the minutes on the step's grid. */
 export function clockColumn(at: number, minuteStep = 1): number[] {
   const step = at % 2 === 1 ? minuteStep : 1;
