@@ -46,6 +46,23 @@
     "carbon-text-muted": {
       "$value": "{colour.stone-text-muted}",
       "$extensions": { "org.glimstone": { "tailwind": "color-carbon-textMuted" } }
+    },
+    "accent-select-ink": {
+      "$value": "{colour.stone-text}",
+      "$description": "A selection's words and glyph stand in the text colour on the selection's tint, so these two read --stone-text and go in 6.0.0, with the two steps the ink was set on.",
+      "$extensions": { "org.glimstone": { "dart": false } }
+    },
+    "accent-select-glyph": {
+      "$value": "{colour.stone-text}",
+      "$extensions": { "org.glimstone": { "dart": false } }
+    },
+    "select-ink-l-light": {
+      "$value": 0.46,
+      "$type": "number"
+    },
+    "select-ink-l-dark": {
+      "$value": 0.84,
+      "$type": "number"
     }
   }
 }

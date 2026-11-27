@@ -980,8 +980,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["SidebarRow"],
         rules: [5],
         text: {
-          en: "One destination in the rail, the navigation on the left. Active means a light tint of the accent, never a bar beside it. The rail itself is a card with a surface token of its own.",
-          de: "Ein Ziel in der Schiene, der Navigation links. Aktiv heißt eine helle Tönung des Akzents, nie ein Balken daneben. Die Schiene selbst ist eine Karte mit eigenem Flächen-Token.",
+          en: "One destination in the rail, the navigation on the left. Active means a tint of the accent under the name, never a bar beside it. The rail itself is a card with a surface token of its own.",
+          de: "Ein Ziel in der Schiene, der Navigation links. Aktiv heißt eine Tönung des Akzents unter dem Namen, nie ein Balken daneben. Die Schiene selbst ist eine Karte mit eigenem Flächen-Token.",
         },
         also: [{ en: "Rail", de: "Schiene", code: "--stone-sidebar" }],
       },

@@ -468,10 +468,10 @@ export function SelectorPage() {
       </ul>
       <H2>Colour</H2>
       <p>
-        The chosen segment takes a light tint of the accent, with its words in the accent's ink. The full accent fill
+        The chosen segment is tinted with the accent, with its words in the text colour. The full accent fill
         is kept for a view's one main action. Under rainbow a selector that sets a value tints its chosen segment in one
         colour, its place among the page's selectors. A tab strip, given a <code>hueOffset</code>, keeps a colour per
-        tab: an idle tab's glyph rests grey and shows the tab's colour under the pointer and once it is chosen.
+        tab: an idle tab's glyph rests grey and shows the tab's colour under the pointer, and the chosen tab is tinted in it.
       </p>
       <H2>Vertical tiles</H2>
       <Demo name="SelectorTiles" left />
@@ -557,12 +557,12 @@ export function SidebarRowPage() {
           itself, with its brand block and its groups, belongs to the app.
         </li>
         <li>
-          The active row takes a light tint of the accent, with its name in the accent's ink. Nothing else marks it: no
+          The active row is tinted with the accent, with its name in the text colour. Nothing else marks it: no
           bar beside it, no border.
         </li>
         <li>
-          An idle row's glyph rests grey and takes its colour, the accent or its rainbow position, under the pointer and
-          when the row is active.
+          An idle row's glyph rests grey and takes its colour, the accent or its rainbow position, under the pointer. On
+          the active row the colour is in the tint, and the glyph stands in the text colour.
         </li>
         <li>
           The rail has a label mode of its own. Glyph mode narrows the rail to <code>--rail-narrow</code>; reactive keeps
@@ -1886,7 +1886,7 @@ export function TreePage() {
           This is the one thing that opens in place (rule 26), because the rows are what it is for: a fold hides a part of
           a page, and a tree's rows are the content being walked through.
         </li>
-        <li>The chosen row takes a light tint of the accent. Double click and Enter report the row as acted on, for a picker that takes it at once.</li>
+        <li>The chosen row is tinted with the accent. Double click and Enter report the row as acted on, for a picker that takes it at once.</li>
         <li>A row gets the glyph it names, and <code>openGlyph</code> while it is open.</li>
         <li>It draws no ground of its own, so it goes into a <code>glim-well</code> or a card as it is.</li>
       </ul>

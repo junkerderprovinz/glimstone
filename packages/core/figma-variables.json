@@ -709,14 +709,6 @@
   },
   {
    "action": "CREATE",
-   "id": "variable:colour.accent-select",
-   "name": "colour/accent-select",
-   "variableCollectionId": "collection:Colour",
-   "resolvedType": "COLOR",
-   "description": "A selection: the chosen nav row, tile or segment, a light tint of the accent over what it lies on. The full accent fill is kept for the one primary action of a view and for small state marks. A rainbow position tints it with its hue, and reactive mode rests it on a neutral step until the selection is reached."
-  },
-  {
-   "action": "CREATE",
    "id": "variable:colour.status-info-text",
    "name": "colour/status-info-text",
    "variableCollectionId": "collection:Colour",
@@ -2397,30 +2389,6 @@
     "g": 0.7686274509803922,
     "b": 0.09803921568627451,
     "a": 0.14
-   }
-  },
-  {
-   "variableId": "variable:colour.accent-select",
-   "modeId": "mode:Colour:Light",
-   "value": {
-    "type": "VARIABLE_ALIAS",
-    "id": "variable:colour.accent-soft"
-   }
-  },
-  {
-   "variableId": "variable:colour.accent-select",
-   "modeId": "mode:Colour:Dark",
-   "value": {
-    "type": "VARIABLE_ALIAS",
-    "id": "variable:colour.accent-soft"
-   }
-  },
-  {
-   "variableId": "variable:colour.accent-select",
-   "modeId": "mode:Colour:OLED",
-   "value": {
-    "type": "VARIABLE_ALIAS",
-    "id": "variable:colour.accent-soft"
    }
   },
   {

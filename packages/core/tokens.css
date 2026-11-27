@@ -377,28 +377,23 @@
      subtree redefines this one and leaves --accent-ink on the single accent. */
   --accent-glyph: var(--accent-ink);
 
-  /* A selection: the chosen nav row, tile or segment, a light tint of the
-     accent over what it lies on. The full accent fill is kept for the one
-     primary action of a view and for small state marks. A rainbow position
-     tints it with its hue, and reactive mode rests it on a neutral step until
-     the selection is reached. */
-  --accent-select: var(--accent-soft);
+  /* How much of the accent a selection's tint carries on each ramp: enough to
+     read as a coloured button, short of the full fill that belongs to the one
+     main action and the small marks. The words and the glyph on it are the text
+     colour, and the share is the most that keeps them at 4.5:1 on the deepest
+     ground a selection lies on, a chip's surface2 on the light ramp and a
+     groove's surface3 on the dark ones. Every preset and rainbow position holds
+     at these shares; applyAccent sets --accent-select-share-light or
+     --accent-select-share-dark where a picked colour needs less
+     (accentSelectShares in contrast.ts). */
+  --select-share-light: 36%;
+  --select-share-dark: 30%;
 
-  /* The accent's ink on a selection's tint, a step further from the ground than
-     --accent-ink. A tint can lie in a selector's groove, the deepest ground a
-     selection stands on: on the dark ramps that is surface3, on the light one a
-     chip's surface2, since a chosen segment in the groove is lifted onto the
-     card there. On those grounds every preset reads at 4.9:1 or more.
-     applyAccent sets --accent-select-ink-light or --accent-select-ink-dark only
-     where a picked colour would still miss 4.5:1, which no colour has been
-     found to do (accentSelectInks in contrast.ts). */
-  --select-ink-l-light: 0.46;
-  --select-ink-l-dark: 0.84;
-  --accent-select-ink: light-dark(var(--accent-select-ink-light, oklab(from var(--accent) min(l, var(--select-ink-l-light)) calc(a * min(1, var(--select-ink-l-light) / l)) calc(b * min(1, var(--select-ink-l-light) / l)))), var(--accent-select-ink-dark, oklab(from var(--accent) max(l, var(--select-ink-l-dark)) calc(a * min(1, (1 - var(--select-ink-l-dark)) / (1 - l))) calc(b * min(1, (1 - var(--select-ink-l-dark)) / (1 - l))))));
-
-  /* The glyph of a selection. Rainbow never colours text, so a hued subtree
-     gives the words the text colour and this glyph its hue. */
-  --accent-select-glyph: var(--accent-select-ink);
+  /* A selection: the chosen nav row, tile, segment or tree row, the accent laid
+     over what it lies on at the ramp's share. A rainbow position tints it with
+     its hue, and reactive mode rests it on a neutral step until the selection
+     is reached. */
+  --accent-select: light-dark(color-mix(in srgb, var(--accent) var(--accent-select-share-light, var(--select-share-light)), transparent), color-mix(in srgb, var(--accent) var(--accent-select-share-dark, var(--select-share-dark)), transparent));
 
   /* Four state hues, soft and set on one band of lightness per theme, so none
      of them shouts over the others. A hue's text stands a step further from the
@@ -560,6 +555,14 @@
   --carbon-text: var(--stone-text);
   --carbon-text-sub: var(--stone-text-sub);
   --carbon-text-muted: var(--stone-text-muted);
+
+  /* A selection's words and glyph stand in the text colour on the selection's
+     tint, so these two read --stone-text and go in 6.0.0, with the two steps
+     the ink was set on. */
+  --accent-select-ink: var(--stone-text);
+  --accent-select-glyph: var(--stone-text);
+  --select-ink-l-light: 0.46;
+  --select-ink-l-dark: 0.84;
 }
 
 /* Chart colours (rule 50), every one an OKLCH value written out, so a phone app
@@ -620,8 +623,6 @@
     --field-placeholder: light-dark(oklch(from var(--accent) 0.32 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.88 min(calc(c * 0.05), 0.009) h));
     --ink-l-light: 0.40;
     --ink-l-dark: 0.84;
-    --select-ink-l-light: 0.38;
-    --select-ink-l-dark: 0.88;
     --status-neutral-text: light-dark(#525252, #c6c6c6);
     --hairline: inset 0 0 0 1px var(--stone-border);
   }
@@ -639,8 +640,6 @@
   --field-placeholder: light-dark(oklch(from var(--accent) 0.32 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.88 min(calc(c * 0.05), 0.009) h));
   --ink-l-light: 0.40;
   --ink-l-dark: 0.84;
-  --select-ink-l-light: 0.38;
-  --select-ink-l-dark: 0.88;
   --status-neutral-text: light-dark(#525252, #c6c6c6);
   --hairline: inset 0 0 0 1px var(--stone-border);
 }
@@ -1228,9 +1227,7 @@
     --accent-soft: var(--item-hue-soft);
     --accent-glyph: var(--item-hue-glyph);
     --accent-hover: color-mix(in srgb, var(--item-hue) 85%, var(--stone-text));
-    --accent-select: var(--item-hue-soft);
-    --accent-select-ink: var(--stone-text);
-    --accent-select-glyph: var(--item-hue-glyph);
+    --accent-select: light-dark(color-mix(in srgb, var(--item-hue) var(--select-share-light), transparent), color-mix(in srgb, var(--item-hue) var(--select-share-dark), transparent));
     /* Reactive mode leaves this alone: the ring only paints on focus, which
        brings the hue back through :focus-within. */
     --focus-ring: var(--item-hue-ring);
@@ -1304,8 +1301,7 @@
     --accent-soft: transparent;
     --accent-glyph: var(--stone-text-muted);
     /* A selection still shows at rest, on a neutral step. */
-    --accent-select: color-mix(in srgb, var(--stone-text) 8%, transparent);
-    --accent-select-glyph: var(--stone-text);
+    --accent-select: color-mix(in srgb, var(--stone-text) 12%, transparent);
   }
   [data-rainbow='reactive'] .glim-hue:hover,
   [data-rainbow='reactive'] .glim-hue:focus-within,
@@ -1315,8 +1311,7 @@
     --accent-soft: var(--item-hue-soft);
     /* Restated because the resting rule above muted the glyph too. */
     --accent-glyph: var(--item-hue-glyph);
-    --accent-select: var(--item-hue-soft);
-    --accent-select-glyph: var(--item-hue-glyph);
+    --accent-select: light-dark(color-mix(in srgb, var(--item-hue) var(--select-share-light), transparent), color-mix(in srgb, var(--item-hue) var(--select-share-dark), transparent));
   }
 
   :focus-visible {
@@ -5122,19 +5117,19 @@
     background-color: var(--hover);
     color: var(--stone-text);
   }
-  /* The chosen segment is tinted, not filled (rule 3). In a groove on the
-     light ramp the tint lies on the card's white, lifting the segment out of
-     the grey groove, and on the dark ramps on the groove itself, which is
-     already lighter than the card. A chip lays it over its own surface2. */
+  /* The chosen segment is tinted, short of the full fill (rule 3), with its
+     words and glyph in the text colour. In a groove on the light ramp the tint
+     lies on the card's white, lifting the segment out of the grey groove, and
+     on the dark ramps on the groove itself, which is already lighter than the
+     card. A chip lays it over its own surface2. */
   .glim-sel .glim-sel-seg.glim-active {
     background-color: light-dark(var(--stone-surface), transparent);
     background-image: linear-gradient(var(--accent-select), var(--accent-select));
-    color: var(--accent-select-ink);
+    color: var(--stone-text);
     font-weight: 600;
     box-shadow: var(--elevation-control);
   }
   .glim-sel--chip .glim-sel-seg.glim-active { background-color: var(--stone-surface2); }
-  .glim-sel .glim-sel-seg.glim-active > svg { color: var(--accent-select-glyph); }
   /* A strip that picks one value is one track, and its fill sits on a thumb
      under the segments that glides from the old choice to the new one
      (watchSelectorThumb). Until the thumb is placed the chosen segment keeps
@@ -5253,8 +5248,8 @@
   /* The tab-strip colour rule: an idle tab's glyph rests grey and takes its
      colour when it is reached, the accent or its rainbow hue through
      --accent-glyph, which `.glim-hue` redefines. A grey glyph at rest leaves
-     the colour to the one tab that is chosen, whose glyph wears the tint's
-     ink. */
+     the colour to the one tab that is chosen, whose tint carries it while its
+     glyph takes the words' colour. */
   .glim-sel-seg.glim-hue-icon:not(.glim-active) > svg,
   .glim-sel-tile:not(.glim-active) > svg,
   .glim-nav-row:not(.glim-active) > svg,
@@ -5307,10 +5302,9 @@
      as the tiles around it. */
   .glim-sel-tile.glim-active {
     background-image: linear-gradient(var(--accent-select), var(--accent-select));
-    color: var(--accent-select-ink);
+    color: var(--stone-text);
     font-weight: 600;
   }
-  .glim-sel-tile.glim-active > svg { color: var(--accent-select-glyph); }
   .glim-sel-tile > svg {
     width: 1.25rem;
     height: 1.25rem;
@@ -5393,12 +5387,8 @@
   }
   .glim-nav-row.glim-active {
     background-color: var(--accent-select);
-    color: var(--accent-select-ink);
+    color: var(--stone-text);
     font-weight: 600;
-  }
-  .glim-nav-row.glim-active > svg,
-  .glim-nav-row.glim-active > .glim-nav-row-main > svg {
-    color: var(--accent-select-glyph);
   }
   @media (prefers-reduced-motion: no-preference) {
     .glim-nav-row:not(.glim-active):hover { translate: 2px 0; }
@@ -6386,7 +6376,7 @@
   .glim-well .glim-tree-row:not([aria-selected="true"]):hover { background-color: var(--hover); }
   .glim-tree-row[aria-selected="true"] {
     background-color: var(--accent-select);
-    color: var(--accent-select-ink);
+    color: var(--stone-text);
     font-weight: 600;
   }
   .glim-tree-toggle {
