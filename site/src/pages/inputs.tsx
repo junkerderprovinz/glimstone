@@ -117,7 +117,7 @@ export function DatePickerPage() {
 export function TimePickerPage() {
   return (
     <>
-      <p className="lead">A time of day in one field, such as when a backup starts, and a span of two, such as the quiet hours. Type it, count it with the arrows or the wheel, or pick it from the clock.</p>
+      <p className="lead">A time of day in one field, such as when a backup starts, and a span of two, such as the quiet hours. Type it, count it with the arrows or the wheel, or press into it and pick it on the clock face.</p>
       <Demo name="TimePickerHours" />
       <Code
         code={`import { TimePicker, TimeRangePicker } from "@glimstone/react";
@@ -136,9 +136,11 @@ export function TimePickerPage() {
         <li>The arrows count the segment round the clock, Home and End go to its ends, and <code>minuteStep</code> sets how far the minutes move.</li>
         <li>The wheel counts the segment that has the focus, as the arrows do. Over a segment without the focus it scrolls the page, so scrolling past the field never changes it.</li>
         <li>Digits type the segment and move on once it is full. Backspace empties a segment, and in an empty one steps back.</li>
-        <li>The clock button at the end of the field opens the hours and the minutes as two lists, each scrolled to its chosen value. A press on an hour sets it, a press on a minute sets it and closes the clock.</li>
+        <li>A press into the field opens a clock face beside it, the hours for the hour segment and the minutes for the minute segment. The hours stand on two rings, 1 to 12 outside and 13 to 23 and 00 inside.</li>
+        <li>A press or a drag on the face points the hand. An hour picked turns the face to the minutes, and a minute picked closes it. The wheel over the face turns the hand a step a notch.</li>
+        <li>The focus stays in the segments, so typing and the arrows go on working while the face is open, and the hand follows them.</li>
         <li>A time travels as "08:30". While a segment is empty the value is null, and the field keeps what was typed.</li>
-        <li><code>TimeRangePicker</code> holds a start and an end in one field, such as 08:00 to 17:00, each with its own clock button, and hands over both.</li>
+        <li><code>TimeRangePicker</code> holds a start and an end in one field, such as 08:00 to 17:00, and hands over both. A press into a half opens the face for that half.</li>
         <li>A time is data, so the segments run left to right in a right-to-left language too.</li>
       </ul>
       <H2>Behaviour</H2>
