@@ -14,7 +14,6 @@
       items: [
         { label: "New folder", glyph: glyph("IconFolderAdd"), shortcut: "F7", onSelect: run("New folder") },
         { label: "Upload", glyph: glyph("IconUpload"), onSelect: run("Upload") },
-        "-",
         { label: "Delete", glyph: glyph("IconTrash"), shortcut: "Del", onSelect: run("Delete") },
       ],
     },

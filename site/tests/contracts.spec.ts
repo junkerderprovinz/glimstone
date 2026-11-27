@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import GLYPHS from "../../packages/core/glyphs.json" with { type: "json" };
 import jsQR from "jsqr";
 import { MARKS } from "../../packages/core/src/marks.ts";
+import { statusSummaryView } from "../../packages/core/src/statusSummary.ts";
 import { VPN_MARKS } from "../../packages/core/src/vpnMarks.ts";
 import { relook } from "./page";
 
@@ -2976,6 +2977,35 @@ test.describe("ContextMenu", () => {
     expect(box.x + box.width).toBeLessThanOrEqual(view.width);
     expect(box.y + box.height).toBeLessThanOrEqual(view.height);
   });
+
+  test("[menu-end] a menu opened with end lines its end edge up with the point", async ({ page }) => {
+    await open(page, "/components/list-row");
+    const more = stage(page, "ListRowBasic").getByRole("group", { name: "archive-copy", exact: true }).getByRole("button", { name: "More" });
+    const edges = async () => {
+      await more.click();
+      const rowMenu = page.getByRole("menu", { name: "More" });
+      await expect(rowMenu).toBeVisible();
+      const [button, list] = [(await more.boundingBox())!, (await rowMenu.boundingBox())!];
+      await page.keyboard.press("Escape");
+      return { button, list };
+    };
+    const ltr = await edges();
+    expect(ltr.list.x + ltr.list.width).toBeCloseTo(ltr.button.x + ltr.button.width, 0);
+    await page.evaluate(() => (document.documentElement.dir = "rtl"));
+    const rtl = await edges();
+    expect(rtl.list.x).toBeCloseTo(rtl.button.x, 0);
+  });
+
+  test("[menu-delete] Delete stands like every other row", async ({ page }) => {
+    await open(page, "/components/menu-bar");
+    await stage(page, "MenuBarDemo").getByRole("menuitem", { name: "File" }).click();
+    const file = page.locator("#demo-bar-file");
+    const look = (name: string) =>
+      file.getByRole("menuitem", { name }).evaluate((row) => ({ ink: getComputedStyle(row).color, glyph: getComputedStyle(row.querySelector(".glim-menu-glyph")!).color, after: row.previousElementSibling?.getAttribute("role") ?? null }));
+    const [upload, remove] = [await look("Upload"), await look("Delete")];
+    expect({ ink: remove.ink, glyph: remove.glyph }).toEqual({ ink: upload.ink, glyph: upload.glyph });
+    expect(remove.after).toBe("menuitem");
+  });
 });
 
 test.describe("MenuBar", () => {
@@ -3669,47 +3699,79 @@ test.describe("RowMark", () => {
 test.describe("ListRow", () => {
   const demo = (page: Page) => stage(page, "ListRowBasic");
   const row = (page: Page, name: string) => demo(page).getByRole("group", { name, exact: true });
-  const actions = (page: Page, name: string) => row(page, name).locator(".glim-list-row-actions");
-  const shown = (el: Locator) => el.evaluate((e) => getComputedStyle(e).opacity);
+  const end = (page: Page, name: string) => row(page, name).locator(".glim-list-row-end");
+  const action = (page: Page, name: string) => end(page, name).getByRole("button", { name: "Run" });
+  const more = (page: Page, name: string) => end(page, name).getByRole("button", { name: "More" });
+  const rowMenu = (page: Page) => page.getByRole("menu", { name: "More" });
+  const output = (page: Page) => demo(page).locator("output");
+  const ground = (el: Locator) => el.evaluate((e) => getComputedStyle(e).backgroundColor);
 
-  test("[list-row-rest] the buttons are out of sight at rest", async ({ page }) => {
+  test("[list-row-rest] the action and the More button are in view at rest", async ({ page }) => {
     await open(page, "/components/list-row");
     await page.mouse.move(0, 0);
-    await expect(row(page, "nightly-backup").locator(".glim-pill").first()).toBeVisible();
-    await expect.poll(() => shown(actions(page, "nightly-backup"))).toBe("0");
+    await expect(action(page, "nightly-backup")).toBeVisible();
+    await expect(more(page, "nightly-backup")).toBeVisible();
+    const before = await more(page, "nightly-backup").boundingBox();
+    await row(page, "nightly-backup").hover({ position: { x: 60, y: 10 } });
+    expect(await more(page, "nightly-backup").boundingBox()).toEqual(before);
   });
 
-  test("[list-row-hover] the pointer brings the buttons and fills the tile", async ({ page }) => {
+  test("[list-row-hover] the pointer lights the row, fills the tile and steps the action up", async ({ page }) => {
     await open(page, "/components/list-row");
+    await page.mouse.move(0, 0);
     const tile = row(page, "nightly-backup").locator(".glim-list-row-tile");
-    const ground = () => tile.evaluate((e) => getComputedStyle(e).backgroundColor);
-    const rest = await ground();
-    await row(page, "nightly-backup").hover();
-    await expect.poll(() => shown(actions(page, "nightly-backup"))).toBe("1");
-    await expect.poll(ground).not.toBe(rest);
-    await actions(page, "nightly-backup").getByRole("button", { name: "Edit" }).hover();
-    await expect.poll(() => shown(actions(page, "nightly-backup"))).toBe("1");
+    const [rowRest, tileRest, actionRest] = [await ground(row(page, "nightly-backup")), await ground(tile), await ground(action(page, "nightly-backup"))];
+    await row(page, "nightly-backup").hover({ position: { x: 60, y: 10 } });
+    await expect.poll(() => ground(row(page, "nightly-backup"))).not.toBe(rowRest);
+    await expect.poll(() => ground(tile)).not.toBe(tileRest);
+    await expect.poll(() => ground(action(page, "nightly-backup"))).not.toBe(actionRest);
   });
 
-  test("[list-row-focus] the focus brings the buttons", async ({ page }) => {
+  test("[list-row-focus] Tab reaches the action, then the More button", async ({ page }) => {
     await open(page, "/components/list-row");
     await row(page, "nightly-backup").focus();
-    await expect.poll(() => shown(actions(page, "nightly-backup"))).toBe("1");
     await page.keyboard.press("Tab");
     await expect(page.locator(":focus")).toHaveAttribute("aria-label", "Runs at three in the morning.");
     await page.keyboard.press("Tab");
-    await expect(actions(page, "nightly-backup").getByRole("button", { name: "Edit" })).toBeFocused();
+    await expect(action(page, "nightly-backup")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(more(page, "nightly-backup")).toBeFocused();
+  });
+
+  test("[list-row-more] the More button opens every other action under it", async ({ page }) => {
+    await open(page, "/components/list-row");
+    await more(page, "nightly-backup").focus();
+    await page.keyboard.press("Enter");
+    await expect(rowMenu(page)).toBeVisible();
+    await expect(more(page, "nightly-backup")).toHaveAttribute("aria-expanded", "true");
+    await expect(rowMenu(page).getByRole("menuitem")).toHaveText(["Pause", "Edit", "Show runs", "Delete"]);
+    await expect(rowMenu(page).getByRole("separator")).toHaveCount(0);
+    const [button, list] = [(await more(page, "nightly-backup").boundingBox())!, (await rowMenu(page).boundingBox())!];
+    expect(list.y).toBeGreaterThan(button.y + button.height - 1);
+    await page.keyboard.press("Escape");
+    await expect(rowMenu(page)).toBeHidden();
+    await expect(more(page, "nightly-backup")).toBeFocused();
+    await more(page, "nightly-backup").click();
+    await rowMenu(page).getByRole("menuitem", { name: "Edit" }).click();
+    await expect(rowMenu(page)).toBeHidden();
+    await expect(output(page)).toHaveText("Opened 0. Last choice: Edit.");
+  });
+
+  test("[list-row-action] the action runs once and the row stays shut", async ({ page }) => {
+    await open(page, "/components/list-row");
+    await action(page, "nightly-backup").click();
+    await expect(output(page)).toHaveText("Opened 0. Last choice: Run.");
   });
 
   test("[list-row-open] a click, Enter and Space open the row", async ({ page }) => {
     await open(page, "/components/list-row");
     await row(page, "nightly-backup").click({ position: { x: 60, y: 10 } });
-    await expect(demo(page).locator("output")).toHaveText("Opened 1");
+    await expect(output(page)).toContainText("Opened 1.");
     await row(page, "nightly-backup").focus();
     await page.keyboard.press("Enter");
-    await expect(demo(page).locator("output")).toHaveText("Opened 2");
+    await expect(output(page)).toContainText("Opened 2.");
     await page.keyboard.press("Space");
-    await expect(demo(page).locator("output")).toHaveText("Opened 3");
+    await expect(output(page)).toContainText("Opened 3.");
   });
 
   test("[list-row-still] a row without a handler is no tab stop", async ({ page }) => {
@@ -3717,12 +3779,13 @@ test.describe("ListRow", () => {
     await expect(row(page, "archive-copy")).not.toHaveAttribute("tabindex", /./);
   });
 
-  test("[list-row-actions] its buttons and its (i) do not open it", async ({ page }) => {
+  test("[list-row-actions] its buttons, its menu and its (i) do not open it", async ({ page }) => {
     await open(page, "/components/list-row");
-    await row(page, "nightly-backup").hover();
-    await actions(page, "nightly-backup").getByRole("button", { name: "Edit" }).click();
+    await action(page, "nightly-backup").click();
+    await more(page, "nightly-backup").click();
+    await rowMenu(page).getByRole("menuitem", { name: "Pause" }).click();
     await row(page, "nightly-backup").locator(".glim-info-icon").click();
-    await expect(demo(page).locator("output")).toHaveText("Opened 0");
+    await expect(output(page)).toContainText("Opened 0.");
   });
 
   test("[list-row-ellipsis] a long name ends in an ellipsis", async ({ page }) => {
@@ -3733,11 +3796,12 @@ test.describe("ListRow", () => {
     expect(look.height).toBeCloseTo(other, 1);
   });
 
-  test("[list-row-steady] a row with a quiet line keeps its buttons in view", async ({ page }) => {
+  test("[list-row-steady] a row with a quiet line drops its buttons under the name on a narrow screen", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
     await open(page, "/components/list-row");
     await expect(row(page, "weekly-offsite").locator(".glim-list-row-meta")).toHaveText("Last run yesterday, 22:00 · next on Sunday");
-    await expect.poll(() => shown(actions(page, "weekly-offsite"))).toBe("1");
-    await expect.poll(() => shown(actions(page, "archive-copy"))).toBe("0");
+    const [name, buttons] = [(await row(page, "weekly-offsite").locator(".glim-list-row-text").boundingBox())!, (await end(page, "weekly-offsite").boundingBox())!];
+    expect(buttons.y).toBeGreaterThanOrEqual(name.y + name.height - 1);
   });
 
   test("[list-row-narrow] below 600px the badges go", async ({ page }) => {
@@ -3750,10 +3814,11 @@ test.describe("ListRow", () => {
 test.describe("ListRow on a touch screen", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 800, height: 800 } });
 
-  test("[list-row-touch] the buttons stay visible", async ({ page }) => {
+  test("[list-row-touch] the action and the More button are in view", async ({ page }) => {
     await open(page, "/components/list-row");
-    const actions = stage(page, "ListRowBasic").locator(".glim-list-row-actions").first();
-    expect(await actions.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+    const end = stage(page, "ListRowBasic").locator(".glim-list-row-end").first();
+    await expect(end.getByRole("button", { name: "Run" })).toBeVisible();
+    await expect(end.getByRole("button", { name: "More" })).toBeVisible();
   });
 });
 
@@ -6228,5 +6293,44 @@ test.describe("The fortress without a framework", () => {
     await done.getByRole("button", { name: "Close" }).click();
     await expect(card(page).locator('[data-fortress="removed"]')).toContainText("Removed: Delta on Atlas.");
     await expect(card(page).locator('[data-fortress-app="delta"]')).toHaveCount(0);
+  });
+});
+
+test.describe("StatusSummary", () => {
+  const demo = (page: Page) => stage(page, "StatusSummaryBasic");
+  const summary = (page: Page) => demo(page).locator(".glim-status-summary");
+
+  test("[summary-needs] only the needs that count something stand under the sentence, each with its button", async ({ page }) => {
+    await open(page, "/components/status-summary");
+    await expect(summary(page).locator(".glim-status-summary-title")).toHaveText("Documents needs a look");
+    const needs = summary(page).getByRole("listitem");
+    await expect(needs).toHaveCount(2);
+    await expect(needs.first().locator(".glim-status-summary-count")).toHaveText("2");
+    await expect(needs.first().locator(".glim-status-summary-label")).toHaveText("conflicts wait for your decision");
+    await expect(needs.first().getByRole("button", { name: "Resolve" })).toBeVisible();
+    await expect(summary(page)).not.toContainText("anomalies");
+  });
+
+  test("[summary-run] a need's row and its button run its action once", async ({ page }) => {
+    await open(page, "/components/status-summary");
+    const need = summary(page).getByRole("listitem").first();
+    await need.getByRole("button", { name: "Resolve" }).click();
+    await expect(demo(page).locator("output")).toHaveText("Last choice: Resolve.");
+    await summary(page).getByRole("listitem").nth(1).click({ position: { x: 80, y: 10 } });
+    await expect(demo(page).locator("output")).toHaveText("Last choice: Show run.");
+  });
+
+  test("[summary-line] with nothing waiting the sentence stands alone", async ({ page }) => {
+    await open(page, "/components/status-summary");
+    await demo(page).getByRole("switch", { name: "All good" }).click();
+    await expect(summary(page).locator(".glim-status-summary-title")).toHaveText("All is well");
+    await expect(summary(page).getByRole("list")).toHaveCount(0);
+    await expect(summary(page)).toHaveAttribute("data-tone", "ok");
+  });
+
+  test("[summary-never-ok] a summary that says ok while something waits shows the warning", () => {
+    const need = { count: 1, label: "conflict waits", action: { label: "Resolve", labelKey: null, onClick: () => {} } };
+    expect(statusSummaryView("ok", [need]).tone).toBe("warn");
+    expect(statusSummaryView("ok", [{ ...need, count: 0 }]).tone).toBe("ok");
   });
 });

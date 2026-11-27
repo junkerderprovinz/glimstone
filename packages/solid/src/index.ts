@@ -54,6 +54,7 @@ export * from "./SignInReauthWindow.tsx";
 export * from "./SignInTile.tsx";
 export * from "./NotifyCard.tsx";
 export * from "./SkeletonRow.tsx";
+export * from "./StatusSummary.tsx";
 export * from "./SubCard.tsx";
 export * from "./Table.tsx";
 export * from "./TextField.tsx";

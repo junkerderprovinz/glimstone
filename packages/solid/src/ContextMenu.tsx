@@ -42,6 +42,8 @@ export interface ContextMenuProps {
   items: MenuEntry[];
   /** Stand the menu on the point instead, for a menu opened from a bar at the bottom. */
   above?: boolean;
+  /** Line the menu's end edge up with the point, for a menu opened from a button at a row's end (`menuPointUnder()`). */
+  end?: boolean;
   /** The menu's accessible name. */
   label?: string;
   /** The menu element's id, for a caller or a script that looks for it. */
@@ -172,7 +174,7 @@ function Rows(props: { entries: MenuEntry[]; openAt?: number; onPick: (row: numb
 }
 
 export function ContextMenu(props: ContextMenuProps) {
-  const merged = mergeProps({ above: false, fromEnd: false }, props);
+  const merged = mergeProps({ above: false, end: false, fromEnd: false }, props);
   let menu!: HTMLDivElement;
   let subMenu: HTMLDivElement | undefined;
   const asker = focusedAsker();
@@ -201,7 +203,7 @@ export function ContextMenu(props: ContextMenuProps) {
   };
 
   createEffect(() => {
-    setPos(placeMenu(merged.x, merged.y, { width: menu.offsetWidth, height: menu.offsetHeight }, viewport(), merged.above));
+    setPos(placeMenu(merged.x, merged.y, { width: menu.offsetWidth, height: menu.offsetHeight }, viewport(), merged.above, merged.end, getComputedStyle(menu).direction === "rtl"));
   });
 
   onMount(() => {

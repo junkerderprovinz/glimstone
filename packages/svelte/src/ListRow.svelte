@@ -1,9 +1,11 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
-  import type { ListRowStatus } from "@glimstone/core";
+  import type { ListRowAction as CoreListRowAction, ListRowMenu as CoreListRowMenu, ListRowStatus } from "@glimstone/core";
 
   export type { ListRowStatus } from "@glimstone/core";
+  export type ListRowAction = CoreListRowAction<Snippet>;
+  export type ListRowMenu = CoreListRowMenu<Snippet>;
 
   export interface ListRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "class"> {
     name: string;
@@ -13,7 +15,7 @@
     mono?: boolean;
     /** A quiet line under the name, such as when it was made or where it comes from. */
     meta?: string;
-    /** Keeps the buttons in view at rest, for a short list of the person's own things, where each row's buttons are the point. */
+    /** Lets the buttons drop under the name where the row is narrow, for a short list of the person's own things, where each row's buttons are the point. */
     steady?: boolean;
     /** The glyph at the row's start, which fills with the accent while the row is reached. */
     tile?: Snippet;
@@ -26,23 +28,42 @@
     /** The row's figure, such as a size, in a column of fixed width at its end,
      *  so a status beside it moves nothing. A unit in <small> stands quieter. */
     value?: Snippet;
-    /** The buttons that come in on hover and focus. A press on one does not open the row. */
+    /** A control of the row's own, such as its switch, before the action. Buttons go in `action` and `menu`. A press on it does not open the row. */
     actions?: Snippet;
+    /** The one action the row keeps in view, such as Run, as a quiet button. */
+    action?: ListRowAction;
+    /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
+    menu?: ListRowMenu;
     class?: string;
   }
 </script>
 
 <script lang="ts">
-  import { listRowStatus } from "@glimstone/core";
+  import { listRowStatus, menuPointUnder, takePageHue } from "@glimstone/core";
+  import Button from "./Button.svelte";
+  import ContextMenu from "./ContextMenu.svelte";
+  import IconTipButton from "./IconTipButton.svelte";
   import InfoBubble from "./InfoBubble.svelte";
   import MarkSvg from "./MarkSvg.svelte";
+  import { IconMore } from "./glyphs.js";
 
-  // One row of a list: a glyph tile, the name, badges and buttons that come in on
-  // hover and focus (rule 6). A click handler makes the whole row a way into its
-  // object, by keyboard too. The other props of a <div> go to the row.
-  let { name, tip, mono, meta, steady, tile, badges, status, value, actions, class: className, onclick, onkeydown, ...rest }: ListRowProps = $props();
+  // One row of a list: a glyph tile, the name, badges, and at its end one quiet
+  // action and a More button for the rest, both in view (rule 6). A click
+  // handler makes the whole row a way into its object, by keyboard too. The
+  // other props of a <div> go to the row.
+  let { name, tip, mono, meta, steady, tile, badges, status, value, actions, action, menu, class: className, onclick, onkeydown, ...rest }: ListRowProps = $props();
+
+  // The row narrows its action to the glyph below this window width, as a connection row does.
+  const NARROW = 640;
+  let menuAt = $state<{ x: number; y: number } | null>(null);
+  let more = $state<HTMLElement | null>(null);
 
   const stay = (e: MouseEvent) => e.stopPropagation();
+  const reach = (e: Event) => takePageHue(e.currentTarget as HTMLElement);
+  function toggleMenu(e: MouseEvent & { currentTarget: EventTarget & HTMLElement }) {
+    more = e.currentTarget;
+    menuAt = menuAt ? null : menuPointUnder(e.currentTarget);
+  }
 
   function keys(e: KeyboardEvent & { currentTarget: EventTarget & HTMLDivElement }) {
     onkeydown?.(e);
@@ -83,4 +104,28 @@
   {#if value}<span class="glim-list-row-value">{@render value()}</span>{/if}
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   {#if actions}<span class="glim-list-row-actions" onclick={stay}>{@render actions()}</span>{/if}
+  <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+  {#if action || menu}
+    <span class="glim-list-row-end" onclick={stay}>
+      {#if action}
+        <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />
+      {/if}
+      {#if menu}
+        <IconTipButton
+          tip={menu.label}
+          aria-haspopup="menu"
+          ariaExpanded={menuAt !== null}
+          class="glim-btn-bare glim-icon-btn glim-list-row-more"
+          onpointerenter={reach}
+          onfocusin={reach}
+          onclick={toggleMenu}
+        >
+          {@render IconMore()}
+        </IconTipButton>
+        {#if menuAt}
+          <ContextMenu x={menuAt.x} y={menuAt.y} end items={menu.items} label={menu.label} opener={more} onClose={() => (menuAt = null)} />
+        {/if}
+      {/if}
+    </span>
+  {/if}
 </div>

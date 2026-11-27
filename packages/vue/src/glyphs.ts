@@ -62,3 +62,4 @@ export const IconStar = markComponent(MARKS.star);
 export const IconPlay = markComponent(MARKS.play);
 export const IconPause = markComponent(MARKS.pause);
 export const IconResetArrow = markComponent(MARKS.resetArrow);
+export const IconMore = markComponent(MARKS.more);

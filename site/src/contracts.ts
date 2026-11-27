@@ -271,6 +271,14 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "settings-back", keys: ["Enter"], when: "The back link is pressed", then: "onChange hears null and the list shows again." },
     ],
   },
+  StatusSummary: {
+    rows: [
+      { id: "summary-line", when: "Nothing waits", then: "One sentence stands beside its mark, with its quiet line under it, and nothing else." },
+      { id: "summary-needs", when: "Something waits", then: "Under the sentence, one card lists each need as its count, what it counts and its button, and a need that counts zero is left out." },
+      { id: "summary-run", when: "A need's row or its button is pressed", then: "Its action runs once." },
+      { id: "summary-never-ok", when: "The tone is ok while something waits", then: "The mark is the warning's." },
+    ],
+  },
   EmptyState: {
     rows: [
       { id: "empty-text", when: "Always", then: "The glyph is hidden from screen readers; the title and the hint are read as text." },
@@ -353,15 +361,17 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   ListRow: {
     rows: [
-      { id: "list-row-rest", when: "The row is at rest", then: "Its name and badges show and its buttons are out of sight (rule 6)." },
-      { id: "list-row-hover", when: "The pointer is over the row", then: "The buttons come in and the tile fills with the accent." },
-      { id: "list-row-focus", when: "The focus is inside the row", then: "The buttons come in, and they can be reached with Tab." },
-      { id: "list-row-touch", when: "The screen has no hover", then: "The buttons stay visible." },
+      { id: "list-row-rest", when: "The row is at rest", then: "Its one action and its More button are in view at their places, so a hover moves nothing (rule 6)." },
+      { id: "list-row-hover", when: "The pointer is over the row", then: "The whole row lights up, the tile fills with the accent and the quiet action steps up a shade." },
+      { id: "list-row-focus", when: "The focus is inside the row", then: "The row lights up, and Tab reaches the action and then the More button." },
+      { id: "list-row-touch", when: "The screen has no hover", then: "The action and the More button are in view." },
+      { id: "list-row-more", keys: ["Enter", "Escape"], when: "The More button is pressed", then: "Its menu opens under it, lined up with its end edge, with every other action. A choice runs and closes the menu, Escape closes it, and the focus goes back to the button." },
+      { id: "list-row-action", when: "The action is pressed", then: "It runs once, and the row does not open." },
       { id: "list-row-open", keys: ["Enter", "Space"], when: "The row has a click handler", then: "It is one tab stop that opens on a click, Enter or Space." },
       { id: "list-row-still", when: "The row has no click handler", then: "It is no tab stop." },
-      { id: "list-row-actions", when: "A button of the row or its (i) is pressed", then: "The row does not open." },
+      { id: "list-row-actions", when: "A button of the row, an entry of its menu or its (i) is pressed", then: "The row does not open." },
       { id: "list-row-ellipsis", when: "The name is too long", then: "It ends in an ellipsis and the row keeps its height." },
-      { id: "list-row-steady", when: "The row has a quiet line and steady", then: "The line stands under the name, and the buttons stay in view, dropping under the name on a narrow screen." },
+      { id: "list-row-steady", when: "The row has a quiet line and steady", then: "The line stands under the name, and the buttons drop under the name on a narrow screen." },
       { id: "list-row-narrow", when: "The window is narrower than 600px", then: "The badges go and the name keeps the room." },
       { id: "list-row-value", when: "Rows carry a value and one of them a status", then: "The figures end in one column whatever stands beside them, the unit a step smaller and quieter, and only the row that differs shows a status, as a mark in its state colour with neutral words." },
     ],
@@ -507,6 +517,8 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "menu-escape", keys: ["Escape"], when: "The menu is open", then: "Every menu closes and focus goes back to where it was." },
       { id: "menu-outside", when: "A click lands outside the menu", then: "It closes." },
       { id: "menu-edge", when: "The point is near the window's edge", then: "The menu stays fully inside the window." },
+      { id: "menu-end", when: "It opens with end", then: "Its end edge lines up with the point, its right edge, or its left under right to left." },
+      { id: "menu-delete", when: "A row deletes", then: "It looks like every other row: no separator above it unless the app put one there, and the text colour, never red (rule 54)." },
     ],
   },
   MenuBar: {
@@ -800,6 +812,9 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "list-page", keys: ["PageDown", "PageUp"], when: "A row has focus", then: "The focus moves ten rows, stopping at the first and the last row; with Shift the pick goes along." },
       { id: "list-open", keys: ["Enter"], when: "A row has focus, or is double-clicked", then: "Its object opens." },
       { id: "list-hint", when: "The pointer rests on the (i) at the header's end", then: "Its bubble says what a click, the ▾ and typing do, nothing covers a row, and the same words are the grid's description." },
+      { id: "list-sections", keys: ["ArrowDown"], when: "It has section and the rows come from two sources or more", then: "Each source's rows stand under a plain title in the order the sources first come, sorting moves rows only inside their section, and the arrows run on from one section into the next." },
+      { id: "list-one-section", when: "It has section and every row comes from one source", then: "No title is drawn." },
+      { id: "list-one-line", when: "A column has sub, and oneLine is set", then: "The field stands as a quiet second line under the value. With oneLine every row is one line again." },
     ],
   },
   fieldError: {

@@ -102,13 +102,25 @@ const EDGE = 8;
 /**
  * Where a menu opened at a point goes: at the point, pushed back inside the
  * window by its own size. `above` stands it on the point instead, for a menu
- * opened from a bar at the bottom.
+ * opened from a bar at the bottom. `end` lines the menu's end edge up with the
+ * point, which is its right edge unless the page reads right to left.
  */
-export function placeMenu(x: number, y: number, menu: Size, view: Size, above = false): { left: number; top: number } {
+export function placeMenu(x: number, y: number, menu: Size, view: Size, above = false, end = false, rtl = false): { left: number; top: number } {
+  const from = end && !rtl ? x - menu.width : x;
   return {
-    left: Math.max(EDGE, Math.min(x, view.width - menu.width - EDGE)),
+    left: Math.max(EDGE, Math.min(from, view.width - menu.width - EDGE)),
     top: above ? Math.max(EDGE, y - menu.height - EDGE) : Math.max(EDGE, Math.min(y, view.height - menu.height - EDGE)),
   };
+}
+
+/**
+ * The point a menu hangs from under a button at the end of a row: the
+ * button's end edge, just below it. Pass it to the menu with `end`, so the
+ * menu reaches back over the row instead of past the window's edge.
+ */
+export function menuPointUnder(button: Element): { x: number; y: number } {
+  const r = button.getBoundingClientRect();
+  return { x: getComputedStyle(button).direction === "rtl" ? r.left : r.right, y: r.bottom + 6 };
 }
 
 /**

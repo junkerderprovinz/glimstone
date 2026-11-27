@@ -1,13 +1,19 @@
-import { children, Show, splitProps, type JSX } from "solid-js";
-import { listRowStatus, type ListRowStatus } from "@glimstone/core";
+import { children, createSignal, Show, splitProps, type JSX } from "solid-js";
+import { listRowStatus, menuPointUnder, takePageHue, type ListRowAction as CoreListRowAction, type ListRowMenu as CoreListRowMenu, type ListRowStatus } from "@glimstone/core";
+import { Button } from "./Button.tsx";
+import { ContextMenu } from "./ContextMenu.tsx";
+import { IconTipButton } from "./IconTipButton.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
-import { MarkSvg } from "./glyphs.tsx";
+import { IconMore, MarkSvg } from "./glyphs.tsx";
 
 export type { ListRowStatus } from "@glimstone/core";
+export type ListRowAction = CoreListRowAction<JSX.Element>;
+export type ListRowMenu = CoreListRowMenu<JSX.Element>;
 
-// One row of a list: a glyph tile, the name, badges and buttons that come in on
-// hover and focus (rule 6). A click handler makes the whole row a way into its
-// object, by keyboard too. The other props of a <div> go to the row.
+// One row of a list: a glyph tile, the name, badges, and at its end one quiet
+// action and a More button for the rest, both in view (rule 6). A click
+// handler makes the whole row a way into its object, by keyboard too. The
+// other props of a <div> go to the row.
 
 export interface ListRowProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "children" | "class"> {
   name: string;
@@ -17,7 +23,7 @@ export interface ListRowProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "
   mono?: boolean;
   /** A quiet line under the name, such as when it was made or where it comes from. */
   meta?: string;
-  /** Keeps the buttons in view at rest, for a short list of the person's own things, where each row's buttons are the point. */
+  /** Lets the buttons drop under the name where the row is narrow, for a short list of the person's own things, where each row's buttons are the point. */
   steady?: boolean;
   /** The glyph at the row's start, which fills with the accent while the row is reached. */
   tile?: JSX.Element;
@@ -30,15 +36,25 @@ export interface ListRowProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "
   /** The row's figure, such as a size, in a column of fixed width at its end,
    *  so a status beside it moves nothing. A unit in <small> stands quieter. */
   value?: JSX.Element;
-  /** The buttons that come in on hover and focus. A press on one does not open the row. */
+  /** A control of the row's own, such as its switch, before the action. Buttons go in `action` and `menu`. A press on it does not open the row. */
   actions?: JSX.Element;
+  /** The one action the row keeps in view, such as Run, as a quiet button. */
+  action?: ListRowAction;
+  /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
+  menu?: ListRowMenu;
   class?: string;
 }
 
 const stay = (e: MouseEvent) => e.stopPropagation();
+const reach = (e: Event) => takePageHue(e.currentTarget as HTMLElement);
+
+// The row narrows its action to the glyph below this window width, as a connection row does.
+const NARROW = 640;
 
 export function ListRow(props: ListRowProps) {
-  const [own, rest] = splitProps(props, ["name", "tip", "mono", "meta", "steady", "tile", "badges", "status", "value", "actions", "class", "onClick", "onKeyDown"]);
+  const [own, rest] = splitProps(props, ["name", "tip", "mono", "meta", "steady", "tile", "badges", "status", "value", "actions", "action", "menu", "class", "onClick", "onKeyDown"]);
+  const [menuAt, setMenuAt] = createSignal<{ x: number; y: number } | null>(null);
+  let more: HTMLElement | undefined;
   const keys: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {
     if (typeof own.onKeyDown === "function") own.onKeyDown(e);
     if (!own.onClick || e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
@@ -93,6 +109,37 @@ export function ListRow(props: ListRowProps) {
       <Show when={actions()}>
         <span class="glim-list-row-actions" onClick={stay}>
           {actions()}
+        </span>
+      </Show>
+      {/* The menu's clicks reach the row through its portal, so it stands in here, where they stop short of the row. */}
+      <Show when={own.action || own.menu}>
+        <span class="glim-list-row-end" onClick={stay}>
+          <Show when={own.action}>
+            {(action) => <Button tone="subtle" label={action().label} labelKey={action().labelKey} glyph={action().glyph} disabled={action().disabled} compactBelow={NARROW} onClick={() => action().onClick()} />}
+          </Show>
+          <Show when={own.menu}>
+            {(menu) => (
+              <>
+                <IconTipButton
+                  tip={menu().label}
+                  aria-haspopup="menu"
+                  ariaExpanded={menuAt() !== null}
+                  class="glim-btn-bare glim-icon-btn glim-list-row-more"
+                  onPointerEnter={reach}
+                  onFocusIn={reach}
+                  onClick={(e) => {
+                    more = e.currentTarget;
+                    setMenuAt(menuAt() ? null : menuPointUnder(e.currentTarget));
+                  }}
+                >
+                  <IconMore />
+                </IconTipButton>
+                <Show when={menuAt()}>
+                  {(at) => <ContextMenu x={at().x} y={at().y} end items={menu().items} label={menu().label} opener={more} onClose={() => setMenuAt(null)} />}
+                </Show>
+              </>
+            )}
+          </Show>
         </span>
       </Show>
     </div>

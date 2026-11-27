@@ -11,7 +11,7 @@ const PARTS: Record<string, string[]> = {
   ListPage: ["ListRow", "TextField"],
   InfoPage: ["InfoTile", "InfoVersionCard", "InfoComponentsCard", "InfoHelpCard", "InfoAboutCard"],
   UploadArea: ["Card", "ListRow"],
-  ConfirmFlow: ["ListRow", "IconButton"],
+  ConfirmFlow: ["ListRow", "IconTipButton"],
 };
 
 test.beforeEach(async ({ page }) => {
@@ -82,7 +82,8 @@ test("the settings page switches its cards with its list of pages", async ({ pag
 
 test("the confirm flow asks, deletes and takes it back from the toast", async ({ page }) => {
   const flow = block(page, "ConfirmFlow");
-  await flow.getByRole("button", { name: "Delete the snapshot from 21 October" }).click();
+  await flow.getByRole("group", { name: "21 October", exact: true }).getByRole("button", { name: "More" }).click();
+  await page.getByRole("menu", { name: "More" }).getByRole("menuitem", { name: "Delete" }).click();
   const dialog = page.getByRole("dialog", { name: "Delete snapshot" });
   await dialog.getByRole("button", { name: "Delete" }).click();
   await expect(flow.locator('[data-glim="ListRow"]')).toHaveCount(2);

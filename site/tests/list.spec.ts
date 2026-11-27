@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { listSections } from "../../packages/core/src/listModel.ts";
 import { open, stage } from "./page";
 
 const grid = (page: Page) => stage(page, "ListTableBackups").getByRole("grid", { name: "Backups" });
@@ -123,5 +124,38 @@ test.describe("ListTable", () => {
     await info.hover();
     await expect(page.locator(".glim-bubble")).toContainText("Click a heading to sort");
     await expect(grid(page)).toHaveAccessibleDescription(/Click a heading to sort/);
+  });
+});
+
+test.describe("ListTable in sections", () => {
+  const jobs = (page: Page) => stage(page, "ListTableJobs").getByRole("grid", { name: "Jobs" });
+  const titles = (page: Page) => jobs(page).getByRole("rowheader");
+  const jobNames = (page: Page) => jobs(page).locator(".glim-list-tr td:first-child .glim-list-cell-main").allTextContents();
+
+  test("[list-sections] each source stands under a plain title, and sorting stays inside it", async ({ page }) => {
+    await open(page, "/components/list-table");
+    await expect(titles(page)).toHaveText(["This box", "Living room NAS"]);
+    await jobs(page).getByRole("columnheader", { name: "Job" }).getByRole("button", { name: "Job" }).click();
+    await jobs(page).getByRole("columnheader", { name: "Job" }).getByRole("button", { name: "Job" }).click();
+    expect(await jobNames(page)).toEqual(["Photos", "Music", "Documents", "Notes"]);
+    await expect(titles(page)).toHaveText(["This box", "Living room NAS"]);
+    await jobs(page).locator(".glim-list-tr td").first().click();
+    for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowDown");
+    await expect(page.locator(":focus")).toContainText("Notes");
+  });
+
+  test("[list-one-section] a list from one source draws no title", () => {
+    const rows = [{ name: "Documents", box: "This box" }, { name: "Photos", box: "This box" }];
+    expect(listSections(rows, rows, (r) => r.box)).toEqual({ titled: false, sections: [{ title: "This box", rows }] });
+  });
+
+  test("[list-one-line] a column's sub stands under its value until the list is drawn on one line", async ({ page }) => {
+    await open(page, "/components/list-table");
+    const first = jobs(page).locator(".glim-list-tr").first();
+    await expect(first.locator(".glim-list-cell-sub")).toHaveText(["documents to the cloud", "Next at 00:00"]);
+    const tall = (await first.boundingBox())!.height;
+    await stage(page, "ListTableJobs").getByRole("switch", { name: "One line" }).click();
+    await expect(first.locator(".glim-list-cell-sub")).toHaveCount(0);
+    expect((await first.boundingBox())!.height).toBeLessThan(tall);
   });
 });

@@ -14,7 +14,6 @@ export default function MenuBarDemo() {
       items: [
         { label: "New folder", glyph: <Glyph name="IconFolderAdd" />, shortcut: "F7", onSelect: run("New folder") },
         { label: "Upload", glyph: <Glyph name="IconUpload" />, onSelect: run("Upload") },
-        "-",
         { label: "Delete", glyph: <Glyph name="IconTrash" />, shortcut: "Del", onSelect: run("Delete") },
       ],
     },

@@ -35,6 +35,8 @@ const props = withDefaults(
     items: MenuEntry[];
     /** Stand the menu on the point instead, for a menu opened from a bar at the bottom. */
     above?: boolean;
+    /** Line the menu's end edge up with the point, for a menu opened from a button at a row's end (`menuPointUnder()`). */
+    end?: boolean;
     /** The menu's accessible name. */
     label?: string;
     /** The menu element's id, for a caller or a script that looks for it. */
@@ -45,7 +47,7 @@ const props = withDefaults(
     /** Opens with the focus on the last row, as ArrowUp on a menu bar's word asks. */
     fromEnd?: boolean;
   }>(),
-  { above: false, label: undefined, opener: null, fromEnd: false },
+  { above: false, end: false, label: undefined, opener: null, fromEnd: false },
 );
 // `close` on every way out: a choice, Escape, Tab or a click outside. `step`
 // on left or right over a row without a submenu, for a bar that moves on.
@@ -75,9 +77,9 @@ function finish(handBack: boolean) {
 
 function place() {
   const el = menu.value;
-  if (el) pos.value = placeMenu(props.x, props.y, { width: el.offsetWidth, height: el.offsetHeight }, viewport(), props.above);
+  if (el) pos.value = placeMenu(props.x, props.y, { width: el.offsetWidth, height: el.offsetHeight }, viewport(), props.above, props.end, getComputedStyle(el).direction === "rtl");
 }
-watch(() => [props.x, props.y, props.above], place, { flush: "post" });
+watch(() => [props.x, props.y, props.above, props.end], place, { flush: "post" });
 
 let release: (() => void) | undefined;
 let outside: (() => void) | undefined;

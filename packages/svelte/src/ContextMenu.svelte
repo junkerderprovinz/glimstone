@@ -13,6 +13,8 @@
     items: MenuEntry[];
     /** Stand the menu on the point instead, for a menu opened from a bar at the bottom. */
     above?: boolean;
+    /** Line the menu's end edge up with the point, for a menu opened from a button at a row's end (`menuPointUnder()`). */
+    end?: boolean;
     /** The menu's accessible name. */
     label?: string;
     /** The menu element's id, for a caller or a script that looks for it. */
@@ -57,7 +59,7 @@
   // A submenu opens beside its row as a second menu on the body, one level deep.
   // A checkbox item leaves the menu open, so several can be ticked in a row; the
   // caller flips `checked` and the row follows.
-  let { x, y, items, above = false, label, id, opener, onClose, onStep, fromEnd = false }: ContextMenuProps = $props();
+  let { x, y, items, above = false, end = false, label, id, opener, onClose, onStep, fromEnd = false }: ContextMenuProps = $props();
 
   let menu = $state<HTMLElement | null>(null);
   let subMenu = $state<HTMLElement | null>(null);
@@ -87,7 +89,7 @@
   }
 
   $effect(() => {
-    if (menu) pos = placeMenu(x, y, { width: menu.offsetWidth, height: menu.offsetHeight }, viewport(), above);
+    if (menu) pos = placeMenu(x, y, { width: menu.offsetWidth, height: menu.offsetHeight }, viewport(), above, end, getComputedStyle(menu).direction === "rtl");
   });
 
   onMount(() => {

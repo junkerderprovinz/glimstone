@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { addToast, pauseToast, removeToast, resumeToast, type ToastEntry } from "@glimstone/core";
-import { Card, IconButton, ListRow, ToastViewport, useConfirm } from "@glimstone/react";
+import { Card, ListRow, ToastViewport, useConfirm } from "@glimstone/react";
 import { Glyph } from "../../glyph";
 
 const SNAPSHOTS = ["14 October", "21 October", "28 October"];
@@ -46,7 +46,13 @@ export default function ConfirmFlow() {
                   <small>GB</small>
                 </>
               }
-              actions={<IconButton tip={`Delete the snapshot from ${day}`} glyph={<Glyph name="IconTrash" />} onClick={() => remove(day)} />}
+              menu={{
+                label: "More",
+                items: [
+                  { label: "Show files", glyph: <Glyph name="IconFolderOpen" />, onSelect: () => {} },
+                  { label: "Delete", glyph: <Glyph name="IconTrash" />, onSelect: () => remove(day) },
+                ],
+              }}
             />
           ))}
         </div>

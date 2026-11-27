@@ -4,6 +4,7 @@ import {
   ariaSort,
   columnValues,
   listKey,
+  listSections,
   listView,
   MARKS,
   nextSort,
@@ -35,6 +36,11 @@ const props = defineProps<{
   /** The columns the search looks in; the first column by default. */
   search?: readonly string[];
   text: ListTableText;
+  /** Puts the rows in sections, one per value, such as the instance a row
+   *  comes from, each under that value as a plain title in the one card. */
+  section?: (row: T) => string;
+  /** Draws every row on one line, leaving out the columns' `sub` lines. */
+  oneLine?: boolean;
 }>();
 const emit = defineEmits<{ open: [row: T]; select: [rows: T[]] }>();
 
@@ -47,9 +53,16 @@ const grid = ref<HTMLTableElement | null>(null);
 const searchField = ref<HTMLInputElement | null>(null);
 const hintId = useId();
 
-const view = computed(() =>
-  listView(props.rows, { sort: sort.value, filters: filters.value, query: query.value ?? "", search: props.search ?? [props.columns[0]!.key] }),
+const grouped = computed(() =>
+  listSections(
+    props.rows,
+    listView(props.rows, { sort: sort.value, filters: filters.value, query: query.value ?? "", search: props.search ?? [props.columns[0]!.key] }),
+    props.section,
+  ),
 );
+const view = computed(() => grouped.value.sections.flatMap((s) => s.rows));
+// Where each section starts in the view, so a row keeps one index across them.
+const starts = computed(() => grouped.value.sections.map((_, p) => grouped.value.sections.slice(0, p).reduce((n, s) => n + s.rows.length, 0)));
 const keys = computed(() => view.value.map(props.rowKey));
 const selection = computed<ListSelection>(() => {
   const at = (key: string | null) => (key === null ? -1 : keys.value.indexOf(key));
@@ -61,7 +74,7 @@ const selection = computed<ListSelection>(() => {
 });
 
 function focusRow() {
-  nextTick(() => grid.value?.querySelector<HTMLElement>(`tbody tr:nth-child(${selection.value.focus + 1}) > td`)?.focus());
+  nextTick(() => grid.value?.querySelector<HTMLElement>(`tr[data-row="${selection.value.focus}"] > td`)?.focus());
 }
 
 function apply(next: ListSelection) {
@@ -101,6 +114,7 @@ function toggleFilter(key: string, at: HTMLElement) {
   filterOpen.value = filterOpen.value?.key === key ? null : { key, at };
 }
 const value = (row: T, key: string) => String((row as Record<string, unknown>)[key] ?? "");
+const subOf = (row: T, c: ListColumn) => (props.oneLine || !c.sub ? "" : value(row, c.sub));
 </script>
 
 <template>
@@ -140,17 +154,25 @@ const value = (row: T, key: string) => String((row as Record<string, unknown>)[k
           </th>
         </tr>
       </thead>
-      <tbody @keydown="onKey">
+      <tbody v-for="(part, p) in grouped.sections" :key="part.title" @keydown="onKey">
+        <tr v-if="grouped.titled" class="glim-list-section">
+          <th scope="rowgroup" :colspan="columns.length">{{ part.title }}</th>
+        </tr>
         <tr
-          v-for="(row, i) in view"
-          :key="keys[i]"
-          :aria-selected="selection.selected.includes(i)"
+          v-for="(row, r) in part.rows"
+          :key="keys[starts[p]! + r]"
+          :data-row="starts[p]! + r"
+          :aria-selected="selection.selected.includes(starts[p]! + r)"
           class="glim-list-tr"
-          @click="onRowClick($event, i)"
+          @click="onRowClick($event, starts[p]! + r)"
           @dblclick="emit('open', row)"
         >
-          <td v-for="(c, ci) in columns" :key="c.key" :tabindex="ci === 0 ? (i === selection.focus ? 0 : -1) : undefined" :class="tableCellClass(c) || undefined">
-            <slot name="cell" :row="row" :column="c">{{ value(row, c.key) }}</slot>
+          <td v-for="(c, ci) in columns" :key="c.key" :tabindex="ci === 0 ? (starts[p]! + r === selection.focus ? 0 : -1) : undefined" :class="tableCellClass(c) || undefined">
+            <template v-if="subOf(row, c)">
+              <span class="glim-list-cell-main"><slot name="cell" :row="row" :column="c">{{ value(row, c.key) }}</slot></span>
+              <span class="glim-list-cell-sub">{{ subOf(row, c) }}</span>
+            </template>
+            <slot v-else name="cell" :row="row" :column="c">{{ value(row, c.key) }}</slot>
           </td>
         </tr>
       </tbody>

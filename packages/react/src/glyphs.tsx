@@ -60,3 +60,4 @@ export const IconStar = () => <MarkSvg mark={MARKS.star} className="glim-mark" /
 export const IconPlay = () => <MarkSvg mark={MARKS.play} className="glim-mark" />;
 export const IconPause = () => <MarkSvg mark={MARKS.pause} className="glim-mark" />;
 export const IconResetArrow = () => <MarkSvg mark={MARKS.resetArrow} className="glim-mark" />;
+export const IconMore = () => <MarkSvg mark={MARKS.more} className="glim-mark" />;

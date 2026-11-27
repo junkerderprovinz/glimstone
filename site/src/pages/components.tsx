@@ -680,6 +680,54 @@ export function EmptyStatePage() {
   );
 }
 
+export function StatusSummaryPage() {
+  return (
+    <>
+      <p className="lead">The top of an overview: one sentence on how things stand, and only what waits for the person.</p>
+      <Head file="react/StatusSummary.tsx" />
+      <Demo name="StatusSummaryBasic" />
+      <Usage
+        code={`import { StatusSummary } from "@glimstone/react";
+
+<StatusSummary
+  tone={failed > 0 ? "fail" : conflicts > 0 ? "warn" : "ok"}
+  title={headline}
+  detail={t("lastAndNext", { last, next })}
+  needs={[
+    { count: conflicts, label: t("conflictsWait", { count: conflicts }), action: { label: t("resolve"), labelKey: "resolve", onClick: openConflicts } },
+    { count: failed, tone: "fail", label: t("failedRuns", { count: failed }), action: { label: t("showRun"), labelKey: null, onClick: openHistory } },
+  ]}
+/>`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>
+          It takes the place of a grid of tiles that count. An overview says how things stand in one sentence and lists
+          only what needs attention (rule 33).
+        </li>
+        <li>
+          Each need is a count with what it counts and the button that takes care of it, such as "2 conflicts wait for
+          your decision" with Resolve. The whole row leads there as well.
+        </li>
+        <li>A need that counts zero is left out. With nothing waiting, the sentence stands alone as one calm line.</li>
+        <li>
+          A summary that says all is well while something still waits shows the warning's mark. A warning is never
+          rounded up to all good.
+        </li>
+        <li>
+          It stands on the page above the cards, with no card around the sentence. The needs share one card, and their
+          counts take the state's wash, orange for what waits and red for what failed.
+        </li>
+        <li>The sentence carries no heading level, since a page has no heading (rule 30).</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="StatusSummary" />
+      <H2>API</H2>
+      <PropsTable of="StatusSummary" />
+    </>
+  );
+}
+
 export function FortressPage() {
   return (
     <>
@@ -1438,6 +1486,14 @@ const items: MenuEntry[] = [
           Opened with the pointer, the first row holds the focus without showing it: no ring and no wash until a key is
           pressed in the menu. Opened from the keyboard, the ring shows at once.
         </li>
+        <li>
+          A row that deletes looks like every other row: no separator above it and no red (rule 54). The confirmation it
+          opens carries the warning.
+        </li>
+        <li>
+          Opened from a button at a row's end, it takes <code>end</code> and the point from{" "}
+          <code>menuPointUnder()</code>, so it lines up with the button's end edge and reaches back over the row.
+        </li>
       </ul>
       <H2>Accessibility</H2>
       <ul>
@@ -1481,6 +1537,7 @@ onKey("F10", () => bar.current?.open(0));
       <H2>Rules</H2>
       <ul>
         <li>Each word opens its menu below it. The rows are the same as a ContextMenu's.</li>
+        <li>Delete stands in its menu like any other entry, with no separator above it and no red (rule 54).</li>
         <li>While a menu is open, the pointer on another word opens that one instead, and so do left and right.</li>
         <li>Clicking the open menu's word closes it.</li>
         <li>
@@ -1867,11 +1924,11 @@ export function RowMarkPage() {
 export function ListRowPage() {
   return (
     <>
-      <p className="lead">One row of a list: its tile and name, its badges, and buttons that come in on hover.</p>
+      <p className="lead">One row of a list: its tile and name, its badges, and at its end one quiet action and a More button for the rest.</p>
       <Head file="react/ListRow.tsx" />
       <Demo name="ListRowBasic" />
       <Usage
-        code={`import { IconButton, ListRow, Pill } from "@glimstone/react";
+        code={`import { ListRow, Pill } from "@glimstone/react";
 
 <ListRow
   name={job.name}
@@ -1879,16 +1936,44 @@ export function ListRowPage() {
   onClick={() => open(job)}
   tile={<IconFolder />}
   badges={<Pill>{job.size}</Pill>}
-  actions={<IconButton tip={t("edit")} glyph={<IconPencil />} onClick={() => edit(job)} />}
+  status={job.failed ? { tone: "fail", label: t("failed") } : undefined}
+  action={{ label: t("run"), labelKey: "run", onClick: () => run(job) }}
+  menu={{
+    label: t("more"),
+    items: [
+      { label: t("pause"), glyph: <IconPause />, onSelect: () => pause(job) },
+      { label: t("edit"), glyph: <IconPencil />, onSelect: () => edit(job) },
+      { label: t("delete"), glyph: <IconTrash />, onSelect: () => askToDelete(job) },
+    ],
+  }}
 />`}
       />
       <H2>Rules</H2>
       <ul>
-        <li>At rest a row shows its name and its badges. Its buttons come in on hover and on focus, and stay in on a touch screen (rule 6).</li>
-        <li>The tile fills with the accent while the row is hovered or focused ("Lists").</li>
-        <li>A click handler makes the whole row the way into its object, with Enter and Space. A press on one of its buttons or its "(i)" stays there.</li>
+        <li>
+          A row shows one action, the one people come for, as a quiet button. Every other action goes into the menu of
+          the More button at its end. Both stay in view, with a mouse and on a touch screen alike (rule 6).
+        </li>
+        <li>
+          The More button is a glyph with "More" as its tip and its name, since every row repeats it. Its menu lines up
+          with the button's end edge.
+        </li>
+        <li>
+          Delete is an entry of that menu like the others: no separator above it and no red (rule 54). It opens the
+          confirmation, which says what goes.
+        </li>
+        <li>
+          How the row stands is a <code>status</code>: a small mark in the state colour with neutral words, never a strip
+          of past runs. A row that is fine shows nothing.
+        </li>
+        <li>The whole row lights up under the pointer, and the tile fills with the accent ("Lists").</li>
+        <li>A click handler makes the whole row the way into its object, with Enter and Space. A press on one of its buttons, its menu or its "(i)" stays there.</li>
+        <li>
+          <code>actions</code> holds a control of the row's own, such as its switch, and it stays in view as well.
+          Buttons go in <code>action</code> and <code>menu</code>.
+        </li>
         <li>Rows in a list share one height, so a long name ends in an ellipsis.</li>
-        <li>Below 600px the badges go and the name keeps the room.</li>
+        <li>Below 600px the badges go and the name keeps the room. Below 640px the action shows its glyph alone.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="ListRow" />
@@ -1935,8 +2020,8 @@ import { VPN_MARKS } from "@glimstone/core/vpnMarks";
         <li>
           Test, Edit and Remove stand at the end in that order, each only where its handler is passed, and show their
           glyphs alone below 640px. They wear the package's check, pencil and bin, whatever the app's resolver would give
-          for their keys. They stay in view, unlike a list row's buttons (rule 6), because the outcome of a
-          test has to be seen.
+          for their keys. They stand as buttons of their own rather than in a More menu (rule 6), because the
+          outcome of a test has to be seen.
         </li>
         <li>
           <code>test</code> works like a window's test action: <code>busy</code> while it runs, then <code>tone</code>{" "}

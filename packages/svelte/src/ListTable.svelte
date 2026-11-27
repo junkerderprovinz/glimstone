@@ -20,6 +20,11 @@
     onOpen?: (row: T) => void;
     /** The picked rows, in the list's order, after every change. */
     onSelect?: (rows: T[]) => void;
+    /** Puts the rows in sections, one per value, such as the instance a row
+     *  comes from, each under that value as a plain title in the one card. */
+    section?: (row: T) => string;
+    /** Draws every row on one line, leaving out the columns' `sub` lines. */
+    oneLine?: boolean;
   }
 </script>
 
@@ -29,6 +34,7 @@
     ariaSort,
     columnValues,
     listKey,
+    listSections,
     listView,
     MARKS,
     nextSort,
@@ -47,7 +53,7 @@
   // header sorts, the ▾ beside it filters, typing floats a search inside the list,
   // and rows are picked the way a file manager picks them. It is an APG grid with
   // row selection; the rules live in listModel.ts in the core.
-  let { label, columns, rows, rowKey, search, text, cell, onOpen, onSelect }: ListTableProps<T> = $props();
+  let { label, columns, rows, rowKey, search, text, cell, onOpen, onSelect, section, oneLine }: ListTableProps<T> = $props();
 
   let sort = $state<ListSort | null>(null);
   let filters = $state<ListFilters>({});
@@ -58,7 +64,10 @@
   let searchField = $state<HTMLInputElement | null>(null);
   const hintId = $props.id();
 
-  const view = $derived(listView(rows, { sort, filters, query: query ?? "", search: search ?? [columns[0]!.key] }));
+  const grouped = $derived(listSections(rows, listView(rows, { sort, filters, query: query ?? "", search: search ?? [columns[0]!.key] }), section));
+  const view = $derived(grouped.sections.flatMap((s) => s.rows));
+  // Where each section starts in the view, so a row keeps one index across them.
+  const starts = $derived(grouped.sections.map((_, p) => grouped.sections.slice(0, p).reduce((n, s) => n + s.rows.length, 0)));
   const keys = $derived(view.map(rowKey));
   const selection = $derived.by((): ListSelection => {
     const at = (key: string | null) => (key === null ? -1 : keys.indexOf(key));
@@ -72,7 +81,7 @@
   // The focus follows the rows once they are drawn.
   async function focusRow() {
     await tick();
-    grid.querySelector<HTMLElement>(`tbody tr:nth-child(${selection.focus + 1}) > td`)?.focus();
+    grid.querySelector<HTMLElement>(`tr[data-row="${selection.focus}"] > td`)?.focus();
   }
 
   function apply(next: ListSelection) {
@@ -110,6 +119,7 @@
     filters = { ...filters, [key]: now.includes(value) ? now.filter((v) => v !== value) : [...now, value] };
   }
   const shown = (row: T, c: ListColumn) => String((row as Record<string, unknown>)[c.key] ?? "");
+  const subOf = (row: T, c: ListColumn) => (oneLine || !c.sub ? "" : String((row as Record<string, unknown>)[c.sub] ?? ""));
 </script>
 
 <div data-glim="ListTable" class="glim-list">
@@ -158,18 +168,26 @@
         {/each}
       </tr>
     </thead>
-    <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-    <tbody onkeydown={onKey}>
-      {#each view as row, i (rowKey(row))}
-        <tr aria-selected={selection.selected.includes(i)} class="glim-list-tr" onclick={(e) => onRowClick(e, i)} ondblclick={() => onOpen?.(row)}>
-          {#each columns as c, ci (c.key)}
-            <td tabindex={ci === 0 ? (i === selection.focus ? 0 : -1) : undefined} class={tableCellClass(c) || undefined}>
-              {#if cell}{@render cell(row, c, shown(row, c))}{:else}{shown(row, c)}{/if}
-            </td>
-          {/each}
-        </tr>
-      {/each}
-    </tbody>
+    {#each grouped.sections as part, p (part.title)}
+      <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+      <tbody onkeydown={onKey}>
+        {#if grouped.titled}
+          <tr class="glim-list-section"><th scope="rowgroup" colspan={columns.length}>{part.title}</th></tr>
+        {/if}
+        {#each part.rows as row, r (rowKey(row))}
+          {@const i = starts[p]! + r}
+          <tr data-row={i} aria-selected={selection.selected.includes(i)} class="glim-list-tr" onclick={(e) => onRowClick(e, i)} ondblclick={() => onOpen?.(row)}>
+            {#each columns as c, ci (c.key)}
+              {@const sub = subOf(row, c)}
+              <td tabindex={ci === 0 ? (i === selection.focus ? 0 : -1) : undefined} class={tableCellClass(c) || undefined}>
+                {#if sub}<span class="glim-list-cell-main">{#if cell}{@render cell(row, c, shown(row, c))}{:else}{shown(row, c)}{/if}</span><span class="glim-list-cell-sub">{sub}</span
+                  >{:else if cell}{@render cell(row, c, shown(row, c))}{:else}{shown(row, c)}{/if}
+              </td>
+            {/each}
+          </tr>
+        {/each}
+      </tbody>
+    {/each}
   </table>
   {#if view.length === 0}<p class="glim-list-empty">{text.noMatch}</p>{/if}
   <p id={hintId} class="glim-sr-only">{text.hint}</p>

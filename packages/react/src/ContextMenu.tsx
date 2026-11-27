@@ -43,6 +43,8 @@ export interface ContextMenuProps {
   items: MenuEntry[];
   /** Stand the menu on the point instead, for a menu opened from a bar at the bottom. */
   above?: boolean;
+  /** Line the menu's end edge up with the point, for a menu opened from a button at a row's end (`menuPointUnder()`). */
+  end?: boolean;
   /** The menu's accessible name. */
   label?: string;
   /** The menu element's id, for a caller or a script that looks for it. */
@@ -146,7 +148,7 @@ function Rows({
   });
 }
 
-export function ContextMenu({ x, y, items, above = false, label, id, opener, onClose, onStep, fromEnd = false }: ContextMenuProps) {
+export function ContextMenu({ x, y, items, above = false, end = false, label, id, opener, onClose, onStep, fromEnd = false }: ContextMenuProps) {
   const menu = useRef<HTMLDivElement>(null);
   const subMenu = useRef<HTMLDivElement>(null);
   const [asker] = useState(focusedAsker);
@@ -172,8 +174,8 @@ export function ContextMenu({ x, y, items, above = false, label, id, opener, onC
 
   useLayoutEffect(() => {
     const el = menu.current!;
-    setPos(placeMenu(x, y, { width: el.offsetWidth, height: el.offsetHeight }, viewport(), above));
-  }, [x, y, above]);
+    setPos(placeMenu(x, y, { width: el.offsetWidth, height: el.offsetHeight }, viewport(), above, end, getComputedStyle(el).direction === "rtl"));
+  }, [x, y, above, end]);
 
   useLayoutEffect(() => {
     const release = claimMenu(finish);

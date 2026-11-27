@@ -56,3 +56,4 @@ export const IconEyedropper = markSnippet(MARKS.eyedropper);
 export const IconPlay = markSnippet(MARKS.play);
 export const IconPause = markSnippet(MARKS.pause);
 export const IconResetArrow = markSnippet(MARKS.resetArrow);
+export const IconMore = markSnippet(MARKS.more);

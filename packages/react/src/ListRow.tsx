@@ -1,13 +1,19 @@
-import type { HTMLAttributes, KeyboardEvent, MouseEvent, ReactNode } from "react";
-import { listRowStatus, type ListRowStatus } from "@glimstone/core";
+import { useRef, useState, type HTMLAttributes, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { listRowStatus, menuPointUnder, takePageHue, type ListRowAction as CoreListRowAction, type ListRowMenu as CoreListRowMenu, type ListRowStatus } from "@glimstone/core";
+import { Button } from "./Button.tsx";
+import { ContextMenu } from "./ContextMenu.tsx";
+import { IconTipButton } from "./IconTipButton.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
-import { MarkSvg } from "./glyphs.tsx";
+import { IconMore, MarkSvg } from "./glyphs.tsx";
 
 export type { ListRowStatus } from "@glimstone/core";
+export type ListRowAction = CoreListRowAction<ReactNode>;
+export type ListRowMenu = CoreListRowMenu<ReactNode>;
 
-// One row of a list: a glyph tile, the name, badges and buttons that come in on
-// hover and focus (rule 6). A click handler makes the whole row a way into its
-// object, by keyboard too. The other props of a <div> go to the row.
+// One row of a list: a glyph tile, the name, badges, and at its end one quiet
+// action and a More button for the rest, both in view (rule 6). A click
+// handler makes the whole row a way into its object, by keyboard too. The
+// other props of a <div> go to the row.
 
 export interface ListRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   name: string;
@@ -17,7 +23,7 @@ export interface ListRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "chil
   mono?: boolean;
   /** A quiet line under the name, such as when it was made or where it comes from. */
   meta?: string;
-  /** Keeps the buttons in view at rest, for a short list of the person's own things, where each row's buttons are the point. */
+  /** Lets the buttons drop under the name where the row is narrow, for a short list of the person's own things, where each row's buttons are the point. */
   steady?: boolean;
   /** The glyph at the row's start, which fills with the accent while the row is reached. */
   tile?: ReactNode;
@@ -30,14 +36,23 @@ export interface ListRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "chil
   /** The row's figure, such as a size, in a column of fixed width at its end,
    *  so a status beside it moves nothing. A unit in <small> stands quieter. */
   value?: ReactNode;
-  /** The buttons that come in on hover and focus. A press on one does not open the row. */
+  /** A control of the row's own, such as its switch, before the action. Buttons go in `action` and `menu`. A press on it does not open the row. */
   actions?: ReactNode;
+  /** The one action the row keeps in view, such as Run, as a quiet button. */
+  action?: ListRowAction;
+  /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
+  menu?: ListRowMenu;
   className?: string;
 }
 
 const stay = (e: MouseEvent) => e.stopPropagation();
 
-export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, value, actions, className, onClick, onKeyDown, ...rest }: ListRowProps) {
+// The row narrows its action to the glyph below this window width, as a connection row does.
+const NARROW = 640;
+
+export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, value, actions, action, menu, className, onClick, onKeyDown, ...rest }: ListRowProps) {
+  const [menuAt, setMenuAt] = useState<{ x: number; y: number } | null>(null);
+  const more = useRef<HTMLElement | null>(null);
   function keys(e: KeyboardEvent<HTMLDivElement>) {
     onKeyDown?.(e);
     if (!onClick || e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
@@ -77,6 +92,29 @@ export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, v
       {actions && (
         <span className="glim-list-row-actions" onClick={stay}>
           {actions}
+        </span>
+      )}
+      {/* The menu's clicks pass up the component tree through its portal, so it stands in here, where they stop short of the row. */}
+      {(action || menu) && (
+        <span className="glim-list-row-end" onClick={stay}>
+          {action && <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />}
+          {menu && (
+            <IconTipButton
+              tip={menu.label}
+              aria-haspopup="menu"
+              ariaExpanded={menuAt !== null}
+              className="glim-btn-bare glim-icon-btn glim-list-row-more"
+              onPointerEnter={(e) => takePageHue(e.currentTarget)}
+              onFocusCapture={(e) => takePageHue(e.currentTarget)}
+              onClick={(e) => {
+                more.current = e.currentTarget;
+                setMenuAt(menuAt ? null : menuPointUnder(e.currentTarget));
+              }}
+            >
+              <IconMore />
+            </IconTipButton>
+          )}
+          {menu && menuAt && <ContextMenu x={menuAt.x} y={menuAt.y} end items={menu.items} label={menu.label} opener={more.current} onClose={() => setMenuAt(null)} />}
         </span>
       )}
     </div>

@@ -11,6 +11,7 @@ import {
   sortRows,
   columnValues,
   listKey,
+  listSections,
   type ListSelection,
 } from '../src/listModel.ts';
 
@@ -104,4 +105,36 @@ test('on a focused row Enter opens it, a letter starts the search, Ctrl+F opens 
 
 test('a column offers the values its rows hold, each once, in order', () => {
   assert.deepEqual(columnValues(rows, 'state'), ['failed', 'ok', 'running']);
+});
+
+const jobs = [
+  { name: 'Photos', box: 'This box' },
+  { name: 'Notes', box: 'Living room NAS' },
+  { name: 'Documents', box: 'This box' },
+];
+const byBox = (j: { box: string }) => j.box;
+
+test('sections come in the order their sources first appear, whatever the sort', () => {
+  const sorted = sortRows(jobs, { key: 'name', dir: 'asc' });
+  const { titled, sections } = listSections(jobs, sorted, byBox);
+  assert.equal(titled, true);
+  assert.deepEqual(sections.map((s) => [s.title, names(s.rows as { name: string }[])]), [
+    ['This box', ['Documents', 'Photos']],
+    ['Living room NAS', ['Notes']],
+  ]);
+});
+
+test('a section the search empties goes, and the titles stay while two sources exist', () => {
+  const { titled, sections } = listSections(jobs, searchRows(jobs, 'notes', ['name']), byBox);
+  assert.equal(titled, true);
+  assert.deepEqual(sections.map((s) => s.title), ['Living room NAS']);
+});
+
+test('rows from one source take no title', () => {
+  const home = jobs.filter((j) => j.box === 'This box');
+  assert.equal(listSections(home, home, byBox).titled, false);
+});
+
+test('a list without sections is one untitled section of the view', () => {
+  assert.deepEqual(listSections(jobs, jobs), { titled: false, sections: [{ title: '', rows: jobs }] });
 });

@@ -33,7 +33,7 @@ export { default as InfoTile, type InfoTileProps } from "./InfoTile.svelte";
 export { default as InfoVersionCard, type InfoVersionCardProps, type UpdateCheck, type UpdateRoute, type UpdateState, type VersionCardText, type VersionRow } from "./InfoVersionCard.svelte";
 export { default as InstanceCard, type InstanceCardProps, type InstanceFigure } from "./InstanceCard.svelte";
 export { default as Kbd, type KbdProps } from "./Kbd.svelte";
-export { default as ListRow, type ListRowProps } from "./ListRow.svelte";
+export { default as ListRow, type ListRowAction, type ListRowMenu, type ListRowProps } from "./ListRow.svelte";
 export type { HoverCardFact, ListRowStatus } from "@glimstone/core";
 export { default as ListTable, type ListColumn, type ListTableProps, type ListTableText } from "./ListTable.svelte";
 export { default as MarkSvg } from "./MarkSvg.svelte";
@@ -63,6 +63,7 @@ export { default as SignInReauthWindow, type SignInReauthText, type SignInReauth
 export { default as SignInTile, type SignInTileCard, type SignInTileLabelKeys, type SignInTileProps, type SignInTileText } from "./SignInTile.svelte";
 export { default as NotifyCard, type NotifyCardLabelKeys, type NotifyCardProps, type NotifyCardText } from "./NotifyCard.svelte";
 export { default as SkeletonRow, type SkeletonRowProps } from "./SkeletonRow.svelte";
+export { default as StatusSummary, type StatusNeed, type StatusSummaryProps, type StatusSummaryTone } from "./StatusSummary.svelte";
 export { default as SubCard, type SubCardProps } from "./SubCard.svelte";
 export { default as Table, type TableColumn, type TableProps } from "./Table.svelte";
 export { default as TextArea, type TextAreaProps } from "./TextArea.svelte";
@@ -80,7 +81,7 @@ export { useAccent, useDensity, useGlyphs, useHue, useLabelMode, useLight, useMo
 export { useConfirm, useDialogKeys, type ConfirmOptions, type ConfirmText } from "./confirm.svelte.js";
 export { useFieldName } from "./fieldName.js";
 export { deviceGlyph } from "./fortressParts.js";
-export { glyphFor, IconBack, IconCalendar, IconCancel, IconClock, IconCheck, IconClose, IconCopy, IconExpand, IconEye, IconEyeOff, IconFolderOpen, IconForward, IconPause, IconPencil, IconPlay, IconResetArrow, IconSearch, IconStar, IconTrash, IconUpload, IconWindowMaximise, IconWindowMinimise, IconWindowRestore, setGlyphResolver } from "./glyphs.js";
+export { glyphFor, IconBack, IconCalendar, IconCancel, IconClock, IconCheck, IconClose, IconCopy, IconExpand, IconEye, IconEyeOff, IconFolderOpen, IconForward, IconMore, IconPause, IconPencil, IconPlay, IconResetArrow, IconSearch, IconStar, IconTrash, IconUpload, IconWindowMaximise, IconWindowMinimise, IconWindowRestore, setGlyphResolver } from "./glyphs.js";
 export * from "./portalHue.svelte.js";
 export { useTipBubble, type TipBubble, type TipBubbleOptions } from "./bubble.svelte.js";
 export * from "./useDragArmed.svelte.js";

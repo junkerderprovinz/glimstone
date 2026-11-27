@@ -48,6 +48,7 @@ import {
   SidebarRow,
   SignInCard,
   SkeletonRow,
+  StatusSummary,
   SubCard,
   Table,
   TextArea,
@@ -857,12 +858,14 @@ function FieldRowGroupDemo() {
 
 function ListRowDemo() {
   const t = useT();
-  const buttons = (
-    <>
-      <IconButton tip={t("Edit", "Bearbeiten")} glyph={<Glyph name="IconPencil" />} />
-      <IconButton tip={t("Delete", "Löschen")} glyph={<Glyph name="IconTrash" />} />
-    </>
-  );
+  const run = { label: t("Run", "Ausführen"), labelKey: "run", glyph: <Glyph name="IconPlay" />, onClick: nothing };
+  const menu = {
+    label: t("More", "Mehr"),
+    items: [
+      { label: t("Edit", "Bearbeiten"), glyph: <Glyph name="IconPencil" />, onSelect: nothing },
+      { label: t("Delete", "Löschen"), glyph: <Glyph name="IconTrash" />, onSelect: nothing },
+    ],
+  };
   return (
     <div style={{ display: "grid", gap: 2, width: "100%", maxWidth: 560 }}>
       <ListRow
@@ -870,17 +873,26 @@ function ListRowDemo() {
         tip={t("Runs at three in the morning.", "Läuft um drei Uhr früh.")}
         onClick={nothing}
         tile={<Glyph name="IconFolder" />}
-        badges={
-          <>
-            <Pill className="glim-num">2.4 GB</Pill>
-            <Badge tone="ok" size="small">
-              {t("Done", "Fertig")}
-            </Badge>
-          </>
-        }
-        actions={buttons}
+        badges={<Pill className="glim-num">2.4 GB</Pill>}
+        action={run}
+        menu={menu}
       />
-      <ListRow name="archive-copy" tile={<Glyph name="IconCloud" />} badges={<Pill className="glim-num">880 MB</Pill>} actions={buttons} />
+      <ListRow name="archive-copy" tile={<Glyph name="IconCloud" />} status={{ tone: "fail", label: t("Failed", "Fehlgeschlagen") }} action={run} menu={menu} />
+    </div>
+  );
+}
+
+function StatusSummaryDemo() {
+  const t = useT();
+  return (
+    <div style={{ display: "grid", gap: 24, width: "100%", maxWidth: 560 }}>
+      <StatusSummary
+        tone="warn"
+        title={t("Documents needs a look", "Dokumente brauchen einen Blick")}
+        detail={t("Two runs in a row could not copy every file.", "Zwei Läufe hintereinander konnten nicht jede Datei kopieren.")}
+        needs={[{ count: 2, label: t("conflicts wait for your decision", "Konflikte warten auf deine Entscheidung"), action: { label: t("Resolve", "Auflösen"), labelKey: null, onClick: nothing } }]}
+      />
+      <StatusSummary tone="ok" title={t("All is well", "Alles in Ordnung")} detail={t("Nothing waits for you.", "Nichts wartet auf dich.")} />
     </div>
   );
 }
@@ -1786,6 +1798,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "field-row": FieldRowDemo,
   "field-row-group": FieldRowGroupDemo,
   "list-row": ListRowDemo,
+  "status-summary": StatusSummaryDemo,
   "glyph-tile": GlyphTileDemo,
   tree: TreeDemo,
   table: TableDemo,
