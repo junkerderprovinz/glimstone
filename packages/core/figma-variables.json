@@ -1108,12 +1108,12 @@
   {
    "variableId": "variable:layout.nav-row-h",
    "modeId": "mode:Size:Value",
-   "value": 43
+   "value": 44
   },
   {
    "variableId": "variable:layout.seg-pinned-h",
    "modeId": "mode:Size:Value",
-   "value": 37.6
+   "value": 36
   },
   {
    "variableId": "variable:layout.text-status",

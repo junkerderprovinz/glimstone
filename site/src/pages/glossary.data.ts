@@ -44,8 +44,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["Card"],
         rules: [1, 20],
         text: {
-          en: "The one raised surface of a page. Its section badge sits in the notch on the top edge, and stacked cards keep 40px between them.",
-          de: "Die eine erhobene Fläche einer Seite. Ihr AB sitzt in der Kerbe auf der Oberkante, gestapelte Karten halten 40 px Abstand.",
+          en: "The one raised surface of a page. Its section badge sits in the notch on the top edge, and stacked cards keep 32px between them.",
+          de: "Die eine erhobene Fläche einer Seite. Ihr AB sitzt in der Kerbe auf der Oberkante, gestapelte Karten halten 32 px Abstand.",
         },
       },
       {
@@ -138,8 +138,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: [".glim-eyebrow"],
         components: [],
         text: {
-          en: "The small muted caption in tracked capitals, such as above a figure. It is not a heading. It shares its 11px with the plain caption and the bubble's text and differs only in treatment.",
-          de: "Die kleine gedämpfte Beschriftung in Versalien mit Laufweite, etwa über einer Zahl. Sie ist keine Überschrift. Gleich groß wie die schlichte Beschriftung und der Text der Infoblase, nur anders behandelt.",
+          en: "The small muted caption in sentence case, such as above a figure. It is not a heading. It shares its 12px with the plain caption and the bubble's text and differs only in treatment.",
+          de: "Die kleine gedämpfte Beschriftung in normaler Schreibung, etwa über einer Zahl. Sie ist keine Überschrift. Gleich groß wie die schlichte Beschriftung und der Text der Infoblase, nur anders behandelt.",
         },
       },
       {

@@ -28,6 +28,8 @@ The five sizes replace the four the table used to hold: 20, 14, 12 and 11px. The
 
 Three near-identical caption sizes (10px, 11px and 11.5px) had drifted apart in one app before they were folded into a single caption row.
 
+The 15px section title joined as a sixth row with the sub-card's plain title. The eyebrow, the figure labels and the status headings were set in capitals spaced 0.14em apart until then, and went to sentence case at the same size.
+
 ## The name: names that were turned down
 
 GlimWard: the 2016 fantasy series *Glimwarden* already uses exactly this word, in exactly this sense. GleedStone had the best etymology of the lot (Old English *glēd*, ember), but German final devoicing turns it into *Glied*, "limb". GlimSolar: a castle's solar is its private chamber, but a German reader hears "solar panel". GlimHearth was too close to Hearthstone, GlimCloister collides with the Cloister typeface, and WickStone reads as a cough remedy.
@@ -59,6 +61,8 @@ The `Select` trigger kept a hairline edge and the focus ring, on the reading tha
 ## Rule 20: one gap between stacked cards
 
 Measured first on a Settings page, where both the gap between cards and the gap below the tab strip went from `gap-6`, then the largest gap in that app, to `gap-10` at once.
+
+The gap went to `gap-8` (32px) when sub-cards lost their fill. With one surface per card, 40px left the cards of a settings page further apart than anything inside them called for. The rail row and a page-level tab went from 43px to 44px and a pinned segment from 37.6px to 36px at the same time, so a row's height reads on the 4/8 grid.
 
 ## Rule 21: one hover colour
 

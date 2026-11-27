@@ -309,8 +309,7 @@ main.prose { view-transition-name: page; }
   inset-inline-start: 0.75rem;
   z-index: 1;
   font-size: var(--text-meta);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 500;
   color: var(--stone-text-muted);
 }
 /* The title bar's demo stands in a window of its own. The transform makes the
@@ -373,8 +372,6 @@ pre.code {
 .props th {
   text-align: start;
   font-size: var(--text-meta);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--stone-text-muted);
   font-weight: 600;
   padding: 0.5rem 0.75rem;
@@ -433,7 +430,7 @@ pre.code {
   border-radius: var(--radius-card);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
 }
-.look-label { font-size: var(--text-meta); text-transform: uppercase; letter-spacing: 0.06em; color: var(--stone-text-muted); margin-bottom: 0.5rem; display: block; }
+.look-label { font-size: var(--text-meta); font-weight: 500; color: var(--stone-text-muted); margin-bottom: 0.5rem; display: block; }
 .swatch {
   width: 1.75rem;
   height: 1.75rem;

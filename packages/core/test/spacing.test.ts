@@ -26,3 +26,30 @@ test('every padding, margin and gap in rem reads a step', () => {
   }
   assert.deepEqual(loose, []);
 });
+
+const px = (value: string) => {
+  const step = value.match(/^var\(--space-(\d+)\)$/);
+  if (step) return steps[Number(step[1]) - 1]![1];
+  return parseFloat(value) * 16;
+};
+const declared = (selector: string, prop: string) => {
+  const start = css.indexOf(`${selector} {`);
+  assert.ok(start >= 0, `no rule ${selector}`);
+  const body = css.slice(start + selector.length + 2, css.indexOf('}', start));
+  return Object.fromEntries([...body.matchAll(/([\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1]!, m[2]!.trim()]))[prop];
+};
+
+test('a rail row, a page tab and a tile sit on the 4px grid', () => {
+  for (const name of ['--nav-row-h', '--seg-pinned-h']) {
+    const value = declared(':root', name)!;
+    assert.equal(px(value) % 4, 0, `${name}: ${value}`);
+  }
+  for (const selector of ['.glim-nav-row', '.glim-sel-tile', '.glim-sel-seg--lg']) {
+    const pad = declared(selector, 'padding-inline') ?? declared(selector, 'padding')!.split(/\s+/)[1]!;
+    assert.equal(px(pad) % 4, 0, `${selector}: ${pad}`);
+  }
+});
+
+test('stacked cards keep 32px between them', () => {
+  for (const selector of ['.glim-signin-tile', '.glim-fortress']) assert.equal(declared(selector, 'gap'), 'var(--space-12)', selector);
+});

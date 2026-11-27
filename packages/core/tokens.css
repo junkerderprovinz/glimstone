@@ -83,15 +83,14 @@
   /* A rail row and a page-level tab are one height, so a Settings tab and the
      nav row beside it line up. A pinned well, the big page-level picker, is a
      step lower. */
-  --nav-row-h: 2.6875rem;
-  --seg-pinned-h: 2.35rem;
+  --nav-row-h: 2.75rem;
+  --seg-pinned-h: 2.25rem;
 
-  /* The type scale, a fixed table of five sizes, one per role. --text-meta
-     serves a card's notch badge, .glim-eyebrow's uppercase label, the info
-     bubble, a muted meta line and a count; the treatment carries the
-     distinction. A page's hero figure, a brand wordmark and text drawn inside
-     an illustration are outside the scale (docs/design-language.md, "The type
-     scale"). */
+  /* The type scale, a fixed table of six sizes, one per role. --text-meta
+     serves a card's notch badge, .glim-eyebrow's label, the info bubble, a
+     muted meta line and a count; the treatment carries the distinction. A
+     page's hero figure, a brand wordmark and text drawn inside an illustration
+     are outside the scale (docs/design-language.md, "The type scale"). */
   --text-status: 1.375rem; /* 22px, the status head and a tile's one figure */
   --text-title: 1rem; /* 16px, an emphasised row title, a window's title */
   --text-section: 0.9375rem; /* 15px, the title of a group inside a card */
@@ -868,11 +867,11 @@
     border-radius: var(--radius-nested);
   }
 
-  /* Eyebrow label: small, uppercase, quiet. It labels, it never announces. */
+  /* Eyebrow label: small, quiet and in sentence case. It labels, it never
+     announces. */
   .glim-eyebrow {
     font-size: var(--text-meta);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-weight: 500;
     color: var(--stone-text-muted);
   }
 
@@ -4368,7 +4367,7 @@
   .glim-signin-tile {
     display: flex;
     flex-direction: column;
-    gap: var(--space-13);
+    gap: var(--space-12);
   }
   .glim-signin-tile-body,
   .glim-signin-tile-form {
@@ -5289,7 +5288,7 @@
     flex: 1 0 0;
     gap: var(--space-6);
     min-height: 2.5rem;
-    padding: var(--space-2) var(--space-7);
+    padding: var(--space-2) var(--space-6);
     border-radius: var(--radius-pill);
     background-color: var(--tile-rest);
     box-shadow: var(--elevation-tile);
@@ -5378,7 +5377,7 @@
     align-items: center;
     gap: var(--space-6);
     height: var(--nav-row-h);
-    padding-inline: var(--space-7);
+    padding-inline: var(--space-6);
     border-radius: var(--radius-pill);
     color: var(--sidebar-text);
     font-size: var(--text-body);
@@ -5955,7 +5954,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--space-3) var(--space-6);
+    gap: var(--space-4) var(--space-6);
     min-height: var(--btn-h);
   }
   .glim-field-row-name {
@@ -6043,7 +6042,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--space-3) var(--space-6);
+    gap: var(--space-4) var(--space-6);
     min-width: 0;
   }
   /* The group and a lone row are their own containers, so a group in a narrow
@@ -6789,7 +6788,7 @@
   .glim-fortress {
     display: flex;
     flex-direction: column;
-    gap: var(--space-13);
+    gap: var(--space-12);
     min-height: 100%;
   }
   .glim-fortress-grid {
@@ -6874,8 +6873,7 @@
   .glim-instance-figures dt {
     color: var(--stone-text-muted);
     font-size: var(--text-meta);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-weight: 500;
   }
   .glim-instance-figures dd {
     margin: 0;
@@ -7212,8 +7210,6 @@
     color: var(--stone-text-muted);
     font-size: var(--text-meta);
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
   .glim-status-list {
     display: flex;
