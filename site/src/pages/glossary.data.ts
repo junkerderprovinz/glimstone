@@ -44,8 +44,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["Card"],
         rules: [1, 20],
         text: {
-          en: "The one raised surface of a page. Its section badge sits in the notch on the top edge, and stacked cards keep 40px between them.",
-          de: "Die eine erhobene Fläche einer Seite. Ihr AB sitzt in der Kerbe auf der Oberkante, gestapelte Karten halten 40 px Abstand.",
+          en: "The one raised surface of a page. Its section badge sits in the notch on the top edge, and stacked cards keep 32px between them.",
+          de: "Die eine erhobene Fläche einer Seite. Ihr AB sitzt in der Kerbe auf der Oberkante, gestapelte Karten halten 32 px Abstand.",
         },
       },
       {
@@ -57,8 +57,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["SubCard"],
         rules: [1, 11],
         text: {
-          en: "A group inside a card or a window, filled one surface higher, with no border and no shadow. Its title is a section badge in the notch, and end holds what belongs to the whole group, such as a switch, at the end of that row.",
-          de: "Eine Gruppe in einer Karte oder einem Fenster, eine Fläche höher gefüllt, ohne Rand und ohne Schatten. Ihr Titel ist ein AB in der Kerbe, und end hält, was zur ganzen Gruppe gehört, etwa einen Schalter, am Ende dieser Zeile.",
+          en: "A titled group that lies directly on a card or a window, with no fill, no radius and no badge of its own. Its title is plain text at 15px, and end holds what belongs to the whole group, such as a switch, at the end of the title's line.",
+          de: "Eine Gruppe mit Titel, die direkt auf einer Karte oder einem Fenster liegt, ohne eigene Füllung, Rundung oder Badge. Ihr Titel ist schlichter Text in 15 px, und end hält, was zur ganzen Gruppe gehört, etwa einen Schalter, am Ende der Titelzeile.",
         },
       },
       {
@@ -124,8 +124,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: [],
         rules: [11, 12],
         text: {
-          en: "Every heading is a filled badge in the accent, never bare text. Its place is the notch: half over the top edge of its card, sub-card or window, flush with the content edge. The notch is that place, not an element of its own.",
-          de: "Jede Überschrift ist ein gefülltes Badge in der Akzentfarbe, nie nackter Text. Sein Platz ist die Kerbe: halb über der Oberkante seiner Karte, Sub-Card oder seines Fensters, bündig mit der Inhaltskante. Die Kerbe ist dieser Platz, kein eigenes Element.",
+          en: "Every heading is a filled badge in the accent, never bare text. Its place is the notch: half over the top edge of its card or window, flush with the content edge. A sub-card's title is plain text instead. The notch is that place, not an element of its own.",
+          de: "Jede Überschrift ist ein gefülltes Badge in der Akzentfarbe, nie nackter Text. Sein Platz ist die Kerbe: halb über der Oberkante seiner Karte oder seines Fensters, bündig mit der Inhaltskante. Der Titel einer Sub-Card ist dagegen schlichter Text. Die Kerbe ist dieser Platz, kein eigenes Element.",
         },
         also: [
           { en: "Notch", de: "Kerbe", code: ".glim-badge--notch" },
@@ -138,8 +138,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: [".glim-eyebrow"],
         components: [],
         text: {
-          en: "The small muted caption in tracked capitals, such as above a figure. It is not a heading. It shares its 11px with the plain caption and the bubble's text and differs only in treatment.",
-          de: "Die kleine gedämpfte Beschriftung in Versalien mit Laufweite, etwa über einer Zahl. Sie ist keine Überschrift. Gleich groß wie die schlichte Beschriftung und der Text der Infoblase, nur anders behandelt.",
+          en: "The small muted caption in sentence case, such as above a figure. It is not a heading. It shares its 12px with the plain caption and the bubble's text and differs only in treatment.",
+          de: "Die kleine gedämpfte Beschriftung in normaler Schreibung, etwa über einer Zahl. Sie ist keine Überschrift. Gleich groß wie die schlichte Beschriftung und der Text der Infoblase, nur anders behandelt.",
         },
       },
       {
@@ -326,8 +326,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ['Selector variant="well" equalWidth', ".glim-sel--well"],
         components: ["Selector"],
         text: {
-          en: "The groove form of the one horizontal selector: segments of equal width flush in one track, only the picked one filled. For a small fixed set such as Light, Dark, System. This is the default.",
-          de: "Die Rillenform des einen waagerechten Wählers: gleich breite Segmente bündig in einer Bahn, nur das gewählte ist gefüllt. Für einen kleinen festen Satz wie Hell, Dunkel, System. Das ist die Vorgabe.",
+          en: "The groove form of the one horizontal selector: segments of equal width flush in one track, only the picked one tinted. For a small fixed set such as Light, Dark, System. This is the default.",
+          de: "Die Rillenform des einen waagerechten Wählers: gleich breite Segmente bündig in einer Bahn, nur das gewählte ist getönt. Für einen kleinen festen Satz wie Hell, Dunkel, System. Das ist die Vorgabe.",
         },
       },
       {
@@ -338,8 +338,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ['Selector variant="chip"', ".glim-sel--chip"],
         components: [],
         text: {
-          en: "Each segment is a quiet badge of its own, the picked one filled. For targets of equal weight, such as a filter.",
-          de: "Jedes Segment ist ein eigenes leises Badge, das gewählte gefüllt. Für gleichrangige Ziele, etwa einen Filter.",
+          en: "Each segment is a quiet badge of its own, the picked one tinted. For targets of equal weight, such as a filter.",
+          de: "Jedes Segment ist ein eigenes leises Badge, das gewählte getönt. Für gleichrangige Ziele, etwa einen Filter.",
         },
       },
       {
@@ -386,8 +386,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: [],
         rules: [5, 21],
         text: {
-          en: "The vertical selector: rows one below the other with no dot and no box, picked means filled, in multiple choice too. A tile with nothing behind it yet is dimmed, not hidden. On a sub-card or in a well the resting tiles step up one surface. The pages of a settings area are the settings navigation, not tiles.",
-          de: "Der senkrechte Selektor: Zeilen untereinander ohne Punkt und Kästchen, gewählt heißt gefüllt, auch bei Mehrfachauswahl. Eine Kachel, hinter der noch nichts steht, ist gedimmt, nicht versteckt. Auf einer Sub-Card oder in einer Mulde steigen die ruhenden Kacheln eine Fläche auf. Die Seiten eines Einstellungsbereichs sind die Einstellungsnavigation, keine Kacheln.",
+          en: "The vertical selector: rows one below the other with no dot and no box, picked means tinted, in multiple choice too. A tile with nothing behind it yet is dimmed, not hidden. In a well the resting tiles step up one surface. The pages of a settings area are the settings navigation, not tiles.",
+          de: "Der senkrechte Selektor: Zeilen untereinander ohne Punkt und Kästchen, gewählt heißt getönt, auch bei Mehrfachauswahl. Eine Kachel, hinter der noch nichts steht, ist gedimmt, nicht versteckt. In einer Mulde steigen die ruhenden Kacheln eine Fläche auf. Die Seiten eines Einstellungsbereichs sind die Einstellungsnavigation, keine Kacheln.",
         },
         also: [{ en: "Row tile", de: "Zeilenkachel", abbr: "ZK", code: ".glim-sel-tile" }],
       },
@@ -980,8 +980,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["SidebarRow"],
         rules: [5],
         text: {
-          en: "One destination in the rail, the navigation on the left. Active means filled, never a bar beside it. The rail itself is a card with a surface token of its own.",
-          de: "Ein Ziel in der Schiene, der Navigation links. Aktiv heißt gefüllt, nie ein Balken daneben. Die Schiene selbst ist eine Karte mit eigenem Flächen-Token.",
+          en: "One destination in the rail, the navigation on the left. Active means a light tint of the accent, never a bar beside it. The rail itself is a card with a surface token of its own.",
+          de: "Ein Ziel in der Schiene, der Navigation links. Aktiv heißt eine helle Tönung des Akzents, nie ein Balken daneben. Die Schiene selbst ist eine Karte mit eigenem Flächen-Token.",
         },
         also: [{ en: "Rail", de: "Schiene", code: "--stone-sidebar" }],
       },

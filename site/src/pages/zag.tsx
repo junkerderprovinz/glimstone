@@ -57,8 +57,8 @@ export function SelectPage() {
       </p>
       <H2>In a well</H2>
       <p>
-        In a <code>glim-well</code> or a <a href="#/components/sub-card">SubCard</a> the trigger takes the ground of the
-        fields beside it.
+        In a <code>glim-well</code>, as in a <a href="#/components/sub-card">SubCard</a> on a card, the trigger takes the
+        ground of the fields beside it.
       </p>
       <Demo name="SelectWell" />
       <H2>Menu rows</H2>

@@ -216,7 +216,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "sel-disabled", when: "A segment is disabled", then: "The arrows skip it, and its reason is its description." },
       { id: "sel-name", when: "The label mode hides the words", then: "The label stays the accessible name and shows in the bubble on keyboard focus." },
       { id: "sel-equal", when: "equalWidth is on", then: "Every segment is as wide as the widest, and the strip spans its box." },
-      { id: "sel-colour", when: "Rainbow is on", then: "Each tab's glyph shows a hue of its own, and two selectors that set values wear two colours." },
+      { id: "sel-colour", when: "Rainbow is on", then: "Each tab's glyph rests grey and shows a hue of its own when it is reached, and two selectors that set values tint their choices in two colours." },
       { id: "sel-glide", when: "A strip of one is chosen anew", then: "Its fill glides under the new segment as one thumb in the track, and the tab's panel comes in from that side." },
       { id: "sel-labels", when: "A strip names its own label mode", then: "It speaks in that mode whatever the app's label setting says." },
       { id: "tiles-role", when: "orientation is vertical", then: "A vertical tablist of links; the chosen tile has aria-selected and aria-current=\"page\"." },
@@ -290,7 +290,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "card-title", when: "It has a title", then: "The heading's words are the title, with nothing after it." },
       { id: "card-title-slot", when: "The notch holds markup, such as an unsaved dot", then: "It is drawn in the notch." },
       { id: "card-action", when: "It has an action, such as a status badge", then: "The action stands at the end of the top edge, centred on it like the notch, 16px in from the card's side." },
-      { id: "card-notch-steps", when: "A window, a card and a sub-card each have a title", then: "Their notches are 28px, 22px and 18px high." },
+      { id: "card-notch-steps", when: "A window and a card each have a title", then: "Their notches are 28px and 22px high." },
     ],
   },
   TextField: {
@@ -491,7 +491,7 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   Pill: {
     rows: [
-      { id: "pill-well", when: "It stands in a well or a sub-card", then: "It steps up one surface, and a state pill keeps its wash." },
+      { id: "pill-well", when: "It stands in a well", then: "It steps up one surface, and a state pill keeps its wash. In a sub-card it keeps the card's step." },
       { id: "pill-status", when: "It shows a state", then: "It takes the same wash, ink and 6px dot as a badge of that state." },
     ],
   },
@@ -620,11 +620,10 @@ export const CONTRACTS: Record<string, Contract> = {
   SubCard: {
     rows: [
       { id: "subcard-region", when: "Always", then: "A region named by its title alone." },
-      { id: "subcard-notch", when: "It has a title", then: "The title is a section badge in the notch on its top edge, as a card's is." },
-      { id: "subcard-end", when: "It has something at its end, such as a switch", then: "That stands at the end of the heading's row, above the group's content." },
-      { id: "subcard-no-title", when: "It has no title", then: "It draws no heading and keeps its ground, and what stands inside still steps up." },
-      { id: "subcard-tiles", when: "A column of row tiles stands inside it", then: "Its resting tiles step up one surface and hover one more, so none vanishes into the sub-card." },
-      { id: "subcard-step", when: "A field or a quiet button stands inside it", then: "It takes a surface of its own, one step up from the sub-card's." },
+      { id: "subcard-title", when: "It has a title", then: "The title is plain text at the 15px section size, weight 600, with no badge and no notch." },
+      { id: "subcard-end", when: "It has something at its end, such as a switch", then: "That stands at the end of the title's line, above the group's content." },
+      { id: "subcard-no-title", when: "It has no title", then: "It draws no heading." },
+      { id: "subcard-flat", when: "Always", then: "It has no ground, radius or shadow of its own, so a quiet button inside it keeps the card's step." },
     ],
   },
   Fortress: {

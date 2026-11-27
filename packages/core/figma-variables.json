@@ -223,6 +223,13 @@
   },
   {
    "action": "CREATE",
+   "id": "variable:layout.text-section",
+   "name": "layout/text-section",
+   "variableCollectionId": "collection:Size",
+   "resolvedType": "FLOAT"
+  },
+  {
+   "action": "CREATE",
    "id": "variable:layout.text-body",
    "name": "layout/text-body",
    "variableCollectionId": "collection:Size",
@@ -676,7 +683,7 @@
    "name": "colour/field-placeholder",
    "variableCollectionId": "collection:Colour",
    "resolvedType": "COLOR",
-   "description": "A field's placeholder. Muted text falls to 2.4:1 on a sub-card's surface3 field, so a placeholder takes the sub step, the dimmest that reads at 4.5:1 on every field fill."
+   "description": "A field's placeholder. Muted text falls to 2.4:1 on a well's surface3 field, so a placeholder takes the sub step, the dimmest that reads at 4.5:1 on every field fill."
   },
   {
    "action": "CREATE",
@@ -699,6 +706,14 @@
    "name": "colour/accent-soft",
    "variableCollectionId": "collection:Colour",
    "resolvedType": "COLOR"
+  },
+  {
+   "action": "CREATE",
+   "id": "variable:colour.accent-select",
+   "name": "colour/accent-select",
+   "variableCollectionId": "collection:Colour",
+   "resolvedType": "COLOR",
+   "description": "A selection: the chosen nav row, tile or segment, a light tint of the accent over what it lies on. The full accent fill is kept for the one primary action of a view and for small state marks. A rainbow position tints it with its hue, and reactive mode rests it on a neutral step until the selection is reached."
   },
   {
    "action": "CREATE",
@@ -1093,12 +1108,12 @@
   {
    "variableId": "variable:layout.nav-row-h",
    "modeId": "mode:Size:Value",
-   "value": 43
+   "value": 44
   },
   {
    "variableId": "variable:layout.seg-pinned-h",
    "modeId": "mode:Size:Value",
-   "value": 37.6
+   "value": 36
   },
   {
    "variableId": "variable:layout.text-status",
@@ -1109,6 +1124,11 @@
    "variableId": "variable:layout.text-title",
    "modeId": "mode:Size:Value",
    "value": 16
+  },
+  {
+   "variableId": "variable:layout.text-section",
+   "modeId": "mode:Size:Value",
+   "value": 15
   },
   {
    "variableId": "variable:layout.text-body",
@@ -2377,6 +2397,30 @@
     "g": 0.7686274509803922,
     "b": 0.09803921568627451,
     "a": 0.14
+   }
+  },
+  {
+   "variableId": "variable:colour.accent-select",
+   "modeId": "mode:Colour:Light",
+   "value": {
+    "type": "VARIABLE_ALIAS",
+    "id": "variable:colour.accent-soft"
+   }
+  },
+  {
+   "variableId": "variable:colour.accent-select",
+   "modeId": "mode:Colour:Dark",
+   "value": {
+    "type": "VARIABLE_ALIAS",
+    "id": "variable:colour.accent-soft"
+   }
+  },
+  {
+   "variableId": "variable:colour.accent-select",
+   "modeId": "mode:Colour:OLED",
+   "value": {
+    "type": "VARIABLE_ALIAS",
+    "id": "variable:colour.accent-soft"
    }
   },
   {

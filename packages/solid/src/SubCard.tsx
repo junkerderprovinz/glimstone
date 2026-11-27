@@ -1,20 +1,18 @@
 import { children, createUniqueId, Show, type JSX } from "solid-js";
-import { Badge } from "./Badge.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
 
 /**
- * A flat, filled group inside a card or a window. It groups without a second
- * raised surface and takes the place of a fold-out, so nothing hides behind a
- * click. Fields and quiet buttons inside it step up one surface, so they do
- * not vanish into its fill.
+ * A titled group that lies directly on a card or a window. It groups without a
+ * second surface and takes the place of a fold-out, so nothing hides behind a
+ * click.
  */
 export function SubCard(props: {
-  /** The group's name, drawn as a section badge on its top edge. */
+  /** The group's name, a title above its content. */
   title?: string;
-  /** One line on what the group does, drawn as an "(i)" inside the badge. */
+  /** One line on what the group does, drawn as an "(i)" beside the title. */
   hint?: string;
   /** What belongs to the whole group, such as a switch, at the end of the
-   *  heading's row. */
+   *  title's line. */
   end?: JSX.Element;
   children: JSX.Element;
 }) {
@@ -29,16 +27,18 @@ export function SubCard(props: {
     >
       {/* The id is on the words alone, or the bubble's text would join the
           group's name. */}
-      <Show when={props.title}>
-        <h3 class="glim-panel-heading">
-          <Badge tone="heading" size="heading" wrap>
-            <span id={titleId}>{props.title}</span>
-            <Show when={props.hint}>{(hint) => <InfoBubble tip={hint()} onAccent />}</Show>
-          </Badge>
-        </h3>
-      </Show>
-      <Show when={end()}>
-        <div class="glim-subcard-end">{end()}</div>
+      <Show when={props.title || end()}>
+        <div class="glim-subcard-head">
+          <Show when={props.title}>
+            <h3 class="glim-subcard-title">
+              <span id={titleId}>{props.title}</span>
+              <Show when={props.hint}>{(hint) => <InfoBubble tip={hint()} />}</Show>
+            </h3>
+          </Show>
+          <Show when={end()}>
+            <div class="glim-subcard-end">{end()}</div>
+          </Show>
+        </div>
       </Show>
       {props.children}
     </section>

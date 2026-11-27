@@ -1,6 +1,6 @@
 {
   "light": {
-    "$description": "The light engine (data-light, applyLight in appearance.ts): how light falls on the stone. Edge, the look without a setting, draws a light top edge on every raised surface and on the lit controls. Glow brightens that edge, lets light fall in from the top of every surface, and lets the accent fill, the chosen segment, an on switch and a running bar catch light and glow softly, and stone, the hidden level, is glow with a grain over the page. Off leaves the plain shadows. Declared wherever a theme is set, so each light-dark() lands on that theme.",
+    "$description": "The light engine (data-light, applyLight in appearance.ts): how light falls on the stone. Edge, the look without a setting, draws a light top edge on every raised surface and on the lit controls. Glow brightens that edge, lets light fall in from the top of every surface, and lets the accent fill, an on switch and a running bar catch light and glow softly, and stone, the hidden level, is glow with a grain over the page. Off leaves the plain shadows. Declared wherever a theme is set, so each light-dark() lands on that theme.",
     "$extensions": {
       "org.glimstone": {
         "selector": ":root,\n[data-theme]",
@@ -13,7 +13,7 @@
           {
             "name": "glow",
             "selector": ":root:is([data-light=\"glow\"], [data-light=\"stone\"]),\n:root:is([data-light=\"glow\"], [data-light=\"stone\"]) [data-theme]",
-            "$description": "Glow and stone: a brighter edge with light falling in from the top, and the accent fill, the chosen segment, an on switch and a running bar catch the light and glow."
+            "$description": "Glow and stone: a brighter edge with light falling in from the top, and the accent fill, an on switch and a running bar catch the light and glow."
           }
         ]
       }
@@ -110,7 +110,7 @@
     },
     "light-halo": {
       "$value": "0 0 0 0 transparent",
-      "$description": "The soft accent light an accent fill, the chosen segment and an on switch shed around them.",
+      "$description": "The soft accent light an accent fill and an on switch shed around them. A selection is a tint, and a tint does not glow.",
       "$extensions": {
         "org.glimstone": {
           "modes": {

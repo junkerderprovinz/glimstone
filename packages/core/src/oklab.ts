@@ -17,6 +17,9 @@ export type Oklab = [number, number, number];
  */
 export const INK_LIGHTNESS = { light: 0.5, dark: 0.74, lightMore: 0.4, darkMore: 0.84 } as const;
 
+/** The deeper steps of a selection's ink, --select-ink-l-light and --select-ink-l-dark. */
+export const SELECT_INK_LIGHTNESS = { light: 0.46, dark: 0.84, lightMore: 0.38, darkMore: 0.88 } as const;
+
 const linear = (v: number) => {
   const s = v / 255;
   return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);

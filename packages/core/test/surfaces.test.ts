@@ -40,12 +40,17 @@ test('a card action stands centred on the top edge at the end, on the card fill'
   assert.equal(declared('.glim-panel-action', 'background-color'), 'var(--stone-surface)');
 });
 
-test('the notch comes in three steps: a window, a card and a sub-card', () => {
+test('the notch comes in two steps: a window and a card', () => {
   assert.equal(declared('.glim-badge--heading', '--badge-h'), '22px');
   assert.equal(declared(':is(.glim-window-title, .glim-modal-title) .glim-badge--heading', '--badge-h'), '28px');
   assert.equal(declared(':is(.glim-window-title, .glim-modal-title) .glim-badge--heading', 'font-size'), 'var(--text-subline)');
-  assert.equal(declared('.glim-subcard .glim-panel-heading .glim-badge--heading', '--badge-h'), '18px');
-  assert.equal(declared('.glim-subcard .glim-panel-heading .glim-badge--heading', '--badge-px'), 'var(--space-4)');
+});
+
+test('a sub-card lies on its card with no surface of its own, under a plain title at the section size', () => {
+  for (const prop of ['background-color', 'border-radius', 'box-shadow', 'padding']) assert.equal(declared('.glim-subcard', prop), '', prop);
+  assert.equal(declared('.glim-subcard-title', 'font-size'), 'var(--text-section)');
+  assert.equal(declared('.glim-subcard-title', 'font-weight'), '600');
+  assert.doesNotMatch(css, /\.glim-subcard[^{]*\.glim-badge/);
 });
 
 test('windows come in four widths', () => {

@@ -6,7 +6,7 @@
 //
 // It has no framework dependency; the React and Vue packages wrap it.
 
-import { accentHovers, accentInks, contrastOn, validHex as valid } from './contrast.ts';
+import { accentHovers, accentInks, accentSelectInks, contrastOn, validHex as valid } from './contrast.ts';
 import { warnDeprecatedAfterLoad } from './deprecated.ts';
 import { applyGlyphs, DEFAULT_GLYPHS } from './glyphStyle.ts';
 import { inkCss } from './oklab.ts';
@@ -289,11 +289,12 @@ const systemListeners = new Set<() => void>();
  * override so the theme's gold comes back. The ink on the fill is computed, so
  * a light accent never gets white text.
  *
- * `--accent-ink`, `--accent-glyph` and `--accent-hover` are derived in
- * tokens.css, so they also follow a later light or dark switch. Where the ink's
- * OKLab step would fall short of 4.5:1 on a ramp, the ramp's ink is set here
- * instead, as `--accent-ink-light` or `--accent-ink-dark`, and the same goes for
- * a hover the ink would not read on (`--accent-hover-light`, `-dark`).
+ * `--accent-ink`, `--accent-select-ink`, `--accent-glyph` and `--accent-hover`
+ * are derived in tokens.css, so they also follow a later light or dark switch.
+ * Where an ink's OKLab step would fall short of 4.5:1 on a ramp, the ramp's ink
+ * is set here instead, as `--accent-ink-light` or `--accent-ink-dark` (and
+ * `--accent-select-ink-light`, `-dark`), and the same goes for a hover the ink
+ * would not read on (`--accent-hover-light`, `-dark`).
  */
 export function applyAccent(accent: string | undefined): void {
   accentSetting = accent;
@@ -302,10 +303,13 @@ export function applyAccent(accent: string | undefined): void {
 
 function paintAccent(hex: string | undefined): void {
   const root = document.documentElement.style;
-  const inks = valid(hex) ? accentInks(hex) : { light: undefined, dark: undefined };
-  for (const [ramp, ink] of Object.entries(inks)) {
-    if (ink) root.setProperty(`--accent-ink-${ramp}`, ink);
-    else root.removeProperty(`--accent-ink-${ramp}`);
+  const none = { light: undefined, dark: undefined };
+  const inks = { ink: valid(hex) ? accentInks(hex) : none, 'select-ink': valid(hex) ? accentSelectInks(hex) : none };
+  for (const [name, pair] of Object.entries(inks)) {
+    for (const [ramp, ink] of Object.entries(pair)) {
+      if (ink) root.setProperty(`--accent-${name}-${ramp}`, ink);
+      else root.removeProperty(`--accent-${name}-${ramp}`);
+    }
   }
   // The stylesheet's gold needs its hover worked out too, or it barely moves on the dark ramp.
   const hovers = accentHovers(valid(hex) ? hex : DEFAULT_ACCENT);

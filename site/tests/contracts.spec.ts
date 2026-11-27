@@ -2095,11 +2095,15 @@ test.describe("Selector", () => {
 
   test("[sel-colour] tabs and selectors take colours of their own", async ({ page }) => {
     await open(page, "/components/selector", { rainbow: "on" });
-    const ink = (name: string) => tab(page, name).locator("svg").evaluate((s) => getComputedStyle(s).color);
-    expect(await ink("Look")).not.toBe(await ink("Storage"));
-    const fill = (group: ReturnType<typeof theme>, role: "radio" | "button", name: string) =>
-      group.getByRole(role, { name }).evaluate((b) => getComputedStyle(b).backgroundColor);
-    expect(await fill(theme(page), "radio", "Dark")).not.toBe(await fill(shown(page), "button", "Running"));
+    const glyph = (name: string) => tab(page, name).locator("svg").evaluate((s) => getComputedStyle(s).color);
+    expect(await glyph("Look")).toBe(await glyph("Storage"));
+    const reached = async (name: string) => {
+      await tab(page, name).hover();
+      return glyph(name);
+    };
+    expect(await reached("Look")).not.toBe(await reached("Storage"));
+    const tint = (el: Locator) => el.evaluate((b) => getComputedStyle(b).backgroundImage);
+    expect(await tint(theme(page).locator(".glim-sel-thumb"))).not.toBe(await tint(shown(page).getByRole("button", { name: "Running" })));
   });
 
   test("[tiles-role] a vertical tab list of links", async ({ page }) => {
@@ -2432,12 +2436,11 @@ test.describe("EmptyState", () => {
 });
 
 test.describe("SubCard", () => {
-  test("[subcard-no-title] no title, no heading, the same step", async ({ page }) => {
+  test("[subcard-no-title] no title, no heading", async ({ page }) => {
     await open(page, "/components/sub-card");
     const plain = stage(page, "SubCardBasic").locator(".glim-subcard:not(:has(h3))");
     await expect(plain).toHaveCount(1);
-    const ground = (el: Locator) => el.evaluate((e) => getComputedStyle(e).backgroundColor);
-    expect(await ground(plain.locator(".glim-input"))).not.toBe(await ground(plain));
+    await expect(plain.locator(".glim-subcard-head")).toHaveCount(0);
   });
 
   test("[subcard-region] a region named by its title", async ({ page }) => {
@@ -2446,47 +2449,48 @@ test.describe("SubCard", () => {
     await expect(stage(page, "SubCardBasic").getByRole("region", { name: "Commands", exact: true })).toHaveCount(1);
   });
 
-  test("[subcard-notch] the title is a section badge on the top edge", async ({ page }) => {
+  test("[subcard-title] the title is plain text at the section size", async ({ page }) => {
     await open(page, "/components/sub-card");
     const sub = stage(page, "SubCardBasic").getByRole("region", { name: "Retention", exact: true });
-    const badge = sub.locator(".glim-badge--notch");
-    await expect(badge).toHaveText("Retention");
-    const [box, notch] = [await sub.boundingBox(), await badge.boundingBox()];
-    expect(Math.abs(notch!.y + notch!.height / 2 - box!.y)).toBeLessThan(1.5);
+    await expect(sub.locator(".glim-badge")).toHaveCount(0);
+    const look = await sub.getByRole("heading", { name: "Retention" }).evaluate((h) => {
+      const s = getComputedStyle(h);
+      return { size: s.fontSize, weight: s.fontWeight, ground: s.backgroundColor };
+    });
+    expect(look).toEqual({ size: "15px", weight: "600", ground: "rgba(0, 0, 0, 0)" });
   });
 
   test("[subcard-end] the end of the heading's row holds the switch", async ({ page }) => {
     await open(page, "/components/sub-card");
     const sub = stage(page, "SubCardBasic").getByRole("region", { name: "Retention", exact: true });
-    const [box, end, content] = [
+    const [box, title, end, content] = [
       await sub.boundingBox(),
+      await sub.getByRole("heading", { name: "Retention" }).boundingBox(),
       await sub.getByRole("switch", { name: "Prune" }).boundingBox(),
       await sub.locator(".glim-num-field").boundingBox(),
     ];
-    expect(Math.abs(box!.x + box!.width - 16 - (end!.x + end!.width))).toBeLessThan(1.5);
+    expect(Math.abs(box!.x + box!.width - (end!.x + end!.width))).toBeLessThan(1.5);
+    expect(Math.abs(title!.y + title!.height / 2 - (end!.y + end!.height / 2))).toBeLessThan(1.5);
     expect(end!.y + end!.height).toBeLessThanOrEqual(content!.y);
   });
 
-  test("[subcard-tiles] resting row tiles stand out from the sub-card", async ({ page }) => {
+  test("[subcard-flat] the group lies on the card, and a quiet button in it keeps the card's step", async ({ page }) => {
     await open(page, "/components/sub-card");
-    const bg = (el: Locator) => el.evaluate((e) => getComputedStyle(e).backgroundColor);
-    const sub = stage(page, "SubCardTiles").locator(".glim-subcard");
-    const resting = sub.locator(".glim-sel-tile:not(.glim-active)").first();
-    const ground = await bg(sub);
-    const rest = await bg(resting);
-    expect(rest).not.toBe(ground);
-    await resting.hover();
-    await expect.poll(() => bg(resting)).not.toBe(rest);
-    expect(await bg(resting)).not.toBe(ground);
-  });
-
-  test("[subcard-step] what sits inside takes the next surface", async ({ page }) => {
-    await open(page, "/components/sub-card");
-    const bg = (sel: string) =>
-      stage(page, "SubCardBasic").locator(sel).first().evaluate((e) => getComputedStyle(e).backgroundColor);
-    const sub = await bg(".glim-subcard");
-    expect(await bg(".glim-num-wrap")).not.toBe(sub);
-    expect(await bg(".glim-btn")).not.toBe(sub);
+    const sub = stage(page, "SubCardBasic").locator(".glim-subcard").first();
+    const look = await sub.evaluate((e) => {
+      const s = getComputedStyle(e);
+      return { ground: s.backgroundColor, shadow: s.boxShadow, radius: s.borderRadius };
+    });
+    expect(look).toEqual({ ground: "rgba(0, 0, 0, 0)", shadow: "none", radius: "0px" });
+    const step = await stage(page, "SubCardBasic").locator(".glim-subcard .glim-btn").first().evaluate((b) => {
+      const probe = document.createElement("span");
+      probe.style.backgroundColor = "var(--stone-surface2)";
+      b.closest(".glim-subcard")!.append(probe);
+      const want = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return { want, got: getComputedStyle(b).backgroundColor };
+    });
+    expect(step.got).toBe(step.want);
   });
 });
 
@@ -2508,7 +2512,7 @@ test.describe("Pill", () => {
     const well = await ground("[data-well]", "glim-pill");
     const sub = await ground(".glim-subcard", "glim-pill");
     expect(well).not.toBe(plain);
-    expect(sub).toBe(well);
+    expect(sub).toBe(plain);
     const washed = await ground("[data-well]", "glim-pill--ok");
     expect(washed).not.toBe(well);
   });
@@ -2546,12 +2550,10 @@ test.describe("Card", () => {
     await expect(card.locator(".glim-panel-action .glim-badge")).toHaveText("On");
   });
 
-  test("[card-notch-steps] a window, a card and a sub-card take three notch heights", async ({ page }) => {
+  test("[card-notch-steps] a window and a card take two notch heights", async ({ page }) => {
     const height = (l: Locator) => l.evaluate((b) => b.getBoundingClientRect().height);
     await open(page, "/components/card");
     expect(await height(stage(page, "CardBasic").locator(".glim-panel-heading .glim-badge"))).toBeCloseTo(22, 0);
-    await open(page, "/components/sub-card");
-    expect(await height(stage(page, "SubCardBasic").locator(".glim-subcard .glim-panel-heading .glim-badge").first())).toBeCloseTo(18, 0);
     await open(page, "/components/window");
     await stage(page, "WindowColumns").getByRole("button", { name: "Choose columns" }).click();
     expect(await height(page.getByRole("dialog", { name: "Columns" }).locator(".glim-window-title .glim-badge"))).toBeCloseTo(28, 0);

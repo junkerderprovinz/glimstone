@@ -26,7 +26,7 @@ test('the text is set in three weights and no other', () => {
 });
 
 test('each size on the type scale has a tracking of its own, tighter as it grows', () => {
-  const steps = ['status', 'title', 'body', 'subline', 'meta'].map((s) => parseFloat(value(`--tracking-${s}`)!));
+  const steps = ['status', 'title', 'section', 'body', 'subline', 'meta'].map((s) => parseFloat(value(`--tracking-${s}`)!));
   for (let i = 1; i < steps.length; i++) assert.ok(steps[i]! >= steps[i - 1]!, steps.join(' '));
   assert.match(rule('body'), /letter-spacing: var\(--tracking-body\);/);
   assert.match(rule(':is(h1, h2, h3, .glim-modal-title)'), /letter-spacing: var\(--tracking-status\);/);

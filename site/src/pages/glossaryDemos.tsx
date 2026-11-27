@@ -213,7 +213,7 @@ function SectionBadgeDemo() {
           </>
         }
       >
-        <p style={{ margin: 0, ...quiet }}>{t("Card, sub-card and window carry their section badge in the notch.", "Karte, Sub-Card und Fenster tragen ihr AB in der Kerbe.")}</p>
+        <p style={{ margin: 0, ...quiet }}>{t("Card and window carry their section badge in the notch.", "Karte und Fenster tragen ihr AB in der Kerbe.")}</p>
       </WindowInPlace>
       <Card
         drawn={
