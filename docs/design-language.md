@@ -271,12 +271,14 @@ Why bother at all: grey prose under every control gets read once and then costs 
 
 ## The time picker
 
-Hour and minute get the treatment "The user-owned axes" gives colour: never a native `<input type="time">`, whose spinner the browser or the OS draws outside the page's DOM, where it can neither be styled nor checked in a test. `TimePicker` is one field of two segments instead, which the keys count and digits type.
+Hour and minute get the treatment "The user-owned axes" gives colour: never a native `<input type="time">`, whose spinner the browser or the OS draws outside the page's DOM, where it can neither be styled nor checked in a test. `TimePicker` is one field of two segments instead, which the keys and the wheel count, digits type and a clock picks from.
 
 - **One field, two segments.** Hours and minutes on the 24-hour clock stand in the field's shell (rule 14), the colon quiet between them. The segment the keys change takes the accent's soft fill, never a line or a ring.
 - **The arrows count, digits type.** Each segment is a spin button. Up and down count it round the clock, the minutes by `minuteStep` (15 is a sensible step for anything schedule-shaped, since a backup rarely needs the minute), Home and End go to its ends, and left and right move between the segments. Digits fill a segment and move on once it is full, and Backspace empties a segment or, in an empty one, steps back.
+- **The wheel counts the segment that has the focus**, up later and down earlier, the minutes by `minuteStep`, and only then holds the page still. Over a segment without the focus the page scrolls, for the reason a number field gives (rule 14): a page scrolled past a time must not change it. `timeWheel()` and `wheelSegments()` in `packages/core/src/timePicker.ts` carry it for all four frameworks.
+- **The clock button opens the clock.** `IconClock` ends the field as a quiet glyph button, as the calendar ends a date field, and opens a popover ("Popovers and sheets") that fades in on the bubble's short fade, with two listboxes, the hours and the minutes on `minuteStep`'s grid. Each column opens scrolled to its chosen value, which stands bold with the tick, as in a select's list. A press on an hour sets it and keeps the clock open, a press on a minute sets it and closes the clock. The arrows walk a column and cross to the other, Enter picks as a press does, and Escape closes it. Either way the focus goes back to the button.
 - **A time travels as "08:30".** While a segment is empty the value is null, and the field keeps what was typed, so a half-typed time never jumps back.
-- **A span is one field.** `TimeRangePicker` holds a start and an end, such as 08:00 to 17:00, each half a group of its own with the word between them, and hands over both at once.
+- **A span is one field.** `TimeRangePicker` holds a start and an end, such as 08:00 to 17:00, each half a group of its own with its own clock button and the word between them, and hands over both at once.
 - **Forced `dir="ltr"`, matching every other technical value under RTL** (see "Right-to-left languages" above). A clock reading like "14:30" is data, not prose, and stays left to right even when the page mirrors for Arabic or Hebrew.
 
 ## The one horizontal selector

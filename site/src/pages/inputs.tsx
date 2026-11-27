@@ -117,7 +117,7 @@ export function DatePickerPage() {
 export function TimePickerPage() {
   return (
     <>
-      <p className="lead">A time of day in one field, such as when a backup starts, and a span of two, such as the quiet hours.</p>
+      <p className="lead">A time of day in one field, such as when a backup starts, and a span of two, such as the quiet hours. Type it, count it with the arrows or the wheel, or pick it from the clock.</p>
       <Demo name="TimePickerHours" />
       <Code
         code={`import { TimePicker, TimeRangePicker } from "@glimstone/react";
@@ -134,9 +134,11 @@ export function TimePickerPage() {
         <li>One field with two segments, hours and minutes, on the 24-hour clock. It takes the field's fill and no line.</li>
         <li>The segment that has the focus takes the accent's soft fill, so it is clear which number the keys change.</li>
         <li>The arrows count the segment round the clock, Home and End go to its ends, and <code>minuteStep</code> sets how far the minutes move.</li>
+        <li>The wheel counts the segment that has the focus, as the arrows do. Over a segment without the focus it scrolls the page, so scrolling past the field never changes it.</li>
         <li>Digits type the segment and move on once it is full. Backspace empties a segment, and in an empty one steps back.</li>
+        <li>The clock button at the end of the field opens the hours and the minutes as two lists, each scrolled to its chosen value. A press on an hour sets it, a press on a minute sets it and closes the clock.</li>
         <li>A time travels as "08:30". While a segment is empty the value is null, and the field keeps what was typed.</li>
-        <li><code>TimeRangePicker</code> holds a start and an end in one field, such as 08:00 to 17:00, and hands over both.</li>
+        <li><code>TimeRangePicker</code> holds a start and an end in one field, such as 08:00 to 17:00, each with its own clock button, and hands over both.</li>
         <li>A time is data, so the segments run left to right in a right-to-left language too.</li>
       </ul>
       <H2>Behaviour</H2>
