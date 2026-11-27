@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { accentHovers, accentInks, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, STONE } from '../src/contrast.ts';
+import { accentHovers, accentInks, accentSelectInks, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, STONE } from '../src/contrast.ts';
 import { ACCENTS } from '../src/appearance.ts';
-import { darkenTo, INK_LIGHTNESS, lightenTo, stoneOf } from '../src/oklab.ts';
+import { darkenTo, INK_LIGHTNESS, lightenTo, SELECT_INK_LIGHTNESS, stoneOf } from '../src/oklab.ts';
 
 const EXTREMES = {
   'near white': '#FAFAFA',
@@ -138,4 +138,39 @@ test('every preset fill carries an ink at 4.5:1', () => {
 test('anything but a six-digit hex gets white ink and no override', () => {
   assert.equal(contrastOn('red'), '#FFFFFF');
   assert.deepEqual(accentInks('#FFF'), { light: undefined, dark: undefined });
+});
+
+test('a selection\'s ink reads at 4.5:1 on its tint over the deepest ground it lies on, for every colour', () => {
+  const misses: string[] = [];
+  for (let r = 0; r < 256; r += 15) {
+    for (let g = 0; g < 256; g += 15) {
+      for (let b = 0; b < 256; b += 15) {
+        const hex = '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
+        const tint = (ground: string) =>
+          '#' + [r, g, b].map((v, i) => {
+            const c = parseInt(ground.slice(1 + i * 2, 3 + i * 2), 16);
+            return Math.round(c + (v - c) * 0.14).toString(16).padStart(2, '0');
+          }).join('');
+        const inks = accentSelectInks(hex);
+        const light = inks.light ?? darkenTo(hex, SELECT_INK_LIGHTNESS.light);
+        const dark = inks.dark ?? lightenTo(hex, SELECT_INK_LIGHTNESS.dark);
+        if (contrastRatio(light, tint(stoneOf(hex, ...STONE.lightSurface2))) < MIN_TEXT_CONTRAST) misses.push(`${hex} light`);
+        if (contrastRatio(dark, tint(stoneOf(hex, ...STONE.darkSurface3))) < MIN_TEXT_CONTRAST) misses.push(`${hex} dark`);
+      }
+    }
+  }
+  assert.deepEqual(misses, []);
+});
+
+test('every preset keeps the stylesheet\'s selection ink on both ramps', () => {
+  for (const a of ACCENTS) assert.deepEqual(accentSelectInks(a.hex), { light: undefined, dark: undefined }, a.name);
+  assert.deepEqual(accentSelectInks('#FFF'), { light: undefined, dark: undefined });
+});
+
+test('the selection ink\'s steps are the ones tokens.css paints', () => {
+  const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
+  assert.ok(css.includes(`--select-ink-l-light: ${SELECT_INK_LIGHTNESS.light};`));
+  assert.ok(css.includes(`--select-ink-l-dark: ${SELECT_INK_LIGHTNESS.dark};`));
+  assert.ok(css.includes(`--select-ink-l-light: ${SELECT_INK_LIGHTNESS.lightMore};`));
+  assert.ok(css.includes(`--select-ink-l-dark: ${SELECT_INK_LIGHTNESS.darkMore};`));
 });

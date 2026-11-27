@@ -429,6 +429,45 @@
         }
       }
     },
+    "accent-select": {
+      "$value": "{colour.accent-soft}",
+      "$description": "A selection: the chosen nav row, tile or segment, a light tint of the accent over what it lies on. The full accent fill is kept for the one primary action of a view and for small state marks. A rainbow position tints it with its hue, and reactive mode rests it on a neutral step until the selection is reached."
+    },
+    "select-ink-l-light": {
+      "$value": 0.46,
+      "$type": "number",
+      "$description": "The accent's ink on a selection's tint, a step further from the ground than --accent-ink. A tint can lie in a selector's groove, the deepest ground a selection stands on: on the dark ramps that is surface3, on the light one a chip's surface2, since a chosen segment in the groove is lifted onto the card there. On those grounds every preset reads at 4.9:1 or more. applyAccent sets --accent-select-ink-light or --accent-select-ink-dark only where a picked colour would still miss 4.5:1, which no colour has been found to do (accentSelectInks in contrast.ts).",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "contrast": "0.38"
+          }
+        }
+      }
+    },
+    "select-ink-l-dark": {
+      "$value": 0.84,
+      "$type": "number",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "contrast": "0.88"
+          }
+        }
+      }
+    },
+    "accent-select-ink": {
+      "$value": "var(--accent-select-ink-light, oklab(from {colour.accent} min(l, {colour.select-ink-l-light}) calc(a * min(1, {colour.select-ink-l-light} / l)) calc(b * min(1, {colour.select-ink-l-light} / l))))",
+      "$extensions": {
+        "org.glimstone": {
+          "dark": "var(--accent-select-ink-dark, oklab(from {colour.accent} max(l, {colour.select-ink-l-dark}) calc(a * min(1, (1 - {colour.select-ink-l-dark}) / (1 - l))) calc(b * min(1, (1 - {colour.select-ink-l-dark}) / (1 - l)))))"
+        }
+      }
+    },
+    "accent-select-glyph": {
+      "$value": "{colour.accent-select-ink}",
+      "$description": "The glyph of a selection. Rainbow never colours text, so a hued subtree gives the words the text colour and this glyph its hue."
+    },
     "status-info-text": {
       "$value": "oklch(0.5 0.1 86.7)",
       "$type": "color",

@@ -2,7 +2,7 @@
 // with it. Every ink it hands out reaches 4.5:1, the minimum for body text,
 // whatever colour somebody picked or the system supplied.
 
-import { darkenTo, INK_LIGHTNESS, lightenTo, stoneOf } from './oklab.ts';
+import { darkenTo, INK_LIGHTNESS, lightenTo, SELECT_INK_LIGHTNESS, stoneOf } from './oklab.ts';
 
 /** The ratio body text needs, and the floor of every ink computed here. */
 export const MIN_TEXT_CONTRAST = 4.5;
@@ -25,6 +25,8 @@ export const STONE = {
   darkCard: [0.235, 0.07, 0.011],
   lightText: [0.2, 0.05, 0.009],
   darkText: [0.95, 0.03, 0.005],
+  lightSurface2: [0.955, 0.03, 0.005],
+  darkSurface3: [0.36, 0.07, 0.011],
 } as const;
 // The share of the accent in --accent-soft, which applyAccent writes.
 const SOFT_SHARE = 0.14;
@@ -133,6 +135,27 @@ export function accentInks(hex: string): { light: string | undefined; dark: stri
   return {
     light: reads(light, lightCard, lightWash) ? undefined : pushed(light, rgb(BLACK), lightWash),
     dark: reads(dark, darkCard, darkWash) ? undefined : pushed(dark, rgb(WHITE), darkWash),
+  };
+}
+
+/**
+ * The ink of a selection on each ramp, where the stylesheet's deeper step falls
+ * short of 4.5:1 on the selection's tint (--accent-select). The tint is
+ * measured on the deepest ground it lies on: a chip's surface2 on the light
+ * ramp, where a chosen segment in a groove is lifted onto the card, and the
+ * groove's surface3 on the dark ones. Undefined means the step holds, as it
+ * does for every preset.
+ */
+export function accentSelectInks(hex: string): { light: string | undefined; dark: string | undefined } {
+  if (!validHex(hex)) return { light: undefined, dark: undefined };
+  const accent = rgb(hex);
+  const light = rgb(darkenTo(hex, SELECT_INK_LIGHTNESS.light));
+  const dark = rgb(lightenTo(hex, SELECT_INK_LIGHTNESS.dark));
+  const lightTint = mix(rgb(stoneOf(hex, ...STONE.lightSurface2)), accent, SOFT_SHARE).map(Math.round) as Rgb;
+  const darkTint = mix(rgb(stoneOf(hex, ...STONE.darkSurface3)), accent, SOFT_SHARE).map(Math.round) as Rgb;
+  return {
+    light: ratio(light, lightTint) >= MIN_TEXT_CONTRAST ? undefined : pushed(light, rgb(BLACK), lightTint),
+    dark: ratio(dark, darkTint) >= MIN_TEXT_CONTRAST ? undefined : pushed(dark, rgb(WHITE), darkTint),
   };
 }
 

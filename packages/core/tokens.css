@@ -159,11 +159,10 @@
 /* The light engine (data-light, applyLight in appearance.ts): how light falls
    on the stone. Edge, the look without a setting, draws a light top edge on
    every raised surface and on the lit controls. Glow brightens that edge, lets
-   light fall in from the top of every surface, and lets the accent fill, the
-   chosen segment, an on switch and a running bar catch light and glow softly,
-   and stone, the hidden level, is glow with a grain over the page. Off leaves
-   the plain shadows. Declared wherever a theme is set, so each light-dark()
-   lands on that theme. */
+   light fall in from the top of every surface, and lets the accent fill, an on
+   switch and a running bar catch light and glow softly, and stone, the hidden
+   level, is glow with a grain over the page. Off leaves the plain shadows.
+   Declared wherever a theme is set, so each light-dark() lands on that theme. */
 :root,
 [data-theme] {
   /* The light top edge of a raised surface. */
@@ -194,8 +193,8 @@
   /* The light a running bar sheds on its track. */
   --light-progress: none;
 
-  /* The soft accent light an accent fill, the chosen segment and an on switch
-     shed around them. */
+  /* The soft accent light an accent fill and an on switch shed around them. A
+     selection is a tint, and a tint does not glow. */
   --light-halo: 0 0 0 0 transparent;
 }
 
@@ -209,8 +208,7 @@
 }
 
 /* Glow and stone: a brighter edge with light falling in from the top, and the
-   accent fill, the chosen segment, an on switch and a running bar catch the
-   light and glow. */
+   accent fill, an on switch and a running bar catch the light and glow. */
 :root:is([data-light="glow"], [data-light="stone"]),
 :root:is([data-light="glow"], [data-light="stone"]) [data-theme] {
   --light-edge: inset 0 1px 0 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.16)), inset 0 18px 28px -22px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.08));
@@ -378,6 +376,29 @@
   /* The same ink for a line-drawn glyph. Rainbow never colours text, so a hued
      subtree redefines this one and leaves --accent-ink on the single accent. */
   --accent-glyph: var(--accent-ink);
+
+  /* A selection: the chosen nav row, tile or segment, a light tint of the
+     accent over what it lies on. The full accent fill is kept for the one
+     primary action of a view and for small state marks. A rainbow position
+     tints it with its hue, and reactive mode rests it on a neutral step until
+     the selection is reached. */
+  --accent-select: var(--accent-soft);
+
+  /* The accent's ink on a selection's tint, a step further from the ground than
+     --accent-ink. A tint can lie in a selector's groove, the deepest ground a
+     selection stands on: on the dark ramps that is surface3, on the light one a
+     chip's surface2, since a chosen segment in the groove is lifted onto the
+     card there. On those grounds every preset reads at 4.9:1 or more.
+     applyAccent sets --accent-select-ink-light or --accent-select-ink-dark only
+     where a picked colour would still miss 4.5:1, which no colour has been
+     found to do (accentSelectInks in contrast.ts). */
+  --select-ink-l-light: 0.46;
+  --select-ink-l-dark: 0.84;
+  --accent-select-ink: light-dark(var(--accent-select-ink-light, oklab(from var(--accent) min(l, var(--select-ink-l-light)) calc(a * min(1, var(--select-ink-l-light) / l)) calc(b * min(1, var(--select-ink-l-light) / l)))), var(--accent-select-ink-dark, oklab(from var(--accent) max(l, var(--select-ink-l-dark)) calc(a * min(1, (1 - var(--select-ink-l-dark)) / (1 - l))) calc(b * min(1, (1 - var(--select-ink-l-dark)) / (1 - l))))));
+
+  /* The glyph of a selection. Rainbow never colours text, so a hued subtree
+     gives the words the text colour and this glyph its hue. */
+  --accent-select-glyph: var(--accent-select-ink);
 
   /* Four state hues, soft and set on one band of lightness per theme, so none
      of them shouts over the others. A hue's text stands a step further from the
@@ -601,6 +622,8 @@
     --field-placeholder: light-dark(oklch(from var(--accent) 0.32 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.88 min(calc(c * 0.05), 0.009) h));
     --ink-l-light: 0.40;
     --ink-l-dark: 0.84;
+    --select-ink-l-light: 0.38;
+    --select-ink-l-dark: 0.88;
     --status-neutral-text: light-dark(#525252, #c6c6c6);
     --hairline: inset 0 0 0 1px var(--stone-border);
   }
@@ -618,6 +641,8 @@
   --field-placeholder: light-dark(oklch(from var(--accent) 0.32 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.88 min(calc(c * 0.05), 0.009) h));
   --ink-l-light: 0.40;
   --ink-l-dark: 0.84;
+  --select-ink-l-light: 0.38;
+  --select-ink-l-dark: 0.88;
   --status-neutral-text: light-dark(#525252, #c6c6c6);
   --hairline: inset 0 0 0 1px var(--stone-border);
 }
@@ -890,7 +915,6 @@
     min-width: 3ch;
     text-align: end;
   }
-  .glim-active .glim-meter-value { color: inherit; }
 
   /* The tooltip and info bubble (rule 8), placed by packages/core/src/tooltip.ts at
      body level so no scroll container, card or table clips it. It is clamped
@@ -1205,6 +1229,9 @@
     --accent-soft: var(--item-hue-soft);
     --accent-glyph: var(--item-hue-glyph);
     --accent-hover: color-mix(in srgb, var(--item-hue) 85%, var(--stone-text));
+    --accent-select: var(--item-hue-soft);
+    --accent-select-ink: var(--stone-text);
+    --accent-select-glyph: var(--item-hue-glyph);
     /* Reactive mode leaves this alone: the ring only paints on focus, which
        brings the hue back through :focus-within. */
     --focus-ring: var(--item-hue-ring);
@@ -1213,8 +1240,9 @@
 
   /* The element's glyph takes the hue too; a separate class because a row's
      action icons stay quiet. The active item is filled with the hue, where an
-     icon in the same colour would vanish. */
-  [data-rainbow] .glim-hue-icon:not(.glim-active) svg {
+     icon in the same colour would vanish. A tab, a tile and a nav row rest
+     grey and follow the tab-strip colour rule instead. */
+  [data-rainbow] .glim-hue-icon:not(.glim-active, .glim-sel-seg, .glim-sel-tile, .glim-nav-row) svg {
     color: var(--accent);
   }
 
@@ -1276,6 +1304,9 @@
     --accent-contrast: var(--stone-ground);
     --accent-soft: transparent;
     --accent-glyph: var(--stone-text-muted);
+    /* A selection still shows at rest, on a neutral step. */
+    --accent-select: color-mix(in srgb, var(--stone-text) 8%, transparent);
+    --accent-select-glyph: var(--stone-text);
   }
   [data-rainbow='reactive'] .glim-hue:hover,
   [data-rainbow='reactive'] .glim-hue:focus-within,
@@ -1285,6 +1316,8 @@
     --accent-soft: var(--item-hue-soft);
     /* Restated because the resting rule above muted the glyph too. */
     --accent-glyph: var(--item-hue-glyph);
+    --accent-select: var(--item-hue-soft);
+    --accent-select-glyph: var(--item-hue-glyph);
   }
 
   :focus-visible {
@@ -5095,12 +5128,19 @@
     background-color: var(--hover);
     color: var(--stone-text);
   }
+  /* The chosen segment is tinted, not filled (rule 3). In a groove on the
+     light ramp the tint lies on the card's white, lifting the segment out of
+     the grey groove, and on the dark ramps on the groove itself, which is
+     already lighter than the card. A chip lays it over its own surface2. */
   .glim-sel .glim-sel-seg.glim-active {
-    background-color: var(--accent);
-    background-image: var(--light-sheen);
-    color: var(--accent-contrast);
-    box-shadow: var(--elevation-control), var(--light-halo);
+    background-color: light-dark(var(--stone-surface), transparent);
+    background-image: linear-gradient(var(--accent-select), var(--accent-select));
+    color: var(--accent-select-ink);
+    font-weight: 600;
+    box-shadow: var(--elevation-control);
   }
+  .glim-sel--chip .glim-sel-seg.glim-active { background-color: var(--stone-surface2); }
+  .glim-sel .glim-sel-seg.glim-active > svg { color: var(--accent-select-glyph); }
   /* A strip that picks one value is one track, and its fill sits on a thumb
      under the segments that glides from the old choice to the new one
      (watchSelectorThumb). Until the thumb is placed the chosen segment keeps
@@ -5126,15 +5166,16 @@
     left: 0;
     z-index: var(--z-raised);
     border-radius: var(--radius-pill);
-    background-color: var(--accent);
-    background-image: var(--light-sheen);
-    box-shadow: var(--elevation-control), var(--light-halo);
+    background-color: light-dark(var(--stone-surface), transparent);
+    background-image: linear-gradient(var(--accent-select), var(--accent-select));
+    box-shadow: var(--elevation-control);
     pointer-events: none;
   }
   .glim-sel-thumb:not([data-placed]),
   .glim-sel--listed > .glim-sel-thumb { display: none; }
   .glim-sel:has(> .glim-sel-thumb[data-placed]) .glim-sel-seg.glim-active {
     background-color: transparent;
+    background-image: none;
     box-shadow: none;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -5215,14 +5256,21 @@
     .glim-sel--well .glim-sel-seg:not(.glim-sel-seg--square) { min-height: var(--btn-h-key); }
   }
 
-  /* The tab-strip colour rule: an idle tab's glyph carries its colour in every
-     mode but reactive, without a hover. Rainbow and reactive arrive through
-     --accent-glyph, which `.glim-hue` redefines. The chosen tab is filled and
-     its glyph reads the fill's ink. */
+  /* The tab-strip colour rule: an idle tab's glyph rests grey and takes its
+     colour when it is reached, the accent or its rainbow hue through
+     --accent-glyph, which `.glim-hue` redefines. A grey glyph at rest leaves
+     the colour to the one tab that is chosen, whose glyph wears the tint's
+     ink. */
   .glim-sel-seg.glim-hue-icon:not(.glim-active) > svg,
-  .glim-sel-tile.glim-hue-icon:not(.glim-active) > svg,
+  .glim-sel-tile:not(.glim-active) > svg,
   .glim-nav-row:not(.glim-active) > svg,
   .glim-nav-row:not(.glim-active) > .glim-nav-row-main > svg {
+    color: var(--stone-text-muted);
+  }
+  .glim-sel-seg.glim-hue-icon:not(.glim-active):is(:hover, :focus-visible) > svg,
+  .glim-sel-tile:not(.glim-active):is(:hover, :focus-visible) > svg,
+  .glim-nav-row:not(.glim-active):is(:hover, :focus-within) > svg,
+  .glim-nav-row:not(.glim-active):is(:hover, :focus-within) > .glim-nav-row-main > svg {
     color: var(--accent-glyph);
   }
 
@@ -5261,10 +5309,14 @@
     background-color: var(--hover);
     color: var(--stone-text);
   }
+  /* The chosen tile lays the tint over its resting wash, so it stays as deep
+     as the tiles around it. */
   .glim-sel-tile.glim-active {
-    background-color: var(--accent);
-    color: var(--accent-contrast);
+    background-image: linear-gradient(var(--accent-select), var(--accent-select));
+    color: var(--accent-select-ink);
+    font-weight: 600;
   }
+  .glim-sel-tile.glim-active > svg { color: var(--accent-select-glyph); }
   .glim-sel-tile > svg {
     width: 1.25rem;
     height: 1.25rem;
@@ -5322,7 +5374,7 @@
     }
   }
 
-  /* A row of the navigation rail (sidebarRow.ts; "The sidebar"). Filled when
+  /* A row of the navigation rail (sidebarRow.ts; "The sidebar"). Tinted when
      active and nothing else marks it. A quiet hover moves as well as
      recolours, except under reduced motion. */
   .glim-nav-row {
@@ -5346,8 +5398,13 @@
     color: var(--stone-text);
   }
   .glim-nav-row.glim-active {
-    background-color: var(--accent);
-    color: var(--accent-contrast);
+    background-color: var(--accent-select);
+    color: var(--accent-select-ink);
+    font-weight: 600;
+  }
+  .glim-nav-row.glim-active > svg,
+  .glim-nav-row.glim-active > .glim-nav-row-main > svg {
+    color: var(--accent-select-glyph);
   }
   @media (prefers-reduced-motion: no-preference) {
     .glim-nav-row:not(.glim-active):hover { translate: 2px 0; }
@@ -5401,7 +5458,8 @@
     white-space: nowrap;
   }
   /* A count wears its row's colours, the accent or the row's hue with that
-     colour's ink, and on the active row the two swap. */
+     colour's ink, the active row's as well: a count is a small mark, and a
+     tint leaves it room to stay filled. */
   .glim-nav-count {
     display: inline-flex;
     flex-shrink: 0;
@@ -5416,10 +5474,6 @@
     font-size: var(--text-meta);
     font-weight: 600;
     line-height: 1;
-  }
-  .glim-active .glim-nav-count {
-    background-color: var(--accent-contrast);
-    color: var(--accent);
   }
   .glim-nav-count--row { margin-inline-start: auto; }
   .glim-nav-count--end {
@@ -6118,8 +6172,9 @@
   .glim-tree-row:not([aria-selected="true"]):hover { background-color: var(--hover); }
   .glim-well .glim-tree-row:not([aria-selected="true"]):hover { background-color: var(--hover); }
   .glim-tree-row[aria-selected="true"] {
-    background-color: var(--accent);
-    color: var(--accent-contrast);
+    background-color: var(--accent-select);
+    color: var(--accent-select-ink);
+    font-weight: 600;
   }
   .glim-tree-toggle {
     display: grid;
@@ -6673,8 +6728,6 @@
     background-color: var(--accent);
   }
   .glim-meter-track--full .glim-meter-fill { background-color: var(--status-fail-solid); }
-  .glim-active .glim-meter-track { background-color: color-mix(in srgb, var(--accent-contrast) 22%, transparent); }
-  .glim-active .glim-meter-fill { background-color: var(--accent-contrast); }
 
   /* The progress bar (ProgressBar): a thicker track whose fill carries a
      sheen while the work runs. Paused takes the waiting tone and a failure
@@ -8240,12 +8293,14 @@
     }
 
     :is(.glim-sel .glim-sel-seg.glim-active, .glim-sel-tile.glim-active, .glim-nav-row.glim-active,
-      .glim-menu-item--current, .glim-btn--accent, .glim-badge--active) {
+      .glim-tree-row[aria-selected="true"], .glim-menu-item--current, .glim-btn--accent, .glim-badge--active) {
       forced-color-adjust: none;
       border-color: Highlight;
       background-color: Highlight;
+      background-image: none;
       color: HighlightText;
     }
+    :is(.glim-sel .glim-sel-seg.glim-active, .glim-sel-tile.glim-active, .glim-nav-row.glim-active, .glim-tree-row[aria-selected="true"]) svg { color: inherit; }
     :is(.glim-select-item, .glim-menu-item)[data-highlighted] {
       forced-color-adjust: none;
       background-color: Highlight;

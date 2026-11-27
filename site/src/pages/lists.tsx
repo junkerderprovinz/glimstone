@@ -39,7 +39,7 @@ export function ListTablePage() {
           the list once and leaves it again.
         </li>
         <li>
-          A row is a <a href="#/components/list-row">ListRow</a>'s height, and a picked one is filled with the accent
+          A row is a <a href="#/components/list-row">ListRow</a>'s height, and a picked one takes the accent
           wash (rule 5). What stands on its right is drawn by <code>cell</code>, a <a href="#/components/pill">Pill</a>{" "}
           as a rule.
         </li>

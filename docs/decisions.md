@@ -32,6 +32,10 @@ Three near-identical caption sizes (10px, 11px and 11.5px) had drifted apart in 
 
 GlimWard: the 2016 fantasy series *Glimwarden* already uses exactly this word, in exactly this sense. GleedStone had the best etymology of the lot (Old English *glēd*, ember), but German final devoicing turns it into *Glied*, "limb". GlimSolar: a castle's solar is its private chamber, but a German reader hears "solar panel". GlimHearth was too close to Hearthstone, GlimCloister collides with the Cloister typeface, and WickStone reads as a cough remedy.
 
+## Rule 3: what is chosen is tinted
+
+A chosen nav row, tile and segment were filled with the accent, and an idle tab's glyph showed the accent at rest outside reactive mode. A settings page then carried a yellow rail row, a yellow tab, a yellow tile and a yellow segment in every card, and its one main action was the fifth yellow thing on the screen. Two ways out were drawn side by side: a short accent stroke before the chosen row, and a light tint of the accent with the words in its ink. The stroke is a vertical mark (rule 5) and loses its shape under the square corner setting, so the tint was taken. The glow the light engine had given the chosen segment came off with the fill, since a tint does not shed light.
+
 ## Rule 6: a row's buttons appear on hover and on focus
 
 It replaces an earlier rule that every row action is visible at rest, on every list at once.

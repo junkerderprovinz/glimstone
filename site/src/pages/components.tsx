@@ -451,7 +451,7 @@ export function SelectorPage() {
       <ul>
         <li>
           <code>chip</code> is the bare strip, every segment a quiet badge at rest. <code>well</code> sets the segments in
-          one groove, and only the chosen one is filled.
+          one groove, and only the chosen one is tinted.
         </li>
         <li>
           <code>equalWidth</code> pins every segment to the widest label, at least 200px where the row has room, so the
@@ -468,9 +468,10 @@ export function SelectorPage() {
       </ul>
       <H2>Colour</H2>
       <p>
-        Under rainbow a selector that sets a value wears one colour on its chosen segment, its place among the page's
-        selectors. A tab strip, given a <code>hueOffset</code>, keeps a colour per tab, and an idle tab's glyph shows it
-        in every mode but reactive.
+        The chosen segment takes a light tint of the accent, with its words in the accent's ink. The full accent fill
+        is kept for a view's one main action. Under rainbow a selector that sets a value tints its chosen segment in one
+        colour, its place among the page's selectors. A tab strip, given a <code>hueOffset</code>, keeps a colour per
+        tab: an idle tab's glyph rests grey and shows the tab's colour under the pointer and once it is chosen.
       </p>
       <H2>Vertical tiles</H2>
       <Demo name="SelectorTiles" left />
@@ -554,16 +555,19 @@ export function SidebarRowPage() {
           The rail is real navigation, so a row is a link marked <code>aria-current="page"</code>, not a tab. The rail
           itself, with its brand block and its groups, belongs to the app.
         </li>
-        <li>The active row is filled with the accent. Nothing else marks it: no bar beside it, no border.</li>
         <li>
-          An idle row shows its colour on its glyph at rest, the accent or its rainbow position. Only reactive rests it
-          grey until the pointer comes.
+          The active row takes a light tint of the accent, with its name in the accent's ink. Nothing else marks it: no
+          bar beside it, no border.
+        </li>
+        <li>
+          An idle row's glyph rests grey and takes its colour, the accent or its rainbow position, under the pointer and
+          when the row is active.
         </li>
         <li>
           The rail has a label mode of its own. Glyph mode narrows the rail to <code>--rail-narrow</code>; reactive keeps
           the full width and slides the name back in.
         </li>
-        <li>A count wears its row's colours, and on the active row the two swap.</li>
+        <li>A count wears its row's colours, on the active row as well.</li>
       </ul>
       <H2>Accessibility</H2>
       <ul>
@@ -1764,7 +1768,7 @@ export function TreePage() {
           This is the one thing that opens in place (rule 26), because the rows are what it is for: a fold hides a part of
           a page, and a tree's rows are the content being walked through.
         </li>
-        <li>The chosen row is filled with the accent. Double click and Enter report the row as acted on, for a picker that takes it at once.</li>
+        <li>The chosen row takes a light tint of the accent. Double click and Enter report the row as acted on, for a picker that takes it at once.</li>
         <li>A row gets the glyph it names, and <code>openGlyph</code> while it is open.</li>
         <li>It draws no ground of its own, so it goes into a <code>glim-well</code> or a card as it is.</li>
       </ul>

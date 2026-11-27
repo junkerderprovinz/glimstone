@@ -92,9 +92,18 @@ test('glow shows on every surface and every accent fill, not only on the accent 
   assert.notEqual(glow['--light-edge'], base['--light-edge']);
   assert.notEqual(glow['--elevation-control'], base['--elevation-control']);
   assert.match(glow['--light-halo']!, /var\(--accent\)/);
-  for (const part of ['.glim-btn--accent', '.glim-sel-thumb', '.glim-toggle-track[aria-checked="true"]']) {
+  for (const part of ['.glim-btn--accent', '.glim-toggle-track[aria-checked="true"]']) {
     const rule = css.slice(css.indexOf(`${part} {`));
     assert.match(rule.slice(0, rule.indexOf('}')), /var\(--light-halo\)/, part);
+  }
+});
+
+test('a selection is a tint and catches no light', () => {
+  for (const part of ['.glim-sel-thumb', '.glim-sel .glim-sel-seg.glim-active', '.glim-sel-tile.glim-active', '.glim-nav-row.glim-active']) {
+    const rule = css.slice(css.indexOf(`${part} {`));
+    const body = rule.slice(0, rule.indexOf('}'));
+    assert.match(body, /var\(--accent-select\)/, part);
+    assert.doesNotMatch(body, /--light-halo|--light-sheen/, part);
   }
 });
 
