@@ -250,6 +250,10 @@ Moving both scales to the deeper token strengthened the page-level picker: on th
 
 The rule gave Restore a tile of its own and brought an Apps tile back.
 
+## The settings navigation: from tiles to a list
+
+Settings first stood its pages in the selector's column of tiles: filled when chosen, each on its own wash, and the column ran the full height beside the rail. Next to the rail that made two columns of heavy marks, and the chosen tile outweighed the page it opened. Two lighter forms were drawn, a list in a column of its own and a list that takes the rail's place while Settings is open, and the list in its own column was chosen. A heading and a search field above it were drawn as well and left out, so the list starts at the top of its column where the tiles started.
+
 ## The settings search: out of sight until asked for
 
 Found where a sticky bar, and then a bar in the flow, were both still there whenever nobody wanted them.
