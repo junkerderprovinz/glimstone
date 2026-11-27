@@ -3,7 +3,7 @@ import { segmentText, type TimeSegmentValue } from "@glimstone/core";
 
 // One segment of a time field, the hours at an even place and the minutes at
 // an odd one. The field it stands in answers its keys.
-defineProps<{ at: number; value: TimeSegmentValue; label: string; disabled: boolean }>();
+defineProps<{ at: number; value: TimeSegmentValue; label: string; disabled: boolean; editing: boolean }>();
 </script>
 
 <template>
@@ -17,6 +17,7 @@ defineProps<{ at: number; value: TimeSegmentValue; label: string; disabled: bool
     :aria-valuetext="value === null ? undefined : segmentText(value)"
     :aria-disabled="disabled || undefined"
     :data-empty="value === null ? '' : undefined"
+    :data-editing="editing ? '' : undefined"
     class="glim-time-seg"
   >
     {{ segmentText(value) }}

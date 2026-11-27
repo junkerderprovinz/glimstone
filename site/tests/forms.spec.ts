@@ -103,92 +103,131 @@ test.describe("TimePicker", () => {
     await expect(said(page, "start")).toHaveText("Runs daily at 02:15");
   });
 
-  const clock = (field: Locator) => field.getByRole("button", { name: "Pick a time", exact: true });
-  const panel = (page: Page) => page.getByRole("dialog", { name: "Pick a time", exact: true });
-  const column = (page: Page, name: "Hours" | "Minutes") => panel(page).getByRole("listbox", { name, exact: true });
+  const face = (page: Page) => page.locator(".glim-time-dial");
+  const mark = (page: Page, value: number) => face(page).locator(`.glim-time-dial-mark[data-value="${value}"]`);
+  const chosen = (page: Page) => face(page).locator(".glim-time-dial-mark[data-chosen]");
+  const quiet = (page: Page) => demo(page).getByRole("group", { name: "Quiet hours", exact: true });
+  // The point on the open face at a minute, on the outer ring.
+  async function minuteAt(page: Page, minute: number) {
+    const box = (await face(page).locator("svg").boundingBox())!;
+    const turn = (minute * Math.PI) / 30;
+    const r = (box.width / 2) * 0.8;
+    return { x: box.x + box.width / 2 + r * Math.sin(turn), y: box.y + box.height / 2 - r * Math.cos(turn) };
+  }
 
-  test("[time-clock] the clock opens beside the field with the hours and the minutes on their step", async ({ page }) => {
+  test("[time-dial-open] a press on a segment opens its face beside the field and leaves the focus in the segment", async ({ page }) => {
     await open(page, "/components/time-picker");
-    await clock(start(page)).click();
-    await expect(column(page, "Hours").getByRole("option")).toHaveCount(24);
-    await expect(column(page, "Minutes").getByRole("option")).toHaveText(["00", "15", "30", "45"]);
-    await expect(column(page, "Hours").getByRole("option", { selected: true })).toHaveText("02");
-    await expect(column(page, "Minutes").getByRole("option", { selected: true })).toHaveText("30");
-    await expect(column(page, "Hours").getByRole("option", { name: "02" })).toBeFocused();
-    await expect(clock(start(page))).toHaveAttribute("aria-expanded", "true");
+    await segment(start(page), "Hours").click();
+    await expect(face(page)).toBeVisible();
+    await expect(face(page)).toHaveAttribute("data-face", "hours");
+    await expect(face(page).locator(".glim-time-dial-mark")).toHaveCount(24);
+    await expect(chosen(page)).toHaveAttribute("data-value", "2");
+    await expect(segment(start(page), "Hours")).toBeFocused();
+    await expect(face(page)).toHaveAttribute("aria-hidden", "true");
+    await expect(face(page).locator("[tabindex], button, a, input")).toHaveCount(0);
+    await segment(start(page), "Minutes").click();
+    await expect(face(page)).toHaveAttribute("data-face", "minutes");
+    await expect(face(page).locator(".glim-time-dial-mark")).toHaveCount(12);
+    await expect(chosen(page)).toHaveAttribute("data-value", "30");
+    await expect(segment(start(page), "Minutes")).toBeFocused();
   });
 
-  test("[time-clock-scroll] each column shows its chosen value as it opens", async ({ page }) => {
+  test("[time-dial-beside] a press beside the segments opens the hours", async ({ page }) => {
     await open(page, "/components/time-picker");
-    const quiet = demo(page).getByRole("group", { name: "Quiet hours", exact: true });
-    await clock(quiet.getByRole("group", { name: "Start" })).click();
-    const hours = column(page, "Hours");
-    const chosen = hours.getByRole("option", { selected: true });
-    await expect(chosen).toHaveText("22");
-    await expect.poll(() => hours.evaluate((e) => e.scrollTop)).toBeGreaterThan(0);
-    const [box, row] = await Promise.all([hours.boundingBox(), chosen.boundingBox()]);
-    expect(row!.y).toBeGreaterThanOrEqual(box!.y);
-    expect(row!.y + row!.height).toBeLessThanOrEqual(box!.y + box!.height);
+    const box = (await start(page).boundingBox())!;
+    await start(page).click({ position: { x: box.width - 3, y: box.height / 2 } });
+    await expect(face(page)).toHaveAttribute("data-face", "hours");
+    await expect(segment(start(page), "Hours")).toBeFocused();
   });
 
-  test("[time-clock-pick] a press on an hour sets it, a press on a minute sets it and closes the clock", async ({ page }) => {
+  test("[time-dial-hour] a press on an hour sets it and turns the face to the minutes", async ({ page }) => {
     await open(page, "/components/time-picker");
-    await clock(start(page)).click();
-    await column(page, "Hours").getByRole("option", { name: "07" }).click();
+    await segment(start(page), "Hours").click();
+    await mark(page, 7).click();
     await expect(said(page, "start")).toHaveText("Runs daily at 07:30");
-    await expect(panel(page)).toBeVisible();
-    await column(page, "Minutes").getByRole("option", { name: "45" }).click();
-    await expect(said(page, "start")).toHaveText("Runs daily at 07:45");
-    await expect(panel(page)).toHaveCount(0);
-    await expect(clock(start(page))).toBeFocused();
+    await expect(face(page)).toHaveAttribute("data-face", "minutes");
+    await expect(segment(start(page), "Minutes")).toBeFocused();
+    await segment(start(page), "Hours").click();
+    await mark(page, 19).click();
+    await expect(said(page, "start")).toHaveText("Runs daily at 19:30");
   });
 
-  test("[time-clock-keys] the keys open the clock, walk the columns, pick, and Escape gives the focus back", async ({ page }) => {
+  test("[time-dial-minute] a press on a minute sets it and closes the face", async ({ page }) => {
     await open(page, "/components/time-picker");
-    await segment(start(page), "Minutes").focus();
-    await page.keyboard.press("Tab");
-    await expect(clock(start(page))).toBeFocused();
-    await page.keyboard.press("ArrowDown");
-    await expect(column(page, "Hours").getByRole("option", { name: "02" })).toBeFocused();
-    await page.keyboard.press("ArrowDown");
-    await page.keyboard.press("Enter");
+    await segment(start(page), "Minutes").click();
+    await mark(page, 45).click();
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:45");
+    await expect(face(page)).toHaveCount(0);
+    await expect(segment(start(page), "Minutes")).toBeFocused();
+  });
+
+  test("[time-dial-drag] the hand follows a drag, and the minutes snap to their step", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    await segment(start(page), "Hours").click();
+    const from = (await mark(page, 12).boundingBox())!;
+    const to = (await mark(page, 3).boundingBox())!;
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 5 });
+    await expect(face(page).locator(".glim-time-dial-hand")).toHaveAttribute("data-value", "3");
+    await page.mouse.up();
     await expect(said(page, "start")).toHaveText("Runs daily at 03:30");
-    await expect(column(page, "Minutes").getByRole("option", { name: "30" })).toBeFocused();
-    await page.keyboard.press("ArrowDown");
-    await page.keyboard.press("Enter");
-    await expect(said(page, "start")).toHaveText("Runs daily at 03:45");
-    await expect(panel(page)).toHaveCount(0);
-    await expect(clock(start(page))).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(panel(page)).toBeVisible();
-    await page.keyboard.press("ArrowRight");
-    await expect(column(page, "Minutes").getByRole("option", { name: "45" })).toBeFocused();
+    const nine = await minuteAt(page, 9);
+    await page.mouse.click(nine.x, nine.y);
+    await expect(said(page, "start")).toHaveText("Runs daily at 03:15");
+    await quiet(page).getByRole("group", { name: "Start" }).getByRole("spinbutton", { name: "Minutes" }).click();
+    const seven = await minuteAt(page, 7);
+    await page.mouse.click(seven.x, seven.y);
+    await expect(said(page, "quiet")).toHaveText("Quiet from 22:07 to 07:00");
+  });
+
+  test("[time-dial-wheel] the wheel over the face turns its hand a step a notch", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    await segment(start(page), "Minutes").click();
+    const box = (await face(page).locator("svg").boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    const top = await page.evaluate(() => scrollY);
+    await page.mouse.wheel(0, -100);
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:45");
+    await page.mouse.wheel(0, 100);
+    await page.mouse.wheel(0, 100);
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:15");
+    await expect(face(page)).toBeVisible();
+    expect(await page.evaluate(() => scrollY)).toBe(top);
+  });
+
+  test("[time-dial-keys] typing in the segments works on and moves the hand", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    await segment(start(page), "Minutes").click();
+    await page.keyboard.press("ArrowUp");
+    await expect(chosen(page)).toHaveAttribute("data-value", "45");
+    await page.keyboard.press("ArrowLeft");
+    await expect(face(page)).toHaveAttribute("data-face", "hours");
+    await page.keyboard.type("11");
+    await expect(said(page, "start")).toHaveText("Runs daily at 11:45");
+    await expect(face(page)).toHaveAttribute("data-face", "minutes");
+  });
+
+  test("[time-dial-close] Escape and a press outside close the face, the focus stays in the field", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    await segment(start(page), "Hours").click();
     await page.keyboard.press("Escape");
-    await expect(panel(page)).toHaveCount(0);
-    await expect(clock(start(page))).toBeFocused();
-    await expect(said(page, "start")).toHaveText("Runs daily at 03:45");
+    await expect(face(page)).toHaveCount(0);
+    await expect(segment(start(page), "Hours")).toBeFocused();
+    await segment(start(page), "Hours").click();
+    await expect(face(page)).toBeVisible();
+    await page.locator("main h1").first().click();
+    await expect(face(page)).toHaveCount(0);
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:30");
   });
 
-  test("[time-clock-toggle] a second press on the button closes the clock", async ({ page }) => {
+  test("[time-dial-range] a press into a half of a span opens the face for that half", async ({ page }) => {
     await open(page, "/components/time-picker");
-    await clock(start(page)).click();
-    await expect(panel(page)).toBeVisible();
-    await clock(start(page)).click();
-    await expect(panel(page)).toHaveCount(0);
-    await expect(clock(start(page))).toHaveAttribute("aria-expanded", "false");
-    await clock(start(page)).click();
-    await expect(panel(page)).toBeVisible();
-  });
-
-  test("[time-clock-range] each half of a span opens its own clock", async ({ page }) => {
-    await open(page, "/components/time-picker");
-    const quiet = demo(page).getByRole("group", { name: "Quiet hours", exact: true });
-    await expect(quiet.getByRole("button", { name: "Pick a time" })).toHaveCount(2);
-    await clock(quiet.getByRole("group", { name: "End" })).click();
-    await expect(column(page, "Hours").getByRole("option", { selected: true })).toHaveText("07");
-    await column(page, "Hours").getByRole("option", { name: "06" }).click();
-    await column(page, "Minutes").getByRole("option", { name: "30" }).click();
-    await expect(said(page, "quiet")).toHaveText("Quiet from 22:00 to 06:30");
+    await quiet(page).getByRole("group", { name: "End" }).getByRole("spinbutton", { name: "Hours" }).click();
+    await expect(chosen(page)).toHaveAttribute("data-value", "7");
+    await mark(page, 6).click();
+    await expect(said(page, "quiet")).toHaveText("Quiet from 22:00 to 06:00");
+    await expect(quiet(page).getByRole("group", { name: "End" }).getByRole("spinbutton", { name: "Minutes" })).toBeFocused();
   });
 
   test("[time-ltr] the segments run left to right in every language", async ({ page }) => {

@@ -58,7 +58,7 @@ export const fr: ComponentWords = {
   floatingPanel: { minimize: "Réduire", maximize: "Agrandir", restore: "Restaurer", close: "Fermer" },
   signaturePad: { area: "Signature", clear: "Effacer" },
   passwordField: { show: "Afficher", hide: "Masquer", confirm: "Confirmer le mot de passe", mismatch: "Les mots de passe ne correspondent pas", again: "Encore une fois" },
-  timePicker: { hour: "Heures", minute: "Minutes", start: "Début", end: "Fin", to: "à", pick: "Choisir une heure" },
+  timePicker: { hour: "Heures", minute: "Minutes", start: "Début", end: "Fin", to: "à" },
   versionCard: {
     title: "Version",
     hint: "La version de {app}, où en sont les mises à jour et ce que cette version a apporté.",

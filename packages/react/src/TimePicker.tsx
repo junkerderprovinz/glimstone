@@ -1,32 +1,39 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import {
+  DIAL,
   TIME_PICKER_TEXT,
-  clockColumn,
-  clockColumnKey,
-  clockIndex,
+  anchorName,
+  attachDial,
+  dialAngle,
+  dialInner,
+  dialMarks,
+  dialSegment,
+  faceOf,
+  floatBeside,
   formatTime,
+  nearestTurn,
   parseTime,
   segmentText,
-  showChosen,
+  stepSegment,
   timeKey,
   timeRangeValue,
   timeWheel,
   wheelSegments,
+  type ClockFace,
   type TimePickerText,
   type TimeSegmentValue,
 } from "@glimstone/core";
 import { useFieldName } from "./fieldName.ts";
-import { IconCheck, IconClock } from "./glyphs.tsx";
-import { Popover } from "./Popover.tsx";
 
 export type { TimePickerText } from "@glimstone/core";
 
 // A time of day in one field of two segments, hours and minutes, and a span
 // of two times in one field. Each segment is a spin button: the arrows and the
 // wheel count it round the clock, digits type it and move on once it is full,
-// Backspace empties it. The clock button at the end of a time opens its hours
-// and minutes as two lists to pick from. A time is data, so the segments run
-// left to right in every language. Inside a FieldRow the row names it.
+// Backspace empties it. A press into the field opens a clock face beside it,
+// whose hand picks the hours and then the minutes. A time is data, so the
+// segments run left to right in every language. Inside a FieldRow the row
+// names it.
 
 export interface TimePickerProps {
   label?: string;
@@ -128,6 +135,8 @@ function TimeShell({
   const root = useRef<HTMLDivElement>(null);
   const segments = useRef<(HTMLSpanElement | null)[]>([]);
   const range = values.length > 2;
+  // The segment the clock face edits while it is open.
+  const [dial, setDial] = useState<number | null>(null);
   const wheel = useRef<(at: number, deltaY: number) => boolean>(() => false);
   useLayoutEffect(() => {
     wheel.current = (at, deltaY) => {
@@ -153,12 +162,23 @@ function TimeShell({
     else typed.current = result.buffer;
   }
 
-  // A press beside the segments lands on the first empty one, as on a text field's padding.
+  // A press into the field opens the face for the segment it hit, and a press
+  // beside the segments lands on the hours, as on a text field's padding.
   function onMouseDown(e: MouseEvent<HTMLDivElement>) {
-    if (disabled || (e.target as HTMLElement).closest(".glim-time-seg, .glim-time-pick, .glim-popover")) return;
-    e.preventDefault();
-    const empty = values.indexOf(null);
-    focus(empty < 0 ? 0 : empty);
+    if (disabled) return;
+    const target = e.target as HTMLElement;
+    const pressed = target.closest<HTMLSpanElement>(".glim-time-seg");
+    const half = target.closest(".glim-time-half");
+    const at = dialSegment(pressed ? segments.current.indexOf(pressed) : null, half ? [...root.current!.querySelectorAll(".glim-time-half")].indexOf(half) : null);
+    if (!pressed) {
+      e.preventDefault();
+      focus(at);
+    }
+    setDial(at);
+  }
+
+  function setSegment(at: number, value: number) {
+    if (values[at] !== value) onValues(values.map((v, i) => (i === at ? value : v)));
   }
 
   const segment = (at: number) => (
@@ -175,10 +195,12 @@ function TimeShell({
       aria-valuetext={values[at] === null ? undefined : segmentText(values[at]!)}
       aria-disabled={disabled || undefined}
       data-empty={values[at] === null ? "" : undefined}
+      data-editing={dial === at ? "" : undefined}
       className="glim-time-seg"
       onKeyDown={(e) => onKeyDown(at, e)}
       onFocus={() => {
         typed.current = "";
+        if (dial !== null) setDial(at);
       }}
     >
       {segmentText(values[at]!)}
@@ -192,7 +214,6 @@ function TimeShell({
         :
       </span>
       {segment(first + 1)}
-      <TimeClock first={first} values={values} onValues={onValues} minuteStep={minuteStep} disabled={disabled} words={words} />
     </>
   );
 
@@ -205,6 +226,9 @@ function TimeShell({
       data-disabled={disabled ? "" : undefined}
       className={["glim-time", className].filter(Boolean).join(" ")}
       onMouseDown={onMouseDown}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setDial(null);
+      }}
     >
       {range
         ? [0, 2].map((first) => (
@@ -220,143 +244,95 @@ function TimeShell({
             </Fragment>
           ))
         : time(0)}
+      {dial !== null && (
+        <TimeDial
+          anchor={root.current!}
+          face={faceOf(dial)}
+          value={values[dial] ?? null}
+          minuteStep={minuteStep}
+          onPoint={(value, done) => {
+            setSegment(dial, value);
+            if (!done) return;
+            if (dial % 2 === 0) focus(dial + 1);
+            else setDial(null);
+          }}
+          onTurn={(delta) => setSegment(dial, stepSegment(values[dial] ?? null, dial, delta, dial % 2 === 1 ? minuteStep : 1))}
+          onClose={() => setDial(null)}
+        />
+      )}
       {children}
     </div>
   );
 }
 
 /**
- * The clock button at the end of one time and the clock it opens: the hours
- * and the minutes on the step's grid, each a listbox. An hour picked keeps the
- * clock open for the minutes, and a minute picked closes it.
+ * The clock face over a time field, a pointer aid on top of the segments: it
+ * floats beside the field without the focus and is hidden from a screen
+ * reader, since the segments it edits are the controls.
  */
-function TimeClock({
-  first,
-  values,
-  onValues,
+function TimeDial({
+  anchor,
+  face,
+  value,
   minuteStep,
-  disabled,
-  words,
+  onPoint,
+  onTurn,
+  onClose,
 }: {
-  first: number;
-  values: TimeSegmentValue[];
-  onValues: (values: TimeSegmentValue[]) => void;
+  anchor: HTMLElement;
+  face: ClockFace;
+  value: number | null;
   minuteStep: number;
-  disabled: boolean;
-  words: TimePickerText;
+  onPoint: (value: number, done: boolean) => void;
+  onTurn: (delta: 1 | -1) => void;
+  onClose: () => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const [button, setButton] = useState<HTMLButtonElement | null>(null);
-  const [active, setActive] = useState([0, 0]);
-  const lists = useRef<(HTMLDivElement | null)[]>([]);
-  // A press on the button while the clock is open closes it on the way down,
-  // so the click that follows must not open it again.
-  const pressedOpen = useRef(false);
-  const columns = [clockColumn(first), clockColumn(first + 1, minuteStep)];
-
-  useEffect(() => {
-    if (!open) return;
-    const frame = requestAnimationFrame(() => lists.current.forEach((list) => list && showChosen(list)));
-    return () => cancelAnimationFrame(frame);
-  }, [open]);
-
-  function show() {
-    setActive(columns.map((options, c) => clockIndex(options, values[first + c] ?? null)));
-    setOpen(true);
-  }
-
-  function focusOption(c: number, i: number) {
-    setActive((now) => now.map((at, k) => (k === c ? i : at)));
-    (lists.current[c]?.children[i] as HTMLElement | undefined)?.focus();
-  }
-
-  function pick(c: number, i: number, byKey: boolean) {
-    const next = values.map((v, k) => (k === first + c ? columns[c]![i]! : v));
-    if (next[first + c] !== values[first + c]) onValues(next);
-    setActive((now) => now.map((at, k) => (k === c ? i : at)));
-    if (c === 1) {
-      button?.focus();
-      setOpen(false);
-    } else if (byKey) focusOption(1, active[1]!);
-  }
-
-  function onColumnKey(c: number, e: KeyboardEvent<HTMLDivElement>) {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      pick(c, active[c]!, true);
-    } else if ((e.key === "ArrowRight" && c === 0) || (e.key === "ArrowLeft" && c === 1)) {
-      e.preventDefault();
-      focusOption(1 - c, active[1 - c]!);
-    } else {
-      const to = clockColumnKey(columns[c]!.length, active[c]!, e.key);
-      if (to === null) return;
-      e.preventDefault();
-      focusOption(c, to);
-    }
-  }
-
+  const panel = useRef<HTMLDivElement>(null);
+  const plate = useRef<SVGSVGElement>(null);
+  const id = useId();
+  const latest = useRef({ face, minuteStep, onPoint, onTurn, onClose });
+  useLayoutEffect(() => {
+    latest.current = { face, minuteStep, onPoint, onTurn, onClose };
+  });
+  useLayoutEffect(() => floatBeside(panel.current!, anchor, anchorName(id), () => latest.current.onClose()), [anchor, id]);
+  useEffect(
+    () =>
+      attachDial(plate.current!, {
+        face: () => latest.current.face,
+        step: () => latest.current.minuteStep,
+        point: (v, done) => latest.current.onPoint(v, done),
+        turn: (delta) => latest.current.onTurn(delta),
+      }),
+    [],
+  );
+  // The hand keeps the turn it stands at, so the next value is reached the short way round.
+  const turned = useRef(0);
+  if (value !== null) turned.current = nearestTurn(turned.current, dialAngle(face, value));
+  const reach = value !== null && dialInner(face, value) ? DIAL.inner : DIAL.outer;
+  const marks = dialMarks(face);
+  const middle = DIAL.size / 2;
   return (
-    <>
-      <button
-        ref={setButton}
-        type="button"
-        aria-label={words.pick}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        disabled={disabled}
-        className="glim-time-pick"
-        onPointerDown={() => {
-          pressedOpen.current = open;
-        }}
-        onKeyDown={(e) => {
-          pressedOpen.current = false;
-          if (e.key === "ArrowDown" && !open) {
-            e.preventDefault();
-            show();
-          }
-        }}
-        onClick={() => {
-          const closing = pressedOpen.current || open;
-          pressedOpen.current = false;
-          if (closing) setOpen(false);
-          else show();
-        }}
-      >
-        <IconClock />
-      </button>
-      <Popover open={open} anchor={button} label={words.pick} onClose={() => setOpen(false)} className="glim-time-panel">
-        {columns.map((options, c) => (
-          <div
-            key={c}
-            ref={(el) => {
-              lists.current[c] = el;
-            }}
-            role="listbox"
-            aria-label={c === 0 ? words.hour : words.minute}
-            className="glim-time-column"
-            onKeyDown={(e) => onColumnKey(c, e)}
-          >
-            {options.map((value, i) => {
-              const chosen = values[first + c] === value;
-              return (
-                <div
-                  key={value}
-                  role="option"
-                  aria-selected={chosen}
-                  tabIndex={i === active[c] ? 0 : -1}
-                  className="glim-time-option"
-                  onClick={() => pick(c, i, false)}
-                >
-                  {segmentText(value)}
-                  <span className="glim-select-check" data-state={chosen ? "checked" : undefined}>
-                    <IconCheck />
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        ))}
-      </Popover>
-    </>
+    <div ref={panel} popover="manual" aria-hidden="true" data-face={face} className="glim-popover glim-time-dial">
+      <svg ref={plate} viewBox={`0 0 ${DIAL.size} ${DIAL.size}`}>
+        <circle className="glim-time-dial-plate" cx={middle} cy={middle} r={middle} />
+        {value !== null && (
+          <g className="glim-time-dial-hand" data-value={value} style={{ transform: `rotate(${turned.current}deg)` }}>
+            <line x1={middle} y1={middle} x2={middle} y2={middle - reach} />
+            <circle cx={middle} cy={middle - reach} r={reach === DIAL.inner ? 14 : 16} />
+            {!marks.some((m) => m.value === value) && <circle className="glim-time-dial-dot" cx={middle} cy={middle - reach} r={2} />}
+          </g>
+        )}
+        <circle className="glim-time-dial-hub" cx={middle} cy={middle} r={3} />
+        <g key={face} className="glim-time-dial-marks">
+          {marks.map((m) => (
+            <g key={m.value} className="glim-time-dial-mark" data-value={m.value} data-inner={m.inner ? "" : undefined} data-chosen={m.value === value ? "" : undefined}>
+              <text x={m.x} y={m.y}>
+                {m.text}
+              </text>
+            </g>
+          ))}
+        </g>
+      </svg>
+    </div>
   );
 }

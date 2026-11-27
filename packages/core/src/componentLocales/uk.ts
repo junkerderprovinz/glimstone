@@ -64,7 +64,7 @@ export const uk: ComponentWords = {
   floatingPanel: { minimize: "Згорнути", maximize: "Розгорнути", restore: "Відновити", close: "Закрити" },
   signaturePad: { area: "Підпис", clear: "Очистити" },
   passwordField: { show: "Показати", hide: "Сховати", confirm: "Підтвердьте пароль", mismatch: "Паролі не збігаються", again: "Ще раз" },
-  timePicker: { hour: "Години", minute: "Хвилини", start: "Початок", end: "Кінець", to: "до", pick: "Вибрати час" },
+  timePicker: { hour: "Години", minute: "Хвилини", start: "Початок", end: "Кінець", to: "до" },
   versionCard: {
     title: "Версія",
     hint: "Версія {app}, стан оновлень і що принесла ця версія.",

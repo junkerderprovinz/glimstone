@@ -14,8 +14,6 @@ export interface TimePickerText {
   start: string;
   end: string;
   to: string;
-  /** The name of the button that opens the clock, and of the clock. */
-  pick: string;
 }
 
 export const TIME_PICKER_TEXT: TimePickerText = en.timePicker;
@@ -172,40 +170,143 @@ export function wheelSegments(root: HTMLElement, count: (at: number, deltaY: num
   return () => root.removeEventListener("wheel", onWheel);
 }
 
-/** The options of the clock's column for the segment at `at`: every hour, or the minutes on the step's grid. */
-export function clockColumn(at: number, minuteStep = 1): number[] {
-  const step = at % 2 === 1 ? minuteStep : 1;
-  return Array.from({ length: Math.ceil(limit(at) / step) }, (_, i) => i * step);
+/** Which of the clock's two faces stands open: the hours or the minutes. */
+export type ClockFace = "hours" | "minutes";
+
+/**
+ * The clock face's grid, in the units of its viewBox: the side of the square,
+ * and the radii the outer and the inner ring of numbers stand on. The hours
+ * put 1 to 12 on the outer ring and 13 to 23 and 00 on the inner one.
+ */
+export const DIAL = { size: 200, outer: 80, inner: 52 } as const;
+
+const RING_SPLIT = (DIAL.outer + DIAL.inner) / DIAL.size;
+
+/**
+ * The segment a press into the field opens the face for: the segment pressed,
+ * or the hours of the half the press landed in, the first one beside both.
+ */
+export function dialSegment(pressed: number | null, half: number | null): number {
+  return pressed ?? (half ?? 0) * 2;
 }
 
-/** Where a column opens: at its value, at the step below a value off the grid, at the top for an empty segment. */
-export function clockIndex(options: readonly number[], value: TimeSegmentValue): number {
-  const below = value === null ? 0 : options.filter((o) => o <= value).length;
-  return Math.max(0, below - 1);
-}
-
-/** Where a key moves the focus in a column of `length` options: the arrows a row, stopping at the ends, Home and End to them. */
-export function clockColumnKey(length: number, at: number, key: string): number | null {
-  switch (key) {
-    case "ArrowDown":
-      return Math.min(length - 1, at + 1);
-    case "ArrowUp":
-      return Math.max(0, at - 1);
-    case "Home":
-      return 0;
-    case "End":
-      return length - 1;
-    default:
-      return null;
-  }
+/** The face that edits the segment at `at`. */
+export function faceOf(at: number): ClockFace {
+  return at % 2 === 0 ? "hours" : "minutes";
 }
 
 /**
- * Scrolls a column of the clock so its chosen option, or the one the focus
- * would take, stands in the middle. It sets the column's own scroll rather
- * than calling scrollIntoView, which would scroll the page under the popover too.
+ * The value at a point on the face, measured from its centre in parts of its
+ * radius, y running down. An hour comes from the ring the point is nearer,
+ * and a minute snaps to the step's grid.
  */
-export function showChosen(column: HTMLElement): void {
-  const option = column.querySelector<HTMLElement>('[aria-selected="true"]') ?? column.querySelector<HTMLElement>('[tabindex="0"]');
-  if (option) column.scrollTop = option.offsetTop - (column.clientHeight - option.offsetHeight) / 2;
+export function dialValue(face: ClockFace, x: number, y: number, minuteStep = 1): number {
+  const turn = ((Math.atan2(x, -y) * 180) / Math.PI + 360) % 360;
+  if (face === "minutes") {
+    const minute = Math.round(turn / 6 / minuteStep) * minuteStep;
+    return minute >= 60 ? 0 : minute;
+  }
+  const hour = Math.round(turn / 30) % 12;
+  if (Math.hypot(x, y) < RING_SPLIT) return hour === 0 ? 0 : hour + 12;
+  return hour === 0 ? 12 : hour;
+}
+
+/** Where the hand points for a value, in degrees clockwise from the top. */
+export function dialAngle(face: ClockFace, value: number): number {
+  return face === "minutes" ? value * 6 : (value % 12) * 30;
+}
+
+/** Whether a value stands on the inner ring, as 00 and 13 to 23 do. */
+export function dialInner(face: ClockFace, value: number): boolean {
+  return face === "hours" && (value === 0 || value > 12);
+}
+
+export interface DialMark {
+  value: number;
+  text: string;
+  /** Its centre in the face's viewBox. */
+  x: number;
+  y: number;
+  inner: boolean;
+}
+
+/** The numbers a face carries: every hour on two rings, or every fifth minute. */
+export function dialMarks(face: ClockFace): DialMark[] {
+  const values = face === "hours" ? Array.from({ length: 24 }, (_, i) => i) : Array.from({ length: 12 }, (_, i) => i * 5);
+  return values.map((value) => {
+    const inner = dialInner(face, value);
+    const radius = inner ? DIAL.inner : DIAL.outer;
+    const angle = (dialAngle(face, value) * Math.PI) / 180;
+    return {
+      value,
+      text: face === "hours" && !inner ? String(value) : segmentText(value),
+      x: round(DIAL.size / 2 + radius * Math.sin(angle)),
+      y: round(DIAL.size / 2 - radius * Math.cos(angle)),
+      inner,
+    };
+  });
+}
+
+const round = (n: number) => Math.round(n * 100) / 100;
+
+/** The turn closest to `from` that points where `to` does, so the hand never spins the long way round. */
+export function nearestTurn(from: number, to: number): number {
+  return to + 360 * Math.round((from - to) / 360);
+}
+
+export interface DialHandlers {
+  face: () => ClockFace;
+  step: () => number;
+  /** The value under the pointer while it presses, `done` once it lets go. */
+  point: (value: number, done: boolean) => void;
+  /** A wheel notch: 1 turns the hand on, -1 back. */
+  turn: (delta: 1 | -1) => void;
+}
+
+/**
+ * Lets the pointer and the wheel work the clock face at `face`. A press and a
+ * drag point the hand and letting go picks; the press is kept from the field,
+ * so the focus stays in its segment. A wheel notch turns the hand a step, and
+ * the page stays still under it. Returns the detach.
+ */
+export function attachDial(face: Element, on: DialHandlers): () => void {
+  let pressed = false;
+  const valueAt = (e: PointerEvent) => {
+    const r = face.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+    const y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+    return dialValue(on.face(), x, y, on.step());
+  };
+  const down = (e: PointerEvent) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    pressed = true;
+    face.setPointerCapture(e.pointerId);
+    on.point(valueAt(e), false);
+  };
+  const move = (e: PointerEvent) => {
+    if (pressed) on.point(valueAt(e), false);
+  };
+  const up = (e: PointerEvent) => {
+    if (!pressed) return;
+    pressed = false;
+    on.point(valueAt(e), true);
+  };
+  const cancel = () => (pressed = false);
+  const wheel = (e: WheelEvent) => {
+    if (e.deltaY === 0) return;
+    e.preventDefault();
+    on.turn(e.deltaY < 0 ? 1 : -1);
+  };
+  const listeners: [string, (e: never) => void][] = [
+    ["pointerdown", down],
+    ["pointermove", move],
+    ["pointerup", up],
+    ["pointercancel", cancel],
+    ["wheel", wheel],
+  ];
+  for (const [type, fn] of listeners) face.addEventListener(type, fn as EventListener, { passive: false });
+  return () => {
+    for (const [type, fn] of listeners) face.removeEventListener(type, fn as EventListener);
+  };
 }

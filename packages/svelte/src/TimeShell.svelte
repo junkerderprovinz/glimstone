@@ -16,24 +16,26 @@
 </script>
 
 <script lang="ts">
-  import { TIME_PICKER_TEXT, segmentText, timeKey, timeWheel, wheelSegments } from "@glimstone/core";
+  import { TIME_PICKER_TEXT, dialSegment, faceOf, segmentText, stepSegment, timeKey, timeWheel, wheelSegments } from "@glimstone/core";
   import { useFieldName } from "./fieldName.js";
-  import TimeClock from "./TimeClock.svelte";
+  import TimeDial from "./TimeDial.svelte";
 
   // The field TimePicker and TimeRangePicker share: one or two times, each two
-  // segments and a clock button, whose keys and wheel come from timePicker.ts
-  // in the core.
+  // segments, whose keys, wheel and clock face come from timePicker.ts in the
+  // core.
   let { "data-glim": glim, label, values, onValues, minuteStep = 1, disabled = false, text, class: className, children }: TimeShellProps = $props();
 
   const fieldName = useFieldName(() => label);
   const words = $derived({ ...TIME_PICKER_TEXT, ...text });
   const range = $derived(values.length > 2);
   const segments: HTMLSpanElement[] = [];
+  // The segment the clock face edits while it is open.
+  let dial = $state<number | null>(null);
   let typed = "";
-  let root: HTMLDivElement;
+  let root = $state<HTMLDivElement | null>(null);
 
   $effect(() =>
-    wheelSegments(root, (at, deltaY) => {
+    wheelSegments(root!, (at, deltaY) => {
       const next = disabled ? null : timeWheel(values, at, deltaY, minuteStep);
       if (next) onValues(next);
       return next !== null;
@@ -55,12 +57,36 @@
     else typed = result.buffer;
   }
 
-  // A press beside the segments lands on the first empty one, as on a text field's padding.
+  // A press into the field opens the face for the segment it hit, and a press
+  // beside the segments lands on the hours, as on a text field's padding.
   function onMouseDown(e: MouseEvent) {
-    if (disabled || (e.target as HTMLElement).closest(".glim-time-seg, .glim-time-pick, .glim-popover")) return;
-    e.preventDefault();
-    const empty = values.indexOf(null);
-    focus(empty < 0 ? 0 : empty);
+    if (disabled) return;
+    const target = e.target as HTMLElement;
+    const pressed = target.closest<HTMLSpanElement>(".glim-time-seg");
+    const half = target.closest(".glim-time-half");
+    const at = dialSegment(pressed ? segments.indexOf(pressed) : null, half ? [...root!.querySelectorAll(".glim-time-half")].indexOf(half) : null);
+    if (!pressed) {
+      e.preventDefault();
+      focus(at);
+    }
+    dial = at;
+  }
+
+  function setSegment(at: number, value: number) {
+    if (values[at] !== value) onValues(values.map((v, i) => (i === at ? value : v)));
+  }
+
+  function onPoint(value: number, done: boolean) {
+    const at = dial!;
+    setSegment(at, value);
+    if (!done) return;
+    if (at % 2 === 0) focus(at + 1);
+    else dial = null;
+  }
+
+  function onTurn(delta: 1 | -1) {
+    const at = dial!;
+    setSegment(at, stepSegment(values[at] ?? null, at, delta, at % 2 === 1 ? minuteStep : 1));
   }
 </script>
 
@@ -76,24 +102,21 @@
     aria-valuetext={values[at] === null ? undefined : segmentText(values[at]!)}
     aria-disabled={disabled || undefined}
     data-empty={values[at] === null ? "" : undefined}
+    data-editing={dial === at ? "" : undefined}
     class="glim-time-seg"
     onkeydown={(e) => onKeyDown(at, e)}
-    onfocus={() => (typed = "")}>{segmentText(values[at]!)}</span
+    onfocus={() => {
+      typed = "";
+      if (dial !== null) dial = at;
+    }}>{segmentText(values[at]!)}</span
   >
 {/snippet}
 
 {#snippet time(first: number)}
-  {@render segment(first)}<span class="glim-time-colon" aria-hidden="true">:</span>{@render segment(first + 1)}<TimeClock
-    {first}
-    {values}
-    {onValues}
-    {minuteStep}
-    {disabled}
-    {words}
-  />
+  {@render segment(first)}<span class="glim-time-colon" aria-hidden="true">:</span>{@render segment(first + 1)}
 {/snippet}
 
-<!-- The press on the group only hands the focus to a segment, which takes the keys. -->
+<!-- The press on the group opens the clock face and hands the focus to a segment, which takes the keys. -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
   bind:this={root}
@@ -103,6 +126,9 @@
   data-disabled={disabled ? "" : undefined}
   class={["glim-time", className].filter(Boolean).join(" ")}
   onmousedown={onMouseDown}
+  onfocusout={(e) => {
+    if (!root!.contains(e.relatedTarget as Node | null)) dial = null;
+  }}
 >
   {#if range}
     {#each [0, 2] as first (first)}
@@ -111,6 +137,9 @@
     {/each}
   {:else}
     {@render time(0)}
+  {/if}
+  {#if dial !== null}
+    <TimeDial anchor={root!} face={faceOf(dial)} value={values[dial] ?? null} {minuteStep} {onPoint} {onTurn} onClose={() => (dial = null)} />
   {/if}
   {@render children?.()}
 </div>

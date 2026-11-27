@@ -58,7 +58,7 @@ export const hr: ComponentWords = {
   floatingPanel: { minimize: "Smanji", maximize: "Povećaj", restore: "Vrati", close: "Zatvori" },
   signaturePad: { area: "Potpis", clear: "Očisti" },
   passwordField: { show: "Prikaži", hide: "Sakrij", confirm: "Potvrdi lozinku", mismatch: "Lozinke se ne podudaraju", again: "Još jednom" },
-  timePicker: { hour: "Sati", minute: "Minute", start: "Početak", end: "Kraj", to: "do", pick: "Odaberite vrijeme" },
+  timePicker: { hour: "Sati", minute: "Minute", start: "Početak", end: "Kraj", to: "do" },
   versionCard: {
     title: "Verzija",
     hint: "Verzija aplikacije {app}, stanje ažuriranja i što je ova verzija donijela.",

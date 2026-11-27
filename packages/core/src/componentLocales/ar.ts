@@ -82,7 +82,7 @@ export const ar: ComponentWords = {
   floatingPanel: { minimize: "تصغير", maximize: "تكبير", restore: "استعادة", close: "إغلاق" },
   signaturePad: { area: "التوقيع", clear: "مسح" },
   passwordField: { show: "إظهار", hide: "إخفاء", confirm: "تأكيد كلمة المرور", mismatch: "كلمتا المرور غير متطابقتين", again: "مرة أخرى" },
-  timePicker: { hour: "الساعات", minute: "الدقائق", start: "البداية", end: "النهاية", to: "إلى", pick: "اختر وقتًا" },
+  timePicker: { hour: "الساعات", minute: "الدقائق", start: "البداية", end: "النهاية", to: "إلى" },
   versionCard: {
     title: "الإصدار",
     hint: "إصدار {app} وحالة تحديثاته وما جاء به هذا الإصدار.",

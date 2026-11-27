@@ -1,6 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clockColumn, clockColumnKey, clockIndex, formatTime, parseTime, segmentText, showChosen, stepSegment, timeKey, timeRangeValue, timeWheel, typeDigit, wheelSegments } from '../src/timePicker.ts';
+import {
+  DIAL,
+  attachDial,
+  dialAngle,
+  dialInner,
+  dialMarks,
+  dialSegment,
+  dialValue,
+  faceOf,
+  formatTime,
+  nearestTurn,
+  parseTime,
+  segmentText,
+  stepSegment,
+  timeKey,
+  timeRangeValue,
+  timeWheel,
+  typeDigit,
+  wheelSegments,
+} from '../src/timePicker.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 test('a time travels as two-digit hours and minutes', () => {
@@ -165,47 +184,111 @@ test('the wheel lets go of the field when it is detached', () => {
   wheelSegments(field.root, () => true)();
   assert.equal(field.attached(), false);
 });
-
-test('the clock offers every hour, and the minutes on the step grid', () => {
-  assert.deepEqual(clockColumn(0), Array.from({ length: 24 }, (_, i) => i));
-  assert.equal(clockColumn(1).length, 60);
-  assert.deepEqual(clockColumn(1, 15), [0, 15, 30, 45]);
-  assert.deepEqual(clockColumn(3, 10), [0, 10, 20, 30, 40, 50]);
-  assert.deepEqual(clockColumn(2, 15).length, 24);
+test('a press on a segment opens the face for it, a press beside them the hours of its half', () => {
+  assert.equal(dialSegment(1, 0), 1);
+  assert.equal(dialSegment(2, 1), 2);
+  assert.equal(dialSegment(null, null), 0);
+  assert.equal(dialSegment(null, 1), 2);
+  assert.equal(faceOf(0), 'hours');
+  assert.equal(faceOf(3), 'minutes');
 });
 
-test('a column opens at its value, the step below one off the grid, the top for an empty segment', () => {
-  assert.equal(clockIndex([0, 15, 30, 45], 30), 2);
-  assert.equal(clockIndex([0, 15, 30, 45], 40), 2);
-  assert.equal(clockIndex([0, 15, 30, 45], null), 0);
+// A point on the face, the radius in parts of the face's own radius, at a time on the clock.
+const at = (radius: number, hour: number): [number, number] => [radius * Math.sin((hour * Math.PI) / 6), -radius * Math.cos((hour * Math.PI) / 6)];
+
+test('the outer ring of the hours runs from 1 to 12', () => {
+  assert.equal(dialValue('hours', ...at(0.8, 0)), 12);
+  assert.equal(dialValue('hours', ...at(0.8, 1)), 1);
+  assert.equal(dialValue('hours', ...at(0.8, 3)), 3);
+  assert.equal(dialValue('hours', ...at(0.95, 11.3)), 11);
 });
 
-test('the arrows walk a column and stop at its ends, Home and End go to them', () => {
-  assert.equal(clockColumnKey(24, 3, 'ArrowDown'), 4);
-  assert.equal(clockColumnKey(24, 3, 'ArrowUp'), 2);
-  assert.equal(clockColumnKey(24, 23, 'ArrowDown'), 23);
-  assert.equal(clockColumnKey(24, 0, 'ArrowUp'), 0);
-  assert.equal(clockColumnKey(24, 9, 'Home'), 0);
-  assert.equal(clockColumnKey(4, 1, 'End'), 3);
-  assert.equal(clockColumnKey(24, 9, 'a'), null);
+test('the inner ring of the hours runs from 13 to 23, with 00 at the top', () => {
+  assert.equal(dialValue('hours', ...at(0.5, 0)), 0);
+  assert.equal(dialValue('hours', ...at(0.5, 1)), 13);
+  assert.equal(dialValue('hours', ...at(0.5, 6)), 18);
+  assert.equal(dialValue('hours', ...at(0.3, 11.8)), 0);
 });
 
-test('a column scrolls its chosen option into the middle', () => {
-  const chosen = { offsetTop: 300, offsetHeight: 36 };
-  const column = { clientHeight: 216, scrollTop: 0, querySelector: (q: string) => (q === '[aria-selected="true"]' ? chosen : null) };
-  showChosen(column as unknown as HTMLElement);
-  assert.equal(column.scrollTop, 300 - (216 - 36) / 2);
+test('the minutes snap to their step and wrap at the top', () => {
+  assert.equal(dialValue('minutes', ...at(0.8, 3)), 15);
+  assert.equal(dialValue('minutes', ...at(0.8, 7 / 5), 1), 7);
+  assert.equal(dialValue('minutes', ...at(0.8, 7 / 5), 15), 0);
+  assert.equal(dialValue('minutes', ...at(0.8, 9 / 5), 15), 15);
+  assert.equal(dialValue('minutes', ...at(0.8, 59.8 / 5), 1), 0);
+  assert.equal(dialValue('minutes', ...at(0.4, 11.4), 5), 55);
 });
 
-test('a column without a chosen option scrolls to the one the focus would take', () => {
-  const stop = { offsetTop: 100, offsetHeight: 36 };
-  const column = { clientHeight: 216, scrollTop: 50, querySelector: (q: string) => (q === '[tabindex="0"]' ? stop : null) };
-  showChosen(column as unknown as HTMLElement);
-  assert.equal(column.scrollTop, 100 - (216 - 36) / 2);
+test('the hand of a value points at its place on the face', () => {
+  assert.equal(dialAngle('hours', 3), 90);
+  assert.equal(dialAngle('hours', 12), 0);
+  assert.equal(dialAngle('hours', 0), 0);
+  assert.equal(dialAngle('hours', 15), 90);
+  assert.equal(dialAngle('minutes', 45), 270);
+  assert.equal(dialInner('hours', 0), true);
+  assert.equal(dialInner('hours', 13), true);
+  assert.equal(dialInner('hours', 12), false);
+  assert.equal(dialInner('minutes', 0), false);
+});
+
+test('the hours face carries every hour, the minutes face every fifth minute', () => {
+  const hours = dialMarks('hours');
+  assert.equal(hours.length, 24);
+  assert.equal(hours.filter((m) => m.inner).length, 12);
+  const top = hours.find((m) => m.value === 0)!;
+  assert.deepEqual([top.text, top.inner, top.x], ['00', true, DIAL.size / 2]);
+  assert.equal(hours.find((m) => m.value === 12)!.text, '12');
+  assert.deepEqual(dialMarks('minutes').map((m) => m.text), ['00', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55']);
+});
+
+test('the hand turns the short way round', () => {
+  assert.equal(nearestTurn(350, 0), 360);
+  assert.equal(nearestTurn(10, 330), -30);
+  assert.equal(nearestTurn(725, 90), 810);
+});
+
+// A face 200 pixels wide at the corner of the window, and the events a pointer and a wheel send it.
+function dialStub() {
+  const listeners = new Map<string, (e: unknown) => void>();
+  const face = {
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 200, height: 200 }),
+    setPointerCapture: () => {},
+    addEventListener: (type: string, fn: (e: unknown) => void) => listeners.set(type, fn),
+    removeEventListener: (type: string) => listeners.delete(type),
+  };
+  const send = (type: string, init: Record<string, number>) => {
+    const e = { button: 0, pointerId: 1, deltaY: 0, ...init, prevented: false, preventDefault: () => (e.prevented = true) };
+    listeners.get(type)?.(e);
+    return e.prevented;
+  };
+  return { face: face as unknown as HTMLElement, send, listening: () => listeners.size };
+}
+
+test('a press on the face points at a value, and letting go picks it', () => {
+  const dial = dialStub();
+  const seen: [number, boolean][] = [];
+  attachDial(dial.face, { face: () => 'hours', step: () => 1, point: (v, done) => seen.push([v, done]), turn: () => {} });
+  assert.equal(dial.send('pointerdown', { clientX: 180, clientY: 100 }), true);
+  dial.send('pointermove', { clientX: 100, clientY: 180 });
+  dial.send('pointerup', { clientX: 100, clientY: 180 });
+  dial.send('pointermove', { clientX: 20, clientY: 100 });
+  assert.deepEqual(seen, [[3, false], [6, false], [6, true]]);
+});
+
+test('the wheel over the face turns its hand a step a notch and keeps the page still', () => {
+  const dial = dialStub();
+  const turns: number[] = [];
+  const detach = attachDial(dial.face, { face: () => 'minutes', step: () => 15, point: () => {}, turn: (d) => turns.push(d) });
+  assert.equal(dial.send('wheel', { deltaY: -100 }), true);
+  dial.send('wheel', { deltaY: 3 });
+  dial.send('wheel', { deltaY: 0 });
+  assert.deepEqual(turns, [1, -1]);
+  detach();
+  assert.equal(dial.listening(), 0);
 });
 
 test('the time picker speaks every language the components do', () => {
   assert.equal(componentText('de').timePicker.hour, 'Stunden');
-  assert.equal(componentText('de').timePicker.pick, 'Uhrzeit wählen');
   assert.equal(componentText('en').timePicker.to, 'to');
+  assert.equal('pick' in componentText('de').timePicker, false);
 });
