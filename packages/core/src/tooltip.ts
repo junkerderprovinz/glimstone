@@ -7,6 +7,9 @@ import { restTimer } from './tipBubble.ts';
 
 const BUBBLE_ID = 'glim-bubble';
 let currentTrigger: Element | null = null;
+// Set by a press on an "(i)", whose bubble then stays until a press elsewhere,
+// Escape or a scroll, since someone who clicked it wants to read it.
+let pinned = false;
 const tipTimer = restTimer('tip');
 const isInfo = (trigger: Element) => trigger.classList.contains('glim-info-icon');
 
@@ -32,6 +35,7 @@ function hide(): void {
     tipTimer.closed(el.classList.contains('glim-bubble--tip'));
   }
   currentTrigger = null;
+  pinned = false;
 }
 
 function show(trigger: Element): void {
@@ -112,13 +116,14 @@ export function wireTooltips(): void {
     if (trigger === currentTrigger) return;
     tipTimer.cancel();
     currentTrigger = trigger;
+    pinned = false;
     // A control's tooltip waits for the pointer to rest; focus and the "(i)" answer at once.
     if (event.type === 'mouseover' && !isInfo(trigger)) tipTimer.rest(() => currentTrigger === trigger && show(trigger));
     else show(trigger);
   }
 
   function out(event: Event): void {
-    if (!currentTrigger) return;
+    if (!currentTrigger || pinned) return;
     const to = (event as MouseEvent | FocusEvent).relatedTarget;
     if (to instanceof Node && currentTrigger.contains(to)) return;
     hide();
@@ -129,8 +134,20 @@ export function wireTooltips(): void {
   document.addEventListener('focusin', over);
   document.addEventListener('focusout', out);
   trackInputModality();
-  // A press means the person is acting, not reading.
-  document.addEventListener('pointerdown', hide, true);
+  // A press means the person is acting, not reading, except on an "(i)",
+  // which is there to be read.
+  document.addEventListener(
+    'pointerdown',
+    (event: PointerEvent) => {
+      const info = event.target instanceof Element ? event.target.closest('.glim-info-icon[data-tip]') : null;
+      if (!info) return hide();
+      tipTimer.cancel();
+      if (info !== currentTrigger || document.getElementById(BUBBLE_ID)?.style.display === 'none') show(info);
+      currentTrigger = info;
+      pinned = true;
+    },
+    true,
+  );
   // Any scroll leaves the fixed bubble behind; capture catches inner scroll
   // containers too.
   window.addEventListener('scroll', hide, true);
