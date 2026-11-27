@@ -17,7 +17,7 @@ export type Oklab = [number, number, number];
  */
 export const INK_LIGHTNESS = { light: 0.5, dark: 0.74, lightMore: 0.4, darkMore: 0.84 } as const;
 
-/** The deeper steps of a selection's ink, --select-ink-l-light and --select-ink-l-dark. */
+/** @deprecated The steps of a selection's ink, read only by `accentSelectInks()`. It goes in 6.0.0. */
 export const SELECT_INK_LIGHTNESS = { light: 0.46, dark: 0.84, lightMore: 0.38, darkMore: 0.88 } as const;
 
 const linear = (v: number) => {

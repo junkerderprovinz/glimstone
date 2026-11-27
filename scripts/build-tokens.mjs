@@ -267,11 +267,12 @@ function dartTokens() {
   const palette = (theme) => colours.map((k) => `    ${camel(k)}: ${dartColor(theme[k])},`).join("\n");
 
   // A deprecated alias names the field that took its place, and the old name
-  // stays as an argument and a getter until it goes.
+  // stays as an argument and a getter until it goes. An alias marked dart:
+  // false never had a Flutter name.
   const renamed = new Map(
     ORDER.flatMap((id) => tokensOf(id).flatMap(([name, t]) => {
       const to = aliasOf(id, t);
-      return to ? [[camel(to.slice(1, -1).split(".")[1]), camel(name)]] : [];
+      return to && ext(t).dart !== false ? [[camel(to.slice(1, -1).split(".")[1]), camel(name)]] : [];
     })),
   );
   const renameNote = (f) => `'Use ${f}, the same colour. ${renamed.get(f)} goes in 6.0.0.'`;

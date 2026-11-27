@@ -30,10 +30,10 @@ const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.bod
 // different number of places, so the step is what a test compares.
 const step = (colour: string) => Number(colour.match(/^oklch\(([\d.]+) /)?.[1]);
 
-test("OLED puts a chosen dark theme on black and moves the card one step down", async ({ page }) => {
+test("OLED puts a chosen dark theme on black and keeps the card a visible step off it", async ({ page }) => {
   await open(page, { theme: "dark", oled: true });
   expect(await ground(page)).toBe("rgb(0, 0, 0)");
-  expect(step(await paint(page, "--stone-surface"))).toBe(0.175);
+  expect(step(await paint(page, "--stone-surface"))).toBe(0.22);
   expect(step(await paint(page, "--stone-text"))).toBe(0.95);
 });
 

@@ -709,14 +709,6 @@
   },
   {
    "action": "CREATE",
-   "id": "variable:colour.accent-select",
-   "name": "colour/accent-select",
-   "variableCollectionId": "collection:Colour",
-   "resolvedType": "COLOR",
-   "description": "A selection: the chosen nav row, tile or segment, a light tint of the accent over what it lies on. The full accent fill is kept for the one primary action of a view and for small state marks. A rainbow position tints it with its hue, and reactive mode rests it on a neutral step until the selection is reached."
-  },
-  {
-   "action": "CREATE",
    "id": "variable:colour.status-info-text",
    "name": "colour/status-info-text",
    "variableCollectionId": "collection:Colour",
@@ -1463,9 +1455,9 @@
    "variableId": "variable:colour.stone-sidebar",
    "modeId": "mode:Colour:OLED",
    "value": {
-    "r": 0.07450980392156863,
-    "g": 0.06274509803921569,
-    "b": 0.043137254901960784,
+    "r": 0.11372549019607843,
+    "g": 0.10196078431372549,
+    "b": 0.08235294117647059,
     "a": 1
    }
   },
@@ -1493,9 +1485,9 @@
    "variableId": "variable:colour.stone-surface",
    "modeId": "mode:Colour:OLED",
    "value": {
-    "r": 0.07450980392156863,
-    "g": 0.06274509803921569,
-    "b": 0.043137254901960784,
+    "r": 0.11372549019607843,
+    "g": 0.10196078431372549,
+    "b": 0.08235294117647059,
     "a": 1
    }
   },
@@ -1523,9 +1515,9 @@
    "variableId": "variable:colour.stone-surface2",
    "modeId": "mode:Colour:OLED",
    "value": {
-    "r": 0.12549019607843137,
-    "g": 0.11764705882352941,
-    "b": 0.09411764705882353,
+    "r": 0.16862745098039217,
+    "g": 0.1607843137254902,
+    "b": 0.13725490196078433,
     "a": 1
    }
   },
@@ -1553,9 +1545,9 @@
    "variableId": "variable:colour.stone-surface3",
    "modeId": "mode:Colour:OLED",
    "value": {
-    "r": 0.1803921568627451,
-    "g": 0.16862745098039217,
-    "b": 0.1450980392156863,
+    "r": 0.2235294117647059,
+    "g": 0.21176470588235294,
+    "b": 0.18823529411764706,
     "a": 1
    }
   },
@@ -1583,9 +1575,9 @@
    "variableId": "variable:colour.carbon-hover",
    "modeId": "mode:Colour:OLED",
    "value": {
-    "r": 0.1450980392156863,
-    "g": 0.13725490196078433,
-    "b": 0.11372549019607843,
+    "r": 0.18823529411764706,
+    "g": 0.1803921568627451,
+    "b": 0.1568627450980392,
     "a": 1
    }
   },
@@ -1613,9 +1605,9 @@
    "variableId": "variable:colour.stone-hover-raised",
    "modeId": "mode:Colour:OLED",
    "value": {
-    "r": 0.25098039215686274,
-    "g": 0.23921568627450981,
-    "b": 0.21568627450980393,
+    "r": 0.2980392156862745,
+    "g": 0.28627450980392155,
+    "b": 0.25882352941176473,
     "a": 1
    }
   },
@@ -1643,9 +1635,9 @@
    "variableId": "variable:colour.surface-overlay",
    "modeId": "mode:Colour:OLED",
    "value": {
-    "r": 0.12549019607843137,
-    "g": 0.11764705882352941,
-    "b": 0.09411764705882353,
+    "r": 0.16862745098039217,
+    "g": 0.1607843137254902,
+    "b": 0.13725490196078433,
     "a": 1
    }
   },
@@ -1733,9 +1725,9 @@
    "variableId": "variable:colour.stone-border",
    "modeId": "mode:Colour:OLED",
    "value": {
-    "r": 0.12549019607843137,
-    "g": 0.11764705882352941,
-    "b": 0.09411764705882353,
+    "r": 0.16862745098039217,
+    "g": 0.1607843137254902,
+    "b": 0.13725490196078433,
     "a": 1
    }
   },
@@ -2397,30 +2389,6 @@
     "g": 0.7686274509803922,
     "b": 0.09803921568627451,
     "a": 0.14
-   }
-  },
-  {
-   "variableId": "variable:colour.accent-select",
-   "modeId": "mode:Colour:Light",
-   "value": {
-    "type": "VARIABLE_ALIAS",
-    "id": "variable:colour.accent-soft"
-   }
-  },
-  {
-   "variableId": "variable:colour.accent-select",
-   "modeId": "mode:Colour:Dark",
-   "value": {
-    "type": "VARIABLE_ALIAS",
-    "id": "variable:colour.accent-soft"
-   }
-  },
-  {
-   "variableId": "variable:colour.accent-select",
-   "modeId": "mode:Colour:OLED",
-   "value": {
-    "type": "VARIABLE_ALIAS",
-    "id": "variable:colour.accent-soft"
    }
   },
   {

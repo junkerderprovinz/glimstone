@@ -2,6 +2,7 @@
 // with it. Every ink it hands out reaches 4.5:1, the minimum for body text,
 // whatever colour somebody picked or the system supplied.
 
+import { warnDeprecated } from './deprecated.ts';
 import { darkenTo, INK_LIGHTNESS, lightenTo, SELECT_INK_LIGHTNESS, stoneOf } from './oklab.ts';
 
 /** The ratio body text needs, and the floor of every ink computed here. */
@@ -139,14 +140,43 @@ export function accentInks(hex: string): { light: string | undefined; dark: stri
 }
 
 /**
- * The ink of a selection on each ramp, where the stylesheet's deeper step falls
- * short of 4.5:1 on the selection's tint (--accent-select). The tint is
- * measured on the deepest ground it lies on: a chip's surface2 on the light
+ * The share of the accent in a selection's tint on each ramp, as tokens.css
+ * sets it in --select-share-light and --select-share-dark.
+ */
+export const SELECT_SHARE = { light: 0.36, dark: 0.3 } as const;
+
+/**
+ * The share of the accent in a selection's tint on each ramp, where the
+ * stylesheet's share would take the text colour on it under 4.5:1: the largest
+ * share that keeps it there, rounded down to half a percent. The tint is
+ * measured on the deepest ground it lies on, a chip's surface2 on the light
  * ramp, where a chosen segment in a groove is lifted onto the card, and the
- * groove's surface3 on the dark ones. Undefined means the step holds, as it
- * does for every preset.
+ * groove's surface3 on the dark ones. Undefined means the stylesheet's share
+ * holds, as it does for every preset.
+ */
+export function accentSelectShares(hex: string): { light: number | undefined; dark: number | undefined } {
+  if (!validHex(hex)) return { light: undefined, dark: undefined };
+  const accent = rgb(hex);
+  const share = (ground: Rgb, text: Rgb, start: number) => {
+    const reads = (s: number) => ratio(text, mix(ground, accent, s).map(Math.round) as Rgb) >= MIN_TEXT_CONTRAST;
+    if (reads(start)) return undefined;
+    let s = start;
+    while (s > 0 && !reads(s)) s = Math.round((s - 0.005) * 1000) / 1000;
+    return Math.max(s, 0);
+  };
+  return {
+    light: share(rgb(stoneOf(hex, ...STONE.lightSurface2)), rgb(stoneOf(hex, ...STONE.lightText)), SELECT_SHARE.light),
+    dark: share(rgb(stoneOf(hex, ...STONE.darkSurface3)), rgb(stoneOf(hex, ...STONE.darkText)), SELECT_SHARE.dark),
+  };
+}
+
+/**
+ * @deprecated A selection's words take the text colour on its tint, so there
+ * is no ink of its own to work out. Use `accentSelectShares()`, which works
+ * out the tint instead. It goes in 6.0.0.
  */
 export function accentSelectInks(hex: string): { light: string | undefined; dark: string | undefined } {
+  warnDeprecated('accentSelectInks');
   if (!validHex(hex)) return { light: undefined, dark: undefined };
   const accent = rgb(hex);
   const light = rgb(darkenTo(hex, SELECT_INK_LIGHTNESS.light));

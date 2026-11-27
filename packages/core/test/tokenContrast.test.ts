@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { accentHovers, accentInks, accentSelectInks, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST } from '../src/contrast.ts';
+import { accentHovers, accentInks, accentSelectShares, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST } from '../src/contrast.ts';
 import { ACCENTS, hueVars, RAINBOW } from '../src/appearance.ts';
 import { srgbOf, type Oklab } from '../src/oklab.ts';
 
@@ -164,12 +164,19 @@ function resolve(value: string, scope: Record<string, string>): Rgba {
     const [l, c, h] = [Number(lch[1]), Number(lch[2]), (Number(lch[3]) * Math.PI) / 180];
     return fromOklab([l, c * Math.cos(h), c * Math.sin(h)], lch[4] === undefined ? 1 : Number(lch[4]));
   }
-  const m = v.match(/^color-mix\(in srgb,\s*([\s\S]+?)\s+(var\(--[\w-]+\)|[\d.]+%),\s*([\s\S]+)\)$/);
-  if (m) {
-    const share = parseFloat(m[2]!.startsWith('var(') ? scope[m[2]!.slice(4, -1)]! : m[2]!) / 100;
-    return mix(resolve(m[1]!, scope), share, resolve(m[3]!, scope));
-  }
+  const m = v.match(/^color-mix\(in srgb,\s*([\s\S]+?)\s+(var\((?:[^()]|\([^()]*\))*\)|[\d.]+%),\s*([\s\S]+)\)$/);
+  if (m) return mix(resolve(m[1]!, scope), percent(m[2]!, scope) / 100, resolve(m[3]!, scope));
   return parse(v);
+}
+
+/** A percentage, through var() and its fallback. */
+function percent(value: string, scope: Record<string, string>): number {
+  const ref = value.trim().match(/^var\((--[\w-]+)\s*(?:,\s*([\s\S]+))?\)$/);
+  if (!ref) return parseFloat(value);
+  const own = scope[ref[1]!];
+  if (own !== undefined) return percent(own, scope);
+  assert.ok(ref[2], `${ref[1]} is undefined and has no fallback`);
+  return percent(ref[2], scope);
 }
 
 function oklabOfRgb(c: Rgba): Oklab {
@@ -191,7 +198,7 @@ function oklabOfRgb(c: Rgba): Oklab {
 /** The theme as it stands after applyAccent(hex) wrote its overrides on the root. */
 function withAccent(theme: Record<string, string>, accent: string): Record<string, string> {
   const { light, dark: darkInk } = accentInks(accent);
-  const select = accentSelectInks(accent);
+  const select = accentSelectShares(accent);
   const hovers = accentHovers(accent);
   return {
     ...theme,
@@ -200,8 +207,8 @@ function withAccent(theme: Record<string, string>, accent: string): Record<strin
     '--accent-soft': `rgba(${parse(accent).slice(0, 3).join(', ')}, 0.14)`,
     ...(light ? { '--accent-ink-light': light } : {}),
     ...(darkInk ? { '--accent-ink-dark': darkInk } : {}),
-    ...(select.light ? { '--accent-select-ink-light': select.light } : {}),
-    ...(select.dark ? { '--accent-select-ink-dark': select.dark } : {}),
+    ...(select.light !== undefined ? { '--accent-select-share-light': `${select.light * 100}%` } : {}),
+    ...(select.dark !== undefined ? { '--accent-select-share-dark': `${select.dark * 100}%` } : {}),
     ...(hovers.light ? { '--accent-hover-light': hovers.light } : {}),
     ...(hovers.dark ? { '--accent-hover-dark': hovers.dark } : {}),
   };
@@ -363,38 +370,60 @@ function tintOn(layers: string[], scope: Record<string, string>): Rgba {
 const lift = { '--select-lift': 'light-dark(var(--stone-surface), transparent)' };
 
 for (const [themeName, theme] of Object.entries(THEMES)) {
-  test(`a selection's words and glyph read at 4.5:1 on its tint for ${SWEEP.length} picked accents on ${themeName}`, () => {
+  test(`the text colour reads at 4.5:1 on a selection's tint for ${SWEEP.length} picked accents on ${themeName}`, () => {
     const misses = [...ACCENTS.map((a) => a.hex), ...CUSTOM_ACCENTS, ...SWEEP].flatMap((accent) => {
       const scope = { ...withAccent(theme, accent), ...lift };
-      return Object.entries(SELECTION_GROUNDS).flatMap(([what, layers]) => {
-        const tint = hex(tintOn(layers, scope));
-        return ['--accent-select-ink', '--accent-select-glyph']
-          .map((ink) => [ink, contrastRatio(hex(resolve(`var(${ink})`, scope)), tint)] as const)
-          .filter(([, r]) => r < MIN_TEXT_CONTRAST)
-          .map(([ink, r]) => `${accent} ${what} ${ink}: ${r.toFixed(2)}:1`);
-      });
+      const text = hex(resolve('var(--stone-text)', scope));
+      return Object.entries(SELECTION_GROUNDS)
+        .map(([what, layers]) => [what, contrastRatio(text, hex(tintOn(layers, scope)))] as const)
+        .filter(([, r]) => r < MIN_TEXT_CONTRAST)
+        .map(([what, r]) => `${accent} ${what}: ${r.toFixed(2)}:1`);
     });
     assert.deepEqual(misses, []);
   });
 
-  test(`a rainbow position's selection keeps the words in the text colour and its glyph at 3:1 on ${themeName}`, () => {
+  test(`a selection's tint reads as a coloured button on every ground for every preset on ${themeName}`, () => {
+    for (const { name, hex: accent } of ACCENTS) {
+      const scope = { ...withAccent(theme, accent), ...lift };
+      for (const [what, layers] of Object.entries(SELECTION_GROUNDS)) {
+        const ground = hex(tintOn(layers, { ...scope, '--accent-select': 'transparent' }));
+        const tint = tintOn(layers, scope);
+        assert.ok(contrastRatio(hex(tint), ground) >= MIN_HOVER_STEP, `${name} ${what}`);
+        assert.ok(chroma(oklabOfRgb(tint)) >= 0.03 || chroma(oklabOfRgb(parse(accent))) < 0.06, `${name} ${what} chroma`);
+      }
+    }
+  });
+
+  test(`a rainbow position's selection keeps the text colour at 4.5:1 on its tint on ${themeName}`, () => {
     const position = block('[data-rainbow] .glim-hue', '--accent-select');
     RAINBOW.forEach((hue, i) => {
       const scope = { ...theme, ...hueVars(i), [`--rb-${i}`]: hue, ...position, ...lift };
       for (const [what, layers] of Object.entries(SELECTION_GROUNDS)) {
-        const tint = hex(tintOn(layers, scope));
-        assert.ok(contrastRatio(hex(resolve('var(--accent-select-ink)', scope)), tint) >= MIN_TEXT_CONTRAST, `position ${i} ${what} words`);
-        assert.ok(contrastRatio(hex(resolve('var(--accent-select-glyph)', scope)), tint) >= MIN_GRAPHIC_CONTRAST, `position ${i} ${what} glyph`);
+        assert.ok(contrastRatio(hex(resolve('var(--stone-text)', scope)), hex(tintOn(layers, scope))) >= MIN_TEXT_CONTRAST, `position ${i} ${what}`);
       }
     });
+  });
+
+  test(`reactive rests a selection on a neutral step the text colour reads on, on ${themeName}`, () => {
+    const rest = block("[data-rainbow='reactive'] .glim-hue", '--accent-select');
+    const scope = { ...theme, '--accent-select': rest['--accent-select']!, ...lift };
+    for (const [what, layers] of Object.entries(SELECTION_GROUNDS)) {
+      const tint = hex(tintOn(layers, scope));
+      assert.ok(contrastRatio(hex(resolve('var(--stone-text)', scope)), tint) >= MIN_TEXT_CONTRAST, `${what} words`);
+      assert.ok(contrastRatio(tint, hex(tintOn(layers, { ...scope, '--accent-select': 'transparent' }))) >= MIN_HOVER_STEP, `${what} step`);
+    }
   });
 
   test(`a chosen segment stands apart from its groove for every preset on ${themeName}`, () => {
     for (const { name, hex: accent } of ACCENTS) {
       const scope = { ...withAccent(theme, accent), ...lift };
-      const groove = hex(tintOn(['--stone-surface3'], { ...scope, '--accent-select': 'transparent' }));
-      const r = contrastRatio(hex(tintOn(SELECTION_GROUNDS['a segment in a groove']!, scope)), groove);
-      assert.ok(r >= MIN_HOVER_STEP, `${name}: ${r.toFixed(3)}:1`);
+      // On the light ramp a light accent's tint lands near the groove's
+      // lightness and stands apart by its colour, so the distance is taken in
+      // OKLab rather than as a contrast.
+      const groove = oklabOfRgb(tintOn(['--stone-surface3'], { ...scope, '--accent-select': 'transparent' }));
+      const chosen = oklabOfRgb(tintOn(SELECTION_GROUNDS['a segment in a groove']!, scope));
+      const d = Math.hypot(...chosen.map((c, k) => c - groove[k]!));
+      assert.ok(d >= 0.04, `${name}: ${d.toFixed(3)}`);
     }
   });
 }
@@ -607,6 +636,31 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
 
   test(`a grey accent leaves the stone grey on ${themeName}`, () => {
     for (const name of STONE) assert.ok(chroma(labOf(name, withAccent(theme, '#777777'))) < 0.003, name);
+  });
+}
+
+// On OLED's black no shadow shows, so a card's own ground is all that sets it
+// off the page.
+const MIN_OLED_CARD_STEP = 1.2;
+
+for (const themeName of ['OLED', 'OLED with more contrast']) {
+  test(`a card and the rail stand a visible step off the black, and the steps above keep their order, on ${themeName}`, () => {
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(THEMES[themeName]!, accent);
+      const at = (token: string) => hex(resolve(`var(${token})`, scope));
+      const out: string[] = [];
+      for (const surface of ['--stone-surface', '--stone-sidebar']) {
+        const r = contrastRatio(at(surface), at('--stone-ground'));
+        if (r < MIN_OLED_CARD_STEP) out.push(`${accent} ${surface} on the ground: ${r.toFixed(3)}:1`);
+      }
+      const ladder = ['--stone-surface', '--stone-surface2', '--stone-surface3', '--stone-hover-raised'];
+      ladder.slice(1).forEach((upper, k) => {
+        const r = contrastRatio(at(upper), at(ladder[k]!));
+        if (r < MIN_HOVER_STEP) out.push(`${accent} ${upper} over ${ladder[k]}: ${r.toFixed(3)}:1`);
+      });
+      return out;
+    });
+    assert.deepEqual(misses, []);
   });
 }
 

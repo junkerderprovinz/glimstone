@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { accentHovers, accentInks, accentSelectInks, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, STONE } from '../src/contrast.ts';
+import { accentHovers, accentInks, accentSelectShares, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, SELECT_SHARE, STONE } from '../src/contrast.ts';
 import { ACCENTS } from '../src/appearance.ts';
-import { darkenTo, INK_LIGHTNESS, lightenTo, SELECT_INK_LIGHTNESS, stoneOf } from '../src/oklab.ts';
+import { darkenTo, INK_LIGHTNESS, lightenTo, stoneOf } from '../src/oklab.ts';
 
 const EXTREMES = {
   'near white': '#FAFAFA',
@@ -19,7 +19,7 @@ const EXTREMES = {
 // darkest of its grounds.
 const LIGHT_GROUNDS = (hex: string) => [stoneOf(hex, 0.975, 0.03, 0.005), stoneOf(hex, ...STONE.lightCard), stoneOf(hex, 0.955, 0.03, 0.005)];
 const DARK_GROUNDS = (hex: string) => [stoneOf(hex, 0.175, 0.07, 0.011), stoneOf(hex, ...STONE.darkCard)];
-const OLED_GROUNDS = (hex: string) => ['#000000', stoneOf(hex, 0.175, 0.07, 0.011)];
+const OLED_GROUNDS = (hex: string) => ['#000000', stoneOf(hex, 0.22, 0.07, 0.011)];
 
 // The stylesheet's own steps, where applyAccent sets nothing.
 const lightInk = (hex: string) => accentInks(hex).light ?? darkenTo(hex, INK_LIGHTNESS.light);
@@ -140,37 +140,44 @@ test('anything but a six-digit hex gets white ink and no override', () => {
   assert.deepEqual(accentInks('#FFF'), { light: undefined, dark: undefined });
 });
 
-test('a selection\'s ink reads at 4.5:1 on its tint over the deepest ground it lies on, for every colour', () => {
+test('the text colour reads at 4.5:1 on a selection\'s tint over the deepest ground it lies on, for every colour', () => {
   const misses: string[] = [];
   for (let r = 0; r < 256; r += 15) {
     for (let g = 0; g < 256; g += 15) {
       for (let b = 0; b < 256; b += 15) {
         const hex = '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('');
-        const tint = (ground: string) =>
+        const tint = (ground: string, share: number) =>
           '#' + [r, g, b].map((v, i) => {
             const c = parseInt(ground.slice(1 + i * 2, 3 + i * 2), 16);
-            return Math.round(c + (v - c) * 0.14).toString(16).padStart(2, '0');
+            return Math.round(c + (v - c) * share).toString(16).padStart(2, '0');
           }).join('');
-        const inks = accentSelectInks(hex);
-        const light = inks.light ?? darkenTo(hex, SELECT_INK_LIGHTNESS.light);
-        const dark = inks.dark ?? lightenTo(hex, SELECT_INK_LIGHTNESS.dark);
-        if (contrastRatio(light, tint(stoneOf(hex, ...STONE.lightSurface2))) < MIN_TEXT_CONTRAST) misses.push(`${hex} light`);
-        if (contrastRatio(dark, tint(stoneOf(hex, ...STONE.darkSurface3))) < MIN_TEXT_CONTRAST) misses.push(`${hex} dark`);
+        const shares = accentSelectShares(hex);
+        const light = tint(stoneOf(hex, ...STONE.lightSurface2), shares.light ?? SELECT_SHARE.light);
+        const dark = tint(stoneOf(hex, ...STONE.darkSurface3), shares.dark ?? SELECT_SHARE.dark);
+        if (contrastRatio(stoneOf(hex, ...STONE.lightText), light) < MIN_TEXT_CONTRAST) misses.push(`${hex} light`);
+        if (contrastRatio(stoneOf(hex, ...STONE.darkText), dark) < MIN_TEXT_CONTRAST) misses.push(`${hex} dark`);
       }
     }
   }
   assert.deepEqual(misses, []);
 });
 
-test('every preset keeps the stylesheet\'s selection ink on both ramps', () => {
-  for (const a of ACCENTS) assert.deepEqual(accentSelectInks(a.hex), { light: undefined, dark: undefined }, a.name);
-  assert.deepEqual(accentSelectInks('#FFF'), { light: undefined, dark: undefined });
+test('a colour that would take the text under 4.5:1 gets a smaller share, and only then', () => {
+  assert.deepEqual(accentSelectShares('#FCC419'), { light: undefined, dark: undefined });
+  for (const pale of ['#FAFAFA', '#FFFF00']) {
+    const { light, dark } = accentSelectShares(pale);
+    assert.equal(light, undefined, pale);
+    assert.ok(dark !== undefined && dark < SELECT_SHARE.dark, `${pale} ${dark}`);
+  }
 });
 
-test('the selection ink\'s steps are the ones tokens.css paints', () => {
+test('every preset keeps the stylesheet\'s selection share on both ramps', () => {
+  for (const a of ACCENTS) assert.deepEqual(accentSelectShares(a.hex), { light: undefined, dark: undefined }, a.name);
+  assert.deepEqual(accentSelectShares('#FFF'), { light: undefined, dark: undefined });
+});
+
+test('the selection\'s shares are the ones tokens.css paints', () => {
   const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
-  assert.ok(css.includes(`--select-ink-l-light: ${SELECT_INK_LIGHTNESS.light};`));
-  assert.ok(css.includes(`--select-ink-l-dark: ${SELECT_INK_LIGHTNESS.dark};`));
-  assert.ok(css.includes(`--select-ink-l-light: ${SELECT_INK_LIGHTNESS.lightMore};`));
-  assert.ok(css.includes(`--select-ink-l-dark: ${SELECT_INK_LIGHTNESS.darkMore};`));
+  assert.ok(css.includes(`--select-share-light: ${SELECT_SHARE.light * 100}%;`));
+  assert.ok(css.includes(`--select-share-dark: ${SELECT_SHARE.dark * 100}%;`));
 });

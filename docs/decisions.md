@@ -42,6 +42,8 @@ A sub-card was a filled group in `--stone-surface2` at a nested radius, with its
 
 A chosen nav row, tile and segment were filled with the accent, and an idle tab's glyph showed the accent at rest outside reactive mode. A settings page then carried a yellow rail row, a yellow tab, a yellow tile and a yellow segment in every card, and its one main action was the fifth yellow thing on the screen. Two ways out were drawn side by side: a short accent stroke before the chosen row, and a light tint of the accent with the words in its ink. The stroke is a vertical mark (rule 5) and loses its shape under the square corner setting, so the tint was taken. The glow the light engine had given the chosen segment came off with the fill, since a tint does not shed light.
 
+The tint was a 14% wash at first, with the words and the glyph in a deeper accent ink. On the preview it read as coloured text on a faint ground, and the owner asked for plain words on a stronger ground. The words went to the text colour and the tint to 36% on light and 30% on dark, the most that keeps the text at 4.5:1 on Sunflower over a dark groove.
+
 ## Rule 6: a row's buttons appear on hover and on focus
 
 It replaces an earlier rule that every row action is visible at rest, on every list at once.
@@ -127,6 +129,10 @@ Decided on a prototype that had the sheen on every bar.
 ## Rule 42: a menu opened with the pointer shows its focus on the first key
 
 Found where every right-click lit the first row.
+
+## Rule 43: OLED's card on black
+
+OLED first moved every surface one stone step down, which put the card at 0.175 in OKLCH lightness, 1.11:1 against the black. On a wide dark screen the cards could hardly be told from the ground. The card went to 0.22, 1.2:1, and the steps above it moved up by the same amount.
 
 ## Rule 47: elevation in fixed steps
 
