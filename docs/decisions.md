@@ -130,6 +130,10 @@ Decided on a prototype that had the sheen on every bar.
 
 Found where every right-click lit the first row.
 
+## Rule 43: OLED's card on black
+
+OLED first moved every surface one stone step down, which put the card at 0.175 in OKLCH lightness, 1.11:1 against the black. On a wide dark screen the cards could hardly be told from the ground. The card went to 0.22, 1.2:1, and the steps above it moved up by the same amount.
+
 ## Rule 47: elevation in fixed steps
 
 Before the steps, each overlay carried a shadow someone had picked for it, so a select's list and a window each stood out by a different amount.

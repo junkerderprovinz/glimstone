@@ -45,8 +45,8 @@ void main() {
     expect(hex(dark.stoneGround), '#0D1115');
     expect(hex(dark.toggleKnob), '#12171B');
     expect(hex(dark.surfaceOverlay), '#23282D');
-    expect(hex(oled.stoneSurface), '#0D1115');
-    expect(hex(oled.stoneSurface3), '#272C31');
+    expect(hex(oled.stoneSurface), '#171B20');
+    expect(hex(oled.stoneSurface3), '#32373C');
   });
 
   test('a grey accent leaves the stone grey', () {

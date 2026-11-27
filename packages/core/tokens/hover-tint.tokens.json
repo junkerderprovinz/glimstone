@@ -9,7 +9,7 @@
           {
             "name": "oled",
             "selector": "[data-oled],\n[data-oled][data-rainbow] .glim-hue",
-            "$description": "OLED moves surface3 one stone step down, and the hover with it."
+            "$description": "OLED moves surface3 a little down, and the hover with it."
           }
         ]
       }
@@ -26,7 +26,7 @@
           "dark": "oklab(from {colour.accent} 0.345 calc(a * {hover-tint.hover-chroma}) calc(b * {hover-tint.hover-chroma}))",
           "modes": {
             "oled": {
-              "dark": "oklab(from {colour.accent} 0.27 calc(a * {hover-tint.hover-chroma}) calc(b * {hover-tint.hover-chroma}))"
+              "dark": "oklab(from {colour.accent} 0.315 calc(a * {hover-tint.hover-chroma}) calc(b * {hover-tint.hover-chroma}))"
             }
           },
           "tailwind": "color-hover",
@@ -42,7 +42,7 @@
           "dark": "oklab(from {colour.accent} 0.41 calc(a * {hover-tint.hover-chroma}) calc(b * {hover-tint.hover-chroma}))",
           "modes": {
             "oled": {
-              "dark": "oklab(from {colour.accent} 0.36 calc(a * {hover-tint.hover-chroma}) calc(b * {hover-tint.hover-chroma}))"
+              "dark": "oklab(from {colour.accent} 0.405 calc(a * {hover-tint.hover-chroma}) calc(b * {hover-tint.hover-chroma}))"
             }
           },
           "tailwind": "color-hoverRaised",

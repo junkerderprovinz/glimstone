@@ -465,11 +465,13 @@
 /* OLED, the dark ramp on true black for OLED and AMOLED screens (rule 43).
    `data-oled` on <html> asks for it and counts only while the dark ramp shows,
    chosen or from the system, so each value keeps the light ramp's own as its
-   first half. The surfaces move one stone step down and keep their order, so
-   every rule that names a step still lands on the step it meant. The hover
-   keeps its place between the card and surface2, and hover-raised is the step
-   above surface3, as on the dark ramp. The text ramp, the accent and the state
-   hues stay: they were measured on darker grounds than they get here.
+   first half. The surfaces move a little down and keep their order and their
+   distances, so every rule that names a step still lands on the step it meant.
+   The card stays far enough off the black to read as a surface without the
+   shadow, which black swallows: 1.2:1 against it. The hover keeps its place
+   just under surface3, and hover-raised is the step above surface3, as on the
+   dark ramp. The text ramp, the accent and the state hues stay: they were
+   measured on darker grounds than they get here.
 
    The elevation stays dark's shadow. It vanishes on black, and a ring in its
    place would read as a frame round every card, so a card's near-black is its
@@ -482,14 +484,14 @@
    every lit tile. */
 [data-oled] {
   --stone-ground: light-dark(oklch(from var(--accent) 0.975 min(calc(c * 0.03), 0.005) h), #000000);
-  --stone-sidebar: light-dark(oklch(from var(--accent) 0.995 min(calc(c * 0.015), 0.003) h), oklch(from var(--accent) 0.175 min(calc(c * 0.07), 0.011) h));
-  --stone-surface: light-dark(oklch(from var(--accent) 0.997 min(calc(c * 0.01), 0.002) h), oklch(from var(--accent) 0.175 min(calc(c * 0.07), 0.011) h));
-  --stone-surface2: light-dark(oklch(from var(--accent) 0.955 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.235 min(calc(c * 0.07), 0.011) h));
-  --stone-surface3: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.29 min(calc(c * 0.07), 0.011) h));
-  --carbon-hover: light-dark(oklch(from var(--accent) 0.93 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.255 min(calc(c * 0.07), 0.011) h));
-  --stone-hover-raised: light-dark(oklch(from var(--accent) 0.86 min(calc(c * 0.05), 0.009) h), oklch(from var(--accent) 0.36 min(calc(c * 0.07), 0.011) h));
-  --surface-overlay: light-dark(#ffffff, oklch(from var(--accent) 0.235 min(calc(c * 0.07), 0.011) h));
-  --stone-border: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.235 min(calc(c * 0.07), 0.011) h));
+  --stone-sidebar: light-dark(oklch(from var(--accent) 0.995 min(calc(c * 0.015), 0.003) h), oklch(from var(--accent) 0.22 min(calc(c * 0.07), 0.011) h));
+  --stone-surface: light-dark(oklch(from var(--accent) 0.997 min(calc(c * 0.01), 0.002) h), oklch(from var(--accent) 0.22 min(calc(c * 0.07), 0.011) h));
+  --stone-surface2: light-dark(oklch(from var(--accent) 0.955 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.28 min(calc(c * 0.07), 0.011) h));
+  --stone-surface3: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.335 min(calc(c * 0.07), 0.011) h));
+  --carbon-hover: light-dark(oklch(from var(--accent) 0.93 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.3 min(calc(c * 0.07), 0.011) h));
+  --stone-hover-raised: light-dark(oklch(from var(--accent) 0.86 min(calc(c * 0.05), 0.009) h), oklch(from var(--accent) 0.405 min(calc(c * 0.07), 0.011) h));
+  --surface-overlay: light-dark(#ffffff, oklch(from var(--accent) 0.28 min(calc(c * 0.07), 0.011) h));
+  --stone-border: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.28 min(calc(c * 0.07), 0.011) h));
   --tile-edge: light-dark(transparent, rgba(255, 255, 255, .2));
 }
 
@@ -688,11 +690,11 @@
   --hover-raised: light-dark(oklab(from var(--accent) 0.86 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))), oklab(from var(--accent) 0.41 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))));
 }
 
-/* OLED moves surface3 one stone step down, and the hover with it. */
+/* OLED moves surface3 a little down, and the hover with it. */
 [data-oled],
 [data-oled][data-rainbow] .glim-hue {
-  --hover: light-dark(oklab(from var(--accent) 0.885 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))), oklab(from var(--accent) 0.27 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))));
-  --hover-raised: light-dark(oklab(from var(--accent) 0.86 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))), oklab(from var(--accent) 0.36 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))));
+  --hover: light-dark(oklab(from var(--accent) 0.885 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))), oklab(from var(--accent) 0.315 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))));
+  --hover-raised: light-dark(oklab(from var(--accent) 0.86 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))), oklab(from var(--accent) 0.405 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))));
 }
 
 /* The house font is IBM Plex Sans, shipped with the app for Latin, Cyrillic,

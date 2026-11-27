@@ -12,7 +12,7 @@ import 'tokens.g.dart';
 enum GlimRamp {
   light(hover: 0.885),
   dark(hover: 0.345),
-  oled(hover: 0.27);
+  oled(hover: 0.315);
 
   const GlimRamp({required this.hover});
 
@@ -67,17 +67,17 @@ extension GlimStoneRamp on GlimTheme {
           ),
         GlimRamp.oled => copyWith(
             stoneGround: const Color(0xFF000000),
-            stoneSidebar: glimStone(accent, 0.175, 0.07, 0.011),
-            stoneSurface: glimStone(accent, 0.175, 0.07, 0.011),
-            stoneSurface2: glimStone(accent, 0.235, 0.07, 0.011),
-            stoneSurface3: glimStone(accent, 0.29, 0.07, 0.011),
+            stoneSidebar: glimStone(accent, 0.22, 0.07, 0.011),
+            stoneSurface: glimStone(accent, 0.22, 0.07, 0.011),
+            stoneSurface2: glimStone(accent, 0.28, 0.07, 0.011),
+            stoneSurface3: glimStone(accent, 0.335, 0.07, 0.011),
             // ignore: deprecated_member_use_from_same_package
-            carbonHover: glimStone(accent, 0.255, 0.07, 0.011),
-            stoneHoverRaised: glimStone(accent, 0.36, 0.07, 0.011),
-            surfaceOverlay: glimStone(accent, 0.235, 0.07, 0.011),
+            carbonHover: glimStone(accent, 0.3, 0.07, 0.011),
+            stoneHoverRaised: glimStone(accent, 0.405, 0.07, 0.011),
+            surfaceOverlay: glimStone(accent, 0.28, 0.07, 0.011),
             toggleOff: glimStone(accent, 0.54, 0.07, 0.011),
             toggleKnob: glimStone(accent, 0.2, 0.07, 0.011),
-            stoneBorder: glimStone(accent, 0.235, 0.07, 0.011),
+            stoneBorder: glimStone(accent, 0.28, 0.07, 0.011),
             stoneText: glimStone(accent, 0.95, 0.03, 0.005),
             stoneTextSub: glimStone(accent, 0.8, 0.05, 0.009),
             stoneTextMuted: glimStone(accent, 0.67, 0.07, 0.011),
@@ -521,6 +521,7 @@ abstract final class GlimType {
   /// The tracking of each size, in ems.
   static const trackingStatus = -0.012;
   static const trackingTitle = -0.01;
+  static const trackingSection = -0.008;
   static const trackingBody = -0.006;
   static const trackingSubline = -0.003;
   static const trackingMeta = 0.01;

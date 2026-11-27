@@ -639,6 +639,31 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
   });
 }
 
+// On OLED's black no shadow shows, so a card's own ground is all that sets it
+// off the page.
+const MIN_OLED_CARD_STEP = 1.2;
+
+for (const themeName of ['OLED', 'OLED with more contrast']) {
+  test(`a card and the rail stand a visible step off the black, and the steps above keep their order, on ${themeName}`, () => {
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(THEMES[themeName]!, accent);
+      const at = (token: string) => hex(resolve(`var(${token})`, scope));
+      const out: string[] = [];
+      for (const surface of ['--stone-surface', '--stone-sidebar']) {
+        const r = contrastRatio(at(surface), at('--stone-ground'));
+        if (r < MIN_OLED_CARD_STEP) out.push(`${accent} ${surface} on the ground: ${r.toFixed(3)}:1`);
+      }
+      const ladder = ['--stone-surface', '--stone-surface2', '--stone-surface3', '--stone-hover-raised'];
+      ladder.slice(1).forEach((upper, k) => {
+        const r = contrastRatio(at(upper), at(ladder[k]!));
+        if (r < MIN_HOVER_STEP) out.push(`${accent} ${upper} over ${ladder[k]}: ${r.toFixed(3)}:1`);
+      });
+      return out;
+    });
+    assert.deepEqual(misses, []);
+  });
+}
+
 test('an on switch takes its knob from the accent\'s ink, which holds 3:1 on every preset', () => {
   assert.match(css, /\.glim-toggle-track\[aria-checked="true"\] \.glim-toggle-thumb \{[^}]*background-color: var\(--accent-contrast\)/);
   const misses = ACCENTS.map(({ name, hex: accent }) => [name, contrastRatio(contrastOn(accent), accent)] as const)

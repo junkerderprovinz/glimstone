@@ -19,7 +19,7 @@ const EXTREMES = {
 // darkest of its grounds.
 const LIGHT_GROUNDS = (hex: string) => [stoneOf(hex, 0.975, 0.03, 0.005), stoneOf(hex, ...STONE.lightCard), stoneOf(hex, 0.955, 0.03, 0.005)];
 const DARK_GROUNDS = (hex: string) => [stoneOf(hex, 0.175, 0.07, 0.011), stoneOf(hex, ...STONE.darkCard)];
-const OLED_GROUNDS = (hex: string) => ['#000000', stoneOf(hex, 0.175, 0.07, 0.011)];
+const OLED_GROUNDS = (hex: string) => ['#000000', stoneOf(hex, 0.22, 0.07, 0.011)];
 
 // The stylesheet's own steps, where applyAccent sets nothing.
 const lightInk = (hex: string) => accentInks(hex).light ?? darkenTo(hex, INK_LIGHTNESS.light);
