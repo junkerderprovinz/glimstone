@@ -1,6 +1,6 @@
 {
   "light": {
-    "$description": "The light engine (data-light, applyLight in appearance.ts): how light falls on the stone. Edge, the look without a setting, draws a light top edge on every raised surface and on the lit controls. Glow also lets the one accent fill, an on switch and a running bar catch light from above, and stone, the hidden level, is glow with a grain over the page. Off leaves the plain shadows. Declared wherever a theme is set, so each light-dark() lands on that theme.",
+    "$description": "The light engine (data-light, applyLight in appearance.ts): how light falls on the stone. Edge, the look without a setting, draws a light top edge on every raised surface and on the lit controls. Glow brightens that edge, lets light fall in from the top of every surface, and lets the accent fill, the chosen segment, an on switch and a running bar catch light and glow softly, and stone, the hidden level, is glow with a grain over the page. Off leaves the plain shadows. Declared wherever a theme is set, so each light-dark() lands on that theme.",
     "$extensions": {
       "org.glimstone": {
         "selector": ":root,\n[data-theme]",
@@ -13,18 +13,19 @@
           {
             "name": "glow",
             "selector": ":root:is([data-light=\"glow\"], [data-light=\"stone\"]),\n:root:is([data-light=\"glow\"], [data-light=\"stone\"]) [data-theme]",
-            "$description": "Glow and stone: the accent fill, an on switch and a running bar catch the light."
+            "$description": "Glow and stone: a brighter edge with light falling in from the top, and the accent fill, the chosen segment, an on switch and a running bar catch the light and glow."
           }
         ]
       }
     },
     "light-edge": {
-      "$value": "inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.075))",
+      "$value": "inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.1))",
       "$description": "The light top edge of a raised surface.",
       "$extensions": {
         "org.glimstone": {
           "modes": {
-            "off": "inset 0 0 0 0 transparent"
+            "off": "inset 0 0 0 0 transparent",
+            "glow": "inset 0 1px 0 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.16)), inset 0 18px 28px -22px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.08))"
           }
         }
       }
@@ -41,12 +42,13 @@
       }
     },
     "elevation-control": {
-      "$value": "inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.08)), 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.3))",
+      "$value": "inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.1)), 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.3))",
       "$description": "A lit control: the quiet button and the chosen segment take the edge and a short shadow of their own.",
       "$extensions": {
         "org.glimstone": {
           "modes": {
-            "off": "none"
+            "off": "0 0 0 0 transparent",
+            "glow": "inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.16)), 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.3))"
           }
         }
       }
@@ -68,7 +70,7 @@
       "$extensions": {
         "org.glimstone": {
           "modes": {
-            "glow": "linear-gradient(to bottom, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%, rgb(0 0 0 / 0.06))"
+            "glow": "linear-gradient(to bottom, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.04) 55%, rgb(0 0 0 / 0.08))"
           }
         }
       }
@@ -79,13 +81,13 @@
       "$extensions": {
         "org.glimstone": {
           "modes": {
-            "glow": "linear-gradient(to bottom, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0) 60%)"
+            "glow": "linear-gradient(to bottom, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0) 65%)"
           }
         }
       }
     },
     "elevation-accent": {
-      "$value": "none",
+      "$value": "0 0 0 0 transparent",
       "$description": "The accent button's edge: a top light and an inner line a shade under the fill.",
       "$extensions": {
         "org.glimstone": {
@@ -102,6 +104,17 @@
         "org.glimstone": {
           "modes": {
             "glow": "0 0 10px -2px color-mix(in srgb, {colour.accent} 55%, transparent)"
+          }
+        }
+      }
+    },
+    "light-halo": {
+      "$value": "0 0 0 0 transparent",
+      "$description": "The soft accent light an accent fill, the chosen segment and an on switch shed around them.",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "glow": "0 0 16px -3px color-mix(in oklab, var(--accent) 70%, transparent)"
           }
         }
       }

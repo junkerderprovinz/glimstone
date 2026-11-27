@@ -68,16 +68,34 @@ test('without a level the raised step carries the edge, and off leaves the shado
   const off = block(':root[data-light="off"],\n:root[data-light="off"] [data-theme]');
   assert.equal(off['--light-edge'], 'inset 0 0 0 0 transparent');
   assert.doesNotMatch(off['--elevation-raised']!, /light-edge/);
-  assert.equal(off['--elevation-control'], 'none');
+  assert.equal(off['--elevation-control'], '0 0 0 0 transparent');
 });
 
+const GLOW = ':root:is([data-light="glow"], [data-light="stone"]),\n:root:is([data-light="glow"], [data-light="stone"]) [data-theme]';
+
 test('glow lights the accent fill and the switch, and stone keeps the glow', () => {
-  const glow = block(':root:is([data-light="glow"], [data-light="stone"]),\n:root:is([data-light="glow"], [data-light="stone"]) [data-theme]');
-  for (const name of ['--light-sheen', '--light-sheen-on', '--elevation-accent', '--light-progress']) {
-    assert.ok(glow[name] && glow[name] !== 'none', name);
-  }
+  const glow = block(GLOW);
   const base = block(':root,\n[data-theme]');
-  for (const name of ['--light-sheen', '--light-sheen-on', '--elevation-accent', '--light-progress']) assert.equal(base[name], 'none', name);
+  for (const name of ['--light-sheen', '--light-sheen-on', '--light-progress']) {
+    assert.ok(glow[name] && glow[name] !== 'none', name);
+    assert.equal(base[name], 'none', name);
+  }
+  for (const name of ['--elevation-accent', '--light-halo']) {
+    assert.equal(base[name], '0 0 0 0 transparent', name);
+    assert.match(glow[name]!, /rgb|color-mix/, name);
+  }
+});
+
+test('glow shows on every surface and every accent fill, not only on the accent button', () => {
+  const glow = block(GLOW);
+  const base = block(':root,\n[data-theme]');
+  assert.notEqual(glow['--light-edge'], base['--light-edge']);
+  assert.notEqual(glow['--elevation-control'], base['--elevation-control']);
+  assert.match(glow['--light-halo']!, /var\(--accent\)/);
+  for (const part of ['.glim-btn--accent', '.glim-sel-thumb', '.glim-toggle-track[aria-checked="true"]']) {
+    const rule = css.slice(css.indexOf(`${part} {`));
+    assert.match(rule.slice(0, rule.indexOf('}')), /var\(--light-halo\)/, part);
+  }
 });
 
 test('the stone lays a fine grain over the page that takes no pointer', () => {

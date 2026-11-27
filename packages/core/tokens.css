@@ -158,15 +158,16 @@
 
 /* The light engine (data-light, applyLight in appearance.ts): how light falls
    on the stone. Edge, the look without a setting, draws a light top edge on
-   every raised surface and on the lit controls. Glow also lets the one accent
-   fill, an on switch and a running bar catch light from above, and stone, the
-   hidden level, is glow with a grain over the page. Off leaves the plain
-   shadows. Declared wherever a theme is set, so each light-dark() lands on that
-   theme. */
+   every raised surface and on the lit controls. Glow brightens that edge, lets
+   light fall in from the top of every surface, and lets the accent fill, the
+   chosen segment, an on switch and a running bar catch light and glow softly,
+   and stone, the hidden level, is glow with a grain over the page. Off leaves
+   the plain shadows. Declared wherever a theme is set, so each light-dark()
+   lands on that theme. */
 :root,
 [data-theme] {
   /* The light top edge of a raised surface. */
-  --light-edge: inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.075));
+  --light-edge: inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.1));
 
   /* The raised step: the edge, a faint contact line that keeps a white card off
      a white page, and a short shadow under it. The shadow is neutral black,
@@ -175,7 +176,7 @@
 
   /* A lit control: the quiet button and the chosen segment take the edge and a
      short shadow of their own. */
-  --elevation-control: inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.08)), 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.3));
+  --elevation-control: inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.1)), 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.3));
 
   /* A tile at rest: the edge and a faint contact line round its wash. */
   --elevation-tile: inset 0 1px 0 0 light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.06)), 0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25));
@@ -188,10 +189,14 @@
 
   /* The accent button's edge: a top light and an inner line a shade under the
      fill. */
-  --elevation-accent: none;
+  --elevation-accent: 0 0 0 0 transparent;
 
   /* The light a running bar sheds on its track. */
   --light-progress: none;
+
+  /* The soft accent light an accent fill, the chosen segment and an on switch
+     shed around them. */
+  --light-halo: 0 0 0 0 transparent;
 }
 
 /* Off: the shadows without the edge, and the controls flat. */
@@ -199,18 +204,22 @@
 :root[data-light="off"] [data-theme] {
   --light-edge: inset 0 0 0 0 transparent;
   --elevation-raised: 0 1px 2px light-dark(rgba(0, 0, 0, .06), rgba(0, 0, 0, .40)), 0 18px 40px -24px light-dark(rgba(0, 0, 0, .35), rgba(0, 0, 0, .85));
-  --elevation-control: none;
+  --elevation-control: 0 0 0 0 transparent;
   --elevation-tile: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25));
 }
 
-/* Glow and stone: the accent fill, an on switch and a running bar catch the
-   light. */
+/* Glow and stone: a brighter edge with light falling in from the top, and the
+   accent fill, the chosen segment, an on switch and a running bar catch the
+   light and glow. */
 :root:is([data-light="glow"], [data-light="stone"]),
 :root:is([data-light="glow"], [data-light="stone"]) [data-theme] {
-  --light-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%, rgb(0 0 0 / 0.06));
-  --light-sheen-on: linear-gradient(to bottom, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0) 60%);
+  --light-edge: inset 0 1px 0 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.16)), inset 0 18px 28px -22px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.08));
+  --elevation-control: inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.16)), 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.3));
+  --light-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.04) 55%, rgb(0 0 0 / 0.08));
+  --light-sheen-on: linear-gradient(to bottom, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0) 65%);
   --elevation-accent: inset 0 1px 0 0 rgb(255 255 255 / 0.45), inset 0 0 0 1px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.25);
   --light-progress: 0 0 10px -2px color-mix(in srgb, var(--accent) 55%, transparent);
+  --light-halo: 0 0 16px -3px color-mix(in oklab, var(--accent) 70%, transparent);
 }
 
 /* Elevation in fixed steps. Every surface stands on one of them, and a step is
@@ -3932,7 +3941,7 @@
     background-color: var(--accent);
     background-image: var(--light-sheen);
     color: var(--accent-contrast);
-    box-shadow: var(--elevation-accent);
+    box-shadow: var(--elevation-accent), var(--light-halo);
   }
   .glim-btn--neutral {
     background-color: var(--stone-surface3);
@@ -3988,6 +3997,7 @@
   .glim-toggle-track[aria-checked="true"] {
     background-color: var(--accent);
     background-image: var(--light-sheen-on);
+    box-shadow: var(--light-halo);
   }
   .glim-toggle-track:focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring);
@@ -5087,8 +5097,9 @@
   }
   .glim-sel .glim-sel-seg.glim-active {
     background-color: var(--accent);
+    background-image: var(--light-sheen);
     color: var(--accent-contrast);
-    box-shadow: var(--elevation-control);
+    box-shadow: var(--elevation-control), var(--light-halo);
   }
   /* A strip that picks one value is one track, and its fill sits on a thumb
      under the segments that glides from the old choice to the new one
@@ -5116,7 +5127,8 @@
     z-index: var(--z-raised);
     border-radius: var(--radius-pill);
     background-color: var(--accent);
-    box-shadow: var(--elevation-control);
+    background-image: var(--light-sheen);
+    box-shadow: var(--elevation-control), var(--light-halo);
     pointer-events: none;
   }
   .glim-sel-thumb:not([data-placed]),
