@@ -37,6 +37,55 @@ export function popoverIsOpen(): boolean {
  * back to the anchor, or to the control inside it when the anchor is a box. Returns the cleanup, which hides it if it is still open.
  */
 export function openPopover(popover: HTMLElement, anchor: HTMLElement, name: string, onClose: () => void): () => void {
+  const unplace = showBeside(popover, anchor, name);
+  const first = popover.querySelector<HTMLElement>(FOCUSABLE);
+  if (first) first.focus();
+  else {
+    popover.tabIndex = -1;
+    popover.focus();
+  }
+  const onToggle = (e: Event) => {
+    if ((e as ToggleEvent).newState !== "closed") return;
+    const active = document.activeElement;
+    if (!active || active === document.body || popover.contains(active)) (anchor.matches(FOCUSABLE) ? anchor : anchor.querySelector<HTMLElement>(FOCUSABLE) ?? anchor).focus();
+    onClose();
+  };
+  popover.addEventListener("toggle", onToggle);
+  return () => {
+    popover.removeEventListener("toggle", onToggle);
+    unplace();
+    if (popover.matches(":popover-open")) popover.hidePopover();
+  };
+}
+
+/**
+ * Shows a popover beside its anchor, as `openPopover` does, but leaves the
+ * focus where it is: for a pointer aid over a control that keeps the keys,
+ * such as the clock face over a time field. It wants `popover="manual"`, since
+ * a press on the anchor must not dismiss it, so a press outside both and
+ * Escape call `onClose` here. Returns the cleanup, which hides it.
+ */
+export function floatBeside(popover: HTMLElement, anchor: HTMLElement, name: string, onClose: () => void): () => void {
+  const unplace = showBeside(popover, anchor, name);
+  const onPress = (e: PointerEvent) => {
+    const target = e.target as Node;
+    if (!popover.contains(target) && !anchor.contains(target)) onClose();
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape") onClose();
+  };
+  document.addEventListener("pointerdown", onPress, true);
+  document.addEventListener("keydown", onKey);
+  return () => {
+    document.removeEventListener("pointerdown", onPress, true);
+    document.removeEventListener("keydown", onKey);
+    unplace();
+    if (popover.matches(":popover-open")) popover.hidePopover();
+  };
+}
+
+/** Shows a popover tied to its anchor, by CSS anchor positioning or placed by hand. Returns the unplacing. */
+function showBeside(popover: HTMLElement, anchor: HTMLElement, name: string): () => void {
   let unplace: () => void;
   if (anchorSupported()) {
     anchor.style.setProperty("anchor-name", name);
@@ -59,24 +108,7 @@ export function openPopover(popover: HTMLElement, anchor: HTMLElement, name: str
     place();
   }
   if (!popover.matches(":popover-open")) popover.showPopover();
-  const first = popover.querySelector<HTMLElement>(FOCUSABLE);
-  if (first) first.focus();
-  else {
-    popover.tabIndex = -1;
-    popover.focus();
-  }
-  const onToggle = (e: Event) => {
-    if ((e as ToggleEvent).newState !== "closed") return;
-    const active = document.activeElement;
-    if (!active || active === document.body || popover.contains(active)) (anchor.matches(FOCUSABLE) ? anchor : anchor.querySelector<HTMLElement>(FOCUSABLE) ?? anchor).focus();
-    onClose();
-  };
-  popover.addEventListener("toggle", onToggle);
-  return () => {
-    popover.removeEventListener("toggle", onToggle);
-    unplace();
-    if (popover.matches(":popover-open")) popover.hidePopover();
-  };
+  return unplace;
 }
 
 /**
