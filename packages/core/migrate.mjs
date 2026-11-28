@@ -269,21 +269,6 @@ export const TRANSFORMS = [
   ...statusHovers,
   { name: 'Selector pairsOnPhone', rewrite: dropPairsOnPhone },
   ...['statusOkBg', 'statusFailBg', 'statusWarnBg', 'statusWarnBgSoft'].map((name) => ({ name: `GlimTheme ${name} argument`, files: DART, rewrite: dartDropArgument(name) })),
-  ...['--accent-select-ink', '--accent-select-glyph'].map((name) => ({
-    name,
-    files: STYLES,
-    rewrite: replacing(new RegExp(String.raw`(?<![\w-])${name}(?![\w-])`, 'g'), '--stone-text'),
-  })),
-  ...['--select-ink-l-light', '--select-ink-l-dark'].map((name) => ({
-    name,
-    files: STYLES,
-    report: everyMatch(new RegExp(String.raw`(?<![\w-])${name}(?![\w-])`, 'g'), `${name} goes in 6.0.0: a selection has no ink of its own, and its tint follows --select-share-light and --select-share-dark.`),
-  })),
-  {
-    name: 'accentSelectInks',
-    files: SCRIPTS,
-    report: everyMatch(/\baccentSelectInks\b/g, 'accentSelectInks goes in 6.0.0: use accentSelectShares, which works out the tint a selection reads on in the text colour.'),
-  },
   {
     name: '.glim-avatar--hued',
     files: STYLES,

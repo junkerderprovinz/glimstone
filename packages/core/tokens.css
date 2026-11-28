@@ -559,14 +559,6 @@
   --carbon-text: var(--stone-text);
   --carbon-text-sub: var(--stone-text-sub);
   --carbon-text-muted: var(--stone-text-muted);
-
-  /* A selection's words and glyph stand in the text colour on the selection's
-     tint, so these two read --stone-text and go in 6.0.0, with the two steps
-     the ink was set on. */
-  --accent-select-ink: var(--stone-text);
-  --accent-select-glyph: var(--stone-text);
-  --select-ink-l-light: 0.46;
-  --select-ink-l-dark: 0.84;
 }
 
 /* Chart colours (rule 50), every one an OKLCH value written out, so a phone app

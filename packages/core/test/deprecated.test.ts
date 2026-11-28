@@ -110,16 +110,3 @@ test('the stylesheets and components GlimStone ships read none of its deprecated
   });
   assert.deepEqual(reads, []);
 });
-
-test('a selection\'s old ink names read the text colour, and the old ink helper warns once and still answers', async () => {
-  const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
-  assert.match(css, /--accent-select-ink: var\(--stone-text\);/);
-  assert.match(css, /--accent-select-glyph: var\(--stone-text\);/);
-  const { accentSelectInks } = await import('../src/contrast.ts');
-  const seen = warnings(() => {
-    assert.deepEqual(accentSelectInks('#FCC419'), { light: undefined, dark: undefined });
-    accentSelectInks('#1D99F3');
-  });
-  assert.equal(seen.length, 1);
-  assert.match(seen[0]!, /accentSelectInks is deprecated .* `accentSelectShares\(\)`/);
-});

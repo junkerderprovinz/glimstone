@@ -272,7 +272,7 @@ function dartTokens() {
   const renamed = new Map(
     ORDER.flatMap((id) => tokensOf(id).flatMap(([name, t]) => {
       const to = aliasOf(id, t);
-      return to && ext(t).dart !== false ? [[camel(to.slice(1, -1).split(".")[1]), camel(name)]] : [];
+      return to ? [[camel(to.slice(1, -1).split(".")[1]), camel(name)]] : [];
     })),
   );
   const renameNote = (f) => `'Use ${f}, the same colour. ${renamed.get(f)} goes in 6.0.0.'`;

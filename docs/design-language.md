@@ -2107,8 +2107,6 @@ Deprecated in 5.0.0, removed in 6.0.0. `glimstone-migrate` rewrites every rename
 | `Selector`'s `pairsOnPhone` | Nothing: every strip keeps to one row at every width, so it has no effect. `glimstone-migrate` drops it, whatever its value. |
 | `.glim-avatar--hued` | `.glim-avatar--toned` with `--avatar-tone` set to a chart series, as `avatarView()` writes it ("Avatars"). Reported, since the colour it picks is a different one. |
 | Flutter `statusOkBg`, `statusFailBg`, `statusWarnBg` and `statusWarnBgSoft` arguments of `GlimTheme` | Nothing: the washes are worked out from the solids. The arguments are accepted and ignored, and the command removes them. |
-| `--accent-select-ink`, `--accent-select-glyph` | `--stone-text`: a selection's words and glyph stand in the text colour on its tint. The command rewrites them. |
-| `--select-ink-l-light`, `--select-ink-l-dark`, `accentSelectInks()` | Nothing for the steps, and `accentSelectShares()` for the function, which works out the tint instead of an ink. Reported. |
 
 Removed in 5.0.0, after their deprecation in 4.x. `glimstone-migrate` still rewrites or reports each one, for an app that moves from 4.x straight to 5:
 

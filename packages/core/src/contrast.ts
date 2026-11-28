@@ -2,8 +2,7 @@
 // with it. Every ink it hands out reaches 4.5:1, the minimum for body text,
 // whatever colour somebody picked or the system supplied.
 
-import { warnDeprecated } from './deprecated.ts';
-import { darkenTo, INK_LIGHTNESS, lightenTo, SELECT_INK_LIGHTNESS, stoneOf } from './oklab.ts';
+import { darkenTo, INK_LIGHTNESS, lightenTo, stoneOf } from './oklab.ts';
 
 /** The ratio body text needs, and the floor of every ink computed here. */
 export const MIN_TEXT_CONTRAST = 4.5;
@@ -167,25 +166,6 @@ export function accentSelectShares(hex: string): { light: number | undefined; da
   return {
     light: share(rgb(stoneOf(hex, ...STONE.lightSurface2)), rgb(stoneOf(hex, ...STONE.lightText)), SELECT_SHARE.light),
     dark: share(rgb(stoneOf(hex, ...STONE.darkSurface3)), rgb(stoneOf(hex, ...STONE.darkText)), SELECT_SHARE.dark),
-  };
-}
-
-/**
- * @deprecated A selection's words take the text colour on its tint, so there
- * is no ink of its own to work out. Use `accentSelectShares()`, which works
- * out the tint instead. It goes in 6.0.0.
- */
-export function accentSelectInks(hex: string): { light: string | undefined; dark: string | undefined } {
-  warnDeprecated('accentSelectInks');
-  if (!validHex(hex)) return { light: undefined, dark: undefined };
-  const accent = rgb(hex);
-  const light = rgb(darkenTo(hex, SELECT_INK_LIGHTNESS.light));
-  const dark = rgb(lightenTo(hex, SELECT_INK_LIGHTNESS.dark));
-  const lightTint = mix(rgb(stoneOf(hex, ...STONE.lightSurface2)), accent, SOFT_SHARE).map(Math.round) as Rgb;
-  const darkTint = mix(rgb(stoneOf(hex, ...STONE.darkSurface3)), accent, SOFT_SHARE).map(Math.round) as Rgb;
-  return {
-    light: ratio(light, lightTint) >= MIN_TEXT_CONTRAST ? undefined : pushed(light, rgb(BLACK), lightTint),
-    dark: ratio(dark, darkTint) >= MIN_TEXT_CONTRAST ? undefined : pushed(dark, rgb(WHITE), darkTint),
   };
 }
 
