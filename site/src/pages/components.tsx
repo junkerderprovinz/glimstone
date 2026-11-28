@@ -1053,6 +1053,10 @@ const arrived = takeSignInCode();
           empty state over its button, as the passkeys card does, with no status row.
         </li>
         <li>
+          A card that waits for a password, or that belongs to the sign-in service, shows the same empty state with
+          its own glyph and its own words (rule 55).
+        </li>
+        <li>
           Switches save on the flip, the question before sensitive changes too, and snap back with a shake when the
           kit refuses. A sign-in service turns on with its passed test sign-in, the one exception.
         </li>

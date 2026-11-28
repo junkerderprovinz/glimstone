@@ -5533,7 +5533,8 @@ test.describe("SignInTile", () => {
     await expect(cardOf(page, "password", name).locator('[data-glim="FieldRow"]')).toHaveCount(0);
     await expect(cardOf(page, "askPassword", name)).toHaveCount(0);
     for (const card of ["twoFactor", "passkeys", "sessions"]) {
-      await expect(cardOf(page, card, name).locator(".glim-notice-title")).toHaveText("Ready once there’s a password");
+      await expect(cardOf(page, card, name).locator(".glim-empty-title")).toHaveText("Ready once there’s a password");
+      await expect(cardOf(page, card, name).locator(".glim-empty-glyph svg")).toHaveCount(1);
       await expect(cardOf(page, card, name).locator(".glim-btn")).toHaveCount(0);
     }
     await expect(cardOf(page, "services", name).getByRole("button", { name: "Add a sign-in service" })).toBeVisible();
@@ -5718,7 +5719,7 @@ test.describe("SignInTile", () => {
     await expect(cardOf(page, "password", name)).toContainText("You sign in through Pocket ID, so this account has no password here.");
     await expect(cardOf(page, "password", name).locator(".glim-btn")).toHaveCount(0);
     for (const card of ["twoFactor", "passkeys"]) {
-      await expect(cardOf(page, card, name).locator(".glim-notice-reason")).toHaveText("You sign in through Pocket ID. Set up two-factor and passkeys there.");
+      await expect(cardOf(page, card, name).locator(".glim-empty-hint")).toHaveText("You sign in through Pocket ID. Set up two-factor and passkeys there.");
       await expect(cardOf(page, card, name).locator(".glim-btn")).toHaveCount(0);
     }
     await expect(cardOf(page, "tokens", name).getByRole("button", { name: "Create a token" })).toBeVisible();

@@ -19,6 +19,7 @@ import {
   tokenFacts,
   signInRoleItems,
   passkeysAllowedAt,
+  signInCardGlyphKey,
   signInCardNotice,
   signInPasswordAsks,
   signInPasswordElsewhere,
@@ -617,4 +618,12 @@ test('an agent string becomes the browser and its system', () => {
 test('a code the app has no words for says the fallback, and the numbers are filled in', () => {
   assert.equal(signInErrorText(text, { error: 'internal' }), text.failed);
   assert.equal(signInErrorText(text, { error: 'passwordShort', min: 14 }), 'The new password needs at least 14 characters.');
+});
+
+test('every card that waits for a password wears the glyph its list wears', () => {
+  const cards = ['askPassword', 'twoFactor', 'passkeys', 'tokens', 'services', 'sessions', 'accounts'] as const;
+  assert.deepEqual(
+    cards.map((c) => signInCardGlyphKey(c)),
+    ['setPassword', 'setUp', 'passkey', 'token', 'service', 'laptop', 'account'],
+  );
 });
