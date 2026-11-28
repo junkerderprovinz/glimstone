@@ -450,8 +450,6 @@ test('an account from a sign-in service is told where its password lives, and tw
   const s = flow.state();
   assert.equal(signInPasswordElsewhere(text, s), 'You sign in through Pocket ID, so this account has no password here.');
   assert.deepEqual(signInCardNotice(text, s, 'twoFactor'), { title: text.notLocal.title });
-  const told = { ...text, notLocal: { ...text.notLocal, reason: 'You sign in through {name}.' } };
-  assert.deepEqual(signInCardNotice(told, s, 'twoFactor'), { title: text.notLocal.title, reason: 'You sign in through Pocket ID.' });
   assert.deepEqual(signInCardNotice(text, s, 'passkeys')?.title, text.notLocal.title);
   assert.equal(signInCardNotice(text, s, 'tokens'), null);
   assert.equal(signInCardNotice(text, s, 'services'), null);

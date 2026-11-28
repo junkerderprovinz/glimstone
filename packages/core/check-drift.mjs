@@ -4,7 +4,7 @@
 // A file whose name GS also ships is hashed and compared with that release's
 // file: "copy differs from GS x.y.z", and the release it matches when there is
 // one. A class the app defines with the glim- prefix, which GS keeps for its
-// own, and a deprecated GS name still in use are reported too. The release is
+// own, and a deprecated or removed GS name still in use are reported too. The release is
 // the --version flag, else the GLIMSTONE_VERSION constant found in the app.
 //
 // It reads and never writes. Findings fail the run only with --strict.
@@ -89,13 +89,13 @@ for (const { path, text } of files.filter((f) => f.path.endsWith('.css'))) {
   }
 }
 
-// A copy of a GS file defines the deprecated names rather than using them,
+// A copy of a GS file defines the old names rather than using them,
 // and a stylesheet's comments only name them.
 const shipped = new Set(Object.values(manifest.versions).flatMap((entries) => Object.keys(entries).map((p) => basename(p))));
 const users = files
   .filter((f) => !shipped.has(basename(f.path)))
   .map((f) => (STYLESHEET.test(f.path) ? { ...f, text: uncommented(f.text) } : f));
-for (const { name, note, find } of manifest.deprecated) {
+for (const { name, note, find } of [...manifest.deprecated, ...(manifest.removed ?? [])]) {
   const re = new RegExp(find ?? `\\b${name}\\b`);
   for (const { path, text } of users) {
     const m = re.exec(text);

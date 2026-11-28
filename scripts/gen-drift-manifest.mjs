@@ -1,16 +1,16 @@
 // Writes the manifest check-drift.mjs compares an app's copy against: a hash
 // of every shipped file per release, every glim- class GS has defined, and the
-// deprecated names from packages/core/src/deprecated.ts. Releases come from
-// the v* tags from 3.0.0 on, the oldest line an app still copies from; the
-// version in packages/core/package.json is hashed from the working tree, so a
-// build before its tag ships itself.
+// deprecated and removed names from packages/core/src/deprecated.ts.
+// Releases come from the v* tags from 3.0.0 on, the oldest line an app still
+// copies from; the version in packages/core/package.json is hashed from the
+// working tree, so a build before its tag ships itself.
 //
 // Run from anywhere: node scripts/gen-drift-manifest.mjs [out.json]
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { DEPRECATED, deprecationNote } from '../packages/core/src/deprecated.ts';
+import { DEPRECATED, deprecationNote, REMOVED, removalNote } from '../packages/core/src/deprecated.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = process.argv[2] ?? fileURLToPath(new URL('../packages/core/drift-manifest.json', import.meta.url));
@@ -68,6 +68,7 @@ for (const files of releases.values()) {
 }
 
 const deprecated = Object.entries(DEPRECATED).map(([name, d]) => ({ name, note: deprecationNote(name), ...(d.find ? { find: d.find } : {}) }));
+const removed = Object.entries(REMOVED).map(([name, r]) => ({ name, note: removalNote(name), ...(r.find ? { find: r.find } : {}) }));
 
-writeFileSync(out, JSON.stringify({ generated: current, versions, classes: [...classes].sort(), deprecated }) + '\n');
-console.log(`drift manifest: ${releases.size} releases, ${classes.size} classes, ${deprecated.length} deprecated names`);
+writeFileSync(out, JSON.stringify({ generated: current, versions, classes: [...classes].sort(), deprecated, removed }) + '\n');
+console.log(`drift manifest: ${releases.size} releases, ${classes.size} classes, ${deprecated.length} deprecated and ${removed.length} removed names`);

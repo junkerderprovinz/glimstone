@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEPRECATED } from '../src/deprecated.ts';
+import { DEPRECATED, REMOVED } from '../src/deprecated.ts';
 import { TRANSFORMS } from '../migrate.mjs';
 
 const migrate = fileURLToPath(new URL('../migrate.mjs', import.meta.url));
@@ -22,7 +22,7 @@ function run(root: string, ...flags: string[]) {
   return { status: r.status, out: r.stdout + r.stderr };
 }
 
-const FILES = ['Status.tsx', 'Status.vue', 'Toasts.vue', 'theme.dart', 'app.css', 'stone.css', 'panel.scss', 'Stone.tsx', 'Stone.vue', 'Menu.svelte', 'index.html', 'stone.dart', 'Picker.tsx', 'Picker.vue', 'Picker.svelte', 'badge.ts', 'Badge.tsx'];
+const FILES = ['Status.tsx', 'Status.vue', 'Toasts.vue', 'theme.dart', 'app.css', 'stone.css', 'panel.scss', 'Stone.tsx', 'Stone.vue', 'Menu.svelte', 'index.html', 'stone.dart', 'Picker.tsx', 'Picker.vue', 'Picker.svelte', 'badge.ts', 'Badge.tsx', 'signInText.ts'];
 
 for (const file of FILES) {
   test(`${file} is rewritten to the current names`, () => {
@@ -47,22 +47,37 @@ test('what cannot be rewritten is reported with file and line', () => {
   assert.match(r.out, /app\.css:10: --ink-mix went in 5\.0\.0/);
 });
 
-test('a grey hover is reported for the one hover rather than rewritten, since --hover is another colour', () => {
-  const r = run(app());
-  assert.match(r.out, /stone\.css:8: --carbon-hover goes in 6\.0\.0: .*--hover/);
-  assert.match(r.out, /Stone\.tsx:9: .*hover:bg-carbon-hover.*hover:bg-hover/);
-  assert.match(r.out, /stone\.dart:8: carbonHover goes in 6\.0\.0: .*\bhover\b/);
+test('a grey hover is rewritten to the one hover, and a carbonHover argument is reported', () => {
+  const root = app();
+  run(root);
+  assert.match(readFileSync(join(root, 'src', 'stone.css'), 'utf8'), /background: var\(--hover\);/);
+  assert.match(readFileSync(join(root, 'src', 'Stone.tsx'), 'utf8'), /"hover:bg-hover"/);
+  assert.match(readFileSync(join(root, 'src', 'stone.dart'), 'utf8'), /\bg\.hover\b/);
+  const left = join(app(), 'src');
+  writeFileSync(join(left, 'argument.dart'), 'final t = GlimTheme.dark.copyWith(carbonHover: c);\n');
+  assert.match(spawnSync(process.execPath, [migrate, left], { encoding: 'utf8' }).stdout, /argument\.dart:1: carbonHover went in 5\.0\.0: .*drop it as an argument/);
 });
 
 test('a solid state hover is reported with the wash pair to move the button to', () => {
   const r = run(app());
-  assert.match(r.out, /stone\.css:21: --status-ok-hover goes in 6\.0\.0: .*--status-ok-wash under --status-ok-text.*--status-ok-wash-hover/);
-  assert.match(r.out, /Stone\.tsx:8: statusFailHover goes in 6\.0\.0: .*bg-statusFailWash text-statusFail hover:bg-statusFailWashHover/);
-  assert.match(r.out, /stone\.dart:10: statusFailHover goes in 6\.0\.0: .*statusFailWash under statusFailText/);
+  assert.match(r.out, /stone\.css:21: --status-ok-hover went in 5\.0\.0: .*--status-ok-wash under --status-ok-text.*--status-ok-wash-hover/);
+  assert.match(r.out, /Stone\.tsx:8: statusFailHover went in 5\.0\.0: .*bg-statusFailWash text-statusFail hover:bg-statusFailWashHover/);
+  assert.match(r.out, /stone\.dart:10: statusFailHover went in 5\.0\.0: .*statusFailWash under statusFailText/);
 });
 
 test('an avatar filled with the accent is reported with the toned avatar that replaced it', () => {
-  assert.match(run(app()).out, /index\.html:4: glim-avatar--hued goes in 6\.0\.0: .*glim-avatar--toned.*--avatar-tone/);
+  assert.match(run(app()).out, /index\.html:4: glim-avatar--hued went in 5\.0\.0: .*glim-avatar--toned.*--avatar-tone/);
+});
+
+test('a sign-in word set to a plain string goes, and one the app works out is reported', () => {
+  const r = run(app());
+  assert.match(r.out, /signInText\.ts:10: noneHint went in 5\.0\.0/);
+  assert.match(r.out, /signInText\.ts:12: notLocal\.reason went in 5\.0\.0/);
+});
+
+test('--check names every file that still reads a removed name', () => {
+  const r = run(app(), '--check');
+  for (const file of ['stone.css', 'Stone.tsx', 'stone.dart', 'Picker.tsx', 'signInText.ts']) assert.match(r.out, new RegExp(`${file.replace('.', '\\.')}: would rewrite`), file);
 });
 
 test('--check changes nothing and fails while there is something to do', () => {
@@ -78,7 +93,7 @@ test('an app coming from 4.x still gets a transform for every name 5.0.0 removed
   assert.deepEqual(removed.filter((name) => !covered.has(name)), []);
 });
 
-test('every deprecated name has a transform, so no breaking change ships without one', () => {
+test('every deprecated and every removed name has a transform, so no breaking change ships without one', () => {
   const covered = new Set(TRANSFORMS.map((t: { name: string }) => t.name));
-  assert.deepEqual(Object.keys(DEPRECATED).filter((name) => !covered.has(name)), []);
+  assert.deepEqual([...Object.keys(DEPRECATED), ...Object.keys(REMOVED)].filter((name) => !covered.has(name)), []);
 });

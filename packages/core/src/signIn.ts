@@ -39,8 +39,6 @@ export interface SignInText {
   /** The bubble on Set password while it works. */
   saving: string;
   mismatch: string;
-  /** @deprecated Unread: a short password is taken, and `shortHint` says so. */
-  tooShort: string;
   /** The quiet line under a new password shorter than the app suggests, `{min}`. */
   shortHint: string;
   /** Said when the app refuses the code from the log. */
@@ -71,7 +69,6 @@ export const signInTextEn: SignInText = {
   setPassword: "Set password",
   saving: "Saving…",
   mismatch: PASSWORD_FIELD_TEXT.mismatch,
-  tooShort: "The new password needs at least 12 characters.",
   shortHint: "Under {min} characters. That works, though a longer password is harder to guess.",
   resetRejected: "That code is wrong or has expired. If it expired, the log now shows a new one.",
   failed: "That did not work. Please try again.",

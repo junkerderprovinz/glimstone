@@ -27,6 +27,9 @@ const manifest = {
     { name: '--carbon-surface', note: '--carbon-surface is deprecated since GlimStone 5.0.0 and goes in 6.0.0. Use `--stone-surface`.', find: String.raw`(?<![\w-])--carbon-surface(?![\w-])` },
     { name: 'GlimTheme carbonText', note: 'GlimTheme carbonText is deprecated since GlimStone 5.0.0 and goes in 6.0.0. Use `stoneText`.', find: String.raw`\bcarbonText\b` },
   ],
+  removed: [
+    { name: '--carbon-hover', note: '--carbon-hover went in GlimStone 5.0.0. Use `--hover`.', find: String.raw`(?<![\w-])--carbon-hover(?![\w-])` },
+  ],
 };
 
 /** An app tree of the given files, with the fixture manifest beside it. */
@@ -118,6 +121,11 @@ test('a deprecated name in a Svelte component or a Dart file is reported', () =>
   assert.match(r.out, /lib[\\/]theme\.dart:1: GlimTheme carbonText is deprecated/);
 });
 
+test('a name GlimStone has removed is reported where the app still reads it', () => {
+  const r = check(app({ 'lib/version.ts': VERSION_430, 'styles/app.css': '.row:hover {\n  background: var(--carbon-hover);\n}\n' }));
+  assert.match(r.out, /styles[\\/]app\.css:2: --carbon-hover went in GlimStone 5\.0\.0\. Use `--hover`/);
+});
+
 test('findings only fail the run with --strict', () => {
   const root = app({ 'lib/version.ts': VERSION_430, 'components/Selector.tsx': SELECTOR_420 });
   assert.equal(check(root).status, 0);
@@ -141,9 +149,9 @@ test('the generated manifest hashes the working tree as the current version', ()
   assert.ok(built.versions[current]['core/vanilla/fortress-card.js'], 'the framework-free files count as shipped');
   assert.ok(built.versions['4.3.0'], 'released versions come from the tags');
   assert.ok(built.classes.includes('glim-btn'));
-  assert.ok(built.deprecated.some((d: { name: string }) => d.name === 'Selector pairsOnPhone'));
-  assert.ok(built.deprecated.every((d: { note: string }) => /goes in \d+\.0\.0/.test(d.note)));
-  const find = (name: string) => new RegExp(built.deprecated.find((d: { name: string }) => d.name === name).find);
+  assert.ok(built.removed.some((d: { name: string }) => d.name === 'Selector pairsOnPhone'));
+  assert.ok(built.removed.every((d: { note: string }) => /went in GlimStone \d+\.0\.0/.test(d.note)));
+  const find = (name: string) => new RegExp(built.removed.find((d: { name: string }) => d.name === name).find);
   assert.ok(find('--carbon-surface').test('var(--carbon-surface)'));
   assert.ok(!find('--carbon-surface').test('var(--carbon-surface2)') && !find('--carbon-surface').test('var(--stone-surface)'));
   assert.ok(find('--color-carbon-textSub').test('class="hover:text-carbon-textSub"'));

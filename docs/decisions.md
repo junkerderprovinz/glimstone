@@ -818,11 +818,11 @@ A field in a FieldRow used to keep the width it was given, short, medium or wide
 
 ## The palette: the carbon- names
 
-The stone ramp first kept the `--carbon-*` names, so every app that read them took the new values without a change. A name that says Carbon on a ramp that is no longer Carbon's misleads whoever reads it, so the steps took stone names and the old ones were deprecated for 6.0.0. `--carbon-bg` became `--stone-ground`, the word the palette table uses. `--carbon-hover`, a grey step from before rule 21 made `--hover` the one hover, got no stone twin.
+The stone ramp first kept the `--carbon-*` names, so every app that read them took the new values without a change. A name that says Carbon on a ramp that is no longer Carbon's misleads whoever reads it, so the steps took stone names. The old ones were first deprecated for 6.0.0 and then removed in 5.0.0 itself, since every app on GlimStone moves up through `glimstone-migrate`, which rewrites them. `--carbon-bg` became `--stone-ground`, the word the palette table uses. `--carbon-hover`, a grey step from before rule 21 made `--hover` the one hover, got no stone twin.
 
 ## State buttons: a solid fill and its hover
 
-A state button was filled solid with its hue, and `--status-ok-hover`, `--status-fail-hover` and `--status-warn-hover` mixed that fill 15% toward the text colour for the pointer. Once a state button became a wash, nothing in GlimStone read them, and they were deprecated with the wash's own hover, `--status-*-wash-hover`, in their place.
+A state button was filled solid with its hue, and `--status-ok-hover`, `--status-fail-hover` and `--status-warn-hover` mixed that fill 15% toward the text colour for the pointer. Once a state button became a wash, nothing in GlimStone read them, and they went in 5.0.0 with the wash's own hover, `--status-*-wash-hover`, in their place.
 
 ## The tooltip and info bubble: one look for two kinds
 

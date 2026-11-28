@@ -469,7 +469,7 @@ export function SelectorPage() {
         </li>
         <li>
           <code>fit</code> shares the row evenly among page tabs without pinning them to a measured width.{" "}
-          <code>pairsOnPhone</code> has no effect and goes in 6.0.0. <code>glimstone-migrate</code> drops it.
+          <code>pairsOnPhone</code> went in 5.0.0, and <code>glimstone-migrate</code> drops it.
         </li>
       </ul>
       <H2>Colour</H2>

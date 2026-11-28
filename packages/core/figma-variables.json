@@ -472,7 +472,7 @@
    "name": "colour/stone-ground",
    "variableCollectionId": "collection:Colour",
    "resolvedType": "COLOR",
-   "description": "Ground and surfaces: the stone ramp, OKLCH lightness steps tinted toward the accent's hue. The tint is a share of the accent's chroma that stops at 0.011 on the dark ramp and 0.006 on the light one, so a saturated accent warms or cools the stone without colouring it, and a grey accent leaves it grey. The carbon- names apps read before 5.0.0 stay as aliases of these until 6.0.0, in the legacy block."
+   "description": "Ground and surfaces: the stone ramp, OKLCH lightness steps tinted toward the accent's hue. The tint is a share of the accent's chroma that stops at 0.011 on the dark ramp and 0.006 on the light one, so a saturated accent warms or cools the stone without colouring it, and a grey accent leaves it grey."
   },
   {
    "action": "CREATE",
@@ -501,14 +501,6 @@
    "name": "colour/stone-surface3",
    "variableCollectionId": "collection:Colour",
    "resolvedType": "COLOR"
-  },
-  {
-   "action": "CREATE",
-   "id": "variable:colour.carbon-hover",
-   "name": "colour/carbon-hover",
-   "variableCollectionId": "collection:Colour",
-   "resolvedType": "COLOR",
-   "description": "Deprecated, and gone in 6.0.0. Every control hovers to the one --hover (rule 21), so nothing here reads this step. It keeps its value for an app's own rules, and npx glimstone-migrate reports each use rather than rewriting it, since --hover is another colour."
   },
   {
    "action": "CREATE",
@@ -1548,36 +1540,6 @@
     "r": 0.2235294117647059,
     "g": 0.21176470588235294,
     "b": 0.18823529411764706,
-    "a": 1
-   }
-  },
-  {
-   "variableId": "variable:colour.carbon-hover",
-   "modeId": "mode:Colour:Light",
-   "value": {
-    "r": 0.9137254901960784,
-    "g": 0.9098039215686274,
-    "b": 0.8941176470588236,
-    "a": 1
-   }
-  },
-  {
-   "variableId": "variable:colour.carbon-hover",
-   "modeId": "mode:Colour:Dark",
-   "value": {
-    "r": 0.18823529411764706,
-    "g": 0.1803921568627451,
-    "b": 0.1568627450980392,
-    "a": 1
-   }
-  },
-  {
-   "variableId": "variable:colour.carbon-hover",
-   "modeId": "mode:Colour:OLED",
-   "value": {
-    "r": 0.18823529411764706,
-    "g": 0.1803921568627451,
-    "b": 0.1568627450980392,
     "a": 1
    }
   },

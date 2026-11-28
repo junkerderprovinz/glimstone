@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Rewrites an app's sources for GlimStone's breaking changes, one transform
-// per deprecated name, so an app can move before the major release that
-// removes it, and kept after the removal for an app that moves late. What a program cannot rewrite, such as a value computed at run
-// time or a component with a different API, is reported with file and line.
+// per deprecated or removed name, so an app can move before the major release
+// that removes it, and kept after the removal for an app that moves late. What
+// a program cannot rewrite, such as a value computed at run time or a component
+// with a different API, is reported with file and line.
 //
 // It writes in place; with --check it writes nothing and fails while there is
 // something to do.
@@ -137,6 +138,12 @@ function dartDropArgument(name) {
   return (text) => text.replace(argument, '');
 }
 
+/** A property set to a plain string, the whole line and the comma after it. */
+function dropWord(name) {
+  const line = new RegExp(String.raw`\n?[ \t]*\b${name}\s*:\s*(?:"[^"\n]*"|'[^'\n]*'|\x60[^\x60\n]*\x60)\s*,?(?=[ \t]*(?:\n|\}))`, 'g');
+  return (text) => text.replace(line, '');
+}
+
 function firstMatch(pattern, note) {
   return (text) => [...text.matchAll(pattern)].slice(0, 1).map((m) => ({ index: m.index, note }));
 }
@@ -188,8 +195,8 @@ const stoneNames = STONE.flatMap(([carbon, stone]) => [
   { name: `GlimTheme ${dartName('carbon', carbon)}`, files: DART, rewrite: replacing(new RegExp(String.raw`\b${dartName('carbon', carbon)}\b`, 'g'), dartName('stone', stone)) },
 ]);
 
-// --hover is a step of its own, not the grey hover under another name, so each
-// control is moved and looked at by hand.
+// --hover is a step of its own, not the grey hover under another name, so a
+// rewritten control is worth a look.
 const GREY_HOVER = 'It is another colour, so look at the control after the move.';
 
 // A state button is a wash under its hue's text. The solid hover swapped for
@@ -203,7 +210,7 @@ const statusHovers = ['ok', 'fail', 'warn'].flatMap((tone) => {
       files: STYLES,
       report: everyMatch(
         new RegExp(String.raw`(?<![\w-])--status-${tone}-hover(?![\w-])`, 'g'),
-        `--status-${tone}-hover goes in 6.0.0: move the button to --status-${tone}-wash under --status-${tone}-text, hovering to --status-${tone}-wash-hover, ${why}`,
+        `--status-${tone}-hover went in 5.0.0: move the button to --status-${tone}-wash under --status-${tone}-text, hovering to --status-${tone}-wash-hover, ${why}`,
       ),
     },
     {
@@ -211,7 +218,7 @@ const statusHovers = ['ok', 'fail', 'warn'].flatMap((tone) => {
       files: STYLES,
       report: everyMatch(
         new RegExp(String.raw`${UTILITY}-status${Tone}Hover\b`, 'g'),
-        `status${Tone}Hover goes in 6.0.0: move the button to bg-status${Tone}Wash text-status${Tone} hover:bg-status${Tone}WashHover, ${why}`,
+        `status${Tone}Hover went in 5.0.0: move the button to bg-status${Tone}Wash text-status${Tone} hover:bg-status${Tone}WashHover, ${why}`,
       ),
     },
     {
@@ -219,7 +226,7 @@ const statusHovers = ['ok', 'fail', 'warn'].flatMap((tone) => {
       files: DART,
       report: everyMatch(
         new RegExp(String.raw`(?<![\w-])status${Tone}Hover\b`, 'g'),
-        `status${Tone}Hover goes in 6.0.0: move the button to status${Tone}Wash under status${Tone}Text, hovering to status${Tone}WashHover, ${why}`,
+        `status${Tone}Hover went in 5.0.0: move the button to status${Tone}Wash under status${Tone}Text, hovering to status${Tone}WashHover, ${why}`,
       ),
     },
   ];
@@ -248,23 +255,13 @@ export const TRANSFORMS = [
   },
   { name: 'GlimTheme focusRing argument', files: DART, rewrite: dartDropArgument('focusRing') },
   ...stoneNames,
-  {
-    name: '--carbon-hover',
-    files: STYLES,
-    report: everyMatch(/(?<![\w-])--carbon-hover(?![\w-])/g, `--carbon-hover goes in 6.0.0: move the hover to --hover, the one hover of rule 21. ${GREY_HOVER}`),
-  },
-  {
-    name: '--color-carbon-hover',
-    files: STYLES,
-    report: everyMatch(
-      new RegExp(String.raw`${UTILITY}-carbon-hover(?![\w-])`, 'g'),
-      `--color-carbon-hover and its utilities, such as hover:bg-carbon-hover, go in 6.0.0: use hover:bg-hover, the one hover of rule 21. ${GREY_HOVER}`,
-    ),
-  },
+  { name: '--carbon-hover', files: STYLES, rewrite: replacing(/(?<![\w-])--carbon-hover(?![\w-])/g, '--hover') },
+  { name: '--color-carbon-hover', files: STYLES, rewrite: replacing(new RegExp(String.raw`${UTILITY}-carbon-hover(?![\w-])`, 'g'), '$1-hover') },
   {
     name: 'GlimTheme carbonHover',
     files: DART,
-    report: everyMatch(/\bcarbonHover\b/g, `carbonHover goes in 6.0.0: use hover on GlimDerived, the one hover of rule 21. ${GREY_HOVER}`),
+    rewrite: replacing(/\.carbonHover\b/g, '.hover'),
+    report: everyMatch(/\bcarbonHover\b/g, `carbonHover went in 5.0.0: use hover on GlimDerived, the one hover of rule 21, and drop it as an argument. ${GREY_HOVER}`),
   },
   ...statusHovers,
   { name: 'Selector pairsOnPhone', rewrite: dropPairsOnPhone },
@@ -274,8 +271,26 @@ export const TRANSFORMS = [
     files: STYLES,
     report: everyMatch(
       /\bglim-avatar--hued\b/g,
-      'glim-avatar--hued goes in 6.0.0: use glim-avatar--toned with --avatar-tone set to one of var(--chart-1) to var(--chart-8), as avatarView() writes it. The accent stays for activity.',
+      'glim-avatar--hued went in 5.0.0: use glim-avatar--toned with --avatar-tone set to one of var(--chart-1) to var(--chart-8), as avatarView() writes it. The accent stays for activity.',
     ),
+  },
+  {
+    name: 'SignInTileText noneHint',
+    rewrite: dropWord('noneHint'),
+    report: everyMatch(/\bnoneHint\s*:/g, 'noneHint went in 5.0.0: drop it, an empty state is its glyph and its title alone.'),
+  },
+  ...['needsPassword', 'notLocal'].map((notice) => ({
+    name: `SignInTileText ${notice}.reason`,
+    report: everyMatch(new RegExp(String.raw`\b${notice}\s*:\s*\{(?:[^{}]|\{[^{}]*\})*?\breason\s*:`, 'g'), `${notice}.reason went in 5.0.0: drop it, the card shows the notice's title alone.`),
+  })),
+  {
+    name: 'SignInTileText twoFactor.off',
+    report: everyMatch(/\btwoFactor\s*:\s*\{(?:[^{}]|\{[^{}]*\})*?\boff\s*:/g, 'twoFactor.off went in 5.0.0: drop it, the empty state says that two-factor is off.'),
+  },
+  {
+    name: 'SignInText tooShort',
+    rewrite: dropWord('tooShort'),
+    report: everyMatch(/\btooShort\s*:/g, 'tooShort went in 5.0.0: drop it, a password of any length is taken and shortHint says when it is short.'),
   },
 ];
 

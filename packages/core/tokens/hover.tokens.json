@@ -16,32 +16,6 @@
           "tailwindNote": "The accent-filled button's hover step (rule 21)."
         }
       }
-    },
-    "status-ok-hover": {
-      "$description": "Deprecated with the fail and warn steps, and gone in 6.0.0. A state button is a wash under its hue's text that hovers to --status-*-wash-hover, so nothing here reads the solid hovers. npx glimstone-migrate reports each use with the wash pair to move the button to.",
-      "$value": "color-mix(in srgb, {colour.status-ok-solid} 85%, {colour.stone-text})",
-      "$extensions": {
-        "org.glimstone": {
-          "tailwind": "color-statusOkHover",
-          "tailwindNote": "Deprecated with the fail and warn steps, and gone in 6.0.0: a state button is a wash and hovers to bg-statusOkWashHover."
-        }
-      }
-    },
-    "status-fail-hover": {
-      "$value": "color-mix(in srgb, {colour.status-fail-solid} 85%, {colour.stone-text})",
-      "$extensions": {
-        "org.glimstone": {
-          "tailwind": "color-statusFailHover"
-        }
-      }
-    },
-    "status-warn-hover": {
-      "$value": "color-mix(in srgb, {colour.status-warn-solid} 85%, {colour.stone-text})",
-      "$extensions": {
-        "org.glimstone": {
-          "tailwind": "color-statusWarnHover"
-        }
-      }
     }
   }
 }

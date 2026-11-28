@@ -33,7 +33,7 @@
     },
     "stone-ground": {
       "$value": "oklch(from {colour.accent} 0.975 min(calc(c * 0.03), 0.005) h)",
-      "$description": "Ground and surfaces: the stone ramp, OKLCH lightness steps tinted toward the accent's hue. The tint is a share of the accent's chroma that stops at 0.011 on the dark ramp and 0.006 on the light one, so a saturated accent warms or cools the stone without colouring it, and a grey accent leaves it grey. The carbon- names apps read before 5.0.0 stay as aliases of these until 6.0.0, in the legacy block.",
+      "$description": "Ground and surfaces: the stone ramp, OKLCH lightness steps tinted toward the accent's hue. The tint is a share of the accent's chroma that stops at 0.011 on the dark ramp and 0.006 on the light one, so a saturated accent warms or cools the stone without colouring it, and a grey accent leaves it grey.",
       "$extensions": {
         "org.glimstone": {
           "dark": "oklch(from {colour.accent} 0.175 min(calc(c * 0.07), 0.011) h)",
@@ -99,26 +99,6 @@
             }
           },
           "tailwind": "color-stone-surface3"
-        }
-      }
-    },
-    "carbon-hover": {
-      "$description": "Deprecated, and gone in 6.0.0. Every control hovers to the one --hover (rule 21), so nothing here reads this step. It keeps its value for an app's own rules, and npx glimstone-migrate reports each use rather than rewriting it, since --hover is another colour.",
-      "$value": "oklch(from {colour.accent} 0.93 min(calc(c * 0.03), 0.005) h)",
-      "$extensions": {
-        "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.3 min(calc(c * 0.07), 0.011) h)",
-          "modes": {
-            "oled": {
-              "dark": "oklch(from {colour.accent} 0.3 min(calc(c * 0.07), 0.011) h)"
-            }
-          },
-          "tailwind": "color-carbon-hover",
-          "tailwindNote": "Deprecated, and gone in 6.0.0: hover:bg-hover is the one hover (rule 21).",
-          "dart": {
-            "deprecated": "Use hover on GlimDerived, the one hover (rule 21). carbonHover goes in 6.0.0.",
-            "otherwise": "hover"
-          }
         }
       }
     },

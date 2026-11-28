@@ -6,7 +6,7 @@ export function Panel({ busy }: { busy: boolean }) {
       <span className="[--ring:var(--stone-text)] md:hover:!bg-stone-hoverRaised">Ring</span>
       <i style={{ color: "var(--stone-text-muted)" }} />
       <button className="bg-statusFailSolid hover:bg-statusFailHover">Delete</button>
-      <div className="hover:bg-carbon-hover">Row</div>
+      <div className="hover:bg-hover">Row</div>
     </div>
   );
 }
