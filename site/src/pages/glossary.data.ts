@@ -1195,8 +1195,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ["UnavailableNotice", ".glim-notice"],
         components: ["UnavailableNotice"],
         text: {
-          en: "Says what cannot be done right now, why, and what one can do about it from here. Never with the button that has just refused.",
-          de: "Sagt, was gerade nicht geht, warum, und was man von hier aus tun kann. Nie mit dem Knopf, der gerade abgelehnt hat.",
+          en: "Says what cannot be done right now, why, and what one can do about it from here. Never with the button that has just refused. A card with nothing to show takes the empty state instead.",
+          de: "Sagt, was gerade nicht geht, warum, und was man von hier aus tun kann. Nie mit dem Knopf, der gerade abgelehnt hat. Eine Karte, die nichts zu zeigen hat, nimmt stattdessen den Leerzustand.",
         },
       },
       {

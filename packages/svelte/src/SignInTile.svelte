@@ -50,6 +50,7 @@
     signInServiceStatus,
     signInTileCards,
     signInWhen,
+    signInCardGlyphKey,
     signInCardNotice,
     signInPasswordAsks,
     signInPasswordElsewhere,
@@ -123,7 +124,7 @@
   const eye = $derived({ show: text.show, hide: text.hide, confirm: text.confirmPassword, mismatch: text.mismatch });
   const err = (field: SignInTileField) => (s.invalid?.field === field ? s.invalid.message : undefined);
   const shown = $derived(signInTileCards(s, cards));
-  const notice = (card: "askPassword" | "twoFactor" | "passkeys" | "tokens" | "services" | "sessions" | "accounts") => signInCardNotice(text, s, card);
+  const notice = (card: Exclude<SignInTileCard, "password">) => signInCardNotice(text, s, card);
   const elsewhere = $derived(signInPasswordElsewhere(text, s));
   const had = $derived(!!s.me?.password);
   const asks = $derived(signInPasswordAsks(s, cards) && !s.editing);
@@ -139,8 +140,10 @@
   }
 </script>
 
-{#snippet cardNotice(n: { title: string; reason: string })}
-  <UnavailableNotice title={n.title} reason={n.reason} />
+<!-- A card that waits for a password draws the empty state its list would, with the card's glyph. -->
+{#snippet cardNotice(card: Exclude<SignInTileCard, "password">)}
+  {@const n = notice(card)!}
+  <EmptyState nested glyph={glyph(keys[signInCardGlyphKey(card)])} title={n.title} hint={n.reason} />
 {/snippet}
 
 {#snippet askPasswordRow()}
@@ -220,7 +223,7 @@
       {@const t = text.askPassword}
       <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="askPassword">
         {#if notice("askPassword")}
-          {@render cardNotice(notice("askPassword")!)}
+          {@render cardNotice("askPassword")}
         {:else}
           {@render askPasswordRow()}
         {/if}
@@ -230,7 +233,7 @@
       {@const on = !!s.me?.twoFactor}
       <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="twoFactor">
         {#if notice("twoFactor")}
-          {@render cardNotice(notice("twoFactor")!)}
+          {@render cardNotice("twoFactor")}
         {:else}
           <div class="glim-signin-tile-body">
             {#if on}
@@ -257,7 +260,7 @@
       {@const here = s.passkeysHere}
       <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="passkeys">
         {#if notice("passkeys")}
-          {@render cardNotice(notice("passkeys")!)}
+          {@render cardNotice("passkeys")}
         {:else}
           <div class="glim-signin-tile-body">
             {#if !here}<UnavailableNotice title={t.unavailableTitle} reason={t.unavailable} />{/if}
@@ -293,7 +296,7 @@
       {@const t = text.sessions}
       <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="sessions">
         {#if notice("sessions")}
-          {@render cardNotice(notice("sessions")!)}
+          {@render cardNotice("sessions")}
         {:else}
           <div class="glim-signin-tile-body">
             <div class="glim-signin-tile-rows">
@@ -328,7 +331,7 @@
       {@const t = text.tokens}
       <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="tokens">
         {#if notice("tokens")}
-          {@render cardNotice(notice("tokens")!)}
+          {@render cardNotice("tokens")}
         {:else}
           <div class="glim-signin-tile-body">
             {#if s.tokens.length > 0}
@@ -360,7 +363,7 @@
       {@const t = text.services}
       <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="services">
         {#if notice("services")}
-          {@render cardNotice(notice("services")!)}
+          {@render cardNotice("services")}
         {:else}
           <div class="glim-signin-tile-body">
             {#if (s.services?.length ?? 0) > 0}
@@ -407,7 +410,7 @@
       {@const t = text.accounts}
       <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="accounts">
         {#if notice("accounts")}
-          {@render cardNotice(notice("accounts")!)}
+          {@render cardNotice("accounts")}
         {:else}
           <div class="glim-signin-tile-rows">
             {#each s.accounts ?? [] as a (a.id)}

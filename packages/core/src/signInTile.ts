@@ -977,11 +977,19 @@ function serviceOfMe(s: SignInTileState): string {
 export function signInCardNotice(
   text: SignInTileText,
   s: SignInTileState,
-  card: "askPassword" | "twoFactor" | "passkeys" | "tokens" | "services" | "sessions" | "accounts",
+  card: Exclude<SignInTileCard, "password">,
 ): { title: string; reason: string } | null {
   if (s.me?.via === "open") return card === "tokens" || card === "services" ? null : text.needsPassword;
   if (!s.me?.password && (card === "twoFactor" || card === "passkeys")) return { title: text.notLocal.title, reason: fill(text.notLocal.reason, { name: serviceOfMe(s) }) };
   return null;
+}
+
+/**
+ * The label key whose glyph a card's notice wears, the glyph its rows or its
+ * empty state wear, so a card waiting for a password looks like any empty list.
+ */
+export function signInCardGlyphKey(card: Exclude<SignInTileCard, "password">): keyof SignInTileLabelKeys {
+  return ({ askPassword: "setPassword", twoFactor: "setUp", passkeys: "passkey", tokens: "token", services: "service", sessions: "laptop", accounts: "account" } as const)[card];
 }
 
 /** The password card's line for an account that signs in through a sign-in service and has no password here, or `null`. */
