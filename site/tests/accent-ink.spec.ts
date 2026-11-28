@@ -80,12 +80,18 @@ interface Miss {
 // Runs in the page: every element that draws on a fill equal to the accent or
 // its hover step, with the ratio of its ink against that fill.
 function measure(): Miss[] {
+  // Each probe touches the page and costs a full layout at the next measuring
+  // read, so a page as long as the glossary resolves each value only once.
+  const probed = new Map<string, string>();
   const probe = (value: string) => {
+    const known = probed.get(value);
+    if (known !== undefined) return known;
     const el = document.createElement("span");
     el.style.backgroundColor = value;
     document.body.append(el);
     const c = getComputedStyle(el).backgroundColor;
     el.remove();
+    probed.set(value, c);
     return c;
   };
   const parse = (c: string) => {
