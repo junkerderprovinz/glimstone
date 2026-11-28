@@ -148,7 +148,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
               <Toggle :model-value="!!s.settings?.askPassword" data-signin-tile="ask-password" @update:model-value="flow.setAskPassword($event)" />
             </FieldRow>
           </FieldRowGroup>
-          <EmptyState v-else-if="!s.editing" nested :glyph="glyph(keys.setPassword)" :title="text.password.none" :hint="text.password.noneHint" />
+          <EmptyState v-else-if="!s.editing" nested :glyph="glyph(keys.setPassword)" :title="text.password.none" />
           <FieldRowGroup v-if="s.editing">
             <FieldRow v-if="had" :label="text.password.current">
               <PasswordField autocomplete="current-password" :model-value="s.draft.current" :text="eye" :error="err('current')" @update:model-value="flow.set('current', $event)" />
@@ -187,20 +187,20 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
       </Card>
 
       <Card v-else-if="c === 'askPassword'" :title="text.askPassword.title" :hint="text.askPassword.hint" :hue-index="hueStart + i" data-signin-card="askPassword">
-        <EmptyState v-if="notice('askPassword')" nested :glyph="glyph(keys[signInCardGlyphKey('askPassword')])" :title="notice('askPassword')!.title" :hint="notice('askPassword')!.reason" />
+        <EmptyState v-if="notice('askPassword')" nested :glyph="glyph(keys[signInCardGlyphKey('askPassword')])" :title="notice('askPassword')!.title" />
         <FieldRow v-else :label="text.askPassword.label" :hint="text.askPassword.when">
           <Toggle :model-value="!!s.settings?.askPassword" data-signin-tile="ask-password" @update:model-value="flow.setAskPassword($event)" />
         </FieldRow>
       </Card>
 
       <Card v-else-if="c === 'twoFactor'" :title="text.twoFactor.title" :hint="text.twoFactor.hint" :hue-index="hueStart + i" data-signin-card="twoFactor">
-        <EmptyState v-if="notice('twoFactor')" nested :glyph="glyph(keys[signInCardGlyphKey('twoFactor')])" :title="notice('twoFactor')!.title" :hint="notice('twoFactor')!.reason" />
+        <EmptyState v-if="notice('twoFactor')" nested :glyph="glyph(keys[signInCardGlyphKey('twoFactor')])" :title="notice('twoFactor')!.title" />
         <div v-else class="glim-signin-tile-body">
           <FieldRowGroup v-if="s.me?.twoFactor">
             <FieldRow :label="text.twoFactor.state" :value="text.twoFactor.on" tone="ok" />
             <FieldRow :label="text.twoFactor.codesLeft" :value="plural(lang, text.twoFactor.codesLeftValue, s.me?.recoveryLeft ?? 0)" />
           </FieldRowGroup>
-          <EmptyState v-else nested :glyph="glyph(keys.setUp)" :title="text.twoFactor.none" :hint="text.twoFactor.noneHint" />
+          <EmptyState v-else nested :glyph="glyph(keys.setUp)" :title="text.twoFactor.none" />
           <div class="glim-signin-tile-foot">
             <template v-if="s.me?.twoFactor">
               <Button :label="text.twoFactor.newCodes" :label-key="keys.newCodes" :busy="s.busy === 'two-factor-codes'" data-signin-tile="two-factor-codes" @click="flow.newCodes()" />
@@ -212,7 +212,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
       </Card>
 
       <Card v-else-if="c === 'passkeys'" :title="text.passkeys.title" :hint="text.passkeys.hint" :hue-index="hueStart + i" data-signin-card="passkeys">
-        <EmptyState v-if="notice('passkeys')" nested :glyph="glyph(keys[signInCardGlyphKey('passkeys')])" :title="notice('passkeys')!.title" :hint="notice('passkeys')!.reason" />
+        <EmptyState v-if="notice('passkeys')" nested :glyph="glyph(keys[signInCardGlyphKey('passkeys')])" :title="notice('passkeys')!.title" />
         <div v-else class="glim-signin-tile-body">
           <UnavailableNotice v-if="!s.passkeysHere" :title="text.passkeys.unavailableTitle">{{ text.passkeys.unavailable }}</UnavailableNotice>
           <div v-if="s.passkeys.length > 0" class="glim-signin-tile-rows">
@@ -230,7 +230,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
               <p class="glim-connection-status">{{ passkeyFacts(text, p, when).more }}</p>
             </ConnectionRow>
           </div>
-          <EmptyState v-else-if="s.passkeysHere" nested :glyph="glyph(keys.passkey)" :title="text.passkeys.none" :hint="text.passkeys.noneHint" />
+          <EmptyState v-else-if="s.passkeysHere" nested :glyph="glyph(keys.passkey)" :title="text.passkeys.none" />
           <div v-if="s.passkeysHere" class="glim-signin-tile-foot">
             <Button :label="text.passkeys.add" :label-key="keys.add" data-signin-tile="passkey-ask-add" @click="flow.askAddPasskey()" />
           </div>
@@ -238,7 +238,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
       </Card>
 
       <Card v-else-if="c === 'sessions'" :title="text.sessions.title" :hint="text.sessions.hint" :hue-index="hueStart + i" data-signin-card="sessions">
-        <EmptyState v-if="notice('sessions')" nested :glyph="glyph(keys[signInCardGlyphKey('sessions')])" :title="notice('sessions')!.title" :hint="notice('sessions')!.reason" />
+        <EmptyState v-if="notice('sessions')" nested :glyph="glyph(keys[signInCardGlyphKey('sessions')])" :title="notice('sessions')!.title" />
         <div v-else class="glim-signin-tile-body">
           <div class="glim-signin-tile-rows">
             <ConnectionRow
@@ -268,7 +268,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
       </Card>
 
       <Card v-else-if="c === 'tokens'" :title="text.tokens.title" :hint="text.tokens.hint" :hue-index="hueStart + i" data-signin-card="tokens">
-        <EmptyState v-if="notice('tokens')" nested :glyph="glyph(keys[signInCardGlyphKey('tokens')])" :title="notice('tokens')!.title" :hint="notice('tokens')!.reason" />
+        <EmptyState v-if="notice('tokens')" nested :glyph="glyph(keys[signInCardGlyphKey('tokens')])" :title="notice('tokens')!.title" />
         <div v-else class="glim-signin-tile-body">
           <div v-if="s.tokens.length > 0" class="glim-signin-tile-rows">
             <ConnectionRow
@@ -285,7 +285,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
               </template>
             </ConnectionRow>
           </div>
-          <EmptyState v-else nested :glyph="glyph(keys.token)" :title="text.tokens.none" :hint="text.tokens.noneHint" />
+          <EmptyState v-else nested :glyph="glyph(keys.token)" :title="text.tokens.none" />
           <div class="glim-signin-tile-foot">
             <Button :label="text.tokens.create" :label-key="keys.createToken" data-signin-tile="token-ask" @click="flow.askToken()" />
           </div>
@@ -293,7 +293,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
       </Card>
 
       <Card v-else-if="c === 'services'" :title="text.services.title" :hint="text.services.hint" :hue-index="hueStart + i" data-signin-card="services">
-        <EmptyState v-if="notice('services')" nested :glyph="glyph(keys[signInCardGlyphKey('services')])" :title="notice('services')!.title" :hint="notice('services')!.reason" />
+        <EmptyState v-if="notice('services')" nested :glyph="glyph(keys[signInCardGlyphKey('services')])" :title="notice('services')!.title" />
         <div v-else class="glim-signin-tile-body">
           <div v-if="(s.services?.length ?? 0) > 0" class="glim-signin-tile-rows">
             <ConnectionRow
@@ -333,7 +333,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
       </Card>
 
       <Card v-else :title="text.accounts.title" :hint="text.accounts.hint" :hue-index="hueStart + i" data-signin-card="accounts">
-        <EmptyState v-if="notice('accounts')" nested :glyph="glyph(keys[signInCardGlyphKey('accounts')])" :title="notice('accounts')!.title" :hint="notice('accounts')!.reason" />
+        <EmptyState v-if="notice('accounts')" nested :glyph="glyph(keys[signInCardGlyphKey('accounts')])" :title="notice('accounts')!.title" />
         <div v-else class="glim-signin-tile-rows">
           <ConnectionRow
             v-for="a in s.accounts ?? []"

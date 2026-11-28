@@ -61,10 +61,18 @@ export interface SignInTileText {
   mismatch: string;
   /** Said when the kit refuses without a code the app has words for. */
   failed: string;
-  /** In place of a card's controls while the account has no password of its own. */
-  needsPassword: { title: string; reason: string };
-  /** In place of two-factor's and the passkeys' controls for an account that signs in through a sign-in service, `{name}`. */
-  notLocal: { title: string; reason: string };
+  /** In place of a card's controls while the account has no password of its own, as the card's empty state. */
+  needsPassword: {
+    title: string;
+    /** @deprecated since 5.0.0, goes in 6.0.0: the card shows its title alone as an empty state (rule 55). */
+    reason?: string;
+  };
+  /** In place of two-factor's and the passkeys' controls for an account that signs in through a sign-in service, as the card's empty state. */
+  notLocal: {
+    title: string;
+    /** @deprecated since 5.0.0, goes in 6.0.0: the card shows its title alone as an empty state (rule 55). */
+    reason?: string;
+  };
   password: {
     title: string;
     /** The (i): how long a password has to be, and that a change ends the other sessions. */
@@ -75,9 +83,10 @@ export interface SignInTileText {
     viaService: string;
     state: string;
     set: string;
-    /** The empty state's line while the app has no password yet, and its quiet line. */
+    /** The empty state's line while the app has no password yet. */
     none: string;
-    noneHint: string;
+    /** @deprecated since 5.0.0, goes in 6.0.0: an empty state is its glyph and its title alone (rule 55), so the tile draws no quiet line. */
+    noneHint?: string;
     change: string;
     add: string;
     current: string;
@@ -115,9 +124,10 @@ export interface SignInTileText {
     on: string;
     /** @deprecated The empty state, `none` and `noneHint`, says that two-factor is off. */
     off?: string;
-    /** The empty state's line while two-factor is off, and its quiet line. */
+    /** The empty state's line while two-factor is off. */
     none: string;
-    noneHint: string;
+    /** @deprecated since 5.0.0, goes in 6.0.0: an empty state is its glyph and its title alone (rule 55), so the tile draws no quiet line. */
+    noneHint?: string;
     setUp: string;
     codesLeft: string;
     codesLeftValue: Plural;
@@ -147,7 +157,8 @@ export interface SignInTileText {
     hint: string;
     add: string;
     none: string;
-    noneHint: string;
+    /** @deprecated since 5.0.0, goes in 6.0.0: an empty state is its glyph and its title alone (rule 55), so the tile draws no quiet line. */
+    noneHint?: string;
     created: string;
     used: string;
     never: string;
@@ -188,7 +199,8 @@ export interface SignInTileText {
     hint: string;
     create: string;
     none: string;
-    noneHint: string;
+    /** @deprecated since 5.0.0, goes in 6.0.0: an empty state is its glyph and its title alone (rule 55), so the tile draws no quiet line. */
+    noneHint?: string;
     /** The words for each scope the app hands its tokens. */
     scopes: Record<string, string>;
     created: string;
@@ -350,14 +362,8 @@ export const signInTileTextEn: SignInTileText = {
   confirmPassword: "Confirm password",
   mismatch: "The passwords do not match",
   failed: "That didn’t work. Please try again.",
-  needsPassword: {
-    title: "Ready once there’s a password",
-    reason: "The app is open to everyone right now, so this has nothing to guard yet. Set a password above whenever you like, and this is ready.",
-  },
-  notLocal: {
-    title: "This comes from your sign-in service",
-    reason: "You sign in through {name}. Set up two-factor and passkeys there.",
-  },
+  needsPassword: { title: "Ready once there’s a password" },
+  notLocal: { title: "This comes from your sign-in service" },
   password: {
     title: "Password",
     hint: "A password of {min} characters or more is hard to guess, though a shorter one works too. Changing it ends every other session.",
@@ -366,7 +372,6 @@ export const signInTileTextEn: SignInTileText = {
     state: "Password",
     set: "Set",
     none: "No password yet",
-    noneHint: "Set one, and only people who know it get in.",
     change: "Change",
     add: "Set a password",
     current: "Current password",
@@ -402,7 +407,6 @@ export const signInTileTextEn: SignInTileText = {
     state: "Two-factor",
     on: "On",
     none: "Not set up yet",
-    noneHint: "Set it up, and a stolen password alone won’t get anyone in.",
     setUp: "Set up",
     codesLeft: "Recovery codes",
     codesLeftValue: { one: "{count} left", other: "{count} left" },
@@ -431,7 +435,6 @@ export const signInTileTextEn: SignInTileText = {
     hint: "A passkey signs you in with your fingerprint, your face or your device’s PIN. Your password still works.",
     add: "Add a passkey",
     none: "No passkeys yet",
-    noneHint: "Add one and you sign in here without typing.",
     created: "Added {when}",
     used: "Last used {when}",
     never: "Never used",
@@ -470,7 +473,6 @@ export const signInTileTextEn: SignInTileText = {
     hint: "Scripts and other programs use an API token to talk to the app without your password.",
     create: "Create a token",
     none: "No API tokens yet",
-    noneHint: "You need one to drive the app from a script.",
     scopes: { read: "Read only", all: "Everything" },
     created: "created {when}",
     used: "last used {when}",
@@ -978,9 +980,12 @@ export function signInCardNotice(
   text: SignInTileText,
   s: SignInTileState,
   card: Exclude<SignInTileCard, "password">,
-): { title: string; reason: string } | null {
+): { title: string; reason?: string } | null {
   if (s.me?.via === "open") return card === "tokens" || card === "services" ? null : text.needsPassword;
-  if (!s.me?.password && (card === "twoFactor" || card === "passkeys")) return { title: text.notLocal.title, reason: fill(text.notLocal.reason, { name: serviceOfMe(s) }) };
+  if (!s.me?.password && (card === "twoFactor" || card === "passkeys")) {
+    const reason = text.notLocal.reason;
+    return reason ? { title: text.notLocal.title, reason: fill(reason, { name: serviceOfMe(s) }) } : { title: text.notLocal.title };
+  }
   return null;
 }
 

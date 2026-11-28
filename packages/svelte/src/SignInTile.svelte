@@ -143,7 +143,7 @@
 <!-- A card that waits for a password draws the empty state its list would, with the card's glyph. -->
 {#snippet cardNotice(card: Exclude<SignInTileCard, "password">)}
   {@const n = notice(card)!}
-  <EmptyState nested glyph={glyph(keys[signInCardGlyphKey(card)])} title={n.title} hint={n.reason} />
+  <EmptyState nested glyph={glyph(keys[signInCardGlyphKey(card)])} title={n.title} />
 {/snippet}
 
 {#snippet askPasswordRow()}
@@ -171,7 +171,7 @@
                 {#if asks}{@render askPasswordRow()}{/if}
               </FieldRowGroup>
             {:else if !s.editing}
-              <EmptyState nested glyph={glyph(keys.setPassword)} title={t.none} hint={t.noneHint} />
+              <EmptyState nested glyph={glyph(keys.setPassword)} title={t.none} />
             {/if}
             {#if s.editing}
               <FieldRowGroup>
@@ -242,7 +242,7 @@
                 <FieldRow label={t.codesLeft} value={plural(lang, t.codesLeftValue, s.me?.recoveryLeft ?? 0)} />
               </FieldRowGroup>
             {:else}
-              <EmptyState nested glyph={glyph(keys.setUp)} title={t.none} hint={t.noneHint} />
+              <EmptyState nested glyph={glyph(keys.setUp)} title={t.none} />
             {/if}
             <div class="glim-signin-tile-foot">
               {#if on}
@@ -282,7 +282,7 @@
                 {/each}
               </div>
             {:else if here}
-              <EmptyState nested glyph={glyph(keys.passkey)} title={t.none} hint={t.noneHint} />
+              <EmptyState nested glyph={glyph(keys.passkey)} title={t.none} />
             {/if}
             {#if here}
               <div class="glim-signin-tile-foot">
@@ -351,7 +351,7 @@
                 {/each}
               </div>
             {:else}
-              <EmptyState nested glyph={glyph(keys.token)} title={t.none} hint={t.noneHint} />
+              <EmptyState nested glyph={glyph(keys.token)} title={t.none} />
             {/if}
             <div class="glim-signin-tile-foot">
               <Button label={t.create} labelKey={keys.createToken} data-signin-tile="token-ask" onClick={flow.askToken} />

@@ -2540,6 +2540,14 @@ test.describe("EmptyState", () => {
     const ground = await add.evaluate((b) => getComputedStyle(b).backgroundColor);
     expect(ground).not.toBe("rgba(0, 0, 0, 0)");
   });
+
+  test("[empty-nested] inside a card every empty state is as low and as tall as the next", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const open_ = stage(page, "SignInTileOpen");
+    const heights = await open_.locator("[data-signin-card] .glim-empty").evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().height)));
+    expect(heights.length).toBeGreaterThan(2);
+    expect(new Set(heights)).toEqual(new Set([80]));
+  });
 });
 
 test.describe("SubCard", () => {
@@ -5688,7 +5696,8 @@ test.describe("SignInTile", () => {
     await open(page, "/components/sign-in-tile");
     const card = cardOf(page, "twoFactor");
     await expect(card.locator(".glim-empty-title")).toHaveText("Not set up yet");
-    await expect(card.locator(".glim-empty-hint")).toHaveText("Set it up, and a stolen password alone won’t get anyone in.");
+    await expect(card.locator(".glim-empty-hint")).toHaveCount(0);
+    expect(Math.round((await card.locator(".glim-empty").boundingBox())!.height)).toBe(80);
     await expect(card.locator('[data-glim="FieldRow"]')).toHaveCount(0);
     await expect(card.getByRole("button", { name: "Set up" })).toBeVisible();
   });
@@ -5719,7 +5728,8 @@ test.describe("SignInTile", () => {
     await expect(cardOf(page, "password", name)).toContainText("You sign in through Pocket ID, so this account has no password here.");
     await expect(cardOf(page, "password", name).locator(".glim-btn")).toHaveCount(0);
     for (const card of ["twoFactor", "passkeys"]) {
-      await expect(cardOf(page, card, name).locator(".glim-empty-hint")).toHaveText("You sign in through Pocket ID. Set up two-factor and passkeys there.");
+      await expect(cardOf(page, card, name).locator(".glim-empty-title")).toHaveText("This comes from your sign-in service");
+      await expect(cardOf(page, card, name).locator(".glim-empty-hint")).toHaveCount(0);
       await expect(cardOf(page, card, name).locator(".glim-btn")).toHaveCount(0);
     }
     await expect(cardOf(page, "tokens", name).getByRole("button", { name: "Create a token" })).toBeVisible();

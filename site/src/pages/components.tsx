@@ -707,9 +707,13 @@ export function EmptyStatePage() {
           "Nothing here yet" and "nothing matches the filter" take the same shape with different words. Calling the
           first one "No results" sends people looking for a filter that was never set.
         </li>
-        <li>The hint is one line. Its button carries words, so it is filled like every other.</li>
+        <li>The hint is optional and one line, for where the way out is not plain from the title. Its button carries words, so it is filled like every other.</li>
         <li>
           Inside a card it takes <code>nested</code> and drops its own surface, since a card never holds another card.
+        </li>
+        <li>
+          Nested, it is compact and of one height, the glyph's well and the title in 5rem, so every empty card on a page
+          stands as tall as the next. A hint or an action adds only its own height (rule 55).
         </li>
       </ul>
       <H2>Behaviour</H2>
