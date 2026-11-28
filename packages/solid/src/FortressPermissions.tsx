@@ -1,9 +1,10 @@
 import { createSignal, For, Show, type JSX } from "solid-js";
 import { fill, MARKS, permissionsWith, shake, type FortressAnswer, type FortressApp, type FortressPermission, type FortressText, type ToastSeverity } from "@glimstone/core";
 import { Card } from "./Card.tsx";
+import { EmptyState } from "./EmptyState.tsx";
 import { Selector } from "./Selector.tsx";
 import { Toggle } from "./Toggle.tsx";
-import { MarkSvg } from "./glyphs.tsx";
+import { glyphFor, MarkSvg } from "./glyphs.tsx";
 
 export type { FortressPermission } from "@glimstone/core";
 
@@ -50,7 +51,7 @@ export function FortressPermissions(props: FortressPermissionsProps) {
 
   return (
     <Card data-glim="FortressPermissions" title={props.text.permissions} hint={props.text.permissionsAbout} hueIndex={props.hueIndex}>
-      <Show when={props.permissions.length > 0} fallback={<p class="glim-fortress-sub">{props.text.noPermissions}</p>}>
+      <Show when={props.permissions.length > 0} fallback={<EmptyState nested glyph={glyphFor("link")} title={props.text.noPermissions} />}>
         <Show when={narrows()}>
           <Selector
             label={props.text.permissions}

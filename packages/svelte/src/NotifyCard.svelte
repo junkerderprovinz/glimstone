@@ -133,7 +133,7 @@
           {/each}
         </div>
       {:else if s.loaded}
-        <EmptyState nested title={fill(text.empty, { app })} />
+        <EmptyState nested glyph={glyphFor(keys.notifications)} title={fill(text.empty, { app })} />
       {/if}
       <div class="glim-notify-foot">
         <Button label={text.add} labelKey={keys.add} disabled={!s.loaded} data-notify="add" onClick={flow.pick} />

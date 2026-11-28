@@ -1053,8 +1053,8 @@ const arrived = takeSignInCode();
           gives it a card of its own.
         </li>
         <li>
-          A card with nothing set up reads like an empty list: no password yet, or two-factor that is off, shows the
-          empty state over its button, as the passkeys card does, with no status row.
+          A card with nothing set up reads like an empty list: no password yet, two-factor that is off or no sign-in
+          service yet shows the empty state over its button, as the passkeys card does, with no status row.
         </li>
         <li>
           A card that waits for a password, or that belongs to the sign-in service, shows the same empty state with

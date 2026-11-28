@@ -399,6 +399,8 @@
                   />
                 {/each}
               </div>
+            {:else}
+              <EmptyState nested glyph={glyph(keys.service)} title={t.none} />
             {/if}
             <div class="glim-signin-tile-foot">
               <Button label={t.add} labelKey={keys.addService} data-signin-tile="service-pick" onClick={flow.pickService} />

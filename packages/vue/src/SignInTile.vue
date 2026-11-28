@@ -326,6 +326,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
               </template>
             </ConnectionRow>
           </div>
+          <EmptyState v-else nested :glyph="glyph(keys.service)" :title="text.services.none" />
           <div class="glim-signin-tile-foot">
             <Button :label="text.services.add" :label-key="keys.addService" data-signin-tile="service-pick" @click="flow.pickService()" />
           </div>

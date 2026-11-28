@@ -5546,6 +5546,9 @@ test.describe("SignInTile", () => {
       await expect(cardOf(page, card, name).locator(".glim-btn")).toHaveCount(0);
     }
     await expect(cardOf(page, "services", name).getByRole("button", { name: "Add a sign-in service" })).toBeVisible();
+    await expect(cardOf(page, "services", name).locator(".glim-empty-title")).toHaveText("No sign-in service yet");
+    await expect(cardOf(page, "services", name).locator(".glim-empty-glyph svg")).toHaveCount(1);
+    await expect(cardOf(page, "services", name).locator(".glim-empty-hint")).toHaveCount(0);
     await cardOf(page, "tokens", name).getByRole("button", { name: "Create a token" }).click();
     const make = dialog(page, "Create a token");
     await expect(make).toContainText("A token made now stands for you and stops working once the app closes");

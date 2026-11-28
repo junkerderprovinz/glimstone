@@ -135,7 +135,7 @@ function ask(id: string) {
             </template>
           </ListRow>
         </div>
-        <EmptyState v-else-if="s.loaded" nested :title="fill(text.empty, { app })" />
+        <EmptyState v-else-if="s.loaded" nested :glyph="glyphFor(keys.notifications) as Component" :title="fill(text.empty, { app })" />
         <div class="glim-notify-foot">
           <Button :label="text.add" :label-key="keys.add" :disabled="!s.loaded" data-notify="add" @click="flow.pick()" />
         </div>

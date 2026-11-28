@@ -177,7 +177,7 @@ export function NotifyCard(props: NotifyCardProps) {
               })}
             </div>
           ) : (
-            s.loaded && <EmptyState nested title={fill(text.empty, { app })} />
+            s.loaded && <EmptyState nested glyph={glyphFor(keys.notifications)} title={fill(text.empty, { app })} />
           )}
           <div className="glim-notify-foot">
             <Button label={text.add} labelKey={keys.add} disabled={!s.loaded} data-notify="add" onClick={flow.pick} />
