@@ -5,7 +5,7 @@ Color ground(GlimTheme g) => g.stoneGround;
 
 final tinted = GlimTheme.dark.copyWith(stoneSurface2: Colors.black, stoneTextSub: Colors.white);
 
-BoxDecoration row(GlimTheme g, bool lit) => BoxDecoration(color: lit ? g.carbonHover : g.stoneSurface);
+BoxDecoration row(GlimTheme g, bool lit) => BoxDecoration(color: lit ? g.hover : g.stoneSurface);
 
 Color danger(GlimTheme g) => g.statusFailHover;
 

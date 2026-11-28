@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { DEPRECATED, deprecatedReads, deprecationNote, warnDeprecated, warnDeprecatedClasses, warnDeprecatedStyles } from '../src/deprecated.ts';
+import { DEPRECATED, deprecatedReads, REMOVED, removalNote, warnDeprecated, warnDeprecatedClasses, warnDeprecatedStyles, type Deprecation } from '../src/deprecated.ts';
 
 function warnings(run: () => void): string[] {
   const seen: string[] = [];
@@ -15,13 +15,59 @@ function warnings(run: () => void): string[] {
   return seen;
 }
 
+// GlimStone ships no deprecated name at the moment, so the warnings are tried
+// on names set for the test and taken away after it.
+function withDeprecated(names: Record<string, Deprecation>, run: () => void): void {
+  Object.assign(DEPRECATED, names);
+  try {
+    run();
+  } finally {
+    for (const name of Object.keys(names)) delete DEPRECATED[name];
+  }
+}
+
+const OLD = {
+  '--old-surface': { since: '5.1.0', removal: '6.0.0', use: 'Use `--stone-surface`.' },
+  '--color-old-border': { since: '5.1.0', removal: '6.0.0', use: 'Use `--color-stone-border`.' },
+  '--old-hover': { since: '5.1.0', removal: '6.0.0', use: 'Use `--hover`.' },
+  'Widget oldProp': { since: '5.1.0', removal: '6.0.0', use: 'Drop it.' },
+  '--old-muted': { since: '5.1.0', removal: '6.0.0', use: 'Use `--stone-text-muted`.' },
+  '.glim-old-class': { since: '5.1.0', removal: '6.0.0', use: 'Use `glim-new-class`.' },
+};
+
 test('a deprecated name warns once per page with its replacement and the release that removes it', () => {
-  const seen = warnings(() => {
-    warnDeprecated('Selector pairsOnPhone');
-    warnDeprecated('Selector pairsOnPhone');
+  withDeprecated(OLD, () => {
+    const seen = warnings(() => {
+      warnDeprecated('Widget oldProp');
+      warnDeprecated('Widget oldProp');
+    });
+    assert.equal(seen.length, 1);
+    assert.match(seen[0]!, /Widget oldProp is deprecated since GlimStone 5\.1\.0 and goes in 6\.0\.0\. Drop it/);
   });
-  assert.equal(seen.length, 1);
-  assert.match(seen[0]!, /Selector pairsOnPhone is deprecated since GlimStone 5\.0\.0 and goes in 6\.0\.0\. Drop it/);
+});
+
+test('GlimStone 5 ships no deprecated name: the names this cycle replaced are gone, and the drift check knows them', () => {
+  assert.deepEqual(Object.keys(DEPRECATED), []);
+  for (const name of ['--carbon-surface', '--carbon-hover', '--color-carbon-text', 'GlimTheme carbonText', '--status-ok-hover', 'GlimDerived statusFailHover', 'GlimTheme statusOkBg argument', 'Selector pairsOnPhone', '.glim-avatar--hued', 'SignInTileText noneHint', 'SignInTileText needsPassword.reason', 'SignInTileText notLocal.reason', 'SignInTileText twoFactor.off', 'SignInText tooShort']) {
+    assert.equal(REMOVED[name]?.removed, '5.0.0', name);
+  }
+  assert.match(removalNote('--carbon-surface'), /^--carbon-surface went in GlimStone 5\.0\.0\. Use `--stone-surface`/);
+});
+
+test('the removed names are gone from every package', () => {
+  const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+  const css = read('core/tokens.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(css, /--carbon-|--status-(ok|fail|warn)-hover\b|\.glim-avatar--hued\b/);
+  assert.doesNotMatch(read('core/tailwind-theme.css'), /carbon|status(Ok|Fail|Warn)Hover\b/);
+  assert.doesNotMatch(read('core/figma-variables.json'), /carbon|status-(ok|fail|warn)-hover/);
+  assert.ok(!existsSync(new URL('../tokens/legacy.tokens.json', import.meta.url)));
+  for (const f of ['tokens.g.dart', 'engines.g.dart', 'theme.dart']) {
+    assert.doesNotMatch(read(`flutter/lib/src/${f}`), /\bcarbon[A-Z]|status(Ok|Fail|Warn)Hover\b|Color\? status(Ok|Fail|Warn)Bg(Soft)?\b|@Deprecated/, f);
+  }
+  const files = { react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' };
+  for (const [pkg, ext] of Object.entries(files)) assert.doesNotMatch(read(`${pkg}/src/Selector.${ext}`), /pairsOnPhone|warnDeprecated/, pkg);
+  assert.doesNotMatch(read('core/src/signInTile.ts'), /\bnoneHint\b|\breason\?:|@deprecated/);
+  assert.doesNotMatch(read('core/src/signIn.ts'), /\btooShort\b/);
 });
 
 test('GlimStone 5 ships none of the names deprecated in 4.x', () => {
@@ -47,55 +93,52 @@ test('every deprecated name goes in a major release after the one that deprecate
   }
 });
 
-test('pairsOnPhone says it has no effect and warns from the selector of every framework package', () => {
-  assert.equal(DEPRECATED['Selector pairsOnPhone']?.removal, '6.0.0');
-  assert.match(deprecationNote('Selector pairsOnPhone'), /has no effect/);
-  const files = { react: 'tsx', solid: 'tsx', vue: 'vue', svelte: 'svelte' };
-  for (const [pkg, ext] of Object.entries(files)) {
-    const source = readFileSync(new URL(`../../${pkg}/src/Selector.${ext}`, import.meta.url), 'utf8');
-    assert.match(source, /if \((?:props\.)?pairsOnPhone !== undefined\) warnDeprecated\("Selector pairsOnPhone"\)/, pkg);
-    assert.match(source, /@deprecated[^*]*no effect/, pkg);
-  }
-});
-
 const rule = (declarations: string) => ({ cssText: '', style: { cssText: declarations } });
 
 test('a stylesheet that reads an old token warns once per name with its replacement and the release that removes it', () => {
-  const sheets = [
-    { cssRules: [rule('background: var(--carbon-surface); border-color: var(--carbon-surface);')] },
-    { cssRules: [{ cssText: '', cssRules: [rule('color: var(--color-carbon-border, red);'), { cssText: '', cssRules: [rule('background-color: var(--status-ok-hover);')] }] }] },
-  ];
-  const seen = warnings(() => {
-    warnDeprecatedStyles(sheets);
-    warnDeprecatedStyles(sheets);
+  withDeprecated(OLD, () => {
+    const sheets = [
+      { cssRules: [rule('background: var(--old-surface); border-color: var(--old-surface);')] },
+      { cssRules: [{ cssText: '', cssRules: [rule('color: var(--color-old-border, red);'), { cssText: '', cssRules: [rule('background-color: var(--old-hover);')] }] }] },
+    ];
+    const seen = warnings(() => {
+      warnDeprecatedStyles(sheets);
+      warnDeprecatedStyles(sheets);
+    });
+    assert.equal(seen.length, 3);
+    assert.match(seen[0]!, /^--old-surface is deprecated since GlimStone 5\.1\.0 and goes in 6\.0\.0\. Use `--stone-surface`/);
+    assert.match(seen[1]!, /^--color-old-border is deprecated .* Use `--color-stone-border`/);
+    assert.match(seen[2]!, /^--old-hover is deprecated .* `--hover`/);
   });
-  assert.equal(seen.length, 3);
-  assert.match(seen[0]!, /^--carbon-surface is deprecated since GlimStone 5\.0\.0 and goes in 6\.0\.0\. Use `--stone-surface`/);
-  assert.match(seen[1]!, /^--color-carbon-border is deprecated .* Use `--color-stone-border`/);
-  assert.match(seen[2]!, /^--status-ok-hover is deprecated .* `--status-ok-wash`/);
 });
 
-test('declaring an old token, as the alias block does, is not a use', () => {
-  const sheets = [{ cssRules: [rule('--carbon-text: var(--stone-text); --color-carbon-text: var(--stone-text); --color-statusFailHover: var(--status-fail-hover);')] }];
-  assert.deepEqual(warnings(() => warnDeprecatedStyles(sheets)), []);
+test('declaring an old token, as an alias block does, is not a use', () => {
+  withDeprecated(OLD, () => {
+    const sheets = [{ cssRules: [rule('--old-surface: var(--stone-surface); --color-old-border: var(--stone-border);')] }];
+    assert.deepEqual(warnings(() => warnDeprecatedStyles(sheets)), []);
+  });
 });
 
 test('a sheet the page may not read is skipped and the rest are still read', () => {
-  const foreign = {
-    get cssRules(): never {
-      throw new Error('SecurityError');
-    },
-  };
-  const seen = warnings(() => warnDeprecatedStyles([foreign, { cssRules: [rule('color: var(--carbon-text-muted);')] }]));
-  assert.equal(seen.length, 1);
-  assert.match(seen[0]!, /^--carbon-text-muted is deprecated/);
+  withDeprecated(OLD, () => {
+    const foreign = {
+      get cssRules(): never {
+        throw new Error('SecurityError');
+      },
+    };
+    const seen = warnings(() => warnDeprecatedStyles([foreign, { cssRules: [rule('color: var(--old-muted);')] }]));
+    assert.equal(seen.length, 1);
+    assert.match(seen[0]!, /^--old-muted is deprecated/);
+  });
 });
 
 test('an element with a deprecated class warns with what replaces it', () => {
-  const root = { querySelector: (selector: string) => (selector === '.glim-avatar--hued' ? {} : null) };
-  const seen = warnings(() => warnDeprecatedClasses(root));
-  assert.equal(seen.length, 1);
-  assert.match(seen[0]!, /^\.glim-avatar--hued is deprecated .* `glim-avatar--toned`/);
+  withDeprecated(OLD, () => {
+    const root = { querySelector: (selector: string) => (selector === '.glim-old-class' ? {} : null) };
+    const seen = warnings(() => warnDeprecatedClasses(root));
+    assert.equal(seen.length, 1);
+    assert.match(seen[0]!, /^\.glim-old-class is deprecated .* `glim-new-class`/);
+  });
 });
 
 test('the stylesheets and components GlimStone ships read none of its deprecated tokens', () => {

@@ -33,8 +33,6 @@ extension GlimStoneRamp on GlimTheme {
             stoneSurface: glimStone(accent, 0.997, 0.01, 0.002),
             stoneSurface2: glimStone(accent, 0.955, 0.03, 0.005),
             stoneSurface3: glimStone(accent, 0.905, 0.035, 0.006),
-            // ignore: deprecated_member_use_from_same_package
-            carbonHover: glimStone(accent, 0.93, 0.03, 0.005),
             stoneHoverRaised: glimStone(accent, 0.86, 0.05, 0.009),
             surfaceOverlay: const Color(0xFFFFFFFF),
             toggleOff: glimStone(accent, 0.64, 0.05, 0.009),
@@ -52,8 +50,6 @@ extension GlimStoneRamp on GlimTheme {
             stoneSurface: glimStone(accent, 0.235, 0.07, 0.011),
             stoneSurface2: glimStone(accent, 0.29, 0.07, 0.011),
             stoneSurface3: glimStone(accent, 0.36, 0.07, 0.011),
-            // ignore: deprecated_member_use_from_same_package
-            carbonHover: glimStone(accent, 0.3, 0.07, 0.011),
             stoneHoverRaised: glimStone(accent, 0.44, 0.07, 0.011),
             surfaceOverlay: glimStone(accent, 0.275, 0.07, 0.011),
             toggleOff: glimStone(accent, 0.54, 0.07, 0.011),
@@ -71,8 +67,6 @@ extension GlimStoneRamp on GlimTheme {
             stoneSurface: glimStone(accent, 0.22, 0.07, 0.011),
             stoneSurface2: glimStone(accent, 0.28, 0.07, 0.011),
             stoneSurface3: glimStone(accent, 0.335, 0.07, 0.011),
-            // ignore: deprecated_member_use_from_same_package
-            carbonHover: glimStone(accent, 0.3, 0.07, 0.011),
             stoneHoverRaised: glimStone(accent, 0.405, 0.07, 0.011),
             surfaceOverlay: glimStone(accent, 0.28, 0.07, 0.011),
             toggleOff: glimStone(accent, 0.54, 0.07, 0.011),

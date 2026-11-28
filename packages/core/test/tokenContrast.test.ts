@@ -572,7 +572,7 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
 // The ground, the surfaces and the text ramp: OKLCH lightness steps that take
 // a faint tint in the accent's hue, never more chroma than a stone shows.
 const STONE = [
-  '--stone-ground', '--stone-sidebar', '--stone-surface', '--stone-surface2', '--stone-surface3', '--carbon-hover',
+  '--stone-ground', '--stone-sidebar', '--stone-surface', '--stone-surface2', '--stone-surface3',
   '--stone-hover-raised', '--stone-border', '--toggle-off', '--stone-text', '--stone-text-sub', '--stone-text-muted',
   '--sidebar-text', '--field-placeholder',
 ];

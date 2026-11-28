@@ -64,14 +64,10 @@ export interface SignInTileText {
   /** In place of a card's controls while the account has no password of its own, as the card's empty state. */
   needsPassword: {
     title: string;
-    /** @deprecated since 5.0.0, goes in 6.0.0: the card shows its title alone as an empty state (rule 55). */
-    reason?: string;
   };
   /** In place of two-factor's and the passkeys' controls for an account that signs in through a sign-in service, as the card's empty state. */
   notLocal: {
     title: string;
-    /** @deprecated since 5.0.0, goes in 6.0.0: the card shows its title alone as an empty state (rule 55). */
-    reason?: string;
   };
   password: {
     title: string;
@@ -85,8 +81,6 @@ export interface SignInTileText {
     set: string;
     /** The empty state's line while the app has no password yet. */
     none: string;
-    /** @deprecated since 5.0.0, goes in 6.0.0: an empty state is its glyph and its title alone (rule 55), so the tile draws no quiet line. */
-    noneHint?: string;
     change: string;
     add: string;
     current: string;
@@ -122,12 +116,8 @@ export interface SignInTileText {
     hint: string;
     state: string;
     on: string;
-    /** @deprecated The empty state, `none` and `noneHint`, says that two-factor is off. */
-    off?: string;
     /** The empty state's line while two-factor is off. */
     none: string;
-    /** @deprecated since 5.0.0, goes in 6.0.0: an empty state is its glyph and its title alone (rule 55), so the tile draws no quiet line. */
-    noneHint?: string;
     setUp: string;
     codesLeft: string;
     codesLeftValue: Plural;
@@ -157,8 +147,6 @@ export interface SignInTileText {
     hint: string;
     add: string;
     none: string;
-    /** @deprecated since 5.0.0, goes in 6.0.0: an empty state is its glyph and its title alone (rule 55), so the tile draws no quiet line. */
-    noneHint?: string;
     created: string;
     used: string;
     never: string;
@@ -199,8 +187,6 @@ export interface SignInTileText {
     hint: string;
     create: string;
     none: string;
-    /** @deprecated since 5.0.0, goes in 6.0.0: an empty state is its glyph and its title alone (rule 55), so the tile draws no quiet line. */
-    noneHint?: string;
     /** The words for each scope the app hands its tokens. */
     scopes: Record<string, string>;
     created: string;
@@ -983,12 +969,9 @@ export function signInCardNotice(
   text: SignInTileText,
   s: SignInTileState,
   card: Exclude<SignInTileCard, "password">,
-): { title: string; reason?: string } | null {
+): { title: string } | null {
   if (s.me?.via === "open") return card === "tokens" || card === "services" ? null : text.needsPassword;
-  if (!s.me?.password && (card === "twoFactor" || card === "passkeys")) {
-    const reason = text.notLocal.reason;
-    return reason ? { title: text.notLocal.title, reason: fill(reason, { name: serviceOfMe(s) }) } : { title: text.notLocal.title };
-  }
+  if (!s.me?.password && (card === "twoFactor" || card === "passkeys")) return text.notLocal;
   return null;
 }
 

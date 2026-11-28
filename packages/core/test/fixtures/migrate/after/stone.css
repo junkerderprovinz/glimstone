@@ -5,7 +5,7 @@
 }
 
 .panel-row:hover {
-  background: var(--carbon-hover);
+  background: var(--hover);
 }
 
 .panel-raised {

@@ -21,13 +21,6 @@ extension GlimDerived on GlimTheme {
     return _color(_mix(_rgb(accent), away, _hoverStep));
   }
 
-  @Deprecated('A state button is a wash: statusOkWash under statusOkText, hovering to statusOkWashHover. statusOkHover goes in 6.0.0.')
-  Color get statusOkHover => Color.lerp(statusOkSolid, stoneText, _hoverStep)!;
-  @Deprecated('A state button is a wash: statusFailWash under statusFailText, hovering to statusFailWashHover. statusFailHover goes in 6.0.0.')
-  Color get statusFailHover => Color.lerp(statusFailSolid, stoneText, _hoverStep)!;
-  @Deprecated('A state button is a wash: statusWarnWash under statusWarnText, hovering to statusWarnWashHover. statusWarnHover goes in 6.0.0.')
-  Color get statusWarnHover => Color.lerp(statusWarnSolid, stoneText, _hoverStep)!;
-
   /// The accent as text on the page's ground: moved in OKLab onto the ramp's
   /// lightness step, darker on a light ramp and lighter on a dark one, as
   /// tokens.css does. Where that still misses 4.5:1 on the card or on the
