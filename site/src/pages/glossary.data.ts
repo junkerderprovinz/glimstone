@@ -44,8 +44,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["Card"],
         rules: [1, 20],
         text: {
-          en: "The one raised surface of a page. Its section badge sits in the notch on the top edge, and stacked cards keep 32px between them.",
-          de: "Die eine erhobene Fläche einer Seite. Ihr AB sitzt in der Kerbe auf der Oberkante, gestapelte Karten halten 32 px Abstand.",
+          en: "The one raised surface of a page. Its section badge sits in the notch on the top edge, and stacked cards keep 32px between them. Without cards it draws no surface and keeps its badge and its room.",
+          de: "Die eine erhobene Fläche einer Seite. Ihr AB sitzt in der Kerbe auf der Oberkante, gestapelte Karten halten 32 px Abstand. Ohne Karten zeichnet sie keine Fläche und behält ihr AB und ihren Abstand.",
         },
       },
       {
@@ -69,8 +69,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: [],
         rules: [1],
         text: {
-          en: "The look setting with two values, with cards and without cards, and with cards is the default. It decides whether a sub-card is filled and whether the settings navigation is a column of tiles that can be reordered or a light list in groups.",
-          de: "Die Einstellung fürs Aussehen mit zwei Werten, mit Karten und ohne Karten, und mit Karten ist der Standard. Sie entscheidet, ob eine Sub-Card gefüllt ist und ob die Einstellungsnavigation eine Spalte verschiebbarer Kacheln ist oder eine leichte Liste in Gruppen.",
+          en: "The look setting with two values, with cards and without cards, and with cards is the default. It decides whether a card draws its surface, whether a sub-card is filled and whether the settings navigation is a column of tiles that can be reordered or a light list in groups.",
+          de: "Die Einstellung fürs Aussehen mit zwei Werten, mit Karten und ohne Karten, und mit Karten ist der Standard. Sie entscheidet, ob eine Karte ihre Fläche zeichnet, ob eine Sub-Card gefüllt ist und ob die Einstellungsnavigation eine Spalte verschiebbarer Kacheln ist oder eine leichte Liste in Gruppen.",
         },
       },
       {
@@ -1006,8 +1006,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["SettingsNav"],
         rules: [5, 30],
         text: {
-          en: "The pages of a settings area in a column beside the page. With cards they are row tiles the person can drag or move with Alt and an arrow key. Without cards they are a light list in groups under a small muted title, in the app's order. It stays at the top while the page scrolls, and on a phone each page leads to its own, which has a link back.",
-          de: "Die Seiten eines Einstellungsbereichs in einer Spalte neben der Seite. Mit Karten sind es Zeilenkacheln, die man ziehen oder mit Alt und einer Pfeiltaste verschieben kann. Ohne Karten sind sie eine leichte Liste in Gruppen unter einem kleinen, gedämpften Titel, in der Reihenfolge der App. Sie bleibt oben stehen, während die Seite scrollt, und auf dem Handy führt jede Seite zu ihrer eigenen, die einen Link zurück hat.",
+          en: "The pages of a settings area in a column beside the page. With cards they are card tiles the person can drag or move with Alt and an arrow key. Without cards they are a light list in groups under a small muted title, in the app's order. It stays at the top while the page scrolls, and on a phone each page leads to its own, which has a link back.",
+          de: "Die Seiten eines Einstellungsbereichs in einer Spalte neben der Seite. Mit Karten sind es Kacheln mit Kartenfläche, die man ziehen oder mit Alt und einer Pfeiltaste verschieben kann. Ohne Karten sind sie eine leichte Liste in Gruppen unter einem kleinen, gedämpften Titel, in der Reihenfolge der App. Sie bleibt oben stehen, während die Seite scrollt, und auf dem Handy führt jede Seite zu ihrer eigenen, die einen Link zurück hat.",
         },
       },
       {

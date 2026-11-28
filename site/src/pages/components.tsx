@@ -182,6 +182,12 @@ export function CardPage() {
         The title is a filled badge that straddles the card's top edge. The <code>hint</code> becomes an "(i)" inside it,
         because grey prose under a heading is read once and then costs space forever.
       </p>
+      <H2>Without cards</H2>
+      <p>
+        Under the layout setting's Without cards a card draws no fill, no lift and no light edge and stands on the
+        ground. Its notch badge stays as the mark of its section, and its padding and the room between cards stay with
+        it. Its fields take a well's deeper steps there.
+      </p>
       <H2>Markup in the notch</H2>
       <p>
         <code>drawn</code> in React and the <code>title</code> slot in Vue hold a count or an unsaved dot beside the
@@ -624,8 +630,8 @@ const groups = [
       <H2>With cards</H2>
       <ul>
         <li>
-          The pages are row tiles, <code>.glim-sel-tile</code>, 4px apart and with no group titles, and the chosen one
-          takes the tint every selection takes.
+          Each page is a tile with a card's surface, its lift and its light edge, 48px high and 8px from the next, with
+          no group titles. It hovers as a tile does, and the chosen one takes the tint every selection takes.
         </li>
         <li>
           With <code>onReorder</code> the person puts them in an order of their own: hold a tile and drag it, or move it
