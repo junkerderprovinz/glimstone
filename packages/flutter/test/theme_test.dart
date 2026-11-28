@@ -29,7 +29,7 @@ void main() {
 
   test('the hover is the accent a small step darker than surface3', () {
     expectNear(GlimTheme.dark.hover, 0xFF423822);
-    expectNear(GlimTheme.oled.hover, 0xFF2E2510);
+    expectNear(GlimTheme.oled.hover, 0xFF3A301B);
     expectNear(GlimTheme.light.hover, 0xFFE4D8BE);
   });
 

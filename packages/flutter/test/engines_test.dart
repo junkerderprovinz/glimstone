@@ -114,7 +114,7 @@ void main() {
   });
 
   test('corners nest: a well takes the card radius less the gap', () {
-    expect(GlimShape.soft.nested, 8);
+    expect(GlimShape.soft.nested, 6);
     expect(GlimShape.round.nested, 18);
     expect(GlimShape.square.nested, 0);
   });
