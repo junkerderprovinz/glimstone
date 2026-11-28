@@ -21,11 +21,13 @@ class GlimCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final glim = _glim(context);
+    // Without cards a card keeps its room but draws no surface, as on the web.
+    final flat = GlimEngines.of(context).layout == GlimLayout.flat;
     return DecoratedBox(
       decoration: GlimDecoration(
-        color: glim.stoneSurface,
+        color: flat ? Colors.transparent : glim.stoneSurface,
         shape: glimOutline(glim.shape, glim.shape.card),
-        shadows: GlimEngines.lightingOf(context).raised,
+        shadows: flat ? const <GlimShadow>[] : GlimEngines.lightingOf(context).raised,
       ),
       child: Padding(padding: padding, child: child),
     );

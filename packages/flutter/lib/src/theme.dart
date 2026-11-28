@@ -206,6 +206,7 @@ ThemeData glimThemeData(
   Color? accent,
   GlimLight light = glimDefaultLight,
   GlimGlyphStyle glyphs = glimDefaultGlyphs,
+  GlimLayout layout = glimDefaultLayout,
   GlimMotion motion = glimDefaultMotion,
 }) {
   final dark = oled ? GlimTheme.oled : GlimTheme.dark;
@@ -306,6 +307,6 @@ ThemeData glimThemeData(
       trackColor: WidgetStateColor.resolveWith((states) => states.contains(WidgetState.selected) ? glim.accent : glim.toggleOff),
       trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
     ),
-    extensions: [glim, GlimEngines(light: light, glyphs: glyphs, motion: motion)],
+    extensions: [glim, GlimEngines(light: light, glyphs: glyphs, layout: layout, motion: motion)],
   );
 }

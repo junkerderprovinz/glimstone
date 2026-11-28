@@ -19,6 +19,14 @@ void main() {
     }
   });
 
+  testWidgets('without cards a card draws no surface and no shadow', (tester) async {
+    await tester.pumpWidget(host(const GlimCard(child: Text('Backups')), light: GlimLight.glow, layout: GlimLayout.flat));
+    await tester.pumpAndSettle();
+    final card = decorationOf(tester, GlimCard);
+    expect(card.color, Colors.transparent);
+    expect(card.shadows, isEmpty);
+  });
+
   testWidgets('a well inside a card takes the nested corner and no shadow', (tester) async {
     for (final shape in GlimShape.values) {
       await tester.pumpWidget(host(const GlimCard(child: GlimWell(child: Text('Track'))), shape: shape));

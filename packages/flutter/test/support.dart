@@ -17,10 +17,11 @@ Widget host(
   Brightness brightness = Brightness.dark,
   GlimShape shape = GlimShape.soft,
   GlimLight light = glimDefaultLight,
+  GlimLayout layout = glimDefaultLayout,
   TextDirection direction = TextDirection.ltr,
 }) =>
     MaterialApp(
-      theme: glimThemeData(brightness, shape: shape, light: light),
+      theme: glimThemeData(brightness, shape: shape, light: light, layout: layout),
       home: Directionality(
         textDirection: direction,
         child: Scaffold(body: Center(child: child)),
