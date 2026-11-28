@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const is: NotifyCardText = {
   title: "Tilkynningar",
   hint: "Hver leið sendir í eina þjónustu. Bættu við eins mörgum og þú vilt og prófaðu hverja fyrir sig.",
-  empty: "Engin leið enn. Bættu einni við og {app} getur náð í þig.",
+  empty: "Engin leið enn",
   add: "Bæta við leið",
   search: "Leita að leiðum",
   noMatch: "Engin leið passar. „Webhook“ nær til nánast hvaða þjónustu sem er.",

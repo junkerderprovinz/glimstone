@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const et: NotifyCardText = {
   title: "Teavitused",
   hint: "Iga kanal saadab ühte teenusesse. Lisa neid nii palju, kui soovid, ja testi igaüht eraldi.",
-  empty: "Kanalit veel pole. Lisa üks ja {app} saab sinuni jõuda.",
+  empty: "Kanalit veel pole",
   add: "Lisa kanal",
   search: "Otsi kanaleid",
   noMatch: "Ükski kanal ei sobi. „Veebihook“ jõuab peaaegu iga teenuseni.",

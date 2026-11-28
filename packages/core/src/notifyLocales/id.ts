@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const id: NotifyCardText = {
   title: "Notifikasi",
   hint: "Setiap saluran mengirim ke satu layanan. Tambahkan sebanyak yang Anda mau dan uji masing-masing secara terpisah.",
-  empty: "Belum ada saluran. Tambahkan satu agar {app} bisa menghubungi Anda.",
+  empty: "Belum ada saluran",
   add: "Tambah saluran",
   search: "Cari saluran",
   noMatch: "Tidak ada saluran yang cocok. \"Webhook\" menjangkau hampir semua layanan.",

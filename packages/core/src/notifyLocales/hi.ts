@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const hi: NotifyCardText = {
   title: "सूचनाएँ",
   hint: "हर चैनल एक सेवा को भेजता है। जितने चाहें जोड़ें और हर एक को अलग से जाँचें।",
-  empty: "अभी कोई चैनल नहीं है। एक जोड़ें, ताकि {app} आप तक पहुँच सके।",
+  empty: "अभी कोई चैनल नहीं है",
   add: "चैनल जोड़ें",
   search: "चैनल खोजें",
   noMatch: "कोई चैनल मेल नहीं खाता। «Webhook» लगभग किसी भी सेवा तक पहुँचता है।",

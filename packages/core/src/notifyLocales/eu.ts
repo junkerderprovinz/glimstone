@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const eu: NotifyCardText = {
   title: "Jakinarazpenak",
   hint: "Kanal bakoitzak zerbitzu bakar batera bidaltzen du. Gehitu nahi adina eta probatu bakoitza bere aldetik.",
-  empty: "Oraindik ez dago kanalik. Gehitu bat, eta {app}ek zuregana iritsi ahal izango du.",
+  empty: "Oraindik ez dago kanalik",
   add: "Gehitu kanala",
   search: "Bilatu kanalak",
   noMatch: "Ez dago kanal egokirik. «Webhook» aukerak ia edozein zerbitzutara iristen da.",

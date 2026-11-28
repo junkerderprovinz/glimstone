@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const vi: NotifyCardText = {
   title: "Thông báo",
   hint: "Mỗi kênh gửi đến một dịch vụ. Thêm bao nhiêu tùy bạn và thử từng kênh riêng.",
-  empty: "Chưa có kênh nào. Thêm một kênh để {app} có thể báo cho bạn.",
+  empty: "Chưa có kênh nào",
   add: "Thêm kênh",
   search: "Tìm kênh",
   noMatch: "Không có kênh nào khớp. \"Webhook\" gửi được tới gần như mọi dịch vụ.",

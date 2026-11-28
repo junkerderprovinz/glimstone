@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const ko: NotifyCardText = {
   title: "알림",
   hint: "각 채널은 하나의 서비스로 보냅니다. 원하는 만큼 추가하고 하나씩 테스트해 보세요.",
-  empty: "아직 채널이 없습니다. 하나를 추가하면 {app}가 연락할 수 있습니다.",
+  empty: "아직 채널이 없습니다",
   add: "채널 추가",
   search: "채널 검색",
   noMatch: "일치하는 채널이 없습니다. \"Webhook\"으로 거의 모든 서비스에 보낼 수 있습니다.",

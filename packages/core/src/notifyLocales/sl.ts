@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const sl: NotifyCardText = {
   title: "Obvestila",
   hint: "Vsak kanal pošilja eni storitvi. Dodaj jih, kolikor želiš, in vsakega preizkusi posebej.",
-  empty: "Kanala še ni. Dodaj enega in {app} te bo lahko dosegel.",
+  empty: "Kanala še ni",
   add: "Dodaj kanal",
   search: "Išči kanale",
   noMatch: "Noben kanal se ne ujema. „Webhook“ doseže skoraj vsako storitev.",

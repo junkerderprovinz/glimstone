@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const he: NotifyCardText = {
   title: "התראות",
   hint: "כל ערוץ שולח לשירות אחד. הוסיפו כמה שתרצו ובדקו כל אחד בנפרד.",
-  empty: "עדיין אין ערוץ. הוסיפו אחד, ו-{app} יוכל להגיע אליכם.",
+  empty: "עדיין אין ערוץ",
   add: "הוספת ערוץ",
   search: "חיפוש ערוצים",
   noMatch: "אין ערוץ מתאים. \"Webhook\" מגיע כמעט לכל שירות.",

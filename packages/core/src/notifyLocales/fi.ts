@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const fi: NotifyCardText = {
   title: "Ilmoitukset",
   hint: "Jokainen kanava lähettää yhteen palveluun. Lisää niitä niin monta kuin haluat ja testaa jokainen erikseen.",
-  empty: "Kanavaa ei ole vielä. Lisää yksi, niin {app} tavoittaa sinut.",
+  empty: "Kanavaa ei ole vielä",
   add: "Lisää kanava",
   search: "Hae kanavia",
   noMatch: "Mikään kanava ei täsmää. ”Webhook” yltää lähes mihin tahansa palveluun.",

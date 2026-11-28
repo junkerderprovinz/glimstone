@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const es: NotifyCardText = {
   title: "Notificaciones",
   hint: "Cada canal envía a un servicio. Añade tantos como quieras y prueba cada uno por separado.",
-  empty: "Aún no hay ningún canal. Añade uno y {app} podrá avisarte.",
+  empty: "Aún no hay ningún canal",
   add: "Añadir canal",
   search: "Buscar canales",
   noMatch: "Ningún canal coincide. «Webhook» llega a casi cualquier servicio.",
