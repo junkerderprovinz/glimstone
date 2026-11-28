@@ -98,12 +98,13 @@ test('glow shows on every surface and every accent fill, not only on the accent 
   }
 });
 
-test('a selection is a tint and catches no light', () => {
+test('a selection is filled with the accent and catches the light the accent button does', () => {
   for (const part of ['.glim-sel-thumb', '.glim-sel .glim-sel-seg.glim-active', '.glim-sel-tile.glim-active', '.glim-nav-row.glim-active']) {
     const rule = css.slice(css.indexOf(`${part} {`));
     const body = rule.slice(0, rule.indexOf('}'));
-    assert.match(body, /var\(--accent-select\)/, part);
-    assert.doesNotMatch(body, /--light-halo|--light-sheen/, part);
+    assert.match(body, /background-color: var\(--accent\);/, part);
+    assert.match(body, /background-image: var\(--light-sheen\);/, part);
+    assert.match(body, /box-shadow: var\(--elevation-accent\), var\(--light-halo\);/, part);
   }
 });
 

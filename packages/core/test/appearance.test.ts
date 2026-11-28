@@ -97,12 +97,3 @@ test('the gold the stylesheet starts with gets its worked-out hover on the first
   assert.ok(root.style.get('--accent-hover-dark'));
   assert.equal(root.style.get('--accent'), undefined);
 });
-
-test('a near white gets a smaller selection share on the dark ramp, and a preset none', () => {
-  applyAccent('#FAFAFA');
-  assert.equal(root.style.get('--accent-select-share-light'), undefined);
-  assert.match(root.style.get('--accent-select-share-dark') ?? '', /^\d+(\.\d)?%$/);
-  applyAccent('#FCC419');
-  assert.equal(root.style.get('--accent-select-share-dark'), undefined);
-  applyAccent(undefined);
-});
