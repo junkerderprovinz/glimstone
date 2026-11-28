@@ -455,7 +455,7 @@ function ServicesCard(props: CardProps) {
     <Card title={t().title} hint={t().hint} hueIndex={props.hue} data-signin-card="services">
       <Show when={!signInCardNotice(own.text, s(), "services")} fallback={<Notice notice={signInCardNotice(own.text, s(), "services")!} glyph={glyphFor(props.ctx.keys()[signInCardGlyphKey("services")])} />}>
         <div class="glim-signin-tile-body">
-          <Show when={(s().services?.length ?? 0) > 0}>
+          <Show when={(s().services?.length ?? 0) > 0} fallback={<EmptyState nested glyph={glyphFor(keys().service)} title={t().none} />}>
             <div class="glim-signin-tile-rows">
               <For each={s().services ?? []}>
                 {(x) => {

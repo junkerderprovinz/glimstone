@@ -231,6 +231,8 @@ export interface SignInTileText {
     title: string;
     hint: string;
     add: string;
+    /** The empty state's line while no sign-in service is set up. */
+    none: string;
     on: string;
     off: string;
     untested: string;
@@ -500,6 +502,7 @@ export const signInTileTextEn: SignInTileText = {
     title: "Sign-in services",
     hint: "A sign-in service signs people in to the app over OpenID Connect. The sign-in page shows its button while it’s on.",
     add: "Add a sign-in service",
+    none: "No sign-in service yet",
     on: "On",
     off: "Off",
     untested: "Not tested yet",

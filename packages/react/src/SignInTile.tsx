@@ -447,7 +447,7 @@ function ServicesCard({ ctx, hue, providers }: { ctx: Ctx; hue: number; provider
         <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("services")])} />
       ) : (
         <div className="glim-signin-tile-body">
-          {(s.services?.length ?? 0) > 0 && (
+          {(s.services?.length ?? 0) > 0 ? (
             <div className="glim-signin-tile-rows">
               {(s.services ?? []).map((x) => {
                 const badge = signInServiceBadge(text, x);
@@ -490,6 +490,8 @@ function ServicesCard({ ctx, hue, providers }: { ctx: Ctx; hue: number; provider
                 );
               })}
             </div>
+          ) : (
+            <EmptyState nested glyph={glyphFor(keys.service)} title={t.none} />
           )}
           <div className="glim-signin-tile-foot">
             <Button label={t.add} labelKey={keys.addService} data-signin-tile="service-pick" onClick={flow.pickService} />

@@ -195,6 +195,8 @@ export interface NotifyCardLabelKeys {
   /** The tile of email, and of a webhook. */
   email: string;
   webhook: string;
+  /** The glyph of the card's empty state. */
+  notifications: string;
 }
 
 export const NOTIFY_CARD_KEYS: NotifyCardLabelKeys = {
@@ -205,6 +207,7 @@ export const NOTIFY_CARD_KEYS: NotifyCardLabelKeys = {
   save: "save",
   email: "mail",
   webhook: "link",
+  notifications: "notifications",
 };
 
 /** The JSON a new webhook posts. */

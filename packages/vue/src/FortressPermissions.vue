@@ -2,9 +2,10 @@
 import { computed, ref } from "vue";
 import { fill, MARKS, permissionsWith, shake, type FortressAnswer, type FortressApp, type FortressPermission, type FortressText, type ToastSeverity } from "@glimstone/core";
 import Card from "./Card.vue";
+import EmptyState from "./EmptyState.vue";
 import Selector from "./Selector.vue";
 import Toggle from "./Toggle.vue";
-import { MarkSvg } from "./glyphs";
+import { glyphFor, MarkSvg } from "./glyphs";
 
 // What one app may do at another, a switch for each, all on unless switched
 // off. The scoped slot `extra` puts something of the app's own under one
@@ -48,7 +49,7 @@ async function flip(p: FortressPermission) {
 
 <template>
   <Card data-glim="FortressPermissions" :title="text.permissions" :hint="text.permissionsAbout" :hue-index="hueIndex">
-    <p v-if="permissions.length === 0" class="glim-fortress-sub">{{ text.noPermissions }}</p>
+    <EmptyState v-if="permissions.length === 0" nested :glyph="glyphFor('link')" :title="text.noPermissions" />
     <template v-else>
       <Selector v-if="narrows" v-model="filter" :label="text.permissions" inline activation="manual" :items="items" />
       <ul class="glim-permissions">
