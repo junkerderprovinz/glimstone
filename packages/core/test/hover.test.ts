@@ -52,3 +52,29 @@ test('the Tailwind hover colour takes a rainbow position\'s hue', () => {
   assert.match(tailwind, /--color-hover: var\(--hover\);/);
   assert.match(position, /--color-hover: var\(--hover\);/);
 });
+
+// Rule 21: whatever lights up with a glyph lights the glyph in the accent too,
+// so a glyph that rests in the accent would have nothing left to show.
+test('a menu row, a list option and a tree row rest their glyph grey and light it in the accent', () => {
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, s, body]) => ({ selector: s!.trim().replace(/\s+/g, ' '), body: body! }));
+  const rest = (selector: string) => rules.find((r) => r.selector === selector)?.body ?? '';
+  const lit = (selector: string) => rules.find((r) => r.selector.startsWith(selector))?.body ?? '';
+  for (const [resting, reached] of [
+    ['.glim-menu-glyph', '.glim-menu-item:is(:hover, [aria-expanded="true"], [data-highlighted], .glim-menu-item--current) > .glim-menu-glyph'],
+    ['.glim-select-item .glim-select-glyph', '.glim-select-item[data-highlighted] .glim-select-glyph'],
+    ['.glim-tree-glyph', '.glim-tree-row:not([aria-selected="true"]):is(:hover, :focus-visible) > .glim-tree-glyph'],
+  ]) {
+    assert.match(rest(resting!), /(?<![\w-])color:\s*var\(--stone-text-muted\)/, resting);
+    assert.match(lit(reached!), /(?<![\w-])color:\s*var\(--accent-glyph\)/, reached);
+  }
+});
+
+test('a selector segment that is not chosen lights its glyph in the accent', () => {
+  assert.match(css, /\.glim-sel-seg:not\(\.glim-active, :disabled\):is\(:hover, :focus-visible\) > svg,[^{]*\{\s*color: var\(--accent-glyph\);/);
+});
+
+test('an empty state inside a card keeps one low height', () => {
+  const nested = css.match(/\.glim-empty:not\(\.glim-card\) \{([^}]*)\}/)?.[1] ?? '';
+  assert.match(nested, /min-height:\s*5rem/);
+  assert.doesNotMatch(nested, /(?<![\w-])height:/);
+});

@@ -287,6 +287,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "empty-text", when: "Always", then: "The glyph is hidden from screen readers; the title and the hint are read as text." },
       { id: "empty-action", when: "It has an action", then: "The action is a filled button with words." },
+      { id: "empty-nested", when: "It stands inside a card with its glyph and its title", then: "It is compact and 80px tall, so every such empty card on a page is as tall as the next. A hint or an action adds its own height." },
     ],
   },
   Card: {
@@ -717,10 +718,10 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "signin-tile-service-row", when: "A sign-in service stands in its row", then: "Its switch says whether it is on, with no badge repeating it, and stands at the end of the name's line, above the buttons. Only Not tested yet and Paused wear a badge, and On or Off where a service from the configuration file has no switch." },
       { id: "signin-tile-paste", when: "A client ID and secret are pasted together into the client ID field", then: "Both fields fill, whether the text holds two lines, id:secret or the JSON a service hands out." },
       { id: "signin-tile-ask-when", when: "The account has a password", then: "The switch for the password question stands in the password card, and an (i) beside it says which changes want a fresh sign-in and what fresh means. Only a tile without the password card gives it a card of its own." },
-      { id: "signin-tile-empty", when: "Two-factor is off", then: "Its card reads like the passkeys card without a passkey: a short line with a quieter one under it and Set up, and no status row." },
+      { id: "signin-tile-empty", when: "Two-factor is off", then: "Its card reads like the passkeys card without a passkey: the glyph and a short title in the compact empty state of every empty card, Set up under it, and no status row." },
       { id: "signin-tile-passkey-row", when: "A passkey stands in the list", then: "Its row says when it was added, and a second quiet line when it was last used, where it works and whether it is synced." },
       { id: "signin-tile-passkeys-here", when: "The address allows passkeys and the account has none yet", then: "The passkeys card offers Add a passkey, and only an IP address or plain http keeps it out with the reason." },
-      { id: "signin-tile-elsewhere", when: "The account signs in through a sign-in service and has no password here", then: "The password card says which service it signs in through and offers no password. Two-factor and passkeys say, as an empty state with their glyph, that they belong to that service, and API tokens work." },
+      { id: "signin-tile-elsewhere", when: "The account signs in through a sign-in service and has no password here", then: "The password card says which service it signs in through and offers no password. Two-factor and passkeys say in the title of an empty state with their glyph that they belong to that service, and API tokens work." },
       { id: "signin-tile-names", when: "A sign-in service has no name of its own", then: "Its button and row take the catalog's name and mark for its kind, or the app's word for a sign-in service with the app's glyph, and never the protocol's name." },
       { id: "signin-tile-config", when: "A sign-in service comes from the app's configuration file", then: "Its row says so in its quiet line and has no Test sign-in, Edit, Remove or switch. After a reset paused it, Turn on again in the row turns it on." },
       { id: "signin-tile-services", when: "The picker has a service picked", then: "Its form asks for the address, the client ID and the secret, and a name only if the catalog's will not do. It shows the redirect address and says that the service decides who gets in. Scopes and where names and groups come from stand under More settings, closed. Turn on waits for a passed test sign-in." },

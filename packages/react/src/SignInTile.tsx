@@ -177,8 +177,8 @@ function rowText(ctx: Ctx, edit = ctx.text.services.edit) {
 }
 
 // A card that waits for a password draws the empty state its list would, with the card's glyph.
-function Notice({ notice, glyph }: { notice: { title: string; reason: string }; glyph: ReactNode }) {
-  return <EmptyState nested glyph={glyph} title={notice.title} hint={notice.reason} />;
+function Notice({ notice, glyph }: { notice: { title: string }; glyph: ReactNode }) {
+  return <EmptyState nested glyph={glyph} title={notice.title} />;
 }
 
 function PasswordCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
@@ -203,7 +203,7 @@ function PasswordCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
               {asks && <AskPasswordRow ctx={ctx} />}
             </FieldRowGroup>
           ) : (
-            !s.editing && <EmptyState nested glyph={glyphFor(keys.setPassword)} title={t.none} hint={t.noneHint} />
+            !s.editing && <EmptyState nested glyph={glyphFor(keys.setPassword)} title={t.none} />
           )}
           {s.editing && (
             <FieldRowGroup>
@@ -289,7 +289,7 @@ function TwoFactorCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
               <FieldRow label={t.codesLeft} value={plural(lang, t.codesLeftValue, s.me?.recoveryLeft ?? 0)} />
             </FieldRowGroup>
           ) : (
-            <EmptyState nested glyph={glyphFor(keys.setUp)} title={t.none} hint={t.noneHint} />
+            <EmptyState nested glyph={glyphFor(keys.setUp)} title={t.none} />
           )}
           <div className="glim-signin-tile-foot">
             {on ? (
@@ -340,7 +340,7 @@ function PasskeysCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
               })}
             </div>
           ) : (
-            here && <EmptyState nested glyph={glyphFor(keys.passkey)} title={t.none} hint={t.noneHint} />
+            here && <EmptyState nested glyph={glyphFor(keys.passkey)} title={t.none} />
           )}
           {here && (
             <div className="glim-signin-tile-foot">
@@ -426,7 +426,7 @@ function TokensCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
               ))}
             </div>
           ) : (
-            <EmptyState nested glyph={glyphFor(keys.token)} title={t.none} hint={t.noneHint} />
+            <EmptyState nested glyph={glyphFor(keys.token)} title={t.none} />
           )}
           <div className="glim-signin-tile-foot">
             <Button label={t.create} labelKey={keys.createToken} data-signin-tile="token-ask" onClick={flow.askToken} />

@@ -174,8 +174,8 @@ function rowText(text: SignInTileText, edit = text.services.edit) {
 }
 
 // A card that waits for a password draws the empty state its list would, with the card's glyph.
-function Notice(props: { notice: { title: string; reason: string }; glyph: JSX.Element }) {
-  return <EmptyState nested glyph={props.glyph} title={props.notice.title} hint={props.notice.reason} />;
+function Notice(props: { notice: { title: string }; glyph: JSX.Element }) {
+  return <EmptyState nested glyph={props.glyph} title={props.notice.title} />;
 }
 
 function PasswordCard(props: CardProps) {
@@ -203,7 +203,7 @@ function PasswordCard(props: CardProps) {
             when={had()}
             fallback={
               <Show when={!s().editing}>
-                <EmptyState nested glyph={glyphFor(keys().setPassword)} title={t().none} hint={t().noneHint} />
+                <EmptyState nested glyph={glyphFor(keys().setPassword)} title={t().none} />
               </Show>
             }
           >
@@ -293,7 +293,7 @@ function TwoFactorCard(props: CardProps) {
     <Card title={t().title} hint={t().hint} hueIndex={props.hue} data-signin-card="twoFactor">
       <Show when={!signInCardNotice(own.text, s(), "twoFactor")} fallback={<Notice notice={signInCardNotice(own.text, s(), "twoFactor")!} glyph={glyphFor(props.ctx.keys()[signInCardGlyphKey("twoFactor")])} />}>
         <div class="glim-signin-tile-body">
-          <Show when={on()} fallback={<EmptyState nested glyph={glyphFor(keys().setUp)} title={t().none} hint={t().noneHint} />}>
+          <Show when={on()} fallback={<EmptyState nested glyph={glyphFor(keys().setUp)} title={t().none} />}>
             <FieldRowGroup>
               <FieldRow label={t().state} value={t().on} tone="ok" />
               <FieldRow label={t().codesLeft} value={plural(own.lang, t().codesLeftValue, s().me?.recoveryLeft ?? 0)} />
@@ -331,7 +331,7 @@ function PasskeysCard(props: CardProps) {
             when={s().passkeys.length > 0}
             fallback={
               <Show when={here()}>
-                <EmptyState nested glyph={glyphFor(keys().passkey)} title={t().none} hint={t().noneHint} />
+                <EmptyState nested glyph={glyphFor(keys().passkey)} title={t().none} />
               </Show>
             }
           >
@@ -413,7 +413,7 @@ function TokensCard(props: CardProps) {
     <Card title={t().title} hint={t().hint} hueIndex={props.hue} data-signin-card="tokens">
       <Show when={!signInCardNotice(own.text, s(), "tokens")} fallback={<Notice notice={signInCardNotice(own.text, s(), "tokens")!} glyph={glyphFor(props.ctx.keys()[signInCardGlyphKey("tokens")])} />}>
         <div class="glim-signin-tile-body">
-          <Show when={s().tokens.length > 0} fallback={<EmptyState nested glyph={glyphFor(keys().token)} title={t().none} hint={t().noneHint} />}>
+          <Show when={s().tokens.length > 0} fallback={<EmptyState nested glyph={glyphFor(keys().token)} title={t().none} />}>
             <div class="glim-signin-tile-rows">
               <For each={s().tokens}>
                 {(k) => (
