@@ -686,3 +686,38 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
     assert.deepEqual(misses, []);
   });
 }
+
+// Without cards a card draws no surface, so what it holds stands on the
+// ground, inside the card's own surface2 and the deeper field steps.
+const FLAT_CARD = ':where(:root[data-layout="flat"]) :is(.glim-card, .glim-panel)';
+const flatCard = block(`  ${FLAT_CARD}`, '--stone-surface2');
+const flatOledCard = block('  :where(:root[data-layout="flat"][data-oled]) :is(.glim-card, .glim-panel)', '--stone-surface2');
+const flatFields = block(`.glim-well,\n:where(:root:not([data-layout="flat"])) .glim-subcard,\n${FLAT_CARD}`, '--field-rest');
+const FLAT_THEMES = Object.fromEntries(
+  Object.entries(THEMES).map(([name, theme]) => [name, { ...theme, ...(/OLED/.test(name) ? flatOledCard : flatCard), ...flatFields }]),
+);
+
+for (const [themeName, theme] of Object.entries(FLAT_THEMES)) {
+  test(`without cards what rests on a card shows on the ground, hovers a visible step and keeps its words readable on ${themeName}`, () => {
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(theme, accent);
+      const ground = resolve('var(--stone-ground)', scope);
+      const at = (fill: string) => over(resolve(fill, scope), ground);
+      const pairs: [string, string, string, number][] = [
+        ['a quiet button at rest', hex(ground), at('var(--stone-surface2)'), MIN_HOVER_STEP],
+        ['a field at rest', hex(ground), at('var(--field-rest)'), MIN_HOVER_STEP],
+        ['a tile at rest', hex(ground), at('var(--tile-rest)'), MIN_HOVER_STEP],
+        ['a quiet button under the pointer', at('var(--stone-surface2)'), at('var(--hover)'), MIN_HOVER_STEP],
+        ['a row under the pointer', hex(ground), at('var(--hover)'), MIN_HOVER_STEP],
+        ['a tile under the pointer', at('var(--tile-rest)'), at('var(--hover)'), MIN_HOVER_STEP],
+        ['muted text on the ground', hex(ground), at('var(--stone-text-muted)'), MIN_TEXT_CONTRAST],
+        ['muted text on surface2', at('var(--stone-surface2)'), at('var(--stone-text-muted)'), MIN_TEXT_CONTRAST],
+      ];
+      return pairs.flatMap(([what, a, b, min]) => {
+        const r = contrastRatio(a, b);
+        return r < min ? [`${accent} ${what}: ${r.toFixed(3)}:1`] : [];
+      });
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}

@@ -10,6 +10,7 @@ const glossary = JSON.parse(readFileSync(new URL('../../terms/terms.json', impor
 
 const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const CARDS = ':where(:root:not([data-layout="flat"]))';
+const FLAT = ':where(:root[data-layout="flat"])';
 
 /** A selector list split at its top-level commas. */
 function list(selector: string): string[] {
@@ -105,20 +106,45 @@ test('with cards what rests on surface2 in a sub-card steps up, and its fields a
   assert.ok(declared(sub, '--field-rest'), 'no field steps');
 });
 
-test('in a contrast theme a sub-card with cards has an edge and its badge one too', () => {
+/** The rules at the start of the stylesheet's forced-colors block. */
+function forced(): { selectors: string[]; body: string }[] {
   const at = css.indexOf('@media (forced-colors: active) {\n    :is(.glim-card');
   assert.ok(at >= 0);
-  const block = css.slice(at, css.indexOf('}', at));
-  assert.ok(block.includes(`${CARDS} .glim-subcard,`));
-  const edges = css.slice(at, css.indexOf('}', css.indexOf('}', at) + 1));
-  assert.ok(edges.includes(`${CARDS} .glim-subcard-title`));
+  return [...css.slice(at, at + 4000).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, s, body]) => ({ selectors: list(s!), body: body! }));
+}
+
+test('in a contrast theme a sub-card with cards has an edge and its badge one too, and a card without cards none', () => {
+  const block = forced();
+  const edge = (selector: string) => block.filter((r) => r.selectors.some((s) => s.includes(selector))).map((r) => r.body.match(/border:\s*([^;]+);/)?.[1]?.trim());
+  assert.ok(block.some((r) => r.selectors.some((s) => s.includes(`${CARDS} .glim-subcard,`)) && /CanvasText/.test(r.body)));
+  assert.ok(edge(`${CARDS} .glim-subcard-title`).includes('1px solid ButtonText'));
+  assert.ok(edge(`${FLAT} :is(.glim-card, .glim-panel)`).includes('0'));
 });
 
-test('with cards the settings pages stand as tiles 4px apart, a finger high on a phone', () => {
-  assert.equal(declared('.glim-settings-tiles', 'gap'), 'var(--space-2)');
+test('with cards each settings page is a card 48px high, 8px from the next', () => {
+  assert.equal(declared('.glim-settings-tiles', 'gap'), 'var(--space-4)');
   assert.equal(declared('.glim-settings-tile', 'flex'), 'none');
   assert.equal(declared('.glim-settings-tile', 'min-height'), '3rem');
+  assert.equal(declared('.glim-settings-tile', 'padding-inline'), 'var(--space-8)');
+  assert.equal(declared('.glim-settings-tile', 'background-color'), 'var(--stone-surface)');
+  assert.equal(declared('.glim-settings-tile', 'box-shadow'), declared('.glim-card', 'box-shadow'));
   assert.equal(declared('.glim-settings-tiles--reorder > .glim-settings-tile', 'user-select'), 'none');
+});
+
+test('without cards no card draws a surface, while what floats over the page keeps its own', () => {
+  const card = `${FLAT} :is(.glim-card, .glim-panel)`;
+  assert.equal(declared(card, 'background-color'), 'transparent');
+  assert.equal(declared(card, 'box-shadow'), 'none');
+  assert.equal(declared(`${FLAT} .glim-panel-action`, 'background-color'), 'transparent');
+  for (const floating of ['.glim-modal-card', '.glim-menu', '.glim-bubble', '.glim-toast-card']) {
+    assert.ok(!rules.some((r) => r.selectors.some((s) => s.startsWith(FLAT) && s.includes(floating))), floating);
+  }
+  assert.match(declared(card, '--stone-surface2'), /^light-dark\(oklch\(from var\(--accent\) 0\.94 /);
+  assert.ok(declared(card, '--field-rest'), 'no deeper field steps');
+});
+
+test('on a phone a settings group without cards draws no card of its own', () => {
+  assert.ok(!rules.some((r) => r.selectors.includes('.glim-settings-group') && /background-color|box-shadow/.test(r.body)));
 });
 
 test('every language names the layout and its two values, and the cards in them', () => {

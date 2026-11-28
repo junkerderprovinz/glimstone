@@ -2399,7 +2399,7 @@ test.describe("SettingsNav", () => {
     await expect(sync.getByRole("link")).toHaveText(["Sync", "Safety net", "Targets"]);
   });
 
-  test("[settings-tiles] with cards the pages are one column of tiles, and the chosen one wears a chosen tile's look", async ({ page }) => {
+  test("[settings-tiles] with cards the pages are one column of card tiles, and the chosen one wears a chosen tile's tint", async ({ page }) => {
     await open(page, "/components/settings-nav");
     await expect(nav(page).getByRole("group")).toHaveCount(0);
     await expect(nav(page).locator(".glim-settings-group-title")).toHaveCount(0);
@@ -2416,13 +2416,19 @@ test.describe("SettingsNav", () => {
       probe.remove();
       return seen;
     });
-    expect(look.tile).toEqual(look.probe);
-    expect(look.rest).not.toBe("rgba(0, 0, 0, 0)");
-    const gaps = await nav(page).evaluate((n) => {
-      const [a, b] = [...n.children].map((c) => c.getBoundingClientRect());
-      return b!.top - a!.bottom;
+    expect(look.tile.slice(1)).toEqual(look.probe.slice(1));
+    const surface = await row(page, "Look").evaluate((el) => {
+      const card = document.createElement("div");
+      card.className = "glim-card";
+      el.parentElement!.append(card);
+      const want = [getComputedStyle(card).backgroundColor, getComputedStyle(card).boxShadow];
+      card.remove();
+      return { want, got: [getComputedStyle(el).backgroundColor, getComputedStyle(el).boxShadow] };
     });
-    expect(gaps).toBe(4);
+    expect(surface.got).toEqual(surface.want);
+    const [first, second] = await nav(page).evaluate((n) => [...n.children].slice(0, 2).map((c) => c.getBoundingClientRect()).map((r) => ({ top: r.top, bottom: r.bottom, h: r.height })));
+    expect(second!.top - first!.bottom).toBe(8);
+    expect(first!.h).toBe(48);
   });
 
   test("[settings-drag] with cards a dragged tile lands where it is dropped and opens nothing", async ({ page }) => {
@@ -2482,12 +2488,13 @@ test.describe("SettingsNav", () => {
     await expect(tiles).not.toHaveClass(/glim-settings-tiles--reorder/);
   });
 
-  test("[settings-phone-list] narrow and with no page chosen, the groups stand as cards of rows with chevrons", async ({ page }) => {
+  test("[settings-phone-list] narrow and without cards, the groups stand under their titles with no card, and every row ends in a chevron", async ({ page }) => {
     await open(page, "/components/settings-nav", FLAT);
     await expect(phone(page).locator(".glim-settings-page")).toBeHidden();
     const groups = phone(page).locator(".glim-settings-group");
     await expect(groups).toHaveCount(4);
-    expect(await groups.first().evaluate((g) => getComputedStyle(g).boxShadow)).not.toBe("none");
+    expect(await groups.first().evaluate((g) => [getComputedStyle(g).boxShadow, getComputedStyle(g).backgroundColor])).toEqual(["none", "rgba(0, 0, 0, 0)"]);
+    await expect(groups.first().locator(".glim-settings-group-title")).toBeVisible();
     for (const chevron of await phone(page).locator(".glim-settings-chevron").all()) await expect(chevron).toBeVisible();
   });
 
@@ -2680,6 +2687,18 @@ test.describe("Pill", () => {
 });
 
 test.describe("Card", () => {
+  for (const layout of ["cards", "flat"]) {
+    test(`[card-flat] ${layout === "flat" ? "without cards a card draws no surface and keeps its notch" : "with cards a card keeps its surface"}`, async ({ page }) => {
+      await open(page, "/components/card", { layout });
+      const card = stage(page, "CardBasic").locator(".glim-panel").first();
+      const look = await card.evaluate((c) => [getComputedStyle(c).backgroundColor, getComputedStyle(c).boxShadow, getComputedStyle(c).paddingTop]);
+      if (layout === "flat") expect(look.slice(0, 2)).toEqual(["rgba(0, 0, 0, 0)", "none"]);
+      else expect(look[1]).not.toBe("none");
+      expect(look[2]).toBe("20px");
+      await expect(card.locator(".glim-badge--notch")).toBeVisible();
+    });
+  }
+
   test("[card-title-slot] markup stands in the notch", async ({ page }) => {
     await open(page, "/components/card");
     await expect(stage(page, "CardTitleSlot").locator(".glim-panel-heading [data-dot]")).toHaveCount(1);
