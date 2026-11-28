@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const sv: NotifyCardText = {
   title: "Aviseringar",
   hint: "Varje kanal skickar till en tjänst. Lägg till så många du vill och testa var och en för sig.",
-  empty: "Ingen kanal än. Lägg till en så kan {app} nå dig.",
+  empty: "Ingen kanal än",
   add: "Lägg till kanal",
   search: "Sök kanaler",
   noMatch: "Ingen kanal matchar. ”Webhook” når nästan vilken tjänst som helst.",

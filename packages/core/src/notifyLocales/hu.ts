@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const hu: NotifyCardText = {
   title: "Értesítések",
   hint: "Minden csatorna egy szolgáltatásnak küld. Adj hozzá annyit, amennyit szeretnél, és teszteld őket egyenként.",
-  empty: "Még nincs csatorna. Adj hozzá egyet, és a {app} elér téged.",
+  empty: "Még nincs csatorna",
   add: "Csatorna hozzáadása",
   search: "Csatornák keresése",
   noMatch: "Egy csatorna sem egyezik. A „Webhook” szinte bármilyen szolgáltatást elér.",

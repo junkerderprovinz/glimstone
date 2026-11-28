@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const lv: NotifyCardText = {
   title: "Paziņojumi",
   hint: "Katrs kanāls sūta uz vienu pakalpojumu. Pievienojiet, cik vēlaties, un pārbaudiet katru atsevišķi.",
-  empty: "Kanāla vēl nav. Pievienojiet vienu, un {app} varēs jūs sasniegt.",
+  empty: "Kanāla vēl nav",
   add: "Pievienot kanālu",
   search: "Meklēt kanālus",
   noMatch: "Neviens kanāls neatbilst. „Webhook“ sasniedz gandrīz jebkuru pakalpojumu.",

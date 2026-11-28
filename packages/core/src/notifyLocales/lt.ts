@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const lt: NotifyCardText = {
   title: "Pranešimai",
   hint: "Kiekvienas kanalas siunčia į vieną paslaugą. Pridėk kiek nori ir išbandyk kiekvieną atskirai.",
-  empty: "Kanalų dar nėra. Pridėk vieną, ir {app} galės tave pasiekti.",
+  empty: "Kanalų dar nėra",
   add: "Pridėti kanalą",
   search: "Ieškoti kanalų",
   noMatch: "Joks kanalas neatitinka. „Webhook“ pasiekia beveik bet kurią paslaugą.",

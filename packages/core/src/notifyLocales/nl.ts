@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const nl: NotifyCardText = {
   title: "Meldingen",
   hint: "Elk kanaal stuurt naar één dienst. Voeg er zoveel toe als je wilt en test ze elk apart.",
-  empty: "Nog geen kanaal. Voeg er een toe, dan kan {app} je bereiken.",
+  empty: "Nog geen kanaal",
   add: "Kanaal toevoegen",
   search: "Kanalen zoeken",
   noMatch: "Geen kanaal past. Met \"Webhook\" bereik je bijna elke dienst.",

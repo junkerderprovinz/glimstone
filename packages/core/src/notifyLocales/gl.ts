@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const gl: NotifyCardText = {
   title: "Notificacións",
   hint: "Cada canle envía a un servizo. Engade tantas como queiras e proba cada unha por separado.",
-  empty: "Aínda non hai ningunha canle. Engade unha e {app} poderá avisarte.",
+  empty: "Aínda non hai ningunha canle",
   add: "Engadir canle",
   search: "Buscar canles",
   noMatch: "Ningunha canle coincide. «Webhook» chega a case calquera servizo.",

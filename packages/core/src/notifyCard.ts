@@ -99,7 +99,7 @@ export type NotifyResultWord =
 export interface NotifyCardText {
   title: string;
   hint: string;
-  /** In place of the rows while there is no channel. */
+  /** The empty state's title while there is no channel. An `{app}` in an app's own words is filled in. */
   empty: string;
   add: string;
   search: string;

@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const zh: NotifyCardText = {
   title: "通知",
   hint: "每个渠道发送到一个服务。想加几个就加几个，并逐个测试。",
-  empty: "还没有渠道。添加一个，{app} 就能联系到你。",
+  empty: "还没有渠道",
   add: "添加渠道",
   search: "搜索渠道",
   noMatch: "没有匹配的渠道。“Webhook”几乎可以连接任何服务。",

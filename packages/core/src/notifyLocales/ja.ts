@@ -3,7 +3,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 export const ja: NotifyCardText = {
   title: "通知",
   hint: "各チャンネルは 1 つのサービスに送ります。好きなだけ追加して、1 つずつテストできます。",
-  empty: "まだチャンネルがありません。1 つ追加すると、{app} から連絡が届くようになります。",
+  empty: "まだチャンネルがありません",
   add: "チャンネルを追加",
   search: "チャンネルを検索",
   noMatch: "一致するチャンネルがありません。「Webhook」ならほぼすべてのサービスに届きます。",
