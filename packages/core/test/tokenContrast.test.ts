@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { accentHovers, accentInks, accentSelectShares, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST } from '../src/contrast.ts';
+import { accentHovers, accentInks, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST } from '../src/contrast.ts';
 import { ACCENTS, hueVars, RAINBOW } from '../src/appearance.ts';
 import { srgbOf, type Oklab } from '../src/oklab.ts';
 
@@ -198,7 +198,6 @@ function oklabOfRgb(c: Rgba): Oklab {
 /** The theme as it stands after applyAccent(hex) wrote its overrides on the root. */
 function withAccent(theme: Record<string, string>, accent: string): Record<string, string> {
   const { light, dark: darkInk } = accentInks(accent);
-  const select = accentSelectShares(accent);
   const hovers = accentHovers(accent);
   return {
     ...theme,
@@ -207,8 +206,6 @@ function withAccent(theme: Record<string, string>, accent: string): Record<strin
     '--accent-soft': `rgba(${parse(accent).slice(0, 3).join(', ')}, 0.14)`,
     ...(light ? { '--accent-ink-light': light } : {}),
     ...(darkInk ? { '--accent-ink-dark': darkInk } : {}),
-    ...(select.light !== undefined ? { '--accent-select-share-light': `${select.light * 100}%` } : {}),
-    ...(select.dark !== undefined ? { '--accent-select-share-dark': `${select.dark * 100}%` } : {}),
     ...(hovers.light ? { '--accent-hover-light': hovers.light } : {}),
     ...(hovers.dark ? { '--accent-hover-dark': hovers.dark } : {}),
   };
@@ -350,81 +347,47 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
   });
 }
 
-// Where a selection's tint lies, as the layers under it from the card up: a nav
-// row on the rail, a tile on its resting wash, a chip on surface2, and a
-// segment in a groove, lifted onto the card on the light ramp.
-const SELECTION_GROUNDS: Record<string, string[]> = {
-  'a nav row': ['--stone-sidebar'],
-  'a tile': ['--tile-rest'],
-  'a chip': ['--stone-surface2'],
-  'a segment in a groove': ['--stone-surface3', '--select-lift'],
-};
+// A selection is the accent's fill under its ink (rule 3), and in reactive mode
+// a strip that owns one hue rests it on the muted grey until the strip is
+// reached.
+const SELECTED = ['.glim-sel .glim-sel-seg.glim-active', '.glim-sel-tile.glim-active', '.glim-nav-row.glim-active', '.glim-tree-row[aria-selected="true"]'];
 
-/** The tint laid over its grounds, as an opaque colour. */
-function tintOn(layers: string[], scope: Record<string, string>): Rgba {
-  let under = resolve('var(--stone-surface)', scope);
-  for (const layer of [...layers, '--accent-select']) under = parse(over(resolve(`var(${layer})`, scope), under));
-  return under;
-}
-
-const lift = { '--select-lift': 'light-dark(var(--stone-surface), transparent)' };
+test('every selection is the accent fill under the fill\'s ink, and hovers to the accent button\'s step', () => {
+  for (const selector of SELECTED) {
+    assert.equal(rule(selector)['background-color'], 'var(--accent)', selector);
+    assert.equal(rule(selector).color, 'var(--accent-contrast)', selector);
+  }
+  for (const selector of ['.glim-sel .glim-sel-seg.glim-active:not(:disabled):hover', '.glim-sel-tile.glim-active:hover', '.glim-nav-row.glim-active:hover']) {
+    assert.equal(rule(selector)['background-color'], 'var(--accent-hover)', selector);
+  }
+});
 
 for (const [themeName, theme] of Object.entries(THEMES)) {
-  test(`the text colour reads at 4.5:1 on a selection's tint for ${SWEEP.length} picked accents on ${themeName}`, () => {
-    const misses = [...ACCENTS.map((a) => a.hex), ...CUSTOM_ACCENTS, ...SWEEP].flatMap((accent) => {
-      const scope = { ...withAccent(theme, accent), ...lift };
-      const text = hex(resolve('var(--stone-text)', scope));
-      return Object.entries(SELECTION_GROUNDS)
-        .map(([what, layers]) => [what, contrastRatio(text, hex(tintOn(layers, scope)))] as const)
-        .filter(([, r]) => r < MIN_TEXT_CONTRAST)
-        .map(([what, r]) => `${accent} ${what}: ${r.toFixed(2)}:1`);
-    });
-    assert.deepEqual(misses, []);
-  });
-
-  test(`a selection's tint reads as a coloured button on every ground for every preset on ${themeName}`, () => {
+  test(`a selection stands apart from every ground it lies on for every preset on ${themeName}`, () => {
     for (const { name, hex: accent } of ACCENTS) {
-      const scope = { ...withAccent(theme, accent), ...lift };
-      for (const [what, layers] of Object.entries(SELECTION_GROUNDS)) {
-        const ground = hex(tintOn(layers, { ...scope, '--accent-select': 'transparent' }));
-        const tint = tintOn(layers, scope);
-        assert.ok(contrastRatio(hex(tint), ground) >= MIN_HOVER_STEP, `${name} ${what}`);
-        assert.ok(chroma(oklabOfRgb(tint)) >= 0.03 || chroma(oklabOfRgb(parse(accent))) < 0.06, `${name} ${what} chroma`);
+      const scope = withAccent(theme, accent);
+      const fill = hex(resolve('var(--accent)', scope));
+      for (const ground of ['--stone-sidebar', '--stone-surface', '--stone-surface2', '--stone-surface3']) {
+        const r = contrastRatio(fill, hex(resolve(`var(${ground})`, scope)));
+        assert.ok(r >= MIN_HOVER_STEP, `${name} on ${ground}: ${r.toFixed(3)}:1`);
       }
     }
   });
 
-  test(`a rainbow position's selection keeps the text colour at 4.5:1 on its tint on ${themeName}`, () => {
-    const position = block('[data-rainbow] .glim-hue', '--accent-select');
+  test(`a rainbow position's selection reads its ink at 4.5:1 on its hue on ${themeName}`, () => {
+    const position = block('[data-rainbow] .glim-hue', '--accent');
     RAINBOW.forEach((hue, i) => {
-      const scope = { ...theme, ...hueVars(i), [`--rb-${i}`]: hue, ...position, ...lift };
-      for (const [what, layers] of Object.entries(SELECTION_GROUNDS)) {
-        assert.ok(contrastRatio(hex(resolve('var(--stone-text)', scope)), hex(tintOn(layers, scope))) >= MIN_TEXT_CONTRAST, `position ${i} ${what}`);
-      }
+      const scope = { ...theme, ...hueVars(i), [`--rb-${i}`]: hue, [`--rb-ink-${i}`]: contrastOn(hue), '--accent': position['--accent']!, '--accent-contrast': position['--accent-contrast']! };
+      const r = contrastRatio(hex(resolve('var(--accent-contrast)', scope)), hex(resolve('var(--accent)', scope)));
+      assert.ok(r >= MIN_TEXT_CONTRAST, `position ${i}: ${r.toFixed(2)}:1`);
     });
   });
 
-  test(`reactive rests a selection on a neutral step the text colour reads on, on ${themeName}`, () => {
-    const rest = block("[data-rainbow='reactive'] .glim-hue", '--accent-select');
-    const scope = { ...theme, '--accent-select': rest['--accent-select']!, ...lift };
-    for (const [what, layers] of Object.entries(SELECTION_GROUNDS)) {
-      const tint = hex(tintOn(layers, scope));
-      assert.ok(contrastRatio(hex(resolve('var(--stone-text)', scope)), tint) >= MIN_TEXT_CONTRAST, `${what} words`);
-      assert.ok(contrastRatio(tint, hex(tintOn(layers, { ...scope, '--accent-select': 'transparent' }))) >= MIN_HOVER_STEP, `${what} step`);
-    }
-  });
-
-  test(`a chosen segment stands apart from its groove for every preset on ${themeName}`, () => {
-    for (const { name, hex: accent } of ACCENTS) {
-      const scope = { ...withAccent(theme, accent), ...lift };
-      // On the light ramp a light accent's tint lands near the groove's
-      // lightness and stands apart by its colour, so the distance is taken in
-      // OKLab rather than as a contrast.
-      const groove = oklabOfRgb(tintOn(['--stone-surface3'], { ...scope, '--accent-select': 'transparent' }));
-      const chosen = oklabOfRgb(tintOn(SELECTION_GROUNDS['a segment in a groove']!, scope));
-      const d = Math.hypot(...chosen.map((c, k) => c - groove[k]!));
-      assert.ok(d >= 0.04, `${name}: ${d.toFixed(3)}`);
-    }
+  test(`reactive rests a selection on the muted grey, its ink still at 4.5:1, on ${themeName}`, () => {
+    const rest = block("[data-rainbow='reactive'] .glim-hue", '--accent-contrast');
+    const scope = { ...theme, '--rest-fill': rest['--accent']!, '--rest-ink': rest['--accent-contrast']! };
+    const r = contrastRatio(hex(resolve('var(--rest-ink)', scope)), hex(resolve('var(--rest-fill)', scope)));
+    assert.ok(r >= MIN_TEXT_CONTRAST, `${r.toFixed(2)}:1`);
   });
 }
 

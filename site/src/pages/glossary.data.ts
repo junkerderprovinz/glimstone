@@ -338,8 +338,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ['Selector variant="well" equalWidth', ".glim-sel--well"],
         components: ["Selector"],
         text: {
-          en: "The groove form of the one horizontal selector: segments of equal width flush in one track, only the picked one tinted. For a small fixed set such as Light, Dark, System. This is the default.",
-          de: "Die Rillenform des einen waagerechten Wählers: gleich breite Segmente bündig in einer Bahn, nur das gewählte ist getönt. Für einen kleinen festen Satz wie Hell, Dunkel, System. Das ist die Vorgabe.",
+          en: "The groove form of the one horizontal selector: segments of equal width flush in one track, only the picked one filled. For a small fixed set such as Light, Dark, System. This is the default.",
+          de: "Die Rillenform des einen waagerechten Wählers: gleich breite Segmente bündig in einer Bahn, nur das gewählte ist gefüllt. Für einen kleinen festen Satz wie Hell, Dunkel, System. Das ist die Vorgabe.",
         },
       },
       {
@@ -350,8 +350,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ['Selector variant="chip"', ".glim-sel--chip"],
         components: [],
         text: {
-          en: "Each segment is a quiet badge of its own, the picked one tinted. For targets of equal weight, such as a filter.",
-          de: "Jedes Segment ist ein eigenes leises Badge, das gewählte getönt. Für gleichrangige Ziele, etwa einen Filter.",
+          en: "Each segment is a quiet badge of its own, the picked one filled. For targets of equal weight, such as a filter.",
+          de: "Jedes Segment ist ein eigenes leises Badge, das gewählte gefüllt. Für gleichrangige Ziele, etwa einen Filter.",
         },
       },
       {
@@ -398,8 +398,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: [],
         rules: [5, 21],
         text: {
-          en: "The vertical selector: rows one below the other with no dot and no box, picked means tinted, in multiple choice too. A tile with nothing behind it yet is dimmed, not hidden. In a well the resting tiles step up one surface. The settings navigation draws a settings area's pages as these tiles with cards.",
-          de: "Der senkrechte Selektor: Zeilen untereinander ohne Punkt und Kästchen, gewählt heißt getönt, auch bei Mehrfachauswahl. Eine Kachel, hinter der noch nichts steht, ist gedimmt, nicht versteckt. In einer Mulde steigen die ruhenden Kacheln eine Fläche auf. Mit Karten zeichnet die Einstellungsnavigation die Seiten eines Einstellungsbereichs als diese Kacheln.",
+          en: "The vertical selector: rows one below the other with no dot and no box, picked means filled, in multiple choice too. A tile with nothing behind it yet is dimmed, not hidden. In a well the resting tiles step up one surface. The settings navigation draws a settings area's pages as these tiles with cards.",
+          de: "Der senkrechte Selektor: Zeilen untereinander ohne Punkt und Kästchen, gewählt heißt gefüllt, auch bei Mehrfachauswahl. Eine Kachel, hinter der noch nichts steht, ist gedimmt, nicht versteckt. In einer Mulde steigen die ruhenden Kacheln eine Fläche auf. Mit Karten zeichnet die Einstellungsnavigation die Seiten eines Einstellungsbereichs als diese Kacheln.",
         },
         also: [{ en: "Row tile", de: "Zeilenkachel", abbr: "ZK", code: ".glim-sel-tile" }],
       },
@@ -992,8 +992,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["SidebarRow"],
         rules: [5],
         text: {
-          en: "One destination in the rail, the navigation on the left. Active means a tint of the accent under the name, never a bar beside it. The rail itself is a card with a surface token of its own.",
-          de: "Ein Ziel in der Schiene, der Navigation links. Aktiv heißt eine Tönung des Akzents unter dem Namen, nie ein Balken daneben. Die Schiene selbst ist eine Karte mit eigenem Flächen-Token.",
+          en: "One destination in the rail, the navigation on the left. Active means filled with the accent, never a bar beside it. The rail itself is a card with a surface token of its own.",
+          de: "Ein Ziel in der Schiene, der Navigation links. Aktiv heißt mit dem Akzent gefüllt, nie ein Balken daneben. Die Schiene selbst ist eine Karte mit eigenem Flächen-Token.",
         },
         also: [{ en: "Rail", de: "Schiene", code: "--stone-sidebar" }],
       },

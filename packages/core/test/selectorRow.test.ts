@@ -195,7 +195,8 @@ test('a tab panel comes in from the side of the tab it came from', () => {
 
 test('a strip that picks one value draws its choice on a thumb that glides', () => {
   const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-  assert.match(css, /\.glim-sel-thumb \{[^}]*position: absolute;[^}]*background-image: linear-gradient\(var\(--accent-select\), var\(--accent-select\)\);/);
+  assert.match(css, /\.glim-sel-thumb \{[^}]*position: absolute;[^}]*background-color: var\(--accent\);/);
+  assert.match(css, /\.glim-sel:has\(> \.glim-sel-seg\.glim-active:not\(:disabled\):hover\) > \.glim-sel-thumb \{ background-color: var\(--accent-hover\); \}/);
   assert.match(css, /\.glim-sel-thumb\[data-placed\] \{[^}]*transition: translate var\(--motion-page-dur\) var\(--motion-spring\)/);
   assert.match(css, /\.glim-sel:has\(> \.glim-sel-thumb\[data-placed\]\) \.glim-sel-seg\.glim-active \{[^}]*background-color: transparent;/);
   assert.match(css, /\.glim-sel--chip:has\(> \.glim-sel-thumb\) \{[^}]*background-color: var\(--stone-surface3\);/);

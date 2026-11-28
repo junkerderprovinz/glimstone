@@ -48,7 +48,7 @@ The tiles first stood on the quiet `--tile-rest` wash at 40px, and beside the ca
 
 A chosen nav row, tile and segment were filled with the accent, and an idle tab's glyph showed the accent at rest outside reactive mode. A settings page then carried a yellow rail row, a yellow tab, a yellow tile and a yellow segment in every card, and its one main action was the fifth yellow thing on the screen. Two ways out were drawn side by side: a short accent stroke before the chosen row, and a light tint of the accent with the words in its ink. The stroke is a vertical mark (rule 5) and loses its shape under the square corner setting, so the tint was taken. The glow the light engine had given the chosen segment came off with the fill, since a tint does not shed light.
 
-The tint was a 14% wash at first, with the words and the glyph in a deeper accent ink. On the preview it read as coloured text on a faint ground, and the owner asked for plain words on a stronger ground. The words went to the text colour and the tint to 36% on light and 30% on dark, the most that keeps the text at 4.5:1 on Sunflower over a dark groove.
+The tint was a 14% wash at first, with the words and the glyph in a deeper accent ink, and then a 36% and 30% tint under words in the text colour. On the preview the first read as coloured text on a faint ground and the second as a weakened accent, and the owner asked for the chosen thing to glow in the accent itself. A selection went back to the full fill under the fill's ink, with the main button's hover and its glow. What stayed from the tint is the grey glyph at rest, which leaves the colour to the chosen tab and the main action.
 
 ## Rule 6: a row's buttons appear on hover and on focus
 

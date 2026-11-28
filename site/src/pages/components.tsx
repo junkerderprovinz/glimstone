@@ -457,7 +457,7 @@ export function SelectorPage() {
       <ul>
         <li>
           <code>chip</code> is the bare strip, every segment a quiet badge at rest. <code>well</code> sets the segments in
-          one groove, and only the chosen one is tinted.
+          one groove, and only the chosen one is filled.
         </li>
         <li>
           <code>equalWidth</code> pins every segment to the widest label, at least 200px where the row has room, so the
@@ -474,10 +474,10 @@ export function SelectorPage() {
       </ul>
       <H2>Colour</H2>
       <p>
-        The chosen segment is tinted with the accent, with its words in the text colour. The full accent fill
-        is kept for a view's one main action. Under rainbow a selector that sets a value tints its chosen segment in one
-        colour, its place among the page's selectors. A tab strip, given a <code>hueOffset</code>, keeps a colour per
-        tab: an idle tab's glyph rests grey and shows the tab's colour under the pointer, and the chosen tab is tinted in it.
+        The chosen segment is filled with the accent, with its words in the fill's ink, as on the main button. Under
+        rainbow a selector that sets a value fills its chosen segment in one colour, its place among the page's
+        selectors. A tab strip, given a <code>hueOffset</code>, keeps a colour per tab: an idle tab's glyph rests grey
+        and shows the tab's colour under the pointer, and the chosen tab is filled with it.
       </p>
       <H2>Vertical tiles</H2>
       <Demo name="SelectorTiles" left />
@@ -563,18 +563,18 @@ export function SidebarRowPage() {
           itself, with its brand block and its groups, belongs to the app.
         </li>
         <li>
-          The active row is tinted with the accent, with its name in the text colour. Nothing else marks it: no
-          bar beside it, no border.
+          The active row is filled with the accent, with its name in the fill's ink. Nothing else marks it: no bar
+          beside it, no border.
         </li>
         <li>
           An idle row's glyph rests grey and takes its colour, the accent or its rainbow position, under the pointer. On
-          the active row the colour is in the tint, and the glyph stands in the text colour.
+          the active row the glyph reads the fill's ink.
         </li>
         <li>
           The rail has a label mode of its own. Glyph mode narrows the rail to <code>--rail-narrow</code>; reactive keeps
           the full width and slides the name back in.
         </li>
-        <li>A count wears its row's colours, on the active row as well.</li>
+        <li>A count wears its row's colours, and on the active row the two swap.</li>
       </ul>
       <H2>Accessibility</H2>
       <ul>
@@ -631,7 +631,7 @@ const groups = [
       <ul>
         <li>
           Each page is a tile with a card's surface, its lift and its light edge, 48px high and 8px from the next, with
-          no group titles. It hovers as a tile does, and the chosen one takes the tint every selection takes.
+          no group titles. It hovers as a tile does, and the chosen one is filled with the accent and keeps its lift.
         </li>
         <li>
           With <code>onReorder</code> the person puts them in an order of their own: hold a tile and drag it, or move it
@@ -1933,7 +1933,7 @@ export function TreePage() {
           This is the one thing that opens in place (rule 26), because the rows are what it is for: a fold hides a part of
           a page, and a tree's rows are the content being walked through.
         </li>
-        <li>The chosen row is tinted with the accent. Double click and Enter report the row as acted on, for a picker that takes it at once.</li>
+        <li>The chosen row is filled with the accent. Double click and Enter report the row as acted on, for a picker that takes it at once.</li>
         <li>A row gets the glyph it names, and <code>openGlyph</code> while it is open.</li>
         <li>It draws no ground of its own, so it goes into a <code>glim-well</code> or a card as it is.</li>
       </ul>

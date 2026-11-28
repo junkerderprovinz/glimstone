@@ -2102,8 +2102,8 @@ test.describe("Selector", () => {
       return glyph(name);
     };
     expect(await reached("Look")).not.toBe(await reached("Storage"));
-    const tint = (el: Locator) => el.evaluate((b) => getComputedStyle(b).backgroundImage);
-    expect(await tint(theme(page).locator(".glim-sel-thumb"))).not.toBe(await tint(shown(page).getByRole("button", { name: "Running" })));
+    const fill = (el: Locator) => el.evaluate((b) => getComputedStyle(b).backgroundColor);
+    expect(await fill(theme(page).locator(".glim-sel-thumb"))).not.toBe(await fill(shown(page).getByRole("button", { name: "Running" })));
   });
 
   test("[tiles-role] a vertical tab list of links", async ({ page }) => {
@@ -5067,11 +5067,11 @@ test.describe("SignInCard", () => {
     expect(seen[0]).not.toBe(seen[1]);
   });
 
-  test("[signin-theme] OLED puts the page on black and the card one step down", async ({ page }) => {
+  test("[signin-theme] OLED puts the page on black and the card a visible step off it", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await open(page, "/components/sign-in-card", { oled: true });
     expect(await ground(stage(page, "SignInCardBasic").locator(".glim-signin"))).toBe("rgb(0, 0, 0)");
-    expect(await ground(card(page))).toMatch(/^oklch\(0\.175 /);
+    expect(await ground(card(page))).toMatch(/^oklch\(0\.22 /);
   });
 
   test("[signin-width] 24rem wide, a phone's width less 16px either side", async ({ page }) => {
@@ -6378,7 +6378,7 @@ test.describe("Fortress", () => {
   for (const [name, look, card, row, floating] of [
     ["dark", { theme: "dark" }, /^oklch\(0\.235 /, /^oklch\(0\.29 /, /^oklch\(0\.275 /],
     ["light", { theme: "light" }, /^oklch\(0\.997 /, /^oklch\(0\.955 /, /^rgb\(255, 255, 255\)$/],
-    ["OLED", { theme: "dark", oled: true }, /^oklch\(0\.175 /, /^oklch\(0\.235 /, /^oklch\(0\.235 /],
+    ["OLED", { theme: "dark", oled: true }, /^oklch\(0\.22 /, /^oklch\(0\.28 /, /^oklch\(0\.28 /],
   ] as const) {
     test(`[fortress-modes] the cards and rows take the ${name} surfaces`, async ({ page }) => {
       await open(page, "/components/fortress", look);

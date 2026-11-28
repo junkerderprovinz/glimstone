@@ -429,22 +429,6 @@
         }
       }
     },
-    "select-share-light": {
-      "$value": "36%",
-      "$description": "How much of the accent a selection's tint carries on each ramp: enough to read as a coloured button, short of the full fill that belongs to the one main action and the small marks. The words and the glyph on it are the text colour, and the share is the most that keeps them at 4.5:1 on the deepest ground a selection lies on, a chip's surface2 on the light ramp and a groove's surface3 on the dark ones. Every preset and rainbow position holds at these shares; applyAccent sets --accent-select-share-light or --accent-select-share-dark where a picked colour needs less (accentSelectShares in contrast.ts)."
-    },
-    "select-share-dark": {
-      "$value": "30%"
-    },
-    "accent-select": {
-      "$value": "color-mix(in srgb, {colour.accent} var(--accent-select-share-light, {colour.select-share-light}), transparent)",
-      "$description": "A selection: the chosen nav row, tile, segment or tree row, the accent laid over what it lies on at the ramp's share. A rainbow position tints it with its hue, and reactive mode rests it on a neutral step until the selection is reached.",
-      "$extensions": {
-        "org.glimstone": {
-          "dark": "color-mix(in srgb, {colour.accent} var(--accent-select-share-dark, {colour.select-share-dark}), transparent)"
-        }
-      }
-    },
     "status-info-text": {
       "$value": "oklch(0.5 0.1 86.7)",
       "$type": "color",
