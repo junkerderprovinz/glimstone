@@ -1549,7 +1549,9 @@ test.describe("Toast", () => {
     const stack = page.locator(".glim-toast-stack");
     const look = await stack.evaluate((s) => {
       const shown = [...s.children].filter((c) => getComputedStyle(c).display !== "none");
-      return { shown: shown.length, height: s.getBoundingClientRect().height, width: shown[0].getBoundingClientRect().width };
+      // A card behind the newest is drawn smaller on purpose, so the width is the front card's.
+      const front = shown.find((c) => !c.hasAttribute("data-behind"))!;
+      return { shown: shown.length, height: s.getBoundingClientRect().height, width: front.getBoundingClientRect().width };
     });
     expect(look.shown).toBe(2);
     expect(look.height).toBeLessThanOrEqual(700 * 0.45);
