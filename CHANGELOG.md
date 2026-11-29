@@ -76,6 +76,7 @@ GlimStone 5 changes the look far more than the API. The ground, the surfaces and
 - **A press on an "(i)" keeps its bubble open** on a page wired with `wireTooltips`, where the press used to close it at once. A press elsewhere, Escape or a scroll close it.
 - **A toast's close cross sits centred on its first line,** also when the message wraps, and a glyph segment in the Selector is measured at its square, so the segments line up.
 - **Apps hear of a new GlimStone only once npm serves it.** The announcement waits until every package of the new version answers on npm.
+- **Reset stops a running `Timer`** and waits for Start, where it used to count again from the start.
 - **`signInRoot` trims slashes without a backtracking regular expression**, so a root of many slashes no longer takes time that grows with its length.
 - **A dim selector tile keeps its label readable,** and only its glyph steps back, and outside a host theme the fortress card's quiet line takes the secondary text colour instead of a fixed grey.
 

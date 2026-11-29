@@ -43,6 +43,12 @@ const service = useMachine(
 );
 const api = computed(() => timer.connect(service, normalizeProps));
 const spoken = computed(() => words.value.spoken(api.value.time.hours, api.value.time.minutes, api.value.time.seconds));
+
+// Zag's reset keeps a running timer going, and Reset waits for Start, so a running timer pauses first.
+function reset() {
+  api.value.pause();
+  api.value.reset();
+}
 </script>
 
 <template>
@@ -58,7 +64,7 @@ const spoken = computed(() => words.value.spoken(api.value.time.hours, api.value
       <Button v-if="api.running" :label="words.pause" :label-key="null" :glyph="IconPause" @click="api.pause()" />
       <Button v-else-if="api.paused" :label="words.resume" :label-key="null" :glyph="IconPlay" @click="api.resume()" />
       <Button v-else :label="words.start" :label-key="null" :glyph="IconPlay" @click="api.start()" />
-      <Button :label="words.reset" :label-key="null" :glyph="IconResetArrow" @click="api.reset()" />
+      <Button :label="words.reset" :label-key="null" :glyph="IconResetArrow" @click="reset" />
     </div>
   </div>
 </template>

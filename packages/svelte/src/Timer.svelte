@@ -41,6 +41,11 @@
     onComplete: () => onComplete?.(),
   }));
   const api = $derived(timer.connect(service, normalizeProps));
+  // Zag's reset keeps a running timer going, and Reset waits for Start, so a running timer pauses first.
+  function reset() {
+    api.pause();
+    api.reset();
+  }
   const spoken = $derived(words.spoken(api.time.hours, api.time.minutes, api.time.seconds));
 </script>
 
@@ -57,6 +62,6 @@
     {:else}
       <Button label={words.start} labelKey={null} glyph={IconPlay} onClick={() => api.start()} />
     {/if}
-    <Button label={words.reset} labelKey={null} glyph={IconResetArrow} onClick={() => api.reset()} />
+    <Button label={words.reset} labelKey={null} glyph={IconResetArrow} onClick={reset} />
   </div>
 </div>

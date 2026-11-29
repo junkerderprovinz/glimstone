@@ -29,6 +29,11 @@ export function Timer({ countdown = false, startMs = 0, targetMs, autoStart = fa
   const service = useMachine(timer.machine, { id: useId(), countdown, startMs, targetMs, autoStart, interval: 250, onComplete });
   const api = timer.connect(service, normalizeProps);
   const { hours, minutes, seconds } = api.time;
+  // Zag's reset keeps a running timer going, and Reset waits for Start, so a running timer pauses first.
+  const reset = () => {
+    api.pause();
+    api.reset();
+  };
   return (
     <div data-glim="Timer" {...api.getRootProps()} className="glim-timer">
       <div {...api.getAreaProps()} role="timer" aria-label={words.spoken(hours, minutes, seconds)} data-running={api.running ? "" : undefined} className="glim-timer-figure glim-num">
@@ -46,7 +51,7 @@ export function Timer({ countdown = false, startMs = 0, targetMs, autoStart = fa
         ) : (
           <Button label={words.start} labelKey={null} glyph={<IconPlay />} onClick={api.start} />
         )}
-        <Button label={words.reset} labelKey={null} glyph={<IconResetArrow />} onClick={api.reset} />
+        <Button label={words.reset} labelKey={null} glyph={<IconResetArrow />} onClick={reset} />
       </div>
     </div>
   );

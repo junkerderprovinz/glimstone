@@ -38,6 +38,11 @@ export function Timer(raw: TimerProps) {
     onComplete: () => props.onComplete?.(),
   }));
   const api = createMemo(() => timer.connect(service, normalizeProps));
+  // Zag's reset keeps a running timer going, and Reset waits for Start, so a running timer pauses first.
+  const reset = () => {
+    api().pause();
+    api().reset();
+  };
   const spoken = () => words().spoken(api().time.hours, api().time.minutes, api().time.seconds);
   return (
     <div data-glim="Timer" {...api().getRootProps()} class="glim-timer">
@@ -57,7 +62,7 @@ export function Timer(raw: TimerProps) {
             <Button label={words().resume} labelKey={null} glyph={<IconPlay />} onClick={() => api().resume()} />
           </Match>
         </Switch>
-        <Button label={words().reset} labelKey={null} glyph={<IconResetArrow />} onClick={() => api().reset()} />
+        <Button label={words().reset} labelKey={null} glyph={<IconResetArrow />} onClick={reset} />
       </div>
     </div>
   );

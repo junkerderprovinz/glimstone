@@ -80,8 +80,10 @@ test.describe("Timer", () => {
     await button(page, "Start").click();
     await expect(figure(page)).not.toHaveText("00:00:03", { timeout: 3_000 });
     await button(page, "Reset").click();
+    await expect(button(page, "Start")).toBeVisible({ timeout: 1_000 });
     await expect(figure(page)).toHaveText("00:00:03");
-    await expect(button(page, "Start")).toBeVisible();
+    await page.waitForTimeout(1_200);
+    await expect(figure(page)).toHaveText("00:00:03");
   });
 
   test("[timer-accent] while it runs the figure takes the accent's ink", async ({ page }) => {
