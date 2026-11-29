@@ -11,14 +11,6 @@
 - `GlimTheme.inkMix` and the `focusRing` argument of `GlimTheme` and `copyWith` are gone, as 4.5.0 announced. Use `inkLightness`, and read the ring from `GlimDerived.focusRing`. `glimstone-migrate` still rewrites both.
 - The example app takes the accent, light, glyphs and motion from its address, and the site's Flutter demos show the switch and the card.
 
-## 4.9.2
-
-- No changes for Flutter. The sign-in rows, MultiSelect and the office marks are in the web packages.
-
-## 4.9.1
-
-- No changes for Flutter. The notification card is in the web packages.
-
 ## 4.9.0
 
 - No changes for Flutter. The sign-in parts and the path field fix are in the web packages.
