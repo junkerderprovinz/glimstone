@@ -28,7 +28,7 @@ function declared(selector: string, property: string): string {
   let found = '';
   for (const r of rules) {
     if (!r.selectors.includes(selector)) continue;
-    const m = r.body.match(new RegExp(`(?<![\w-])${property}\s*:\s*([^;]+);`));
+    const m = r.body.match(new RegExp(`(?<![\\w-])${property}\\s*:\\s*([^;]+);`));
     if (m) found = m[1]!.trim();
   }
   return found;
