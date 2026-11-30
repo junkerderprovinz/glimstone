@@ -992,10 +992,10 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["SidebarRow"],
         rules: [5],
         text: {
-          en: "One destination in the rail, the navigation on the left. Active means filled with the accent, never a bar beside it. The rail itself is a card with a surface token of its own.",
-          de: "Ein Ziel in der Schiene, der Navigation links. Aktiv heißt mit dem Akzent gefüllt, nie ein Balken daneben. Die Schiene selbst ist eine Karte mit eigenem Flächen-Token.",
+          en: "One destination in the rail, the navigation on the left. Active means filled with the accent, never a bar beside it. The rail itself is a card with a surface token of its own and the light edge every surface catches.",
+          de: "Ein Ziel in der Schiene, der Navigation links. Aktiv heißt mit dem Akzent gefüllt, nie ein Balken daneben. Die Schiene selbst ist eine Karte mit eigenem Flächen-Token und der Lichtkante, die jede Fläche fängt.",
         },
-        also: [{ en: "Rail", de: "Schiene", code: "--stone-sidebar" }],
+        also: [{ en: "Rail", de: "Schiene", code: ".glim-sidebar" }],
       },
       {
         id: "settings-nav",

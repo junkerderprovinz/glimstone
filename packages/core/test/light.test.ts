@@ -126,6 +126,17 @@ test('the grain\'s specks vary in lightness, so the overlay lightens some and da
   assert.equal(matrix[19], 1);
 });
 
+test('the rail catches the light edge the cards do, but takes no lift', () => {
+  const m = css.match(/\n\s*\.glim-sidebar \{([^}]*)\}/);
+  assert.ok(m, 'no .glim-sidebar rule');
+  assert.match(m[1]!, /background-color: var\(--stone-sidebar\);/);
+  assert.match(m[1]!, /border-radius: var\(--radius-card\);/);
+  assert.match(m[1]!, /box-shadow: var\(--light-edge\), var\(--hairline\);/);
+  assert.doesNotMatch(m[1]!, /elevation/);
+  const forced = css.slice(css.indexOf('@media (forced-colors: active) {\n    :is(.glim-card'));
+  assert.match(forced.slice(0, forced.indexOf('}')), /\.glim-sidebar/);
+});
+
 test('the lit parts read the light tokens', () => {
   assert.match(css, /\.glim-btn--neutral \{[^}]*box-shadow: var\(--elevation-control\)/);
   assert.match(css, /\.glim-btn--accent \{[^}]*background-image: var\(--light-sheen\);[^}]*box-shadow: var\(--elevation-accent\)/);

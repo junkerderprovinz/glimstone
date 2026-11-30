@@ -31,6 +31,7 @@ export default function SidebarRail() {
   return (
     <nav
       aria-label="Main"
+      className="glim-sidebar"
       style={{
         display: "flex",
         flexDirection: "column",
@@ -39,8 +40,6 @@ export default function SidebarRail() {
         width: narrow ? "var(--rail-narrow)" : "14rem",
         height: 300,
         padding: 12,
-        borderRadius: "var(--radius-card)",
-        background: "var(--stone-sidebar)",
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>{MAIN.map(row)}</div>

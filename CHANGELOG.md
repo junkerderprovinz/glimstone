@@ -2,6 +2,16 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🧩 Adopting apps
+
+- **Put `glim-sidebar` on the rail.** It gives the rail its stone, the card's radius and the light engine's top edge, so the rail catches the light the cards beside it do. It replaces a background and a radius the app set by hand, such as `rounded-card bg-stone-sidebar`.
+
+## 🐛 Fixed
+
+- **The rail catches the light.** It stood outside the light engine, plain at every level while the cards beside it took the edge and the glow. `.glim-sidebar` draws the edge without the raised step's shadow, rings it under the contrast step and edges it in a Windows contrast theme.
+
 ## 5.0.0 - 2026-11-28
 
 GlimStone 5 changes the look far more than the API. The ground, the surfaces and the text move from Carbon's greys to stone, OKLCH steps that take a faint share of the accent's hue, and nothing draws a frame round a card, a field, a list or a menu. Light, glyph style and layout join the look as three new settings, IBM Plex Sans is the house font, and whatever moves springs through the motion engine. A list row shows one action and a More menu, and an overview opens with a sentence on how things stand. TimePicker, TimeRangePicker, SettingsNav, StatusSummary, NotifyCard, MultiSelect, Chart and Sparkline are new, the sign-in lists stand in connection rows, the site opens on a start page, and Flutter gets the same stone, engines and font as the web. `glimstone-migrate` renames the carbon tokens and reports what a person has to look at. The names 5.0 replaces are gone, so an app runs it before it moves up.

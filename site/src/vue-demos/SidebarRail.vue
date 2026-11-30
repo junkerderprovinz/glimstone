@@ -21,14 +21,12 @@ const rail = computed(() => ({
   width: mode.value === "glyph" ? "var(--rail-narrow)" : "14rem",
   height: "300px",
   padding: "12px",
-  borderRadius: "var(--radius-card)",
-  background: "var(--stone-sidebar)",
 }));
 const group = { display: "flex", flexDirection: "column" as const, gap: "4px" };
 </script>
 
 <template>
-  <nav aria-label="Main" :style="rail">
+  <nav aria-label="Main" class="glim-sidebar" :style="rail">
     <div :style="group">
       <SidebarRow
         v-for="(r, i) in MAIN"
