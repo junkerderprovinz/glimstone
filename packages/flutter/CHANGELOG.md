@@ -1,3 +1,7 @@
+## 5.0.1
+
+- No changes for Flutter. The rail's light is in the web packages.
+
 ## 5.0.0
 
 - The ground, the surfaces and the text are stone, written from the same token files as the web. `GlimTheme`'s `carbon*` colours are `stone*` now (`carbonBg` is `stoneGround`), and the old getters and constructor arguments are gone. `glimstone-migrate` rewrites them in Dart, so run it before moving up.

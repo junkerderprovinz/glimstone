@@ -2,7 +2,9 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## Unreleased
+## 5.0.1 - 2026-12-01
+
+GlimStone 5.0.1 brings the rail into the light engine.
 
 ## 🧩 Adopting apps
 
