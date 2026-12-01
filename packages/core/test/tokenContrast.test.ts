@@ -569,6 +569,31 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
   });
 }
 
+// What floats over the page and holds a button: a window, a toast, a popover,
+// a hover card and a floating panel.
+const FLOATING = ':is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel)';
+
+for (const [themeName, theme] of Object.entries(THEMES)) {
+  test(`a quiet button stands a visible step off a window and lights one more on ${themeName}`, () => {
+    const rest = fillOf(`${FLOATING} .glim-btn--subtle`);
+    const lit = fillOf(`${FLOATING} .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)`);
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(theme, accent);
+      const ground = resolve('var(--surface-overlay)', scope);
+      const at = (fill: string) => over(resolve(fill, scope), ground);
+      const steps: [string, string, string][] = [
+        ['at rest', hex(ground), at(rest)],
+        ['under the pointer', at(rest), at(lit)],
+      ];
+      return steps.flatMap(([what, a, b]) => {
+        const r = contrastRatio(a, b);
+        return r < MIN_HOVER_STEP ? [`${accent} ${what}: ${r.toFixed(3)}:1`] : [];
+      });
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}
+
 // The ground, the surfaces and the text ramp: OKLCH lightness steps that take
 // a faint tint in the accent's hue, never more chroma than a stone shows.
 const STONE = [

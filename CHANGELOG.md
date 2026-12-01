@@ -6,11 +6,12 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🧩 Adopting apps
 
-- **Nothing to change.** Empty states turn quiet as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes `.glim-empty-glyph` and `.glim-empty-title` from it again.
+- **Nothing to change.** Empty states turn quiet and a quiet button stands off a window as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes `.glim-empty-glyph`, `.glim-empty-title` and the two rules for a quiet button in a window from it again.
 
 ## 🎨 Design
 
 - **An empty state is quiet.** Its glyph stands bare, with no tile behind it, and the glyph and the title take the muted text colour, so a page of empty cards no longer reads as a page of messages. The muted colour keeps 4.5:1 on a card and on the ground in every theme, and an empty state inside a card stays 80px tall.
+- **A quiet button stands off a window.** On the dark ramps a window's ground sat within a hair of surface2, and on OLED exactly on it, so a quiet button there, such as a list row's action or a toast's Undo, read as plain words. In a window, a toast, a popover, a hover card and a floating panel it rests on surface3 and hovers to `--hover-raised` on the dark ramps, and stands 1.36:1 off the window on dark and 1.20:1 on OLED, up from 1.04:1 and 1.00:1. The light ramp keeps surface2, which already stood 1.14:1 off the white window, as far as it stands off a card.
 
 ## 5.0.1 - 2026-12-01
 

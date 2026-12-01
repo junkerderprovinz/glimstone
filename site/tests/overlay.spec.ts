@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { open, relook, stage } from "./page";
+import { contrast, open, relook, stage } from "./page";
 
 const inert = (el: Locator) => el.evaluate((e) => !!e.closest("[inert]"));
 
@@ -23,6 +23,18 @@ test.describe("Window", () => {
     await page.keyboard.press("Escape");
     await expect(columns(page)).toHaveCount(0);
     expect(await inert(trigger)).toBe(false);
+  });
+
+  test("[window-quiet] a quiet button stands a visible step off the window in every theme", async ({ page }) => {
+    await open(page, "/components/window");
+    for (const look of [{ theme: "dark" }, { theme: "dark", oled: true }, { theme: "light" }]) {
+      await relook(page, look);
+      await stage(page, "WindowColumns").getByRole("button", { name: "Choose columns" }).click();
+      const quiet = columns(page).getByRole("button", { name: "About columns" });
+      expect(await contrast(quiet, true), JSON.stringify(look)).toBeGreaterThanOrEqual(1.08);
+      await page.keyboard.press("Escape");
+      await expect(columns(page)).toHaveCount(0);
+    }
   });
 });
 

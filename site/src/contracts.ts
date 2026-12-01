@@ -483,6 +483,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "window-backdrop", when: "A press lands beside the window", then: "It closes, unless closeOnBackdrop is off while the window holds typed input." },
       { id: "window-action-state", when: "A foot action runs and reports", then: "It shows the busy ring in place of its glyph at the same width, and takes the tone it is given, such as ok or danger." },
       { id: "window-inert", when: "A window is open", then: "Everything behind it is inert, the page and any window under it, so neither the pointer nor a screen reader reaches them. Closing it gives them back." },
+      { id: "window-quiet", when: "A quiet button stands in the window", then: "Its fill stands a visible step off the window in the dark, OLED and light themes, as it does on a card." },
       { id: "window-action-attrs", when: "An action names attributes", then: "Its foot button carries them." },
       { id: "window-card", when: "The caller asks for the card", then: "The window hands over its card element." },
       { id: "window-title-slot", when: "The notch holds markup, such as a count", then: "It is drawn, and the title alone stays the window's name." },

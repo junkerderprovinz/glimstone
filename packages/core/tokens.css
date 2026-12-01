@@ -2653,6 +2653,9 @@
   :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
     background-color: var(--hover-raised);
   }
+  :is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
+    background-color: light-dark(var(--hover), var(--hover-raised));
+  }
   :is(.glim-btn-neutral, .glim-btn-subtle):not(:disabled):is(:hover, :focus-visible) > .glim-btn-glyph,
   .glim-btn-bare:not(:disabled):is(:hover, :focus-visible) {
     color: var(--btn-tint);
@@ -5832,6 +5835,12 @@
   :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn--subtle,
   :where(:root:not([data-layout="flat"])) .glim-subcard .glim-sel--chip .glim-sel-seg:not(.glim-active) {
     background-color: var(--stone-surface3);
+  }
+  /* On the dark ramps what floats over the page stands within a hair of
+     surface2, so a quiet button there steps up one surface as it does in a
+     sub-card. On the light ramp it is as white as a card and keeps surface2. */
+  :is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-btn--subtle {
+    background-color: light-dark(var(--stone-surface2), var(--stone-surface3));
   }
   :where(:root:not([data-layout="flat"])) .glim-subcard .glim-sel--chip .glim-sel-seg:not(.glim-active):not(:disabled):hover,
   :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-well) .glim-sel-tile:not(.glim-active):hover {
