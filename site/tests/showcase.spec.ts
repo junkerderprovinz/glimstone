@@ -228,6 +228,26 @@ test("a click on the chosen swatch opens the picker, and the colour picked lands
   expect(snippet).toContain('accent: "#2e8b57"');
 });
 
+test("a picked colour copies every step applyAccent() works out for it", async ({ page, context, browserName }) => {
+  inDepth();
+  if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page, "/", { theme: "dark", accent: "#FFD500" });
+  await openPanel(page);
+  await panel(page).locator('[data-look="copy"]').click();
+  await expect(panel(page).locator('[data-look="copy"]')).toContainText("Copied");
+  // A light yellow needs its own hover on the dark ramp and its own raised fill on the light one.
+  const steps = await page.evaluate(() => {
+    const root = document.documentElement.style;
+    return Array.from(root)
+      .filter((name) => /^--accent-(ink|hover|raised)-/.test(name))
+      .map((name) => `${name}: ${root.getPropertyValue(name)}`);
+  });
+  expect(steps.some((s) => s.startsWith("--accent-hover-dark:"))).toBe(true);
+  expect(steps.some((s) => s.startsWith("--accent-raised-light:"))).toBe(true);
+  const snippet = await clipboard(page);
+  for (const step of steps) expect(snippet).toContain(step);
+});
+
 test("Reset accent after a picked colour brings back the default accent on the page and in the snippet", async ({ page, context, browserName }) => {
   inDepth();
   if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
