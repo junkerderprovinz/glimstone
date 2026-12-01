@@ -270,19 +270,29 @@ const GROUND_PAIRS: [string, string][] = [
   ]),
 ];
 
-// A neutral pill is a faint wash of ink under the neutral words, so it reads
-// only as well as the ground beneath it: the page, a card or a well.
-const PILL_GROUNDS = ['--stone-ground', '--stone-surface', '--stone-surface2'];
+// A state's pill and its button lay a translucent wash under the state's words,
+// so they read only as well as the ground beneath: the page, a card, a well or
+// a window. The button's wash deepens under the pointer.
+const WASH_GROUNDS = ['--stone-ground', '--stone-surface', '--stone-surface2', '--surface-overlay'];
+const STATE_WASHES: [string, string][] = [
+  ...['info', 'ok', 'fail', 'warn', 'neutral'].map((s) => [`--status-${s}-text`, `--status-${s}-bg`] as [string, string]),
+  ...['ok', 'fail', 'warn'].flatMap((s) => [
+    [`--status-${s}-text`, `--status-${s}-wash`] as [string, string],
+    [`--status-${s}-text`, `--status-${s}-wash-hover`] as [string, string],
+  ]),
+];
 
 for (const [themeName, theme] of Object.entries(THEMES)) {
-  test(`a neutral state's words read at 4.5:1 on its wash over the page, a card and a well on ${themeName}`, () => {
+  test(`a state's words read at 4.5:1 on its pill and its button, resting and lit, over the page, a card, a well and a window on ${themeName}`, () => {
     const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
       const scope = withAccent(theme, accent);
-      return PILL_GROUNDS.flatMap((g) => {
-        const wash = parse(over(resolve('var(--status-neutral-bg)', scope), resolve(`var(${g})`, scope)));
-        const r = contrastRatio(over(resolve('var(--status-neutral-text)', scope), wash), hex(wash));
-        return r < MIN_TEXT_CONTRAST ? [`${accent} on ${g}: ${r.toFixed(2)}:1`] : [];
-      });
+      return STATE_WASHES.flatMap(([ink, fill]) =>
+        WASH_GROUNDS.flatMap((g) => {
+          const wash = parse(over(resolve(`var(${fill})`, scope), resolve(`var(${g})`, scope)));
+          const r = contrastRatio(over(resolve(`var(${ink})`, scope), wash), hex(wash));
+          return r < MIN_TEXT_CONTRAST ? [`${accent} ${ink} on ${fill} over ${g}: ${r.toFixed(3)}:1`] : [];
+        }),
+      );
     });
     assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
   });
@@ -543,9 +553,9 @@ const HOVERABLE: [string, string, string | undefined, string][] = [
   ['a neutral button', '.glim-btn-neutral:not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface3)', '--stone-surface'],
   ['a quiet button', ':is(.glim-btn-neutral, .glim-btn-subtle):not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface2)', '--stone-surface'],
   ['a quiet button in a connection row or a sub-card with cards', ':is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface3)', '--stone-surface2'],
-  ['an ok button', '.glim-btn--ok:not(:disabled):hover', 'var(--status-ok-wash)', '--stone-surface'],
-  ['a danger button', '.glim-btn--danger:not(:disabled):hover', 'var(--status-fail-wash)', '--stone-surface'],
-  ['a warn button', '.glim-btn--warn:not(:disabled):hover', 'var(--status-warn-wash)', '--stone-surface'],
+  ...[['an ok button', 'ok', 'ok'], ['a danger button', 'danger', 'fail'], ['a warn button', 'warn', 'warn']].flatMap(([what, tone, state]) =>
+    WASH_GROUNDS.map((g) => [`${what} over ${g}`, `.glim-btn--${tone}:not(:disabled):hover`, `var(--status-${state}-wash)`, g] as [string, string, string | undefined, string]),
+  ),
   ['a segment in the groove', '.glim-sel--well .glim-sel-seg:not(.glim-active):not(:disabled):hover', undefined, '--stone-surface3'],
   ['a segment of a bare strip', '.glim-sel--chip .glim-sel-seg:not(.glim-active):not(:disabled):hover', 'var(--stone-surface2)', '--stone-surface'],
   ['a segment of a sliding strip', '.glim-sel--chip:has(> .glim-sel-thumb) .glim-sel-seg:not(.glim-active):not(:disabled):hover', undefined, '--stone-surface3'],

@@ -421,7 +421,7 @@
       }
     },
     "status-info-bg": {
-      "$value": "oklch(0.5 0.1 86.7 / 0.12)",
+      "$value": "oklch(0.5 0.1 86.7 / 0.11)",
       "$type": "color",
       "$extensions": {
         "org.glimstone": {
@@ -441,7 +441,7 @@
       }
     },
     "status-ok-text": {
-      "$value": "oklch(0.46 0.11 152)",
+      "$value": "oklch(0.445 0.11 152)",
       "$type": "color",
       "$extensions": {
         "org.glimstone": {
@@ -480,15 +480,17 @@
       "$description": "The fill of a state button: a soft wash of the hue under the hue's own text, a little deeper under the pointer."
     },
     "status-ok-wash-hover": {
-      "$value": "color-mix(in srgb, {colour.status-ok-solid} 26%, transparent)",
+      "$value": "color-mix(in srgb, {colour.status-ok-solid} 24%, transparent)",
+      "$description": "Deep enough to stand a visible step off the resting wash and no deeper, so the hue's words still read at 4.5:1 on it over a well. The dark ramp gets there with less of the hue.",
       "$extensions": {
         "org.glimstone": {
+          "dark": "color-mix(in srgb, {colour.status-ok-solid} 22%, transparent)",
           "tailwind": "color-statusOkWashHover"
         }
       }
     },
     "status-fail-text": {
-      "$value": "oklch(0.48 0.17 25)",
+      "$value": "oklch(0.47 0.17 25)",
       "$type": "color",
       "$extensions": {
         "org.glimstone": {
@@ -525,19 +527,20 @@
       }
     },
     "status-fail-wash-hover": {
-      "$value": "color-mix(in srgb, {colour.status-fail-solid} 26%, transparent)",
+      "$value": "color-mix(in srgb, {colour.status-fail-solid} 24%, transparent)",
       "$extensions": {
         "org.glimstone": {
+          "dark": "color-mix(in srgb, {colour.status-fail-solid} 22%, transparent)",
           "tailwind": "color-statusFailWashHover"
         }
       }
     },
     "status-warn-text": {
-      "$value": "oklch(0.48 0.12 52)",
+      "$value": "oklch(0.47 0.12 52)",
       "$type": "color",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(0.78 0.14 55)",
+          "dark": "oklch(0.79 0.14 55)",
           "tailwind": "color-statusWarn"
         }
       }
@@ -593,9 +596,10 @@
       }
     },
     "status-warn-wash-hover": {
-      "$value": "color-mix(in srgb, {colour.status-warn-solid} 26%, transparent)",
+      "$value": "color-mix(in srgb, {colour.status-warn-solid} 24%, transparent)",
       "$extensions": {
         "org.glimstone": {
+          "dark": "color-mix(in srgb, {colour.status-warn-solid} 22%, transparent)",
           "tailwind": "color-statusWarnWashHover"
         }
       }

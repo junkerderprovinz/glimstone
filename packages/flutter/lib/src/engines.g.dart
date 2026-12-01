@@ -90,16 +90,19 @@ extension GlimTokens on GlimTheme {
   /// The fill of a state button: a soft wash of the hue under the hue's own
   /// text, a little deeper under the pointer.
   Color get statusOkWash => statusOkSolid.withValues(alpha: 0.17);
-  Color get statusOkWashHover => statusOkSolid.withValues(alpha: 0.26);
+  /// Deep enough to stand a visible step off the resting wash and no deeper, so
+  /// the hue's words still read at 4.5:1 on it over a well. The dark ramp gets
+  /// there with less of the hue.
+  Color get statusOkWashHover => statusOkSolid.withValues(alpha: isLight ? 0.24 : 0.22);
   Color get statusFailBg => statusFailSolid.withValues(alpha: isLight ? 0.08 : 0.14);
   Color get statusFailWash => statusFailSolid.withValues(alpha: 0.17);
-  Color get statusFailWashHover => statusFailSolid.withValues(alpha: 0.26);
+  Color get statusFailWashHover => statusFailSolid.withValues(alpha: isLight ? 0.24 : 0.22);
   Color get statusWarnBg => statusWarnSolid.withValues(alpha: isLight ? 0.08 : 0.12);
   /// Quieter, for a paragraph that explains rather than warns, such as the
   /// refusal box under "The second way in".
   Color get statusWarnBgSoft => statusWarnSolid.withValues(alpha: isLight ? 0.05 : 0.06);
   Color get statusWarnWash => statusWarnSolid.withValues(alpha: 0.17);
-  Color get statusWarnWashHover => statusWarnSolid.withValues(alpha: 0.26);
+  Color get statusWarnWashHover => statusWarnSolid.withValues(alpha: isLight ? 0.24 : 0.22);
   /// Selected text: a wash of the accent under the text's own colour, as strong
   /// as it gets while the secondary text on it keeps 4.5:1 for any accent.
   Color get selection => accent.withValues(alpha: 0.22);
