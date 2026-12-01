@@ -90,6 +90,7 @@ export const vi: ComponentWords = {
     unreleased: "{version}, không phải bản phát hành",
   },
   settingsNav: { moved: "{page}, vị trí {index} trên {count}", resetOrder: "Đặt lại thứ tự ô" },
+  notice: { dismiss: "Ẩn thông báo", restore: "Hiện lại các thông báo đã ẩn" },
   layout: {
     label: "Bố cục",
     cards: "Có thẻ",

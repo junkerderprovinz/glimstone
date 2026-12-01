@@ -138,6 +138,12 @@ export interface ComponentWords {
     /** The button an app offers to put the pages back in its own order. */
     resetOrder: string;
   };
+  notice: {
+    /** The name of the cross that dismisses a notice. */
+    dismiss: string;
+    /** The button an app offers in its settings to bring every dismissed notice back. */
+    restore: string;
+  };
   /** The look setting that draws what lies on a card as surfaces of its own or not. */
   layout: { label: string; cards: string; flat: string; hint: string };
 }

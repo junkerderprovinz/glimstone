@@ -264,6 +264,11 @@ const GROUND_PAIRS: [string, string][] = [
   ...['ok', 'fail', 'warn'].map((s) => [`--status-${s}-text`, `--status-${s}-wash-hover`] as [string, string]),
   ['--stone-text', '--selection'],
   ['--stone-text-sub', '--selection'],
+  // A notice's words, and the reason under an unavailable notice's title, on each notice wash.
+  ...['--status-ok-bg-soft', '--status-warn-bg-soft', '--status-fail-bg-soft', '--status-neutral-bg'].flatMap((wash) => [
+    ['--stone-text', wash] as [string, string],
+    ['--stone-text-sub', wash] as [string, string],
+  ]),
   ...['--field-rest', '--field-hover', '--field-focus', '--field-invalid', '--field-invalid-focus'].flatMap((g) => [
     ['--stone-text', g] as [string, string],
     ['--field-placeholder', g] as [string, string],

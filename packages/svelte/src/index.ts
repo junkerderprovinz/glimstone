@@ -42,6 +42,7 @@ export { default as Chart, type ChartProps, type ChartKind, type ChartRow, type 
 export { default as ChartLegend, type ChartLegendProps } from "./ChartLegend.svelte";
 export { default as Sparkline, type SparklineProps } from "./Sparkline.svelte";
 export { default as Meter, type MeterProps, type MeterSize } from "./Meter.svelte";
+export { default as Notice, type NoticeProps, type NoticeText, type NoticeTone } from "./Notice.svelte";
 export { default as NumberField, type NumberFieldProps } from "./NumberField.svelte";
 export { default as PasswordField, type PasswordFieldProps } from "./PasswordField.svelte";
 export { default as PathField, type PathFieldProps } from "./PathField.svelte";
@@ -78,6 +79,7 @@ export { default as UnavailableNotice, type UnavailableNoticeProps } from "./Una
 export { default as Window, type WindowAction, type WindowProps, type WindowSize } from "./Window.svelte";
 export { default as WindowBar, type WindowBarProps } from "./WindowBar.svelte";
 export { useAccent, useDensity, useGlyphs, useHue, useLabelMode, useLayout, useLight, useMotion, useRainbow, useShape } from "./engines.svelte.js";
+export { useDismissed } from "./dismissed.svelte.js";
 export { useConfirm, useDialogKeys, type ConfirmOptions, type ConfirmText } from "./confirm.svelte.js";
 export { useFieldName } from "./fieldName.js";
 export { deviceGlyph } from "./fortressParts.js";

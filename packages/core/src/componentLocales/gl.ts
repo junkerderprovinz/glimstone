@@ -95,6 +95,7 @@ export const gl: ComponentWords = {
     unreleased: "{version}, non é unha versión publicada",
   },
   settingsNav: { moved: "{page}, posición {index} de {count}", resetOrder: "Restablecer a orde dos mosaicos" },
+  notice: { dismiss: "Agochar o aviso", restore: "Mostrar de novo os avisos agochados" },
   layout: {
     label: "Disposición",
     cards: "Con tarxetas",

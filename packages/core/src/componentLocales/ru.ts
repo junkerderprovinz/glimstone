@@ -102,6 +102,7 @@ export const ru: ComponentWords = {
     unreleased: "{version}, неопубликованная версия",
   },
   settingsNav: { moved: "{page}, место {index} из {count}", resetOrder: "Сбросить порядок плиток" },
+  notice: { dismiss: "Скрыть уведомление", restore: "Снова показать скрытые уведомления" },
   layout: {
     label: "Макет",
     cards: "С карточками",

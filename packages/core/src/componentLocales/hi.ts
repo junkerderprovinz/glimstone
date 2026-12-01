@@ -85,6 +85,7 @@ export const hi: ComponentWords = {
     unreleased: "{version}, प्रकाशित संस्करण नहीं",
   },
   settingsNav: { moved: "{page}, {count} में से स्थान {index}", resetOrder: "टाइलों का क्रम रीसेट करें" },
+  notice: { dismiss: "सूचना छिपाएँ", restore: "छिपी सूचनाएँ फिर से दिखाएँ" },
   layout: {
     label: "लेआउट",
     cards: "कार्ड के साथ",

@@ -46,6 +46,7 @@ export * from "./media.ts";
 export * from "./menu.ts";
 export * from "./meter.ts";
 export * from "./motionNative.ts";
+export * from "./notice.ts";
 export * from "./numberField.ts";
 export * from "./overlay.ts";
 export * from "./pagination.ts";

@@ -85,6 +85,7 @@ export const fi: ComponentWords = {
     unreleased: "{version}, ei julkaistu versio",
   },
   settingsNav: { moved: "{page}, paikka {index}/{count}", resetOrder: "Palauta ruutujen järjestys" },
+  notice: { dismiss: "Piilota ilmoitus", restore: "Näytä piilotetut ilmoitukset uudelleen" },
   layout: {
     label: "Asettelu",
     cards: "Kortein",

@@ -96,6 +96,7 @@ export const ca: ComponentWords = {
     unreleased: "{version}, no és una versió publicada",
   },
   settingsNav: { moved: "{page}, posició {index} de {count}", resetOrder: "Restableix l'ordre dels mosaics" },
+  notice: { dismiss: "Amaga l'avís", restore: "Torna a mostrar els avisos amagats" },
   layout: {
     label: "Disposició",
     cards: "Amb targetes",

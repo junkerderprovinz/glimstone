@@ -120,6 +120,7 @@ export const ar: ComponentWords = {
     unreleased: "{version}، ليس إصدارًا منشورًا",
   },
   settingsNav: { moved: "{page}، المكان {index} من {count}", resetOrder: "استعادة ترتيب المربعات" },
+  notice: { dismiss: "إخفاء التنبيه", restore: "إظهار التنبيهات المخفية مجددًا" },
   layout: {
     label: "التخطيط",
     cards: "مع البطاقات",

@@ -101,6 +101,7 @@ export const lt: ComponentWords = {
     unreleased: "{version}, neišleista versija",
   },
   settingsNav: { moved: "{page}, vieta {index} iš {count}", resetOrder: "Atkurti plytelių tvarką" },
+  notice: { dismiss: "Slėpti pranešimą", restore: "Vėl rodyti paslėptus pranešimus" },
   layout: {
     label: "Išdėstymas",
     cards: "Su kortelėmis",

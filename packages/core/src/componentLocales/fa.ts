@@ -85,6 +85,7 @@ export const fa: ComponentWords = {
     unreleased: "{version}، نسخهٔ منتشرنشده",
   },
   settingsNav: { moved: "{page}، جایگاه {index} از {count}", resetOrder: "بازنشانی ترتیب کاشی‌ها" },
+  notice: { dismiss: "پنهان کردن پیام", restore: "نمایش دوبارهٔ پیام‌های پنهان" },
   layout: {
     label: "چیدمان",
     cards: "با کارت‌ها",

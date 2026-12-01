@@ -90,6 +90,7 @@ export const bg: ComponentWords = {
     unreleased: "{version}, не е издадена версия",
   },
   settingsNav: { moved: "{page}, място {index} от {count}", resetOrder: "Нулиране на реда на плочките" },
+  notice: { dismiss: "Скриване на известието", restore: "Показване отново на скритите известия" },
   layout: {
     label: "Оформление",
     cards: "С карти",

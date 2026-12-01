@@ -91,6 +91,7 @@ export const he: ComponentWords = {
     unreleased: "{version}, לא גרסה שפורסמה",
   },
   settingsNav: { moved: "{page}, מקום {index} מתוך {count}", resetOrder: "איפוס סדר האריחים" },
+  notice: { dismiss: "הסתרת ההודעה", restore: "הצגה מחדש של ההודעות המוסתרות" },
   layout: {
     label: "פריסה",
     cards: "עם כרטיסים",

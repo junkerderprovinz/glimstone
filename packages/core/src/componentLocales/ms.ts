@@ -95,6 +95,7 @@ export const ms: ComponentWords = {
     unreleased: "{version}, bukan versi yang dikeluarkan",
   },
   settingsNav: { moved: "{page}, kedudukan {index} daripada {count}", resetOrder: "Tetapkan semula susunan jubin" },
+  notice: { dismiss: "Sembunyikan notis", restore: "Tunjukkan semula notis yang disembunyikan" },
   layout: {
     label: "Susun atur",
     cards: "Dengan kad",

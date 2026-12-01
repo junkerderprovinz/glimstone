@@ -42,6 +42,8 @@ export { default as ChartLegend } from "./ChartLegend.vue";
 export { default as Sparkline } from "./Sparkline.vue";
 export type { ChartKind, ChartRow, ChartSeries } from "@glimstone/core";
 export { default as Meter } from "./Meter.vue";
+export { default as Notice } from "./Notice.vue";
+export type { NoticeText, NoticeTone } from "@glimstone/core";
 export { default as NumberField } from "./NumberField.vue";
 export { default as PasswordField } from "./PasswordField.vue";
 export { default as PathField } from "./PathField.vue";
@@ -81,6 +83,7 @@ export { useConfirm, useDialogKeys, type ConfirmOptions, type ConfirmText } from
 export { deviceGlyph } from "./fortressParts";
 export { usePaypalButtons, type PaypalButtonsOptions } from "./paypalButtons";
 export { usePortalHue, type PortalHue } from "./selectParts";
+export { useDismissed } from "./dismissed";
 export { useDragArmed } from "./dragArmed";
 export { useFieldName } from "./fieldName";
 export { useAccent, useDensity, useGlyphs, useHue, useLabelMode, useLayout, useLight, useMotion, useRainbow, useShape } from "./engines";

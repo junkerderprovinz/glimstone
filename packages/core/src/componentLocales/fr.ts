@@ -96,6 +96,7 @@ export const fr: ComponentWords = {
     unreleased: "{version}, pas une version publiée",
   },
   settingsNav: { moved: "{page}, position {index} sur {count}", resetOrder: "Rétablir l'ordre des tuiles" },
+  notice: { dismiss: "Masquer le message", restore: "Afficher à nouveau les messages masqués" },
   layout: {
     label: "Disposition",
     cards: "Avec cartes",

@@ -85,6 +85,7 @@ export const en: ComponentWords = {
     unreleased: "{version}, not a released build",
   },
   settingsNav: { moved: "{page}, place {index} of {count}", resetOrder: "Reset tile order" },
+  notice: { dismiss: "Dismiss notice", restore: "Show hidden notices again" },
   layout: {
     label: "Layout",
     cards: "With cards",

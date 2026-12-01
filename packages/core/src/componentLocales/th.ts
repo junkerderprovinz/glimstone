@@ -85,6 +85,7 @@ export const th: ComponentWords = {
     unreleased: "{version} ไม่ใช่เวอร์ชันที่เผยแพร่",
   },
   settingsNav: { moved: "{page} ตำแหน่ง {index} จาก {count}", resetOrder: "รีเซ็ตลำดับไทล์" },
+  notice: { dismiss: "ซ่อนการแจ้งเตือน", restore: "แสดงการแจ้งเตือนที่ซ่อนไว้อีกครั้ง" },
   layout: {
     label: "เลย์เอาต์",
     cards: "มีการ์ด",

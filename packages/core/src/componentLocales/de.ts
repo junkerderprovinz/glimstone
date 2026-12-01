@@ -85,6 +85,7 @@ export const de: ComponentWords = {
     unreleased: "{version}, kein veröffentlichter Stand",
   },
   settingsNav: { moved: "{page}, Platz {index} von {count}", resetOrder: "Reihenfolge der Kacheln zurücksetzen" },
+  notice: { dismiss: "Hinweis ausblenden", restore: "Ausgeblendete Hinweise wieder zeigen" },
   layout: {
     label: "Layout",
     cards: "Mit Karten",

@@ -90,6 +90,7 @@ export const no: ComponentWords = {
     unreleased: "{version}, ikke en utgitt versjon",
   },
   settingsNav: { moved: "{page}, plass {index} av {count}", resetOrder: "Tilbakestill rekkefølgen på flisene" },
+  notice: { dismiss: "Skjul meldingen", restore: "Vis skjulte meldinger igjen" },
   layout: {
     label: "Oppsett",
     cards: "Med kort",

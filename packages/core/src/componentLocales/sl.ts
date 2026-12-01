@@ -97,6 +97,7 @@ export const sl: ComponentWords = {
     unreleased: "{version}, neizdana različica",
   },
   settingsNav: { moved: "{page}, mesto {index} od {count}", resetOrder: "Ponastavi vrstni red ploščic" },
+  notice: { dismiss: "Skrij obvestilo", restore: "Znova prikaži skrita obvestila" },
   layout: {
     label: "Postavitev",
     cards: "S karticami",

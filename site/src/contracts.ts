@@ -291,6 +291,17 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "empty-quiet", when: "Always", then: "The glyph stands bare, with no tile behind it, and the glyph and the title take the muted text colour of the hint." },
     ],
   },
+  Notice: {
+    rows: [
+      { id: "notice-tone", when: "It has a tone", then: "It lies on the quiet wash of that state hue, and its words keep 4.5:1 on it in the text colour." },
+      { id: "notice-cross", when: "It has onDismiss", then: "A cross named \"Dismiss notice\" stands at the end of its first line, at the start under right to left, and the words wrap beside it." },
+      { id: "notice-no-cross", when: "It has no onDismiss", then: "It draws no cross, and its words take the whole width." },
+      { id: "notice-keys", keys: ["Tab", "Enter", "Space"], when: "Somebody tabs through it", then: "The button comes first and the cross after it, and Enter or Space on the cross dismisses it." },
+      { id: "notice-leave", when: "It is dismissed", then: "It folds: it fades while its height and the gap after it close, and what stood under it moves up." },
+      { id: "notice-leave-in-place", when: "It goes with its card or its page", then: "It goes at once, and nothing of it turns up on the next page." },
+      { id: "notice-kept", when: "useDismissed keeps it dismissed and the page reloads", then: "It stays away until restoreNotices() brings it back." },
+    ],
+  },
   Card: {
     rows: [
       { id: "card-title", when: "It has a title", then: "The heading's words are the title, with nothing after it." },

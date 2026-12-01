@@ -85,6 +85,7 @@ export const tr: ComponentWords = {
     unreleased: "{version}, yayımlanmamış sürüm",
   },
   settingsNav: { moved: "{page}, {count} içinde {index}. sıra", resetOrder: "Döşeme sırasını sıfırla" },
+  notice: { dismiss: "Bildirimi gizle", restore: "Gizlenen bildirimleri yeniden göster" },
   layout: {
     label: "Düzen",
     cards: "Kartlarla",

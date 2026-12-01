@@ -85,6 +85,7 @@ export const sv: ComponentWords = {
     unreleased: "{version}, inte en utgiven version",
   },
   settingsNav: { moved: "{page}, plats {index} av {count}", resetOrder: "Återställ rutornas ordning" },
+  notice: { dismiss: "Dölj meddelandet", restore: "Visa dolda meddelanden igen" },
   layout: {
     label: "Layout",
     cards: "Med kort",

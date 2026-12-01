@@ -101,6 +101,7 @@ export const it: ComponentWords = {
     unreleased: "{version}, non è una versione pubblicata",
   },
   settingsNav: { moved: "{page}, posizione {index} di {count}", resetOrder: "Ripristina l'ordine dei riquadri" },
+  notice: { dismiss: "Nascondi l'avviso", restore: "Mostra di nuovo gli avvisi nascosti" },
   layout: {
     label: "Layout",
     cards: "Con schede",

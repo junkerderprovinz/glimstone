@@ -96,6 +96,7 @@ export const hr: ComponentWords = {
     unreleased: "{version}, nije objavljena verzija",
   },
   settingsNav: { moved: "{page}, mjesto {index} od {count}", resetOrder: "Vrati redoslijed pločica" },
+  notice: { dismiss: "Sakrij obavijest", restore: "Ponovno prikaži skrivene obavijesti" },
   layout: {
     label: "Raspored",
     cards: "S karticama",

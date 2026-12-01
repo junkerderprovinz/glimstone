@@ -101,6 +101,7 @@ export const ro: ComponentWords = {
     unreleased: "{version}, nu este o versiune publicată",
   },
   settingsNav: { moved: "{page}, locul {index} din {count}", resetOrder: "Resetează ordinea plăcilor" },
+  notice: { dismiss: "Ascunde mesajul", restore: "Afișează din nou mesajele ascunse" },
   layout: {
     label: "Aspect",
     cards: "Cu carduri",

@@ -85,6 +85,7 @@ export const et: ComponentWords = {
     unreleased: "{version}, avaldamata versioon",
   },
   settingsNav: { moved: "{page}, koht {index} / {count}", resetOrder: "Lähtesta paanide järjekord" },
+  notice: { dismiss: "Peida teade", restore: "Näita peidetud teateid uuesti" },
   layout: {
     label: "Paigutus",
     cards: "Kaartidega",

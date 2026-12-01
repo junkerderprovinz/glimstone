@@ -90,6 +90,7 @@ export const hu: ComponentWords = {
     unreleased: "{version}, nem kiadott verzió",
   },
   settingsNav: { moved: "{page}, {index}. hely / {count}", resetOrder: "Csempék sorrendjének visszaállítása" },
+  notice: { dismiss: "Értesítés elrejtése", restore: "Elrejtett értesítések megjelenítése újra" },
   layout: {
     label: "Elrendezés",
     cards: "Kártyákkal",

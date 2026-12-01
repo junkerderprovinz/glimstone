@@ -90,6 +90,7 @@ export const nl: ComponentWords = {
     unreleased: "{version}, geen uitgebrachte versie",
   },
   settingsNav: { moved: "{page}, plaats {index} van {count}", resetOrder: "Volgorde van tegels herstellen" },
+  notice: { dismiss: "Melding verbergen", restore: "Verborgen meldingen weer tonen" },
   layout: {
     label: "Indeling",
     cards: "Met kaarten",

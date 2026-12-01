@@ -97,6 +97,7 @@ export const sk: ComponentWords = {
     unreleased: "{version}, nevydaná verzia",
   },
   settingsNav: { moved: "{page}, miesto {index} z {count}", resetOrder: "Obnoviť poradie dlaždíc" },
+  notice: { dismiss: "Skryť upozornenie", restore: "Znova zobraziť skryté upozornenia" },
   layout: {
     label: "Rozloženie",
     cards: "S kartami",

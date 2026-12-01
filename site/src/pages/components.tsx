@@ -727,6 +727,95 @@ export function EmptyStatePage() {
   );
 }
 
+export function NoticePage() {
+  return (
+    <>
+      <p className="lead">
+        A sentence inside a card on the soft wash of a state hue, one button under it at most, and a cross that takes it
+        away.
+      </p>
+      <Head file="react/Notice.tsx" />
+      <Demo name="NoticeTones" />
+      <Usage
+        code={`import { componentText } from "@glimstone/core";
+import { Button, Notice, useDismissed } from "@glimstone/react";
+
+const [dismissed, setDismissed] = useDismissed("no-password");
+
+{!authEnabled && !dismissed && (
+  <Notice
+    tone="warn"
+    action={<Button label={t("setPassword")} labelKey={null} tone="subtle" onClick={openPasswordField} />}
+    onDismiss={() => setDismissed(true)}
+    text={componentText(lang).notice}
+  >
+    {t("noPasswordWarning")}
+  </Notice>
+)}`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>
+          A notice tells somebody something about the card it stands in. What explains a control is a bubble, what has
+          just happened is a toast, and a card with nothing to show is an empty state.
+        </li>
+        <li>
+          The tone is a state hue on its quiet wash: neutral, the default, for something to know, warn for a risk somebody
+          may choose to live with, fail for something broken and ok for something worth saying once. There is no yellow
+          notice, since yellow means "act here".
+        </li>
+        <li>A sentence or two in the text colour, and one button under it at most, filled like every button with words.</li>
+        <li>
+          Every notice that stands in a card can be dismissed (rule 56). Pass <code>onDismiss</code>, and the cross stands
+          at the end of the first line. A failure that asks for something to be done now and a notice that belongs to
+          something still running take no cross, since they go once the matter is done.
+        </li>
+        <li>
+          Put it straight into the card's column. The column's gap spaces it, and the fold closes that gap when it goes.
+        </li>
+      </ul>
+      <H2>Keeping it dismissed, and the way back</H2>
+      <p>
+        <code>useDismissed(key)</code> keeps the answer on the device as <code>{"<prefix>-notice-<key>"}</code>, with the
+        prefix the app passes to <code>setStoragePrefix</code> at boot and a key for each kind of notice. A notice about a
+        state carries the state in its key, so a new case shows again. React and Solid get a value and its setter, Vue a
+        writable ref and Svelte a box with <code>current</code>. Where the browser refuses storage, the notice stays away
+        while the page is open.
+      </p>
+      <p>
+        Whatever can be dismissed needs a way back. Under Appearance or General every app offers "Show hidden notices
+        again", <code>componentText(lang).notice.restore</code>, which calls <code>restoreNotices()</code>.{" "}
+        <code>dismissedNoticeCount()</code> lets the button rest while nothing is hidden. Dismiss the notice below and
+        reload the page: it stays away until the button brings it back.
+      </p>
+      <Demo name="NoticeKept" />
+      <H2>When it goes</H2>
+      <p>
+        A notice that goes folds away. It fades while its height and the gap after it close, so what stood under it moves
+        up instead of jumping. The fold takes <code>--motion-content-dur</code> and does not run at <code>off</code> or
+        under reduced motion. A notice that goes with its card or its page goes at once.
+      </p>
+      <H2>Accessibility</H2>
+      <ul>
+        <li>
+          The cross is a button in a 24px box, named "Dismiss notice" from <code>componentText(lang).notice</code> in 42
+          languages.
+        </li>
+        <li>
+          It comes after the button in the reading order, so a screen reader hears the sentence, the button and then the
+          way out. Tab reaches it, and Enter or Space presses it.
+        </li>
+        <li>The notice has no live role. It is part of the card, and a screen reader reads it with the card.</li>
+        <li>Under the contrast step the notice draws its edge, and in a Windows contrast theme it takes a border.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="Notice" />
+      <H2>API</H2>
+      <PropsTable of="Notice" />
+    </>
+  );
+}
+
 export function StatusSummaryPage() {
   return (
     <>

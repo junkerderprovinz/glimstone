@@ -95,6 +95,7 @@ export const id: ComponentWords = {
     unreleased: "{version}, bukan versi yang dirilis",
   },
   settingsNav: { moved: "{page}, posisi {index} dari {count}", resetOrder: "Setel ulang urutan ubin" },
+  notice: { dismiss: "Sembunyikan pemberitahuan", restore: "Tampilkan lagi pemberitahuan yang disembunyikan" },
   layout: {
     label: "Tata letak",
     cards: "Dengan kartu",

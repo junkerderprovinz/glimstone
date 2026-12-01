@@ -85,6 +85,7 @@ export const zh: ComponentWords = {
     unreleased: "{version}，非发布版本",
   },
   settingsNav: { moved: "{page}，第 {index} 位，共 {count} 位", resetOrder: "重置磁贴顺序" },
+  notice: { dismiss: "隐藏提示", restore: "重新显示已隐藏的提示" },
   layout: {
     label: "布局",
     cards: "使用卡片",

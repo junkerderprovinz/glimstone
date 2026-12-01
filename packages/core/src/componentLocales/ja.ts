@@ -85,6 +85,7 @@ export const ja: ComponentWords = {
     unreleased: "{version}、公開されていないビルド",
   },
   settingsNav: { moved: "{page}、{count} 件中 {index} 番目", resetOrder: "タイルの順序をリセット" },
+  notice: { dismiss: "お知らせを非表示", restore: "非表示にしたお知らせを再表示" },
   layout: {
     label: "レイアウト",
     cards: "カードあり",

@@ -85,6 +85,7 @@ export const da: ComponentWords = {
     unreleased: "{version}, ikke en udgivet version",
   },
   settingsNav: { moved: "{page}, plads {index} af {count}", resetOrder: "Nulstil rækkefølgen af fliser" },
+  notice: { dismiss: "Skjul meddelelsen", restore: "Vis skjulte meddelelser igen" },
   layout: {
     label: "Layout",
     cards: "Med kort",

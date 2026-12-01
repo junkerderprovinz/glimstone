@@ -97,6 +97,7 @@ export const pl: ComponentWords = {
     unreleased: "{version}, wersja niewydana",
   },
   settingsNav: { moved: "{page}, miejsce {index} z {count}", resetOrder: "Przywróć kolejność kafelków" },
+  notice: { dismiss: "Ukryj komunikat", restore: "Pokaż ponownie ukryte komunikaty" },
   layout: {
     label: "Układ",
     cards: "Z kartami",

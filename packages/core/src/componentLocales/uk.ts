@@ -102,6 +102,7 @@ export const uk: ComponentWords = {
     unreleased: "{version}, неопублікована версія",
   },
   settingsNav: { moved: "{page}, місце {index} з {count}", resetOrder: "Скинути порядок плиток" },
+  notice: { dismiss: "Сховати сповіщення", restore: "Знову показати приховані сповіщення" },
   layout: {
     label: "Макет",
     cards: "З картками",

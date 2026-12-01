@@ -96,6 +96,7 @@ export const lv: ComponentWords = {
     unreleased: "{version}, nepublicēta versija",
   },
   settingsNav: { moved: "{page}, vieta {index} no {count}", resetOrder: "Atiestatīt flīžu secību" },
+  notice: { dismiss: "Paslēpt paziņojumu", restore: "Atkal rādīt paslēptos paziņojumus" },
   layout: {
     label: "Izkārtojums",
     cards: "Ar kartītēm",

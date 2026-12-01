@@ -90,6 +90,7 @@ export const eu: ComponentWords = {
     unreleased: "{version}, argitaratu gabeko bertsioa",
   },
   settingsNav: { moved: "{page}, {index}. tokia {count}(e)tik", resetOrder: "Berrezarri lauzen ordena" },
+  notice: { dismiss: "Ezkutatu oharra", restore: "Erakutsi berriro ezkutatutako oharrak" },
   layout: {
     label: "Diseinua",
     cards: "Txartelekin",

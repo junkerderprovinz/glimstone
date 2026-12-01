@@ -95,6 +95,7 @@ export const el: ComponentWords = {
     unreleased: "{version}, μη δημοσιευμένη έκδοση",
   },
   settingsNav: { moved: "{page}, θέση {index} από {count}", resetOrder: "Επαναφορά σειράς πλακιδίων" },
+  notice: { dismiss: "Απόκρυψη ειδοποίησης", restore: "Εμφάνιση ξανά των κρυφών ειδοποιήσεων" },
   layout: {
     label: "Διάταξη",
     cards: "Με κάρτες",

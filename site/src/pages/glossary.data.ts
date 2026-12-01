@@ -1189,6 +1189,19 @@ export const GLOSSARY: GlossarySection[] = [
       },
       {
         id: "notice",
+        en: "Notice",
+        de: "Hinweis",
+        proposal: true,
+        code: ["Notice", ".glim-notice", "useDismissed", "restoreNotices"],
+        components: ["Notice"],
+        rules: [56],
+        text: {
+          en: "A sentence inside a card on the soft wash of a state hue, with one button under it at most and a cross that dismisses it. Dismissed, it stays away on the device until Settings brings the notices back.",
+          de: "Ein Satz in einer Karte auf dem sanften Ton einer Zustandsfarbe, darunter höchstens ein Knopf, dazu ein Kreuz, das ihn ausblendet. Ausgeblendet bleibt er auf dem Gerät weg, bis die Einstellungen die Hinweise zurückholen.",
+        },
+      },
+      {
+        id: "unavailable-notice",
         en: "Unavailable notice",
         de: "Sperrhinweis",
         proposal: true,

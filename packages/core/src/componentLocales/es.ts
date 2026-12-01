@@ -101,6 +101,7 @@ export const es: ComponentWords = {
     unreleased: "{version}, no es una versión publicada",
   },
   settingsNav: { moved: "{page}, posición {index} de {count}", resetOrder: "Restablecer el orden de los mosaicos" },
+  notice: { dismiss: "Ocultar el aviso", restore: "Volver a mostrar los avisos ocultos" },
   layout: {
     label: "Diseño",
     cards: "Con tarjetas",

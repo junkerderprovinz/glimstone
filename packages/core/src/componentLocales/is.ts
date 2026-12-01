@@ -85,6 +85,7 @@ export const is: ComponentWords = {
     unreleased: "{version}, ekki útgefin útgáfa",
   },
   settingsNav: { moved: "{page}, sæti {index} af {count}", resetOrder: "Endurstilla röð reita" },
+  notice: { dismiss: "Fela tilkynningu", restore: "Sýna faldar tilkynningar aftur" },
   layout: {
     label: "Uppsetning",
     cards: "Með spjöldum",

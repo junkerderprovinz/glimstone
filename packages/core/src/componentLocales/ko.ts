@@ -85,6 +85,7 @@ export const ko: ComponentWords = {
     unreleased: "{version}, 공개되지 않은 빌드",
   },
   settingsNav: { moved: "{page}, {count}개 중 {index}번째", resetOrder: "타일 순서 초기화" },
+  notice: { dismiss: "알림 숨기기", restore: "숨긴 알림 다시 보기" },
   layout: {
     label: "레이아웃",
     cards: "카드 사용",

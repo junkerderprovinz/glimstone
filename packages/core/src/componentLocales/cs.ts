@@ -92,6 +92,7 @@ export const cs: ComponentWords = {
     unreleased: "{version}, nevydaná verze",
   },
   settingsNav: { moved: "{page}, místo {index} z {count}", resetOrder: "Obnovit pořadí dlaždic" },
+  notice: { dismiss: "Skrýt upozornění", restore: "Znovu zobrazit skrytá upozornění" },
   layout: {
     label: "Rozvržení",
     cards: "S kartami",
