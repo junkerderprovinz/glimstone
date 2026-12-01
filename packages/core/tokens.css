@@ -3934,12 +3934,12 @@
   .glim-btn--danger { background-color: var(--status-fail-wash); color: var(--status-fail-text); }
   .glim-btn--warn { background-color: var(--status-warn-wash); color: var(--status-warn-text); }
   @media (hover: hover) {
-    .glim-btn--accent:hover { background-color: var(--accent-hover); }
-    .glim-btn--neutral:hover { background-color: var(--hover-raised); }
-    .glim-btn--subtle:hover { background-color: var(--hover); }
-    .glim-btn--ok:hover { background-color: var(--status-ok-wash-hover); }
-    .glim-btn--danger:hover { background-color: var(--status-fail-wash-hover); }
-    .glim-btn--warn:hover { background-color: var(--status-warn-wash-hover); }
+    .glim-btn--accent:not(:disabled):hover { background-color: var(--accent-hover); }
+    .glim-btn--neutral:not(:disabled):hover { background-color: var(--hover-raised); }
+    .glim-btn--subtle:not(:disabled):hover { background-color: var(--hover); }
+    .glim-btn--ok:not(:disabled):hover { background-color: var(--status-ok-wash-hover); }
+    .glim-btn--danger:not(:disabled):hover { background-color: var(--status-fail-wash-hover); }
+    .glim-btn--warn:not(:disabled):hover { background-color: var(--status-warn-wash-hover); }
   }
 
   /* The switch (Toggle). It is never a checkbox (rule 23). The thumb reads the
