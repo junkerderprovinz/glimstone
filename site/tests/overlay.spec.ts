@@ -1,7 +1,8 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { contrast, open, relook, stage } from "./page";
+import { contrast, open, quietGround, relook, stage } from "./page";
 
 const inert = (el: Locator) => el.evaluate((e) => !!e.closest("[inert]"));
+const ground = (el: Locator) => el.evaluate((e) => getComputedStyle(e).backgroundColor);
 
 test.describe("Window", () => {
   const columns = (page: Page) => page.getByRole("dialog", { name: "Columns" });
@@ -32,6 +33,25 @@ test.describe("Window", () => {
       await stage(page, "WindowColumns").getByRole("button", { name: "Choose columns" }).click();
       const quiet = columns(page).getByRole("button", { name: "About columns" });
       expect(await contrast(quiet, true), JSON.stringify(look)).toBeGreaterThanOrEqual(1.08);
+      await page.keyboard.press("Escape");
+      await expect(columns(page)).toHaveCount(0);
+    }
+  });
+
+  test("[window-quiet-disabled] a disabled quiet button wears the wash every disabled button shares", async ({ page }) => {
+    await open(page, "/components/window");
+    const quiet = columns(page).getByRole("button", { name: "About columns" });
+    for (const look of [{ theme: "dark" }, { theme: "dark", oled: true }, { theme: "light" }]) {
+      const what = JSON.stringify(look);
+      await relook(page, { ...look, motion: "off" });
+      await stage(page, "WindowColumns").getByRole("button", { name: "Choose columns" }).click();
+      await quiet.evaluate((b) => ((b as HTMLButtonElement).disabled = true));
+      expect(await ground(quiet), what).toBe(await quietGround(page, "disabled"));
+      await quiet.evaluate((b) => {
+        (b as HTMLButtonElement).disabled = false;
+        b.setAttribute("aria-disabled", "true");
+      });
+      expect(await ground(quiet), what).toBe(await quietGround(page, "aria-disabled"));
       await page.keyboard.press("Escape");
       await expect(columns(page)).toHaveCount(0);
     }

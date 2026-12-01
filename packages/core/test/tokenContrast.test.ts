@@ -579,7 +579,7 @@ const FLOATING = ':is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-h
 
 for (const [themeName, theme] of Object.entries(THEMES)) {
   test(`a quiet button stands a visible step off a window and lights one more on ${themeName}`, () => {
-    const rest = fillOf(`${FLOATING} .glim-btn--subtle`);
+    const rest = fillOf(`${FLOATING} .glim-btn--subtle:not(:disabled, [aria-disabled="true"])`);
     const lit = fillOf(`${FLOATING} .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)`);
     const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
       const scope = withAccent(theme, accent);
@@ -602,7 +602,7 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
 // beside it, at rest, on the lit row and under the pointer.
 const LIT_ROW = '.glim-list-row:is(:hover, :focus-within)';
 const MORE_IN_WINDOW: Record<string, [string, string]> = {
-  'at rest': [`${FLOATING} .glim-list-row-more`, `${FLOATING} .glim-btn--subtle`],
+  'at rest': [`${FLOATING} .glim-list-row-more`, `${FLOATING} .glim-btn--subtle:not(:disabled, [aria-disabled="true"])`],
   'on the lit row': [`${FLOATING} ${LIT_ROW} .glim-list-row-more`, `${LIT_ROW} > .glim-list-row-end > .glim-btn-subtle:not(:disabled, :hover, :focus-visible)`],
   'under the pointer': [
     `${FLOATING} ${LIT_ROW} .glim-list-row-more:is(:hover, :focus-visible)`,

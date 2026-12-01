@@ -4,7 +4,7 @@ import jsQR from "jsqr";
 import { MARKS } from "../../packages/core/src/marks.ts";
 import { statusSummaryView } from "../../packages/core/src/statusSummary.ts";
 import { VPN_MARKS } from "../../packages/core/src/vpnMarks.ts";
-import { contrast, relook } from "./page";
+import { contrast, quietGround, relook } from "./page";
 
 // Each test is named after its contract row, "[id] ...", which is how the site
 // finds its result.
@@ -2620,6 +2620,16 @@ test.describe("SubCard", () => {
     expect(look.radius).toBe(await token(sub, "border-top-left-radius", "var(--radius-nested)"));
     const button = stage(page, "SubCardBasic").locator(".glim-subcard .glim-btn--subtle").first();
     expect(await button.evaluate((b) => getComputedStyle(b).backgroundColor)).toBe(await token(sub, "background-color", "var(--stone-surface3)"));
+  });
+
+  test("[subcard-quiet-disabled] a disabled quiet button in it wears the wash every disabled button shares", async ({ page }) => {
+    await open(page, "/components/sub-card");
+    const copy = stage(page, "SubCardBasic").getByRole("button", { name: "Copy command" });
+    for (const theme of ["dark", "light"]) {
+      await relook(page, { theme, motion: "off" });
+      await copy.evaluate((b) => ((b as HTMLButtonElement).disabled = true));
+      expect(await copy.evaluate((b) => getComputedStyle(b).backgroundColor), theme).toBe(await quietGround(page, "disabled"));
+    }
   });
 
   test("[subcard-title] without cards the title is plain text at the section size", async ({ page }) => {

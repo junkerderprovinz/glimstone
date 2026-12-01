@@ -51,3 +51,16 @@ export function contrast(el: Locator, fill = false) {
     return (a! + 0.05) / (b! + 0.05);
   }, fill);
 }
+
+/** The ground of a quiet button standing on the page itself, where no surface
+ *  around it changes its fill, with the given state. */
+export function quietGround(page: Page, state: "disabled" | "aria-disabled") {
+  return page.evaluate((state) => {
+    const probe = document.querySelector("main")!.appendChild(document.createElement("button"));
+    probe.className = "glim-btn glim-btn-subtle glim-btn--subtle";
+    probe.setAttribute(state, "true");
+    const ground = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return ground;
+  }, state);
+}

@@ -2,6 +2,16 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🧩 Adopting apps
+
+- **Nothing to change.** A disabled quiet button keeps the disabled wash in a window and a sub-card as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes the rules for `.glim-btn--subtle` in a window and in a sub-card from it again.
+
+## 🐛 Fixed
+
+- **A disabled quiet button keeps the disabled wash in a window and a sub-card.** The rules that step a quiet button up in a window, a toast, a popover, a hover card, a floating panel, a sub-card and a connection row tied with the rule for a disabled button and came later, so a disabled quiet button there rested on surface3 instead of the wash every disabled button shares. They now leave out a button that is disabled or marked `aria-disabled="true"`.
+
 ## 5.0.4 - 2026-12-01
 
 GlimStone 5.0.4 lifts a quiet button's accent fill off the step it rests on and fixes disabled buttons, the busy ring in a Windows contrast theme and five smaller faults.
