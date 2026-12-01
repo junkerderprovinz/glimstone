@@ -80,7 +80,7 @@ test("the copy button hands over the root attributes and the settings for the ch
   const rainbow = await page.evaluate(() =>
     Array.from({ length: 8 }, (_, i) => {
       const root = document.documentElement.style;
-      return `--rb-${i}: ${root.getPropertyValue(`--rb-${i}`)}; --rb-ink-${i}: ${root.getPropertyValue(`--rb-ink-${i}`)}`;
+      return [`--rb-${i}`, `--rb-ink-${i}`, `--rb-raised-${i}`].map((name) => `${name}: ${root.getPropertyValue(name)}`).join("; ");
     }).join("; "),
   );
   expect(await clipboard(page)).toBe(`<html

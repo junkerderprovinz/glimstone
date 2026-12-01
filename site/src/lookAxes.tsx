@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { accentInks, componentText, CONTROL_AXES, contrastOn, DEFAULT_ACCENT, SYSTEM_ACCENT, type SelectorSize } from "@glimstone/core";
+import { accentInks, accentRaised, componentText, CONTROL_AXES, contrastOn, DEFAULT_ACCENT, raisedCss, SYSTEM_ACCENT, type SelectorSize } from "@glimstone/core";
 import type { Look } from "./look";
 import {
   AccentControl,
@@ -92,12 +92,15 @@ export const LOOK_AXES: LookAxis[] = [
       if (!fill) return [];
       const n = parseInt(fill.slice(1), 16);
       const inks = accentInks(fill);
+      const raised = accentRaised(fill);
       return [
         ["--accent", fill],
         ["--accent-contrast", contrastOn(fill)],
         ["--accent-soft", `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, 0.14)`],
         ...(inks.light ? [["--accent-ink-light", inks.light] as [string, string]] : []),
         ...(inks.dark ? [["--accent-ink-dark", inks.dark] as [string, string]] : []),
+        ...(raised.light ? [["--accent-raised-light", raised.light] as [string, string]] : []),
+        ...(raised.dark ? [["--accent-raised-dark", raised.dark] as [string, string]] : []),
       ];
     },
     store: (l) => ({ accent: l.accent }),
@@ -117,6 +120,7 @@ export const LOOK_AXES: LookAxis[] = [
             ...rainbowColours(l).flatMap((c, i): [string, string][] => [
               [`--rb-${i}`, c],
               [`--rb-ink-${i}`, contrastOn(c)],
+              [`--rb-raised-${i}`, raisedCss(c)],
             ]),
           ]
         : [],

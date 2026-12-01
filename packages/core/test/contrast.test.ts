@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { accentHovers, accentInks, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, STONE } from '../src/contrast.ts';
+import { accentHovers, accentInks, accentRaised, contrastOn, contrastRatio, HOVER_RAISED, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, STONE } from '../src/contrast.ts';
 import { ACCENTS } from '../src/appearance.ts';
-import { darkenTo, INK_LIGHTNESS, lightenTo, stoneOf } from '../src/oklab.ts';
+import { darkenTo, INK_LIGHTNESS, lightenTo, oklabOf, srgbOf, stoneOf } from '../src/oklab.ts';
 
 const EXTREMES = {
   'near white': '#FAFAFA',
@@ -138,4 +138,59 @@ test('every preset fill carries an ink at 4.5:1', () => {
 test('anything but a six-digit hex gets white ink and no override', () => {
   assert.equal(contrastOn('red'), '#FFFFFF');
   assert.deepEqual(accentInks('#FFF'), { light: undefined, dark: undefined });
+});
+
+// --hover-raised for an accent as tokens.css paints it, at one ramp's lightness.
+const raisedHover = (hex: string, lightness: number) => {
+  const [, a, b] = oklabOf(hex);
+  return srgbOf([lightness, a * HOVER_RAISED.chroma, b * HOVER_RAISED.chroma]);
+};
+const lighter = (a: string, b: string) => contrastRatio(a, '#000000') > contrastRatio(b, '#000000');
+
+test('the raised hover contrast.ts measures on is the one tokens.css paints', () => {
+  const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
+  const step = (l: number) => `oklab(from var(--accent) ${l} calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma)))`;
+  assert.ok(css.includes(`--hover-chroma: ${HOVER_RAISED.chroma};`), 'the chroma');
+  assert.ok(css.includes(`--hover-raised: light-dark(${step(HOVER_RAISED.light)}, ${step(HOVER_RAISED.dark)});`), 'light and dark');
+  assert.ok(css.includes(`--hover-raised: light-dark(${step(HOVER_RAISED.light)}, ${step(HOVER_RAISED.oled)});`), 'OLED');
+});
+
+test('Sunflower fills a quiet button a deeper step on the light ramp and keeps its own fill on the dark ones', () => {
+  const { light, dark } = accentRaised('#FCC419');
+  assert.ok(light);
+  assert.ok(lighter('#FCC419', light));
+  assert.ok(contrastRatio(light, raisedHover('#FCC419', HOVER_RAISED.light)) >= MIN_HOVER_STEP);
+  assert.ok(contrastRatio(contrastOn('#FCC419'), light) >= MIN_TEXT_CONTRAST);
+  assert.equal(dark, undefined);
+});
+
+test('every other preset fills a quiet button with itself on both ramps', () => {
+  for (const a of ACCENTS.filter((a) => a.name !== 'Sunflower')) assert.deepEqual(accentRaised(a.hex), { light: undefined, dark: undefined }, a.name);
+});
+
+test('every colour fills a quiet button a visible step off the raised hover, the way the ramp goes, and keeps its ink', () => {
+  const ramps = [
+    ['light', [HOVER_RAISED.light], false],
+    ['dark', [HOVER_RAISED.dark, HOVER_RAISED.oled], true],
+  ] as const;
+  const misses: string[] = [];
+  for (let r = 0; r < 256; r += 15) {
+    for (let g = 0; g < 256; g += 15) {
+      for (let b = 0; b < 256; b += 15) {
+        const hex = '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+        const ink = contrastOn(hex);
+        const raised = accentRaised(hex);
+        for (const [ramp, steps, up] of ramps) {
+          const grounds = steps.map((l) => raisedHover(hex, l));
+          const clears = (c: string) => grounds.every((ground) => contrastRatio(c, ground) >= MIN_HOVER_STEP);
+          const fill = raised[ramp] ?? hex;
+          if (!clears(fill)) misses.push(`${hex} on ${ramp}: ${fill} within a hair of the raised hover`);
+          if (raised[ramp] && clears(hex)) misses.push(`${hex} on ${ramp}: moved though it stood clear`);
+          if (raised[ramp] && lighter(fill, hex) !== up) misses.push(`${hex} on ${ramp}: moved against the ramp`);
+          if (contrastRatio(ink, fill) < MIN_TEXT_CONTRAST) misses.push(`${hex} on ${ramp}: its ink at ${contrastRatio(ink, fill).toFixed(2)}:1`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(misses, []);
 });

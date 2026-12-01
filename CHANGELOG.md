@@ -2,6 +2,16 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🧩 Adopting apps
+
+- **Nothing to change.** `applyAccent()` and `applyRainbow()` work out the new fill, so a list row's action and its More button in a window take it as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes `--accent-raised`, the list row rule that fills with it and its line in `[data-rainbow] .glim-hue` from it again. A lit row of the app's own that fills a button with `--accent` under the pointer takes `--accent-raised` instead.
+
+## 🎨 Design
+
+- **A quiet button under the pointer stands off the step it rested on.** A list row's action on the lit row, and its More button in a window, rest on `--hover-raised` and fill with the accent under the pointer. On the light ramp Sunflower stood only 1.05:1 off that step, six colours of the picker's sweep stood between 1.01:1 and 1.08:1, and on the dark ramp one deep purple stood at 1.076:1, all under the house minimum of 1.08:1. Where an accent stands that close, the fill takes it one step further the way the ramp goes, deeper on light and lighter on dark, just far enough to reach 1.08:1. The hue and the ink stay, and the ink reads at 8.3 to 11:1 on the fills that moved. Sunflower moves by 0.009 in OKLab lightness, no other preset moves, and the accent looks as it did everywhere else. A rainbow position gets the same through `--rb-raised-N`, which `applyRainbow()` and disco write beside `--rb-ink-N`.
+
 ## 5.0.3 - 2026-12-01
 
 GlimStone 5.0.3 gives a list row's More button the action's fill in a window.
