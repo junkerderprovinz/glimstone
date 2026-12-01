@@ -8596,7 +8596,7 @@
     }
 
     :is(.glim-sel .glim-sel-seg.glim-active, .glim-sel-tile.glim-active, .glim-nav-row.glim-active,
-      .glim-tree-row[aria-selected="true"], .glim-menu-item--current, .glim-btn--accent, .glim-badge--active) {
+      .glim-tree-row[aria-selected="true"], .glim-menu-item--current, .glim-btn--accent:not(:disabled), .glim-badge--active) {
       forced-color-adjust: none;
       border-color: Highlight;
       background-color: Highlight;

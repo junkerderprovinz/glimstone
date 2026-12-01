@@ -108,6 +108,12 @@ test('a disabled control has colours of its own instead of turning see-through',
   assert.equal(declared('.glim-btn:disabled', 'background-color'), 'light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.06))');
 });
 
+test('a disabled accent button stays grey in a Windows contrast theme', () => {
+  const highlighted = rules.filter((r) => r.body.includes('HighlightText') && r.selectors.some((s) => s.includes('.glim-btn--accent')));
+  assert.ok(highlighted.length > 0);
+  for (const r of highlighted) assert.ok(r.selectors.some((s) => s.includes('.glim-btn--accent:not(:disabled)')), r.selectors.join(', '));
+});
+
 test('a disabled button keeps its wash under the pointer', () => {
   for (const tone of ['accent', 'neutral', 'subtle', 'ok', 'danger', 'warn']) {
     assert.equal(declared(`.glim-btn--${tone}:hover`, 'background-color'), '', tone);
