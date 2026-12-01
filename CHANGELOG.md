@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🐛 Fixed
+
+- **The busy ring shows in a Windows contrast theme.** Its arcs are gradients, which a contrast theme drops, so the ring vanished there, also inside a button. It draws in the system's text colour instead.
+
 ## 5.0.3 - 2026-12-01
 
 GlimStone 5.0.3 gives a list row's More button the action's fill in a window.
