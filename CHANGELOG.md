@@ -2,6 +2,13 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🐛 Fixed
+
+- **A disabled button keeps its wash under the pointer.** The tone hovers stood after the disabled rule with the same weight, so a disabled accent button under the pointer took the accent's hover and turned mustard, with its words at 38%.
+- **A disabled accent button stays grey in a Windows contrast theme.** The highlight that marks a chosen control and the accent button outranked the disabled rule, so a disabled accent button looked like an active one.
+
 ## 5.0.3 - 2026-12-01
 
 GlimStone 5.0.3 gives a list row's More button the action's fill in a window.

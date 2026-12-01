@@ -518,13 +518,13 @@ const fillOf = (selector: string) => {
 // Every control the pointer lights, the selector that lights it, the fill it
 // rests on (undefined where it rests on the ground itself) and that ground.
 const HOVERABLE: [string, string, string | undefined, string][] = [
-  ['an accent button', '.glim-btn--accent:hover', 'var(--accent)', '--stone-surface'],
+  ['an accent button', '.glim-btn--accent:not(:disabled):hover', 'var(--accent)', '--stone-surface'],
   ['a neutral button', '.glim-btn-neutral:not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface3)', '--stone-surface'],
   ['a quiet button', ':is(.glim-btn-neutral, .glim-btn-subtle):not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface2)', '--stone-surface'],
   ['a quiet button in a connection row or a sub-card with cards', ':is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface3)', '--stone-surface2'],
-  ['an ok button', '.glim-btn--ok:hover', 'var(--status-ok-wash)', '--stone-surface'],
-  ['a danger button', '.glim-btn--danger:hover', 'var(--status-fail-wash)', '--stone-surface'],
-  ['a warn button', '.glim-btn--warn:hover', 'var(--status-warn-wash)', '--stone-surface'],
+  ['an ok button', '.glim-btn--ok:not(:disabled):hover', 'var(--status-ok-wash)', '--stone-surface'],
+  ['a danger button', '.glim-btn--danger:not(:disabled):hover', 'var(--status-fail-wash)', '--stone-surface'],
+  ['a warn button', '.glim-btn--warn:not(:disabled):hover', 'var(--status-warn-wash)', '--stone-surface'],
   ['a segment in the groove', '.glim-sel--well .glim-sel-seg:not(.glim-active):not(:disabled):hover', undefined, '--stone-surface3'],
   ['a segment of a bare strip', '.glim-sel--chip .glim-sel-seg:not(.glim-active):not(:disabled):hover', 'var(--stone-surface2)', '--stone-surface'],
   ['a segment of a sliding strip', '.glim-sel--chip:has(> .glim-sel-thumb) .glim-sel-seg:not(.glim-active):not(:disabled):hover', undefined, '--stone-surface3'],
