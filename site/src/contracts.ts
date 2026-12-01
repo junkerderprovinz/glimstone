@@ -373,6 +373,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "list-row-focus", when: "The focus is inside the row", then: "The row lights up, and Tab reaches the action and then the More button." },
       { id: "list-row-touch", when: "The screen has no hover", then: "The action and the More button are in view." },
       { id: "list-row-more", keys: ["Enter", "Escape"], when: "The More button is pressed", then: "Its menu opens under it, lined up with its end edge, with every other action. A choice runs and closes the menu, Escape closes it, and the focus goes back to the button." },
+      { id: "list-row-window", when: "The row stands in a window", then: "The More button wears the action's fill at rest and on the lit row, a visible step off the window in the dark, OLED and light themes, and fills with the accent under the pointer as the action does." },
       { id: "list-row-action", when: "The action is pressed", then: "It runs once, and the row does not open." },
       { id: "list-row-open", keys: ["Enter", "Space"], when: "The row has a click handler", then: "It is one tab stop that opens on a click, Enter or Space." },
       { id: "list-row-still", when: "The row has no click handler", then: "It is no tab stop." },

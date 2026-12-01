@@ -14,13 +14,18 @@ async function look(page: Page, contrast: "more" | "no-preference", theme: "dark
     const host = document.createElement("div");
     host.innerHTML = `<span data-probe="muted" style="color: var(--stone-text-muted)">m</span>
       <input class="glim-input" data-probe="input">
-      <button class="glim-btn glim-btn--subtle" data-probe="button">b</button>`;
+      <button class="glim-btn glim-btn--subtle" data-probe="button">b</button>
+      <button class="glim-btn-bare glim-icon-btn glim-list-row-more" data-probe="more">m</button>
+      <div class="glim-modal-card"><button class="glim-btn-bare glim-icon-btn glim-list-row-more" data-probe="more-in-window">m</button></div>`;
     document.body.append(host);
     const probe = (name: string) => getComputedStyle(host.querySelector(`[data-probe="${name}"]`)!);
+    const edge = (name: string) => (probe(name).outlineStyle === "solid" ? probe(name).outlineWidth : "none");
     const out = {
       muted: probe("muted").color,
-      inputEdge: probe("input").outlineStyle === "solid" ? probe("input").outlineWidth : "none",
-      buttonEdge: probe("button").outlineStyle === "solid" ? probe("button").outlineWidth : "none",
+      inputEdge: edge("input"),
+      buttonEdge: edge("button"),
+      moreEdge: edge("more"),
+      windowMoreEdge: edge("more-in-window"),
       ring: getComputedStyle(document.documentElement).getPropertyValue("--focus-ring-width").trim(),
     };
     host.remove();
@@ -38,6 +43,9 @@ for (const theme of ["dark", "light"] as const) {
     expect(calm.inputEdge).toBe("none");
     expect(strong.inputEdge).toBe("1px");
     expect(strong.buttonEdge).toBe("1px");
+    expect(strong.moreEdge).toBe("none");
+    expect(calm.windowMoreEdge).toBe("none");
+    expect(strong.windowMoreEdge).toBe("1px");
     expect(calm.ring).toBe("2px");
     expect(strong.ring).toBe("3px");
   });

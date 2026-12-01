@@ -23,6 +23,13 @@ const MARKUP = `
     <button class="glim-sel-tile" data-probe="tile">One</button>
     <button class="glim-sel-tile glim-active" data-probe="tile-active">Two</button>
   </div>
+  <div class="glim-list-row-end"><button class="glim-btn-bare glim-icon-btn glim-list-row-more" data-probe="more">m</button></div>
+  <div class="glim-modal-card">
+    <div class="glim-list-row-end">
+      <button class="glim-btn glim-btn--subtle glim-btn-subtle" data-probe="action-in-window">Run</button>
+      <button class="glim-btn-bare glim-icon-btn glim-list-row-more" data-probe="more-in-window">m</button>
+    </div>
+  </div>
 `;
 
 async function probes(page: Page, forced: boolean) {
@@ -77,6 +84,13 @@ test("in a contrast theme the chosen segment and tile stand out from the rest", 
   expect(p["seg-active"].color).not.toBe(p["seg-active"].background);
   expect(p["tile-active"].background).not.toBe(p.tile.background);
   expect(p["tile-active"].color).not.toBe(p["tile-active"].background);
+});
+
+test("in a contrast theme a list row's More button in a window shows the edge of the action beside it", async ({ page }) => {
+  const p = await probes(page, true);
+  expect(visible(p["more-in-window"].border)).toBe(true);
+  expect(p["more-in-window"].border).toBe(p["action-in-window"].border);
+  expect(p.more.border).toBe("none");
 });
 
 test("outside a contrast theme a card and a field stay borderless", async ({ page }) => {

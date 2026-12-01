@@ -594,6 +594,42 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
   });
 }
 
+// The selectors that fill a list row's More button in a window and the action
+// beside it, at rest, on the lit row and under the pointer.
+const LIT_ROW = '.glim-list-row:is(:hover, :focus-within)';
+const MORE_IN_WINDOW: Record<string, [string, string]> = {
+  'at rest': [`${FLOATING} .glim-list-row-more`, `${FLOATING} .glim-btn--subtle`],
+  'on the lit row': [`${FLOATING} ${LIT_ROW} .glim-list-row-more`, `${LIT_ROW} > .glim-list-row-end > .glim-btn-subtle:not(:disabled, :hover, :focus-visible)`],
+  'under the pointer': [
+    `${FLOATING} ${LIT_ROW} .glim-list-row-more:is(:hover, :focus-visible)`,
+    `${LIT_ROW} > :is(.glim-list-row-actions, .glim-list-row-end) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)`,
+  ],
+};
+
+test("a list row's More button wears the fill of the action beside it in a window", () => {
+  for (const [state, [more, action]] of Object.entries(MORE_IN_WINDOW)) assert.equal(fillOf(more), fillOf(action), state);
+});
+
+for (const [themeName, theme] of Object.entries(THEMES)) {
+  test(`a list row's More button stands a visible step off a window and off the lit row on ${themeName}`, () => {
+    const [rest, lit] = [fillOf(MORE_IN_WINDOW['at rest']![0]), fillOf(MORE_IN_WINDOW['on the lit row']![0])];
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(theme, accent);
+      const ground = resolve('var(--surface-overlay)', scope);
+      const row = parse(over(resolve('var(--hover)', scope), ground));
+      const steps: [string, string, string][] = [
+        ['at rest', hex(ground), over(resolve(rest, scope), ground)],
+        ['on the lit row', hex(row), over(resolve(lit, scope), row)],
+      ];
+      return steps.flatMap(([what, a, b]) => {
+        const r = contrastRatio(a, b);
+        return r < MIN_HOVER_STEP ? [`${accent} ${what}: ${r.toFixed(3)}:1`] : [];
+      });
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}
+
 // The ground, the surfaces and the text ramp: OKLCH lightness steps that take
 // a faint tint in the accent's hue, never more chroma than a stone shows.
 const STONE = [

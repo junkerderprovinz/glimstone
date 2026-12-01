@@ -4,7 +4,7 @@ import jsQR from "jsqr";
 import { MARKS } from "../../packages/core/src/marks.ts";
 import { statusSummaryView } from "../../packages/core/src/statusSummary.ts";
 import { VPN_MARKS } from "../../packages/core/src/vpnMarks.ts";
-import { relook } from "./page";
+import { contrast, relook } from "./page";
 
 // Each test is named after its contract row, "[id] ...", which is how the site
 // finds its result.
@@ -4011,6 +4011,31 @@ test.describe("ListRow", () => {
     await page.setViewportSize({ width: 480, height: 800 });
     await open(page, "/components/list-row");
     await expect(row(page, "nightly-backup").locator(".glim-list-row-badges")).toBeHidden();
+  });
+
+  test("[list-row-window] in a window the More button wears the action's fill", async ({ page }) => {
+    await open(page, "/components/list-row");
+    const jobs = page.getByRole("dialog", { name: "Jobs" });
+    const inWindow = jobs.getByRole("group", { name: "nightly-backup", exact: true });
+    const [run, more] = [inWindow.getByRole("button", { name: "Run" }), inWindow.getByRole("button", { name: "More" })];
+    for (const look of [{ theme: "dark" }, { theme: "dark", oled: true }, { theme: "light" }]) {
+      const what = JSON.stringify(look);
+      await relook(page, { ...look, motion: "off" });
+      await stage(page, "ListRowWindow").getByRole("button", { name: "Show the jobs" }).click();
+      await page.mouse.move(0, 0);
+      expect(await ground(more), what).toBe(await ground(run));
+      expect(await contrast(more, true), what).toBeGreaterThanOrEqual(1.08);
+      await inWindow.hover({ position: { x: 60, y: 10 } });
+      expect(await ground(more), what).toBe(await ground(run));
+      expect(await contrast(more, true), what).toBeGreaterThanOrEqual(1.08);
+      await run.hover();
+      const lit = await ground(run);
+      await more.hover();
+      expect(await ground(more), what).toBe(lit);
+      expect(await contrast(more), what).toBeGreaterThanOrEqual(3);
+      await page.keyboard.press("Escape");
+      await expect(jobs).toHaveCount(0);
+    }
   });
 });
 

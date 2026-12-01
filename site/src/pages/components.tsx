@@ -2008,6 +2008,13 @@ export function ListRowPage() {
   }}
 />`}
       />
+      <H2>In a window</H2>
+      <p>
+        In a window, a toast, a popover, a hover card and a floating panel the buttons around the More button stand on a
+        fill, and a bare glyph among them hardly reads as a button. There it wears the action's fill, at rest and on the
+        lit row, and fills with the accent under the pointer as the action does.
+      </p>
+      <Demo name="ListRowWindow" />
       <H2>Rules</H2>
       <ul>
         <li>
@@ -2015,8 +2022,8 @@ export function ListRowPage() {
           the More button at its end. Both stay in view, with a mouse and on a touch screen alike (rule 6).
         </li>
         <li>
-          The More button is a glyph with "More" as its tip and its name, since every row repeats it. Its menu lines up
-          with the button's end edge.
+          The More button is a glyph with "More" as its tip and its name, since every row repeats it. It stands bare on a
+          card and on the action's fill in a window (rule 38). Its menu lines up with the button's end edge.
         </li>
         <li>
           Delete is an entry of that menu like the others: no separator above it and no red (rule 54). It opens the

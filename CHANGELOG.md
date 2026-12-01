@@ -2,6 +2,16 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🧩 Adopting apps
+
+- **Nothing to change.** A list row's More button takes its fill in a window as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes the rules for `.glim-list-row-more` in a window from it again, with its lines under the contrast step and in a Windows contrast theme.
+
+## 🎨 Design
+
+- **A list row's More button stands off a window.** In a window, a toast, a popover, a hover card and a floating panel it stood as a bare glyph, 1.00:1 off the window in every theme, while the action beside it stood on a fill. There it wears the action's fill and stands 1.36:1 off the window on dark, 1.20:1 on OLED and 1.14:1 on light. It steps up to `--hover-raised` with the action on the lit row and fills with the accent under the pointer, as the action does, and under the contrast step and in a Windows contrast theme it draws the action's edge. On a card it stays a bare glyph.
+
 ## 5.0.2 - 2026-12-01
 
 GlimStone 5.0.2 makes an empty state quiet and lifts a quiet button off a window on the dark ramps.
