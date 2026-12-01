@@ -17,6 +17,10 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **A fold's text starts where its label does.** `Collapsible` and `Accordion` pulled the label out to the content edge but left the text under it indented by the row's padding, so a group inside a fold stood 8px in from the groups outside it at the default density.
 
+## 📚 Docs
+
+- **What is named left or right stays physical in a right-to-left language.** Beside the rule that mirrors arrows, the design language now says that two sides the words call left and right keep their places under `dir="rtl"`, and that an arrow between them keeps pointing at the side it means.
+
 ## 5.0.1 - 2026-12-01
 
 GlimStone 5.0.1 brings the rail into the light engine.
