@@ -28,6 +28,6 @@ for (const [tone, hue] of Object.entries(TONES)) {
     const body = rule(`.glim-btn--${tone}`);
     assert.match(body, new RegExp(`background-color: var\\(--status-${hue}-wash\\);`));
     assert.match(body, new RegExp(`color: var\\(--status-${hue}-text\\);`));
-    assert.match(rule(`.glim-btn--${tone}:hover`), new RegExp(`background-color: var\\(--status-${hue}-wash-hover\\);`));
+    assert.match(rule(`.glim-btn--${tone}:not(:disabled):hover`), new RegExp(`background-color: var\\(--status-${hue}-wash-hover\\);`));
   });
 }
