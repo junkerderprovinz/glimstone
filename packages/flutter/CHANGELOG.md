@@ -1,3 +1,7 @@
+## 5.0.4
+
+- No changes for Flutter. The fixes and the quiet button's fill are in the web packages.
+
 ## 5.0.3
 
 - No changes for Flutter. The More button in a window is in the web packages.
