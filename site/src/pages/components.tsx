@@ -702,7 +702,10 @@ export function EmptyStatePage() {
       <H2>Rules</H2>
       <ul>
         <li>An empty list gets a deliberate state, never blank space.</li>
-        <li>The glyph is the page's own, muted and large, so the empty state echoes where it is.</li>
+        <li>
+          The glyph is the page's own, so the empty state echoes where it is. It stands bare, with no tile behind it,
+          and takes the muted text colour with the title, so a page of empty cards stays quiet.
+        </li>
         <li>
           "Nothing here yet" and "nothing matches the filter" take the same shape with different words. Calling the
           first one "No results" sends people looking for a filter that was never set.
@@ -712,8 +715,8 @@ export function EmptyStatePage() {
           Inside a card it takes <code>nested</code> and drops its own surface, since a card never holds another card.
         </li>
         <li>
-          Nested, it is compact and of one height, the glyph's well and the title in 5rem, so every empty card on a page
-          stands as tall as the next. A hint or an action adds only its own height (rule 55).
+          Nested, it is compact and of one height, the glyph and the title in 5rem, so every empty card on a page stands
+          as tall as the next. A hint or an action takes what it needs and no more (rule 55).
         </li>
       </ul>
       <H2>Behaviour</H2>

@@ -2,6 +2,16 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🧩 Adopting apps
+
+- **Nothing to change.** Empty states turn quiet as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes `.glim-empty-glyph` and `.glim-empty-title` from it again.
+
+## 🎨 Design
+
+- **An empty state is quiet.** Its glyph stands bare, with no tile behind it, and the glyph and the title take the muted text colour, so a page of empty cards no longer reads as a page of messages. The muted colour keeps 4.5:1 on a card and on the ground in every theme, and an empty state inside a card stays 80px tall.
+
 ## 5.0.1 - 2026-12-01
 
 GlimStone 5.0.1 brings the rail into the light engine.

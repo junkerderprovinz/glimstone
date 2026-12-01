@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { Component } from "vue";
 
-// What a list, table or panel shows when it holds nothing: a muted, oversized
-// glyph, a title, an optional hint and an optional action in the default slot.
-// "Nothing here yet" and "nothing matches the filter" take the same shape with
-// different words, so somebody is not sent looking for a filter never set.
+// What a list, table or panel shows when it holds nothing: a bare glyph and a
+// title in the muted ink, an optional hint and an optional action in the
+// default slot. "Nothing here yet" and "nothing matches the filter" take the
+// same shape with different words, so somebody is not sent looking for a filter
+// never set.
 withDefaults(
   defineProps<{
     /** The page's own glyph, so the empty state echoes the place it is on. */

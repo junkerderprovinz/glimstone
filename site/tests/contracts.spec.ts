@@ -2550,6 +2550,17 @@ test.describe("EmptyState", () => {
     expect(heights.length).toBeGreaterThan(2);
     expect(new Set(heights)).toEqual(new Set([80]));
   });
+
+  test("[empty-quiet] the glyph stands bare, and the glyph and the title take the hint's muted ink", async ({ page }) => {
+    await open(page, "/components/empty-state");
+    const first = stage(page, "EmptyStateBasic").locator(".glim-empty").first();
+    const paint = (selector: string) =>
+      first.locator(selector).evaluate((e) => ({ fill: getComputedStyle(e).backgroundColor, ink: getComputedStyle(e).color }));
+    const [glyph, title, hint] = [await paint(".glim-empty-glyph"), await paint(".glim-empty-title"), await paint(".glim-empty-hint")];
+    expect(glyph.fill).toBe("rgba(0, 0, 0, 0)");
+    expect(glyph.ink).toBe(hint.ink);
+    expect(title.ink).toBe(hint.ink);
+  });
 });
 
 test.describe("SubCard", () => {

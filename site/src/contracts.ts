@@ -287,7 +287,8 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "empty-text", when: "Always", then: "The glyph is hidden from screen readers; the title and the hint are read as text." },
       { id: "empty-action", when: "It has an action", then: "The action is a filled button with words." },
-      { id: "empty-nested", when: "It stands inside a card with its glyph and its title", then: "It is compact and 80px tall, so every such empty card on a page is as tall as the next. A hint or an action adds its own height." },
+      { id: "empty-nested", when: "It stands inside a card with its glyph and its title", then: "It is compact and 80px tall, so every such empty card on a page is as tall as the next. A hint or an action adds what it needs." },
+      { id: "empty-quiet", when: "Always", then: "The glyph stands bare, with no tile behind it, and the glyph and the title take the muted text colour of the hint." },
     ],
   },
   Card: {

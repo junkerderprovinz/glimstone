@@ -119,6 +119,14 @@ test('a glyph takes one of three sizes: 14 beside small text, 16 beside body tex
   assert.equal(declared('.glim-empty-glyph', 'opacity'), '');
 });
 
+test('an empty state is quiet: its glyph stands bare, and the glyph and the title take the muted ink', () => {
+  for (const property of ['background', 'background-color', 'border-radius', 'box-shadow']) {
+    assert.equal(declared('.glim-empty-glyph', property), '', property);
+  }
+  assert.equal(declared('.glim-empty-glyph', 'color'), 'var(--stone-text-muted)');
+  assert.equal(declared('.glim-empty-title', 'color'), 'var(--stone-text-muted)');
+});
+
 test('an (i) beside a name centres on the x-height, where the eye reads the line', () => {
   assert.equal(declared(':is(.glim-list-row-name, .glim-version-part) > .glim-info-icon', 'margin-block-end'), 'calc((1ex - var(--glyph-s)) / 2)');
 });

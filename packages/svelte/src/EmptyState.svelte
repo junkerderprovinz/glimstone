@@ -16,10 +16,11 @@
 </script>
 
 <script lang="ts">
-  // What a list, table or panel shows when it holds nothing: a muted, oversized
-  // glyph, a title, an optional hint and an optional action. "Nothing here yet"
-  // and "nothing matches the filter" take the same shape with different words,
-  // so somebody is not sent looking for a filter that was never set.
+  // What a list, table or panel shows when it holds nothing: a bare glyph and a
+  // title in the muted ink, an optional hint and an optional action. "Nothing
+  // here yet" and "nothing matches the filter" take the same shape with
+  // different words, so somebody is not sent looking for a filter that was
+  // never set.
   let { glyph, title, hint, action, nested = false }: EmptyStateProps = $props();
 </script>
 
