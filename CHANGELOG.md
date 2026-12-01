@@ -2,7 +2,9 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## Unreleased
+## 5.0.2 - 2026-12-01
+
+GlimStone 5.0.2 makes an empty state quiet and lifts a quiet button off a window on the dark ramps.
 
 ## 🧩 Adopting apps
 

@@ -1,3 +1,7 @@
+## 5.0.2
+
+- No changes for Flutter. The quiet empty state, the quiet button in a window and the fold's edge are in the web packages.
+
 ## 5.0.1
 
 - No changes for Flutter. The rail's light is in the web packages.
