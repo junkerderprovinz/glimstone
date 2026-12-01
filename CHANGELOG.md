@@ -10,6 +10,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **A disabled accent button stays grey in a Windows contrast theme.** The highlight that marks a chosen control and the accent button outranked the disabled rule, so a disabled accent button looked like an active one.
 - **The busy ring shows in a Windows contrast theme.** Its arcs are gradients, which a contrast theme drops, so the ring vanished there, also inside a button. It draws in the system's text colour instead.
 - **A control can take its own row away.** A `FieldRow` whose button hides the row, such as a reset offered only while there is something to reset, threw a TypeError from the row's click handler once the row was gone. Vue logged it on every such click, React when the button's handler used `flushSync`, and Svelte when the control added a click listener of its own. The row's click reads the row from the event, which outlives the ref.
+- **A settings tile's words start at its glyph.** `SettingsNav` draws a page without an `href` as a button, and a button centres its text, so the words of every tile stood in the middle of the tile, away from its glyph. They start beside the glyph, as on a tile that is a link.
 
 ## 5.0.3 - 2026-12-01
 
