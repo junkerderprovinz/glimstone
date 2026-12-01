@@ -8642,6 +8642,11 @@
       forced-color-adjust: none;
       background-color: Highlight;
     }
+    /* The ring's arcs are gradients, which a contrast theme would drop. */
+    .glim-busy-ring {
+      forced-color-adjust: none;
+      color: CanvasText;
+    }
 
     /* The ring keeps the system's own focus colour. */
     :focus-visible { outline-color: Highlight; }
