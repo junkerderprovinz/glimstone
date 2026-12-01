@@ -36,6 +36,8 @@
 
   setContext(FIELD_ROW, () => label);
   const inGroup = getContext<boolean | undefined>(FIELD_ROW_GROUP) ?? false;
+  // A control in the row may take the row away before its click bubbles up,
+  // which empties this binding, so the row's own click takes the row from the event.
   let row: HTMLDivElement;
   $effect(() => watchRowStack(row));
 </script>
@@ -52,7 +54,7 @@
   bind:this={row}
   onclick={(e) => {
     onclick?.(e);
-    pressRowSwitch(row, e.target);
+    pressRowSwitch(e.currentTarget, e.target);
   }}
   class={["glim-field-row", wide && "glim-field-row--wide", className].filter(Boolean).join(" ")}>
   <span class="glim-field-row-name">

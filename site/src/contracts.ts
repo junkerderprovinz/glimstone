@@ -321,6 +321,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "row-widths", when: "A field that takes text stands beside the label", then: "It fills what the label leaves up to 24rem, short of a 9rem column for the names, so the fields of a card start on one line. A short field keeps its width." },
       { id: "row-grow", when: "The control's width is grow and the row stands in a FieldRowGroup", then: "It takes all the room the names leave." },
       { id: "row-switch", when: "The row holds a switch", then: "A press anywhere on the row flips it, and the row shows a quiet ground under the pointer." },
+      { id: "row-gone", when: "A control in the row takes the row away", then: "The row goes and the press ends there, with no error." },
       { id: "row-many", when: "The row holds more than one control", then: "They stand together at the row's end." },
       { id: "row-group", when: "Rows stand in a FieldRowGroup", then: "Their names share one column as wide as the longest, so growing fields start at one edge." },
       { id: "row-group-phone", when: "A FieldRowGroup stands in a window narrower than 600px", then: "The rows go back to wrapping on their own." },

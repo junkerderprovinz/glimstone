@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🐛 Fixed
+
+- **A control can take its own row away.** A `FieldRow` whose button hides the row, such as a reset offered only while there is something to reset, threw a TypeError from the row's click handler once the row was gone. Vue logged it on every such click, React when the button's handler used `flushSync`, and Svelte when the control added a click listener of its own. The row's click reads the row from the event, which outlives the ref.
+
 ## 5.0.3 - 2026-12-01
 
 GlimStone 5.0.3 gives a list row's More button the action's fill in a window.
