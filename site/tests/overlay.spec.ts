@@ -56,6 +56,24 @@ test.describe("Window", () => {
       await expect(columns(page)).toHaveCount(0);
     }
   });
+
+  test("[window-well] a well stands a visible step off the window, and a row in it lights up a visible step", async ({ page }) => {
+    await open(page, "/components/path-field");
+    const folders = page.getByRole("dialog", { name: "Choose a folder" });
+    const well = folders.locator(".glim-well");
+    const boot = folders.getByRole("treeitem", { name: "boot" });
+    for (const look of [{ theme: "dark" }, { theme: "dark", oled: true }, { theme: "light" }]) {
+      const what = JSON.stringify(look);
+      await relook(page, { ...look, motion: "off" });
+      await stage(page, "PathFieldBasic").locator('[data-pick-for="target"]').click();
+      await expect(boot).toBeVisible();
+      expect(await contrast(well, true), what).toBeGreaterThanOrEqual(1.08);
+      await boot.hover();
+      expect(await contrast(boot, true), what).toBeGreaterThanOrEqual(1.08);
+      await page.keyboard.press("Escape");
+      await expect(folders).toHaveCount(0);
+    }
+  });
 });
 
 test.describe("Popover", () => {

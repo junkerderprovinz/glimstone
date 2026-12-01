@@ -472,6 +472,14 @@ export function SelectorPage() {
           <code>pairsOnPhone</code> went in 5.0.0, and <code>glimstone-migrate</code> drops it.
         </li>
       </ul>
+      <H2>In a window</H2>
+      <p>
+        On the dark themes a window, a toast, a popover, a hover card and a floating panel stand within a hair of a bare
+        segment's fill, and on OLED exactly on it. There a segment that is not chosen rests one surface higher and lights
+        up one step further under the pointer, as the quiet button beside it does. On the light theme the window is as
+        white as a card, and the segment keeps its fill. A strip that picks one already stands in a groove of surface3.
+      </p>
+      <Demo name="SelectorWindow" />
       <H2>Colour</H2>
       <p>
         The chosen segment is filled with the accent, with its words in the fill's ink, as on the main button. Under

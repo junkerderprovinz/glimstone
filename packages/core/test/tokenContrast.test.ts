@@ -577,17 +577,55 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
 // a hover card and a floating panel.
 const FLOATING = ':is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel)';
 
+// What rests on a quiet fill of its own in a window, the selector that fills
+// it and the one that lights it.
+const BARE_STRIP = '.glim-sel--chip:not(:has(> .glim-sel-thumb))';
+const QUIET_IN_WINDOW: [string, string, string][] = [
+  ['a quiet button', `${FLOATING} .glim-btn--subtle:not(:disabled, [aria-disabled="true"])`, `${FLOATING} .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)`],
+  ["a bare strip's segment", `${FLOATING} ${BARE_STRIP} .glim-sel-seg:not(.glim-active)`, `${FLOATING} ${BARE_STRIP} .glim-sel-seg:not(.glim-active):not(:disabled):hover`],
+];
+
 for (const [themeName, theme] of Object.entries(THEMES)) {
-  test(`a quiet button stands a visible step off a window and lights one more on ${themeName}`, () => {
-    const rest = fillOf(`${FLOATING} .glim-btn--subtle:not(:disabled, [aria-disabled="true"])`);
-    const lit = fillOf(`${FLOATING} .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)`);
+  test(`a quiet button and a bare strip's segment stand a visible step off a window and light one more on ${themeName}`, () => {
+    const fills = QUIET_IN_WINDOW.map(([what, rest, lit]) => [what, fillOf(rest), fillOf(lit)] as const);
     const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
       const scope = withAccent(theme, accent);
       const ground = resolve('var(--surface-overlay)', scope);
       const at = (fill: string) => over(resolve(fill, scope), ground);
+      return fills.flatMap(([what, rest, lit]) => {
+        const steps: [string, string, string][] = [
+          [`${what} at rest`, hex(ground), at(rest)],
+          [`${what} under the pointer`, at(rest), at(lit)],
+        ];
+        return steps.flatMap(([step, a, b]) => {
+          const r = contrastRatio(a, b);
+          return r < MIN_HOVER_STEP ? [`${accent} ${step}: ${r.toFixed(3)}:1`] : [];
+        });
+      });
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}
+
+// A well in a window takes a fill of its own, and what rests or lights up in
+// it keeps the steps it has in a well on a card.
+const IN_A_WELL = HOVERABLE.filter(([what]) => what.includes('in a well'));
+
+for (const [themeName, theme] of Object.entries(THEMES)) {
+  test(`a well stands a visible step off a window, and what it holds keeps a visible step on ${themeName}`, () => {
+    const well = fillOf(`${FLOATING} .glim-well`);
+    const lit = IN_A_WELL.map(([what, selector, rest]) => [what, fillOf(selector), rest] as const);
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(theme, accent);
+      const window = resolve('var(--surface-overlay)', scope);
+      const ground = parse(over(resolve(well, scope), window));
+      const at = (fill: string | undefined) => (fill === undefined ? hex(ground) : over(resolve(fill, scope), ground));
       const steps: [string, string, string][] = [
-        ['at rest', hex(ground), at(rest)],
-        ['under the pointer', at(rest), at(lit)],
+        ['the well', hex(window), hex(ground)],
+        ...lit.flatMap(([what, hovered, rest]): [string, string, string][] => [
+          ...(rest === undefined ? [] : [[`${what} at rest`, hex(ground), at(rest)] as [string, string, string]]),
+          [`${what} under the pointer`, at(rest), at(hovered)],
+        ]),
       ];
       return steps.flatMap(([what, a, b]) => {
         const r = contrastRatio(a, b);
@@ -602,7 +640,7 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
 // beside it, at rest, on the lit row and under the pointer.
 const LIT_ROW = '.glim-list-row:is(:hover, :focus-within)';
 const MORE_IN_WINDOW: Record<string, [string, string]> = {
-  'at rest': [`${FLOATING} .glim-list-row-more`, `${FLOATING} .glim-btn--subtle:not(:disabled, [aria-disabled="true"])`],
+  'at rest': [`${FLOATING} .glim-list-row-more`, QUIET_IN_WINDOW[0]![1]],
   'on the lit row': [`${FLOATING} ${LIT_ROW} .glim-list-row-more`, `${LIT_ROW} > .glim-list-row-end > .glim-btn-subtle:not(:disabled, :hover, :focus-visible)`],
   'under the pointer': [
     `${FLOATING} ${LIT_ROW} .glim-list-row-more:is(:hover, :focus-visible)`,

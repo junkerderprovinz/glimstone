@@ -4,7 +4,7 @@ import jsQR from "jsqr";
 import { MARKS } from "../../packages/core/src/marks.ts";
 import { statusSummaryView } from "../../packages/core/src/statusSummary.ts";
 import { VPN_MARKS } from "../../packages/core/src/vpnMarks.ts";
-import { contrast, quietGround, relook } from "./page";
+import { apart, contrast, quietGround, relook } from "./page";
 
 // Each test is named after its contract row, "[id] ...", which is how the site
 // finds its result.
@@ -2199,6 +2199,25 @@ test.describe("Selector", () => {
     }
     const sum = heights.reduce((a, b) => a + b, 0) + 4 * (heights.length - 1);
     expect(sum).toBeCloseTo(await column(page).evaluate((c) => c.clientHeight), 0);
+  });
+
+  test("[sel-window] in a window a segment not chosen stands off the window and lights up under the pointer", async ({ page }) => {
+    await open(page, "/components/selector");
+    const filter = page.getByRole("dialog", { name: "Filter the jobs" });
+    const running = filter.getByRole("button", { name: "Running" });
+    const ground = () => running.evaluate((e) => getComputedStyle(e).backgroundColor);
+    for (const look of [{ theme: "dark" }, { theme: "dark", oled: true }, { theme: "light" }]) {
+      const what = JSON.stringify(look);
+      await relook(page, { ...look, motion: "off" });
+      await stage(page, "SelectorWindow").getByRole("button", { name: "Filter the jobs" }).click();
+      await page.mouse.move(0, 0);
+      expect(await contrast(running, true), what).toBeGreaterThanOrEqual(1.08);
+      const rest = await ground();
+      await running.hover();
+      expect(await apart(page, rest, await ground()), what).toBeGreaterThanOrEqual(1.08);
+      await page.keyboard.press("Escape");
+      await expect(filter).toHaveCount(0);
+    }
   });
 });
 

@@ -6,7 +6,12 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🧩 Adopting apps
 
-- **Nothing to change.** A disabled quiet button keeps the disabled wash in a window and a sub-card as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes the rules for `.glim-btn--subtle` in a window and in a sub-card from it again.
+- **Nothing to change.** A bare strip's segments and a well stand off a window, and a disabled quiet button keeps the disabled wash, as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes the rules for `.glim-btn--subtle`, `.glim-sel--chip .glim-sel-seg` and `.glim-well` in a window, and the one for `.glim-btn--subtle` in a sub-card, from it again.
+
+## 🎨 Design
+
+- **A bare strip's segments stand off a window.** In a window, a toast, a popover, a hover card and a floating panel a segment of a `select="many"` strip that was not chosen rested on surface2, 1.05:1 off the window on dark and 1.00:1 on OLED. There it rests on surface3 on the dark ramps and lights up to `--hover-raised`, as the quiet button beside it does, and stands 1.36:1 off the window on dark and 1.20:1 on OLED. The light ramp keeps surface2 at 1.14:1.
+- **A well sinks into a window.** A well there, such as a list of folders, stood 1.05:1 off the window on dark and vanished into it on OLED. On the dark ramps it takes the card's stone and stands 1.12:1 off the window on dark and 1.18:1 on OLED, so the page buttons and pills that rest on surface3 inside it keep their step, and a row lit in it stands 1.41:1 off the well on dark and 1.31:1 on OLED. The light ramp keeps surface2 at 1.14:1.
 
 ## 🐛 Fixed
 

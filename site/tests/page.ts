@@ -52,6 +52,22 @@ export function contrast(el: Locator, fill = false) {
   }, fill);
 }
 
+/** The contrast between two opaque colours, such as a fill at rest and the
+ *  same fill under the pointer. */
+export function apart(page: Page, first: string, second: string) {
+  return page.evaluate(([first, second]) => {
+    const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+    const lum = (colour: string) => {
+      ctx.fillStyle = colour;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+      return [r!, g!, b!].map((c) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4)).reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i]!, 0);
+    };
+    const [a, b] = [lum(first), lum(second)].sort((x, y) => y - x);
+    return (a! + 0.05) / (b! + 0.05);
+  }, [first, second] as const);
+}
+
 /** The ground of a quiet button standing on the page itself, where no surface
  *  around it changes its fill, with the given state. */
 export function quietGround(page: Page, state: "disabled" | "aria-disabled") {
