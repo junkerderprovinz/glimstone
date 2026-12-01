@@ -22,7 +22,9 @@
       "$value": "var(--accent-raised-light, {colour.accent})",
       "$extensions": {
         "org.glimstone": {
-          "dark": "var(--accent-raised-dark, {colour.accent})"
+          "dark": "var(--accent-raised-dark, {colour.accent})",
+          "tailwind": "color-accentRaised",
+          "tailwindNote": "The accent a quiet button resting on hoverRaised fills with under the pointer: hover:bg-accentRaised."
         }
       }
     }

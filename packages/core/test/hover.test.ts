@@ -47,6 +47,23 @@ test('a control without a ground of its own takes the accent ink under the point
   assert.deepEqual(grey, []);
 });
 
+test('every Tailwind colour a rainbow position owns is declared again inside it', () => {
+  const owned = new Set([...css.matchAll(/\[data-rainbow\] \.glim-hue \{([^}]*)\}/g)].flatMap(([, body]) => [...body!.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]!)));
+  const theme = tailwind.match(/@theme \{([^}]*)\}/)?.[1] ?? '';
+  const position = tailwind.match(/\[data-rainbow\] \.glim-hue \{([^}]*)\}/)?.[1] ?? '';
+  const missing = [...theme.matchAll(/(--color-[\w-]+): var\((--[\w-]+)\);/g)]
+    .filter(([, , from]) => owned.has(from!))
+    .map(([, name]) => name!)
+    .filter((name) => !position.includes(`${name}:`));
+  assert.ok(owned.has('--hover-raised') && owned.has('--accent-raised'), [...owned].join(' '));
+  assert.deepEqual(missing, []);
+});
+
+test('the raised accent fill has a Tailwind name beside the accent hover', () => {
+  assert.match(tailwind, /--color-accentHover: var\(--accent-hover\);/);
+  assert.match(tailwind, /--color-accentRaised: var\(--accent-raised\);/);
+});
+
 test('the Tailwind hover colour takes a rainbow position\'s hue', () => {
   const position = tailwind.match(/\[data-rainbow\] \.glim-hue \{([^}]*)\}/)?.[1] ?? '';
   assert.match(tailwind, /--color-hover: var\(--hover\);/);

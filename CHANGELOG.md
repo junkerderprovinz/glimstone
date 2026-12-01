@@ -6,7 +6,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🧩 Adopting apps
 
-- **Nothing to change.** `applyAccent()` and `applyRainbow()` work out the new fill, so a list row's action and its More button in a window take it as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes `--accent-raised`, the list row rule that fills with it and its line in `[data-rainbow] .glim-hue` from it again. A lit row of the app's own that fills a button with `--accent` under the pointer takes `--accent-raised` instead.
+- **Nothing to change.** `applyAccent()` and `applyRainbow()` work out the new fill, so a list row's action and its More button in a window take it as soon as the app moves up. An app that keeps its own copy of `tokens.css` and `tailwind-theme.css` takes `--accent-raised`, the list row rule that fills with it, its line in `[data-rainbow] .glim-hue` and the two Tailwind lines inside a rainbow position from them again. A lit row of the app's own that fills a button with `--accent` under the pointer takes `--accent-raised` instead, or `hover:bg-accentRaised` with Tailwind.
 
 ## 🎨 Design
 
@@ -15,6 +15,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 ## 🐛 Fixed
 
 - **The look the site copies carries a picked accent's hover steps.** The snippet from Make it yours repeated the inks `applyAccent()` works out for a picked colour but left out `--accent-hover-light` and `--accent-hover-dark`, so a root pasted from it hovered a light accent such as Green or Teal by a hair on the dark ramp until the app ran `applyAccent()` itself.
+- **`bg-hoverRaised` takes a rainbow position's hue.** The Tailwind theme declared `hover` again inside a rainbow position but not `hoverRaised`, so a control of the app's own that hovered to it kept the single accent's tint in a hued row.
 
 ## 5.0.3 - 2026-12-01
 
