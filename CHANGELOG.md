@@ -2,6 +2,24 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🧩 Adopting apps
+
+- **Line a page's first card up by its edge.** The column that scrolls the page reaches up through the gutter and pads its top by the same amount, `margin-top: calc(-1 * var(--page-gutter))` with `padding-top: var(--page-gutter)`, so the first card's edge meets the rail's top line and its badge rises into the gutter. A rule that pushed the first card down by half its badge can go.
+- **Pad the content's start to 2rem from the rail.** The column that holds the page pads its start by `calc(var(--space-12) - var(--page-gutter))` on every page, Settings included, in place of a padding of its own. The end keeps the app's padding.
+- **Drop your own fix for the settings navigation.** An app that set `top` on `.glim-settings-nav` or `.glim-settings-tiles` to keep the first page on the line, or a bottom margin on `.glim-settings-back` to keep the back link clear of the first badge, can remove those rules. An app that keeps its own copy of `tokens.css` takes `.glim-settings-nav`, `.glim-settings-tiles` and `.glim-settings-back` from it again.
+
+## 🎨 Design
+
+- **A page's first card lines up with the rail by its edge.** A page that opened with a card started at the card's badge, with the card 11px lower, so beside the settings navigation the first card sat 11px below the first tile. Now the card's edge meets the rail's top line and the first tile, and the badge stands above the line.
+- **The rail stands 2rem from the content on every page.** The gutter gives 1rem and the column's start padding the rest. That is the 2rem the settings navigation keeps from its page, so the rail, the list and the page stand evenly apart and the content starts at the same x everywhere.
+
+## 🐛 Fixed
+
+- **The settings navigation stays on its column's top line.** It stuck at `top: 0`, and a sticky box never rises above its line, so the room the list keeps inside its scroll edge pushed the first tile 12px below the line, and the first title 4px without cards. That happened wherever the list starts at the top of the column that scrolls, and while the page scrolled. The list now sticks that room above the line.
+- **The back link keeps clear of the first card's badge.** On a phone the badge of a settings page's first card ran 7px into the back link above it. The link now stands 16px above the page.
+
 ## 5.0.4 - 2026-12-01
 
 GlimStone 5.0.4 lifts a quiet button's accent fill off the step it rests on and fixes disabled buttons, the busy ring in a Windows contrast theme and five smaller faults.

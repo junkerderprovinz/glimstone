@@ -38,7 +38,7 @@ export default function SettingsPage() {
   const [weekly, setWeekly] = useState(false);
   return (
     <SettingsNav label="Settings" groups={GROUPS} value={page} onChange={setPage} style={{ width: "100%", minHeight: 360 }}>
-      <div style={{ display: "grid", alignContent: "start", gap: 40, paddingTop: 12 }}>
+      <div style={{ display: "grid", alignContent: "start", gap: 40 }}>
         {page === "general" && (
           <>
             <Card title="General">

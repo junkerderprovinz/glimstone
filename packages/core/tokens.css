@@ -70,9 +70,10 @@
   --radius-nested: max(0px, calc(var(--radius-card) - var(--space-3)));
 
   /* The distance from the window edge to everything on it, and between the rail
-     and the content, set on the frame that holds both (see "The rail is a CARD,
-     not a wall" in docs/design-language.md). The content's own padding is a
-     separate distance. */
+     and the column that holds the content, set on the frame that holds both
+     (see "The rail is a CARD, not a wall" in docs/design-language.md). The
+     column pads its start by the rest of --space-12, so the content stands 2rem
+     from the rail. */
   --page-gutter: var(--space-8);
 
   /* The rail's width in glyph mode. A fixed number so every app's rail is the
@@ -5477,10 +5478,12 @@
   }
   /* The 4px all round are what the focus ring and the hover's nudge reach
      into inside the scroll edge. The margin gives them back, so the first
-     title starts on the column's top line. */
+     title starts on the column's top line. A sticky box never rises above its
+     line, so the list sticks as far above it as the margin reaches and keeps
+     the title on the line while the page scrolls. */
   .glim-settings-nav {
     position: sticky;
-    top: 0;
+    top: calc(-1 * var(--space-2));
     display: flex;
     flex: none;
     flex-direction: column;
@@ -5521,12 +5524,14 @@
     flex: 1 1 auto;
     min-width: 0;
   }
+  /* The badge of a page's first card rises half its height above the card,
+     into the room under the link. */
   .glim-settings-back {
     display: none;
     align-items: center;
     gap: var(--space-2);
     height: 2rem;
-    margin: 0 0 var(--space-2);
+    margin: 0 0 var(--space-8);
     margin-inline-start: calc(-1 * var(--space-3));
     padding-inline: var(--space-3) var(--space-5);
     border: 0;
@@ -5552,10 +5557,11 @@
      surface with its lift and light edge, 48px high, and keeps the tile's
      hover and its filled choice, which keeps the lift. The column keeps 12px
      inside its scroll edge for the lift's shadow and gives it back in its
-     margin, so the tiles stay where the list's rows stand. While it can be reordered a press
-     holds the tile rather than its words, and a long press on a link opens no
-     menu. */
+     margin and its sticky top, so the tiles stay where the list's rows stand.
+     While it can be reordered a press holds the tile rather than its words,
+     and a long press on a link opens no menu. */
   .glim-settings-tiles {
+    top: calc(-1 * var(--space-6));
     gap: var(--space-4);
     width: calc(13.5rem + 2 * (var(--space-6) - var(--space-2)));
     margin: calc(-1 * var(--space-6));

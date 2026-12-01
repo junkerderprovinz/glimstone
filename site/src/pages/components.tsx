@@ -623,7 +623,8 @@ const groups = [
       <ul>
         <li>
           The pages have a column of their own beside the page. It starts at the column's top with its first page, with
-          no heading and no search above it, and stays there while the page scrolls.
+          no heading and no search above it, and stays there while the page scrolls. Its first page lines up with the
+          edge of the page's first card, and it stands 2rem from the page, as far as the rail stands from it.
         </li>
         <li>A glyph is muted at rest and takes its colour under the pointer.</li>
       </ul>
@@ -658,7 +659,8 @@ const groups = [
       <p>
         Below 36rem of its own width the pages and the page take turns. With no page chosen the tiles stand across the
         width with cards, and the groups stand as cards without them, and every page ends in a chevron. A row opens its page, and the page starts with a back link to the list, which calls{" "}
-        <code>onChange</code> with <code>null</code>. On a wider screen an app opens the page that was open last instead
+        <code>onChange</code> with <code>null</code>. The link stands 16px above the page, room for the badge of a first
+        card. On a wider screen an app opens the page that was open last instead
         of the bare list.
       </p>
       <Demo name="SettingsNavPhone" left />
