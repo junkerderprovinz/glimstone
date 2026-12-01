@@ -11,6 +11,17 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **The busy ring shows in a Windows contrast theme.** Its arcs are gradients, which a contrast theme drops, so the ring vanished there, also inside a button. It draws in the system's text colour instead.
 - **A control can take its own row away.** A `FieldRow` whose button hides the row, such as a reset offered only while there is something to reset, threw a TypeError from the row's click handler once the row was gone. Vue logged it on every such click, React when the button's handler used `flushSync`, and Svelte when the control added a click listener of its own. The row's click reads the row from the event, which outlives the ref.
 - **A settings tile's words start at its glyph.** `SettingsNav` draws a page without an `href` as a button, and a button centres its text, so the words of every tile stood in the middle of the tile, away from its glyph. They start beside the glyph, as on a tile that is a link.
+## 🧩 Adopting apps
+
+- **Nothing to change.** `applyAccent()` and `applyRainbow()` work out the new fill, so a list row's action and its More button in a window take it as soon as the app moves up. An app that keeps its own copy of `tokens.css` and `tailwind-theme.css` takes `--accent-raised`, the list row rule that fills with it, its line in `[data-rainbow] .glim-hue` and the two Tailwind lines inside a rainbow position from them again. A lit row of the app's own that fills a button with `--accent` under the pointer takes `--accent-raised` instead, or `hover:bg-accentRaised` with Tailwind.
+
+## 🎨 Design
+
+- **A quiet button under the pointer stands off the step it rested on.** A list row's action on the lit row, and its More button in a window, rest on `--hover-raised` and fill with the accent under the pointer. On the light ramp Sunflower stood only 1.05:1 off that step, six colours of the picker's sweep stood between 1.01:1 and 1.08:1, and on the dark ramp one deep purple stood at 1.076:1, all under the house minimum of 1.08:1. Where an accent stands that close, the fill takes it one step further the way the ramp goes, deeper on light and lighter on dark, just far enough to reach 1.08:1. The hue and the ink stay, and the ink reads at 8.3 to 11:1 on the fills that moved. Sunflower moves by 0.009 in OKLab lightness, no other preset moves, and the accent looks as it did everywhere else. A rainbow position gets the same through `--rb-raised-N`, which `applyRainbow()` and disco write beside `--rb-ink-N`.
+
+
+- **The look the site copies carries a picked accent's hover steps.** The snippet from Make it yours repeated the inks `applyAccent()` works out for a picked colour but left out `--accent-hover-light` and `--accent-hover-dark`, so a root pasted from it hovered a light accent such as Green or Teal by a hair on the dark ramp until the app ran `applyAccent()` itself.
+- **`bg-hoverRaised` takes a rainbow position's hue.** The Tailwind theme declared `hover` again inside a rainbow position but not `hoverRaised`, so a control of the app's own that hovered to it kept the single accent's tint in a hued row.
 
 ## 5.0.3 - 2026-12-01
 

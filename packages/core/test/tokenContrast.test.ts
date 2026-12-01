@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { accentHovers, accentInks, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST } from '../src/contrast.ts';
+import { accentHovers, accentInks, accentRaised, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, raisedCss } from '../src/contrast.ts';
 import { ACCENTS, hueVars, RAINBOW } from '../src/appearance.ts';
 import { srgbOf, type Oklab } from '../src/oklab.ts';
 
@@ -199,6 +199,7 @@ function oklabOfRgb(c: Rgba): Oklab {
 function withAccent(theme: Record<string, string>, accent: string): Record<string, string> {
   const { light, dark: darkInk } = accentInks(accent);
   const hovers = accentHovers(accent);
+  const raised = accentRaised(accent);
   return {
     ...theme,
     '--accent': accent,
@@ -208,6 +209,8 @@ function withAccent(theme: Record<string, string>, accent: string): Record<strin
     ...(darkInk ? { '--accent-ink-dark': darkInk } : {}),
     ...(hovers.light ? { '--accent-hover-light': hovers.light } : {}),
     ...(hovers.dark ? { '--accent-hover-dark': hovers.dark } : {}),
+    ...(raised.light ? { '--accent-raised-light': raised.light } : {}),
+    ...(raised.dark ? { '--accent-raised-dark': raised.dark } : {}),
   };
 }
 
@@ -535,6 +538,7 @@ const HOVERABLE: [string, string, string | undefined, string][] = [
   ['a menu entry', '.glim-menu-item:hover', undefined, '--surface-overlay'],
   ['a menu bar entry', '.glim-menubar-item:hover:not([aria-expanded="true"])', undefined, '--stone-surface'],
   ['a list row', '.glim-list-row:is(:hover, :focus-within)', undefined, '--stone-surface'],
+  ["a list row's quiet action on the lit row", '.glim-list-row:is(:hover, :focus-within) > :is(.glim-list-row-actions, .glim-list-row-end) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)', 'var(--hover-raised)', '--hover'],
   ['a table row', '.glim-list-tr:hover > td', undefined, '--stone-surface'],
   ['a tree row', '.glim-tree-row:not([aria-selected="true"]):hover', undefined, '--stone-surface'],
   ['a tree row in a well', '.glim-well .glim-tree-row:not([aria-selected="true"]):hover', undefined, '--stone-surface2'],
@@ -627,6 +631,34 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
       });
     });
     assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}
+
+for (const [themeName, theme] of Object.entries(THEMES)) {
+  test(`a rainbow position's quiet action on the lit row fills a visible step off --hover-raised, its glyph at 4.5:1, on ${themeName}`, () => {
+    const position = block('[data-rainbow] .glim-hue', '--accent');
+    const lit = fillOf(MORE_IN_WINDOW['under the pointer']![1]);
+    const misses = RAINBOW.flatMap((hue, i) => {
+      const scope = {
+        ...theme,
+        ...hueVars(i),
+        // What applyRainbow() writes on the root for the position.
+        [`--rb-${i}`]: hue,
+        [`--rb-ink-${i}`]: contrastOn(hue),
+        [`--rb-raised-${i}`]: raisedCss(hue),
+        '--accent': position['--accent']!,
+        '--accent-contrast': position['--accent-contrast']!,
+        '--accent-raised': position['--accent-raised']!,
+      };
+      const fill = hex(resolve(lit, scope));
+      const step = contrastRatio(hex(resolve('var(--hover-raised)', scope)), fill);
+      const ink = contrastRatio(hex(resolve('var(--accent-contrast)', scope)), fill);
+      return [
+        ...(step < MIN_HOVER_STEP ? [`position ${i} ${hue}: ${step.toFixed(3)}:1 off --hover-raised`] : []),
+        ...(ink < MIN_TEXT_CONTRAST ? [`position ${i} ${hue}: its glyph at ${ink.toFixed(2)}:1`] : []),
+      ];
+    });
+    assert.deepEqual(misses, []);
   });
 }
 

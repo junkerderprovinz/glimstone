@@ -70,5 +70,8 @@
     "jsqr": "^1.4.0",
     "lucide-static": "^1.79.0",
     "style-dictionary": "^5.7.1"
+  },
+  "overrides": {
+    "glob": "14.0.7"
   }
 }
