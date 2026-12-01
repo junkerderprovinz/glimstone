@@ -2,7 +2,9 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## Unreleased
+## 5.0.3 - 2026-12-01
+
+GlimStone 5.0.3 gives a list row's More button the action's fill in a window.
 
 ## 🧩 Adopting apps
 

@@ -1,6 +1,6 @@
 {
   "name": "@glimstone/vue",
-  "version": "5.0.2",
+  "version": "5.0.3",
   "description": "GlimStone's components for Vue",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -120,7 +120,7 @@
     "build": "vite build && vue-tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@glimstone/core": "5.0.2"
+    "@glimstone/core": "5.0.3"
   },
   "peerDependencies": {
     "@internationalized/date": "^3.12.4",
