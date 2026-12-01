@@ -9,12 +9,13 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **Move the app's own hint boxes to `Notice`.** A sentence in a card on a tinted box of the app's own, such as a warning that no sign-in password is set, becomes `<Notice tone="warn" onDismiss={...}>` with its button as `action` and `text={componentText(lang).notice}`. Keep the dismissal with `useDismissed("no-password")`, a key for each kind of notice, and leave the notice out while it is true. The keys are `<prefix>-notice-<key>` under the prefix the app passes to `setStoragePrefix`, so dismissals an app already stored under that scheme carry over. A failure that asks for something to be done now and a notice about something still running keep no cross.
 - **Give every app the way back.** Under Appearance or General, add a button with `componentText(lang).notice.restore`, "Show hidden notices again", that calls `restoreNotices()`. `dismissedNoticeCount()` lets it rest while nothing is hidden.
 - **Pass `onDismiss` to an `UnavailableNotice` that somebody may read once and put away.** It takes the same cross and the same `text`.
+- **Nothing to change for `SignInTile` and `NotifyCard`.** Their notices take the cross on their own and keep it under the app's prefix, so the app's "Show hidden notices again" brings them back too.
 - **An app that keeps its own copy of GlimStone's styles or words** takes `tokens.css` and `tailwind-theme.css` again, and `notice` in its component words, which `componentText(lang)` carries.
 
 ## ✨ Added
 
 - **`Notice` in React, Vue, Solid and Svelte.** A sentence or two inside a card on the quiet wash of a state hue (`ok`, `neutral`, `warn` or `fail`), one button under it at most and, with `onDismiss`, a cross at the end of its first line. The cross looks like the toast's in a 24px box, comes after the button for the keyboard, and is named "Dismiss notice" in all 42 languages. A notice that goes folds away while what stood under it moves up, on `--motion-content-dur`, and not at `off` or under reduced motion.
-- **`useDismissed(key)` in all four packages**, with `noticeDismissed`, `setNoticeDismissed`, `restoreNotices`, `dismissedNoticeCount` and `subscribeNotices` in the core. A dismissal is kept on the device, and where storage is refused it holds while the page is open.
+- **`useDismissed(key)` in all four packages**, with a key that may change, as a getter in Vue, Solid and Svelte, and with `noticeDismissed`, `setNoticeDismissed`, `restoreNotices`, `dismissedNoticeCount` and `subscribeNotices` in the core. A dismissal is kept on the device, and where storage is refused it holds while the page is open.
 - **`--status-ok-bg-soft` and `--status-fail-bg-soft`** beside `--status-warn-bg-soft`, with `bg-statusOkBgSoft`, `bg-statusFailBgSoft` and the Flutter getters `statusOkBgSoft` and `statusFailBgSoft`.
 - **`leaveInPlace`** in the core: `leaveBehind` for what stands in the flow of a page. It leaves only from the box it stood in, and `leaveBehind` now hands the leaving copy its height and the gap it stood in as `--glim-leave-height` and `--glim-leave-gap`.
 
@@ -22,6 +23,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **Rule 56: a notice in a card can always be dismissed, and Settings can always bring it back.** The site has a page for `Notice` with its contract, and the design language a section on notices.
 - **`UnavailableNotice` takes `onDismiss` and `text` too**, and folds away like a notice when it goes. Without `onDismiss` it looks as before.
+- **`SignInTile` and `NotifyCard` let their notices be dismissed.** The passkeys card's notice that an address refuses passkeys goes for that address, and a notify form's notice that a kind sends nothing here goes for that kind, under `passkeyNoticeKey()` and `notifyNoticeKey()`. Another address or another kind says so again.
 
 ## 5.0.4 - 2026-12-01
 

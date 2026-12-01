@@ -1,11 +1,13 @@
 import { createEffect, createMemo, createSignal, Index, Match, mergeProps, on, onCleanup, onMount, Show, Switch, type Accessor, type JSX } from "solid-js";
 import {
+  componentText,
   connectionTestFace,
   createNotifyCardFlow,
   fill,
   notifyChannelName,
   notifyForm,
   notifyGlyphKey,
+  notifyNoticeKey,
   notifyPicker,
   notifyRemoval,
   notifyRows,
@@ -46,6 +48,7 @@ import { TextArea, TextField } from "./TextField.tsx";
 import { Toggle } from "./Toggle.tsx";
 import { UnavailableNotice } from "./UnavailableNotice.tsx";
 import { useConfirm } from "./useConfirm.tsx";
+import { useDismissed } from "./useDismissed.ts";
 import { Window, type WindowAction } from "./Window.tsx";
 
 export type { NotifyCardLabelKeys, NotifyCardText } from "@glimstone/core";
@@ -270,6 +273,7 @@ function NotifyCardWindow(props: { ctx: Ctx }) {
 function NotifyFormBody(props: { form: Accessor<NotifyForm>; ctx: Ctx }) {
   const { s, flow, own, keys } = props.ctx;
   const eye = () => ({ show: own.text.show, hide: own.text.hide });
+  const [hidden, setHidden] = useDismissed(() => notifyNoticeKey(props.form().kind));
   const problem = (f: Accessor<NotifyField>) => (
     <Show when={f().error}>
       <p class="glim-notify-problem" role="alert">
@@ -334,7 +338,9 @@ function NotifyFormBody(props: { form: Accessor<NotifyForm>; ctx: Ctx }) {
       <Show when={props.form().hint}>
         <p class="glim-notify-text">{props.form().hint}</p>
       </Show>
-      <Show when={props.form().unavailable}>{(why) => <UnavailableNotice title={own.text.idle} reason={why()} />}</Show>
+      <Show when={!hidden() && props.form().unavailable}>
+        {(why) => <UnavailableNotice title={own.text.idle} reason={why()} onDismiss={() => setHidden(true)} text={componentText(own.lang).notice} />}
+      </Show>
       <Index each={props.form().loose}>
         {(line) => (
           <p class="glim-notify-problem" role="alert">

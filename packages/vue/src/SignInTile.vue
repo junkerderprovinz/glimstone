@@ -2,9 +2,11 @@
 import { computed, onBeforeUnmount, shallowRef, watch, type Component } from "vue";
 import {
   accountFacts,
+  componentText,
   createSignInTileFlow,
   fill,
   passkeyFacts,
+  passkeyNoticeKey,
   plural,
   removalQuestion,
   sessionFacts,
@@ -37,6 +39,7 @@ import Badge from "./Badge.vue";
 import Button from "./Button.vue";
 import Card from "./Card.vue";
 import { useConfirm } from "./confirm";
+import { useDismissed } from "./dismissed";
 import EmptyState from "./EmptyState.vue";
 import FieldRow from "./FieldRow.vue";
 import FieldRowGroup from "./FieldRowGroup.vue";
@@ -109,6 +112,8 @@ const err = (field: SignInTileField) => (s.value.invalid?.field === field ? s.va
 const shown = computed(() => signInTileCards(s.value, props.cards));
 // A card that waits for a password draws the empty state its list would, with the card's glyph.
 const notice = (card: Exclude<SignInTileCard, "password">) => signInCardNotice(props.text, s.value, card);
+const passkeysNoticeHidden = useDismissed(passkeyNoticeKey(location));
+const noticeText = computed(() => componentText(props.lang).notice);
 const elsewhere = computed(() => signInPasswordElsewhere(props.text, s.value));
 const had = computed(() => !!s.value.me?.password);
 const asks = computed(() => signInPasswordAsks(s.value, props.cards) && !s.value.editing);
@@ -214,7 +219,14 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
       <Card v-else-if="c === 'passkeys'" :title="text.passkeys.title" :hint="text.passkeys.hint" :hue-index="hueStart + i" data-signin-card="passkeys">
         <EmptyState v-if="notice('passkeys')" nested :glyph="glyph(keys[signInCardGlyphKey('passkeys')])" :title="notice('passkeys')!.title" />
         <div v-else class="glim-signin-tile-body">
-          <UnavailableNotice v-if="!s.passkeysHere" :title="text.passkeys.unavailableTitle">{{ text.passkeys.unavailable }}</UnavailableNotice>
+          <UnavailableNotice
+            v-if="!s.passkeysHere && !passkeysNoticeHidden"
+            :title="text.passkeys.unavailableTitle"
+            :text="noticeText"
+            @dismiss="passkeysNoticeHidden = true"
+          >
+            {{ text.passkeys.unavailable }}
+          </UnavailableNotice>
           <div v-if="s.passkeys.length > 0" class="glim-signin-tile-rows">
             <ConnectionRow
               v-for="p in s.passkeys"

@@ -5680,6 +5680,21 @@ test.describe("NotifyCard", () => {
     await expect(dialog(page, "Edit Unraid notifications").locator(".glim-notice-reason")).toHaveText(/no Unraid server/);
   });
 
+  test("[notify-idle-dismiss] the form's notice stays away for its kind, after a reload too, and the row keeps its badge", async ({ page }) => {
+    await open(page, "/components/notify-card");
+    const edit = dialog(page, "Edit Unraid notifications");
+    await row(page, "unraid").getByRole("button", { name: "Edit" }).click();
+    await edit.locator(".glim-notice").getByRole("button", { name: "Dismiss notice" }).click();
+    await expect(edit.locator(".glim-notice:not([data-leaving])")).toHaveCount(0);
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.endsWith("notice-notify-unavailable-unraid")).length)).toBe(1);
+    await page.reload();
+    await page.locator("main h1").first().waitFor();
+    await expect(row(page, "unraid").locator(".glim-badge")).toHaveText("Sends nothing here");
+    await row(page, "unraid").getByRole("button", { name: "Edit" }).click();
+    await expect(edit.locator(".glim-notify-form")).toBeVisible();
+    await expect(edit.locator(".glim-notice")).toHaveCount(0);
+  });
+
   test("[notify-remove] a channel goes only after a question that names it", async ({ page }) => {
     await open(page, "/components/notify-card");
     await row(page, "ntfy").getByRole("button", { name: "Remove channel" }).click();
@@ -5907,6 +5922,26 @@ test.describe("SignInTile", () => {
     await expect(row).toHaveCount(0);
     await expect(card.getByRole("button", { name: "Add a passkey" })).toBeVisible();
     await expect(card.locator(".glim-notice")).toHaveCount(0);
+  });
+
+  // Plain http on any name but localhost refuses passkeys, and a name under
+  // .localhost still reaches the preview.
+  test("[signin-tile-passkeys-dismiss] the notice that this address refuses passkeys stays away on this address", async ({ page, baseURL }) => {
+    const at = new URL(baseURL!);
+    at.hostname = "passkeys.localhost";
+    await page.goto(`${at.href}#/components/sign-in-tile?fw=${test.info().project.metadata.fw}`);
+    await page.locator("main h1").first().waitFor();
+    const card = cardOf(page, "passkeys");
+    const row = card.getByRole("group", { name: "Firefox on Windows" });
+    await row.hover();
+    await row.getByRole("button", { name: "Remove" }).click();
+    await page.locator('[data-glim="ConfirmDialog"]').getByRole("button", { name: "Remove" }).click();
+    const notice = card.locator(".glim-notice:not([data-leaving])");
+    await expect(notice.locator(".glim-notice-title")).toHaveText("Passkeys don’t work on this address");
+    await notice.getByRole("button", { name: "Dismiss notice" }).click();
+    await expect(notice).toHaveCount(0);
+    const kept = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes("notice-passkeys-unavailable-")));
+    expect(kept.map((k) => k.slice(k.indexOf("notice-")))).toEqual([`notice-passkeys-unavailable-${at.host}`]);
   });
 
   test("[signin-tile-elsewhere] an account from a sign-in service is sent there for its password, two-factor and passkeys", async ({ page }) => {

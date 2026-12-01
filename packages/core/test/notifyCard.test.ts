@@ -4,6 +4,7 @@ import {
   createNotifyCardFlow,
   newNotifyChannel,
   notifyForm,
+  notifyNoticeKey,
   notifyHasSecret,
   notifyOutgoing,
   notifyPicker,
@@ -322,4 +323,9 @@ test('an Unraid channel that is on where Unraid is not wears the idle badge and 
   assert.equal(notifyRows(flow.state(), options)[0]!.idle, true);
   flow.edit('unraid');
   assert.equal(notifyForm(flow.state(), options)!.unavailable, 'This host is not Unraid.');
+});
+
+test('the notice that a kind sends nothing here is dismissed for that kind alone', () => {
+  assert.equal(notifyNoticeKey('unraid'), 'notify-unavailable-unraid');
+  assert.notEqual(notifyNoticeKey('unraid'), notifyNoticeKey('smtp'));
 });

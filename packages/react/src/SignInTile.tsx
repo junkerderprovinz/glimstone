@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import {
   accountFacts,
+  componentText,
   createSignInTileFlow,
   fill,
   passkeyFacts,
+  passkeyNoticeKey,
   passwordGoes,
   plural,
   qrCode,
@@ -61,6 +63,7 @@ import { TextField } from "./TextField.tsx";
 import { Toggle } from "./Toggle.tsx";
 import { UnavailableNotice } from "./UnavailableNotice.tsx";
 import { useConfirm } from "./useConfirm.tsx";
+import { useDismissed } from "./useDismissed.ts";
 import { Window, type WindowAction } from "./Window.tsx";
 
 export type { SignInTileCard, SignInTileLabelKeys, SignInTileText } from "@glimstone/core";
@@ -312,13 +315,16 @@ function PasskeysCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
   const t = text.passkeys;
   const notice = signInCardNotice(text, s, "passkeys");
   const here = s.passkeysHere;
+  const [hidden, setHidden] = useDismissed(passkeyNoticeKey(location));
   return (
     <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="passkeys">
       {notice ? (
         <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("passkeys")])} />
       ) : (
         <div className="glim-signin-tile-body">
-          {!here && <UnavailableNotice title={t.unavailableTitle} reason={t.unavailable} />}
+          {!here && !hidden && (
+            <UnavailableNotice title={t.unavailableTitle} reason={t.unavailable} onDismiss={() => setHidden(true)} text={componentText(ctx.lang).notice} />
+          )}
           {s.passkeys.length > 0 ? (
             <div className="glim-signin-tile-rows">
               {s.passkeys.map((p) => {

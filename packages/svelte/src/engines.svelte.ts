@@ -39,7 +39,7 @@ export interface Box<T> {
   current: T;
 }
 
-export function follow<T>(read: () => T, subscribe: (changed: () => void) => () => void, write: (next: T) => void): Box<T> {
+function follow<T>(read: () => T, subscribe: (changed: () => void) => () => void, write: (next: T) => void): Box<T> {
   let value = $state(read());
   $effect(() => subscribe(() => (value = read())));
   return {

@@ -2,9 +2,11 @@ import { createEffect, createMemo, createSignal, For, Match, mergeProps, on, onC
 import { Dynamic } from "solid-js/web";
 import {
   accountFacts,
+  componentText,
   createSignInTileFlow,
   fill,
   passkeyFacts,
+  passkeyNoticeKey,
   passwordGoes,
   plural,
   qrCode,
@@ -63,6 +65,7 @@ import { TextField } from "./TextField.tsx";
 import { Toggle } from "./Toggle.tsx";
 import { UnavailableNotice } from "./UnavailableNotice.tsx";
 import { useConfirm } from "./useConfirm.tsx";
+import { useDismissed } from "./useDismissed.ts";
 import { Window, type WindowAction } from "./Window.tsx";
 
 export type { SignInTileCard, SignInTileLabelKeys, SignInTileText } from "@glimstone/core";
@@ -320,12 +323,13 @@ function PasskeysCard(props: CardProps) {
   const { s, flow, own, keys, when, ask } = props.ctx;
   const t = () => own.text.passkeys;
   const here = () => s().passkeysHere;
+  const [hidden, setHidden] = useDismissed(passkeyNoticeKey(location));
   return (
     <Card title={t().title} hint={t().hint} hueIndex={props.hue} data-signin-card="passkeys">
       <Show when={!signInCardNotice(own.text, s(), "passkeys")} fallback={<Notice notice={signInCardNotice(own.text, s(), "passkeys")!} glyph={glyphFor(props.ctx.keys()[signInCardGlyphKey("passkeys")])} />}>
         <div class="glim-signin-tile-body">
-          <Show when={!here()}>
-            <UnavailableNotice title={t().unavailableTitle} reason={t().unavailable} />
+          <Show when={!here() && !hidden()}>
+            <UnavailableNotice title={t().unavailableTitle} reason={t().unavailable} onDismiss={() => setHidden(true)} text={componentText(own.lang).notice} />
           </Show>
           <Show
             when={s().passkeys.length > 0}

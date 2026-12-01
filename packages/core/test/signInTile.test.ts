@@ -19,6 +19,7 @@ import {
   tokenFacts,
   signInRoleItems,
   passkeysAllowedAt,
+  passkeyNoticeKey,
   signInCardGlyphKey,
   signInCardNotice,
   signInPasswordAsks,
@@ -438,6 +439,12 @@ test('passkeys work on a name over https or on localhost, never on an IP address
   assert.equal(passkeysAllowedAt({ protocol: 'https:', hostname: '192.168.20.41' }), false);
   assert.equal(passkeysAllowedAt({ protocol: 'https:', hostname: '[fd00::1]' }), false);
   assert.equal(passkeysAllowedAt({ protocol: 'http:', hostname: 'files.example' }), false);
+});
+
+test('the notice that an address refuses passkeys is dismissed for that address alone', () => {
+  assert.equal(passkeyNoticeKey({ host: '192.168.20.41:8080' }), 'passkeys-unavailable-192.168.20.41:8080');
+  assert.notEqual(passkeyNoticeKey({ host: '192.168.20.41:8080' }), passkeyNoticeKey({ host: '192.168.20.42:8080' }));
+  assert.notEqual(passkeyNoticeKey({ host: '192.168.20.41:8080' }), passkeyNoticeKey({ host: '192.168.20.41:9090' }));
 });
 
 test('an account from a sign-in service is told where its password lives, and two-factor and passkeys point there', async () => {
