@@ -99,6 +99,12 @@ test('a skeleton row takes the real row\'s measures: the glyph inside the tile, 
   assert.match(declared('.glim-skeleton-actions', 'width'), /var\(--skeleton-actions, 1\) \* var\(--btn-h\)/);
 });
 
+test('the busy ring keeps its gradient arcs in a Windows contrast theme, drawn in the text colour', () => {
+  assert.equal(declared('.glim-busy-ring', 'forced-color-adjust'), 'none');
+  assert.equal(declared('.glim-busy-ring', 'color'), 'CanvasText');
+  assert.equal(declared('.glim-btn-glyph > .glim-busy-ring', 'color'), 'currentColor');
+});
+
 test('a disabled control has colours of its own instead of turning see-through', () => {
   const ink = 'color-mix(in oklab, var(--stone-text) 38%, transparent)';
   for (const sel of ['.glim-btn:disabled', '.glim-badge-action:disabled', '.glim-sel-seg:disabled', '.glim-menu-item:disabled', '.glim-icon-btn:disabled', '.glim-select-content--menu .glim-menu-item[data-disabled]']) {
