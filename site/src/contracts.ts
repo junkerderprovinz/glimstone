@@ -862,6 +862,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "collapsible-toggle", keys: ["Enter", "Space"], when: "The row has focus", then: "The text opens and aria-expanded turns true, and the next press closes it." },
       { id: "collapsible-hidden", when: "It is closed", then: "The text is hidden from the page and from a screen reader." },
       { id: "collapsible-still", when: "Motion is off, or the system asks for reduced motion", then: "The text appears and goes at once." },
+      { id: "collapsible-edge", when: "It is open", then: "Its label and its text start at one edge, the content edge of what stands around it." },
     ],
   },
   Avatar: {

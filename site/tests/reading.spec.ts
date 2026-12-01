@@ -88,4 +88,15 @@ test.describe("Collapsible", () => {
     await row(page).click();
     await expect(text(page)).toBeHidden({ timeout: 200 });
   });
+
+  test("[collapsible-edge] open, its label and its text start at one edge", async ({ page }) => {
+    await open(page, "/components/collapsible");
+    await row(page).click();
+    await expect(text(page)).toBeVisible();
+    const start = (selector: string) =>
+      stage(page, "CollapsibleBasic")
+        .locator(selector)
+        .evaluate((e) => Math.round(e.getBoundingClientRect().left + parseFloat(getComputedStyle(e).paddingLeft)));
+    expect(await start(".glim-disclosure-body")).toBe(await start(".glim-disclosure-label"));
+  });
 });

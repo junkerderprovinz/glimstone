@@ -8144,8 +8144,10 @@
   }
   .glim-disclosure-indicator[data-state="open"] { rotate: 180deg; }
   .glim-disclosure-content { overflow: hidden; }
+  /* The text starts where the label does, so a group inside the fold lines
+     up with the groups outside it. */
   .glim-disclosure-body {
-    padding: var(--space-2) var(--row-pad) var(--space-6);
+    padding: var(--space-2) 0 var(--space-6);
     color: var(--stone-text-sub);
     font-size: var(--text-body);
     line-height: 1.5;

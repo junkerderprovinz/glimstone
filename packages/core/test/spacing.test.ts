@@ -39,6 +39,12 @@ const declared = (selector: string, prop: string) => {
   return Object.fromEntries([...body.matchAll(/([\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1]!, m[2]!.trim()]))[prop];
 };
 
+test('a fold starts its label and its text at the content edge, where what stands around it starts', () => {
+  assert.equal(declared('.glim-disclosure-trigger', 'margin-inline'), 'calc(-1 * var(--row-pad))');
+  assert.equal(declared('.glim-disclosure-trigger', 'padding'), 'var(--space-2) var(--row-pad)');
+  assert.equal(declared('.glim-disclosure-body', 'padding'), 'var(--space-2) 0 var(--space-6)');
+});
+
 test('a rail row, a page tab and a tile sit on the 4px grid', () => {
   for (const name of ['--nav-row-h', '--seg-pinned-h']) {
     const value = declared(':root', name)!;
