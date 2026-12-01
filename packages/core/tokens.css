@@ -5561,7 +5561,7 @@
     box-shadow: var(--elevation-raised), var(--hairline);
   }
   .glim-settings-tile.glim-active { box-shadow: var(--elevation-raised), var(--elevation-accent), var(--light-halo); }
-  .glim-settings-tile > .glim-sel-tile-label { flex: 1 1 auto; }
+  .glim-settings-tile > .glim-sel-tile-label { flex: 1 1 auto; text-align: start; }
   .glim-settings-tiles--reorder > .glim-settings-tile {
     -webkit-touch-callout: none;
     user-select: none;

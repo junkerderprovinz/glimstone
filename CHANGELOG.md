@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🐛 Fixed
+
+- **A settings tile's words start at its glyph.** `SettingsNav` draws a page without an `href` as a button, and a button centres its text, so the words of every tile stood in the middle of the tile, away from its glyph. They start beside the glyph, as on a tile that is a link.
+
 ## 5.0.3 - 2026-12-01
 
 GlimStone 5.0.3 gives a list row's More button the action's fill in a window.
