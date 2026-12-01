@@ -25,6 +25,8 @@ const props = defineProps<{
 provide(FIELD_ROW, computed(() => props.label));
 
 const inGroup = inject(FIELD_ROW_GROUP, false);
+// A control in the row may take the row away before its click bubbles up,
+// which empties this ref, so the row's own click takes the row from the event.
 const row = shallowRef<HTMLElement | null>(null);
 let unwatch: (() => void) | undefined;
 onMounted(() => (unwatch = watchRowStack(row.value!)));
@@ -32,7 +34,7 @@ onBeforeUnmount(() => unwatch?.());
 </script>
 
 <template>
-  <div ref="row" data-glim="FieldRow" data-press="" :class="['glim-field-row', { 'glim-field-row--wide': wide }]" @click="pressRowSwitch(row!, $event.target)">
+  <div ref="row" data-glim="FieldRow" data-press="" :class="['glim-field-row', { 'glim-field-row--wide': wide }]" @click="pressRowSwitch($event.currentTarget as HTMLElement, $event.target)">
     <span class="glim-field-row-name">
       <span class="glim-field-row-label" @click="pressRowControl(row!)"><slot name="label">{{ label }}</slot></span>
       <InfoBubble v-if="hint" :tip="hint" />

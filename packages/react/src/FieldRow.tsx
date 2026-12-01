@@ -27,6 +27,8 @@ export interface FieldRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
 }
 
 export function FieldRow({ label, drawn, hint, value, tone, wide, children, className, onClick, ...rest }: FieldRowProps) {
+  // A control in the row may take the row away before its click bubbles up,
+  // which empties this ref, so the row's own click takes the row from the event.
   const row = useRef<HTMLDivElement>(null);
   const inGroup = useContext(FieldRowGroupContext);
   useEffect(() => watchRowStack(row.current!), []);
@@ -46,7 +48,7 @@ export function FieldRow({ label, drawn, hint, value, tone, wide, children, clas
         ref={row}
         onClick={(e) => {
           onClick?.(e);
-          pressRowSwitch(row.current!, e.target);
+          pressRowSwitch(e.currentTarget, e.target);
         }}
         className={["glim-field-row", wide && "glim-field-row--wide", className].filter(Boolean).join(" ")}>
         <span className="glim-field-row-name">

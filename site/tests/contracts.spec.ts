@@ -3477,6 +3477,17 @@ test.describe("FieldRow", () => {
     expect(await row.evaluate((r) => getComputedStyle(r).cursor)).toBe("pointer");
   });
 
+  test("[row-gone] a control can take its own row away", async ({ page }) => {
+    await open(page, "/components/field-row");
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    const demo = stage(page, "FieldRowReset");
+    await demo.getByRole("button", { name: "Reset" }).click();
+    await expect(demo.locator(".glim-field-row")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
   test("[row-many] two controls stand together at the row's end", async ({ page }) => {
     await open(page, "/components/field-row");
     const gaps = await rows(page).locator(".glim-field-row", { hasText: /^Hours/ }).evaluate((r) => {

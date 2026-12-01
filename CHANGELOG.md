@@ -9,6 +9,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **A disabled button keeps its wash under the pointer.** The tone hovers stood after the disabled rule with the same weight, so a disabled accent button under the pointer took the accent's hover and turned mustard, with its words at 38%.
 - **A disabled accent button stays grey in a Windows contrast theme.** The highlight that marks a chosen control and the accent button outranked the disabled rule, so a disabled accent button looked like an active one.
 - **The busy ring shows in a Windows contrast theme.** Its arcs are gradients, which a contrast theme drops, so the ring vanished there, also inside a button. It draws in the system's text colour instead.
+- **A control can take its own row away.** A `FieldRow` whose button hides the row, such as a reset offered only while there is something to reset, threw a TypeError from the row's click handler once the row was gone. Vue logged it on every such click, React when the button's handler used `flushSync`, and Svelte when the control added a click listener of its own. The row's click reads the row from the event, which outlives the ref.
 
 ## 5.0.3 - 2026-12-01
 

@@ -1849,6 +1849,8 @@ export function FieldRowPage() {
 </FieldRow>
 <FieldRow label={t("lastRun")} value={lastRun} />`}
       />
+      <p>A control can take its own row away, as a reset does once there is nothing left to reset.</p>
+      <Demo name="FieldRowReset" />
       <H2>A group of rows</H2>
       <p>
         <code>FieldRowGroup</code> gives the rows in it one column for their names, as wide as the longest, so fields
