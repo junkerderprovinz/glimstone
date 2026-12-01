@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
-const value = (name: string) => css.match(new RegExp(`${name}:\s*([^;]+);`))?.[1]!.trim();
+const value = (name: string) => css.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1]!.trim();
 const rule = (selector: string) => {
   const start = css.indexOf(`${selector} {`);
   assert.ok(start >= 0, `no rule ${selector}`);

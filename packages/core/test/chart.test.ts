@@ -131,7 +131,7 @@ test('a sparkline spans its box from the lowest value to the highest', () => {
 });
 
 test('the chart frame draws its grid across only, quiet ticks and a band under the pointer', () => {
-  const rule = (sel: string) => css.match(new RegExp(`${sel.replace(/[.()]/g, '\$&')} \{([^}]*)\}`))?.[1] ?? '';
+  const rule = (sel: string) => css.match(new RegExp(`${sel.replace(/[.()]/g, '\\$&')} \\{([^}]*)\\}`))?.[1] ?? '';
   assert.match(rule('.glim-chart'), /--chart-grid:/);
   assert.match(rule('.glim-chart-grid'), /stroke: var\(--chart-grid\)/);
   assert.match(rule('.glim-chart-tick'), /fill: var\(--chart-axis\)/);

@@ -8,7 +8,7 @@ const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').repl
 function declared(selector: string, property: string): string[] {
   return [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
     .filter(([, list]) => list!.split(',').map((s) => s.trim()).includes(selector))
-    .flatMap(([, , body]) => [...body!.matchAll(new RegExp(`(?<![\w-])${property}\s*:\s*([^;]+);`, 'g'))].map((m) => m[1]!.trim()));
+    .flatMap(([, , body]) => [...body!.matchAll(new RegExp(`(?<![\\w-])${property}\\s*:\\s*([^;]+);`, 'g'))].map((m) => m[1]!.trim()));
 }
 
 test('a tile at rest stands on a quiet wash with a light edge, in a well as on a card', () => {

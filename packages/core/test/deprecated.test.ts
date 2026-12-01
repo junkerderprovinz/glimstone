@@ -119,6 +119,12 @@ test('declaring an old token, as an alias block does, is not a use', () => {
   });
 });
 
+test('a long run of dashes in a block is read in linear time', () => {
+  const start = performance.now();
+  assert.deepEqual(deprecatedReads('-'.repeat(200_000)), []);
+  assert.ok(performance.now() - start < 500);
+});
+
 test('a sheet the page may not read is skipped and the rest are still read', () => {
   withDeprecated(OLD, () => {
     const foreign = {
