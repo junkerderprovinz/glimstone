@@ -6,16 +6,18 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🧩 Adopting apps
 
-- **Nothing to change.** A bare strip's segments and a well stand off a window, and a disabled quiet button keeps the disabled wash, as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes the rules for `.glim-btn--subtle`, `.glim-sel--chip .glim-sel-seg` and `.glim-well` in a window, and the one for `.glim-btn--subtle` in a sub-card, from it again.
+- **Nothing to change.** What rests on surface2 on a card stands off a window, and a disabled quiet button keeps the disabled wash, as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes it again: the window rules sit beside each element's own rule. A fill of the app's own that rests on surface2 in a window needs the same step, surface3 for what is pressed or labels something and the card's stone for what holds content or a brand's mark.
 
 ## 🎨 Design
 
 - **A bare strip's segments stand off a window.** In a window, a toast, a popover, a hover card and a floating panel a segment of a `select="many"` strip that was not chosen rested on surface2, 1.05:1 off the window on dark and 1.00:1 on OLED. There it rests on surface3 on the dark ramps and lights up to `--hover-raised`, as the quiet button beside it does, and stands 1.36:1 off the window on dark and 1.20:1 on OLED. The light ramp keeps surface2 at 1.14:1.
 - **A well sinks into a window.** A well there, such as a list of folders, stood 1.05:1 off the window on dark and vanished into it on OLED. On the dark ramps it takes the card's stone and stands 1.12:1 off the window on dark and 1.18:1 on OLED, so the page buttons and pills that rest on surface3 inside it keep their step, and a row lit in it stands 1.41:1 off the well on dark and 1.31:1 on OLED. The light ramp keeps surface2 at 1.14:1.
+- **What else rests on surface2 stands off a window.** Thirteen more fills that rest on surface2 on a card stood 1.05:1 off a window on dark and 1.00:1 on OLED. A page button, a neutral badge, a pill, a finished step's disc, a skeleton block and the signature pad now rest on surface3 there and stand 1.36:1 off it on dark and 1.20:1 on OLED, and a page button lights up to `--hover-raised`, 1.20:1 on dark and 1.30:1 on OLED. The recovery codes, the giving well, a coin, the phrase words, a quiet meter's track, a README tile in a picker and a hover card's picture sink to the card's stone and stand 1.12:1 off it on dark and 1.18:1 on OLED. On surface3 a brand mark's resting colours would fall to 2.8:1, under their 3:1, and a phrase word's muted number to 3.6:1. On the card's stone the marks keep 4.3:1 and the numbers 5.5:1. The light ramp keeps surface2 at 1.14:1 for all of them.
 
 ## 🐛 Fixed
 
 - **A disabled quiet button keeps the disabled wash in a window and a sub-card.** The rules that step a quiet button up in a window, a toast, a popover, a hover card, a floating panel, a sub-card and a connection row tied with the rule for a disabled button and came later, so a disabled quiet button there rested on surface3 instead of the wash every disabled button shares. They now leave out a button that is disabled or marked `aria-disabled="true"`.
+- **A chain in the giving well lights up plainly.** It rests on surface3 and hovered to `--hover`, a step of 1.05:1 to 1.10:1. It hovers to `--hover-raised` now, 1.20:1 on dark, 1.30:1 on OLED and 1.14:1 on light.
 
 ## 5.0.4 - 2026-12-01
 

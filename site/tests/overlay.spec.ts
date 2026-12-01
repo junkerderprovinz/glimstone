@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { contrast, open, quietGround, relook, stage } from "./page";
+import { apart, contrast, open, quietGround, relook, stage } from "./page";
 
 const inert = (el: Locator) => el.evaluate((e) => !!e.closest("[inert]"));
 const ground = (el: Locator) => el.evaluate((e) => getComputedStyle(e).backgroundColor);
@@ -52,6 +52,46 @@ test.describe("Window", () => {
         b.setAttribute("aria-disabled", "true");
       });
       expect(await ground(quiet), what).toBe(await quietGround(page, "aria-disabled"));
+      await page.keyboard.press("Escape");
+      await expect(columns(page)).toHaveCount(0);
+    }
+  });
+
+  test("[window-fills] what rests on surface2 on a card stands a visible step off the window, and lights up a visible step", async ({ page }) => {
+    await open(page, "/components/window");
+    const fills = [
+      '<button class="glim-page">2</button>',
+      '<span class="glim-badge glim-badge--neutral">Idle</span>',
+      '<span class="glim-pill">3 GB</span>',
+      '<span class="glim-meter-track glim-meter-track--quiet glim-meter-track--medium"><span class="glim-meter-fill" style="width: 40%"></span></span>',
+      '<span class="glim-steps-indicator" data-complete>1</span>',
+      '<span class="glim-skeleton-block" style="width: 4rem; height: 1rem"></span>',
+      '<div class="glim-signature-pad" style="height: 2rem"></div>',
+      '<div class="glim-give-well">bc1q</div>',
+      '<button class="glim-give-coin glim-give-coin--plain">BTC</button>',
+      '<ol class="glim-phrase-words"><li>amber</li></ol>',
+      '<ul class="glim-signin-tile-codes"><li>4f2k-9qzt</li></ul>',
+      '<button class="glim-readme-btn">Discord</button>',
+      '<span class="glim-hovercard-media">G</span>',
+    ];
+    for (const look of [{ theme: "dark" }, { theme: "dark", oled: true }, { theme: "light" }]) {
+      await relook(page, { ...look, motion: "off" });
+      await stage(page, "WindowColumns").getByRole("button", { name: "Choose columns" }).click();
+      await columns(page).locator(".glim-window-body").evaluate((body, fills) => {
+        body.insertAdjacentHTML("beforeend", fills.map((f, i) => `<div data-fill="${i}">${f}</div>`).join(""));
+      }, fills);
+      for (const [i, markup] of fills.entries()) {
+        const what = `${JSON.stringify(look)} ${markup.slice(0, 40)}`;
+        const fill = columns(page).locator(`[data-fill="${i}"] > *`).first();
+        const target = markup.startsWith("<ol") ? fill.locator("li").first() : fill;
+        expect(await contrast(target, true), what).toBeGreaterThanOrEqual(1.08);
+        if (markup.startsWith("<button") && !markup.includes("glim-readme-btn")) {
+          const rest = await ground(fill);
+          await fill.hover();
+          expect(await apart(page, rest, await ground(fill)), what).toBeGreaterThanOrEqual(1.08);
+          await page.mouse.move(0, 0);
+        }
+      }
       await page.keyboard.press("Escape");
       await expect(columns(page)).toHaveCount(0);
     }

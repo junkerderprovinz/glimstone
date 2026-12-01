@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { open, relook, stage } from "./page";
+import { contrast, open, relook, stage } from "./page";
 
 const picker = (page: Page) => page.getByRole("dialog", { name: "Add a channel" });
 const search = (page: Page) => picker(page).getByRole("searchbox", { name: "Search services" });
@@ -317,6 +317,18 @@ test.describe("PickerWindow", () => {
     await relook(page, { theme: "dark" });
     await opener().click();
     expect(await fills()).toBe("rgb(255, 255, 255)");
+  });
+
+  test("[picker-tile-ground] a resting tile stands a visible step off the window in every theme", async ({ page }) => {
+    await open(page, "/components/picker-window");
+    for (const look of [{ theme: "dark" }, { theme: "dark", oled: true }, { theme: "light" }]) {
+      await relook(page, { ...look, motion: "off" });
+      await stage(page, "PickerWindowChannels").getByRole("button", { name: "Add a channel" }).click();
+      await page.mouse.move(0, 0);
+      expect(await contrast(tiles(page).first(), true), JSON.stringify(look)).toBeGreaterThanOrEqual(1.08);
+      await page.keyboard.press("Escape");
+      await expect(picker(page)).toHaveCount(0);
+    }
   });
 });
 

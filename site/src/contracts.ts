@@ -448,6 +448,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "picker-dialog", when: "The picker is open", then: "A dialog named by its notch, with the search focused and only the way out in its foot." },
       { id: "picker-groups", when: "The items name groups", then: "Each group stands under its eyebrow in the order given, its tiles in alphabetical order and the tile that takes anything last." },
+      { id: "picker-tile-ground", when: "A tile rests in the window, in light, dark and OLED", then: "It stands a visible step off the window." },
       { id: "picker-tiles", when: "A tile is shown", then: "A button named by its label, with its mark, and its hint in an info bubble." },
       { id: "picker-lit", when: "The pointer is over a tile", then: "A brand's tile fills with the brand's colour, any other with the accent." },
       { id: "picker-search", when: "Somebody types in the search", then: "Every group narrows at once, by name, id and the item's own words, and the window keeps its height." },
@@ -489,6 +490,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "window-quiet", when: "A quiet button stands in the window", then: "Its fill stands a visible step off the window in the dark, OLED and light themes, as it does on a card." },
       { id: "window-quiet-disabled", when: "A quiet button in the window is disabled", then: "It wears the wash every disabled button shares, not the fill a quiet button steps up to there." },
       { id: "window-well", when: "A well stands in the window, such as a list of folders", then: "It stands a visible step off the window in the dark, OLED and light themes, and a row in it lights up a visible step under the pointer." },
+      { id: "window-fills", when: "Something that rests on the second surface on a card stands in the window, such as a page button, a pill or a phrase word", then: "It stands a visible step off the window in the dark, OLED and light themes, and a page button or a coin lights up a visible step under the pointer." },
       { id: "window-action-attrs", when: "An action names attributes", then: "Its foot button carries them." },
       { id: "window-card", when: "The caller asks for the card", then: "The window hands over its card element." },
       { id: "window-title-slot", when: "The notch holds markup, such as a count", then: "It is drawn, and the title alone stays the window's name." },

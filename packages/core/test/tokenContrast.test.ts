@@ -4,6 +4,16 @@ import { readFileSync } from 'node:fs';
 import { accentHovers, accentInks, accentRaised, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, raisedCss } from '../src/contrast.ts';
 import { ACCENTS, hueVars, RAINBOW } from '../src/appearance.ts';
 import { srgbOf, type Oklab } from '../src/oklab.ts';
+import { CAPTCHA_MARKS } from '../src/captchaMarks.ts';
+import { DOWNLOAD_MARKS } from '../src/downloadMarks.ts';
+import { IDENTITY_MARKS } from '../src/identityMarks.ts';
+import { MCP_MARKS } from '../src/mcpMarks.ts';
+import { OFFICE_MARKS } from '../src/officeMarks.ts';
+import { REGISTRY_MARKS } from '../src/registryMarks.ts';
+import { SERVICE_MARKS } from '../src/serviceMarks.ts';
+import { STORAGE_MARKS } from '../src/storageMarks.ts';
+import { TRANSFER_MARKS } from '../src/transferMarks.ts';
+import { VPN_MARKS } from '../src/vpnMarks.ts';
 
 // What tokens.css promises, read from tokens.css itself, so a changed value is
 // measured rather than trusted.
@@ -548,6 +558,7 @@ const HOVERABLE: [string, string, string | undefined, string][] = [
   ['a step in a well or a sub-card with cards', ':is(.glim-well, :where(:root:not([data-layout="flat"])) .glim-subcard) .glim-steps-trigger:hover', undefined, '--stone-surface2'],
   ['a disclosure', '.glim-disclosure-trigger:hover', undefined, '--stone-surface'],
   ['a disclosure in a well or a sub-card with cards', ':is(.glim-well, :where(:root:not([data-layout="flat"])) .glim-subcard) .glim-disclosure-trigger:hover', undefined, '--stone-surface2'],
+  ['a chain in the giving well', '.glim-give-network:not(.glim-active):hover', 'var(--stone-surface3)', '--stone-surface2'],
   ['a checkbox', '.glim-checkbox:hover', undefined, '--stone-surface'],
   ['a permission', '.glim-permission:hover', undefined, '--stone-surface'],
   ['a sort header', ':is(.glim-list-sort, .glim-list-filter):hover', undefined, '--stone-surface'],
@@ -630,6 +641,81 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
       return steps.flatMap(([what, a, b]) => {
         const r = contrastRatio(a, b);
         return r < MIN_HOVER_STEP ? [`${accent} ${what}: ${r.toFixed(3)}:1`] : [];
+      });
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}
+
+// What rests on surface2 on a card and takes a fill of its own in a window: the
+// selector that fills it, the ink it carries with the contrast that ink needs,
+// and the selector that lights it where it answers the pointer.
+const WINDOW = ':where(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel)';
+const FILLS_IN_WINDOW: [string, string, string, number, string?][] = [
+  ['a README tile', `${WINDOW} .glim-readme-btn`, 'var(--stone-text)', MIN_TEXT_CONTRAST],
+  ['a page button', `${WINDOW} .glim-page`, 'var(--stone-text)', MIN_TEXT_CONTRAST, `${WINDOW} .glim-page:hover`],
+  ['a neutral badge', `${WINDOW} .glim-badge--neutral`, 'var(--stone-text-sub)', MIN_TEXT_CONTRAST],
+  ['the giving well', `${WINDOW} .glim-give-well`, 'var(--status-warn-text)', MIN_TEXT_CONTRAST],
+  ['a coin', `${WINDOW} .glim-give-coin`, 'var(--stone-text-sub)', MIN_TEXT_CONTRAST, '.glim-give-coin--plain:hover'],
+  ['a phrase word', `${WINDOW} .glim-phrase-words li`, 'var(--stone-text-muted)', MIN_TEXT_CONTRAST],
+  ["a quiet meter's track", `${WINDOW} .glim-meter-track--quiet`, 'var(--stone-text-muted)', MIN_GRAPHIC_CONTRAST],
+  ["a hover card's picture", `${WINDOW} .glim-hovercard-media`, 'var(--stone-text-sub)', MIN_GRAPHIC_CONTRAST],
+  ['the recovery codes', `${WINDOW} .glim-signin-tile-codes`, 'var(--stone-text)', MIN_TEXT_CONTRAST],
+  ["a finished step's disc", `${WINDOW} .glim-steps-indicator[data-complete]`, 'var(--accent-ink)', MIN_GRAPHIC_CONTRAST],
+  ['a skeleton block', `${WINDOW} .glim-skeleton-block`, 'var(--stone-text)', MIN_TEXT_CONTRAST],
+  ['a signature pad', `${WINDOW} .glim-signature-pad`, 'var(--stone-text)', MIN_GRAPHIC_CONTRAST],
+];
+
+for (const [themeName, theme] of Object.entries(THEMES)) {
+  test(`what rests on surface2 on a card stands a visible step off a window, keeps its ink and lights a visible step on ${themeName}`, () => {
+    const fills: [string, string, string, number, string | undefined][] = [
+      ...FILLS_IN_WINDOW.map(([what, rest, ink, need, lit]) => [what, fillOf(rest), ink, need, lit && fillOf(lit)] as [string, string, string, number, string | undefined]),
+      ['a pill', block(WINDOW, '--pill-ground')['--pill-ground']!, 'var(--stone-text-sub)', MIN_TEXT_CONTRAST, undefined],
+    ];
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(theme, accent);
+      const window = resolve('var(--surface-overlay)', scope);
+      return fills.flatMap(([what, rest, ink, need, lit]) => {
+        const ground = over(resolve(rest, scope), window);
+        const out: string[] = [];
+        const off = contrastRatio(hex(window), ground);
+        if (off < MIN_HOVER_STEP) out.push(`${accent} ${what} off the window: ${off.toFixed(3)}:1`);
+        const read = contrastRatio(ground, over(resolve(ink, scope), parse(ground)));
+        if (read < need) out.push(`${accent} ${what}'s ink: ${read.toFixed(2)}:1`);
+        if (lit) {
+          const step = contrastRatio(ground, over(resolve(lit, scope), window));
+          if (step < MIN_HOVER_STEP) out.push(`${accent} ${what} under the pointer: ${step.toFixed(3)}:1`);
+        }
+        return out;
+      });
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}
+
+// The colours a brand mark's resting drawing paints with on the dark ramp,
+// leaving out what a mask or a clip path only uses to say which parts show.
+const darkPaints = (svg: string) =>
+  [
+    ...svg
+      .replace(/<(mask|clipPath)\b.*?<\/\1>/gs, '')
+      .replace(/light-dark\(([^,()]+), ([^,()]+)\)/g, '$2')
+      .matchAll(/(?:fill|stroke|stop-color)(?:="|:)(?:var\(--mark-(?:ink|cut), )?(#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|white|black)/g),
+  ].map(([, c]) => ({ white: '#ffffff', black: '#000000' })[c!] ?? (c!.length === 4 ? '#' + [...c!.slice(1)].map((x) => x + x).join('') : c!));
+
+const MARKS_AT_REST = [CAPTCHA_MARKS, DOWNLOAD_MARKS, IDENTITY_MARKS, MCP_MARKS, OFFICE_MARKS, REGISTRY_MARKS, SERVICE_MARKS, STORAGE_MARKS, TRANSFER_MARKS, VPN_MARKS].flatMap((set) =>
+  Object.entries(set).map(([id, mark]) => [id, darkPaints(mark.svg)] as const),
+);
+
+for (const themeName of ['dark', 'OLED']) {
+  test(`every brand mark keeps 3:1 on a resting README tile in a window on ${themeName}`, () => {
+    const tile = fillOf(`${WINDOW} .glim-readme-btn`);
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(THEMES[themeName]!, accent);
+      const ground = over(resolve(tile, scope), resolve('var(--surface-overlay)', scope));
+      return MARKS_AT_REST.flatMap(([id, paints]) => {
+        const best = Math.max(...paints.map((c) => contrastRatio(c, ground)));
+        return paints.length && best < MIN_GRAPHIC_CONTRAST ? [`${accent} ${id}: ${best.toFixed(2)}:1`] : [];
       });
     });
     assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
