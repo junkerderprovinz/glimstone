@@ -393,7 +393,7 @@
      the hue's words still read at 4.5:1 on it over a well. The dark ramp gets
      there with less of the hue. */
   --status-ok-wash-hover: light-dark(color-mix(in srgb, var(--status-ok-solid) 24%, transparent), color-mix(in srgb, var(--status-ok-solid) 22%, transparent));
-  --status-fail-text: light-dark(oklch(0.47 0.17 25), oklch(0.78 0.12 22));
+  --status-fail-text: light-dark(oklch(0.465 0.17 25), oklch(0.78 0.12 22));
   --status-fail-bg: light-dark(color-mix(in srgb, var(--status-fail-solid) 8%, transparent), color-mix(in srgb, var(--status-fail-solid) 14%, transparent));
   --status-fail-solid: light-dark(oklch(0.53 0.18 25), oklch(0.74 0.14 22));
   --status-fail-wash: color-mix(in srgb, var(--status-fail-solid) 17%, transparent);

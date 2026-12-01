@@ -367,7 +367,7 @@ class GlimTheme extends ThemeExtension<GlimTheme> {
     statusInfoSolid: Color(0xFFA87D00),
     statusOkText: Color(0xFF106434),
     statusOkSolid: Color(0xFF1A763F),
-    statusFailText: Color(0xFFA51E24),
+    statusFailText: Color(0xFFA31C22),
     statusFailSolid: Color(0xFFBE2E31),
     statusWarnText: Color(0xFF8D4302),
     statusWarnBgStrong: Color(0xFFFFF2E8),

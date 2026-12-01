@@ -490,7 +490,7 @@
       }
     },
     "status-fail-text": {
-      "$value": "oklch(0.47 0.17 25)",
+      "$value": "oklch(0.465 0.17 25)",
       "$type": "color",
       "$extensions": {
         "org.glimstone": {
