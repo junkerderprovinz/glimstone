@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🎨 Design
+
+- **A neutral state reads at 4.5:1 on the light ramp.** A neutral pill lays a faint wash of ink under its words, so it is a shade darker than whatever it lies on. On the light ramp its words read at 4.25:1 over the page and 4.0:1 over a well. The light `--status-neutral-text` moves from `#6f6f6f` to `#666666`, which reads at 4.86:1 over the page, 5.17:1 over a card and 4.56:1 over a well. The dark ramps and the contrast step keep their greys.
+
 ## 5.0.4 - 2026-12-01
 
 GlimStone 5.0.4 lifts a quiet button's accent fill off the step it rests on and fixes disabled buttons, the busy ring in a Windows contrast theme and five smaller faults.

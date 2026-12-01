@@ -601,7 +601,7 @@
       }
     },
     "status-neutral-text": {
-      "$value": "#6f6f6f",
+      "$value": "#666666",
       "$type": "color",
       "$extensions": {
         "org.glimstone": {

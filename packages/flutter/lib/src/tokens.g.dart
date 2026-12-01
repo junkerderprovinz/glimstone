@@ -372,7 +372,7 @@ class GlimTheme extends ThemeExtension<GlimTheme> {
     statusWarnText: Color(0xFF904607),
     statusWarnBgStrong: Color(0xFFFFF2E8),
     statusWarnSolid: Color(0xFFB2580B),
-    statusNeutralText: Color(0xFF6F6F6F),
+    statusNeutralText: Color(0xFF666666),
     statusNeutralBg: Color(0x0B000000),
     statusNeutralSolid: Color(0xFF8D8D8D),
     glimScrim: Color(0x6B000000),

@@ -407,7 +407,7 @@
   --status-warn-solid: light-dark(oklch(0.56 0.14 52), oklch(0.78 0.14 55));
   --status-warn-wash: color-mix(in srgb, var(--status-warn-solid) 17%, transparent);
   --status-warn-wash-hover: color-mix(in srgb, var(--status-warn-solid) 26%, transparent);
-  --status-neutral-text: light-dark(#6f6f6f, #a8a8a8);
+  --status-neutral-text: light-dark(#666666, #a8a8a8);
   --status-neutral-bg: light-dark(rgba(0, 0, 0, 0.045), rgba(255, 255, 255, 0.05));
   --status-neutral-solid: #8d8d8d;
 

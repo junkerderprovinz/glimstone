@@ -270,6 +270,24 @@ const GROUND_PAIRS: [string, string][] = [
   ]),
 ];
 
+// A neutral pill is a faint wash of ink under the neutral words, so it reads
+// only as well as the ground beneath it: the page, a card or a well.
+const PILL_GROUNDS = ['--stone-ground', '--stone-surface', '--stone-surface2'];
+
+for (const [themeName, theme] of Object.entries(THEMES)) {
+  test(`a neutral state's words read at 4.5:1 on its wash over the page, a card and a well on ${themeName}`, () => {
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(theme, accent);
+      return PILL_GROUNDS.flatMap((g) => {
+        const wash = parse(over(resolve('var(--status-neutral-bg)', scope), resolve(`var(${g})`, scope)));
+        const r = contrastRatio(over(resolve('var(--status-neutral-text)', scope), wash), hex(wash));
+        return r < MIN_TEXT_CONTRAST ? [`${accent} on ${g}: ${r.toFixed(2)}:1`] : [];
+      });
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}
+
 test('the stylesheet sets text on its own fill in more than a dozen ways', () => {
   assert.ok(RULE_PAIRS.length > 12, RULE_PAIRS.join(' '));
 });
