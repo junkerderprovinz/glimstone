@@ -1,7 +1,7 @@
 // The coins' marks, as markup for BrandMark, each with the colour its tile
 // lights up in and the ink that holds on it ("Brand tiles"). Written by
-// scripts/gen_crypto_marks.py; packages/core/crypto-marks/README.md records
-// where they come from.
+// scripts/gen_crypto_marks.py; packages/core/crypto-marks/ holds the sources
+// and the README that records where each came from.
 //
 // Every mark is a trademark of its owner, used only to name the coin it refers
 // to, on a tile that picks exactly that coin, reproduced unmodified apart from
@@ -72,6 +72,13 @@ const sui: TileMark = {
   ink: '#ffffff',
 };
 
+/** USD Coin. Source: cryptocurrency-icons 0.18.1, svg/black/usdc.svg, in Circle's own blue (CC0-1.0). */
+const usdc: TileMark = {
+  svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="var(--mark-ink, light-dark(#2775CA, #3885d9))" d="M16 0c8.837 0 16 7.163 16 16s-7.163 16-16 16S0 24.837 0 16 7.163 0 16 0zm3.352 5.56c-.244-.12-.488 0-.548.243-.061.061-.061.122-.061.243v.85l.01.104a.86.86 0 00.355.503c4.754 1.7 7.192 6.98 5.424 11.653-.914 2.55-2.925 4.491-5.424 5.402-.244.121-.365.303-.365.607v.85l.005.088a.45.45 0 00.36.397c.061 0 .183 0 .244-.06a10.895 10.895 0 007.13-13.717c-1.096-3.46-3.778-6.07-7.13-7.162zm-6.46-.06c-.061 0-.183 0-.244.06a10.895 10.895 0 00-7.13 13.717c1.096 3.4 3.717 6.01 7.13 7.102.244.121.488 0 .548-.243.061-.06.061-.122.061-.243v-.85l-.01-.08c-.042-.169-.199-.362-.355-.466-4.754-1.7-7.192-6.98-5.424-11.653.914-2.55 2.925-4.491 5.424-5.402.244-.121.365-.303.365-.607v-.85l-.005-.088a.45.45 0 00-.36-.397zm3.535 3.156h-.915l-.088.008c-.2.04-.346.212-.4.478v1.396l-.207.032c-1.708.304-2.778 1.483-2.778 2.942 0 2.002 1.218 2.791 3.778 3.095 1.707.303 2.255.668 2.255 1.639 0 .97-.853 1.638-2.011 1.638-1.585 0-2.133-.667-2.316-1.578-.06-.242-.244-.364-.427-.364h-1.036l-.079.007a.413.413 0 00-.347.418v.06l.033.18c.29 1.424 1.266 2.443 3.197 2.734v1.457l.008.088c.04.198.213.344.48.397h.914l.088-.008c.2-.04.346-.212.4-.477V21.34l.207-.04c1.713-.362 2.84-1.601 2.84-3.177 0-2.124-1.28-2.852-3.84-3.156-1.829-.243-2.194-.728-2.194-1.578 0-.85.61-1.396 1.828-1.396 1.097 0 1.707.364 2.011 1.275a.458.458 0 00.427.303h.975l.079-.006a.413.413 0 00.348-.419v-.06l-.037-.173a3.04 3.04 0 00-2.706-2.316V9.142l-.008-.088c-.04-.199-.213-.345-.48-.398z"/></svg>',
+  tile: '#2775ca',
+  ink: '#ffffff',
+};
+
 /** Tether. Simple Icons: tether (CC0), in its own #50AF95. */
 const usdt: TileMark = {
   svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 1.56 24 20.88" fill="var(--mark-ink, #50AF95)"><path d="M18.7538 10.5176c0 .6251-2.2379 1.1483-5.2381 1.2812l.0028.0007c-.0848.0064-.5233.0325-1.5012.0325-.7778 0-1.33-.0233-1.5237-.0325-3.0059-.1322-5.2495-.6555-5.2495-1.2819s2.2436-1.149 5.2495-1.2834v2.0442c.1965.0142.7594.0474 1.5372.0474.9334 0 1.4008-.0389 1.4849-.0466V9.2356c2.9994.1337 5.2381.657 5.2381 1.282zm5.19.5466L12.1248 22.389a.1803.1803 0 0 1-.2496 0L.0562 11.0635a.1781.1781 0 0 1-.0382-.2079l4.3762-9.1921a.1767.1767 0 0 1 .1626-.1026h14.8878a.1768.1768 0 0 1 .1612.1032l4.3762 9.1922a.1782.1782 0 0 1-.0382.2079zm-4.478-.4038c0-.8068-2.5515-1.4799-5.9473-1.6369V7.195h4.186V4.4055H6.3076V7.195h4.1852v1.8286c-3.4018.1562-5.9601.83-5.9601 1.6376 0 .8075 2.5583 1.4806 5.9601 1.6376v5.8618h3.025v-5.8639c3.394-.1563 5.948-.8295 5.948-1.6363z"/></svg>',
@@ -87,6 +94,6 @@ const xrp: TileMark = {
 };
 
 /** Every mark, by the id an app addresses it with. */
-export const CRYPTO_MARKS = { ada, bnb, btc, doge, dot, eth, ltc, sol, sui, usdt, xrp } as const;
+export const CRYPTO_MARKS = { ada, bnb, btc, doge, dot, eth, ltc, sol, sui, usdc, usdt, xrp } as const;
 
 export type CryptoMarkId = keyof typeof CRYPTO_MARKS;

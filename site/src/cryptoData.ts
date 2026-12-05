@@ -51,11 +51,14 @@ export const CRYPTO_COINS: CryptoCoin[] = [
     networks: [{ id: "ltc-litecoin", name: "Litecoin", address: "ltc1qexample0a1b2c3d4e5f6g7h8j9k0l1m2n3p4q" }],
   },
   {
-    id: "doge",
-    symbol: "DOGE",
-    name: "Dogecoin",
-    tile: { color: "#c2a633", ink: "#1a1a1a" },
-    networks: [{ id: "doge-dogecoin", name: "Dogecoin", address: "DExampleAddress1234567890abcdefghi" }],
+    id: "usdc",
+    symbol: "USDC",
+    name: "USD Coin",
+    tile: { color: "#2775ca", ink: "#ffffff" },
+    networks: [
+      { id: "usdc-ethereum", name: "Ethereum", address: "0x1111222233334444555566667777888899990000" },
+      { id: "usdc-solana", name: "Solana", address: "ExampLeSoLanaAddr3ss1234567890abcdefghijkl" },
+    ],
   },
   {
     id: "xmr",

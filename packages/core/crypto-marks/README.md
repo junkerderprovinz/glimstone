@@ -1,17 +1,25 @@
 # The coins' marks, and where they come from
 
-`scripts/gen_crypto_marks.py` turns marks it takes from Simple Icons into
-`src/cryptoMarks.ts`: each mark as markup for `BrandMark`, with the colour its
-tile lights up in ("Brand tiles" in the design language). A coin wears the mark
-whose id matches its `CryptoCoin.id`, so `CryptoDonateDialog` draws Bitcoin's
-mark on the tile of a coin with the id `btc`.
+`scripts/gen_crypto_marks.py` turns the file here, and the marks it takes from
+Simple Icons, into `src/cryptoMarks.ts`: each mark as markup for `BrandMark`,
+with the colour its tile lights up in ("Brand tiles" in the design language). A
+coin wears the mark whose id matches its `CryptoCoin.id`, so
+`CryptoDonateDialog` draws Bitcoin's mark on the tile of a coin with the id
+`btc`.
 
 ## Sources and licences
 
-**Simple Icons** (<https://simpleicons.org>) for every mark here: `cardano`,
-`binance`, `bitcoin`, `dogecoin`, `polkadot`, `ethereum`, `litecoin`, `solana`,
-`sui`, `tether` and `xrp`. The set is **CC0 1.0** and asks for
-nothing, and none of these icons names a licence of its own.
+**Simple Icons** (<https://simpleicons.org>), under **CC0 1.0**, which asks for
+nothing, and none of these icons names a licence of its own: `ada` (cardano),
+`bnb` (binance), `btc` (bitcoin), `doge` (dogecoin), `dot` (polkadot), `eth`
+(ethereum), `ltc` (litecoin), `sol` (solana), `sui` (sui), `usdt` (tether) and
+`xrp` (xrp).
+
+**cryptocurrency-icons** (<https://github.com/spothq/cryptocurrency-icons>),
+version 0.18.1, under **CC0 1.0** as well: `usdc.svg` is
+`svg/black/usdc.svg`, the disc with the dollar sign and its two arcs cut out
+of it, in Circle's blue `#2775ca` rather than black. Simple Icons carries no
+mark for USD Coin.
 
 ## Trademarks
 
@@ -22,6 +30,7 @@ and nothing here claims endorsement by or affiliation with any of them.
 
 ## Adding one
 
-Add a line to `SIMPLE` in the generator, with the coin's id as an app names it,
-and run it again. A coin Simple Icons does not carry keeps its ticker alone
-until a mark with a clean licence turns up.
+For a mark Simple Icons carries, add a line to `SIMPLE` in the generator, with
+the coin's id as an app names it. For any other, put the file here, add a line
+to `LOCAL` with its source and licence, and record it above. A coin without a
+mark keeps its ticker alone until one with a clean licence turns up.
