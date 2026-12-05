@@ -385,6 +385,17 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "list-row-value", when: "Rows carry a value and one of them a status", then: "The figures end in one column whatever stands beside them, the unit a step smaller and quieter, and only the row that differs shows a status, as a mark in its state colour with neutral words." },
     ],
   },
+  ListGroupHead: {
+    rows: [
+      { id: "group-state", when: "Its items stand in different states", then: "The line under the name counts the fine ones, says Running while one runs, says Not all fine in the failure's colour while one failed, and asks for a drag while the group is empty." },
+      { id: "group-fold", when: "The fold button is pressed", then: "onFold hears the other state, the button says what the next press does, the arrow turns and the group's items hide or show again." },
+      { id: "group-end", when: "It shows", then: "Its action and its More button stand at its end, in view." },
+      { id: "group-own", when: "The group has a colour", then: "The heading wears it with the rainbow look off, and a group without one stays plain." },
+      { id: "group-hold", when: "An item of the list is pressed with the mouse and moved at once", then: "Nothing lifts, so a short press stays a click. Held still for a moment, it lifts." },
+      { id: "group-drop", when: "An item is carried onto a heading and let go", then: "The heading rings in its hue while the item is over it, and the item goes to the top of that group." },
+      { id: "group-rest", when: "An item rests on a folded heading for half a second", then: "The group opens, so the item can be put among its items." },
+    ],
+  },
   ConnectionRow: {
     rows: [
       { id: "connection-name", when: "Always", then: "It is a group named after the service, so its buttons are heard with the name." },
@@ -625,6 +636,14 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "picker-escape", keys: ["Escape"], when: "The picker is open", then: "It closes without applying and focus goes back to its control." },
       { id: "picker-outside", when: "A click lands beside the picker", then: "It closes without applying." },
       { id: "picker-window", keys: ["Escape", "Tab"], when: "The picker floats over a window", then: "Escape closes the picker alone, and Tab stays inside the picker." },
+    ],
+  },
+  HueChoice: {
+    pattern: { name: "Radio Group", url: `${APG}radio/` },
+    rows: [
+      { id: "hue-radio", when: "It shows", then: "No colour and the palette's eight stand as one radio group named by the label, each disc named by its colour, and the one in force is checked." },
+      { id: "hue-keys", keys: ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"], when: "A disc has the focus", then: "The arrow keys choose the next or the previous colour round the row and move the focus with it, left and right in the reading direction." },
+      { id: "hue-own", when: "The last disc is pressed", then: "The colour picker opens beside it, and Apply chooses the mixed colour, which the disc then shows and names." },
     ],
   },
   SubCard: {

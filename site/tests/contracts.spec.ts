@@ -4061,6 +4061,170 @@ test.describe("ListRow on a touch screen", () => {
   });
 });
 
+test.describe("ListGroupHead", () => {
+  const demo = (page: Page) => stage(page, "ListGroupBasic");
+  const list = (page: Page) => demo(page).getByRole("list");
+  const head = (page: Page, name: string) => demo(page).locator(".glim-list-group-head").filter({ hasText: name });
+  const order = (page: Page) =>
+    list(page).evaluate((l) => [...l.children].map((c) => (c.classList.contains("glim-list-group-head") ? `#${c.querySelector(".glim-list-group-name")!.textContent}` : c.textContent!.trim())));
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+  const middle = async (el: Locator) => {
+    const box = (await el.boundingBox())!;
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+  // A mouse arms this list by holding still, as a finger does.
+  async function lift(page: Page, name: string) {
+    const item = list(page).getByRole("listitem").filter({ hasText: name }).first();
+    await centre(list(page));
+    const at = await middle(item);
+    await page.mouse.move(at.x, at.y);
+    await page.mouse.down();
+    await page.waitForTimeout(600);
+    return at;
+  }
+  async function carryTo(page: Page, from: { x: number; y: number }, to: Locator) {
+    const at = await middle(to);
+    for (let i = 1; i <= 8; i++) await page.mouse.move(from.x, from.y + ((at.y - from.y) * i) / 8);
+  }
+
+  test("[group-state] the line under each name says how its items stand", async ({ page }) => {
+    await open(page, "/components/list-group");
+    const state = (name: string) => head(page, name).locator(".glim-list-group-state");
+    await expect(state("Backups")).toHaveText("Not all fine: 1 of 2");
+    await expect(state("Backups")).toHaveAttribute("data-state", "failed");
+    await expect(state("Media")).toHaveText("Running, 1 of 2 fine");
+    await expect(state("Archive")).toHaveText("1 of 1 fine");
+    await expect(state("Inbox")).toHaveText("Nothing here yet. Drag something below this heading.");
+    const ink = await state("Backups").evaluate((el) => {
+      const probe = document.createElement("span");
+      probe.style.color = "var(--status-fail-text)";
+      el.append(probe);
+      const want = getComputedStyle(probe).color;
+      probe.remove();
+      return { want, got: getComputedStyle(el).color };
+    });
+    expect(ink.got).toBe(ink.want);
+  });
+
+  test("[group-fold] the fold button folds and opens its group", async ({ page }) => {
+    await open(page, "/components/list-group");
+    const fold = head(page, "Media").getByRole("button", { name: "Fold Media" });
+    await expect(fold).toHaveAttribute("aria-expanded", "true");
+    await fold.click();
+    const open_ = head(page, "Media").getByRole("button", { name: "Open Media" });
+    await expect(open_).toHaveAttribute("aria-expanded", "false");
+    await expect(head(page, "Media")).toHaveAttribute("data-folded", "");
+    await expect(said(page)).toHaveText("Media folded");
+    expect(await order(page)).not.toContain("films");
+    await expect(head(page, "Media").locator(".glim-list-group-fold svg")).toHaveCSS("rotate", "-90deg");
+    await open_.click();
+    await expect(said(page)).toHaveText("Media open");
+    expect(await order(page)).toContain("films");
+  });
+
+  test("[group-end] its action and More button stand at its end", async ({ page }) => {
+    await open(page, "/components/list-group");
+    await expect(head(page, "Backups").getByRole("button", { name: "Run group" })).toBeVisible();
+    await expect(head(page, "Backups").getByRole("button", { name: "More" })).toBeVisible();
+    await head(page, "Backups").getByRole("button", { name: "Run group" }).click();
+    await expect(said(page)).toHaveText("Run Backups");
+  });
+
+  test("[group-own] a group with a colour wears it with the rainbow off", async ({ page }) => {
+    await open(page, "/components/list-group", { rainbow: "off" });
+    const accent = (name: string) => head(page, name).evaluate((el) => getComputedStyle(el).getPropertyValue("--accent").trim());
+    const root = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--accent").trim());
+    expect(await accent("Archive")).toBe("#8a5cf6");
+    expect(await accent("Backups")).not.toBe(root);
+    expect(await accent("Inbox")).toBe(root);
+    await expect(head(page, "Archive")).toHaveCSS("box-shadow", /inset/);
+  });
+
+  test("[group-hold] a mouse that moves at once lifts nothing, one held still lifts", async ({ page }) => {
+    await open(page, "/components/list-group");
+    const before = await order(page);
+    const item = list(page).getByRole("listitem").filter({ hasText: "notes" });
+    await centre(list(page));
+    const at = await middle(item);
+    await page.mouse.move(at.x, at.y);
+    await page.mouse.down();
+    await page.mouse.move(at.x, at.y + 60, { steps: 4 });
+    await expect(item).not.toHaveClass(/glim-drag-lift/);
+    await page.mouse.up();
+    expect(await order(page)).toEqual(before);
+    await lift(page, "notes");
+    await expect(item).toHaveClass(/glim-drag-lift/);
+    await page.mouse.up();
+  });
+
+  test("[group-drop] an item let go on a heading goes to the top of its group", async ({ page }) => {
+    await open(page, "/components/list-group");
+    const from = await lift(page, "notes");
+    await carryTo(page, from, head(page, "Media"));
+    await expect(head(page, "Media")).toHaveClass(/glim-drag-target/);
+    await page.mouse.up();
+    await expect(said(page)).toHaveText("notes into Media");
+    await expect.poll(() => order(page)).toContain("notes");
+    const now = await order(page);
+    expect(now[now.indexOf("#Media") + 1]).toBe("notes");
+    await expect(head(page, "Media")).not.toHaveClass(/glim-drag-target/);
+  });
+
+  test("[group-rest] a folded group opens under an item that rests on it", async ({ page }) => {
+    await open(page, "/components/list-group");
+    expect(await order(page)).not.toContain("old-disk");
+    const from = await lift(page, "notes");
+    await carryTo(page, from, head(page, "Archive"));
+    await expect(head(page, "Archive").getByRole("button", { name: "Fold Archive" })).toBeVisible({ timeout: 2000 });
+    expect(await order(page)).toContain("old-disk");
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+  });
+});
+
+test.describe("HueChoice", () => {
+  const demo = (page: Page) => stage(page, "HueChoiceBasic");
+  const row = (page: Page) => demo(page).getByRole("radiogroup", { name: "Colour" });
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+
+  test("[hue-radio] the colours stand as one radio group", async ({ page }) => {
+    await open(page, "/components/hue-choice");
+    await expect(row(page).getByRole("radio")).toHaveCount(9);
+    await expect(row(page).getByRole("radio", { name: "No colour" })).toHaveAttribute("aria-checked", "true");
+    await row(page).getByRole("radio", { name: "Teal" }).click();
+    await expect(said(page)).toHaveText("teal");
+    await expect(row(page).getByRole("radio", { name: "Teal" })).toHaveAttribute("aria-checked", "true");
+    await expect(row(page).getByRole("radio", { checked: true })).toHaveCount(1);
+  });
+
+  test("[hue-keys] the arrow keys choose round the row", async ({ page }) => {
+    await open(page, "/components/hue-choice");
+    await row(page).getByRole("radio", { name: "No colour" }).focus();
+    await page.keyboard.press("ArrowLeft");
+    await expect(said(page)).toHaveText("magenta");
+    await expect(row(page).getByRole("radio", { name: "Magenta" })).toBeFocused();
+    await page.keyboard.press("ArrowRight");
+    await expect(said(page)).toHaveText("none");
+    await page.keyboard.press("ArrowDown");
+    await expect(said(page)).toHaveText("red");
+    await expect(row(page).getByRole("radio", { name: "Red" })).toBeFocused();
+  });
+
+  test("[hue-own] the last disc mixes a colour of its own", async ({ page }) => {
+    await open(page, "/components/hue-choice");
+    await demo(page).getByRole("button", { name: "Own colour" }).click();
+    const hex = page.getByRole("textbox", { name: "Hex" });
+    await expect(hex).toBeVisible();
+    await hex.fill("#123456");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(said(page)).toHaveText("#123456");
+    const own = demo(page).getByRole("button", { name: "Own colour #123456" });
+    await expect(own).toHaveAttribute("aria-pressed", "true");
+    await expect(own.locator("span")).toHaveCSS("background-color", "rgb(18, 52, 86)");
+    await expect(row(page).getByRole("radio", { checked: true })).toHaveCount(0);
+  });
+});
+
 test.describe("ConnectionRow", () => {
   const row = (page: Page, name: string) => stage(page, "ConnectionRowBasic").getByRole("group", { name, exact: true });
   const button = (page: Page, name: string, label: string) => row(page, name).getByRole("button", { name: label, exact: true });

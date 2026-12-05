@@ -1983,6 +1983,67 @@ export function RowMarkPage() {
   );
 }
 
+export function ListGroupPage() {
+  return (
+    <>
+      <p className="lead">A heading in a list that gathers the items below it: it folds them away, says how they stand and starts them together.</p>
+      <Head file="react/ListGroupHead.tsx" />
+      <Demo name="ListGroupBasic" />
+      <Usage
+        code={`import { groupRows, moveRows, dropRows, reorderList } from "@glimstone/core";
+import { ListGroupHead, ListRow } from "@glimstone/react";
+
+const rows = groupRows(items, groups, folded);
+// reorderList(list, { hold: true, takes, onMove, onDrop, onRest }) moves the rows
+
+<ul ref={list}>
+  {rows.map((row) =>
+    row.kind === "head" ? (
+      <ListGroupHead name={group.name} items={states} folded={folded.has(group.id)} onFold={fold} hue={group.hue} action={run} menu={more} />
+    ) : (
+      <li><ListRow name={row.id} /></li>
+    ),
+  )}
+</ul>`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>The heading is one of the list's own items, so it is held and carried like the rest and takes its items along.</li>
+        <li>A press arms the drag by holding still, with the mouse too, so a short click on a row stays a click.</li>
+        <li>An item let go on a heading goes to the top of that group, and the heading rings in its hue while the item is over it.</li>
+        <li>An item that rests on a folded heading for half a second opens the group.</li>
+        <li>A group with a colour of its own wears it with the rainbow look off too, through <code>glim-hue-own</code>.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="ListGroupHead" />
+      <H2>API</H2>
+      <PropsTable of="ListGroupHead" />
+    </>
+  );
+}
+
+export function HueChoicePage() {
+  return (
+    <>
+      <p className="lead">The colour of an item somebody marks: none, one of the palette's eight, or one mixed in the colour picker.</p>
+      <Head file="react/HueChoice.tsx" />
+      <Demo name="HueChoiceBasic" />
+      <Usage code={`import { HueChoice } from "@glimstone/react";
+
+<HueChoice label={t("colour")} value={group.hue} onChange={setHue} />`} />
+      <H2>Rules</H2>
+      <ul>
+        <li>The palette discs take the palette's own variables, so they follow the colour mode and a palette picked under Look.</li>
+        <li>A palette colour is stored by its name, a mixed one as <code>#rrggbb</code>. <code>hueStyle</code> turns either into the hue variables of the item that wears it.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="HueChoice" />
+      <H2>API</H2>
+      <PropsTable of="HueChoice" />
+    </>
+  );
+}
+
 export function ListRowPage() {
   return (
     <>

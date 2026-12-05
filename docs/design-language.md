@@ -1605,6 +1605,27 @@ One line per rule above, for a session that brings an app's reorderable lists to
 - [ ] The order is written whole, in one call.
 - [ ] Reduced motion keeps the shadow and the gap and drops the tremble and the scale.
 
+## List groups
+
+A long list that somebody sorts by hand, such as jobs, downloads or feeds, gets headings of its own: a group gathers the items below it, folds them away and starts them together.
+
+- **The heading is one of the list's items.** `ListGroupHead` is an `<li>` in the same list as the rows, so the reorder carries it like the rest, and a heading carried to another place takes its items along. `groupRows` from `@glimstone/core` lays the list out: loose items first, then each heading with its items, and a folded group shows only its heading.
+- **It says how its items stand in one line.** Under the name: empty, running, failed or all fine with a count, from `groupState`. A running item outweighs a failed one, because the run may still end well, and a failed group's line takes the fail colour.
+- **The fold button sits at the start, the action and More at the end**, the same end a list row keeps them at, so a group reads as a row that holds others.
+- **An item joins the group whose heading it lands below.** Dropped above the first heading it is loose again. An item let go on a heading itself goes to the top of that group, and while it is over the heading, the heading rings in its hue and the carried item fades, so the drop is visible before it happens.
+- **A folded group opens under an item that rests on it for half a second** (`LIST_GROUP_REST_MS`). Without it a folded group could only be filled by dropping blind.
+- **A press arms the drag by holding still, with the mouse too.** The rows of a grouped list are buttons, and a list where a mouse drag starts at once turns every slightly shaky click into a move. `reorderList` takes `hold: true` for this.
+- **A group may have a colour of its own**, chosen with `HueChoice`. It wears that colour with the rainbow look off too, through `glim-hue-own`, because a colour somebody picked carries meaning and switching the look off would erase it.
+- **The order is written whole**: `moveRows` and `dropRows` return every item's group and the groups' order after a move, ready to store in one call.
+
+## Hue choice
+
+`HueChoice` picks the colour of an item somebody marks: none, one of the palette's eight, or one mixed in the colour picker.
+
+- **The eight discs are the palette's own variables**, `--rb-0` to `--rb-7`, so they follow the colour mode and a palette picked under Look. A colour is stored by its name, so a group marked teal stays teal in every palette.
+- **The row is one radio group.** Arrow keys move round it, in the reading direction, and only the chosen disc is in the tab order.
+- **The last disc mixes a colour of its own** in the colour picker, starting from the colour in force. A mixed colour is stored as `#rrggbb`, and `hueStyle` turns either kind into the hue variables of the item that wears it.
+
 ## The overview cards
 
 An overview is a set of cards that the person arranges. In customize mode each card can be moved, hidden and resized. Outside it the cards simply stand there.

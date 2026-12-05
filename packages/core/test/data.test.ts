@@ -160,3 +160,29 @@ test("the coins and networks to give in are drawn as buttons, with the neutral b
   assert.equal(declared('.glim-give-coin:not(.glim-active, .glim-brand-tile):hover', 'background-color'), 'var(--hover-raised)');
   assert.equal(declared('.glim-give-network:not(.glim-active):hover', 'background-color'), 'var(--hover-raised)');
 });
+
+test('a colour somebody mixed shows on its item with the rainbow look off and in reactive mode too', () => {
+  const own = ':root :is(.glim-hue-own, .glim-hue-own .glim-hue)';
+  assert.equal(declared(own, '--accent'), 'var(--item-hue)');
+  assert.equal(declared(own, '--accent-glyph'), 'var(--item-hue-glyph)');
+  assert.equal(declared(own, '--focus-ring'), 'var(--item-hue-ring)');
+  assert.match(declared(own, '--hover'), /var\(--accent\)/);
+  assert.equal(declared(':root .glim-tint.glim-hue-own', 'box-shadow'), 'inset 0 0 0 999px var(--item-hue-wash)');
+});
+
+test('an item that takes the carried one rings in its own hue, and the carried one fades over it', () => {
+  assert.equal(declared('.glim-drag-target', 'outline'), '2px solid var(--item-hue-ring, var(--focus-ring))');
+  assert.equal(declared('.glim-drag-lift.glim-drag-onto', 'opacity'), '0.45');
+});
+
+test('a group heading is a card row that wraps its run button and menu under the name where it is narrow', () => {
+  assert.equal(declared('.glim-list-group-head', 'flex-wrap'), 'wrap');
+  assert.equal(declared('.glim-list-group-head', 'cursor'), 'grab');
+  assert.equal(declared('.glim-list-group-state[data-state="failed"]', 'color'), 'var(--status-fail-text)');
+  assert.equal(declared('.glim-list-group-head[data-folded] .glim-list-group-fold svg', 'rotate'), '-90deg');
+});
+
+test('the colour row draws each choice as a disc, ringed in body ink once chosen', () => {
+  assert.equal(declared('.glim-hue-disc', 'border-radius'), 'var(--radius-pill)');
+  assert.equal(declared('.glim-hue-disc:is([aria-checked="true"], [aria-pressed="true"])', 'border-color'), 'var(--stone-text)');
+});

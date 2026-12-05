@@ -477,6 +477,17 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "hue-choice",
+        en: "Hue choice",
+        de: "Farbwahl",
+        code: ["HueChoice", ".glim-hue-choice"],
+        components: ["HueChoice"],
+        text: {
+          en: "The colour of an item somebody marks: none, one of the palette's eight as a row of discs, or one mixed in the colour picker behind the last disc.",
+          de: "Die Farbe, mit der jemand einen Eintrag markiert: keine, eine der acht Palettenfarben aus der Scheibenreihe oder eine eigene, gemischt im Farbwähler hinter der letzten Scheibe.",
+        },
+      },
+      {
         id: "steps",
         en: "Steps",
         de: "Schritte",
@@ -779,6 +790,17 @@ export const GLOSSARY: GlossarySection[] = [
         text: {
           en: "Glyph tile, name, value display and state badge, and at the end one quiet action and a More button for the rest, both always in view. With a click the whole row opens.",
           de: "Glyphenkachel, Name, Wertanzeige und Plakette, am Ende eine leise Aktion und ein Mehr-Knopf für alles andere, beide immer sichtbar. Mit Klick öffnet die ganze Zeile.",
+        },
+      },
+      {
+        id: "list-group",
+        en: "List group",
+        de: "Listengruppe",
+        code: ["ListGroupHead", ".glim-list-group-head"],
+        components: ["ListGroupHead"],
+        text: {
+          en: "A heading among a list's own items that gathers the ones below it: it folds them away, says how they stand and starts them together. It moves with its items, and an item let go on it joins the group.",
+          de: "Eine Überschrift mitten in der Liste, unter der sich die folgenden Einträge sammeln. Sie klappt sie ein, zeigt, wie sie stehen, und startet sie gemeinsam. Beim Verschieben nimmt sie ihre Einträge mit, und ein Eintrag, den man auf ihr loslässt, kommt in die Gruppe.",
         },
       },
       {

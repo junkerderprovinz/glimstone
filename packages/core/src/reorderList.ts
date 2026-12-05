@@ -15,11 +15,24 @@ export interface ReorderListOptions {
   /** What a screen reader hears after a move from the keyboard, such as
    *  "General, place 2 of 5". */
   moved?: (from: number, to: number, count: number) => string;
+  /** A mouse arms by holding still as a finger does, so a short click on an item stays a click. */
+  hold?: boolean;
+  /** Whether the held item goes into the one it is let go on rather than
+   *  passing it, as an item goes into a group through its heading. The list
+   *  holds still while the held item is over such a one. */
+  takes?: (held: number, over: number) => boolean;
+  /** Hears the held item's place and the place of the one it was let go on, where that one takes it. */
+  onDrop?: (from: number, into: number) => void;
+  /** Told once the held item has rested on one that takes it, so a folded group can open. */
+  onRest?: (over: number) => void;
 }
 
 /** How long a finger rests before the list arms. Shorter reads as a tap held
  *  too long; longer and people let go before anything happens. */
 export const REORDER_PRESS_MS = 450;
+
+/** How long the held item rests on one that takes it before onRest hears of it. */
+export const LIST_GROUP_REST_MS = 500;
 
 /** A mouse arms the list once it has moved this far with the button down. */
 const MOUSE_SLOP = 4;
@@ -35,6 +48,17 @@ export function reorderStep(e: { key: string; altKey: boolean; ctrlKey: boolean;
   if (e.key === "ArrowUp") return -1;
   if (e.key === "ArrowDown") return 1;
   return 0;
+}
+
+/** Whether a press arms by holding still rather than by moving. */
+export function armsByHold(pointerType: string, hold: boolean): boolean {
+  return pointerType !== "mouse" || hold;
+}
+
+/** The place of the item under `y` that takes the held one at `from`, if any. */
+export function takerUnder(y: number, rows: readonly { top: number; bottom: number }[], from: number, takes: (held: number, over: number) => boolean): number | undefined {
+  const at = rows.findIndex((r, i) => i !== from && y >= r.top && y < r.bottom && takes(from, i));
+  return at < 0 ? undefined : at;
 }
 
 /** moveItem is `list` with the item at `from` taken out and put back at `to`. */
@@ -61,8 +85,39 @@ const box = (el: HTMLElement): DropRect => ({ left: el.offsetLeft, top: el.offse
  */
 export function reorderList(list: HTMLElement, options: ReorderListOptions): () => void {
   let press: { id: number; touch: boolean; x: number; y: number; item: HTMLElement; timer?: ReturnType<typeof setTimeout> } | undefined;
-  let drag: { item: HTMLElement; from: number; to: number; boxes: DropRect[]; gap: number } | undefined;
+  let drag: { item: HTMLElement; from: number; to: number; boxes: DropRect[]; gap: number; over?: HTMLElement; rest?: ReturnType<typeof setTimeout> } | undefined;
   let settling: (() => void) | undefined;
+  let lastY = 0;
+
+  // An item that takes the held one is marked while the held one is over it,
+  // and told once it has rested there.
+  const aim = (over: HTMLElement | undefined) => {
+    if (!drag || over === drag.over) return;
+    drag.over?.classList.remove("glim-drag-target");
+    clearTimeout(drag.rest);
+    drag.over = over;
+    drag.item.classList.toggle("glim-drag-onto", !!over);
+    if (!over) return;
+    over.classList.add("glim-drag-target");
+    drag.rest = setTimeout(() => {
+      const at = options.items().indexOf(over);
+      if (at >= 0) options.onRest?.(at);
+    }, LIST_GROUP_REST_MS);
+  };
+
+  // Items that arrive or leave mid-drag, as when a folded group opens, are
+  // measured again, and the pointer keeps its hold on the item.
+  const remeasure = new MutationObserver(() => {
+    if (!drag || !press) return;
+    const all = options.items();
+    const from = all.indexOf(drag.item);
+    if (from < 0) return;
+    const was = drag.boxes[drag.from]!.top;
+    drag.boxes = all.map(box);
+    drag.from = from;
+    press.y += drag.boxes[from]!.top - was;
+    follow(lastY);
+  });
 
   const swallowClick = () => {
     const stop = (e: Event) => {
@@ -84,6 +139,7 @@ export function reorderList(list: HTMLElement, options: ReorderListOptions): () 
     const second = boxes[1];
     const gap = first && second ? Math.max(0, second.top - first.top - first.height) : 0;
     drag = { item: press.item, from, to: from, boxes, gap };
+    remeasure.observe(list, { childList: true });
     addEventListener("keydown", escape, true);
     list.classList.add("glim-drag-armed");
     press.item.classList.add("glim-drag-lift");
@@ -97,6 +153,7 @@ export function reorderList(list: HTMLElement, options: ReorderListOptions): () 
 
   const follow = (clientY: number) => {
     if (!drag || !press) return;
+    lastY = clientY;
     const { boxes, from, item, gap } = drag;
     const at = boxes[from]!;
     const top = boxes[0]!.top;
@@ -104,6 +161,13 @@ export function reorderList(list: HTMLElement, options: ReorderListOptions): () 
     // The item stays inside the area the items cover, so a drag never grows a scrollbar.
     const dy = Math.max(top - at.top, Math.min(clientY - press.y, last.top + last.height - at.top - at.height));
     item.style.translate = `0 ${dy}px`;
+    const takes = options.takes;
+    if (takes) {
+      const all = options.items();
+      const over = takerUnder(clientY, all.map((el) => el.getBoundingClientRect()), from, takes);
+      aim(over === undefined ? undefined : all[over]);
+      if (over !== undefined) return;
+    }
     const others = boxes.filter((_, i) => i !== from);
     const to = dropIndex({ ...at, top: at.top + dy }, at, others, { axis: "y" });
     drag.to = to;
@@ -155,6 +219,8 @@ export function reorderList(list: HTMLElement, options: ReorderListOptions): () 
     };
     observer.observe(list, { childList: true });
     timer = setTimeout(slide, UNANSWERED_MS);
+    aim(undefined);
+    remeasure.disconnect();
     list.classList.remove("glim-drag-armed");
     removeEventListener("keydown", escape, true);
     drag = undefined;
@@ -180,7 +246,7 @@ export function reorderList(list: HTMLElement, options: ReorderListOptions): () 
     if (e.button !== 0 || drag) return;
     const item = options.items().find((el) => el.contains(e.target as Node));
     if (!item) return;
-    const touch = e.pointerType !== "mouse";
+    const touch = armsByHold(e.pointerType, !!options.hold);
     press = { id: e.pointerId, touch, x: e.clientX, y: e.clientY, item };
     if (touch) press.timer = setTimeout(arm, REORDER_PRESS_MS);
   };
@@ -203,7 +269,13 @@ export function reorderList(list: HTMLElement, options: ReorderListOptions): () 
     cancelPress();
     if (!held) return;
     swallowClick();
-    commit(held.from, held.to, held.item);
+    const into = held.over ? options.items().indexOf(held.over) : -1;
+    if (into < 0) {
+      commit(held.from, held.to, held.item);
+      return;
+    }
+    commit(held.from, held.from, held.item);
+    options.onDrop?.(held.from, into);
   };
   const cancel = () => {
     const held = drag;
@@ -250,11 +322,13 @@ export function reorderList(list: HTMLElement, options: ReorderListOptions): () 
   return () => {
     cancelPress();
     settling?.();
+    aim(undefined);
+    remeasure.disconnect();
     drag = undefined;
     removeEventListener("keydown", escape, true);
     list.classList.remove("glim-drag-armed");
     for (const el of options.items()) {
-      el.classList.remove("glim-drag-lift", "glim-drag-shift", "glim-drag-settle");
+      el.classList.remove("glim-drag-lift", "glim-drag-shift", "glim-drag-settle", "glim-drag-target", "glim-drag-onto");
       el.removeAttribute("aria-grabbed");
       el.style.translate = "";
     }

@@ -30,6 +30,8 @@ import type { SignaturePadText } from "./signaturePad.ts";
 import type { PasswordFieldText } from "./passwordField.ts";
 import type { TimePickerText } from "./timePicker.ts";
 import { settingsNavText, type SettingsNavText } from "./settingsNav.ts";
+import { listGroupText, type ListGroupText } from "./listGroup.ts";
+import type { HueChoiceText } from "./hueChoice.ts";
 import { componentsCardText, versionCardText, type ComponentsCardText, type VersionCardText } from "./versionCards.ts";
 import { en } from "./componentLocales/en.ts";
 import { de } from "./componentLocales/de.ts";
@@ -101,6 +103,8 @@ export interface ComponentText {
   versionCard: VersionCardText;
   componentsCard: ComponentsCardText;
   settingsNav: SettingsNavText;
+  listGroup: ListGroupText;
+  hueChoice: HueChoiceText;
   /** The words of the layout setting, for an app's Look page. */
   layout: ComponentWords["layout"];
 }
@@ -132,6 +136,8 @@ export function componentText(lang: string): ComponentText {
     versionCard: versionCardText(w.versionCard, code),
     componentsCard: componentsCardText(w.componentsCard),
     settingsNav: settingsNavText(w.settingsNav, code),
+    listGroup: listGroupText(w.listGroup, code),
+    hueChoice: w.hueChoice,
     layout: w.layout,
   };
 }

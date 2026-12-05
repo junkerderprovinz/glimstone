@@ -23,6 +23,7 @@ export { default as FortressPermissions, type FortressPermission, type FortressP
 export { default as FortressStatusWindow, type FortressLogLine, type FortressStatusReport, type FortressStatusWindowProps } from "./FortressStatusWindow.svelte";
 export { default as GlyphField, type GlyphFieldProps } from "./GlyphField.svelte";
 export { default as GlyphTile, type GlyphTileProps } from "./GlyphTile.svelte";
+export { default as HueChoice, type HueChoiceProps } from "./HueChoice.svelte";
 export { default as IconButton, type IconButtonProps } from "./IconButton.svelte";
 export { default as IconTipButton, type IconTipButtonProps } from "./IconTipButton.svelte";
 export { default as InfoAboutCard, type InfoAboutCardProps } from "./InfoAboutCard.svelte";
@@ -33,6 +34,7 @@ export { default as InfoTile, type InfoTileProps } from "./InfoTile.svelte";
 export { default as InfoVersionCard, type InfoVersionCardProps, type UpdateCheck, type UpdateRoute, type UpdateState, type VersionCardText, type VersionRow } from "./InfoVersionCard.svelte";
 export { default as InstanceCard, type InstanceCardProps, type InstanceFigure } from "./InstanceCard.svelte";
 export { default as Kbd, type KbdProps } from "./Kbd.svelte";
+export { default as ListGroupHead, type ListGroupHeadProps } from "./ListGroupHead.svelte";
 export { default as ListRow, type ListRowAction, type ListRowMenu, type ListRowProps } from "./ListRow.svelte";
 export type { HoverCardFact, ListRowStatus } from "@glimstone/core";
 export { default as ListTable, type ListColumn, type ListTableProps, type ListTableText } from "./ListTable.svelte";

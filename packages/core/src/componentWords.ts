@@ -7,6 +7,7 @@
 import type { Plural } from "./fortressText.ts";
 import type { DateView } from "./datePicker.ts";
 import type { FileRefusal } from "./fileUpload.ts";
+import type { HueChoiceText } from "./hueChoice.ts";
 
 export interface ComponentWords {
   pagination: {
@@ -138,6 +139,17 @@ export interface ComponentWords {
     /** The button an app offers to put the pages back in its own order. */
     resetOrder: string;
   };
+  listGroup: {
+    /** Each with "{group}". */
+    fold: string;
+    unfold: string;
+    empty: string;
+    /** Each with "{fine}" and "{total}". */
+    running: string;
+    failed: string;
+    fine: string;
+  };
+  hueChoice: HueChoiceText;
   /** The look setting that draws what lies on a card as surfaces of its own or not. */
   layout: { label: string; cards: string; flat: string; hint: string };
 }
