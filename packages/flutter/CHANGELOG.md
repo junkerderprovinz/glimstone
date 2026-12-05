@@ -1,3 +1,7 @@
+## 5.0.5
+
+- No changes for Flutter. The crypto window's tiles, marks and QR code are in the web packages.
+
 ## 5.0.4
 
 - No changes for Flutter. The fixes and the quiet button's fill are in the web packages.
