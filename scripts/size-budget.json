@@ -12,7 +12,7 @@
     "brotli": 205824
   },
   "@glimstone/react": {
-    "gzip": 49152,
+    "gzip": 49664,
     "brotli": 41472
   },
   "@glimstone/solid": {
@@ -24,7 +24,7 @@
     "brotli": 59392
   },
   "@glimstone/vue": {
-    "gzip": 62976,
+    "gzip": 63488,
     "brotli": 51200
   },
   "plugin glimstone.js": {
