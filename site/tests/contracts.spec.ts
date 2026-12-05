@@ -6607,10 +6607,10 @@ test.describe("CryptoDonateDialog", () => {
 
   test("[crypto-mark] a coin with a mark of the core wears it above its ticker", async ({ page }) => {
     await open(page, "/components/crypto-donate-dialog");
-    const btc = card(page).getByRole("option", { name: "Bitcoin (BTC)" });
+    const btc = card(page).getByRole("option", { name: "BTC, Bitcoin" });
     await expect(btc.locator('[data-glim="BrandMark"] svg')).toHaveCount(1);
     await expect(btc).toContainText("BTC");
-    const sui = card(page).getByRole("option", { name: "Sui (SUI)" });
+    const sui = card(page).getByRole("option", { name: "SUI, Sui" });
     await expect(sui.locator('[data-glim="BrandMark"] svg')).toHaveCount(1);
     await expect(sui).toContainText("SUI");
   });

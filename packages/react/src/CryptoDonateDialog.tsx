@@ -172,7 +172,7 @@ export function CryptoDonateDialog({
                   type="button"
                   role="option"
                   aria-selected={picked}
-                  aria-label={`${c.name} (${c.symbol})`}
+                  aria-label={`${c.symbol}, ${c.name}`}
                   title={c.name}
                   onClick={() => onPick(c, c.networks[0]!)}
                   style={

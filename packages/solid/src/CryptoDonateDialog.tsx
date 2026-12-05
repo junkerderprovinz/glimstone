@@ -169,7 +169,7 @@ export function CryptoDonateDialog(props: CryptoDonateDialogProps) {
                     type="button"
                     role="option"
                     aria-selected={picked()}
-                    aria-label={`${c.name} (${c.symbol})`}
+                    aria-label={`${c.symbol}, ${c.name}`}
                     title={c.name}
                     onClick={() => props.onPick(c, c.networks[0]!)}
                     style={css({ ...hueVars(i()), ...(lit() && { "--tile": c.tile!.color, "--tile-ink": c.tile!.ink }) })}

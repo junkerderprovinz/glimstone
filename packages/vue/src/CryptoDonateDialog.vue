@@ -151,7 +151,7 @@ function coinClass(c: CryptoCoin) {
             type="button"
             role="option"
             :aria-selected="c.id === coin.id"
-            :aria-label="`${c.name} (${c.symbol})`"
+            :aria-label="`${c.symbol}, ${c.name}`"
             :title="c.name"
             :style="coinStyle(c, i)"
             :class="coinClass(c)"
