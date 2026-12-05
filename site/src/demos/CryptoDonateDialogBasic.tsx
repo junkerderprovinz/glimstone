@@ -6,7 +6,7 @@ export default function CryptoDonateDialogBasic() {
   const [coin, setCoin] = useState(CRYPTO_COINS[0]!);
   const [network, setNetwork] = useState(coin.networks[0]!);
   return (
-    <div style={{ position: "relative", transform: "translateZ(0)", height: "44rem", width: "min(100%, 34rem)", overflow: "hidden", borderRadius: 12 }}>
+    <div style={{ position: "relative", transform: "translateZ(0)", height: "52rem", width: "min(100%, 34rem)", overflow: "hidden", borderRadius: 12 }}>
       <CryptoDonateDialog
         coins={CRYPTO_COINS}
         coin={coin}

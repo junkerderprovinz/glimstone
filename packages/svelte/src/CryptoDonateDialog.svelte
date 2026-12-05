@@ -25,9 +25,9 @@
       copyLabel: string;
       closeLabel: string;
     };
-    /** The address as a scannable square. */
+    /** Draws the address in place of the window's own QR code. */
     renderQr?: Snippet<[string]>;
-    /** A coin's own mark. */
+    /** Draws a coin's mark in place of the core's. */
     renderMark?: Snippet<[CryptoCoin]>;
     /** Copy the address and say so in a toast, in the app's own words. */
     onCopy: (coin: CryptoCoin, network: CryptoNetwork) => void;
@@ -38,10 +38,12 @@
 </script>
 
 <script lang="ts">
-  import { hueVars } from "@glimstone/core";
+  import { hueVars, qrCode, type TileMark } from "@glimstone/core";
+  import { CRYPTO_MARKS } from "@glimstone/core/cryptoMarks";
   import { useLabelMode } from "./engines.svelte.js";
   import { css } from "./style.js";
   import Badge from "./Badge.svelte";
+  import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
 
   // The window for giving from a crypto wallet.
@@ -53,9 +55,9 @@
   // sits above the picker, since it is what the window is opened for.
   //
   // The component holds no state and touches no `document`; the app owns the
-  // selection, Escape, the portal and the toast. `renderQr` and `renderMark` are
-  // props because a QR code needs a library and a coin's mark is someone else's
-  // brand; without them the window shows the address, a copy button and tickers.
+  // selection, Escape, the portal and the toast. The window draws the address as
+  // a QR code and a coin's mark from the core's set by itself; `renderQr` and
+  // `renderMark` let an app draw its own instead.
   let { coins, coin, network, onPick, text, renderQr, renderMark, onCopy, onClose, ref = $bindable(null) }: CryptoDonateDialogProps = $props();
 
   // `reactive` shows both mark and ticker here: somebody searching a grid of
@@ -63,6 +65,8 @@
   const mode = useLabelMode("buttons");
   const showMark = $derived(mode.current !== "text");
   const showTicker = $derived(mode.current !== "glyph");
+  const MARKS: Record<string, TileMark | undefined> = CRYPTO_MARKS;
+  const code = $derived(qrCode(network.address));
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -95,7 +99,15 @@
       <p class="glim-give-intro">{text.intro}</p>
 
       <div class="glim-give-well">
-        {@render renderQr?.(network.address)}
+        {#if renderQr}
+          {@render renderQr(network.address)}
+        {:else}
+          <!-- A camera reads dark modules on a light ground, so these two colours stay put in every theme. -->
+          <svg class="glim-give-qr" aria-hidden="true" viewBox="-4 -4 {code.size + 8} {code.size + 8}" shape-rendering="crispEdges">
+            <rect x={-4} y={-4} width={code.size + 8} height={code.size + 8} fill="#ffffff" />
+            <path d={code.path} fill="#161616" />
+          </svg>
+        {/if}
         <!-- Never shortened, since an address is checked by eye before sending.
              `dir="ltr"` keeps it left-to-right in a right-to-left interface. -->
         <p dir="ltr" class="glim-give-address">{network.address}</p>
@@ -148,7 +160,9 @@
               picked ? "glim-active" : lit ? "glim-brand-tile" : ""
             }`}
           >
-            {#if showMark}{@render renderMark?.(c)}{/if}
+            {#if showMark}
+              {#if renderMark}{@render renderMark(c)}{:else if MARKS[c.id]}<BrandMark svg={MARKS[c.id]!.svg} hover={MARKS[c.id]!.hover} />{/if}
+            {/if}
             {#if showTicker}<span class="glim-give-ticker">{c.symbol}</span>{/if}
           </button>
         {/each}

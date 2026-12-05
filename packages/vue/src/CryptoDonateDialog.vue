@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, shallowRef, type StyleValue } from "vue";
-import { hueVars, type CryptoCoin, type CryptoNetwork } from "@glimstone/core";
+import { hueVars, qrCode, type CryptoCoin, type CryptoNetwork, type TileMark } from "@glimstone/core";
+import { CRYPTO_MARKS } from "@glimstone/core/cryptoMarks";
 import Badge from "./Badge.vue";
+import BrandMark from "./BrandMark.vue";
 import Button from "./Button.vue";
 import { useLabelMode } from "./engines";
 
@@ -14,10 +16,10 @@ import { useLabelMode } from "./engines";
 // sits above the picker, since it is what the window is opened for.
 //
 // The component holds no state and touches no `document`; the app owns the
-// selection, Escape, the portal and the toast. The `qr` and `mark` slots are
-// the app's because a QR code needs a library and a coin's mark is someone
-// else's brand; without them the window shows the address, a copy button and
-// tickers. `card` is exposed for the Escape handling and focus trap.
+// selection, Escape, the portal and the toast. The window draws the address as
+// a QR code and a coin's mark from the core's set by itself; the `qr` and
+// `mark` slots let an app draw its own instead. `card` is exposed for the
+// Escape handling and focus trap.
 const props = defineProps<{
   /** The coins on offer. See the rule at the top of this file. */
   coins: CryptoCoin[];
@@ -45,9 +47,9 @@ const emit = defineEmits<{
   close: [];
 }>();
 defineSlots<{
-  /** The address as a scannable square. */
+  /** Draws the address in place of the window's own QR code. */
   qr?(props: { value: string }): unknown;
-  /** A coin's own mark. */
+  /** Draws a coin's mark in place of the core's. */
   mark?(props: { coin: CryptoCoin }): unknown;
 }>();
 
@@ -58,6 +60,9 @@ const showMark = computed(() => mode.value !== "text");
 const showTicker = computed(() => mode.value !== "glyph");
 const card = shallowRef<HTMLDivElement | null>(null);
 defineExpose({ card });
+
+const MARKS: Record<string, TileMark | undefined> = CRYPTO_MARKS;
+const code = computed(() => qrCode(props.network.address));
 
 function coinStyle(c: CryptoCoin, i: number): StyleValue {
   const lit = c.id !== props.coin.id && c.tile;
@@ -95,7 +100,13 @@ function coinClass(c: CryptoCoin) {
         <p class="glim-give-intro">{{ text.intro }}</p>
 
         <div class="glim-give-well">
-          <slot name="qr" :value="network.address" />
+          <slot name="qr" :value="network.address">
+            <!-- A camera reads dark modules on a light ground, so these two colours stay put in every theme. -->
+            <svg class="glim-give-qr" aria-hidden="true" :viewBox="`-4 -4 ${code.size + 8} ${code.size + 8}`" shape-rendering="crispEdges">
+              <rect :x="-4" :y="-4" :width="code.size + 8" :height="code.size + 8" fill="#ffffff" />
+              <path :d="code.path" fill="#161616" />
+            </svg>
+          </slot>
           <!-- Never shortened, since an address is checked by eye before
                sending. `dir="ltr"` keeps it left-to-right in a right-to-left
                interface. -->
@@ -146,7 +157,9 @@ function coinClass(c: CryptoCoin) {
             :class="coinClass(c)"
             @click="emit('pick', c, c.networks[0]!)"
           >
-            <slot v-if="showMark" name="mark" :coin="c" />
+            <slot v-if="showMark" name="mark" :coin="c">
+              <BrandMark v-if="MARKS[c.id]" :svg="MARKS[c.id]!.svg" :hover="MARKS[c.id]!.hover" />
+            </slot>
             <span v-if="showTicker" class="glim-give-ticker">{{ c.symbol }}</span>
           </button>
         </div>

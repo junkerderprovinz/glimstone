@@ -6579,3 +6579,39 @@ test.describe("StatusSummary", () => {
     expect(statusSummaryView("ok", [{ ...need, count: 0 }]).tone).toBe("ok");
   });
 });
+
+test.describe("CryptoDonateDialog", () => {
+  const card = (page: Page) => stage(page, "CryptoDonateDialogBasic").getByRole("dialog");
+
+  async function scan(qr: Locator) {
+    const shot = await qr.evaluate(async (svg) => {
+      const img = new Image();
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 256;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(img, 0, 0, 256, 256);
+      return [...ctx.getImageData(0, 0, 256, 256).data];
+    });
+    return jsQR(Uint8ClampedArray.from(shot), 256, 256)?.data;
+  }
+
+  test("[crypto-qr] a camera reads the address of the chosen network", async ({ page }) => {
+    await open(page, "/components/crypto-donate-dialog");
+    const qr = card(page).locator(".glim-give-qr");
+    expect(await scan(qr)).toBe("bc1qexample7v9wq3k2m8xn4h5r6t0yz2a3s4d5f6g7");
+    await card(page).getByRole("option", { name: "Lightning" }).click();
+    expect(await scan(qr)).toBe("donate@example.org");
+  });
+
+  test("[crypto-mark] a coin with a mark of the core wears it above its ticker", async ({ page }) => {
+    await open(page, "/components/crypto-donate-dialog");
+    const btc = card(page).getByRole("option", { name: "Bitcoin (BTC)" });
+    await expect(btc.locator('[data-glim="BrandMark"] svg')).toHaveCount(1);
+    await expect(btc).toContainText("BTC");
+    const xmr = card(page).getByRole("option", { name: "Monero (XMR)" });
+    await expect(xmr.locator('[data-glim="BrandMark"]')).toHaveCount(0);
+    await expect(xmr).toContainText("XMR");
+  });
+});

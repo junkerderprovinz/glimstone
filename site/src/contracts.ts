@@ -638,6 +638,12 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "subcard-flat", when: "The layout is without cards", then: "It has no ground, radius or shadow of its own, so a quiet button inside it keeps the card's step." },
     ],
   },
+  CryptoDonateDialog: {
+    rows: [
+      { id: "crypto-qr", when: "The app hands no renderQr", then: "The address stands above it as a QR code, light with dark modules in every theme, and a camera reads the address from it. Picking another network draws that network's address." },
+      { id: "crypto-mark", when: "A coin's id names a mark of the core, such as btc", then: "Its tile shows that mark above the ticker. A coin without one shows its ticker alone, and renderMark draws the app's own mark instead." },
+    ],
+  },
   Fortress: {
     rows: [
       { id: "fortress-others", keys: ["Space"], when: "The switch for the other apps is flipped", then: "Their cards and the permissions appear under it, and go again when it is flipped back. A reload on the same device keeps the choice." },

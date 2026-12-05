@@ -77,4 +77,4 @@ export const CRYPTO_TEXT = {
 
 // A transform makes the frame the containing block of the window's fixed
 // backdrop, so the window opens inside the demo rather than over the page.
-export const CRYPTO_FRAME = "position: relative; transform: translateZ(0); height: 44rem; width: min(100%, 34rem); overflow: hidden; border-radius: 12px";
+export const CRYPTO_FRAME = "position: relative; transform: translateZ(0); height: 52rem; width: min(100%, 34rem); overflow: hidden; border-radius: 12px";

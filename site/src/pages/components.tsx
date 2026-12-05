@@ -2272,7 +2272,10 @@ export function CryptoDonateDialogPage() {
         <li>Every network carries its own address, so a chain without a wallet behind it cannot be offered.</li>
         <li>The currencies and the networks are drawn as buttons: the neutral button's fill and edge at rest, the accent with its sheen once chosen.</li>
         <li>Under the pointer a currency lights up in its own colour. The chosen one keeps the accent.</li>
+        <li>The address stands above its text as a QR code, dark on white in every theme.</li>
+        <li>A currency whose id names one of the core's marks wears it above its ticker. <code>renderQr</code> and <code>renderMark</code> draw an app's own instead.</li>
       </ul>
+      <ContractTable of="CryptoDonateDialog" />
     </>
   );
 }
