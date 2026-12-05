@@ -6568,12 +6568,14 @@
     color: var(--accent-contrast);
   }
 
-  /* A grouped list (.glim-list-groups) draws every group as a card: its
-     heading (ListGroupHead) is the card's top, with the name in the notch and
-     Run and the menu on the top edge, and its items are the card's body. The
-     heading and the items stay items of one list, so reorderList carries a
-     row from one card into another. Each piece draws the card under itself
-     taller than it shows, so the card's inner edges are clipped away, and
+  /* A grouped list (.glim-list-groups) draws every item as a card of its own
+     and every group as a card that holds its items' cards: the heading
+     (ListGroupHead) is the group card's top, with the name in the notch, and
+     each item in the group (.glim-list-group-item) a piece of its body. The
+     heading and the items stay items of one list, so reorderList carries an
+     item from one group into another. Each piece draws the group card under
+     itself taller than it shows and clips that drawing alone, so the card's
+     inner edges fall away while the item's own card keeps its shadow, and
      reaches a pixel under the piece above, so no half pixel shows a seam. */
   .glim-list-groups {
     display: grid;
@@ -6583,38 +6585,46 @@
   }
   .glim-list-groups > li {
     position: relative;
-    padding-inline: var(--space-6);
-    clip-path: inset(-1px -2rem 0);
+    margin-block-start: var(--space-11);
   }
-  .glim-list-groups > li::before {
+  .glim-list-groups > li:first-child { margin-block-start: var(--space-6); }
+  .glim-list-groups > :is(.glim-list-group-head, .glim-list-group-item) { padding-inline: var(--space-6); }
+  .glim-list-groups > :is(.glim-list-group-head, .glim-list-group-item)::before {
     content: "";
     position: absolute;
-    inset: -2px 0 -1px;
+    inset: -3px 0 -1px;
     border-radius: inherit;
     background-color: var(--stone-surface);
     box-shadow: var(--elevation-raised), var(--hairline);
+    clip-path: inset(2px -2rem 1px);
   }
-  :where(.glim-list-groups > li > *) { position: relative; }
-  .glim-list-groups > .glim-list-group-head::before { inset-block-start: 0; }
-  .glim-list-groups > li:is(:last-child, :has(+ .glim-list-group-head))::before { inset-block-end: 0; }
-  .glim-list-groups > li:not(.glim-list-group-head) { padding-block: 1px; }
+  :where(.glim-list-groups > :is(.glim-list-group-head, .glim-list-group-item) > *) { position: relative; }
+  .glim-list-groups > .glim-list-group-item {
+    margin-block-start: 0;
+    padding-block: var(--space-9) var(--space-3);
+  }
   .glim-list-groups > .glim-list-group-head {
-    margin-block-start: var(--space-11);
     padding-block: var(--space-6) var(--space-2);
     border-start-start-radius: var(--radius-card);
     border-start-end-radius: var(--radius-card);
-    clip-path: inset(-2rem -2rem 0);
   }
-  .glim-list-groups > .glim-list-group-head:first-child { margin-block-start: var(--space-6); }
-  .glim-list-groups > li:is(:last-child, :has(+ .glim-list-group-head)) {
-    padding-block-end: var(--space-4);
+  .glim-list-groups > .glim-list-group-head::before {
+    inset-block-start: 0;
+    clip-path: inset(-2rem -2rem 1px);
+  }
+  .glim-list-groups > :is(.glim-list-group-head, .glim-list-group-item):not(:has(+ .glim-list-group-item)) {
+    padding-block-end: var(--space-6);
     border-end-start-radius: var(--radius-card);
     border-end-end-radius: var(--radius-card);
-    clip-path: inset(-1px -2rem -2rem);
   }
-  .glim-list-groups > .glim-list-group-head:is(:last-child, :has(+ .glim-list-group-head)) {
-    padding-block-end: var(--space-4);
-    clip-path: inset(-2rem);
+  .glim-list-groups > .glim-list-group-item:not(:has(+ .glim-list-group-item))::before {
+    inset-block-end: 0;
+    clip-path: inset(2px -2rem -2rem);
+  }
+  .glim-list-groups > .glim-list-group-head:not(:has(+ .glim-list-group-item)) { padding-block-end: var(--space-4); }
+  .glim-list-groups > .glim-list-group-head:not(:has(+ .glim-list-group-item))::before {
+    inset: 0;
+    clip-path: none;
   }
   .glim-list-group-head {
     display: flex;
@@ -6657,25 +6667,12 @@
     font-size: var(--text-subline);
   }
   .glim-list-group-state[data-state="failed"] { color: var(--status-fail-text); }
-  /* Run and the menu sit on the card's top edge at its end, on the card's own
-     fill like a card's action. */
   .glim-list-group-end {
-    position: absolute;
-    top: 0;
-    inset-inline-end: var(--space-6);
-    z-index: var(--z-docked);
     display: flex;
+    flex: none;
     align-items: center;
-    gap: var(--space-1);
-    padding-inline: var(--space-1);
-    translate: 0 -50%;
-    border-radius: var(--radius-pill);
-    background-color: var(--stone-surface);
-    box-shadow: var(--elevation-notch);
-  }
-  .glim-list-group-end > :is(.glim-btn, .glim-icon-btn) {
-    height: var(--space-11);
-    min-height: var(--space-11);
+    gap: var(--space-2);
+    margin-inline-start: auto;
   }
 
   /* The colour row (HueChoice): no colour, the palette's eight and an own

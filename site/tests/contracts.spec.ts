@@ -4066,7 +4066,7 @@ test.describe("ListGroupHead", () => {
   const list = (page: Page) => demo(page).getByRole("list");
   const head = (page: Page, name: string) => demo(page).locator(".glim-list-group-head").filter({ hasText: name });
   const order = (page: Page) =>
-    list(page).evaluate((l) => [...l.children].map((c) => (c.classList.contains("glim-list-group-head") ? `#${c.querySelector(".glim-list-group-name")!.textContent}` : c.textContent!.trim())));
+    list(page).evaluate((l) => [...l.children].map((c) => (c.classList.contains("glim-list-group-head") ? `#${c.querySelector(".glim-list-group-name")!.textContent}` : c.querySelector("[data-glim-title]")!.getAttribute("data-glim-title")!)));
   const said = (page: Page) => demo(page).locator('[data-hook="said"]');
   const middle = async (el: Locator) => {
     const box = (await el.boundingBox())!;
@@ -4130,25 +4130,29 @@ test.describe("ListGroupHead", () => {
     await expect(said(page)).toHaveText("Run Backups");
   });
 
-  test("[group-card] a heading and its items make one card with the name in the notch", async ({ page }) => {
+  test("[group-card] a heading and its items make one card with the name in the notch, each item a card inside it", async ({ page }) => {
     await open(page, "/components/list-group");
     const box = async (l: Locator) => (await l.boundingBox())!;
     const top = await box(head(page, "Backups"));
-    const row = await box(list(page).getByRole("listitem").filter({ hasText: "photos" }));
+    const photos = list(page).getByRole("listitem").filter({ hasText: "photos" });
+    const row = await box(photos);
+    const card = await box(photos.locator('[data-glim="Card"]'));
     const name = await box(head(page, "Backups").locator(".glim-list-group-name"));
+    await expect(photos).toHaveClass(/glim-list-group-item/);
     expect(Math.abs(row.x - top.x)).toBeLessThan(1);
     expect(Math.abs(row.width - top.width)).toBeLessThan(1);
     expect(Math.abs(row.y - (top.y + top.height))).toBeLessThan(1);
     expect(Math.abs(name.y + name.height / 2 - top.y)).toBeLessThan(2);
+    expect(card.x).toBeGreaterThan(row.x);
+    expect(card.x + card.width).toBeLessThan(row.x + row.width);
   });
 
-  test("[group-loose] items in no group stand first under a heading without a fold", async ({ page }) => {
+  test("[group-loose] items in no group stand first, each a card outside any group's card", async ({ page }) => {
     await open(page, "/components/list-group");
     const first = list(page).getByRole("listitem").first();
-    await expect(first).toHaveClass(/glim-list-group-head/);
-    await expect(first).toContainText("Jobs");
-    await expect(first.locator(".glim-list-group-fold")).toHaveCount(0);
-    await expect(list(page).getByRole("listitem").nth(1)).toContainText("notes");
+    await expect(first).not.toHaveClass(/glim-list-group/);
+    await expect(first.locator('[data-glim="Card"]')).toHaveAttribute("data-glim-title", "notes");
+    await expect(list(page).getByRole("listitem").nth(1)).toHaveClass(/glim-list-group-head/);
   });
 
   test("[group-own] a group with a colour wears it with the rainbow off", async ({ page }) => {

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
 import { dropRows, groupRows, moveRows, reorderList, type ListGroupPlace } from "@glimstone/core";
-import { HueChoice, ListGroupHead, ListRow, Window, type ListRowAction, type ListRowMenu, type WindowAction } from "@glimstone/vue";
+import { Card, HueChoice, ListGroupHead, Window, type ListRowAction, type ListRowMenu, type WindowAction } from "@glimstone/vue";
 import { FOLDED, LIST_GROUPS, LIST_ITEMS, groupName, type DemoGroup, type DemoItem } from "../listGroupData";
-import { glyph, Glyph } from "../vue/glyph";
+import { glyph } from "../vue/glyph";
 
 const items = shallowRef(LIST_ITEMS);
 const groups = shallowRef(LIST_GROUPS);
@@ -11,12 +11,11 @@ const folded = shallowRef<ReadonlySet<string>>(new Set(FOLDED));
 const said = ref("");
 const colouring = ref<string>();
 const list = shallowRef<HTMLUListElement | null>(null);
-const rows = computed(() => groupRows(items.value, groups.value, folded.value, { loose: true }));
+const rows = computed(() => groupRows(items.value, groups.value, folded.value));
 
 const shown = computed(() =>
   rows.value.map((row) => {
-    if (row.kind === "item") return { kind: "item" as const, key: row.id, id: row.id };
-    if (!row.group) return { kind: "loose" as const, key: "group:", states: items.value.filter((i) => !i.group).map((i) => i.state) };
+    if (row.kind === "item") return { kind: "item" as const, key: row.id, id: row.id, grouped: row.group !== "" };
     const group = groups.value.find((g) => g.id === row.group)!;
     const states = items.value.filter((i) => i.group === group.id).map((i) => i.state);
     return { kind: "head" as const, key: `group:${group.id}`, group, states };
@@ -49,7 +48,7 @@ onMounted(() => {
       const item = rows.value[from];
       const head = rows.value[into];
       place(dropRows(rows.value, from, into, items.value, groups.value, folded.value));
-      if (item?.kind === "item" && head?.kind === "head") said.value = `${item.id} into ${head.group ? groupName(head.group) : "Jobs"}`;
+      if (item?.kind === "item" && head?.kind === "head") said.value = `${item.id} into ${groupName(head.group)}`;
     },
     onRest: (over) => {
       const head = rows.value[over];
@@ -88,12 +87,11 @@ const hue = computed({
   <div style="display: grid; gap: 12px; width: 100%; max-width: 560px">
     <ul ref="list" class="glim-list-groups">
       <template v-for="row in shown" :key="row.key">
-        <li v-if="row.kind === 'item'">
-          <ListRow :name="row.id">
-            <template #tile><Glyph name="IconFolder" /></template>
-          </ListRow>
+        <li v-if="row.kind === 'item'" :class="{ 'glim-list-group-item': row.grouped }">
+          <Card :title="row.id">
+            <span style="color: var(--stone-text-sub); font-size: var(--text-subline)">/mnt/user/{{ row.id }}</span>
+          </Card>
         </li>
-        <ListGroupHead v-else-if="row.kind === 'loose'" name="Jobs" :items="row.states" />
         <ListGroupHead
           v-else
           :name="row.group.name"

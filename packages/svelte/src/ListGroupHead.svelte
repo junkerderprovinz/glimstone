@@ -7,10 +7,9 @@
     name: string;
     /** How each of its items stands, folded away or not. */
     items: readonly ListItemState[];
-    /** Whether its items are folded away. The heading of the items in no group leaves it out and draws no fold. */
-    folded?: boolean;
+    folded: boolean;
     /** Hears the state a press on the fold button asks for. */
-    onFold?: (folded: boolean) => void;
+    onFold: (folded: boolean) => void;
     /** The group's colour, a palette name or `#rrggbb`, which it wears with the rainbow look off too. */
     hue?: string;
     /** Its place among the list's groups, which gives it the rainbow look's colour when it has none of its own. */
@@ -33,11 +32,11 @@
   import { css } from "./style.js";
 
   // A group's heading in a grouped list, the top of the group's card: the name
-  // in the notch, the fold and how its items stand, and on the top edge one
-  // action and a More button. It is one of the list's own items, so
+  // in the notch, and on its line the fold, how its items stand, one action and
+  // a More button. It is one of the list's own items, so
   // reorderList carries it like the rest, and an item let go on it joins the
   // group. The other props of an <li> go to the heading.
-  let { name, items, folded = false, onFold, hue, place, action, menu, text = LIST_GROUP_TEXT, class: className, style, ...rest }: ListGroupHeadProps = $props();
+  let { name, items, folded, onFold, hue, place, action, menu, text = LIST_GROUP_TEXT, class: className, style, ...rest }: ListGroupHeadProps = $props();
 
   // The action narrows to its glyph below this window width, as a list row's does.
   const NARROW = 640;
@@ -61,11 +60,9 @@
 
 <li data-glim="ListGroupHead" data-folded={folded ? "" : undefined} {...rest} style={[style, css(vars)].filter(Boolean).join("; ") || undefined} class={classes}>
   <span class={nameClass}>{name}</span>
-  {#if onFold}
-    <button type="button" class="glim-btn-bare glim-list-group-fold" aria-expanded={!folded} aria-label={fold} title={fold} onclick={() => onFold(!folded)}>
-      {@render IconExpand()}
-    </button>
-  {/if}
+  <button type="button" class="glim-btn-bare glim-list-group-fold" aria-expanded={!folded} aria-label={fold} title={fold} onclick={() => onFold(!folded)}>
+    {@render IconExpand()}
+  </button>
   <span class="glim-list-group-state" data-state={standing.state}>{text.state(standing)}</span>
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   {#if action || menu}

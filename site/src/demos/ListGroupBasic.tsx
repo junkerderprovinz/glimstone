@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { dropRows, groupRows, moveRows, reorderList, type ListGroupPlace } from "@glimstone/core";
-import { HueChoice, ListGroupHead, ListRow, Window, type ListRowMenu } from "@glimstone/react";
+import { Card, HueChoice, ListGroupHead, Window, type ListRowMenu } from "@glimstone/react";
 import { Glyph } from "../glyph";
 import { FOLDED, LIST_GROUPS, LIST_ITEMS, groupName, type DemoItem } from "../listGroupData";
 
@@ -11,7 +11,7 @@ export default function ListGroupBasic() {
   const [said, setSaid] = useState("");
   const [colouring, setColouring] = useState<string>();
   const list = useRef<HTMLUListElement>(null);
-  const rows = groupRows(items, groups, folded, { loose: true });
+  const rows = groupRows(items, groups, folded);
   const now = useRef({ rows, items, groups, folded });
   now.current = { rows, items, groups, folded };
 
@@ -42,7 +42,7 @@ export default function ListGroupBasic() {
         const item = rows[from];
         const head = rows[into];
         place(dropRows(rows, from, into, items, groups, folded));
-        if (item?.kind === "item" && head?.kind === "head") setSaid(`${item.id} into ${head.group ? groupName(head.group) : "Jobs"}`);
+        if (item?.kind === "item" && head?.kind === "head") setSaid(`${item.id} into ${groupName(head.group)}`);
       },
       onRest: (over) => {
         const head = now.current.rows[over];
@@ -66,13 +66,12 @@ export default function ListGroupBasic() {
         {rows.map((row) => {
           if (row.kind === "item") {
             return (
-              <li key={row.id}>
-                <ListRow name={row.id} tile={<Glyph name="IconFolder" />} />
+              <li key={row.id} className={row.group ? "glim-list-group-item" : undefined}>
+                <Card title={row.id}>
+                  <span style={{ color: "var(--stone-text-sub)", fontSize: "var(--text-subline)" }}>/mnt/user/{row.id}</span>
+                </Card>
               </li>
             );
-          }
-          if (!row.group) {
-            return <ListGroupHead key="group:" name="Jobs" items={items.filter((i) => !i.group).map((i) => i.state)} />;
           }
           const group = groups.find((g) => g.id === row.group)!;
           return (

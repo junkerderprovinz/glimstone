@@ -1,11 +1,8 @@
 import { batch, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { dropRows, groupRows, moveRows, reorderList, type ListGroupPlace } from "@glimstone/core";
-import { HueChoice, ListGroupHead, ListRow, Window, type ListRowMenu } from "@glimstone/solid";
+import { Card, HueChoice, ListGroupHead, Window, type ListRowMenu } from "@glimstone/solid";
 import { Glyph } from "../solid/glyph";
 import { FOLDED, LIST_GROUPS, LIST_ITEMS, groupName, type DemoGroup, type DemoItem } from "../listGroupData";
-
-// The heading of the items in no group, which keeps its node however the rows change.
-const JOBS = Symbol("jobs");
 
 export default function ListGroupBasic() {
   const [items, setItems] = createSignal(LIST_ITEMS);
@@ -14,11 +11,11 @@ export default function ListGroupBasic() {
   const [said, setSaid] = createSignal("");
   const [colouring, setColouring] = createSignal<string>();
   let list!: HTMLUListElement;
-  const rows = createMemo(() => groupRows(items(), groups(), folded(), { loose: true }));
+  const rows = createMemo(() => groupRows(items(), groups(), folded()));
   // groupRows makes fresh rows on every change, so the list is keyed by what
   // stays: an item's id and its group's own object. Each keeps its node as it
   // moves, and that node is what reorderList holds and measures.
-  const entries = createMemo(() => rows().map((row): string | DemoGroup | typeof JOBS => (row.kind === "item" ? row.id : row.group ? groups().find((g) => g.id === row.group)! : JOBS)));
+  const entries = createMemo(() => rows().map((row): string | DemoGroup => (row.kind === "item" ? row.id : groups().find((g) => g.id === row.group)!)));
 
   const place = (places: ListGroupPlace[]) => setItems(places.map((p): DemoItem => ({ ...items().find((i) => i.id === p.id)!, group: p.group || undefined })));
   const fold = (id: string, to: boolean) =>
@@ -46,7 +43,7 @@ export default function ListGroupBasic() {
           const item = rows()[from];
           const head = rows()[into];
           place(dropRows(rows(), from, into, items(), groups(), folded()));
-          if (item?.kind === "item" && head?.kind === "head") setSaid(`${item.id} into ${head.group ? groupName(head.group) : "Jobs"}`);
+          if (item?.kind === "item" && head?.kind === "head") setSaid(`${item.id} into ${groupName(head.group)}`);
         },
         onRest: (over) => {
           const head = rows()[over];
@@ -71,20 +68,13 @@ export default function ListGroupBasic() {
         <For each={entries()}>
           {(entry) => {
             if (typeof entry === "string") {
+              const grouped = () => rows().some((r) => r.kind === "item" && r.id === entry && r.group !== "");
               return (
-                <li>
-                  <ListRow name={entry} tile={<Glyph name="IconFolder" />} />
+                <li classList={{ "glim-list-group-item": grouped() }}>
+                  <Card title={entry}>
+                    <span style={{ color: "var(--stone-text-sub)", "font-size": "var(--text-subline)" }}>/mnt/user/{entry}</span>
+                  </Card>
                 </li>
-              );
-            }
-            if (entry === JOBS) {
-              return (
-                <ListGroupHead
-                  name="Jobs"
-                  items={items()
-                    .filter((i) => !i.group)
-                    .map((i) => i.state)}
-                />
               );
             }
             const group = entry;

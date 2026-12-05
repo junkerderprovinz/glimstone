@@ -8,8 +8,8 @@ import type { ListRowAction, ListRowMenu } from "./ListRow.tsx";
 import { css } from "./style.ts";
 
 // A group's heading in a grouped list, the top of the group's card: the name
-// in the notch, the fold and how its items stand, and on the top edge one
-// action and a More button. It is one of the list's own items, so
+// in the notch, and on its line the fold, how its items stand, one action and
+// a More button. It is one of the list's own items, so
 // reorderList carries it like the rest, and an item let go on it joins the
 // group. The other props of an <li> go to the heading.
 
@@ -17,10 +17,9 @@ export interface ListGroupHeadProps extends Omit<JSX.LiHTMLAttributes<HTMLLIElem
   name: string;
   /** How each of its items stands, folded away or not. */
   items: readonly ListItemState[];
-  /** Whether its items are folded away. The heading of the items in no group leaves it out and draws no fold. */
-  folded?: boolean;
+  folded: boolean;
   /** Hears the state a press on the fold button asks for. */
-  onFold?: (folded: boolean) => void;
+  onFold: (folded: boolean) => void;
   /** The group's colour, a palette name or `#rrggbb`, which it wears with the rainbow look off too. */
   hue?: string;
   /** Its place among the list's groups, which gives it the rainbow look's colour when it has none of its own. */
@@ -42,7 +41,7 @@ const NARROW = 640;
 const NAME = `glim-list-group-name ${badgeClassName({ tone: "heading", size: "heading", wrap: true, inFlow: true })}`;
 
 export function ListGroupHead(props: ListGroupHeadProps) {
-  const merged = mergeProps({ folded: false, text: LIST_GROUP_TEXT }, props);
+  const merged = mergeProps({ text: LIST_GROUP_TEXT }, props);
   const [own, rest] = splitProps(merged, ["name", "items", "folded", "onFold", "hue", "place", "action", "menu", "text", "class", "style"]);
   const [menuAt, setMenuAt] = createSignal<{ x: number; y: number } | null>(null);
   let more: HTMLElement | undefined;
@@ -54,13 +53,9 @@ export function ListGroupHead(props: ListGroupHeadProps) {
   return (
     <li data-glim="ListGroupHead" data-folded={own.folded ? "" : undefined} {...rest} style={{ ...own.style, ...css(vars()) }} class={classes()}>
       <span class={NAME}>{own.name}</span>
-      <Show when={own.onFold}>
-        {(onFold) => (
-          <button type="button" class="glim-btn-bare glim-list-group-fold" aria-expanded={!own.folded} aria-label={fold()} title={fold()} onClick={() => onFold()(!own.folded)}>
-            <IconExpand />
-          </button>
-        )}
-      </Show>
+      <button type="button" class="glim-btn-bare glim-list-group-fold" aria-expanded={!own.folded} aria-label={fold()} title={fold()} onClick={() => own.onFold(!own.folded)}>
+        <IconExpand />
+      </button>
       <span class="glim-list-group-state" data-state={state().state}>
         {own.text.state(state())}
       </span>

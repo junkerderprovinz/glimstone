@@ -1,10 +1,9 @@
 <script lang="ts">
   import { dropRows, groupRows, moveRows, reorderList, type ListGroupPlace } from "@glimstone/core";
-  import { HueChoice, ListGroupHead, ListRow, Window, type ListRowAction, type ListRowMenu, type WindowAction } from "@glimstone/svelte";
+  import { Card, HueChoice, ListGroupHead, Window, type ListRowAction, type ListRowMenu, type WindowAction } from "@glimstone/svelte";
   import { glyph } from "../svelte/glyph";
   import { FOLDED, LIST_GROUPS, LIST_ITEMS, groupName, type DemoGroup, type DemoItem } from "../listGroupData";
 
-  const folder = glyph("IconFolder");
   const play = glyph("IconPlay");
   const pencil = glyph("IconPencil");
   const trash = glyph("IconTrash");
@@ -16,7 +15,7 @@
   let said = $state("");
   let colouring = $state<string>();
   let list: HTMLUListElement;
-  const rows = $derived(groupRows(items, groups, folded, { loose: true }));
+  const rows = $derived(groupRows(items, groups, folded));
 
   const place = (places: ListGroupPlace[]) => (items = places.map((p): DemoItem => ({ ...items.find((i) => i.id === p.id)!, group: p.group || undefined })));
   function fold(id: string, to: boolean) {
@@ -41,7 +40,7 @@
         const item = rows[from];
         const head = rows[into];
         place(dropRows(rows, from, into, items, groups, folded));
-        if (item?.kind === "item" && head?.kind === "head") said = `${item.id} into ${head.group ? groupName(head.group) : "Jobs"}`;
+        if (item?.kind === "item" && head?.kind === "head") said = `${item.id} into ${groupName(head.group)}`;
       },
       onRest: (over) => {
         const head = rows[over];
@@ -65,9 +64,9 @@
   <ul bind:this={list} class="glim-list-groups">
     {#each rows as row (row.kind === "item" ? row.id : `group:${row.group}`)}
       {#if row.kind === "item"}
-        <li><ListRow name={row.id} tile={folder} /></li>
-      {:else if !row.group}
-        <ListGroupHead name="Jobs" items={items.filter((i) => !i.group).map((i) => i.state)} />
+        <li class={row.group ? "glim-list-group-item" : undefined}>
+          <Card title={row.id}><span style="color: var(--stone-text-sub); font-size: var(--text-subline)">/mnt/user/{row.id}</span></Card>
+        </li>
       {:else}
         {@const group = groups.find((g) => g.id === row.group)!}
         <ListGroupHead
