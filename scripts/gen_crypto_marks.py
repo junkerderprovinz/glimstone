@@ -35,12 +35,12 @@ SIMPLE = [
     ("sol", "solana", "Solana"),
     ("sui", "sui", "Sui"),
     ("usdt", "tether", "Tether"),
-    ("xrp", "xrp", "XRP"),
 ]
 
 # The id -> the file in crypto-marks/, what it is, where it comes from, its licence.
 LOCAL = [
     ("usdc", "USD Coin", "cryptocurrency-icons 0.18.1, svg/black/usdc.svg, in Circle's own blue", "CC0-1.0"),
+    ("xrp", "XRP", "cryptocurrency-icons 0.18.1, svg/black/xrp.svg, in the colour of its coloured version", "CC0-1.0"),
 ]
 
 HEAD = """// The coins' marks, as markup for BrandMark, each with the colour its tile

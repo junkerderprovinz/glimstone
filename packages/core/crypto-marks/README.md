@@ -1,6 +1,6 @@
 # The coins' marks, and where they come from
 
-`scripts/gen_crypto_marks.py` turns the file here, and the marks it takes from
+`scripts/gen_crypto_marks.py` turns the files here, and the marks it takes from
 Simple Icons, into `src/cryptoMarks.ts`: each mark as markup for `BrandMark`,
 with the colour its tile lights up in ("Brand tiles" in the design language). A
 coin wears the mark whose id matches its `CryptoCoin.id`, so
@@ -12,14 +12,15 @@ coin wears the mark whose id matches its `CryptoCoin.id`, so
 **Simple Icons** (<https://simpleicons.org>), under **CC0 1.0**, which asks for
 nothing, and none of these icons names a licence of its own: `ada` (cardano),
 `bnb` (binance), `btc` (bitcoin), `doge` (dogecoin), `dot` (polkadot), `eth`
-(ethereum), `ltc` (litecoin), `sol` (solana), `sui` (sui), `usdt` (tether) and
-`xrp` (xrp).
+(ethereum), `ltc` (litecoin), `sol` (solana), `sui` (sui) and `usdt` (tether).
 
 **cryptocurrency-icons** (<https://github.com/spothq/cryptocurrency-icons>),
 version 0.18.1, under **CC0 1.0** as well: `usdc.svg` is
 `svg/black/usdc.svg`, the disc with the dollar sign and its two arcs cut out
-of it, in Circle's blue `#2775ca` rather than black. Simple Icons carries no
-mark for USD Coin.
+of it, in Circle's blue `#2775ca` rather than black, since Simple Icons carries
+no mark for USD Coin. `xrp.svg` is `svg/black/xrp.svg`, the disc with the X cut
+out of it, in the `#23292f` of the set's coloured version. Simple Icons draws
+XRP without its disc, which at tile size reads as a pair of braces.
 
 ## Trademarks
 
