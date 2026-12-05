@@ -2256,6 +2256,27 @@ export function CopyFieldPage() {
   );
 }
 
+export function CryptoDonateDialogPage() {
+  return (
+    <>
+      <p className="lead">The window for giving from a crypto wallet: the address on top, the currency and its network underneath.</p>
+      <Head file="react/CryptoDonateDialog.tsx" />
+      <Demo name="CryptoDonateDialogBasic" />
+      <Usage
+        code={`import { CryptoDonateDialog } from "@glimstone/react";
+
+<CryptoDonateDialog coins={coins} coin={coin} network={network} onPick={pick} text={text} renderQr={qr} renderMark={mark} onCopy={copy} onClose={close} />`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>Every network carries its own address, so a chain without a wallet behind it cannot be offered.</li>
+        <li>The currencies and the networks are drawn as buttons: the neutral button's fill and edge at rest, the accent with its sheen once chosen.</li>
+        <li>Under the pointer a currency lights up in its own colour. The chosen one keeps the accent.</li>
+      </ul>
+    </>
+  );
+}
+
 export function MeterPage() {
   return (
     <>

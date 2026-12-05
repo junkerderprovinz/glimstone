@@ -160,7 +160,7 @@ export function CryptoDonateDialog({
                     } as CSSProperties
                   }
                   className={`glim-give-coin ${showTicker ? "glim-hue glim-hue-icon" : "glim-hue"} ${
-                    picked ? "glim-active" : lit ? "glim-brand-tile" : "glim-give-coin--plain"
+                    picked ? "glim-active" : lit ? "glim-brand-tile" : ""
                   }`}
                 >
                   {showMark && renderMark?.(c)}

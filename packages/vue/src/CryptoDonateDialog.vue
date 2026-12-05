@@ -65,7 +65,7 @@ function coinStyle(c: CryptoCoin, i: number): StyleValue {
 }
 function coinClass(c: CryptoCoin) {
   const picked = c.id === props.coin.id;
-  const state = picked ? "glim-active" : c.tile ? "glim-brand-tile" : "glim-give-coin--plain";
+  const state = picked ? "glim-active" : c.tile ? "glim-brand-tile" : "";
   return `glim-give-coin ${showTicker.value ? "glim-hue glim-hue-icon" : "glim-hue"} ${state}`;
 }
 </script>

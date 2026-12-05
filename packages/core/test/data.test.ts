@@ -149,3 +149,14 @@ test('an empty state is quiet: its glyph stands bare, and the glyph and the titl
 test('an (i) beside a name centres on the x-height, where the eye reads the line', () => {
   assert.equal(declared(':is(.glim-list-row-name, .glim-version-part) > .glim-info-icon', 'margin-block-end'), 'calc((1ex - var(--glyph-s)) / 2)');
 });
+
+test("the coins and networks to give in are drawn as buttons, with the neutral button's fill and edge", () => {
+  for (const tile of ['.glim-give-coin', '.glim-give-network']) {
+    assert.equal(declared(tile, 'background-color'), 'var(--stone-surface3)', tile);
+    assert.equal(declared(tile, 'box-shadow'), 'var(--elevation-control)', tile);
+    assert.equal(declared(`${tile}.glim-active`, 'background-image'), 'var(--light-sheen)', tile);
+    assert.equal(declared(`${tile}.glim-active`, 'box-shadow'), 'var(--elevation-accent), var(--light-halo)', tile);
+  }
+  assert.equal(declared('.glim-give-coin:not(.glim-active, .glim-brand-tile):hover', 'background-color'), 'var(--hover-raised)');
+  assert.equal(declared('.glim-give-network:not(.glim-active):hover', 'background-color'), 'var(--hover-raised)');
+});

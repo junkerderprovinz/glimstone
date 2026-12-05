@@ -145,7 +145,7 @@
             onclick={() => onPick(c, c.networks[0]!)}
             style={css({ ...hueVars(i), ...(lit && { "--tile": c.tile!.color, "--tile-ink": c.tile!.ink }) })}
             class={`glim-give-coin ${showTicker ? "glim-hue glim-hue-icon" : "glim-hue"} ${
-              picked ? "glim-active" : lit ? "glim-brand-tile" : "glim-give-coin--plain"
+              picked ? "glim-active" : lit ? "glim-brand-tile" : ""
             }`}
           >
             {#if showMark}{@render renderMark?.(c)}{/if}
