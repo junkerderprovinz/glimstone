@@ -86,8 +86,6 @@ export const lt: ComponentWords = {
     direct: "Naujas versijas galima atsisiųsti iš leidimų puslapio.",
     auto: "Atnaujinti automatiškai",
     autoHint: "Kartą per dieną {app} ieško naujos versijos ir atsisiunčia ją fone. Ji pasileidžia kitą kartą atidarius, todėl vykdomas darbas nieko nepajunta.",
-    autoCheck: "Ieškoti atnaujinimų automatiškai",
-    autoCheckHint: "Kartą per dieną {app} pasiteirauja, ar išėjo nauja versija, ir parodo ją čia. Konteineris pats savęs nepakeičia, todėl atnaujink jį taip, kaip nustatei.",
     unreleased: "{version}, neišleista versija",
   },
   componentsCard: {

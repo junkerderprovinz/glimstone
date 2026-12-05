@@ -82,8 +82,6 @@ export const sl: ComponentWords = {
     direct: "Nove različice so za prenos na strani izdaj.",
     auto: "Samodejno posodabljaj",
     autoHint: "Enkrat na dan {app} poišče novo različico in jo prenese v ozadju. Zažene se ob naslednjem odprtju, zato tekoče delo ničesar ne opazi.",
-    autoCheck: "Samodejno išči posodobitve",
-    autoCheckHint: "Enkrat na dan {app} preveri, ali je izšla nova različica, in jo pokaže tukaj. Vsebnik se ne zamenja sam, zato ga posodobi tako, kot si ga nastavil.",
     unreleased: "{version}, neizdana različica",
   },
   componentsCard: {

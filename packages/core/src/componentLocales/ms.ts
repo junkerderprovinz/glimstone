@@ -80,8 +80,6 @@ export const ms: ComponentWords = {
     direct: "Versi baharu boleh dimuat turun di halaman keluaran.",
     auto: "Kemas kini secara automatik",
     autoHint: "Sekali sehari {app} mencari versi baharu dan memuat turunnya di latar belakang. Ia bermula apabila anda membukanya lagi, jadi kerja yang sedang berjalan tidak terjejas.",
-    autoCheck: "Cari kemas kini secara automatik",
-    autoCheckHint: "Sekali sehari {app} bertanya sama ada versi baharu sudah keluar dan menunjukkannya di sini. Bekas tidak menggantikan dirinya sendiri, jadi kemas kininya mengikut cara anda menyediakannya.",
     unreleased: "{version}, bukan versi yang dikeluarkan",
   },
   componentsCard: {

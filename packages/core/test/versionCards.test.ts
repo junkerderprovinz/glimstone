@@ -74,11 +74,16 @@ test('the check is offered while there is something to look for, and never once 
   assert.equal(checkButton('store', { kind: 'store', store: 'F-Droid' }), null);
 });
 
-test('the switch installs on a desktop, only looks in a container, and is absent elsewhere', () => {
+test('the one switch updates automatically where the app replaces itself, and is absent elsewhere', () => {
   assert.equal(autoSwitch('install', T)?.label, 'Update automatically');
-  assert.equal(autoSwitch('guide', T)?.label, 'Check for updates automatically');
+  assert.equal(autoSwitch('guide', T), null);
   assert.equal(autoSwitch('plugins', T), null);
   assert.equal(autoSwitch('store', T), null);
+});
+
+test('an app that cannot replace itself shows the same switch refused, with its reason', () => {
+  const why = 'A container cannot replace itself from inside.';
+  assert.deepEqual(autoSwitch('guide', T, why), { label: 'Update automatically', hint: T.autoHint, refused: why });
 });
 
 test("what's new counts what is unseen and drops the count once nothing is", () => {

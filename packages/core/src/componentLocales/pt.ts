@@ -86,8 +86,6 @@ export const pt: ComponentWords = {
     direct: "As versões novas transferem-se da página de lançamentos.",
     auto: "Atualizar automaticamente",
     autoHint: "Uma vez por dia o {app} procura uma versão nova e transfere-a em segundo plano. Arranca da próxima vez que o abrires, por isso o trabalho em curso não nota nada.",
-    autoCheck: "Procurar atualizações automaticamente",
-    autoCheckHint: "Uma vez por dia o {app} pergunta se saiu uma versão nova e mostra-a aqui. Um contentor não se substitui sozinho, por isso atualiza-o como o configuraste.",
     unreleased: "{version}, não é uma versão publicada",
   },
   componentsCard: {

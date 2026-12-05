@@ -70,8 +70,6 @@ export const fi: ComponentWords = {
     direct: "Uudet versiot ladataan julkaisusivulta.",
     auto: "Päivitä automaattisesti",
     autoHint: "Kerran päivässä {app} etsii uutta versiota ja lataa sen taustalla. Se käynnistyy, kun avaat sen seuraavan kerran, joten käynnissä oleva työ ei huomaa mitään.",
-    autoCheck: "Hae päivityksiä automaattisesti",
-    autoCheckHint: "Kerran päivässä {app} kysyy, onko uusi versio julkaistu, ja näyttää sen tässä. Kontti ei korvaa itseään, joten päivitä se samalla tavalla kuin otit sen käyttöön.",
     unreleased: "{version}, ei julkaistu versio",
   },
   componentsCard: {

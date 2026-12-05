@@ -31,6 +31,8 @@
     /** The switch under the state, bound with `bind:autoUpdate`. Left out, the card draws none. */
     autoUpdate?: boolean;
     onAutoUpdateChange?: (on: boolean) => void;
+    /** Why the app cannot replace itself, such as in a container. When set, the switch stands refused with it. */
+    autoRefused?: string;
     openUrl?: OpenUrl;
     hueIndex?: number;
   }
@@ -61,13 +63,14 @@
     unseen = 0,
     autoUpdate = $bindable(),
     onAutoUpdateChange,
+    autoRefused,
     openUrl = openInBrowser,
     hueIndex,
   }: InfoVersionCardProps = $props();
 
   const face = $derived(updateLine(state, text));
   const action = $derived(updateAction(route, state, text));
-  const toggle = $derived(autoSwitch(route, text));
+  const toggle = $derived(autoSwitch(route, text, autoRefused));
   const check = $derived(checkButton(route, state));
   const number = $derived(numberLink({ name, version, repoUrl }));
 
@@ -95,9 +98,9 @@
       <span class="glim-num glim-version-number">{number.released ? number.shown : text.unreleased(number.shown)}</span>
     {/if}
   </div>
-  {#if toggle && autoUpdate !== undefined}
+  {#if toggle && (toggle.refused || autoUpdate !== undefined)}
     <FieldRow label={toggle.label} hint={withApp(toggle.hint, name)}>
-      <Toggle checked={autoUpdate} onChange={flip} label={toggle.label} hideLabel />
+      <Toggle checked={!toggle.refused && !!autoUpdate} onChange={flip} label={toggle.label} hideLabel refused={toggle.refused} />
     </FieldRow>
   {/if}
   {#if state.kind === "downloading"}

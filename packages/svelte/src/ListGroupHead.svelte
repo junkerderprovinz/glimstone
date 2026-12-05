@@ -26,14 +26,16 @@
 <script lang="ts">
   import { LIST_GROUP_TEXT, badgeClassName, groupState, hueStyle, hueVars, menuPointUnder, takePageHue } from "@glimstone/core";
   import Button from "./Button.svelte";
+  import EmptyState from "./EmptyState.svelte";
   import ContextMenu from "./ContextMenu.svelte";
   import IconTipButton from "./IconTipButton.svelte";
   import { IconExpand, IconMore } from "./glyphs.js";
   import { css } from "./style.js";
 
   // A group's heading in a grouped list, the top of the group's card: the name
-  // in the notch, and on its line the fold, how its items stand, one action and
-  // a More button. It is one of the list's own items, so
+  // in the notch, and on its line the fold, how its items stand, a More button
+  // and one action. An open group without items says so under the line. It is
+  // one of the list's own items, so
   // reorderList carries it like the rest, and an item let go on it joins the
   // group. The other props of an <li> go to the heading.
   let { name, items, folded, onFold, hue, place, action, menu, text = LIST_GROUP_TEXT, class: className, style, ...rest }: ListGroupHeadProps = $props();
@@ -63,13 +65,12 @@
   <button type="button" class="glim-btn-bare glim-list-group-fold" aria-expanded={!folded} aria-label={fold} title={fold} onclick={() => onFold(!folded)}>
     {@render IconExpand()}
   </button>
-  <span class="glim-list-group-state" data-state={standing.state}>{text.state(standing)}</span>
+  {#if standing.state !== "empty"}
+    <span class="glim-list-group-state" data-state={standing.state}>{text.state(standing)}</span>
+  {/if}
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   {#if action || menu}
     <span class="glim-list-group-end" onclick={stay}>
-      {#if action}
-        <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />
-      {/if}
       {#if menu}
         <IconTipButton
           tip={menu.label}
@@ -86,6 +87,12 @@
           <ContextMenu x={menuAt.x} y={menuAt.y} end items={menu.items} label={menu.label} opener={more} onClose={() => (menuAt = null)} />
         {/if}
       {/if}
+      {#if action}
+        <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />
+      {/if}
     </span>
+  {/if}
+  {#if standing.state === "empty" && !folded}
+    <EmptyState nested title={text.state(standing)} />
   {/if}
 </li>

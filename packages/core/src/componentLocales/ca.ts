@@ -81,8 +81,6 @@ export const ca: ComponentWords = {
     direct: "Les versions noves es baixen de la pàgina de llançaments.",
     auto: "Actualitza automàticament",
     autoHint: "Un cop al dia {app} cerca una versió nova i la baixa en segon pla. Comença la propera vegada que l'obris, així la feina en curs no se n'adona.",
-    autoCheck: "Cerca actualitzacions automàticament",
-    autoCheckHint: "Un cop al dia {app} pregunta si hi ha una versió nova i la mostra aquí. Un contenidor no es substitueix sol, així que actualitza'l com el vas configurar.",
     unreleased: "{version}, no és una versió publicada",
   },
   componentsCard: {

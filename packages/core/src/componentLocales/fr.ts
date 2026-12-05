@@ -81,8 +81,6 @@ export const fr: ComponentWords = {
     direct: "Les nouvelles versions se téléchargent sur la page des versions.",
     auto: "Mettre à jour automatiquement",
     autoHint: "Une fois par jour, {app} cherche une nouvelle version et la télécharge en arrière-plan. Elle démarre à la prochaine ouverture, le travail en cours ne remarque rien.",
-    autoCheck: "Rechercher les mises à jour automatiquement",
-    autoCheckHint: "Une fois par jour, {app} demande si une nouvelle version est sortie et l'affiche ici. Un conteneur ne se remplace pas lui-même, mets-le donc à jour comme tu l'as installé.",
     unreleased: "{version}, pas une version publiée",
   },
   componentsCard: {

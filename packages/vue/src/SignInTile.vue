@@ -165,7 +165,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
               />
             </FieldRow>
           </FieldRowGroup>
-          <div class="glim-signin-tile-foot">
+          <div class="glim-signin-tile-foot glim-empty-foot">
             <template v-if="s.editing">
               <Button :label="text.cancel" label-key="common.cancel" :glyph="IconCancel" @click="flow.cancelPassword()" />
               <Button
@@ -201,7 +201,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
             <FieldRow :label="text.twoFactor.codesLeft" :value="plural(lang, text.twoFactor.codesLeftValue, s.me?.recoveryLeft ?? 0)" />
           </FieldRowGroup>
           <EmptyState v-else nested :glyph="glyph(keys.setUp)" :title="text.twoFactor.none" />
-          <div class="glim-signin-tile-foot">
+          <div class="glim-signin-tile-foot glim-empty-foot">
             <template v-if="s.me?.twoFactor">
               <Button :label="text.twoFactor.newCodes" :label-key="keys.newCodes" :busy="s.busy === 'two-factor-codes'" data-signin-tile="two-factor-codes" @click="flow.newCodes()" />
               <Button :label="text.twoFactor.turnOff" :label-key="keys.turnOff" data-signin-tile="ask-two-factor-off" @click="flow.askTwoFactorOff()" />
@@ -231,7 +231,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
             </ConnectionRow>
           </div>
           <EmptyState v-else-if="s.passkeysHere" nested :glyph="glyph(keys.passkey)" :title="text.passkeys.none" />
-          <div v-if="s.passkeysHere" class="glim-signin-tile-foot">
+          <div v-if="s.passkeysHere" class="glim-signin-tile-foot glim-empty-foot">
             <Button :label="text.passkeys.add" :label-key="keys.add" data-signin-tile="passkey-ask-add" @click="flow.askAddPasskey()" />
           </div>
         </div>
@@ -255,7 +255,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
               </template>
             </ConnectionRow>
           </div>
-          <div v-if="s.sessions.some((x) => !x.current)" class="glim-signin-tile-foot">
+          <div v-if="s.sessions.some((x) => !x.current)" class="glim-signin-tile-foot glim-empty-foot">
             <Button
               :label="text.sessions.endOthers"
               :label-key="keys.endOthers"
@@ -286,7 +286,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
             </ConnectionRow>
           </div>
           <EmptyState v-else nested :glyph="glyph(keys.token)" :title="text.tokens.none" />
-          <div class="glim-signin-tile-foot">
+          <div class="glim-signin-tile-foot glim-empty-foot">
             <Button :label="text.tokens.create" :label-key="keys.createToken" data-signin-tile="token-ask" @click="flow.askToken()" />
           </div>
         </div>
@@ -327,7 +327,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
             </ConnectionRow>
           </div>
           <EmptyState v-else nested :glyph="glyph(keys.service)" :title="text.services.none" />
-          <div class="glim-signin-tile-foot">
+          <div class="glim-signin-tile-foot glim-empty-foot">
             <Button :label="text.services.add" :label-key="keys.addService" data-signin-tile="service-pick" @click="flow.pickService()" />
           </div>
         </div>

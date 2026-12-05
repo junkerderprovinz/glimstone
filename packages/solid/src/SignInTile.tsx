@@ -234,7 +234,7 @@ function PasswordCard(props: CardProps) {
               </FieldRow>
             </FieldRowGroup>
           </Show>
-          <div class="glim-signin-tile-foot">
+          <div class="glim-signin-tile-foot glim-empty-foot">
             <Show
               when={s().editing}
               fallback={
@@ -299,7 +299,7 @@ function TwoFactorCard(props: CardProps) {
               <FieldRow label={t().codesLeft} value={plural(own.lang, t().codesLeftValue, s().me?.recoveryLeft ?? 0)} />
             </FieldRowGroup>
           </Show>
-          <div class="glim-signin-tile-foot">
+          <div class="glim-signin-tile-foot glim-empty-foot">
             <Show
               when={on()}
               fallback={
@@ -354,7 +354,7 @@ function PasskeysCard(props: CardProps) {
             </div>
           </Show>
           <Show when={here()}>
-            <div class="glim-signin-tile-foot">
+            <div class="glim-signin-tile-foot glim-empty-foot">
               <Button label={t().add} labelKey={keys().add} data-signin-tile="passkey-ask-add" onClick={() => flow.askAddPasskey()} />
             </div>
           </Show>
@@ -396,7 +396,7 @@ function SessionsCard(props: CardProps) {
             </For>
           </div>
           <Show when={others()}>
-            <div class="glim-signin-tile-foot">
+            <div class="glim-signin-tile-foot glim-empty-foot">
               <Button label={t().endOthers} labelKey={keys().endOthers} busy={s().busy === "sessions-end-others"} data-signin-tile="sessions-end-others" onClick={() => void flow.endOtherSessions()} />
             </div>
           </Show>
@@ -439,7 +439,7 @@ function TokensCard(props: CardProps) {
               </For>
             </div>
           </Show>
-          <div class="glim-signin-tile-foot">
+          <div class="glim-signin-tile-foot glim-empty-foot">
             <Button label={t().create} labelKey={keys().createToken} data-signin-tile="token-ask" onClick={flow.askToken} />
           </div>
         </div>
@@ -502,7 +502,7 @@ function ServicesCard(props: CardProps) {
               </For>
             </div>
           </Show>
-          <div class="glim-signin-tile-foot">
+          <div class="glim-signin-tile-foot glim-empty-foot">
             <Button label={t().add} labelKey={keys().addService} data-signin-tile="service-pick" onClick={flow.pickService} />
           </div>
         </div>

@@ -1,14 +1,16 @@
 import { useRef, useState, type CSSProperties, type LiHTMLAttributes, type MouseEvent } from "react";
 import { LIST_GROUP_TEXT, badgeClassName, groupState, hueStyle, hueVars, menuPointUnder, takePageHue, type ListGroupText, type ListItemState } from "@glimstone/core";
 import { Button } from "./Button.tsx";
+import { EmptyState } from "./EmptyState.tsx";
 import { ContextMenu } from "./ContextMenu.tsx";
 import { IconTipButton } from "./IconTipButton.tsx";
 import { IconExpand, IconMore } from "./glyphs.tsx";
 import type { ListRowAction, ListRowMenu } from "./ListRow.tsx";
 
 // A group's heading in a grouped list, the top of the group's card: the name
-// in the notch, and on its line the fold, how its items stand, one action and
-// a More button. It is one of the list's own items, so
+// in the notch, and on its line the fold, how its items stand, a More button
+// and one action. An open group without items says so under the line. It is
+// one of the list's own items, so
 // reorderList carries it like the rest, and an item let go on it joins the
 // group. The other props of an <li> go to the heading.
 
@@ -50,12 +52,13 @@ export function ListGroupHead({ name, items, folded, onFold, hue, place, action,
       <button type="button" className="glim-btn-bare glim-list-group-fold" aria-expanded={!folded} aria-label={fold} title={fold} onClick={() => onFold(!folded)}>
         <IconExpand />
       </button>
-      <span className="glim-list-group-state" data-state={state.state}>
-        {text.state(state)}
-      </span>
+      {state.state !== "empty" && (
+        <span className="glim-list-group-state" data-state={state.state}>
+          {text.state(state)}
+        </span>
+      )}
       {(action || menu) && (
         <span className="glim-list-group-end" onClick={stay}>
-          {action && <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />}
           {menu && (
             <IconTipButton
               tip={menu.label}
@@ -73,8 +76,10 @@ export function ListGroupHead({ name, items, folded, onFold, hue, place, action,
             </IconTipButton>
           )}
           {menu && menuAt && <ContextMenu x={menuAt.x} y={menuAt.y} end items={menu.items} label={menu.label} opener={more.current} onClose={() => setMenuAt(null)} />}
+          {action && <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />}
         </span>
       )}
+      {state.state === "empty" && !folded && <EmptyState nested title={text.state(state)} />}
     </li>
   );
 }

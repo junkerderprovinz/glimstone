@@ -63,8 +63,6 @@ export interface VersionCardText {
   direct: string;
   auto: string;
   autoHint: string;
-  autoCheck: string;
-  autoCheckHint: string;
   unreleased: (version: string) => string;
 }
 
@@ -129,8 +127,6 @@ export function versionCardText(w: ComponentWords["versionCard"], lang: string):
     direct: w.direct,
     auto: w.auto,
     autoHint: w.autoHint,
-    autoCheck: w.autoCheck,
-    autoCheckHint: w.autoCheckHint,
     unreleased: (version) => fill(w.unreleased, { version }),
   };
 }
@@ -206,10 +202,14 @@ export function checkButton(route: UpdateRoute, state: UpdateState): { busy: boo
   return null;
 }
 
-/** The switch above the last row: an app that installs updates itself, or one that only looks for them. */
-export function autoSwitch(route: UpdateRoute, text: VersionCardText): { label: string; hint: string } | null {
+/**
+ * The one switch above the last row, "Update automatically". An app that
+ * cannot replace itself, such as one in a container, shows it refused with the
+ * reason it gives, so nobody looks for the switch elsewhere.
+ */
+export function autoSwitch(route: UpdateRoute, text: VersionCardText, refused?: string): { label: string; hint: string; refused?: string } | null {
+  if (refused) return { label: text.auto, hint: text.autoHint, refused };
   if (route === "install") return { label: text.auto, hint: text.autoHint };
-  if (route === "guide") return { label: text.autoCheck, hint: text.autoCheckHint };
   return null;
 }
 

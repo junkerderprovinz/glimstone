@@ -19,6 +19,8 @@ import {
   type ToastSeverity,
 } from "@glimstone/core";
 import Button from "./Button.vue";
+import Card from "./Card.vue";
+import EmptyState from "./EmptyState.vue";
 import FortressAppCard from "./FortressAppCard.vue";
 import FortressPermissions from "./FortressPermissions.vue";
 import FortressWindow from "./FortressWindow.vue";
@@ -115,14 +117,16 @@ const line = computed(() => othersLine(props.text, props.lang, props.apps));
   <div data-glim="Fortress" class="glim-fortress">
     <div class="glim-fortress-grid">
       <slot :remove="flow.openRemove" />
-      <div v-if="!joined" class="glim-card glim-instance glim-instance--out" data-fortress="out">
-        <h3 class="glim-instance-title">{{ removedHere ? text.removedHereTitle : text.outTitle }}</h3>
-        <p class="glim-instance-hint">{{ fill(removedHere ? text.removedHereHint : text.outHint, { app: app.name }) }}</p>
+      <Card v-if="!joined" data-fortress="out" :title="text.fortress" :hint="fill(removedHere ? text.removedHereHint : text.outHint, { app: app.name })">
+        <EmptyState nested :glyph="glyphFor(keys.join)" :title="removedHere ? text.removedHereTitle : text.outTitle" />
         <p v-if="found" class="glim-instance-found">
           <img v-if="found.logo" :src="found.logo" alt="" />
           <span>{{ fill(text.found, { app: found.app, device: found.device }) }}</span>
         </p>
-      </div>
+        <div class="glim-empty-foot">
+          <Button :label="text.enterPhrase" :label-key="keys.join" data-fortress="open-join" @click="flow.openJoin()" />
+        </div>
+      </Card>
     </div>
 
     <div v-if="joined && !hideSwitch" class="glim-card glim-fortress-switch glim-hue" :style="hueVars(hueStart)">
@@ -175,9 +179,8 @@ const line = computed(() => othersLine(props.text, props.lang, props.apps));
       </FortressPermissions>
     </template>
 
-    <div v-if="!joined || onShowPhrase" class="glim-fortress-actions">
+    <div v-if="joined && onShowPhrase" class="glim-fortress-actions">
       <Button
-        v-if="joined"
         :label="text.showPhrase"
         :label-key="keys.showPhrase"
         tone="accent"
@@ -186,7 +189,6 @@ const line = computed(() => othersLine(props.text, props.lang, props.apps));
         data-fortress="show"
         @click="flow.openPhrase()"
       />
-      <Button v-else :label="text.enterPhrase" :label-key="keys.join" tone="accent" size="key" data-fortress="open-join" @click="flow.openJoin()" />
     </div>
 
     <FortressWindow

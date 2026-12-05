@@ -81,8 +81,6 @@ export const hr: ComponentWords = {
     direct: "Nove verzije preuzimaju se sa stranice izdanja.",
     auto: "Ažuriraj automatski",
     autoHint: "Jednom dnevno {app} traži novu verziju i preuzima je u pozadini. Pokreće se kad je sljedeći put otvoriš, pa rad u tijeku ništa ne primijeti.",
-    autoCheck: "Automatski traži ažuriranja",
-    autoCheckHint: "Jednom dnevno {app} pita je li izašla nova verzija i prikazuje je ovdje. Spremnik se ne zamjenjuje sam, pa ga ažuriraj onako kako si ga postavio.",
     unreleased: "{version}, nije objavljena verzija",
   },
   componentsCard: {

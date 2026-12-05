@@ -82,8 +82,6 @@ export const sk: ComponentWords = {
     direct: "Nové verzie sú na stiahnutie na stránke vydaní.",
     auto: "Aktualizovať automaticky",
     autoHint: "Raz denne {app} hľadá novú verziu a stiahne ju na pozadí. Spustí sa pri ďalšom otvorení, takže rozbehnutá práca nič nepocíti.",
-    autoCheck: "Hľadať aktualizácie automaticky",
-    autoCheckHint: "Raz denne sa {app} spýta, či vyšla nová verzia, a ukáže ju tu. Kontajner sa sám nenahradí, aktualizuj ho teda tak, ako si ho nastavil.",
     unreleased: "{version}, nevydaná verzia",
   },
   componentsCard: {

@@ -70,8 +70,6 @@ export const is: ComponentWords = {
     direct: "Nýjar útgáfur eru sóttar á útgáfusíðunni.",
     auto: "Uppfæra sjálfkrafa",
     autoHint: "Einu sinni á dag leitar {app} að nýrri útgáfu og sækir hana í bakgrunni. Hún ræsist næst þegar þú opnar það, svo vinna í gangi verður ekki fyrir neinu.",
-    autoCheck: "Leita sjálfkrafa að uppfærslum",
-    autoCheckHint: "Einu sinni á dag spyr {app} hvort ný útgáfa sé komin og sýnir hana hér. Gámur skiptir sér ekki sjálfur út, svo uppfærðu hann eins og þú settir hann upp.",
     unreleased: "{version}, ekki útgefin útgáfa",
   },
   componentsCard: {

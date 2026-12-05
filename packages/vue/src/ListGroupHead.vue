@@ -2,14 +2,16 @@
 import { computed, ref, shallowRef } from "vue";
 import { LIST_GROUP_TEXT, badgeClassName, groupState, hueStyle, hueVars, menuPointUnder, takePageHue, type ListGroupText, type ListItemState } from "@glimstone/core";
 import Button from "./Button.vue";
+import EmptyState from "./EmptyState.vue";
 import ContextMenu from "./ContextMenu.vue";
 import IconTipButton from "./IconTipButton.vue";
 import { IconExpand, IconMore } from "./glyphs";
 import type { ListRowAction, ListRowMenu } from "./windowParts";
 
 // A group's heading in a grouped list, the top of the group's card: the name
-// in the notch, and on its line the fold, how its items stand, one action and
-// a More button. It is one of the list's own items, so
+// in the notch, and on its line the fold, how its items stand, a More button
+// and one action. An open group without items says so under the line. It is
+// one of the list's own items, so
 // reorderList carries it like the rest, and an item let go on it joins the
 // group. The attributes of an <li> fall through to the heading.
 const props = withDefaults(
@@ -65,18 +67,8 @@ function reach(e: Event) {
     <button type="button" class="glim-btn-bare glim-list-group-fold" :aria-expanded="!folded" :aria-label="foldLabel" :title="foldLabel" @click="emit('fold', !folded)">
       <IconExpand />
     </button>
-    <span class="glim-list-group-state" :data-state="state.state">{{ text.state(state) }}</span>
+    <span v-if="state.state !== 'empty'" class="glim-list-group-state" :data-state="state.state">{{ text.state(state) }}</span>
     <span v-if="action || menu" class="glim-list-group-end" @click.stop>
-      <Button
-        v-if="action"
-        tone="subtle"
-        :label="action.label"
-        :label-key="action.labelKey"
-        :glyph="action.glyph"
-        :disabled="action.disabled"
-        :compact-below="NARROW"
-        @click="action.onClick()"
-      />
       <IconTipButton
         v-if="menu"
         :tip="menu.label"
@@ -90,6 +82,17 @@ function reach(e: Event) {
         <IconMore />
       </IconTipButton>
       <ContextMenu v-if="menu && menuAt" :x="menuAt.x" :y="menuAt.y" end :items="menu.items" :label="menu.label" :opener="more" @close="menuAt = null" />
+      <Button
+        v-if="action"
+        tone="subtle"
+        :label="action.label"
+        :label-key="action.labelKey"
+        :glyph="action.glyph"
+        :disabled="action.disabled"
+        :compact-below="NARROW"
+        @click="action.onClick()"
+      />
     </span>
+    <EmptyState v-if="state.state === 'empty' && !folded" nested :title="text.state(state)" />
   </li>
 </template>

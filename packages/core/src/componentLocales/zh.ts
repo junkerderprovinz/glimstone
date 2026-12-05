@@ -70,8 +70,6 @@ export const zh: ComponentWords = {
     direct: "新版本可在发布页面下载。",
     auto: "自动更新",
     autoHint: "{app} 每天查找一次新版本，并在后台下载。新版本在下次打开时启动，正在进行的工作不受影响。",
-    autoCheck: "自动检查更新",
-    autoCheckHint: "{app} 每天询问一次是否有新版本，并在此显示。容器不会自行替换，请按你设置它时的方式更新。",
     unreleased: "{version}，非发布版本",
   },
   componentsCard: {

@@ -75,8 +75,6 @@ export const nl: ComponentWords = {
     direct: "Nieuwe versies download je op de releasepagina.",
     auto: "Automatisch bijwerken",
     autoHint: "Eén keer per dag zoekt {app} naar een nieuwe versie en downloadt die op de achtergrond. Die start de volgende keer dat je het opent, dus lopend werk merkt er niets van.",
-    autoCheck: "Automatisch zoeken naar updates",
-    autoCheckHint: "Eén keer per dag vraagt {app} of er een nieuwe versie is en toont die hier. Een container vervangt zichzelf niet, dus werk hem bij zoals je hem hebt ingericht.",
     unreleased: "{version}, geen uitgebrachte versie",
   },
   componentsCard: {

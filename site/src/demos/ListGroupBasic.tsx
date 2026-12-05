@@ -51,12 +51,23 @@ export default function ListGroupBasic() {
     });
   }, []);
 
+  const move = (id: string, by: number) =>
+    setGroups((was) => {
+      const at = was.findIndex((g) => g.id === id);
+      if (!was[at + by]) return was;
+      const next = [...was];
+      [next[at], next[at + by]] = [next[at + by]!, next[at]!];
+      return next;
+    });
+
   const menu = (id: string, name: string): ListRowMenu => ({
     label: "More",
     items: [
       { label: "Colour", glyph: <Glyph name="IconTabLook" />, onSelect: () => setColouring(id) },
       { label: "Rename", glyph: <Glyph name="IconPencil" />, onSelect: () => setSaid(`Rename ${name}`) },
       { label: "Delete group", glyph: <Glyph name="IconTrash" />, onSelect: () => setSaid(`Delete ${name}`) },
+      { label: "Move up", glyph: <Glyph name="IconMoveUp" />, onSelect: () => move(id, -1) },
+      { label: "Move down", glyph: <Glyph name="IconMoveDown" />, onSelect: () => move(id, 1) },
     ],
   });
 
@@ -65,11 +76,19 @@ export default function ListGroupBasic() {
       <ul ref={list} className="glim-list-groups">
         {rows.map((row) => {
           if (row.kind === "item") {
+            const path = <span style={{ color: "var(--stone-text-sub)", fontSize: "var(--text-subline)" }}>/mnt/user/{row.id}</span>;
             return (
               <li key={row.id} className={row.group ? "glim-list-group-item" : undefined}>
-                <Card title={row.id}>
-                  <span style={{ color: "var(--stone-text-sub)", fontSize: "var(--text-subline)" }}>/mnt/user/{row.id}</span>
-                </Card>
+                {row.group ? (
+                  <Card>
+                    <span style={{ display: "grid", gap: 4 }}>
+                      <strong>{row.id}</strong>
+                      {path}
+                    </span>
+                  </Card>
+                ) : (
+                  <Card title={row.id}>{path}</Card>
+                )}
               </li>
             );
           }

@@ -75,8 +75,6 @@ export const eu: ComponentWords = {
     direct: "Bertsio berriak argitalpenen orrian deskargatzen dira.",
     auto: "Eguneratu automatikoki",
     autoHint: "Egunean behin {app}(e)k bertsio berri bat bilatzen du eta atzeko planoan deskargatzen du. Hurrengo aldiz irekitzean abiatzen da, eta martxan dagoen lanak ez du ezer nabaritzen.",
-    autoCheck: "Bilatu eguneraketak automatikoki",
-    autoCheckHint: "Egunean behin {app}(e)k bertsio berririk dagoen galdetzen du eta hemen erakusten du. Edukiontzi batek ez du bere burua ordezten, beraz eguneratu konfiguratu zenuen moduan.",
     unreleased: "{version}, argitaratu gabeko bertsioa",
   },
   componentsCard: {

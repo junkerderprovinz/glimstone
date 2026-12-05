@@ -75,8 +75,6 @@ export const no: ComponentWords = {
     direct: "Nye versjoner lastes ned fra utgivelsessiden.",
     auto: "Oppdater automatisk",
     autoHint: "Én gang om dagen ser {app} etter en ny versjon og laster den ned i bakgrunnen. Den starter neste gang du åpner den, så pågående arbeid merker ingenting.",
-    autoCheck: "Se etter oppdateringer automatisk",
-    autoCheckHint: "Én gang om dagen spør {app} om en ny versjon er ute, og viser den her. En container erstatter ikke seg selv, så oppdater den slik du satte den opp.",
     unreleased: "{version}, ikke en utgitt versjon",
   },
   componentsCard: {

@@ -137,6 +137,8 @@ export interface InfoVersionCardProps {
   /** The switch under the state. Left out, the card draws none. */
   autoUpdate?: boolean;
   onAutoUpdateChange?: (on: boolean) => void;
+  /** Why the app cannot replace itself, such as in a container. When set, the switch stands refused with it. */
+  autoRefused?: string;
   openUrl?: OpenUrl;
   hueIndex?: number;
 }
@@ -151,7 +153,7 @@ export function InfoVersionCard(props: InfoVersionCardProps) {
   const merged = mergeProps({ unseen: 0, openUrl: openInBrowser }, props);
   const face = createMemo(() => updateLine(merged.state, merged.text));
   const action = createMemo(() => updateAction(merged.route, merged.state, merged.text));
-  const toggle = createMemo(() => autoSwitch(merged.route, merged.text));
+  const toggle = createMemo(() => autoSwitch(merged.route, merged.text, merged.autoRefused));
   const check = createMemo(() => checkButton(merged.route, merged.state));
   const progress = () => {
     const s = merged.state;
@@ -169,10 +171,10 @@ export function InfoVersionCard(props: InfoVersionCardProps) {
         <span class="glim-version-app">{merged.name}</span>
         <VersionNumber row={{ name: merged.name, version: merged.version, repoUrl: merged.repoUrl }} unreleased={merged.text.unreleased} openUrl={merged.openUrl} />
       </div>
-      <Show when={toggle() && merged.autoUpdate !== undefined ? toggle() : undefined}>
+      <Show when={toggle()?.refused || merged.autoUpdate !== undefined ? toggle() : undefined}>
         {(t) => (
           <FieldRow label={t().label} hint={withApp(t().hint, merged.name)}>
-            <Toggle checked={merged.autoUpdate ?? false} onChange={(on) => merged.onAutoUpdateChange?.(on)} label={t().label} hideLabel />
+            <Toggle checked={!t().refused && (merged.autoUpdate ?? false)} onChange={(on) => merged.onAutoUpdateChange?.(on)} label={t().label} hideLabel refused={t().refused} />
           </FieldRow>
         )}
       </Show>

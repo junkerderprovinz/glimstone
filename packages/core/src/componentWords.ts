@@ -114,9 +114,6 @@ export interface ComponentWords {
     auto: string;
     /** "{app}". */
     autoHint: string;
-    autoCheck: string;
-    /** "{app}". */
-    autoCheckHint: string;
     /** "{version}". */
     unreleased: string;
   };

@@ -77,8 +77,6 @@ export const cs: ComponentWords = {
     direct: "Nové verze jsou ke stažení na stránce vydání.",
     auto: "Aktualizovat automaticky",
     autoHint: "Jednou denně {app} hledá novou verzi a stáhne ji na pozadí. Spustí se při příštím otevření, takže rozdělaná práce nic nepozná.",
-    autoCheck: "Hledat aktualizace automaticky",
-    autoCheckHint: "Jednou denně se {app} zeptá, zda vyšla nová verze, a ukáže ji tady. Kontejner se sám nenahradí, aktualizuj ho tedy tak, jak jsi ho nastavil.",
     unreleased: "{version}, nevydaná verze",
   },
   componentsCard: {

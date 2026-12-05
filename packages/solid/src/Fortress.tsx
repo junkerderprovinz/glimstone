@@ -30,6 +30,7 @@ import {
 } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
+import { EmptyState } from "./EmptyState.tsx";
 import { FieldRow } from "./FieldRow.tsx";
 import { FortressAppCard } from "./FortressAppCard.tsx";
 import { FortressPermissions } from "./FortressPermissions.tsx";
@@ -144,16 +145,15 @@ export function Fortress(props: FortressProps) {
   };
   const remove = () => props.onRemove && flow.openRemove;
   // An app that shows the phrase in its pairing settings leaves the corner out.
-  const corner = () => !props.joined || props.onShowPhrase;
+  const corner = () => props.joined && props.onShowPhrase;
 
   return (
     <div data-glim="Fortress" class="glim-fortress">
       <div class="glim-fortress-grid">
         {own()}
         <Show when={!props.joined}>
-          <div class="glim-card glim-instance glim-instance--out" data-fortress="out">
-            <h3 class="glim-instance-title">{props.removedHere ? props.text.removedHereTitle : props.text.outTitle}</h3>
-            <p class="glim-instance-hint">{fill(props.removedHere ? props.text.removedHereHint : props.text.outHint, { app: props.app.name })}</p>
+          <Card data-fortress="out" title={props.text.fortress} hint={fill(props.removedHere ? props.text.removedHereHint : props.text.outHint, { app: props.app.name })}>
+            <EmptyState nested glyph={glyphFor(keys().join)} title={props.removedHere ? props.text.removedHereTitle : props.text.outTitle} />
             <Show when={props.found}>
               {(found) => (
                 <p class="glim-instance-found">
@@ -164,7 +164,10 @@ export function Fortress(props: FortressProps) {
                 </p>
               )}
             </Show>
-          </div>
+            <div class="glim-empty-foot">
+              <Button label={props.text.enterPhrase} labelKey={keys().join} onClick={flow.openJoin} data-fortress="open-join" />
+            </div>
+          </Card>
         </Show>
       </div>
 
@@ -225,20 +228,15 @@ export function Fortress(props: FortressProps) {
 
       <Show when={corner()}>
         <div class="glim-fortress-actions">
-          <Show
-            when={props.joined}
-            fallback={<Button label={props.text.enterPhrase} labelKey={keys().join} tone="accent" size="key" onClick={flow.openJoin} data-fortress="open-join" />}
-          >
-            <Button
-              label={props.text.showPhrase}
-              labelKey={keys().showPhrase}
-              tone="accent"
-              size="key"
-              busy={s().busy === "show"}
-              onClick={() => void flow.openPhrase()}
-              data-fortress="show"
-            />
-          </Show>
+          <Button
+            label={props.text.showPhrase}
+            labelKey={keys().showPhrase}
+            tone="accent"
+            size="key"
+            busy={s().busy === "show"}
+            onClick={() => void flow.openPhrase()}
+            data-fortress="show"
+          />
         </div>
       </Show>
 

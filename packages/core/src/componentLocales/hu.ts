@@ -75,8 +75,6 @@ export const hu: ComponentWords = {
     direct: "Az új verziók a kiadások oldaláról tölthetők le.",
     auto: "Automatikus frissítés",
     autoHint: "Naponta egyszer a(z) {app} új verziót keres, és a háttérben letölti. A következő megnyitáskor indul, így a futó munka semmit sem vesz észre.",
-    autoCheck: "Frissítések automatikus keresése",
-    autoCheckHint: "Naponta egyszer a(z) {app} megnézi, megjelent-e új verzió, és itt mutatja. Egy konténer nem cseréli le önmagát, ezért úgy frissítsd, ahogy beállítottad.",
     unreleased: "{version}, nem kiadott verzió",
   },
   componentsCard: {

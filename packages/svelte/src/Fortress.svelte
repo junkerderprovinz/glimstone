@@ -67,6 +67,8 @@
 <script lang="ts">
   import { createFortressFlow, fill, hueVars, joinRefusalText, listOf, othersLine, storedShowOthers, storeShowOthers } from "@glimstone/core";
   import Button from "./Button.svelte";
+  import Card from "./Card.svelte";
+  import EmptyState from "./EmptyState.svelte";
   import FortressAppCard from "./FortressAppCard.svelte";
   import FortressPermissions from "./FortressPermissions.svelte";
   import FortressWindow from "./FortressWindow.svelte";
@@ -141,16 +143,18 @@
   <div class="glim-fortress-grid">
     {@render children?.(flow.openRemove)}
     {#if !joined}
-      <div class="glim-card glim-instance glim-instance--out" data-fortress="out">
-        <h3 class="glim-instance-title">{removedHere ? text.removedHereTitle : text.outTitle}</h3>
-        <p class="glim-instance-hint">{fill(removedHere ? text.removedHereHint : text.outHint, { app: app.name })}</p>
+      <Card data-fortress="out" title={text.fortress} hint={fill(removedHere ? text.removedHereHint : text.outHint, { app: app.name })}>
+        <EmptyState nested glyph={glyphFor(keys.join)} title={removedHere ? text.removedHereTitle : text.outTitle} />
         {#if found}
           <p class="glim-instance-found">
             {#if found.logo}<img src={found.logo} alt="" />{/if}
             <span>{fill(text.found, { app: found.app, device: found.device })}</span>
           </p>
         {/if}
-      </div>
+        <div class="glim-empty-foot">
+          <Button label={text.enterPhrase} labelKey={keys.join} onClick={flow.openJoin} data-fortress="open-join" />
+        </div>
+      </Card>
     {/if}
   </div>
 
@@ -198,21 +202,17 @@
   {/if}
 
   <!-- An app that shows the phrase in its pairing settings leaves the corner out. -->
-  {#if !joined || onShowPhrase}
+  {#if joined && onShowPhrase}
     <div class="glim-fortress-actions">
-      {#if !joined}
-        <Button label={text.enterPhrase} labelKey={keys.join} tone="accent" size="key" onClick={flow.openJoin} data-fortress="open-join" />
-      {:else}
-        <Button
-          label={text.showPhrase}
-          labelKey={keys.showPhrase}
-          tone="accent"
-          size="key"
-          busy={s.busy === "show"}
-          onClick={() => void flow.openPhrase()}
-          data-fortress="show"
-        />
-      {/if}
+      <Button
+        label={text.showPhrase}
+        labelKey={keys.showPhrase}
+        tone="accent"
+        size="key"
+        busy={s.busy === "show"}
+        onClick={() => void flow.openPhrase()}
+        data-fortress="show"
+      />
     </div>
   {/if}
 

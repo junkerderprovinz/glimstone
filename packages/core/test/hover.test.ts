@@ -92,6 +92,6 @@ test('a selector segment that is not chosen lights its glyph in the accent', () 
 
 test('an empty state inside a card keeps one low height', () => {
   const nested = css.match(/\.glim-empty:not\(\.glim-card\) \{([^}]*)\}/)?.[1] ?? '';
-  assert.match(nested, /min-height:\s*5rem/);
+  assert.match(nested, /min-height:\s*3\.625rem/);
   assert.doesNotMatch(nested, /(?<![\w-])height:/);
 });

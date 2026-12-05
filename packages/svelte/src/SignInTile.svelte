@@ -199,7 +199,7 @@
                 </FieldRow>
               </FieldRowGroup>
             {/if}
-            <div class="glim-signin-tile-foot">
+            <div class="glim-signin-tile-foot glim-empty-foot">
               {#if s.editing}
                 <Button label={text.cancel} labelKey="common.cancel" glyph={IconCancel} onClick={flow.cancelPassword} />
                 <Button
@@ -244,7 +244,7 @@
             {:else}
               <EmptyState nested glyph={glyph(keys.setUp)} title={t.none} />
             {/if}
-            <div class="glim-signin-tile-foot">
+            <div class="glim-signin-tile-foot glim-empty-foot">
               {#if on}
                 <Button label={t.newCodes} labelKey={keys.newCodes} busy={s.busy === "two-factor-codes"} data-signin-tile="two-factor-codes" onClick={() => void flow.newCodes()} />
                 <Button label={t.turnOff} labelKey={keys.turnOff} data-signin-tile="ask-two-factor-off" onClick={flow.askTwoFactorOff} />
@@ -285,7 +285,7 @@
               <EmptyState nested glyph={glyph(keys.passkey)} title={t.none} />
             {/if}
             {#if here}
-              <div class="glim-signin-tile-foot">
+              <div class="glim-signin-tile-foot glim-empty-foot">
                 <Button label={t.add} labelKey={keys.add} data-signin-tile="passkey-ask-add" onClick={() => flow.askAddPasskey()} />
               </div>
             {/if}
@@ -314,7 +314,7 @@
               {/each}
             </div>
             {#if s.sessions.some((x) => !x.current)}
-              <div class="glim-signin-tile-foot">
+              <div class="glim-signin-tile-foot glim-empty-foot">
                 <Button
                   label={t.endOthers}
                   labelKey={keys.endOthers}
@@ -353,7 +353,7 @@
             {:else}
               <EmptyState nested glyph={glyph(keys.token)} title={t.none} />
             {/if}
-            <div class="glim-signin-tile-foot">
+            <div class="glim-signin-tile-foot glim-empty-foot">
               <Button label={t.create} labelKey={keys.createToken} data-signin-tile="token-ask" onClick={flow.askToken} />
             </div>
           </div>
@@ -402,7 +402,7 @@
             {:else}
               <EmptyState nested glyph={glyph(keys.service)} title={t.none} />
             {/if}
-            <div class="glim-signin-tile-foot">
+            <div class="glim-signin-tile-foot glim-empty-foot">
               <Button label={t.add} labelKey={keys.addService} data-signin-tile="service-pick" onClick={flow.pickService} />
             </div>
           </div>

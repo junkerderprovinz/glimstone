@@ -70,8 +70,6 @@ export const da: ComponentWords = {
     direct: "Nye versioner kan hentes på udgivelsessiden.",
     auto: "Opdater automatisk",
     autoHint: "En gang om dagen leder {app} efter en ny version og henter den i baggrunden. Den starter, næste gang du åbner den, så igangværende arbejde mærker intet.",
-    autoCheck: "Søg automatisk efter opdateringer",
-    autoCheckHint: "En gang om dagen spørger {app}, om der er en ny version, og viser den her. En container udskifter ikke sig selv, så opdater den, som du satte den op.",
     unreleased: "{version}, ikke en udgivet version",
   },
   componentsCard: {

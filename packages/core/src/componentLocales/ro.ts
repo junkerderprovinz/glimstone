@@ -86,8 +86,6 @@ export const ro: ComponentWords = {
     direct: "Versiunile noi se descarcă de pe pagina de lansări.",
     auto: "Actualizează automat",
     autoHint: "O dată pe zi {app} caută o versiune nouă și o descarcă în fundal. Pornește data viitoare când îl deschizi, așa că lucrul în curs nu simte nimic.",
-    autoCheck: "Caută actualizări automat",
-    autoCheckHint: "O dată pe zi {app} întreabă dacă a apărut o versiune nouă și o arată aici. Un container nu se înlocuiește singur, așa că actualizează-l cum l-ai configurat.",
     unreleased: "{version}, nu este o versiune publicată",
   },
   componentsCard: {

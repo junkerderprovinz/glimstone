@@ -30,6 +30,8 @@ export interface InfoVersionCardProps {
   onWhatsNew: () => void;
   /** How many marked changes are still unseen. */
   unseen?: number;
+  /** Why the app cannot replace itself, such as in a container. When set, the switch stands refused with it. */
+  autoRefused?: string;
   openUrl?: OpenUrl;
   hueIndex?: number;
 }

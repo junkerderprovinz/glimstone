@@ -68,12 +68,21 @@ const run = (group: DemoGroup): ListRowAction => ({
   glyph: glyph("IconPlay"),
   onClick: () => (said.value = `Run ${group.name}`),
 });
+function move(id: string, by: number) {
+  const at = groups.value.findIndex((g) => g.id === id);
+  if (!groups.value[at + by]) return;
+  const next = [...groups.value];
+  [next[at], next[at + by]] = [next[at + by]!, next[at]!];
+  groups.value = next;
+}
 const menu = (id: string, name: string): ListRowMenu => ({
   label: "More",
   items: [
     { label: "Colour", glyph: glyph("IconTabLook"), onSelect: () => (colouring.value = id) },
     { label: "Rename", glyph: glyph("IconPencil"), onSelect: () => (said.value = `Rename ${name}`) },
     { label: "Delete group", glyph: glyph("IconTrash"), onSelect: () => (said.value = `Delete ${name}`) },
+    { label: "Move up", glyph: glyph("IconMoveUp"), onSelect: () => move(id, -1) },
+    { label: "Move down", glyph: glyph("IconMoveDown"), onSelect: () => move(id, 1) },
   ],
 });
 const CLOSE: WindowAction[] = [{ label: "Close", labelKey: "common.close", glyph: glyph("IconClose"), primary: true, wayOut: true }];
@@ -88,7 +97,13 @@ const hue = computed({
     <ul ref="list" class="glim-list-groups">
       <template v-for="row in shown" :key="row.key">
         <li v-if="row.kind === 'item'" :class="{ 'glim-list-group-item': row.grouped }">
-          <Card :title="row.id">
+          <Card v-if="row.grouped">
+            <span style="display: grid; gap: 4px">
+              <strong>{{ row.id }}</strong>
+              <span style="color: var(--stone-text-sub); font-size: var(--text-subline)">/mnt/user/{{ row.id }}</span>
+            </span>
+          </Card>
+          <Card v-else :title="row.id">
             <span style="color: var(--stone-text-sub); font-size: var(--text-subline)">/mnt/user/{{ row.id }}</span>
           </Card>
         </li>

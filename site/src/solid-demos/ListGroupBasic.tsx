@@ -53,12 +53,22 @@ export default function ListGroupBasic() {
     );
   });
 
+  const move = (id: string, by: number) =>
+    setGroups((was) => {
+      const at = was.findIndex((g) => g.id === id);
+      if (!was[at + by]) return was;
+      const next = [...was];
+      [next[at], next[at + by]] = [next[at + by]!, next[at]!];
+      return next;
+    });
   const menu = (id: string, name: string): ListRowMenu => ({
     label: "More",
     items: [
       { label: "Colour", glyph: <Glyph name="IconTabLook" />, onSelect: () => setColouring(id) },
       { label: "Rename", glyph: <Glyph name="IconPencil" />, onSelect: () => setSaid(`Rename ${name}`) },
       { label: "Delete group", glyph: <Glyph name="IconTrash" />, onSelect: () => setSaid(`Delete ${name}`) },
+      { label: "Move up", glyph: <Glyph name="IconMoveUp" />, onSelect: () => move(id, -1) },
+      { label: "Move down", glyph: <Glyph name="IconMoveDown" />, onSelect: () => move(id, 1) },
     ],
   });
 
@@ -71,9 +81,21 @@ export default function ListGroupBasic() {
               const grouped = () => rows().some((r) => r.kind === "item" && r.id === entry && r.group !== "");
               return (
                 <li classList={{ "glim-list-group-item": grouped() }}>
-                  <Card title={entry}>
-                    <span style={{ color: "var(--stone-text-sub)", "font-size": "var(--text-subline)" }}>/mnt/user/{entry}</span>
-                  </Card>
+                  <Show
+                    when={grouped()}
+                    fallback={
+                      <Card title={entry}>
+                        <span style={{ color: "var(--stone-text-sub)", "font-size": "var(--text-subline)" }}>/mnt/user/{entry}</span>
+                      </Card>
+                    }
+                  >
+                    <Card>
+                      <span style={{ display: "grid", gap: "4px" }}>
+                        <strong>{entry}</strong>
+                        <span style={{ color: "var(--stone-text-sub)", "font-size": "var(--text-subline)" }}>/mnt/user/{entry}</span>
+                      </span>
+                    </Card>
+                  </Show>
                 </li>
               );
             }

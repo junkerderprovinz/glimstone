@@ -29,6 +29,7 @@ import {
 } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
+import { EmptyState } from "./EmptyState.tsx";
 import { FieldRow } from "./FieldRow.tsx";
 import { FortressAppCard } from "./FortressAppCard.tsx";
 import { FortressPermissions } from "./FortressPermissions.tsx";
@@ -129,9 +130,8 @@ export function Fortress(props: FortressProps) {
   };
   const line = othersLine(text, lang, apps);
   // An app that shows the phrase in its pairing settings leaves the corner out.
-  const corner = !joined ? (
-    <Button label={text.enterPhrase} labelKey={keys.join} tone="accent" size="key" onClick={flow.openJoin} data-fortress="open-join" />
-  ) : (
+  const corner =
+    joined &&
     props.onShowPhrase && (
       <Button
         label={text.showPhrase}
@@ -142,24 +142,25 @@ export function Fortress(props: FortressProps) {
         onClick={() => void flow.openPhrase()}
         data-fortress="show"
       />
-    )
-  );
+    );
 
   return (
     <div data-glim="Fortress" className="glim-fortress">
       <div className="glim-fortress-grid">
         {typeof children === "function" ? children(flow.openRemove) : children}
         {!joined && (
-          <div className="glim-card glim-instance glim-instance--out" data-fortress="out">
-            <h3 className="glim-instance-title">{props.removedHere ? text.removedHereTitle : text.outTitle}</h3>
-            <p className="glim-instance-hint">{fill(props.removedHere ? text.removedHereHint : text.outHint, { app: app.name })}</p>
+          <Card data-fortress="out" title={text.fortress} hint={fill(props.removedHere ? text.removedHereHint : text.outHint, { app: app.name })}>
+            <EmptyState nested glyph={glyphFor(keys.join)} title={props.removedHere ? text.removedHereTitle : text.outTitle} />
             {found && (
               <p className="glim-instance-found">
                 {found.logo && <img src={found.logo} alt="" />}
                 <span>{fill(text.found, { app: found.app, device: found.device })}</span>
               </p>
             )}
-          </div>
+            <div className="glim-empty-foot">
+              <Button label={text.enterPhrase} labelKey={keys.join} onClick={flow.openJoin} data-fortress="open-join" />
+            </div>
+          </Card>
         )}
       </div>
 

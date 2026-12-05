@@ -81,8 +81,6 @@ export const lv: ComponentWords = {
     direct: "Jaunās versijas var lejupielādēt laidienu lapā.",
     auto: "Atjaunināt automātiski",
     autoHint: "Reizi dienā {app} meklē jaunu versiju un lejupielādē to fonā. Tā sāk darboties nākamajā atvēršanas reizē, tāpēc notiekošais darbs neko nemana.",
-    autoCheck: "Meklēt atjauninājumus automātiski",
-    autoCheckHint: "Reizi dienā {app} jautā, vai iznākusi jauna versija, un parāda to šeit. Konteiners pats sevi neaizstāj, tāpēc atjaunini to tā, kā to iestatīji.",
     unreleased: "{version}, nepublicēta versija",
   },
   componentsCard: {

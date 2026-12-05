@@ -80,8 +80,6 @@ export const id: ComponentWords = {
     direct: "Versi baru tersedia untuk diunduh di halaman rilis.",
     auto: "Perbarui otomatis",
     autoHint: "Sekali sehari {app} mencari versi baru dan mengunduhnya di latar belakang. Versi itu mulai saat kamu membukanya lagi, jadi pekerjaan yang berjalan tidak terganggu.",
-    autoCheck: "Cari pembaruan otomatis",
-    autoCheckHint: "Sekali sehari {app} menanyakan apakah ada versi baru dan menampilkannya di sini. Kontainer tidak mengganti dirinya sendiri, jadi perbarui dengan cara kamu menyiapkannya.",
     unreleased: "{version}, bukan versi yang dirilis",
   },
   componentsCard: {

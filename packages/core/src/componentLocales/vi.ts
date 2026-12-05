@@ -75,8 +75,6 @@ export const vi: ComponentWords = {
     direct: "Phiên bản mới có trên trang phát hành để tải xuống.",
     auto: "Tự động cập nhật",
     autoHint: "Mỗi ngày một lần {app} tìm phiên bản mới và tải xuống ở chế độ nền. Phiên bản mới chạy ở lần mở tiếp theo, nên công việc đang chạy không bị ảnh hưởng.",
-    autoCheck: "Tự động tìm bản cập nhật",
-    autoCheckHint: "Mỗi ngày một lần {app} hỏi xem có phiên bản mới chưa và hiển thị ở đây. Container không tự thay thế chính nó, vì vậy hãy cập nhật theo cách bạn đã thiết lập.",
     unreleased: "{version}, không phải bản phát hành",
   },
   componentsCard: {

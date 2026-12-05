@@ -70,8 +70,6 @@ export const et: ComponentWords = {
     direct: "Uued versioonid saab alla laadida väljalasete lehelt.",
     auto: "Uuenda automaatselt",
     autoHint: "Kord päevas otsib {app} uut versiooni ja laadib selle taustal alla. See käivitub järgmisel avamisel, nii et pooleli töö ei märka midagi.",
-    autoCheck: "Otsi uuendusi automaatselt",
-    autoCheckHint: "Kord päevas küsib {app}, kas uus versioon on väljas, ja näitab seda siin. Konteiner ei asenda end ise, seega uuenda seda nii, nagu selle seadistasid.",
     unreleased: "{version}, avaldamata versioon",
   },
   componentsCard: {

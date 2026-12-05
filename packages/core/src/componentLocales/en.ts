@@ -70,8 +70,6 @@ export const en: ComponentWords = {
     direct: "New versions come as a download on the release page.",
     auto: "Update automatically",
     autoHint: "Once a day {app} looks for a new version and downloads it in the background. It starts the next time you open it, so running work notices nothing.",
-    autoCheck: "Check for updates automatically",
-    autoCheckHint: "Once a day {app} asks whether a new version is out and shows it here. A container does not replace itself, so update it the way you set it up.",
     unreleased: "{version}, not a released build",
   },
   componentsCard: {

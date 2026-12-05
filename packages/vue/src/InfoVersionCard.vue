@@ -15,7 +15,7 @@ const autoUpdate = defineModel<boolean | undefined>("autoUpdate", { default: und
 
 const face = computed(() => updateLine(props.state, props.text));
 const action = computed(() => updateAction(props.route, props.state, props.text));
-const toggle = computed(() => autoSwitch(props.route, props.text));
+const toggle = computed(() => autoSwitch(props.route, props.text, props.autoRefused));
 const number = computed(() => numberLink({ name: props.name, version: props.version, repoUrl: props.repoUrl }));
 const check = computed(() => checkButton(props.route, props.state));
 
@@ -39,8 +39,9 @@ function open(e: MouseEvent, href: string) {
       }}</a>
       <span v-else class="glim-num glim-version-number">{{ number.released ? number.shown : text.unreleased(number.shown) }}</span>
     </div>
-    <FieldRow v-if="toggle && autoUpdate !== undefined" :label="toggle.label" :hint="withApp(toggle.hint, name)">
-      <Toggle v-model="autoUpdate" :label="toggle.label" hide-label />
+    <FieldRow v-if="toggle && (toggle.refused || autoUpdate !== undefined)" :label="toggle.label" :hint="withApp(toggle.hint, name)">
+      <Toggle v-if="toggle.refused" :model-value="false" :label="toggle.label" hide-label :refused="toggle.refused" />
+      <Toggle v-else :model-value="autoUpdate ?? false" :label="toggle.label" hide-label @update:model-value="autoUpdate = $event" />
     </FieldRow>
     <div
       v-if="state.kind === 'downloading'"

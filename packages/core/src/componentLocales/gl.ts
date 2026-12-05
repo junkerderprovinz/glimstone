@@ -80,8 +80,6 @@ export const gl: ComponentWords = {
     direct: "As versións novas descárganse da páxina de versións.",
     auto: "Actualizar automaticamente",
     autoHint: "Unha vez ao día {app} busca unha versión nova e descárgaa en segundo plano. Arrinca a próxima vez que o abras, así o traballo en curso non nota nada.",
-    autoCheck: "Buscar actualizacións automaticamente",
-    autoCheckHint: "Unha vez ao día {app} pregunta se hai unha versión nova e amósaa aquí. Un contedor non se substitúe só, así que actualízao como o configuraches.",
     unreleased: "{version}, non é unha versión publicada",
   },
   componentsCard: {

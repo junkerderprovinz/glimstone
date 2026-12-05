@@ -387,10 +387,12 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   ListGroupHead: {
     rows: [
-      { id: "group-state", when: "Its items stand in different states", then: "The line beside the fold counts the fine ones, says Running while one runs, says Not all fine in the failure's colour while one failed, and asks for a drag while the group is empty." },
+      { id: "group-state", when: "Its items stand in different states", then: "The line beside the fold counts the fine ones, says Running while one runs, and says Not all fine in the failure's colour while one failed." },
       { id: "group-fold", when: "The fold button is pressed", then: "onFold hears the other state, the button says what the next press does, the arrow turns and the group's items hide or show again." },
       { id: "group-card", when: "It heads a grouped list", then: "The heading and its items make one card with the name in the notch, and each item inside it is a card of its own." },
-      { id: "group-end", when: "It shows", then: "Its action and its More button stand at the end of its line, in view." },
+      { id: "group-nested", when: "An item stands in a group", then: "Its card lies on the group's card one step lower, with its name in bold inside it rather than in a notch." },
+      { id: "group-empty", when: "A group has no items", then: "Open, its card says so under the heading's line and asks for a drag. Folded, it says nothing." },
+      { id: "group-end", when: "It shows", then: "Its More button and then its action stand at the end of its line, in view." },
       { id: "group-loose", when: "The list has items in no group", then: "They stand first, each a card of its own outside any group's card." },
       { id: "group-own", when: "The group has a colour", then: "Its name in the notch wears it with the rainbow look off, and a group without one stays plain." },
       { id: "group-hold", when: "An item of the list is pressed with the mouse and moved at once", then: "Nothing lifts, so a short press stays a click. Held still for a moment, it lifts." },

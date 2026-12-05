@@ -2548,7 +2548,9 @@ test.describe("EmptyState", () => {
     const open_ = stage(page, "SignInTileOpen");
     const heights = await open_.locator("[data-signin-card] .glim-empty").evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().height)));
     expect(heights.length).toBeGreaterThan(2);
-    expect(new Set(heights)).toEqual(new Set([80]));
+    expect(new Set(heights)).toEqual(new Set([120]));
+    const cards = await open_.locator("[data-signin-card]:has(.glim-empty)").evaluateAll((all) => all.map((c) => Math.round(c.getBoundingClientRect().height)));
+    expect(new Set(cards)).toEqual(new Set([160]));
   });
 
   test("[empty-quiet] the glyph stands bare, and the glyph and the title take the hint's muted ink", async ({ page }) => {
@@ -4066,16 +4068,22 @@ test.describe("ListGroupHead", () => {
   const list = (page: Page) => demo(page).getByRole("list");
   const head = (page: Page, name: string) => demo(page).locator(".glim-list-group-head").filter({ hasText: name });
   const order = (page: Page) =>
-    list(page).evaluate((l) => [...l.children].map((c) => (c.classList.contains("glim-list-group-head") ? `#${c.querySelector(".glim-list-group-name")!.textContent}` : c.querySelector("[data-glim-title]")!.getAttribute("data-glim-title")!)));
+    list(page).evaluate((l) => [...l.children].map((c) => (c.classList.contains("glim-list-group-head") ? `#${c.querySelector(".glim-list-group-name")!.textContent}` : (c.querySelector("[data-glim-title]")?.getAttribute("data-glim-title") ?? c.querySelector("strong")!.textContent!))));
   const said = (page: Page) => demo(page).locator('[data-hook="said"]');
   const middle = async (el: Locator) => {
     const box = (await el.boundingBox())!;
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   };
+  // The list is taller than the window, so it starts near the top, where the
+  // first item and the headings it is carried to are all in view.
+  async function toTop(page: Page) {
+    await list(page).evaluate((l) => window.scrollBy({ top: l.getBoundingClientRect().top - 80, behavior: "instant" }));
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  }
   // A mouse arms this list by holding still, as a finger does.
   async function lift(page: Page, name: string) {
     const item = list(page).getByRole("listitem").filter({ hasText: name }).first();
-    await centre(list(page));
+    await toTop(page);
     const at = await middle(item);
     await page.mouse.move(at.x, at.y);
     await page.mouse.down();
@@ -4094,7 +4102,7 @@ test.describe("ListGroupHead", () => {
     await expect(state("Backups")).toHaveAttribute("data-state", "failed");
     await expect(state("Media")).toHaveText("Running, 1 of 2 fine");
     await expect(state("Archive")).toHaveText("1 of 1 fine");
-    await expect(state("Inbox")).toHaveText("Nothing here yet. Drag something below this heading.");
+    await expect(state("Inbox")).toHaveCount(0);
     const ink = await state("Backups").evaluate((el) => {
       const probe = document.createElement("span");
       probe.style.color = "var(--status-fail-text)";
@@ -4122,10 +4130,11 @@ test.describe("ListGroupHead", () => {
     expect(await order(page)).toContain("films");
   });
 
-  test("[group-end] its action and More button stand at its end", async ({ page }) => {
+  test("[group-end] More and then its action stand at its end", async ({ page }) => {
     await open(page, "/components/list-group");
-    await expect(head(page, "Backups").getByRole("button", { name: "Run group" })).toBeVisible();
-    await expect(head(page, "Backups").getByRole("button", { name: "More" })).toBeVisible();
+    const run = await head(page, "Backups").getByRole("button", { name: "Run group" }).boundingBox();
+    const more = await head(page, "Backups").getByRole("button", { name: "More" }).boundingBox();
+    expect(more!.x + more!.width).toBeLessThanOrEqual(run!.x);
     await head(page, "Backups").getByRole("button", { name: "Run group" }).click();
     await expect(said(page)).toHaveText("Run Backups");
   });
@@ -4145,6 +4154,32 @@ test.describe("ListGroupHead", () => {
     expect(Math.abs(name.y + name.height / 2 - top.y)).toBeLessThan(2);
     expect(card.x).toBeGreaterThan(row.x);
     expect(card.x + card.width).toBeLessThan(row.x + row.width);
+  });
+
+  test("[group-nested] an item inside a group's card lies on it one step lower, its name in bold rather than in a notch", async ({ page }) => {
+    await open(page, "/components/list-group");
+    const card = list(page).getByRole("listitem").filter({ hasText: "photos" }).locator('[data-glim="Card"]');
+    await expect(card).not.toHaveAttribute("data-glim-title");
+    await expect(card.locator(".glim-badge")).toHaveCount(0);
+    await expect(card.locator("strong")).toHaveText("photos");
+    const ground = await card.evaluate((el) => {
+      const probe = document.createElement("span");
+      probe.style.backgroundColor = "var(--stone-surface2)";
+      document.body.append(probe);
+      const want = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return { want, got: getComputedStyle(el).backgroundColor };
+    });
+    expect(ground.got).toBe(ground.want);
+  });
+
+  test("[group-empty] an open group without items says so inside its card, a folded one says nothing", async ({ page }) => {
+    await open(page, "/components/list-group");
+    const empty = head(page, "Inbox").locator('[data-glim="EmptyState"]');
+    await expect(empty).toHaveText(/Nothing here yet/);
+    expect((await empty.boundingBox())!.y).toBeGreaterThan((await head(page, "Inbox").getByRole("button", { name: "Fold Inbox" }).boundingBox())!.y);
+    await head(page, "Inbox").getByRole("button", { name: "Fold Inbox" }).click();
+    await expect(empty).toHaveCount(0);
   });
 
   test("[group-loose] items in no group stand first, each a card outside any group's card", async ({ page }) => {
@@ -4170,7 +4205,7 @@ test.describe("ListGroupHead", () => {
     await open(page, "/components/list-group");
     const before = await order(page);
     const item = list(page).getByRole("listitem").filter({ hasText: "notes" });
-    await centre(list(page));
+    await toTop(page);
     const at = await middle(item);
     await page.mouse.move(at.x, at.y);
     await page.mouse.down();
@@ -5939,9 +5974,26 @@ test.describe("SignInTile", () => {
     const card = cardOf(page, "twoFactor");
     await expect(card.locator(".glim-empty-title")).toHaveText("Not set up yet");
     await expect(card.locator(".glim-empty-hint")).toHaveCount(0);
-    expect(Math.round((await card.locator(".glim-empty").boundingBox())!.height)).toBe(80);
     await expect(card.locator('[data-glim="FieldRow"]')).toHaveCount(0);
     await expect(card.getByRole("button", { name: "Set up" })).toBeVisible();
+  });
+
+  test("[signin-tile-empty-centre] an empty card's glyph and title stand in its middle, its button in the corner under them, and stack on a phone", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const card = cardOf(page, "twoFactor");
+    const box = async (l: Locator) => (await l.boundingBox())!;
+    const [whole, say, button] = [await box(card), await box(card.locator(".glim-empty")), await box(card.getByRole("button", { name: "Set up" }))];
+    const title = await box(card.locator(".glim-empty-title"));
+    const glyph = await box(card.locator(".glim-empty-glyph"));
+    expect(Math.abs((glyph.y + title.y + title.height) / 2 - (whole.y + whole.height / 2))).toBeLessThan(3);
+    expect(whole.y + whole.height - (button.y + button.height)).toBeLessThan(26);
+    expect(whole.x + whole.width - (button.x + button.width)).toBeLessThan(26);
+    expect(Math.round(whole.height)).toBe(160);
+    await page.setViewportSize({ width: 390, height: 700 });
+    const [narrowSay, narrowButton] = [await box(card.locator(".glim-empty")), await box(card.getByRole("button", { name: "Set up" }))];
+    expect(Math.round(narrowSay.height)).toBe(58);
+    expect(narrowButton.y).toBeGreaterThanOrEqual(narrowSay.y + narrowSay.height);
+    expect(say.height).toBeGreaterThan(narrowSay.height);
   });
 
   test("[signin-tile-passkey-row] a passkey row says when it was added, and under it when it was last used and where it works", async ({ page }) => {
@@ -6269,12 +6321,12 @@ test.describe("Fortress", () => {
     await expect(dialog(page).locator('[data-fortress="where"]')).toBeVisible();
   });
 
-  test("[fortress-actions] the corner holds the phrase's actions inside, and Enter phrase outside", async ({ page }) => {
+  test("[fortress-actions] the corner holds the phrase's actions inside, and outside the empty card holds Enter phrase", async ({ page }) => {
     await open(page, "/components/fortress");
     const corner = inside(page).locator(".glim-fortress-actions .glim-btn");
     await expect(corner).toHaveText(["Show phrase"]);
     await expect(corner.last()).toHaveClass(/glim-btn--accent/);
-    await expect(outside(page).locator(".glim-fortress-actions .glim-btn")).toHaveText(["Enter phrase"]);
+    await expect(outside(page).locator(".glim-fortress-actions")).toHaveCount(0);
     await showOthers(page);
     await expect(inside(page).getByRole("button", { name: /Change|Leave/ })).toHaveCount(0);
   });
@@ -6539,12 +6591,27 @@ test.describe("Fortress", () => {
     await expect(note).toHaveCount(0);
   });
 
-  test("[fortress-removed-here] an app another member removed says so in its empty place", async ({ page }) => {
+  test("[fortress-out] outside a fortress its card reads like an empty card, the why in its (i) and Enter phrase at its foot", async ({ page }) => {
+    await open(page, "/components/fortress");
+    const out = outside(page).locator('[data-fortress="out"]');
+    await expect(out).toHaveAttribute("data-glim", "Card");
+    await expect(out.locator('[data-glim="EmptyState"] .glim-empty-title')).toHaveText("Not in a fortress yet");
+    await expect(out.locator('[data-glim="EmptyState"] .glim-empty-glyph svg')).toHaveCount(1);
+    await expect(out.locator('[data-glim="InfoBubble"]')).toHaveCount(1);
+    await expect(out.locator("h3")).toHaveCount(0);
+    const join = out.getByRole("button", { name: "Enter phrase" });
+    await expect(join).not.toHaveClass(/glim-btn--accent|glim-btn--key/);
+    const [card, button] = [(await out.boundingBox())!, (await join.boundingBox())!];
+    expect(card.x + card.width - (button.x + button.width)).toBeLessThan(40);
+    expect(card.y + card.height - (button.y + button.height)).toBeLessThan(40);
+  });
+
+  test("[fortress-removed-here] an app another member removed says so in its empty card", async ({ page }) => {
     await open(page, "/components/fortress");
     const out = stage(page, "FortressRemovedHere").locator('[data-fortress="out"]');
-    await expect(out).toContainText("Removed from the fortress");
-    await expect(out).toContainText("Another app in the fortress removed Alpha. Once the phrase has changed, the new one gets you back in.");
-    await expect(stage(page, "FortressRemovedHere").locator(".glim-fortress-actions .glim-btn")).toHaveText(["Enter phrase"]);
+    await expect(out.locator(".glim-empty-title")).toHaveText("Removed from the fortress");
+    await expect(out.locator('[data-glim="InfoBubble"]')).toHaveAttribute("aria-label", "Another app in the fortress removed Alpha. Once the phrase has changed, the new one gets you back in.");
+    await expect(out.getByRole("button", { name: "Enter phrase" })).toBeVisible();
   });
 
   test("[fortress-leave] leaving says what ends and waits for Leave", async ({ page }) => {
@@ -6590,7 +6657,7 @@ test.describe("Fortress", () => {
     await open(page, "/components/fortress", { rainbow: "on" });
     await showOthers(page);
     const hues = await inside(page)
-      .locator(".glim-instance:not(.glim-instance--out), .glim-fortress-switch, .glim-panel")
+      .locator(".glim-instance, .glim-fortress-switch, .glim-panel")
       .evaluateAll((all) => all.map((e) => getComputedStyle(e).getPropertyValue("--item-hue").trim()));
     expect(hues).toHaveLength(8);
     expect(new Set(hues).size).toBeGreaterThan(5);
@@ -6672,6 +6739,19 @@ test.describe("The fortress without a framework", () => {
     await win.getByRole("button", { name: "Join" }).click();
     await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
   }
+
+  test("[fortress-vanilla-out] outside a fortress the card reads like an empty card, the why in its (i) and Enter phrase at its foot", async ({ page }) => {
+    await open(page, "/components/fortress");
+    const out = card(page).locator('[data-fortress="card"]');
+    await expect(out.locator('[data-fortress="out"]')).toHaveText("Not in a fortress yet");
+    await expect(out.locator('[data-fortress="out"] svg')).toHaveCount(1);
+    await expect(out.locator(".glim-fc-h .glim-fc-info")).toHaveAttribute("aria-label", /^Join a fortress and your other instances/);
+    const join = out.getByRole("button", { name: "Enter phrase" });
+    await expect(join).not.toHaveClass(/glim-fc-key/);
+    const [box, button] = [(await out.boundingBox())!, (await join.boundingBox())!];
+    expect(box.x + box.width - (button.x + button.width)).toBeLessThan(40);
+    expect(box.y + box.height - (button.y + button.height)).toBeLessThan(40);
+  });
 
   test("[fortress-vanilla-join] a pasted phrase fills the fields and a wrong one is refused", async ({ page }) => {
     await open(page, "/components/fortress");

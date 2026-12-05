@@ -70,8 +70,6 @@ export const ko: ComponentWords = {
     direct: "새 버전은 릴리스 페이지에서 다운로드할 수 있습니다.",
     auto: "자동으로 업데이트",
     autoHint: "{app}은(는) 하루에 한 번 새 버전을 찾아 백그라운드에서 다운로드합니다. 다음에 열 때 시작되므로 진행 중인 작업에는 영향이 없습니다.",
-    autoCheck: "자동으로 업데이트 확인",
-    autoCheckHint: "{app}은(는) 하루에 한 번 새 버전이 나왔는지 확인하고 여기에 보여 줍니다. 컨테이너는 스스로 교체되지 않으니 설정한 방식대로 업데이트하세요.",
     unreleased: "{version}, 공개되지 않은 빌드",
   },
   componentsCard: {

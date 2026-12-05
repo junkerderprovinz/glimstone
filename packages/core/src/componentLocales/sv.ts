@@ -70,8 +70,6 @@ export const sv: ComponentWords = {
     direct: "Nya versioner hämtas från utgivningssidan.",
     auto: "Uppdatera automatiskt",
     autoHint: "En gång om dagen letar {app} efter en ny version och hämtar den i bakgrunden. Den startar nästa gång du öppnar den, så pågående arbete märker ingenting.",
-    autoCheck: "Sök efter uppdateringar automatiskt",
-    autoCheckHint: "En gång om dagen frågar {app} om en ny version har kommit och visar den här. En container ersätter inte sig själv, så uppdatera den som du satte upp den.",
     unreleased: "{version}, inte en utgiven version",
   },
   componentsCard: {

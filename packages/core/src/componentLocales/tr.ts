@@ -70,8 +70,6 @@ export const tr: ComponentWords = {
     direct: "Yeni sürümler sürüm sayfasından indirilir.",
     auto: "Otomatik güncelle",
     autoHint: "{app} günde bir kez yeni sürüm arar ve arka planda indirir. Bir sonraki açılışta başlar, böylece süren iş hiçbir şey fark etmez.",
-    autoCheck: "Güncellemeleri otomatik ara",
-    autoCheckHint: "{app} günde bir kez yeni sürüm çıkıp çıkmadığını sorar ve burada gösterir. Konteyner kendini değiştirmez, bu yüzden onu kurduğun şekilde güncelle.",
     unreleased: "{version}, yayımlanmamış sürüm",
   },
   componentsCard: {

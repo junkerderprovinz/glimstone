@@ -8,6 +8,8 @@
   const pencil = glyph("IconPencil");
   const trash = glyph("IconTrash");
   const look = glyph("IconTabLook");
+  const up = glyph("IconMoveUp");
+  const down = glyph("IconMoveDown");
   const CLOSE: WindowAction[] = [{ label: "Close", labelKey: "common.close", glyph: glyph("IconClose"), primary: true, wayOut: true }];
   let items = $state<DemoItem[]>(LIST_ITEMS);
   let groups = $state<DemoGroup[]>(LIST_GROUPS);
@@ -56,8 +58,17 @@
       { label: "Colour", glyph: look, onSelect: () => (colouring = id) },
       { label: "Rename", glyph: pencil, onSelect: () => (said = `Rename ${name}`) },
       { label: "Delete group", glyph: trash, onSelect: () => (said = `Delete ${name}`) },
+      { label: "Move up", glyph: up, onSelect: () => move(id, -1) },
+      { label: "Move down", glyph: down, onSelect: () => move(id, 1) },
     ],
   });
+  function move(id: string, by: number) {
+    const at = groups.findIndex((g) => g.id === id);
+    if (!groups[at + by]) return;
+    const next = [...groups];
+    [next[at], next[at + by]] = [next[at + by]!, next[at]!];
+    groups = next;
+  }
 </script>
 
 <div style="display: grid; gap: 12px; width: 100%; max-width: 560px">
@@ -65,7 +76,16 @@
     {#each rows as row (row.kind === "item" ? row.id : `group:${row.group}`)}
       {#if row.kind === "item"}
         <li class={row.group ? "glim-list-group-item" : undefined}>
-          <Card title={row.id}><span style="color: var(--stone-text-sub); font-size: var(--text-subline)">/mnt/user/{row.id}</span></Card>
+          {#if row.group}
+            <Card>
+              <span style="display: grid; gap: 4px">
+                <strong>{row.id}</strong>
+                <span style="color: var(--stone-text-sub); font-size: var(--text-subline)">/mnt/user/{row.id}</span>
+              </span>
+            </Card>
+          {:else}
+            <Card title={row.id}><span style="color: var(--stone-text-sub); font-size: var(--text-subline)">/mnt/user/{row.id}</span></Card>
+          {/if}
         </li>
       {:else}
         {@const group = groups.find((g) => g.id === row.group)!}

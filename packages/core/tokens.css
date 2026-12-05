@@ -5722,12 +5722,48 @@
   }
   /* Inside a card the empty state is compact and of one height, the glyph
      and the title's line, so every empty card on a page stands as tall as the
-     next. A hint or an action under it grows it by what it needs. */
+     next, and one without a glyph as tall as one with. A hint or an action
+     under it grows it by what it needs. */
   .glim-empty:not(.glim-card) {
     justify-content: center;
     gap: var(--space-3);
-    min-height: 5rem;
+    min-height: 3.625rem;
     padding-block: var(--space-3);
+  }
+  /* The buttons that lead out of an empty card (.glim-empty-foot) stand in
+     its corner. From a tablet's width the empty state takes the card's whole
+     height, so its glyph and title sit in the middle, any buttons under
+     them, and every empty card stays as tall as the next. Narrower, a long
+     title would run into the buttons, so the two stack. Card and body share
+     one grid cell, which keeps the card at the empty state's height. */
+  .glim-empty-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-4);
+  }
+  @media (min-width: 40rem) {
+    :is(.glim-panel, .glim-panel > *):has(> .glim-empty:not(.glim-card):first-child + .glim-empty-foot:last-child),
+    .glim-panel:has(> .glim-panel-heading:first-child + .glim-empty:not(.glim-card):last-child),
+    .glim-panel:has(> .glim-panel-heading:first-child + .glim-empty:not(.glim-card) + .glim-empty-foot:last-child),
+    .glim-panel:has(> .glim-panel-heading:first-child + :last-child > .glim-empty:not(.glim-card):only-child),
+    .glim-panel:has(> .glim-panel-heading:first-child + :last-child > .glim-empty:not(.glim-card):first-child + .glim-empty-foot:last-child) {
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    }
+    :is(
+        :is(.glim-panel, .glim-panel > *):has(> .glim-empty:not(.glim-card):first-child + .glim-empty-foot:last-child),
+        .glim-panel:has(> .glim-panel-heading:first-child + .glim-empty:not(.glim-card):last-child),
+        .glim-panel:has(> .glim-panel-heading:first-child + .glim-empty:not(.glim-card) + .glim-empty-foot:last-child),
+        .glim-panel:has(> .glim-panel-heading:first-child + :last-child > .glim-empty:not(.glim-card):only-child),
+        .glim-panel:has(> .glim-panel-heading:first-child + :last-child > .glim-empty:not(.glim-card):first-child + .glim-empty-foot:last-child)
+      )
+      > * {
+      grid-area: 1 / 1;
+    }
+    .glim-panel > .glim-panel-heading:first-child { align-self: start; }
+    :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card):is(:last-child, :has(+ .glim-empty-foot:last-child)) { min-height: 7.5rem; }
+    :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card) + .glim-empty-foot:last-child { align-self: end; }
   }
 
   /* The state of things at the top of an overview (StatusSummary, rule 33):
@@ -6628,10 +6664,14 @@
   }
   .glim-list-group-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-4);
     cursor: grab;
   }
+  .glim-list-group-head > .glim-empty { flex-basis: 100%; }
+  /* An item's card lies on its group's card, so it takes the next step down. */
+  .glim-list-group-item > .glim-panel { background-color: var(--stone-surface2); }
   .glim-list-group-head > .glim-list-group-name {
     position: absolute;
     top: 0;
@@ -7424,29 +7464,12 @@
     font-size: var(--text-meta);
   }
 
-  /* Outside a fortress: an empty place in the grid, drawn with a dashed edge
-     so it does not pass for an instance. */
-  .glim-instance--out {
+  .glim-instance-found {
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-4);
-    padding: var(--space-11) var(--space-10);
-    border: 1.5px dashed var(--stone-border);
-    background-color: transparent;
-    box-shadow: none;
-    text-align: center;
-  }
-  .glim-instance--out .glim-instance-title { font-size: var(--text-body); }
-  .glim-instance-hint {
-    margin: 0;
-    color: var(--stone-text-sub);
-    font-size: var(--text-subline);
-  }
-  .glim-instance-found {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-4);
-    margin: var(--space-2) 0 0;
+    margin: 0 0 var(--space-4);
     color: var(--stone-text-sub);
     font-size: var(--text-subline);
   }

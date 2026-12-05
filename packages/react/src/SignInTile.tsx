@@ -225,7 +225,7 @@ function PasswordCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
               </FieldRow>
             </FieldRowGroup>
           )}
-          <div className="glim-signin-tile-foot">
+          <div className="glim-signin-tile-foot glim-empty-foot">
             {s.editing ? (
               <>
                 <Button label={text.cancel} labelKey="common.cancel" glyph={<IconCancel />} onClick={flow.cancelPassword} />
@@ -291,7 +291,7 @@ function TwoFactorCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
           ) : (
             <EmptyState nested glyph={glyphFor(keys.setUp)} title={t.none} />
           )}
-          <div className="glim-signin-tile-foot">
+          <div className="glim-signin-tile-foot glim-empty-foot">
             {on ? (
               <>
                 <Button label={t.newCodes} labelKey={keys.newCodes} busy={s.busy === "two-factor-codes"} data-signin-tile="two-factor-codes" onClick={() => void flow.newCodes()} />
@@ -343,7 +343,7 @@ function PasskeysCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
             here && <EmptyState nested glyph={glyphFor(keys.passkey)} title={t.none} />
           )}
           {here && (
-            <div className="glim-signin-tile-foot">
+            <div className="glim-signin-tile-foot glim-empty-foot">
               <Button label={t.add} labelKey={keys.add} data-signin-tile="passkey-ask-add" onClick={() => flow.askAddPasskey()} />
             </div>
           )}
@@ -385,7 +385,7 @@ function SessionsCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
           })}
         </div>
         {others && (
-          <div className="glim-signin-tile-foot">
+          <div className="glim-signin-tile-foot glim-empty-foot">
             <Button label={t.endOthers} labelKey={keys.endOthers} busy={s.busy === "sessions-end-others"} data-signin-tile="sessions-end-others" onClick={() => void flow.endOtherSessions()} />
           </div>
         )}
@@ -428,7 +428,7 @@ function TokensCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
           ) : (
             <EmptyState nested glyph={glyphFor(keys.token)} title={t.none} />
           )}
-          <div className="glim-signin-tile-foot">
+          <div className="glim-signin-tile-foot glim-empty-foot">
             <Button label={t.create} labelKey={keys.createToken} data-signin-tile="token-ask" onClick={flow.askToken} />
           </div>
         </div>
@@ -493,7 +493,7 @@ function ServicesCard({ ctx, hue, providers }: { ctx: Ctx; hue: number; provider
           ) : (
             <EmptyState nested glyph={glyphFor(keys.service)} title={t.none} />
           )}
-          <div className="glim-signin-tile-foot">
+          <div className="glim-signin-tile-foot glim-empty-foot">
             <Button label={t.add} labelKey={keys.addService} data-signin-tile="service-pick" onClick={flow.pickService} />
           </div>
         </div>
