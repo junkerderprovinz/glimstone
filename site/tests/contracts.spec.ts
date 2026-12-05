@@ -6610,8 +6610,8 @@ test.describe("CryptoDonateDialog", () => {
     const btc = card(page).getByRole("option", { name: "Bitcoin (BTC)" });
     await expect(btc.locator('[data-glim="BrandMark"] svg')).toHaveCount(1);
     await expect(btc).toContainText("BTC");
-    const xmr = card(page).getByRole("option", { name: "Monero (XMR)" });
-    await expect(xmr.locator('[data-glim="BrandMark"]')).toHaveCount(0);
-    await expect(xmr).toContainText("XMR");
+    const sui = card(page).getByRole("option", { name: "Sui (SUI)" });
+    await expect(sui.locator('[data-glim="BrandMark"] svg')).toHaveCount(1);
+    await expect(sui).toContainText("SUI");
   });
 });

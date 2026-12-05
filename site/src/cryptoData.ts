@@ -61,11 +61,11 @@ export const CRYPTO_COINS: CryptoCoin[] = [
     ],
   },
   {
-    id: "xmr",
-    symbol: "XMR",
-    name: "Monero",
-    tile: { color: "#ff6600", ink: "#1a1a1a" },
-    networks: [{ id: "xmr-monero", name: "Monero", address: "4ExampleMoneroAddress1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456" }],
+    id: "sui",
+    symbol: "SUI",
+    name: "Sui",
+    tile: { color: "#4da2ff", ink: "#ffffff" },
+    networks: [{ id: "sui-sui", name: "Sui", address: "0xexample5ui0000111122223333444455556666777788889999aaaabbbbccccdd" }],
   },
 ];
 
