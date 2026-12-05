@@ -9,7 +9,7 @@
     "noEmit": true,
     "skipLibCheck": true,
     "jsx": "preserve",
-    "paths": { "@glimstone/core": ["../core/src/index.ts"] }
+    "paths": { "@glimstone/core": ["../core/src/index.ts"], "@glimstone/core/*": ["../core/src/*.ts"] }
   },
   "include": ["src"]
 }

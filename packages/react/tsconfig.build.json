@@ -14,7 +14,7 @@
     "noEmitOnError": true,
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true,
-    "paths": { "@glimstone/core": ["../core/dist/index.d.ts"] }
+    "paths": { "@glimstone/core": ["../core/dist/index.d.ts"], "@glimstone/core/*": ["../core/dist/*.d.ts"] }
   },
   "include": ["src"]
 }

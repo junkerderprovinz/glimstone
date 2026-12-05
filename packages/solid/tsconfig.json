@@ -11,7 +11,7 @@
     "jsx": "preserve",
     "jsxImportSource": "solid-js",
     "allowImportingTsExtensions": true,
-    "paths": { "@glimstone/core": ["../core/src/index.ts"] }
+    "paths": { "@glimstone/core": ["../core/src/index.ts"], "@glimstone/core/*": ["../core/src/*.ts"] }
   },
   "include": ["src"]
 }
