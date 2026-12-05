@@ -123,3 +123,26 @@ test('an item let go on a heading lands on top of that group', () => {
   const places = dropRows(rows, 0, 5, ITEMS, GROUPS, new Set(['g2']));
   assert.deepEqual(places.filter((p) => p.group === 'g2').map((p) => p.id), ['a', 'c']);
 });
+
+test('with a heading of their own the items without a group stand under it first', () => {
+  assert.deepEqual(groupRows(ITEMS, GROUPS, new Set(), { loose: true }).map((r) => (r.kind === 'head' ? `#${r.group}` : r.id)), ['#', 'a', 'e', '#g1', 'b', 'd', '#g2', 'c']);
+});
+
+test('an item carried under the loose heading leaves its group', () => {
+  const rows = groupRows(ITEMS, GROUPS, new Set(), { loose: true });
+  const next = moveRows(rows, 4, 1, ITEMS, GROUPS, new Set());
+  assert.deepEqual(next.places.find((p) => p.id === 'b'), { id: 'b', group: '' });
+});
+
+test('a group carried elsewhere keeps the loose heading on top', () => {
+  const rows = groupRows(ITEMS, GROUPS, new Set(), { loose: true });
+  const next = moveRows(rows, 6, 1, ITEMS, GROUPS, new Set());
+  assert.deepEqual(next.groups.map((g) => g.id), ['g2', 'g1']);
+  assert.deepEqual(next.places.map((p) => p.id), ['a', 'e', 'c', 'b', 'd']);
+});
+
+test('an item let go on the loose heading leaves its group', () => {
+  const rows = groupRows(ITEMS, GROUPS, new Set(), { loose: true });
+  const places = dropRows(rows, 7, 0, ITEMS, GROUPS, new Set());
+  assert.deepEqual(places.find((p) => p.id === 'c'), { id: 'c', group: '' });
+});

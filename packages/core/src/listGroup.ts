@@ -57,11 +57,18 @@ export interface ListGroupPlace {
 /**
  * The rows a grouped list draws and a drag moves among: the items in no group
  * or in one that is gone first, then each group's heading and its items. A
- * folded group shows its heading alone.
+ * folded group shows its heading alone. With `loose` the first items stand
+ * under a heading of their own, whose group is "".
  */
-export function groupRows(items: readonly { id: string; group?: string }[], groups: readonly { id: string }[], folded: ReadonlySet<string>): ListGroupRow[] {
+export function groupRows(
+  items: readonly { id: string; group?: string }[],
+  groups: readonly { id: string }[],
+  folded: ReadonlySet<string>,
+  { loose = false }: { loose?: boolean } = {},
+): ListGroupRow[] {
   const known = new Set(groups.map((g) => g.id));
   return [
+    ...(loose ? [{ kind: "head", group: "" } as const] : []),
     ...items.filter((i) => !i.group || !known.has(i.group)).map((i): ListGroupRow => ({ kind: "item", id: i.id })),
     ...groups.flatMap((g): ListGroupRow[] => [
       { kind: "head", group: g.id },
@@ -142,7 +149,8 @@ export function moveRows<G extends { id: string }>(
   if (rows[from]?.kind !== "head") return { places: placeRows(moved, items, groups, folded), groups: [...groups] };
   const order = groupOrder(moved, groups);
   const open = new Set<string>();
-  return { places: placeRows(groupRows(items, order, open), items, order, open), groups: order };
+  const loose = rows[0]?.kind === "head" && rows[0].group === "";
+  return { places: placeRows(groupRows(items, order, open, { loose }), items, order, open), groups: order };
 }
 
 /** Where every item stands after the item at `from` is let go on the heading at `into`, as reorderList's onDrop reports it. */

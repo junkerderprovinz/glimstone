@@ -159,3 +159,20 @@ test.describe("ListTable in sections", () => {
     expect((await first.boundingBox())!.height).toBeLessThan(tall);
   });
 });
+
+test.describe("ListGroupHead demo", () => {
+  const demo = (page: Page) => stage(page, "ListGroupBasic");
+  const head = (page: Page, name: string) => demo(page).locator(".glim-list-group-head").filter({ hasText: name });
+
+  test("a group's More menu picks its colour, and its heading wears it", async ({ page }) => {
+    await open(page, "/components/list-group", { rainbow: "off" });
+    await head(page, "Inbox").getByRole("button", { name: "More" }).click();
+    await page.getByRole("menuitem", { name: "Colour" }).click();
+    const window = page.getByRole("dialog", { name: "Colour of Inbox" });
+    await window.getByRole("radiogroup", { name: "Colour" }).getByRole("radio", { name: "Teal" }).click();
+    await window.getByRole("button", { name: "Close" }).click();
+    await expect(window).toHaveCount(0);
+    const accent = (name: string) => head(page, name).evaluate((el) => getComputedStyle(el).getPropertyValue("--accent").trim());
+    expect(await accent("Inbox")).toBe(await accent("Backups"));
+  });
+});

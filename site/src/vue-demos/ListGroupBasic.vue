@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
 import { dropRows, groupRows, moveRows, reorderList, type ListGroupPlace } from "@glimstone/core";
-import { ListGroupHead, ListRow, type ListRowAction, type ListRowMenu } from "@glimstone/vue";
+import { HueChoice, ListGroupHead, ListRow, Window, type ListRowAction, type ListRowMenu, type WindowAction } from "@glimstone/vue";
 import { FOLDED, LIST_GROUPS, LIST_ITEMS, groupName, type DemoGroup, type DemoItem } from "../listGroupData";
 import { glyph, Glyph } from "../vue/glyph";
 
@@ -9,12 +9,14 @@ const items = shallowRef(LIST_ITEMS);
 const groups = shallowRef(LIST_GROUPS);
 const folded = shallowRef<ReadonlySet<string>>(new Set(FOLDED));
 const said = ref("");
+const colouring = ref<string>();
 const list = shallowRef<HTMLUListElement | null>(null);
-const rows = computed(() => groupRows(items.value, groups.value, folded.value));
+const rows = computed(() => groupRows(items.value, groups.value, folded.value, { loose: true }));
 
 const shown = computed(() =>
   rows.value.map((row) => {
     if (row.kind === "item") return { kind: "item" as const, key: row.id, id: row.id };
+    if (!row.group) return { kind: "loose" as const, key: "group:", states: items.value.filter((i) => !i.group).map((i) => i.state) };
     const group = groups.value.find((g) => g.id === row.group)!;
     const states = items.value.filter((i) => i.group === group.id).map((i) => i.state);
     return { kind: "head" as const, key: `group:${group.id}`, group, states };
@@ -47,7 +49,7 @@ onMounted(() => {
       const item = rows.value[from];
       const head = rows.value[into];
       place(dropRows(rows.value, from, into, items.value, groups.value, folded.value));
-      if (item?.kind === "item" && head?.kind === "head") said.value = `${item.id} into ${groupName(head.group)}`;
+      if (item?.kind === "item" && head?.kind === "head") said.value = `${item.id} into ${head.group ? groupName(head.group) : "Jobs"}`;
     },
     onRest: (over) => {
       const head = rows.value[over];
@@ -67,24 +69,31 @@ const run = (group: DemoGroup): ListRowAction => ({
   glyph: glyph("IconPlay"),
   onClick: () => (said.value = `Run ${group.name}`),
 });
-const menu = (name: string): ListRowMenu => ({
+const menu = (id: string, name: string): ListRowMenu => ({
   label: "More",
   items: [
+    { label: "Colour", glyph: glyph("IconTabLook"), onSelect: () => (colouring.value = id) },
     { label: "Rename", glyph: glyph("IconPencil"), onSelect: () => (said.value = `Rename ${name}`) },
     { label: "Delete group", glyph: glyph("IconTrash"), onSelect: () => (said.value = `Delete ${name}`) },
   ],
+});
+const CLOSE: WindowAction[] = [{ label: "Close", labelKey: "common.close", glyph: glyph("IconClose"), primary: true, wayOut: true }];
+const hue = computed({
+  get: () => groups.value.find((g) => g.id === colouring.value)?.hue,
+  set: (to) => (groups.value = groups.value.map((g) => (g.id === colouring.value ? { ...g, hue: to } : g))),
 });
 </script>
 
 <template>
   <div style="display: grid; gap: 12px; width: 100%; max-width: 560px">
-    <ul ref="list" style="display: grid; gap: 2px; margin: 0; padding: 0; list-style: none">
+    <ul ref="list" class="glim-list-groups">
       <template v-for="row in shown" :key="row.key">
         <li v-if="row.kind === 'item'">
           <ListRow :name="row.id">
             <template #tile><Glyph name="IconFolder" /></template>
           </ListRow>
         </li>
+        <ListGroupHead v-else-if="row.kind === 'loose'" name="Jobs" :items="row.states" />
         <ListGroupHead
           v-else
           :name="row.group.name"
@@ -92,11 +101,14 @@ const menu = (name: string): ListRowMenu => ({
           :folded="folded.has(row.group.id)"
           :hue="row.group.hue"
           :action="run(row.group)"
-          :menu="menu(row.group.name)"
+          :menu="menu(row.group.id, row.group.name)"
           @fold="onFold(row.group, $event)"
         />
       </template>
     </ul>
+    <Window v-if="colouring" :title="`Colour of ${groupName(colouring)}`" :text="{ cancel: 'Cancel', close: 'Close' }" :actions="CLOSE" @close="colouring = undefined">
+      <HueChoice v-model="hue" label="Colour" />
+    </Window>
     <p data-hook="said" style="margin: 0; min-height: 1.25rem; color: var(--stone-text-sub)">{{ said }}</p>
   </div>
 </template>

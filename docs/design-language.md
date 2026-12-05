@@ -1609,13 +1609,15 @@ One line per rule above, for a session that brings an app's reorderable lists to
 
 A long list that somebody sorts by hand, such as jobs, downloads or feeds, gets headings of its own: a group gathers the items below it, folds them away and starts them together.
 
+- **Each group is a card.** In a list with the class `glim-list-groups` the heading is the card's top, with the group's name in the notch, and the group's rows are its body. The card draws no line between its rows, like every list.
 - **The heading is one of the list's items.** `ListGroupHead` is an `<li>` in the same list as the rows, so the reorder carries it like the rest, and a heading carried to another place takes its items along. `groupRows` from `@glimstone/core` lays the list out: loose items first, then each heading with its items, and a folded group shows only its heading.
-- **It says how its items stand in one line.** Under the name: empty, running, failed or all fine with a count, from `groupState`. A running item outweighs a failed one, because the run may still end well, and a failed group's line takes the fail colour.
-- **The fold button sits at the start, the action and More at the end**, the same end a list row keeps them at, so a group reads as a row that holds others.
+- **Loose items get a card of their own.** With `{ loose: true }`, `groupRows` puts a heading whose group is `""` above them, and the app draws it as a `ListGroupHead` without `onFold`, named for what the list holds, such as Jobs. It has no fold, no action and no menu, and an item let go on it leaves its group.
+- **It says how its items stand in one line.** Beside the fold: empty, running, failed or all fine with a count, from `groupState`. A running item outweighs a failed one, because the run may still end well, and a failed group's line takes the fail colour.
+- **The fold button sits at the start, the action and More on the card's top edge at the end**, the same end a list row keeps them at, so they stay in reach without taking a line of their own.
 - **An item joins the group whose heading it lands below.** Dropped above the first heading it is loose again. An item let go on a heading itself goes to the top of that group, and while it is over the heading, the heading rings in its hue and the carried item fades, so the drop is visible before it happens.
 - **A folded group opens under an item that rests on it for half a second** (`LIST_GROUP_REST_MS`). Without it a folded group could only be filled by dropping blind.
 - **A press arms the drag by holding still, with the mouse too.** The rows of a grouped list are buttons, and a list where a mouse drag starts at once turns every slightly shaky click into a move. `reorderList` takes `hold: true` for this.
-- **A group may have a colour of its own**, chosen with `HueChoice`. It wears that colour with the rainbow look off too, through `glim-hue-own`, because a colour somebody picked carries meaning and switching the look off would erase it.
+- **A group may have a colour of its own**, chosen with `HueChoice` behind Colour in the group's More menu. Its name in the notch wears that colour with the rainbow look off too, through `glim-hue-own`, because a colour somebody picked carries meaning and switching the look off would erase it.
 - **The order is written whole**: `moveRows` and `dropRows` return every item's group and the groups' order after a move, ready to store in one call.
 
 ## Hue choice

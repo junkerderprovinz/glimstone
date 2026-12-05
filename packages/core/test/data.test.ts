@@ -175,8 +175,9 @@ test('an item that takes the carried one rings in its own hue, and the carried o
   assert.equal(declared('.glim-drag-lift.glim-drag-onto', 'opacity'), '0.45');
 });
 
-test('a group heading is a card row that wraps its run button and menu under the name where it is narrow', () => {
-  assert.equal(declared('.glim-list-group-head', 'flex-wrap'), 'wrap');
+test('a group heading is the top of its card, with the name in the notch and run and the menu on the edge', () => {
+  assert.equal(declared('.glim-list-group-head > .glim-list-group-name', 'translate'), '0 -50%');
+  assert.equal(declared('.glim-list-group-end', 'translate'), '0 -50%');
   assert.equal(declared('.glim-list-group-head', 'cursor'), 'grab');
   assert.equal(declared('.glim-list-group-state[data-state="failed"]', 'color'), 'var(--status-fail-text)');
   assert.equal(declared('.glim-list-group-head[data-folded] .glim-list-group-fold svg', 'rotate'), '-90deg');

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { dropRows, groupRows, moveRows, reorderList, type ListGroupPlace } from "@glimstone/core";
-import { ListGroupHead, ListRow, type ListRowMenu } from "@glimstone/react";
+import { HueChoice, ListGroupHead, ListRow, Window, type ListRowMenu } from "@glimstone/react";
 import { Glyph } from "../glyph";
 import { FOLDED, LIST_GROUPS, LIST_ITEMS, groupName, type DemoItem } from "../listGroupData";
 
@@ -9,8 +9,9 @@ export default function ListGroupBasic() {
   const [groups, setGroups] = useState(LIST_GROUPS);
   const [folded, setFolded] = useState<ReadonlySet<string>>(new Set(FOLDED));
   const [said, setSaid] = useState("");
+  const [colouring, setColouring] = useState<string>();
   const list = useRef<HTMLUListElement>(null);
-  const rows = groupRows(items, groups, folded);
+  const rows = groupRows(items, groups, folded, { loose: true });
   const now = useRef({ rows, items, groups, folded });
   now.current = { rows, items, groups, folded };
 
@@ -41,7 +42,7 @@ export default function ListGroupBasic() {
         const item = rows[from];
         const head = rows[into];
         place(dropRows(rows, from, into, items, groups, folded));
-        if (item?.kind === "item" && head?.kind === "head") setSaid(`${item.id} into ${groupName(head.group)}`);
+        if (item?.kind === "item" && head?.kind === "head") setSaid(`${item.id} into ${head.group ? groupName(head.group) : "Jobs"}`);
       },
       onRest: (over) => {
         const head = now.current.rows[over];
@@ -50,9 +51,10 @@ export default function ListGroupBasic() {
     });
   }, []);
 
-  const menu = (name: string): ListRowMenu => ({
+  const menu = (id: string, name: string): ListRowMenu => ({
     label: "More",
     items: [
+      { label: "Colour", glyph: <Glyph name="IconTabLook" />, onSelect: () => setColouring(id) },
       { label: "Rename", glyph: <Glyph name="IconPencil" />, onSelect: () => setSaid(`Rename ${name}`) },
       { label: "Delete group", glyph: <Glyph name="IconTrash" />, onSelect: () => setSaid(`Delete ${name}`) },
     ],
@@ -60,7 +62,7 @@ export default function ListGroupBasic() {
 
   return (
     <div style={{ display: "grid", gap: 12, width: "100%", maxWidth: 560 }}>
-      <ul ref={list} style={{ display: "grid", gap: 2, margin: 0, padding: 0, listStyle: "none" }}>
+      <ul ref={list} className="glim-list-groups">
         {rows.map((row) => {
           if (row.kind === "item") {
             return (
@@ -68,6 +70,9 @@ export default function ListGroupBasic() {
                 <ListRow name={row.id} tile={<Glyph name="IconFolder" />} />
               </li>
             );
+          }
+          if (!row.group) {
+            return <ListGroupHead key="group:" name="Jobs" items={items.filter((i) => !i.group).map((i) => i.state)} />;
           }
           const group = groups.find((g) => g.id === row.group)!;
           return (
@@ -82,11 +87,25 @@ export default function ListGroupBasic() {
               }}
               hue={group.hue}
               action={{ label: "Run group", labelKey: "run", glyph: <Glyph name="IconPlay" />, onClick: () => setSaid(`Run ${group.name}`) }}
-              menu={menu(group.name)}
+              menu={menu(group.id, group.name)}
             />
           );
         })}
       </ul>
+      {colouring && (
+        <Window
+          title={`Colour of ${groupName(colouring)}`}
+          text={{ cancel: "Cancel", close: "Close" }}
+          actions={[{ label: "Close", labelKey: "common.close", glyph: <Glyph name="IconClose" />, primary: true, wayOut: true }]}
+          onClose={() => setColouring(undefined)}
+        >
+          <HueChoice
+            label="Colour"
+            value={groups.find((g) => g.id === colouring)?.hue}
+            onChange={(hue) => setGroups((was) => was.map((g) => (g.id === colouring ? { ...g, hue } : g)))}
+          />
+        </Window>
+      )}
       <p data-hook="said" style={{ margin: 0, minHeight: "1.25rem", color: "var(--stone-text-sub)" }}>
         {said}
       </p>

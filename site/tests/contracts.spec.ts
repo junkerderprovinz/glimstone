@@ -4130,6 +4130,27 @@ test.describe("ListGroupHead", () => {
     await expect(said(page)).toHaveText("Run Backups");
   });
 
+  test("[group-card] a heading and its items make one card with the name in the notch", async ({ page }) => {
+    await open(page, "/components/list-group");
+    const box = async (l: Locator) => (await l.boundingBox())!;
+    const top = await box(head(page, "Backups"));
+    const row = await box(list(page).getByRole("listitem").filter({ hasText: "photos" }));
+    const name = await box(head(page, "Backups").locator(".glim-list-group-name"));
+    expect(Math.abs(row.x - top.x)).toBeLessThan(1);
+    expect(Math.abs(row.width - top.width)).toBeLessThan(1);
+    expect(Math.abs(row.y - (top.y + top.height))).toBeLessThan(1);
+    expect(Math.abs(name.y + name.height / 2 - top.y)).toBeLessThan(2);
+  });
+
+  test("[group-loose] items in no group stand first under a heading without a fold", async ({ page }) => {
+    await open(page, "/components/list-group");
+    const first = list(page).getByRole("listitem").first();
+    await expect(first).toHaveClass(/glim-list-group-head/);
+    await expect(first).toContainText("Jobs");
+    await expect(first.locator(".glim-list-group-fold")).toHaveCount(0);
+    await expect(list(page).getByRole("listitem").nth(1)).toContainText("notes");
+  });
+
   test("[group-own] a group with a colour wears it with the rainbow off", async ({ page }) => {
     await open(page, "/components/list-group", { rainbow: "off" });
     const accent = (name: string) => head(page, name).evaluate((el) => getComputedStyle(el).getPropertyValue("--accent").trim());
@@ -4137,7 +4158,8 @@ test.describe("ListGroupHead", () => {
     expect(await accent("Archive")).toBe("#8a5cf6");
     expect(await accent("Backups")).not.toBe(root);
     expect(await accent("Inbox")).toBe(root);
-    await expect(head(page, "Archive")).toHaveCSS("box-shadow", /inset/);
+    const notch = (name: string) => head(page, name).locator(".glim-list-group-name").evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(await notch("Archive")).not.toBe(await notch("Inbox"));
   });
 
   test("[group-hold] a mouse that moves at once lifts nothing, one held still lifts", async ({ page }) => {

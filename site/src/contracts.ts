@@ -387,10 +387,12 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   ListGroupHead: {
     rows: [
-      { id: "group-state", when: "Its items stand in different states", then: "The line under the name counts the fine ones, says Running while one runs, says Not all fine in the failure's colour while one failed, and asks for a drag while the group is empty." },
+      { id: "group-state", when: "Its items stand in different states", then: "The line beside the fold counts the fine ones, says Running while one runs, says Not all fine in the failure's colour while one failed, and asks for a drag while the group is empty." },
       { id: "group-fold", when: "The fold button is pressed", then: "onFold hears the other state, the button says what the next press does, the arrow turns and the group's items hide or show again." },
-      { id: "group-end", when: "It shows", then: "Its action and its More button stand at its end, in view." },
-      { id: "group-own", when: "The group has a colour", then: "The heading wears it with the rainbow look off, and a group without one stays plain." },
+      { id: "group-card", when: "It heads a grouped list", then: "The heading and its items make one card with the name in the notch, and no line runs between its rows." },
+      { id: "group-end", when: "It shows", then: "Its action and its More button stand at the end of the card's top edge, in view." },
+      { id: "group-loose", when: "The list has items in no group", then: "They stand first under a heading of their own, which has no fold." },
+      { id: "group-own", when: "The group has a colour", then: "Its name in the notch wears it with the rainbow look off, and a group without one stays plain." },
       { id: "group-hold", when: "An item of the list is pressed with the mouse and moved at once", then: "Nothing lifts, so a short press stays a click. Held still for a moment, it lifts." },
       { id: "group-drop", when: "An item is carried onto a heading and let go", then: "The heading rings in its hue while the item is over it, and the item goes to the top of that group." },
       { id: "group-rest", when: "An item rests on a folded heading for half a second", then: "The group opens, so the item can be put among its items." },

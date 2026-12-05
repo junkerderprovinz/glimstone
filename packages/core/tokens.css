@@ -6568,20 +6568,68 @@
     color: var(--accent-contrast);
   }
 
-  /* A group's heading in a list (ListGroupHead): the fold, the name over how
-     its items stand, and Run and the menu at its end, which drop under the
-     name where the list is narrow. It is one of the list's items, so it is
-     held and carried like the rest. */
+  /* A grouped list (.glim-list-groups) draws every group as a card: its
+     heading (ListGroupHead) is the card's top, with the name in the notch and
+     Run and the menu on the top edge, and its items are the card's body. The
+     heading and the items stay items of one list, so reorderList carries a
+     row from one card into another. Each piece draws the card under itself
+     taller than it shows, so the card's inner edges are clipped away, and
+     reaches a pixel under the piece above, so no half pixel shows a seam. */
+  .glim-list-groups {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .glim-list-groups > li {
+    position: relative;
+    padding-inline: var(--space-6);
+    clip-path: inset(-1px -2rem 0);
+  }
+  .glim-list-groups > li::before {
+    content: "";
+    position: absolute;
+    inset: -2px 0 -1px;
+    border-radius: inherit;
+    background-color: var(--stone-surface);
+    box-shadow: var(--elevation-raised), var(--hairline);
+  }
+  :where(.glim-list-groups > li > *) { position: relative; }
+  .glim-list-groups > .glim-list-group-head::before { inset-block-start: 0; }
+  .glim-list-groups > li:is(:last-child, :has(+ .glim-list-group-head))::before { inset-block-end: 0; }
+  .glim-list-groups > li:not(.glim-list-group-head) { padding-block: 1px; }
+  .glim-list-groups > .glim-list-group-head {
+    margin-block-start: var(--space-11);
+    padding-block: var(--space-6) var(--space-2);
+    border-start-start-radius: var(--radius-card);
+    border-start-end-radius: var(--radius-card);
+    clip-path: inset(-2rem -2rem 0);
+  }
+  .glim-list-groups > .glim-list-group-head:first-child { margin-block-start: var(--space-6); }
+  .glim-list-groups > li:is(:last-child, :has(+ .glim-list-group-head)) {
+    padding-block-end: var(--space-4);
+    border-end-start-radius: var(--radius-card);
+    border-end-end-radius: var(--radius-card);
+    clip-path: inset(-1px -2rem -2rem);
+  }
+  .glim-list-groups > .glim-list-group-head:is(:last-child, :has(+ .glim-list-group-head)) {
+    padding-block-end: var(--space-4);
+    clip-path: inset(-2rem);
+  }
   .glim-list-group-head {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-1) var(--space-4);
-    padding-block: var(--space-3);
-    padding-inline: var(--space-3) var(--space-4);
+    gap: var(--space-4);
     cursor: grab;
   }
-  .glim-list-group-head:not(:first-child) { margin-block-start: var(--space-5); }
+  .glim-list-group-head > .glim-list-group-name {
+    position: absolute;
+    top: 0;
+    inset-inline-start: var(--space-6);
+    z-index: var(--z-docked);
+    max-width: calc(100% - 12rem);
+    translate: 0 -50%;
+  }
   .glim-list-group-fold {
     display: grid;
     flex: none;
@@ -6598,31 +6646,36 @@
   }
   .glim-list-group-head[data-folded] .glim-list-group-fold svg { rotate: -90deg; }
   :dir(rtl) .glim-list-group-head[data-folded] .glim-list-group-fold svg { rotate: 90deg; }
-  .glim-list-group-text {
-    display: flex;
-    flex: 1 1 10rem;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-  .glim-list-group-name {
-    overflow: hidden;
-    font-size: var(--text-title);
-    font-weight: 600;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+  /* As tall as the fold button, so a heading without one keeps the same height. */
   .glim-list-group-state {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 2.5rem;
     color: var(--stone-text-sub);
     font-size: var(--text-subline);
   }
   .glim-list-group-state[data-state="failed"] { color: var(--status-fail-text); }
+  /* Run and the menu sit on the card's top edge at its end, on the card's own
+     fill like a card's action. */
   .glim-list-group-end {
+    position: absolute;
+    top: 0;
+    inset-inline-end: var(--space-6);
+    z-index: var(--z-docked);
     display: flex;
-    flex: none;
     align-items: center;
-    gap: var(--space-2);
-    margin-inline-start: auto;
+    gap: var(--space-1);
+    padding-inline: var(--space-1);
+    translate: 0 -50%;
+    border-radius: var(--radius-pill);
+    background-color: var(--stone-surface);
+    box-shadow: var(--elevation-notch);
+  }
+  .glim-list-group-end > :is(.glim-btn, .glim-icon-btn) {
+    height: var(--space-11);
+    min-height: var(--space-11);
   }
 
   /* The colour row (HueChoice): no colour, the palette's eight and an own
