@@ -361,3 +361,12 @@ test("the header and the docs nav stay in place while a long page scrolls under 
   const header = await page.locator(".site-header").evaluate((h) => h.getBoundingClientRect().height);
   await expect.poll(async () => (await nav.boundingBox())!.y).toBeCloseTo(Math.min(before, header), 0);
 });
+
+test("a behaviour table gives Then at least the room of When, since it holds the longest sentence", async ({ page }) => {
+  inDepth();
+  await page.setViewportSize({ width: 1914, height: 1000 });
+  await open(page, "/components/list-group");
+  const table = page.locator("table.contract").first();
+  const width = (name: string) => table.getByRole("columnheader", { name, exact: true }).evaluate((th) => th.getBoundingClientRect().width);
+  expect(await width("Then")).toBeGreaterThanOrEqual(await width("When"));
+});

@@ -1668,7 +1668,7 @@ export function CheckboxPage() {
 export function KbdPage() {
   return (
     <>
-      <p className="lead">A key or a key combination, as it is written on the keys.</p>
+      <p className="lead">A key or a key combination, as it is written on the keys. The name is short for keyboard, after the <code>&lt;kbd&gt;</code> element it draws.</p>
       <Head file="react/Kbd.tsx" />
       <Demo name="KbdBasic" />
       <Usage code={`import { Kbd } from "@glimstone/react";\n\n<Kbd>Ctrl+K</Kbd>`} />

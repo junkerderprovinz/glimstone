@@ -379,9 +379,9 @@ pre.code {
 }
 .props td { padding: 0.75rem; border-bottom: 1px solid var(--stone-border); vertical-align: top; color: var(--stone-text-sub); line-height: 1.55; }
 .props td code { white-space: normal; word-break: normal; }
-.props td:nth-child(2) { width: 30%; }
-.props td:nth-child(3) { width: 11%; }
-.props td:nth-child(3) code { white-space: nowrap; }
+.props:not(.contract) td:nth-child(2) { width: 30%; }
+.props:not(.contract) td:nth-child(3) { width: 11%; }
+.props:not(.contract) td:nth-child(3) code { white-space: nowrap; }
 .props .pname { font-family: ui-monospace, monospace; color: var(--stone-text); white-space: nowrap; }
 @media (max-width: 40rem) {
   .props thead { display: none; }
@@ -650,6 +650,7 @@ pre.code {
 .z-slider-thumb[data-dragging] { cursor: grabbing; }
 
 .contract td:first-child { white-space: nowrap; }
+.contract td:nth-child(2) { width: 25%; }
 .kbd-row { display: inline-flex; gap: 0.25rem; flex-wrap: wrap; }
 .tested { display: inline-flex; align-items: center; gap: 0.25rem; font-size: var(--text-meta); white-space: nowrap; }
 .tested.pass { color: var(--status-ok-text); }
