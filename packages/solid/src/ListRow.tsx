@@ -90,18 +90,29 @@ export function ListRow(props: ListRowProps) {
           <span class="glim-list-row-meta">{own.meta}</span>
         </span>
       </Show>
-      <Show when={badges()}>
-        <span class="glim-list-row-badges">{badges()}</span>
-      </Show>
-      <Show when={own.status}>
-        {(status) => (
-          <span class="glim-list-row-status" data-tone={status().tone}>
-            <Show when={listRowStatus(status().tone).mark} fallback={<span class="glim-status-dot" aria-hidden="true" />}>
-              {(mark) => <MarkSvg mark={mark()} class="glim-status-mark" />}
-            </Show>
-            <span>{status().label}</span>
-          </span>
-        )}
+      <Show when={badges() || own.status}>
+        <span class="glim-list-row-facts">
+          <Show when={badges()}>
+            <span class="glim-list-row-badges">{badges()}</span>
+          </Show>
+          <Show when={own.status}>
+            {(status) => (
+              <span class="glim-list-row-status" data-tone={status().tone}>
+                <Show when={listRowStatus(status().tone).mark} fallback={<span class={listRowStatus(status().tone).live ? "glim-status-dot glim-live" : "glim-status-dot"} aria-hidden="true" />}>
+                  {(mark) => <MarkSvg mark={mark()} class="glim-status-mark" />}
+                </Show>
+                <span>{status().label}</span>
+                <Show when={status().tip}>
+                  {(tip) => (
+                    <span class="glim-list-row-tip" onClick={stay}>
+                      <InfoBubble tip={tip()} />
+                    </span>
+                  )}
+                </Show>
+              </span>
+            )}
+          </Show>
+        </span>
       </Show>
       <Show when={value() !== undefined && value() !== null}>
         <span class="glim-list-row-value">{value()}</span>
@@ -115,7 +126,7 @@ export function ListRow(props: ListRowProps) {
       <Show when={own.action || own.menu}>
         <span class="glim-list-row-end" onClick={stay}>
           <Show when={own.action}>
-            {(action) => <Button tone="subtle" label={action().label} labelKey={action().labelKey} glyph={action().glyph} disabled={action().disabled} compactBelow={NARROW} onClick={() => action().onClick()} />}
+            {(action) => <Button tone="subtle" label={action().label} labelKey={action().labelKey} glyph={action().glyph} disabled={action().disabled} title={action().tip} compactBelow={NARROW} onClick={() => action().onClick()} />}
           </Show>
           <Show when={own.menu}>
             {(menu) => (

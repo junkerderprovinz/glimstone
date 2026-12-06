@@ -93,12 +93,18 @@
   {:else}
     {@render nameLine()}
   {/if}
-  {#if badges}<span class="glim-list-row-badges">{@render badges()}</span>{/if}
-  {#if status}
-    {@const mark = listRowStatus(status.tone).mark}
-    <span class="glim-list-row-status" data-tone={status.tone}>
-      {#if mark}<MarkSvg {mark} class="glim-status-mark" />{:else}<span class="glim-status-dot" aria-hidden="true"></span>{/if}
-      <span>{status.label}</span>
+  {#if badges || status}
+    <span class="glim-list-row-facts">
+      {#if badges}<span class="glim-list-row-badges">{@render badges()}</span>{/if}
+      {#if status}
+        {@const look = listRowStatus(status.tone)}
+        <span class="glim-list-row-status" data-tone={status.tone}>
+          {#if look.mark}<MarkSvg mark={look.mark} class="glim-status-mark" />{:else}<span class={look.live ? "glim-status-dot glim-live" : "glim-status-dot"} aria-hidden="true"></span>{/if}
+          <span>{status.label}</span>
+          <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+          {#if status.tip}<span class="glim-list-row-tip" onclick={stay}><InfoBubble tip={status.tip} /></span>{/if}
+        </span>
+      {/if}
     </span>
   {/if}
   {#if value}<span class="glim-list-row-value">{@render value()}</span>{/if}
@@ -108,7 +114,7 @@
   {#if action || menu}
     <span class="glim-list-row-end" onclick={stay}>
       {#if action}
-        <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />
+        <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} title={action.tip} compactBelow={NARROW} onClick={action.onClick} />
       {/if}
       {#if menu}
         <IconTipButton

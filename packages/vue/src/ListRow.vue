@@ -31,7 +31,7 @@ const props = defineProps<{
   /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
   menu?: ListRowMenu;
 }>();
-const mark = computed(() => (props.status ? listRowStatus(props.status.tone).mark : undefined));
+const look = computed(() => (props.status ? listRowStatus(props.status.tone) : undefined));
 const attrs = useAttrs();
 const opens = computed(() => !!attrs.onClick);
 const nameClass = computed(() => ["glim-list-row-name", { "glim-list-row-name--mono": props.mono }]);
@@ -76,11 +76,14 @@ function reach(e: Event) {
       <span class="glim-list-row-title">{{ name }}</span>
       <span v-if="tip" class="glim-list-row-tip" @click.stop><InfoBubble :tip="tip" /></span>
     </span>
-    <span v-if="$slots.badges" class="glim-list-row-badges"><slot name="badges" /></span>
-    <span v-if="status" class="glim-list-row-status" :data-tone="status.tone">
-      <MarkSvg v-if="mark" :mark="mark" class="glim-status-mark" />
-      <span v-else class="glim-status-dot" aria-hidden="true" />
-      <span>{{ status.label }}</span>
+    <span v-if="$slots.badges || status" class="glim-list-row-facts">
+      <span v-if="$slots.badges" class="glim-list-row-badges"><slot name="badges" /></span>
+      <span v-if="status" class="glim-list-row-status" :data-tone="status.tone">
+        <MarkSvg v-if="look?.mark" :mark="look.mark" class="glim-status-mark" />
+        <span v-else :class="['glim-status-dot', { 'glim-live': look?.live }]" aria-hidden="true" />
+        <span>{{ status.label }}</span>
+        <span v-if="status.tip" class="glim-list-row-tip" @click.stop><InfoBubble :tip="status.tip" /></span>
+      </span>
     </span>
     <span v-if="$slots.value" class="glim-list-row-value"><slot name="value" /></span>
     <span v-if="$slots.actions" class="glim-list-row-actions" @click.stop><slot name="actions" /></span>
@@ -92,6 +95,7 @@ function reach(e: Event) {
         :label-key="action.labelKey"
         :glyph="action.glyph"
         :disabled="action.disabled"
+        :title="action.tip"
         :compact-below="NARROW"
         @click="action.onClick()"
       />

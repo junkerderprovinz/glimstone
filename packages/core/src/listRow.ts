@@ -4,17 +4,24 @@
 import { TOAST_MARKS } from "./marks.ts";
 import type { MenuEntry } from "./menu.ts";
 
-export type ListRowTone = "ok" | "warn" | "fail";
+/** A state the row is in: settled, a warning or a failure, running, or resting, such as paused or not run yet. */
+export type ListRowTone = "ok" | "warn" | "fail" | "active" | "idle";
 
 /** A row that differs from the rest: the state's tone and neutral words beside its mark, such as "Failed". */
 export interface ListRowStatus {
   tone: ListRowTone;
   label: string;
+  /** Why the row is in this state, such as a drive that is not connected, as an "(i)" beside the words. */
+  tip?: string | null;
 }
 
-/** The mark a status carries: a dot for settled, the state's glyph for a warning or a failure. */
-export function listRowStatus(tone: ListRowTone): { mark: (typeof TOAST_MARKS)[keyof typeof TOAST_MARKS] | undefined } {
-  return { mark: tone === "ok" ? undefined : TOAST_MARKS[tone] };
+/**
+ * The mark a status carries: the state's glyph for a warning or a failure, a
+ * dot otherwise, which pulses while the row runs.
+ */
+export function listRowStatus(tone: ListRowTone): { mark: (typeof TOAST_MARKS)[keyof typeof TOAST_MARKS] | undefined; live?: true } {
+  if (tone === "active") return { mark: undefined, live: true };
+  return { mark: tone === "warn" || tone === "fail" ? TOAST_MARKS[tone] : undefined };
 }
 
 /** The one action a row keeps in view, such as Run, drawn as a quiet button. */
@@ -25,6 +32,8 @@ export interface ListRowAction<G> {
   /** Wins over the glyph `labelKey` picks, and stands alone on a narrow window. */
   glyph?: G;
   disabled?: boolean;
+  /** More about what the action does, or why it is greyed, in its bubble. */
+  tip?: string;
   onClick: () => void;
 }
 

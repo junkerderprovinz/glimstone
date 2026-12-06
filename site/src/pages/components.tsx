@@ -2071,6 +2071,14 @@ export function ListRowPage() {
   }}
 />`}
       />
+      <H2>States</H2>
+      <p>
+        A row that runs shows a dot in the accent that pulses while the motion setting allows it. A row that rests, such
+        as one that is paused, not run yet or waiting for a drive, shows a quiet dot, and an (i) beside the words says why
+        where that helps. The action's bubble says what it does, and a greyed action says why it is greyed. On a narrow row
+        the badges and the status move to a line of their own under the name instead of going.
+      </p>
+      <Demo name="ListRowStates" />
       <H2>In a window</H2>
       <p>
         In a window, a toast, a popover, a hover card and a floating panel the buttons around the More button stand on a

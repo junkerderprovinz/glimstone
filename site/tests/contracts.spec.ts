@@ -4020,10 +4020,56 @@ test.describe("ListRow", () => {
     expect(buttons.y).toBeGreaterThanOrEqual(name.y + name.height - 1);
   });
 
-  test("[list-row-narrow] below 600px the badges go", async ({ page }) => {
+  test("[list-row-narrow] below 600px the badges and the status move under the name", async ({ page }) => {
     await page.setViewportSize({ width: 480, height: 800 });
     await open(page, "/components/list-row");
-    await expect(row(page, "nightly-backup").locator(".glim-list-row-badges")).toBeHidden();
+    const narrow = stage(page, "ListRowStates").getByRole("group", { name: "camera-roll", exact: true });
+    const name = (await narrow.locator(".glim-list-row-title").boundingBox())!;
+    for (const part of [".glim-list-row-badges", ".glim-list-row-status"]) {
+      await expect(narrow.locator(part)).toBeVisible();
+      const box = (await narrow.locator(part).boundingBox())!;
+      expect(box.y, part).toBeGreaterThanOrEqual(name.y + name.height);
+    }
+    expect(Math.abs((await narrow.locator(".glim-list-row-badges").boundingBox())!.x - name.x)).toBeLessThanOrEqual(1);
+    await expect(narrow.locator(".glim-list-row-status")).toContainText("Away");
+  });
+
+  test("[list-row-states] a running row's dot pulses in the accent, a resting row's dot is quiet and says why", async ({ page }) => {
+    await open(page, "/components/list-row");
+    const states = stage(page, "ListRowStates");
+    const running = states.getByRole("group", { name: "photos-sync", exact: true }).locator(".glim-status-dot");
+    const resting = states.getByRole("group", { name: "camera-roll", exact: true });
+    const accent = await states.getByRole("group", { name: "photos-sync", exact: true }).evaluate((e) => getComputedStyle(e).getPropertyValue("--accent").trim());
+    expect(await running.evaluate((e) => getComputedStyle(e).animationName)).toBe("glim-pulse");
+    const swatch = (color: string) => page.evaluate((c) => { const d = document.createElement("i"); d.style.color = c; document.body.append(d); const v = getComputedStyle(d).color; d.remove(); return v; }, color);
+    expect(await running.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await swatch(accent));
+    const muted = await resting.evaluate((e) => getComputedStyle(e).getPropertyValue("--stone-text-muted").trim());
+    expect(await resting.locator(".glim-status-dot").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await swatch(muted));
+    expect(await resting.locator(".glim-status-dot").evaluate((e) => getComputedStyle(e).animationName)).toBe("none");
+    const why = resting.locator(".glim-list-row-status").getByRole("img", { name: "The drive is not connected." });
+    await centre(why);
+    await why.hover();
+    await expect(page.getByRole("tooltip")).toContainText("The drive is not connected.");
+    await relook(page, { motion: "off" });
+    expect(await running.evaluate((e) => getComputedStyle(e).animationName)).toBe("none");
+  });
+
+  test("[list-row-action-tip] the action's bubble says what it does, a greyed action says why", async ({ page }) => {
+    await open(page, "/components/list-row");
+    const states = stage(page, "ListRowStates");
+    const cases = [
+      ["camera-roll", "Copies the new photos now, outside the schedule."],
+      ["photos-sync", "It is running already."],
+    ] as const;
+    for (const [name, tip] of cases) {
+      await page.mouse.move(0, 0);
+      await expect(page.locator(".glim-bubble")).toHaveCount(0);
+      const button = states.getByRole("group", { name, exact: true }).getByRole("button", { name: "Run now" });
+      await centre(button);
+      await button.hover({ force: true });
+      await expect(page.locator(".glim-bubble", { hasText: tip }), name).toBeVisible();
+    }
+    await expect(states.getByRole("group", { name: "photos-sync", exact: true }).getByRole("button", { name: "Run now" })).toBeDisabled();
   });
 
   test("[list-row-window] in a window the More button wears the action's fill", async ({ page }) => {

@@ -47,6 +47,21 @@ export interface ListRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "chil
 
 const stay = (e: MouseEvent) => e.stopPropagation();
 
+function Status({ status }: { status: ListRowStatus }) {
+  const { mark, live } = listRowStatus(status.tone);
+  return (
+    <span className="glim-list-row-status" data-tone={status.tone}>
+      {mark ? <MarkSvg mark={mark} className="glim-status-mark" /> : <span className={live ? "glim-status-dot glim-live" : "glim-status-dot"} aria-hidden="true" />}
+      <span>{status.label}</span>
+      {status.tip && (
+        <span className="glim-list-row-tip" onClick={stay}>
+          <InfoBubble tip={status.tip} />
+        </span>
+      )}
+    </span>
+  );
+}
+
 // The row narrows its action to the glyph below this window width, as a connection row does.
 const NARROW = 640;
 
@@ -81,11 +96,10 @@ export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, v
       ) : (
         nameLine
       )}
-      {badges && <span className="glim-list-row-badges">{badges}</span>}
-      {status && (
-        <span className="glim-list-row-status" data-tone={status.tone}>
-          {listRowStatus(status.tone).mark ? <MarkSvg mark={listRowStatus(status.tone).mark!} className="glim-status-mark" /> : <span className="glim-status-dot" aria-hidden="true" />}
-          <span>{status.label}</span>
+      {(badges || status) && (
+        <span className="glim-list-row-facts">
+          {badges && <span className="glim-list-row-badges">{badges}</span>}
+          {status && <Status status={status} />}
         </span>
       )}
       {value !== undefined && <span className="glim-list-row-value">{value}</span>}
@@ -97,7 +111,7 @@ export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, v
       {/* The menu's clicks pass up the component tree through its portal, so it stands in here, where they stop short of the row. */}
       {(action || menu) && (
         <span className="glim-list-row-end" onClick={stay}>
-          {action && <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />}
+          {action && <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} title={action.tip} compactBelow={NARROW} onClick={action.onClick} />}
           {menu && (
             <IconTipButton
               tip={menu.label}

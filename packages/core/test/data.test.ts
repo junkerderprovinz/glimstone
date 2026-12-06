@@ -40,6 +40,21 @@ test('a settled row shows a dot, a warning or a failure the mark of its state', 
   assert.deepEqual(listRowStatus('fail'), { mark: TOAST_MARKS.fail });
 });
 
+test('a running row shows a dot in the accent that pulses, a resting one a quiet dot', () => {
+  assert.deepEqual(listRowStatus('active'), { mark: undefined, live: true });
+  assert.deepEqual(listRowStatus('idle'), { mark: undefined });
+  assert.equal(declared('.glim-list-row-status[data-tone="active"] > .glim-status-dot', 'background-color'), 'var(--accent)');
+  assert.equal(declared('.glim-list-row-status[data-tone="idle"] > .glim-status-dot', 'background-color'), 'var(--stone-text-muted)');
+});
+
+test('a narrow row moves its badges and its status to a line of their own instead of hiding them', () => {
+  const narrow = css.match(/@container list-row \(max-width: 30rem\) \{([\s\S]*?)\n  \}/)![1]!;
+  assert.doesNotMatch(narrow, /display: none/);
+  assert.match(narrow, /\.glim-list-row-facts \{[^}]*order: 1;[^}]*flex-basis: 100%/);
+  assert.equal(declared('.glim-list-row', 'flex-wrap'), 'wrap');
+  assert.match(css, /\n  \.glim-list-row-facts \{ display: contents; \}/);
+});
+
 test('a row keeps its figures in a column of fixed width at its end', () => {
   assert.equal(declared('.glim-list-row-value', 'width'), 'var(--list-value-w)');
   assert.equal(declared('.glim-list-row-value', 'text-align'), 'end');
