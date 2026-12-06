@@ -15,6 +15,8 @@ const dir = new URL('../', import.meta.url);
 const glyphs: Glyph[] = JSON.parse(readFileSync(new URL('glyphs.json', dir), 'utf8'));
 const listed = readFileSync(new URL('glyphs.md', dir), 'utf8');
 const mapped = readFileSync(new URL('glyph-map.md', dir), 'utf8');
+const lines: { name: string }[] = JSON.parse(readFileSync(new URL('glyphs-line.json', dir), 'utf8'));
+const language = readFileSync(new URL('../../docs/design-language.md', dir), 'utf8');
 
 test('every glyph has a name of its own', () => {
   assert.equal(new Set(glyphs.map((g) => g.name)).size, glyphs.length);
@@ -43,4 +45,16 @@ test('a server and a laptop stand beside the phone and the browser', () => {
     assert.ok(listed.includes(`| \`${name}\` | ${g.means} |`), `${name} in glyphs.md`);
     assert.ok(mapped.includes(`| ${g.means} | \`${name}\` |`), `${name} in glyph-map.md`);
   }
+});
+
+test('a note is a filled sheet on the 14-unit grid with a line drawing of its own', () => {
+  const g = glyphs.find((x) => x.name === 'IconNote');
+  assert.ok(g, 'IconNote');
+  assert.equal(g.viewBox, '0 0 14 14');
+  assert.deepEqual(g.ink, [0, 0, 14, 14]);
+  assert.match(g.svg, /fill="currentColor"/);
+  assert.ok(listed.includes(`| \`IconNote\` | ${g.means} |`), 'IconNote in glyphs.md');
+  assert.ok(mapped.includes(`| ${g.means} | \`IconNote\` |`), 'IconNote in glyph-map.md');
+  assert.ok(lines.some((x) => x.name === 'IconNote'), 'IconNote in glyphs-line.json');
+  assert.ok(language.includes('| `IconNote` | note, comment, annotate | notiz, kommentar, anmerken |'), 'IconNote in the caption table');
 });

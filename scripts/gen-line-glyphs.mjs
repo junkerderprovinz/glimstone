@@ -22,7 +22,7 @@ const LINE = {
   Eye: "eye", EyeOff: "eye-off", Refresh: "rotate-ccw", Retry: "refresh-cw", Upload: "upload", Import: "import", Download: "download",
   Export: "file-output", Search: "search", Play: "play", Pause: "pause", Stop: "square", Power: "power", Sleep: "moon-star",
   Trash: "trash-2", TrashFiles: "file-x", Empty: "list-x", Add: "plus", Close: "x", WindowMinimise: "minus", WindowMaximise: "square",
-  WindowRestore: "copy", Pencil: "pencil", Copy: "copy", Check: "check", Confirm: "circle-check", Reject: "circle-x", Apply: "check-check",
+  WindowRestore: "copy", Pencil: "pencil", Note: "sticky-note", Copy: "copy", Check: "check", Confirm: "circle-check", Reject: "circle-x", Apply: "check-check",
   Undo: "undo-2", Link: "link", Unlink: "unlink", Key: "key-round", KeyRevoke: "key-square", ForgotPassword: "key-round", SignIn: "log-in",
   SignOut: "log-out", Info: "info", Help: "circle-help", More: "ellipsis", Menu: "menu", Save: "save", Unlock: "lock-open", Prune: "scissors",
   Compact: "shrink", Compute: "calculator", Back: "arrow-left", Forward: "arrow-right", Latest: "chevrons-down", First: "chevrons-up",

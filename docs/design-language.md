@@ -1988,6 +1988,7 @@ The table matches a caption in lower case, with trailing spaces, colons, dots an
 | `IconSleep` | spin down | platten anhalten |
 | `IconPower` | shutdown, reboot | herunterfahren, neu starten |
 | `IconPencil` | edit, change, rename | bearbeiten, ändern, umbenennen |
+| `IconNote` | note, comment, annotate | notiz, kommentar, anmerken |
 | `IconCopy` | copy | kopieren |
 | `IconMove` | move, move now | verschieben, jetzt verschieben |
 | `IconCompute` | compute, compute all, calculate | berechnen, alle berechnen |

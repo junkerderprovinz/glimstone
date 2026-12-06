@@ -32,6 +32,7 @@
 | Maximise a window | `IconWindowMaximise` |
 | Restore a maximised window | `IconWindowRestore` |
 | Edit, rename, change | `IconPencil` |
+| Note, comment, annotate | `IconNote` |
 | Copy | `IconCopy` |
 | Test, verify, success | `IconCheck` |
 | Done, confirm, got it | `IconConfirm` |

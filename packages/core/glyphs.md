@@ -91,6 +91,7 @@ Two meanings never share a drawing. `IconCloud` and `IconTabOffsite` are the one
 | `IconWindowMaximise` | Maximise a window | Drawn for GlimStone |
 | `IconWindowRestore` | Restore a maximised window | Drawn for GlimStone |
 | `IconPencil` | Edit, rename, change | Streamline `interface-essential/pencil.svg` |
+| `IconNote` | Note, comment, annotate | Drawn for GlimStone |
 | `IconCopy` | Copy | Tabler Icons, filled `copy` (MIT) |
 | `IconCheck` | Test, verify, success | Drawn for GlimStone |
 | `IconConfirm` | Done, confirm, got it | Streamline `interface-essential/like-1.svg` |

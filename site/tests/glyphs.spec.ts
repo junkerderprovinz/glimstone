@@ -5,9 +5,9 @@ import glyphs from "../../packages/core/glyphs.json" with { type: "json" };
 // measures, so a redrawn path that changes its size shows up here.
 test.beforeEach(({}, info) => test.skip(info.project.metadata.fw !== "react", "framework-free"));
 
-test("the ink recorded for the drawn device glyphs is what the browser measures", async ({ page }) => {
+test("the ink recorded for the drawn glyphs is what the browser measures", async ({ page }) => {
   await page.goto("/");
-  for (const name of ["IconServer", "IconLaptop"]) {
+  for (const name of ["IconServer", "IconLaptop", "IconNote"]) {
     const g = glyphs.find((x) => x.name === name)!;
     const box = await page.evaluate((svg) => {
       const host = document.createElementNS("http://www.w3.org/2000/svg", "svg");
