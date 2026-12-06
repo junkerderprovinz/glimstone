@@ -1,3 +1,7 @@
+## Unreleased
+
+- `GlimGlyphs` gains `desktop`, a screen beside its tower, with a line drawing made for GlimStone on Lucide's grid.
+
 ## 5.0.5
 
 - No changes for Flutter. The crypto window's tiles, marks and QR code are in the web packages.

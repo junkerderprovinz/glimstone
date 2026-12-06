@@ -187,6 +187,7 @@ Two meanings never share a drawing. `IconCloud` and `IconTabOffsite` are the one
 | `IconPhone` | Phone | Streamline `phone/phone-mobile-phone.svg` |
 | `IconServer` | A server, the box an app runs on | Drawn for GlimStone |
 | `IconLaptop` | A laptop | Drawn for GlimStone |
+| `IconDesktop` | A desktop computer, a screen beside its tower | Drawn for GlimStone |
 | `IconBrowser` | Browser | Streamline `programming/browser-website-1.svg` |
 | `IconApp` | Open or show the app | Streamline `programming/application-add.svg` |
 | `IconModules` | Modules | Streamline `programming/module-puzzle-1.svg` |

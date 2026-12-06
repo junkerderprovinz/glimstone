@@ -1,8 +1,9 @@
 // Writes packages/core/glyphs-line.json, the line set the glyph engine shows
 // under data-glyphs="line": for every glyph in glyphs.json that has one, the
-// Lucide drawing that means the same, on Lucide's 24-unit grid. A glyph left
-// out of the table keeps its filled drawing in both styles, and so does every
-// brand mark. With --check it only says whether the file is current.
+// Lucide drawing that means the same, or one drawn for GlimStone where Lucide
+// has none, on Lucide's 24-unit grid. A glyph left out of both tables keeps its
+// filled drawing in both styles, and so does every brand mark. With --check it
+// only says whether the file is current.
 //
 // Run from the repository root: node scripts/gen-line-glyphs.mjs [--check]
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -55,7 +56,17 @@ const LINE = {
   Magnet: "magnet", Cube: "box", Calendar: "calendar", Clock: "clock", Hourglass: "hourglass",
 };
 
+// Drawn on Lucide's grid with its stroke, so they sit among its icons unseen.
+const DRAWN = {
+  Desktop:
+    '<rect width="12" height="9" x="2" y="6" rx="2" /><path d="M8 15v4" /><path d="M5 19h6" /><rect width="5" height="14" x="17" y="5" rx="1.5" /><path d="M19 9h1" /><path d="M19.5 16h.01" />',
+};
+
 const names = new Set(glyphs.map((g) => g.name));
+const drawn = Object.entries(DRAWN).map(([name, svg]) => {
+  if (!names.has(`Icon${name}`)) throw new Error(`no glyph Icon${name} in glyphs.json`);
+  return { name: `Icon${name}`, source: "Drawn for GlimStone", svg };
+});
 const entries = Object.entries(LINE).map(([name, icon]) => {
   if (!names.has(`Icon${name}`)) throw new Error(`no glyph Icon${name} in glyphs.json`);
   const file = join(icons, `${icon}.svg`);
@@ -70,6 +81,7 @@ const entries = Object.entries(LINE).map(([name, icon]) => {
     .join("");
   return { name: `Icon${name}`, source: `Lucide ${icon}`, svg };
 });
+entries.push(...drawn);
 // In the order of glyphs.json, so a diff of the two lines up.
 const order = new Map(glyphs.map((g, i) => [g.name, i]));
 entries.sort((a, b) => order.get(a.name) - order.get(b.name));

@@ -7,7 +7,7 @@ test.beforeEach(({}, info) => test.skip(info.project.metadata.fw !== "react", "f
 
 test("the ink recorded for the drawn device glyphs is what the browser measures", async ({ page }) => {
   await page.goto("/");
-  for (const name of ["IconServer", "IconLaptop"]) {
+  for (const name of ["IconServer", "IconLaptop", "IconDesktop"]) {
     const g = glyphs.find((x) => x.name === name)!;
     const box = await page.evaluate((svg) => {
       const host = document.createElementNS("http://www.w3.org/2000/svg", "svg");

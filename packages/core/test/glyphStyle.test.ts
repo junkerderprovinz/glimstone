@@ -24,7 +24,7 @@ beforeEach(() => {
   root = fakeDocument();
 });
 
-test('the line set matches what its generator writes from Lucide', () => {
+test('the line set matches what its generator writes', () => {
   const run = spawnSync(process.execPath, [fileURLToPath(new URL('../../../scripts/gen-line-glyphs.mjs', import.meta.url)), '--check'], { encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
 });
@@ -38,7 +38,7 @@ test('every line glyph stands for a filled one, once, and covers most of the set
 
 test('a line glyph is drawn with strokes, a filled dot at most, on Lucide\'s grid', () => {
   for (const l of lines) {
-    assert.match(l.source, /^Lucide [a-z0-9-]+$/, l.name);
+    assert.match(l.source, /^(Lucide [a-z0-9-]+|Drawn for GlimStone)$/, l.name);
     assert.doesNotMatch(l.svg, /<(?!circle)\w+[^>]*fill="(?!none)/, l.name);
     assert.doesNotMatch(l.svg, /<svg|class=|style=/, l.name);
   }

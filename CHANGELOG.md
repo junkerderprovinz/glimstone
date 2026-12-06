@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## ✨ Added
+
+- **`IconDesktop`** in the glyph assortment, a screen on its stand beside its tower, drawn flat from the front on the 14-unit grid like `IconServer` and `IconLaptop`. Lucide has no such icon, so its line drawing is drawn for GlimStone on Lucide's grid and stroke, and `GlimGlyphs` in Flutter gains `desktop`.
+
 ## 5.0.5 - 2026-12-05
 
 GlimStone 5.0.5 draws the crypto window's coins as square tiles with their marks and brings back its QR code.
