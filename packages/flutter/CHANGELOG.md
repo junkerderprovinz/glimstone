@@ -1,3 +1,7 @@
+## 5.0.6
+
+- No changes for Flutter. The list groups, the hue choice, the one update switch and the empty cards are in the web packages.
+
 ## 5.0.5
 
 - No changes for Flutter. The crypto window's tiles, marks and QR code are in the web packages.
