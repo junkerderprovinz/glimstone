@@ -69,3 +69,22 @@ for (const layout of LAYOUTS) {
     });
   }
 }
+
+for (const [theme, look] of Object.entries(THEMES)) {
+  test(`a sub-card stands off a window as far as it stands off a card, ${theme}`, async ({ page }) => {
+    await open(page, "/components/sub-card", look);
+    const lift = (host: string) =>
+      page.evaluate((host) => {
+        const outer = document.createElement("div");
+        outer.className = host;
+        outer.dataset.probe = host;
+        outer.innerHTML = '<section class="glim-subcard"><p>Probe</p></section>';
+        document.body.append(outer);
+      }, host);
+    await lift("glim-card");
+    await lift("glim-modal-card");
+    const onCard = await contrast(page.locator('[data-probe="glim-card"] .glim-subcard'), true);
+    const onWindow = await contrast(page.locator('[data-probe="glim-modal-card"] .glim-subcard'), true);
+    expect(onWindow, `card ${onCard.toFixed(3)}, window ${onWindow.toFixed(3)}`).toBeGreaterThanOrEqual(onCard * 0.95);
+  });
+}

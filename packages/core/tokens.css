@@ -4246,6 +4246,19 @@
     --stone-surface2: light-dark(oklch(from var(--accent) 0.94 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.28 min(calc(c * 0.07), 0.011) h));
   }
 
+  /* A window floats a step above the card on the dark ramps, about where a
+     sub-card sits, so inside a window the steps a sub-card, a well and a pill
+     stand on move one step up with it. The light ramp's window is the card's
+     white and keeps the card's steps. */
+  :is(.glim-modal-card, .glim-window) {
+    --stone-surface2: light-dark(oklch(from var(--accent) 0.955 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.33 min(calc(c * 0.07), 0.011) h));
+    --stone-surface3: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.4 min(calc(c * 0.07), 0.011) h));
+  }
+  :where([data-oled]) :is(.glim-modal-card, .glim-window) {
+    --stone-surface2: light-dark(oklch(from var(--accent) 0.955 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.335 min(calc(c * 0.07), 0.011) h));
+    --stone-surface3: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.39 min(calc(c * 0.07), 0.011) h));
+  }
+
   /* The notch speaks louder on a window than on a card. */
   :is(.glim-window-title, .glim-modal-title) .glim-badge--heading {
     --badge-h: 28px;
