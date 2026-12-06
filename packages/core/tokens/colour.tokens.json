@@ -119,7 +119,7 @@
     "surface-overlay": {
       "$value": "#ffffff",
       "$type": "color",
-      "$description": "Whatever floats over the page, a menu, a list, a bubble, a toast or a window: one stone step above the card on the dark ramps, so it stands off the card it opens over without a frame. On the light ramp it is white, the card's own, and its shadow lifts it.",
+      "$description": "Whatever floats over the page, a menu, a list, a bubble or a toast: one stone step above the card on the dark ramps, so it stands off the card it opens over without a frame. On the light ramp it is white, the card's own, and its shadow lifts it.",
       "$extensions": {
         "org.glimstone": {
           "dark": "oklch(from {colour.accent} 0.275 min(calc(c * 0.07), 0.011) h)",

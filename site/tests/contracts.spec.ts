@@ -6695,10 +6695,10 @@ test.describe("Fortress", () => {
 
   // Stone steps by their OKLCH lightness, since the browsers write the hue to
   // a different number of places.
-  for (const [name, look, card, row, floating] of [
-    ["dark", { theme: "dark" }, /^oklch\(0\.235 /, /^oklch\(0\.29 /, /^oklch\(0\.275 /],
+  for (const [name, look, card, row, window] of [
+    ["dark", { theme: "dark" }, /^oklch\(0\.235 /, /^oklch\(0\.29 /, /^oklch\(0\.235 /],
     ["light", { theme: "light" }, /^oklch\(0\.997 /, /^oklch\(0\.955 /, /^rgb\(255, 255, 255\)$/],
-    ["OLED", { theme: "dark", oled: true }, /^oklch\(0\.22 /, /^oklch\(0\.28 /, /^oklch\(0\.28 /],
+    ["OLED", { theme: "dark", oled: true }, /^oklch\(0\.22 /, /^oklch\(0\.28 /, /^oklch\(0\.22 /],
   ] as const) {
     test(`[fortress-modes] the cards and rows take the ${name} surfaces`, async ({ page }) => {
       await open(page, "/components/fortress", look);
@@ -6713,7 +6713,7 @@ test.describe("Fortress", () => {
       await stage(page, "FortressStatus").locator('[data-hook="report"]').click();
       const win = page.getByRole("dialog");
       const surface = await win.evaluate((w) => getComputedStyle(w).backgroundColor);
-      expect(surface).toMatch(floating);
+      expect(surface).toMatch(window);
     });
   }
 

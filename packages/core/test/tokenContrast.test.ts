@@ -573,14 +573,16 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
   });
 }
 
-// What floats over the page and holds a button: a window, a toast, a popover,
-// a hover card and a floating panel.
+// What floats over the page on a ground of its own and holds a button: a toast,
+// a popover, a hover card and a floating panel. A window stands on the card's
+// step and joins them only where a row lights up.
+const OVERLAY = ':is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel)';
 const FLOATING = ':is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel)';
 
 for (const [themeName, theme] of Object.entries(THEMES)) {
-  test(`a quiet button stands a visible step off a window and lights one more on ${themeName}`, () => {
-    const rest = fillOf(`${FLOATING} .glim-btn--subtle`);
-    const lit = fillOf(`${FLOATING} .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)`);
+  test(`a quiet button stands a visible step off a toast or a popover and lights one more on ${themeName}`, () => {
+    const rest = fillOf(`${OVERLAY} .glim-btn--subtle`);
+    const lit = fillOf(`${OVERLAY} .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)`);
     const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
       const scope = withAccent(theme, accent);
       const ground = resolve('var(--surface-overlay)', scope);
@@ -598,11 +600,12 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
   });
 }
 
-// The selectors that fill a list row's More button in a window and the action
-// beside it, at rest, on the lit row and under the pointer.
+// The selectors that fill a list row's More button in a window or over the page
+// and the action beside it, at rest, on the lit row and under the pointer.
 const LIT_ROW = '.glim-list-row:is(:hover, :focus-within)';
 const MORE_IN_WINDOW: Record<string, [string, string]> = {
-  'at rest': [`${FLOATING} .glim-list-row-more`, `${FLOATING} .glim-btn--subtle`],
+  'at rest in a window': ['.glim-modal-card .glim-list-row-more', '.glim-btn--subtle'],
+  'at rest over the page': [`${OVERLAY} .glim-list-row-more`, `${OVERLAY} .glim-btn--subtle`],
   'on the lit row': [`${FLOATING} ${LIT_ROW} .glim-list-row-more`, `${LIT_ROW} > .glim-list-row-end > .glim-btn-subtle:not(:disabled, :hover, :focus-visible)`],
   'under the pointer': [
     `${FLOATING} ${LIT_ROW} .glim-list-row-more:is(:hover, :focus-visible)`,
@@ -614,17 +617,24 @@ test("a list row's More button wears the fill of the action beside it in a windo
   for (const [state, [more, action]] of Object.entries(MORE_IN_WINDOW)) assert.equal(fillOf(more), fillOf(action), state);
 });
 
+const MORE_GROUNDS: [string, string, string][] = [
+  ['in a window', '--stone-surface', 'at rest in a window'],
+  ['over the page', '--surface-overlay', 'at rest over the page'],
+];
+
 for (const [themeName, theme] of Object.entries(THEMES)) {
-  test(`a list row's More button stands a visible step off a window and off the lit row on ${themeName}`, () => {
-    const [rest, lit] = [fillOf(MORE_IN_WINDOW['at rest']![0]), fillOf(MORE_IN_WINDOW['on the lit row']![0])];
+  test(`a list row's More button stands a visible step off what holds it and off the lit row on ${themeName}`, () => {
+    const lit = fillOf(MORE_IN_WINDOW['on the lit row']![0]);
     const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
       const scope = withAccent(theme, accent);
-      const ground = resolve('var(--surface-overlay)', scope);
-      const row = parse(over(resolve('var(--hover)', scope), ground));
-      const steps: [string, string, string][] = [
-        ['at rest', hex(ground), over(resolve(rest, scope), ground)],
-        ['on the lit row', hex(row), over(resolve(lit, scope), row)],
-      ];
+      const steps: [string, string, string][] = MORE_GROUNDS.flatMap(([where, token, state]) => {
+        const ground = resolve(`var(${token})`, scope);
+        const row = parse(over(resolve('var(--hover)', scope), ground));
+        return [
+          [`at rest ${where}`, hex(ground), over(resolve(fillOf(MORE_IN_WINDOW[state]![0]), scope), ground)],
+          [`on the lit row ${where}`, hex(row), over(resolve(lit, scope), row)],
+        ] as [string, string, string][];
+      });
       return steps.flatMap(([what, a, b]) => {
         const r = contrastRatio(a, b);
         return r < MIN_HOVER_STEP ? [`${accent} ${what}: ${r.toFixed(3)}:1`] : [];

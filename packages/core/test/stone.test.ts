@@ -57,7 +57,7 @@ test('where the browser draws squircles, the soft corners take one', () => {
 });
 
 const FLOATING = [
-  '.glim-menu', '.glim-popover', '.glim-select-content', '.glim-bubble', '.glim-toast-card', '.glim-modal-card',
+  '.glim-menu', '.glim-popover', '.glim-select-content', '.glim-bubble', '.glim-toast-card',
   '.glim-hovercard', '.glim-date-panel', '.glim-picker-popover', '.glim-picker-panel--float', '.glim-fpanel',
 ];
 
@@ -68,6 +68,10 @@ test('whatever floats over the page stands on a surface step of its own', () => 
     assert.ok(!fills.includes('var(--stone-surface)'), layer);
   }
   assert.match(css, /\.glim-bubble::before \{[^}]*border-color: transparent transparent var\(--surface-overlay\) transparent;/);
+});
+
+test("a window stands on the card's step, white on the light ramp", () => {
+  assert.deepEqual(declared('.glim-modal-card', 'background-color'), ['light-dark(#ffffff, var(--stone-surface))']);
 });
 
 test('the scrim behind a window is lighter and blurs the page a little more', () => {

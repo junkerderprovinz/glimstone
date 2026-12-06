@@ -282,10 +282,10 @@
   --stone-surface3: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.36 min(calc(c * 0.07), 0.011) h));
   --stone-hover-raised: light-dark(oklch(from var(--accent) 0.86 min(calc(c * 0.05), 0.009) h), oklch(from var(--accent) 0.44 min(calc(c * 0.07), 0.011) h));
 
-  /* Whatever floats over the page, a menu, a list, a bubble, a toast or a
-     window: one stone step above the card on the dark ramps, so it stands off
-     the card it opens over without a frame. On the light ramp it is white, the
-     card's own, and its shadow lifts it. */
+  /* Whatever floats over the page, a menu, a list, a bubble or a toast: one
+     stone step above the card on the dark ramps, so it stands off the card it
+     opens over without a frame. On the light ramp it is white, the card's own,
+     and its shadow lifts it. */
   --surface-overlay: light-dark(#ffffff, oklch(from var(--accent) 0.275 min(calc(c * 0.07), 0.011) h));
 
   /* A switch that is off: 3:1 against the card and against the knob, so the
@@ -2695,7 +2695,7 @@
   :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
     background-color: var(--hover-raised);
   }
-  :is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
+  :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
     background-color: light-dark(var(--hover), var(--hover-raised));
   }
   :is(.glim-btn-neutral, .glim-btn-subtle):not(:disabled):is(:hover, :focus-visible) > .glim-btn-glyph,
@@ -3871,7 +3871,10 @@
     max-width: 28rem;
     max-height: 85vh;
     border-radius: var(--radius-card);
-    background-color: var(--surface-overlay);
+    /* The card's step on the dark ramps, so a sub-card, a well or a quiet
+       button stands off a window as it does off a card. The shadow lifts the
+       window off the page. */
+    background-color: light-dark(#ffffff, var(--stone-surface));
     box-shadow: var(--elevation-modal), var(--hairline);
   }
   .glim-modal-card--wide { max-width: 32rem; }
@@ -4244,19 +4247,6 @@
   }
   :where(:root[data-layout="flat"][data-oled]) :is(.glim-card, .glim-panel) {
     --stone-surface2: light-dark(oklch(from var(--accent) 0.94 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.28 min(calc(c * 0.07), 0.011) h));
-  }
-
-  /* A window floats a step above the card on the dark ramps, about where a
-     sub-card sits, so inside a window the steps a sub-card, a well and a pill
-     stand on move one step up with it. The light ramp's window is the card's
-     white and keeps the card's steps. */
-  :is(.glim-modal-card, .glim-window) {
-    --stone-surface2: light-dark(oklch(from var(--accent) 0.955 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.33 min(calc(c * 0.07), 0.011) h));
-    --stone-surface3: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.4 min(calc(c * 0.07), 0.011) h));
-  }
-  :where([data-oled]) :is(.glim-modal-card, .glim-window) {
-    --stone-surface2: light-dark(oklch(from var(--accent) 0.955 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.335 min(calc(c * 0.07), 0.011) h));
-    --stone-surface3: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.39 min(calc(c * 0.07), 0.011) h));
   }
 
   /* The notch speaks louder on a window than on a card. */
@@ -5952,7 +5942,7 @@
   /* On the dark ramps what floats over the page stands within a hair of
      surface2, so a quiet button there steps up one surface as it does in a
      sub-card. On the light ramp it is as white as a card and keeps surface2. */
-  :is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-btn--subtle {
+  :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-btn--subtle {
     background-color: light-dark(var(--stone-surface2), var(--stone-surface3));
   }
   :where(:root:not([data-layout="flat"])) .glim-subcard .glim-sel--chip .glim-sel-seg:not(.glim-active):not(:disabled):hover,
@@ -6882,7 +6872,8 @@
   /* In a window and whatever else floats over the page the buttons around the
      More button are filled and a bare glyph hardly reads as a button, so there
      it wears the action's fill beside it, in each state below too (rule 38). */
-  :is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-list-row-more {
+  .glim-modal-card .glim-list-row-more { background-color: var(--stone-surface2); }
+  :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-list-row-more {
     background-color: light-dark(var(--stone-surface2), var(--stone-surface3));
   }
   /* The lit row already wears --hover, which a quiet button would hover to and
