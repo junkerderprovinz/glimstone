@@ -21,6 +21,7 @@ import {
   passkeysAllowedAt,
   signInCardGlyphKey,
   signInCardNotice,
+  signInCardWaiting,
   signInPasswordAsks,
   signInPasswordElsewhere,
   signInTileCards,
@@ -465,6 +466,20 @@ test('an open app keeps every card and says which ones are ready once there is a
   const when = (iso: string) => iso;
   assert.equal(tokenFacts(text, { id: 't', name: 'n', scopes: [], created: 'c', endsWhenClosed: true }, when).at(-1), 'ends when the app closes');
   assert.equal(signInPasswordElsewhere(text, flow.state()), null);
+});
+
+test('an open app keeps the button of two-factor, passkeys and sessions, greyed, until there is a password', async () => {
+  const { api } = kit({ me: async () => ok({ ...ME, via: 'open', password: false, account: undefined }) });
+  const { flow } = tile(api);
+  await flow.refresh();
+  assert.deepEqual(signInCardWaiting(text, flow.state(), 'twoFactor'), { label: text.twoFactor.setUp, key: 'setUp' });
+  assert.deepEqual(signInCardWaiting(text, flow.state(), 'passkeys'), { label: text.passkeys.add, key: 'add' });
+  assert.deepEqual(signInCardWaiting(text, flow.state(), 'sessions'), { label: text.sessions.endOthers, key: 'endOthers' });
+  for (const card of ['askPassword', 'accounts', 'tokens', 'services'] as const) assert.equal(signInCardWaiting(text, flow.state(), card), null);
+  const { api: signed } = kit({ me: async () => ok({ ...ME, password: false }) });
+  const other = tile(signed);
+  await other.flow.refresh();
+  assert.equal(signInCardWaiting(text, other.flow.state(), 'twoFactor'), null);
 });
 
 test('a new service hands its newcomers the app\'s ordinary role, and the role goes with the save', async () => {

@@ -30,6 +30,7 @@ import {
   signInWhen,
   signInCardGlyphKey,
   signInCardNotice,
+  signInCardWaiting,
   signInPasswordAsks,
   signInPasswordElsewhere,
   signInShortHint,
@@ -174,8 +175,24 @@ function rowText(text: SignInTileText, edit = text.services.edit) {
 }
 
 // A card that waits for a password draws the empty state its list would, with the card's glyph.
-function Notice(props: { notice: { title: string }; glyph: JSX.Element }) {
-  return <EmptyState nested glyph={props.glyph} title={props.notice.title} />;
+function Notice(props: { notice: { title: string }; glyph: JSX.Element; button?: { label: string; labelKey: string } | null }) {
+  return (
+    <Show when={props.button} fallback={<EmptyState nested glyph={props.glyph} title={props.notice.title} />}>
+      {(button) => (
+        <div class="glim-signin-tile-body">
+          <EmptyState nested glyph={props.glyph} title={props.notice.title} />
+          <div class="glim-signin-tile-foot glim-empty-foot">
+            <Button label={button().label} labelKey={button().labelKey} disabled title={props.notice.title} />
+          </div>
+        </div>
+      )}
+    </Show>
+  );
+}
+
+function waitingButton({ s, own, keys }: Ctx, card: Exclude<SignInTileCard, "password">) {
+  const w = signInCardWaiting(own.text, s(), card);
+  return w && { label: w.label, labelKey: keys()[w.key] };
 }
 
 function PasswordCard(props: CardProps) {
@@ -291,7 +308,7 @@ function TwoFactorCard(props: CardProps) {
   const on = () => !!s().me?.twoFactor;
   return (
     <Card title={t().title} hint={t().hint} hueIndex={props.hue} data-signin-card="twoFactor">
-      <Show when={!signInCardNotice(own.text, s(), "twoFactor")} fallback={<Notice notice={signInCardNotice(own.text, s(), "twoFactor")!} glyph={glyphFor(props.ctx.keys()[signInCardGlyphKey("twoFactor")])} />}>
+      <Show when={!signInCardNotice(own.text, s(), "twoFactor")} fallback={<Notice notice={signInCardNotice(own.text, s(), "twoFactor")!} glyph={glyphFor(props.ctx.keys()[signInCardGlyphKey("twoFactor")])} button={waitingButton(props.ctx, "twoFactor")} />}>
         <div class="glim-signin-tile-body">
           <Show when={on()} fallback={<EmptyState nested glyph={glyphFor(keys().setUp)} title={t().none} />}>
             <FieldRowGroup>
@@ -322,7 +339,7 @@ function PasskeysCard(props: CardProps) {
   const here = () => s().passkeysHere;
   return (
     <Card title={t().title} hint={t().hint} hueIndex={props.hue} data-signin-card="passkeys">
-      <Show when={!signInCardNotice(own.text, s(), "passkeys")} fallback={<Notice notice={signInCardNotice(own.text, s(), "passkeys")!} glyph={glyphFor(props.ctx.keys()[signInCardGlyphKey("passkeys")])} />}>
+      <Show when={!signInCardNotice(own.text, s(), "passkeys")} fallback={<Notice notice={signInCardNotice(own.text, s(), "passkeys")!} glyph={glyphFor(props.ctx.keys()[signInCardGlyphKey("passkeys")])} button={waitingButton(props.ctx, "passkeys")} />}>
         <div class="glim-signin-tile-body">
           <Show when={!here()}>
             <UnavailableNotice title={t().unavailableTitle} reason={t().unavailable} />
@@ -370,7 +387,7 @@ function SessionsCard(props: CardProps) {
   const others = () => s().sessions.some((x) => !x.current);
   return (
     <Card title={t().title} hint={t().hint} hueIndex={props.hue} data-signin-card="sessions">
-      <Show when={!signInCardNotice(own.text, s(), "sessions")} fallback={<Notice notice={signInCardNotice(own.text, s(), "sessions")!} glyph={glyphFor(props.ctx.keys()[signInCardGlyphKey("sessions")])} />}>
+      <Show when={!signInCardNotice(own.text, s(), "sessions")} fallback={<Notice notice={signInCardNotice(own.text, s(), "sessions")!} glyph={glyphFor(props.ctx.keys()[signInCardGlyphKey("sessions")])} button={waitingButton(props.ctx, "sessions")} />}>
         <div class="glim-signin-tile-body">
           <div class="glim-signin-tile-rows">
             <For each={s().sessions}>

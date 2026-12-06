@@ -20,6 +20,7 @@ import {
   signInWhen,
   signInCardGlyphKey,
   signInCardNotice,
+  signInCardWaiting,
   signInPasswordAsks,
   signInPasswordElsewhere,
   signInShortHint,
@@ -109,6 +110,7 @@ const err = (field: SignInTileField) => (s.value.invalid?.field === field ? s.va
 const shown = computed(() => signInTileCards(s.value, props.cards));
 // A card that waits for a password draws the empty state its list would, with the card's glyph.
 const notice = (card: Exclude<SignInTileCard, "password">) => signInCardNotice(props.text, s.value, card);
+const waiting = (card: Exclude<SignInTileCard, "password">) => signInCardWaiting(props.text, s.value, card);
 const elsewhere = computed(() => signInPasswordElsewhere(props.text, s.value));
 const had = computed(() => !!s.value.me?.password);
 const asks = computed(() => signInPasswordAsks(s.value, props.cards) && !s.value.editing);
@@ -194,7 +196,13 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
       </Card>
 
       <Card v-else-if="c === 'twoFactor'" :title="text.twoFactor.title" :hint="text.twoFactor.hint" :hue-index="hueStart + i" data-signin-card="twoFactor">
-        <EmptyState v-if="notice('twoFactor')" nested :glyph="glyph(keys[signInCardGlyphKey('twoFactor')])" :title="notice('twoFactor')!.title" />
+        <div v-if="waiting('twoFactor')" class="glim-signin-tile-body">
+          <EmptyState nested :glyph="glyph(keys[signInCardGlyphKey('twoFactor')])" :title="notice('twoFactor')!.title" />
+          <div class="glim-signin-tile-foot glim-empty-foot">
+            <Button :label="waiting('twoFactor')!.label" :label-key="keys[waiting('twoFactor')!.key]" disabled :title="notice('twoFactor')!.title" />
+          </div>
+        </div>
+        <EmptyState v-else-if="notice('twoFactor')" nested :glyph="glyph(keys[signInCardGlyphKey('twoFactor')])" :title="notice('twoFactor')!.title" />
         <div v-else class="glim-signin-tile-body">
           <FieldRowGroup v-if="s.me?.twoFactor">
             <FieldRow :label="text.twoFactor.state" :value="text.twoFactor.on" tone="ok" />
@@ -212,7 +220,13 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
       </Card>
 
       <Card v-else-if="c === 'passkeys'" :title="text.passkeys.title" :hint="text.passkeys.hint" :hue-index="hueStart + i" data-signin-card="passkeys">
-        <EmptyState v-if="notice('passkeys')" nested :glyph="glyph(keys[signInCardGlyphKey('passkeys')])" :title="notice('passkeys')!.title" />
+        <div v-if="waiting('passkeys')" class="glim-signin-tile-body">
+          <EmptyState nested :glyph="glyph(keys[signInCardGlyphKey('passkeys')])" :title="notice('passkeys')!.title" />
+          <div class="glim-signin-tile-foot glim-empty-foot">
+            <Button :label="waiting('passkeys')!.label" :label-key="keys[waiting('passkeys')!.key]" disabled :title="notice('passkeys')!.title" />
+          </div>
+        </div>
+        <EmptyState v-else-if="notice('passkeys')" nested :glyph="glyph(keys[signInCardGlyphKey('passkeys')])" :title="notice('passkeys')!.title" />
         <div v-else class="glim-signin-tile-body">
           <UnavailableNotice v-if="!s.passkeysHere" :title="text.passkeys.unavailableTitle">{{ text.passkeys.unavailable }}</UnavailableNotice>
           <div v-if="s.passkeys.length > 0" class="glim-signin-tile-rows">
@@ -238,7 +252,13 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
       </Card>
 
       <Card v-else-if="c === 'sessions'" :title="text.sessions.title" :hint="text.sessions.hint" :hue-index="hueStart + i" data-signin-card="sessions">
-        <EmptyState v-if="notice('sessions')" nested :glyph="glyph(keys[signInCardGlyphKey('sessions')])" :title="notice('sessions')!.title" />
+        <div v-if="waiting('sessions')" class="glim-signin-tile-body">
+          <EmptyState nested :glyph="glyph(keys[signInCardGlyphKey('sessions')])" :title="notice('sessions')!.title" />
+          <div class="glim-signin-tile-foot glim-empty-foot">
+            <Button :label="waiting('sessions')!.label" :label-key="keys[waiting('sessions')!.key]" disabled :title="notice('sessions')!.title" />
+          </div>
+        </div>
+        <EmptyState v-else-if="notice('sessions')" nested :glyph="glyph(keys[signInCardGlyphKey('sessions')])" :title="notice('sessions')!.title" />
         <div v-else class="glim-signin-tile-body">
           <div class="glim-signin-tile-rows">
             <ConnectionRow

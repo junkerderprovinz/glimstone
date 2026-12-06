@@ -52,6 +52,7 @@
     signInWhen,
     signInCardGlyphKey,
     signInCardNotice,
+    signInCardWaiting,
     signInPasswordAsks,
     signInPasswordElsewhere,
     signInShortHint,
@@ -140,10 +141,21 @@
   }
 </script>
 
-<!-- A card that waits for a password draws the empty state its list would, with the card's glyph. -->
+<!-- A card that waits for a password draws the empty state its list would, with the card's glyph,
+     over its button greyed where it has one. -->
 {#snippet cardNotice(card: Exclude<SignInTileCard, "password">)}
   {@const n = notice(card)!}
-  <EmptyState nested glyph={glyph(keys[signInCardGlyphKey(card)])} title={n.title} />
+  {@const w = signInCardWaiting(text, s, card)}
+  {#if w}
+    <div class="glim-signin-tile-body">
+      <EmptyState nested glyph={glyph(keys[signInCardGlyphKey(card)])} title={n.title} />
+      <div class="glim-signin-tile-foot glim-empty-foot">
+        <Button label={w.label} labelKey={keys[w.key]} disabled title={n.title} />
+      </div>
+    </div>
+  {:else}
+    <EmptyState nested glyph={glyph(keys[signInCardGlyphKey(card)])} title={n.title} />
+  {/if}
 {/snippet}
 
 {#snippet askPasswordRow()}

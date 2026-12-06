@@ -976,6 +976,22 @@ export function signInCardNotice(
 }
 
 /**
+ * The button a card keeps, greyed under its notice, while the app is open, so
+ * the card shows what it will offer once there is a password, or `null`.
+ */
+export function signInCardWaiting(
+  text: SignInTileText,
+  s: SignInTileState,
+  card: Exclude<SignInTileCard, "password">,
+): { label: string; key: keyof SignInTileLabelKeys } | null {
+  if (s.me?.via !== "open") return null;
+  if (card === "twoFactor") return { label: text.twoFactor.setUp, key: "setUp" };
+  if (card === "passkeys") return { label: text.passkeys.add, key: "add" };
+  if (card === "sessions") return { label: text.sessions.endOthers, key: "endOthers" };
+  return null;
+}
+
+/**
  * The label key whose glyph a card's notice wears, the glyph its rows or its
  * empty state wear, so a card waiting for a password looks like any empty list.
  */

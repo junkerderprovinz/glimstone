@@ -5814,10 +5814,18 @@ test.describe("SignInTile", () => {
     await expect(cardOf(page, "password", name).locator(".glim-empty-title")).toHaveText("No password yet");
     await expect(cardOf(page, "password", name).locator('[data-glim="FieldRow"]')).toHaveCount(0);
     await expect(cardOf(page, "askPassword", name)).toHaveCount(0);
-    for (const card of ["twoFactor", "passkeys", "sessions"]) {
+    const waiting = { twoFactor: "Set up", passkeys: "Add a passkey", sessions: "Sign out everywhere else" };
+    for (const [card, label] of Object.entries(waiting)) {
       await expect(cardOf(page, card, name).locator(".glim-empty-title")).toHaveText("Ready once there’s a password");
       await expect(cardOf(page, card, name).locator(".glim-empty-glyph svg")).toHaveCount(1);
-      await expect(cardOf(page, card, name).locator(".glim-btn")).toHaveCount(0);
+      await expect(cardOf(page, card, name).locator(".glim-btn")).toHaveCount(1);
+      const button = cardOf(page, card, name).getByRole("button", { name: label });
+      await expect(button).toBeDisabled();
+      await page.mouse.move(0, 0);
+      await expect(page.locator(".glim-bubble")).toHaveCount(0);
+      await centre(button);
+      await button.hover({ force: true });
+      await expect(page.locator(".glim-bubble", { hasText: "Ready once there’s a password" }), card).toBeVisible();
     }
     await expect(cardOf(page, "services", name).getByRole("button", { name: "Add a sign-in service" })).toBeVisible();
     await expect(cardOf(page, "services", name).locator(".glim-empty-title")).toHaveText("No sign-in service yet");

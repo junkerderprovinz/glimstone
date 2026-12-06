@@ -29,6 +29,7 @@ import {
   signInWhen,
   signInCardGlyphKey,
   signInCardNotice,
+  signInCardWaiting,
   signInShortHint,
   signInPasswordAsks,
   signInPasswordElsewhere,
@@ -177,8 +178,21 @@ function rowText(ctx: Ctx, edit = ctx.text.services.edit) {
 }
 
 // A card that waits for a password draws the empty state its list would, with the card's glyph.
-function Notice({ notice, glyph }: { notice: { title: string }; glyph: ReactNode }) {
-  return <EmptyState nested glyph={glyph} title={notice.title} />;
+function Notice({ notice, glyph, button }: { notice: { title: string }; glyph: ReactNode; button?: { label: string; labelKey: string } | null }) {
+  if (!button) return <EmptyState nested glyph={glyph} title={notice.title} />;
+  return (
+    <div className="glim-signin-tile-body">
+      <EmptyState nested glyph={glyph} title={notice.title} />
+      <div className="glim-signin-tile-foot glim-empty-foot">
+        <Button label={button.label} labelKey={button.labelKey} disabled title={notice.title} />
+      </div>
+    </div>
+  );
+}
+
+function waitingButton({ s, text, keys }: Ctx, card: Exclude<SignInTileCard, "password">) {
+  const w = signInCardWaiting(text, s, card);
+  return w && { label: w.label, labelKey: keys[w.key] };
 }
 
 function PasswordCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
@@ -280,7 +294,7 @@ function TwoFactorCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
   return (
     <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="twoFactor">
       {notice ? (
-        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("twoFactor")])} />
+        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("twoFactor")])} button={waitingButton(ctx, "twoFactor")} />
       ) : (
         <div className="glim-signin-tile-body">
           {on ? (
@@ -315,7 +329,7 @@ function PasskeysCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
   return (
     <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="passkeys">
       {notice ? (
-        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("passkeys")])} />
+        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("passkeys")])} button={waitingButton(ctx, "passkeys")} />
       ) : (
         <div className="glim-signin-tile-body">
           {!here && <UnavailableNotice title={t.unavailableTitle} reason={t.unavailable} />}
@@ -361,7 +375,7 @@ function SessionsCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
   if (notice) {
     return (
       <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="sessions">
-        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("sessions")])} />
+        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("sessions")])} button={waitingButton(ctx, "sessions")} />
       </Card>
     );
   }
