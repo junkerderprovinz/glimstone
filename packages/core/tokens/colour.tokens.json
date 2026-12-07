@@ -8,7 +8,7 @@
           {
             "name": "oled",
             "selector": "[data-oled]",
-            "$description": "OLED, the dark ramp on true black for OLED and AMOLED screens (rule 43). `data-oled` on <html> asks for it and counts only while the dark ramp shows, chosen or from the system, so each value keeps the light ramp's own as its first half. The surfaces move a little down and keep their order and their distances, so every rule that names a step still lands on the step it meant. The card stays far enough off the black to read as a surface without the shadow, which black swallows: 1.2:1 against it. The hover keeps its place just under surface3, and hover-raised is the step above surface3, as on the dark ramp. The text ramp, the accent and the state hues stay: they were measured on darker grounds than they get here.\n\nThe elevation stays dark's shadow. It vanishes on black, and a ring in its place would read as a frame round every card, so a card's near-black is its edge. Over a card the shadow still lifts a bubble or a menu off it. The switch track stays on dark's step rather than following surface3 down, where it would lose its 3:1 on the card. The opaque warning chip stands further from a near-black card than from dark's, and the hairline and the scrim lose nothing on black, so they stay as well. A lit brand tile in a near-black colour, such as GitHub's, would vanish into the card, so --tile-edge rings every lit tile."
+            "$description": "OLED, the dark ramp on true black for OLED and AMOLED screens (rule 43). `data-oled` on <html> asks for it and counts only while the dark ramp shows, chosen or from the system, so each value keeps the light ramp's own as its first half. The surfaces move a little down and keep their order and their distances, so every rule that names a step still lands on the step it meant. The card stays far enough off the black to read as a surface without the shadow, which black swallows: 1.2:1 against it. The hover keeps its place just under surface3, and hover-raised is the step above surface3, as on the dark ramp. The text ramp, the accent and the state hues stay: they were measured on darker grounds than they get here.\n\nThe elevation stays dark's shadow. It vanishes on black, and a ring in its place would read as a frame round every card, so a card's near-black is its edge. Over a card the shadow still lifts a bubble or a menu off it. The switch track stays on dark's step rather than following surface3 down, where it would lose its 3:1 on the card. The opaque warning chip stands further from a near-black card than from dark's, and the hairline and the scrim lose nothing on black, so they stay as well. A lit brand tile in a near-black colour, such as GitHub's, would vanish into the card, so the tile rings itself with --tile-edge. A coloured tile stands off the black by its own colour and wears no ring."
           },
           {
             "name": "contrast",
@@ -673,15 +673,10 @@
     },
     "tile-edge": {
       "$value": "transparent",
+      "$description": "The ring on a lit brand tile, which the tile sets itself: under OLED a near-black tile, and the ZimaOS tile in every theme.",
       "$extensions": {
         "org.glimstone": {
-          "base": false,
-          "modes": {
-            "oled": {
-              "light": "transparent",
-              "dark": "rgba(255, 255, 255, .2)"
-            }
-          }
+          "base": false
         }
       },
       "$type": "color"

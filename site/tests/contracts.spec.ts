@@ -4355,13 +4355,15 @@ test.describe("ConnectionRow", () => {
     expect(look).toEqual({ ground: hexToRgb(VPN_MARKS.mullvad.tile!), ink: hexToRgb(VPN_MARKS.mullvad.ink!), tall: true });
   });
 
-  test("[connection-oled] in OLED the tile keeps its edge only toward the row, so no frame lies on the row's own edge", async ({ page }) => {
+  test("[connection-oled] in OLED a near-black tile keeps its edge only toward the row, and a coloured one wears none", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await open(page, "/components/connection-row", { oled: true });
     const edge = () => tile(page, "Mullvad VPN").evaluate((t) => getComputedStyle(t).boxShadow);
-    expect(await edge()).toBe("rgba(255, 255, 255, 0.2) -1px 0px 0px 0px inset");
+    expect(await edge()).toBe("oklch(1 0 0 / 0) -1px 0px 0px 0px inset");
+    await tile(page, "Mullvad VPN").evaluate((t) => t.style.setProperty("--tile", "#181717"));
+    expect(await edge()).toBe("oklch(1 0 0 / 0.2) -1px 0px 0px 0px inset");
     await page.evaluate(() => (document.documentElement.dir = "rtl"));
-    expect(await edge()).toBe("rgba(255, 255, 255, 0.2) 1px 0px 0px 0px inset");
+    expect(await edge()).toBe("oklch(1 0 0 / 0.2) 1px 0px 0px 0px inset");
   });
 
   test("[connection-wordmark] a wordmark takes the tile's width less a margin, where a symbol keeps its square", async ({ page }) => {
