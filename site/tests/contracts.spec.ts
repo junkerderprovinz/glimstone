@@ -6002,6 +6002,101 @@ test.describe("NotifyCard", () => {
   });
 });
 
+test.describe("AutoBackupCard", () => {
+  const demo = (page: Page) => stage(page, "AutoBackupCardBasic");
+  const row = (page: Page, name: string) => demo(page).locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: new RegExp(`^${name}$`) }) });
+  const field = (page: Page) => row(page, "Backup password").locator("input").first();
+
+  test("[backup-off] the switch takes the schedule, the folder and the password away and brings them back", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveCount(7);
+    await row(page, "Back up automatically").getByRole("switch").press("Space");
+    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveCount(2);
+    await expect(row(page, "Latest backup")).toBeVisible();
+    await row(page, "Back up automatically").getByRole("switch").click();
+    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveCount(7);
+    await expect(row(page, "Backups to keep").locator("input")).toHaveValue("7");
+  });
+
+  test("[backup-schedule] a count saves once it is whole and in range, and can be emptied on the way", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const days = row(page, "Days between backups").locator("input");
+    await days.fill("");
+    await expect(days).toHaveValue("");
+    await days.fill("14");
+    await days.blur();
+    await expect(days).toHaveValue("14");
+    await days.fill("0");
+    await days.blur();
+    await expect(days).toHaveValue("14");
+  });
+
+  test("[backup-folder] the picker's folder stands in the field, and an empty field shows where the copies go", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const folder = row(page, "Backup folder").locator("input");
+    await expect(folder).toHaveValue("");
+    await expect(folder).toHaveAttribute("placeholder", "/config/backups");
+    await row(page, "Backup folder").getByRole("button", { name: "Choose a folder" }).click();
+    await expect(folder).toHaveValue("/mnt/user/backups/bravo");
+  });
+
+  test("[backup-kept] a set password leaves the field empty and says it is set", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    await expect(field(page)).toHaveValue("");
+    await expect(field(page)).toHaveAttribute("placeholder", "A password is set");
+    await expect(row(page, "Backup password").getByRole("button", { name: "Remove password" })).toBeEnabled();
+  });
+
+  test("[backup-replace] while a password is set the save button replaces it", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const replace = row(page, "Backup password").getByRole("button", { name: "Replace password" });
+    await expect(replace).toBeDisabled();
+    await expect(row(page, "Backup password").getByRole("button", { name: "Save password" })).toHaveCount(0);
+    await field(page).fill("castle-keep");
+    await expect(replace).toBeEnabled();
+    await replace.click();
+    await expect(field(page)).toHaveValue("");
+    await expect(field(page)).toHaveAttribute("placeholder", "A password is set");
+    await expect(replace).toBeDisabled();
+  });
+
+  test("[backup-remove] Remove stands on the field's line and leaves once the password is gone", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const remove = row(page, "Backup password").getByRole("button", { name: "Remove password" });
+    const box = (await row(page, "Backup password").locator(".glim-secret").boundingBox())!;
+    const at = (await remove.boundingBox())!;
+    expect(Math.abs(at.y + at.height / 2 - (box.y + box.height / 2))).toBeLessThan(2);
+    expect(await remove.evaluate((b) => !!b.closest(".glim-backup-password")?.querySelector(".glim-secret"))).toBe(true);
+    await remove.click();
+    await expect(remove).toHaveCount(0);
+    await expect(field(page)).not.toHaveAttribute("placeholder", /./);
+    await field(page).fill("castle-keep");
+    await expect(row(page, "Backup password").getByRole("button", { name: "Save password" })).toBeEnabled();
+  });
+
+  test("[backup-refused] the app's reason stands under the field and the typed password stays", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    await field(page).fill("abc");
+    await row(page, "Backup password").getByRole("button", { name: "Replace password" }).click();
+    await expect(row(page, "Backup password").locator(".glim-field-error")).toHaveText("Use at least four characters.");
+    await expect(field(page)).toHaveValue("abc");
+  });
+
+  test("[backup-latest] the last row says how long ago the newest copy was made", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    await expect(row(page, "Latest backup").locator(".glim-pill")).toHaveText("3 hours ago");
+  });
+
+  test("[backup-phone] the card fits a phone, with the password's buttons under the field", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/auto-backup-card");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
+    const box = (await row(page, "Backup password").locator(".glim-secret").boundingBox())!;
+    const remove = (await row(page, "Backup password").getByRole("button", { name: "Remove password" }).boundingBox())!;
+    expect(remove.y).toBeGreaterThanOrEqual(box.y + box.height);
+  });
+});
+
 test.describe("SignInTile", () => {
   const demo = (page: Page, name = "SignInTileBasic") => stage(page, name);
   const cardOf = (page: Page, card: string, name?: string) => demo(page, name).locator(`[data-signin-card="${card}"]`);

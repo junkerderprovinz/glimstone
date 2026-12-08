@@ -1,3 +1,4 @@
+export { default as AutoBackupCard, type AutoBackupCardLabelKeys, type AutoBackupCardProps, type AutoBackupCardText, type AutoBackupSettings } from "./AutoBackupCard.svelte";
 export { default as Badge, type BadgeForm, type BadgeProps, type BadgeSize, type BadgeTone, type NotchInset } from "./Badge.svelte";
 export { default as BrandMark, type BrandMarkProps } from "./BrandMark.svelte";
 export { default as BusyRing, type BusyRingProps, type BusyRingSize } from "./BusyRing.svelte";

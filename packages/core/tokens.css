@@ -4493,6 +4493,33 @@
   }
   .glim-notify-said--fail,
   .glim-notify-problem { color: var(--status-fail-text); }
+
+  /* The automatic backups card (AutoBackupCard). The password field shares its
+     line with Save or Replace and with Remove, and they wrap under it only
+     where the three do not fit. An error goes under all three. */
+  .glim-backup-password {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-4) var(--space-6);
+    min-width: 0;
+    max-width: 40rem;
+  }
+  .glim-backup-password > .glim-secret {
+    flex: 1 1 12rem;
+    min-width: min(12rem, 100%);
+  }
+  .glim-backup-password > .glim-field-error {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .glim-backup-said {
+    margin: 0;
+    font-size: var(--text-subline);
+    color: var(--status-fail-text);
+  }
   .glim-notify-headers {
     display: flex;
     flex-direction: column;

@@ -85,6 +85,34 @@ export interface ComponentWords {
   signaturePad: { area: string; clear: string };
   passwordField: { show: string; hide: string; confirm: string; mismatch: string; again: string };
   timePicker: { hour: string; minute: string; start: string; end: string; to: string };
+  autoBackupCard: {
+    title: string;
+    /** "{app}". */
+    hint: string;
+    on: string;
+    everyDays: string;
+    /** "{app}". */
+    everyDaysHint: string;
+    at: string;
+    /** "{app}". */
+    atHint: string;
+    keep: string;
+    keepHint: string;
+    folder: string;
+    /** "{app}". */
+    folderHint: string;
+    pick: string;
+    latest: string;
+    none: string;
+    password: string;
+    passwordHint: string;
+    /** What the empty field shows while a password is set. */
+    passwordKept: string;
+    passwordSave: string;
+    /** The save button while a password is set, since a new one takes its place. */
+    passwordReplace: string;
+    passwordRemove: string;
+  };
   versionCard: {
     title: string;
     /** "{app}". */
