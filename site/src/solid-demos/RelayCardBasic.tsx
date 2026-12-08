@@ -1,0 +1,45 @@
+import { createSignal } from "solid-js";
+import { RelayCard, type RelayForm } from "@glimstone/solid";
+import { RELAY_APP, RELAY_HOST, RELAY_TEXT, RELAY_USAGE, relayConnected } from "../relayData";
+
+// A paired instance of a made-up app on the project's relay. Every other route
+// stands unreachable, so it shows what to check.
+export default function RelayCardBasic() {
+  const [form, setForm] = createSignal<RelayForm>("project");
+  const [address, setAddress] = createSignal("");
+  const [serving, setServing] = createSignal(false);
+  const [said, setSaid] = createSignal("Nothing yet");
+  return (
+    <div class="relay-card-demo">
+      <RelayCard
+        text={RELAY_TEXT}
+        app={RELAY_APP}
+        lang="en"
+        form={form()}
+        projectHost={RELAY_HOST}
+        address={address()}
+        connected={relayConnected(form())}
+        grouped
+        paired
+        usage={RELAY_USAGE}
+        canServe
+        serving={serving()}
+        serveClients={2}
+        onPick={(f) => {
+          setForm(f);
+          setSaid(`Route: ${f}`);
+        }}
+        onAddress={(a) => {
+          setAddress(a);
+          setSaid(`Address: ${a}`);
+        }}
+        onServe={(on) => {
+          setServing(on);
+          setSaid(on ? "Serving" : "Not serving");
+        }}
+        onRefresh={() => setSaid("Checked again")}
+      />
+      <output data-hook="said">{said()}</output>
+    </div>
+  );
+}

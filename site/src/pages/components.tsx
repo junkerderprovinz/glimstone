@@ -1057,6 +1057,61 @@ import { componentText } from "@glimstone/core";
   );
 }
 
+export function RelayCardPage() {
+  return (
+    <>
+      <p className="lead">
+        The settings card "Relay" of an app on the ParleyPort kit: which relay carries a group of paired instances between
+        networks, what each route needs, today's use of the project relay and what to check when the relay cannot be
+        reached. The app keeps the setting and passes it in.
+      </p>
+      <Head file="react/RelayCard.tsx" />
+      <Demo name="RelayCardBasic" />
+      <Usage
+        code={`import { RelayCard } from "@glimstone/vue";
+import { relayFormOf, relayHost, relayModeOf } from "@glimstone/core";
+import { relayCardText } from "@glimstone/core/relayCardTexts";
+
+<RelayCard
+  :text="relayCardText(lang)"
+  app="ArrowLoop"
+  :lang="lang"
+  :form="relayFormOf(relay)"
+  :project-host="relayHost(relay.projectRelayUrl)"
+  :address="relay.relayUrl"
+  @update:address="(url) => saveLater({ relayUrl: url })"
+  :connected="relay.connected"
+  :grouped="group.active"
+  :paired="paired"
+  :usage="relay.usage"
+  :can-serve="relay.canServe"
+  :serving="relay.serve"
+  :serve-clients="relay.serveClients"
+  :on-pick="(form) => save({ mode: relayModeOf(form) })"
+  :on-serve="(serve) => save({ serve })"
+  :on-refresh="reload"
+/>`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>Four routes in one picker: the project's relay, an own relay, an instance of the app, or no relay.</li>
+        <li>
+          Each route says what it is and what it needs. Only the project relay has limits, and they stand as a fact of their
+          own. An own relay is never called limited.
+        </li>
+        <li>Today's use shows only for the project relay, and only when it reports a daily limit.</li>
+        <li>An address without TLS gets a warning, since the relay key then travels in the clear.</li>
+        <li>Once the instance is paired and its relay cannot be reached, the card says what to check.</li>
+        <li>The picture shows two networks, an instance in each and how a message gets across.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="RelayCard" />
+      <H2>API</H2>
+      <PropsTable of="RelayCard" />
+    </>
+  );
+}
+
 export function SignInTilePage() {
   return (
     <>

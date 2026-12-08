@@ -891,6 +891,19 @@ An app that keeps copies of its settings on a schedule shows them in one card, "
 - **A stored password never comes back.** The app answers only whether one is set, and the empty field then says "A password is set".
 - **The app words its own failures.** Each one it hands in stands as a red line under the rows, and the app's own rows, such as a backup made by hand, come after them.
 
+## The relay card
+
+Which relay carries a group of paired instances between networks is one card, "Relay", in an app's settings. `RelayCard` draws it from values the app hands in: the route, the address, whether the relay is connected, whether the instance is in a group and today's use. The card saves nothing itself, and its sentences come from `relayFacts` in the core, so every app on the ParleyPort kit says the same.
+
+- **Four routes in one picker**: the project relay, an own relay, an instance of the app that serves the relay, and no relay. The state stands beside the picker: Connected, Relay not reachable, No group yet before the group's words exist, or No relay.
+- **Each route says what it is and what it needs.** The sentence comes first, then "You need:" in bold. For the project relay it is "Nothing. It works without setup. Just pair your instance."
+- **Only the project relay has limits**, and they stand as a list item of their own under its sentence. An own relay or an instance has no data limit, so nothing on the card calls it limited.
+- **Today's use stands under the limits** and shows only for the project relay, and only when it reports a daily limit. It is written in the limit's unit unless the use would round to nothing there.
+- **An address without TLS gets a warning**, since the relay key then crosses the network in plain text.
+- **What to check shows once the instance is paired** and its relay cannot be reached. It names the project's host on that route, and Check again asks the app to look again.
+- **The picture beside the facts is small and plain**: two networks, an instance in each, and the way across through the relay, through an instance that is the relay, or not at all. It takes the card's hue, and a screen reader hears it described.
+- **What the relay sees** opens a window listing what the relay sees and what it never does. Without a relay the button is gone.
+
 ## Dates and times
 
 **A day with a time is spelled out wherever there is room.** *Sunday, 04:10* reads at a glance, *Sun 04:10* has to be decoded. Today and yesterday are words, and an older date keeps its digits.

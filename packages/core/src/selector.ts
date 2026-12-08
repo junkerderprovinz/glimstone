@@ -546,10 +546,14 @@ export function watchSelectorThumb(track: HTMLElement): () => void {
   for (const seg of track.querySelectorAll("[data-sel-id]")) resize.observe(seg);
   const change = new MutationObserver(place);
   change.observe(track, { subtree: true, attributes: true, attributeFilter: ["aria-selected", "aria-checked", "class"] });
+  // A turn to right to left mirrors the segments without resizing any of them.
+  const turn = new MutationObserver(place);
+  turn.observe(track.ownerDocument.documentElement, { attributes: true, attributeFilter: ["dir"] });
   return () => {
     cancelAnimationFrame(frame);
     resize.disconnect();
     change.disconnect();
+    turn.disconnect();
   };
 }
 

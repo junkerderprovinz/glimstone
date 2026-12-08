@@ -2180,6 +2180,17 @@ test.describe("Selector", () => {
     await expect(panel).toHaveCSS("--tab-dir", "-1");
   });
 
+  test("[sel-direction] the fill follows its segment when the page turns right to left", async ({ page }) => {
+    await open(page, "/components/selector");
+    const thumb = tabs(page).locator(".glim-sel-thumb");
+    await expect(thumb).toHaveAttribute("data-placed", "");
+    await page.evaluate(() => (document.documentElement.dir = "rtl"));
+    await expect.poll(async () => {
+      const [a, b] = await Promise.all([thumb.boundingBox(), tab(page, "General").boundingBox()]);
+      return Math.abs(Math.round(a!.x - b!.x));
+    }).toBe(0);
+  });
+
   test("[sel-labels] a strip with its own label mode keeps it under any setting", async ({ page }) => {
     await open(page, "/components/selector", { labels: "glyph" });
     const light = theme(page).getByRole("radio", { name: "Light" });
@@ -6094,6 +6105,128 @@ test.describe("AutoBackupCard", () => {
     const box = (await row(page, "Backup password").locator(".glim-secret").boundingBox())!;
     const remove = (await row(page, "Backup password").getByRole("button", { name: "Remove password" }).boundingBox())!;
     expect(remove.y).toBeGreaterThanOrEqual(box.y + box.height);
+  });
+});
+
+test.describe("RelayCard", () => {
+  const demo = (page: Page) => stage(page, "RelayCardBasic");
+  const fact = (page: Page, kind: string) => demo(page).locator(`[data-relay-fact="${kind}"]`);
+  const kinds = (page: Page) => demo(page).locator(".glim-relay-body .glim-relay-fact").evaluateAll((all) => all.map((f) => f.getAttribute("data-relay-fact")));
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+  const state = (page: Page) => demo(page).locator('[data-relay="state"]');
+  const pick = (page: Page, name: string) => demo(page).getByRole("radio", { name, exact: true }).click();
+
+  test("[relay-routes] four routes in one picker, with the state beside it", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    for (const name of ["Project relay", "Own relay", "Bravo instance", "No relay"]) await expect(demo(page).getByRole("radio", { name, exact: true })).toBeVisible();
+    await expect(state(page)).toHaveText("Connected");
+    await pick(page, "Own relay");
+    await expect(said(page)).toHaveText("Route: own");
+    await expect(state(page)).toHaveText("Relay not reachable");
+    await pick(page, "No relay");
+    await expect(state(page)).toHaveText("No relay");
+  });
+
+  test("[relay-limits] the project relay names its host, and its limits are an item of their own", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    await expect(fact(page, "route")).toHaveText("The project runs ParleyPort at relay.example.org, free of charge.");
+    await expect(fact(page, "limits")).toHaveText("It carries up to 5 MB/s and 2 GB a day for each group of paired instances.");
+    expect(await kinds(page)).toEqual(["route", "limits", "usage", "need", "e2e"]);
+  });
+
+  test("[relay-usage] today's use shows on the project relay only", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    await expect(fact(page, "usage")).toHaveText("Today 0.8 GB of 2 GB");
+    for (const name of ["Own relay", "Bravo instance", "No relay"]) {
+      await pick(page, name);
+      await expect(fact(page, "usage")).toHaveCount(0);
+    }
+  });
+
+  test("[relay-own-unlimited] an own relay is never called limited", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    for (const name of ["Own relay", "Bravo instance"]) {
+      await pick(page, name);
+      await expect(fact(page, "limits")).toHaveCount(0);
+      await expect(demo(page).locator(".glim-relay-facts")).not.toContainText(/MB\/s|GB|limit/i);
+    }
+  });
+
+  test("[relay-need] each route says what it takes", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    await expect(fact(page, "need")).toHaveText("You need: Nothing. It works without setup. Just pair your instance.");
+    await expect(fact(page, "need").locator(".glim-relay-lead")).toHaveText("You need:");
+    await pick(page, "Own relay");
+    await expect(fact(page, "need")).toHaveText("You need: A ParleyPort container, reachable from outside.");
+  });
+
+  test("[relay-plaintext] an address without TLS gets a warning", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    await pick(page, "Own relay");
+    const address = demo(page).getByLabel("Address of your relay");
+    await expect(address).toHaveAttribute("placeholder", "wss://relay.example.org");
+    await address.fill("ws://192.168.1.5:8080");
+    await expect(said(page)).toHaveText("Address: ws://192.168.1.5:8080");
+    await expect(demo(page).locator(".glim-relay-warning")).toContainText("crosses the network in plain text");
+    await address.fill("wss://relay.example.org");
+    await expect(demo(page).locator(".glim-relay-warning")).toHaveCount(0);
+  });
+
+  test("[relay-check] a paired instance that cannot reach its relay is told what to check", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    const check = demo(page).locator('[data-relay="check"]');
+    await expect(check).toHaveCount(0);
+    await pick(page, "Own relay");
+    await expect(check.getByRole("heading", { name: "What to check" })).toBeVisible();
+    await expect(check.locator("li")).toHaveText(["Is your relay running, and is its address in the relay card right?", "Does a firewall or DNS filter block that address?"]);
+    await check.getByRole("button", { name: "Check again" }).click();
+    await expect(said(page)).toHaveText("Checked again");
+  });
+
+  test("[relay-serve] the instance route serves the relay from here and counts who uses it", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    await pick(page, "Bravo instance");
+    const serve = demo(page).getByRole("switch", { name: "Serve as relay" });
+    await expect(serve).toHaveAttribute("aria-checked", "false");
+    await expect(demo(page).getByLabel("Address of your relay")).toHaveAttribute("placeholder", "https://bravo.example.org/relay/connect");
+    await serve.focus();
+    await page.keyboard.press("Space");
+    await expect(said(page)).toHaveText("Serving");
+    await expect(serve).toHaveAttribute("aria-checked", "true");
+    await expect(demo(page).locator(".glim-relay-said")).toHaveText("Connected right now: 2");
+    expect(await kinds(page)).toEqual(["route", "need", "cert", "e2e"]);
+  });
+
+  test("[relay-sees] a window lists what the relay sees, and without a relay there is none", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    await demo(page).getByRole("button", { name: "What the relay sees" }).click();
+    const sees = page.getByRole("dialog", { name: "What the relay sees" });
+    await expect(sees.locator('[data-relay-fact="sees"]')).toContainText("The relay sees: Which instance a message is for");
+    await expect(sees.locator('[data-relay-fact="hidden"]')).toContainText("The relay does not see: What your instances send each other");
+    await page.keyboard.press("Escape");
+    await expect(sees).toBeHidden();
+    await pick(page, "No relay");
+    await expect(demo(page).getByRole("button", { name: "What the relay sees" })).toHaveCount(0);
+  });
+
+  test("[relay-picture] the picture draws the route and is described", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    const picture = demo(page).locator(".glim-relay-picture");
+    await expect(picture).toHaveAttribute("role", "img");
+    await expect(picture).toHaveAttribute("aria-label", /^Two instances in different networks talk through the relay/);
+    await expect(picture.locator('[data-relay-node="relay"]')).toHaveCount(1);
+    await pick(page, "Bravo instance");
+    await expect(picture).toHaveAttribute("aria-label", /^One Bravo is the relay itself/);
+    await expect(picture.locator('[data-relay-node="relay"]')).toHaveCount(0);
+    await pick(page, "No relay");
+    await expect(picture.locator('[data-relay-node="cross"]')).toHaveCount(1);
+  });
+
+  test("[relay-phone] the card fits a phone without a sideways scroll", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/relay-card");
+    await expect(demo(page).locator(".glim-relay-picture")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
   });
 });
 

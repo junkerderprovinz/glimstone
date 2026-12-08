@@ -79,6 +79,8 @@ export * from "./signInApi.ts";
 export * from "./signInTile.ts";
 export * from "./notifyCard.ts";
 export { en as notifyCardTextEn } from "./notifyLocales/en.ts";
+export * from "./relayCard.ts";
+export { en as relayCardTextEn } from "./relayLocales/en.ts";
 export * from "./splitter.ts";
 export * from "./statusSummary.ts";
 export * from "./steps.ts";
