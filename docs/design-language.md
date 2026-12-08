@@ -880,6 +880,17 @@ An app's notification channels stand in one card, "Notifications", in its settin
 - **A kind that cannot send where the app runs** wears "Sends nothing here" in its row while it is on, and its form says why in the app's words.
 - **Remove asks first, by the channel's name**, and nothing about it is red ("Destructive and confirmable actions").
 
+## The automatic backups card
+
+An app that keeps copies of its settings on a schedule shows them in one card, "Automatic backups". `AutoBackupCard` draws it. The app stores the schedule and the password and hands in the calls, so the card names no app and no route of its own.
+
+- **The switch comes first.** While it is off, the schedule, the folder and the password rows are gone rather than greyed, and only the latest backup stays.
+- **The schedule saves as it changes** ("Saving"): the days between backups, the time of day and how many to keep. A count only counts once it is a whole number in range, so the field can be emptied and typed again.
+- **The folder is optional.** Empty, the copies go where the app keeps them, which the field shows as its placeholder. An app that can show a folder picker hands it in and the field gets its button.
+- **The password keeps its buttons**, since a password only makes sense once it is whole. Save and Remove stand on the field's line, and the line under the field says whether a password is set and how to change it. While one is set, a new one typed over it turns Save into "Replace password", so nobody takes it for a second password beside the first.
+- **A stored password never comes back.** The field stays empty, and the app answers only whether one is set.
+- **The app words its own failures.** Each one it hands in stands as a red line under the rows, and the app's own rows, such as a backup made by hand, come after them.
+
 ## Dates and times
 
 **A day with a time is spelled out wherever there is room.** *Sunday, 04:10* reads at a glance, *Sun 04:10* has to be decoded. Today and yesterday are words, and an older date keeps its digits.

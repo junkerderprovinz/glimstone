@@ -1000,6 +1000,63 @@ const api = {
   );
 }
 
+export function AutoBackupCardPage() {
+  return (
+    <>
+      <p className="lead">
+        The settings card "Automatic backups": the switch, the schedule, the folder and the password that locks the copies.
+        The app stores all of it and hands in the calls.
+      </p>
+      <Head file="react/AutoBackupCard.tsx" />
+      <Demo name="AutoBackupCardBasic" />
+      <Usage
+        code={`import { AutoBackupCard } from "@glimstone/react";
+import { componentText } from "@glimstone/core";
+
+<AutoBackupCard
+  value={settings.autoBackup}
+  onChange={(autoBackup) => save({ autoBackup })}
+  locked={backups.locked}
+  onPassword={(password) => post("/api/backups/password", { password })}
+  latest={backups.latest}
+  text={componentText(lang).autoBackupCard}
+  app="CastleParcel"
+  lang={lang}
+  pickFolder={(current) => openFolderPicker(current)}
+  folderPlaceholder={backups.folder}
+  failures={backups.failures}
+>
+  <BackupNowRow />
+</AutoBackupCard>`}
+      />
+      <H2>The password</H2>
+      <p>
+        <code>onPassword</code> gets the new password, or an empty one to remove it, and the card waits for its promise.
+        A rejection's message stands under the field and the typed password stays. The stored password never comes back:
+        the app answers <code>locked</code>, and the line under the field says what that means.
+      </p>
+      <H2>Rules</H2>
+      <ul>
+        <li>While the switch is off, the schedule, the folder and the password are gone and only the latest backup stays.</li>
+        <li>
+          The schedule saves as it changes, so <code>onChange</code> fires with every edit and the app saves it as{" "}
+          "Saving" in the design language says. A count only reaches it once it is a whole number in range.
+        </li>
+        <li>The folder may stay empty. The placeholder shows where the copies go then.</li>
+        <li>
+          The password keeps its buttons on the field's line. A new password typed over a set one reads Replace password,
+          and Remove stands beside it while one is set.
+        </li>
+        <li>The failures are the app's own words, each a line under the rows, and the app's own rows follow them.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="AutoBackupCard" />
+      <H2>API</H2>
+      <PropsTable of="AutoBackupCard" />
+    </>
+  );
+}
+
 export function SignInTilePage() {
   return (
     <>

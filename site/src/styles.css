@@ -209,6 +209,7 @@ main.prose { view-transition-name: page; }
 .signin-demo .glim-signin { min-height: 0; width: 100%; padding: 1rem; }
 .signin-tile-demo { width: 100%; display: grid; gap: 0.75rem; align-content: start; }
 .notify-card-demo { width: 100%; display: grid; gap: 0.75rem; align-content: start; }
+.backup-card-demo { width: 100%; }
 /* The calibration page: the prototype and the Vue component side by side, on
    the surface a card or a window gives them and in the prototype's 14px. */
 .cal-pair {

@@ -798,6 +798,19 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "notify-phone", when: "The window is a phone's, 390px wide", then: "The card and a channel's form fit without a sideways scroll." },
     ],
   },
+  AutoBackupCard: {
+    rows: [
+      { id: "backup-off", keys: ["Space"], when: "The switch is turned off", then: "The schedule, the folder and the password rows go, and only the latest backup stays. Turned on again, they come back as they were." },
+      { id: "backup-schedule", when: "A count is typed", then: "It saves once it is a whole number in range. The field can be emptied and typed again, and leaving it shows the saved count." },
+      { id: "backup-folder", when: "The app hands in a folder picker", then: "The folder field gets its button, and the folder picked stands in the field. Empty, the field shows where the copies go instead." },
+      { id: "backup-kept", when: "A password is set", then: "The field stays empty, and the line under it says a password is set and how to replace or remove it." },
+      { id: "backup-replace", when: "A new password is typed while one is set", then: "Save password reads Replace password, and it saves the new one in place of the old." },
+      { id: "backup-remove", when: "Remove password is pressed", then: "It stands on the field's line. The password goes, the line under the field says the next backups are not locked, and the button leaves." },
+      { id: "backup-refused", when: "The app turns a password down", then: "Its reason stands under the field, and the typed password stays for fixing." },
+      { id: "backup-latest", when: "The app has made a backup", then: "The last row says how long ago, in the interface language, or that there is none yet." },
+      { id: "backup-phone", when: "The window is a phone's, 390px wide", then: "The card fits without a sideways scroll, and the password's buttons wrap under the field." },
+    ],
+  },
   useDragArmed: {
     rows: [
       { id: "drag-wiggle", when: "An item of a reorderable list is held", then: "Every other item trembles out of step with its neighbours, and the held one does not. On release they stop." },

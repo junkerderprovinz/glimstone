@@ -1093,6 +1093,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "auto-backup-card",
+        en: "Automatic backups card",
+        de: "Karte für automatische Sicherungen",
+        proposal: true,
+        code: ["AutoBackupCard", "backupPasswordRow", ".glim-backup-password"],
+        components: ["AutoBackupCard"],
+        text: {
+          en: "The settings card for an app's scheduled backups: the switch, the schedule, the folder and the password that locks the copies.",
+          de: "Die Einstellungskarte für die geplanten Sicherungen einer App: der Schalter, der Plan, der Ordner und das Passwort, das die Kopien sperrt.",
+        },
+      },
+      {
         id: "hover-card",
         en: "Hover card",
         de: "Vorschaukarte",
