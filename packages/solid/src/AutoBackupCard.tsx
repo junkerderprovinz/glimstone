@@ -133,25 +133,27 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
             )}
           </Show>
         </FieldRow>
-        <FieldRow label={merged.text.password} hint={merged.text.passwordHint} class="glim-backup-password">
-          <PasswordField
-            value={typed()}
-            onInput={(e) => setTyped(e.currentTarget.value)}
-            autocomplete="new-password"
-            text={merged.text.passwordField}
-            error={refused()}
-            note={merged.locked ? merged.text.passwordSet : merged.text.passwordUnset}
-          />
-          <Button
-            label={row().action === "replace" ? merged.text.passwordReplace : merged.text.passwordSave}
-            labelKey={row().action === "replace" ? keys().replace : keys().save}
-            busy={busy()}
-            disabled={!row().canSave}
-            onClick={() => lock(typed())}
-          />
-          <Show when={merged.locked}>
-            <Button label={merged.text.passwordRemove} labelKey={keys().remove} disabled={!row().canRemove} onClick={() => lock("")} />
-          </Show>
+        <FieldRow label={merged.text.password} hint={merged.text.passwordHint}>
+          <span class="glim-backup-password">
+            <PasswordField
+              value={typed()}
+              onInput={(e) => setTyped(e.currentTarget.value)}
+              autocomplete="new-password"
+              placeholder={merged.locked ? merged.text.passwordKept : undefined}
+              text={merged.text.passwordField}
+              error={refused()}
+            />
+            <Button
+              label={row().action === "replace" ? merged.text.passwordReplace : merged.text.passwordSave}
+              labelKey={row().action === "replace" ? keys().replace : keys().save}
+              busy={busy()}
+              disabled={!row().canSave}
+              onClick={() => lock(typed())}
+            />
+            <Show when={merged.locked}>
+              <Button label={merged.text.passwordRemove} labelKey={keys().remove} disabled={!row().canRemove} onClick={() => lock("")} />
+            </Show>
+          </span>
         </FieldRow>
       </Show>
       <FieldRow label={merged.text.latest} value={latestBackup(merged.latest, merged.text, merged.lang)} />

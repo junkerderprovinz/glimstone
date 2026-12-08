@@ -1033,7 +1033,7 @@ import { componentText } from "@glimstone/core";
       <p>
         <code>onPassword</code> gets the new password, or an empty one to remove it, and the card waits for its promise.
         A rejection's message stands under the field and the typed password stays. The stored password never comes back:
-        the app answers <code>locked</code>, and the line under the field says what that means.
+        the app answers <code>locked</code>, and the empty field then says that a password is set.
       </p>
       <H2>Rules</H2>
       <ul>
@@ -1044,8 +1044,8 @@ import { componentText } from "@glimstone/core";
         </li>
         <li>The folder may stay empty. The placeholder shows where the copies go then.</li>
         <li>
-          The password keeps its buttons on the field's line. A new password typed over a set one reads Replace password,
-          and Remove stands beside it while one is set.
+          The password keeps its buttons on the field's line. While a password is set, the save button reads Replace
+          password and Remove stands beside it.
         </li>
         <li>The failures are the app's own words, each a line under the rows, and the app's own rows follow them.</li>
       </ul>

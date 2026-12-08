@@ -106,11 +106,10 @@ export interface ComponentWords {
     none: string;
     password: string;
     passwordHint: string;
-    /** Under the field while a password is set, saying how to change or drop it. */
-    passwordSet: string;
-    passwordUnset: string;
+    /** What the empty field shows while a password is set. */
+    passwordKept: string;
     passwordSave: string;
-    /** The save button once a password is set and a new one is typed. */
+    /** The save button while a password is set, since a new one takes its place. */
     passwordReplace: string;
     passwordRemove: string;
   };

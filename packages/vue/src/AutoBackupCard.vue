@@ -122,22 +122,24 @@ function lock(password: string) {
         />
         <TextField v-else :model-value="value.folder" :placeholder="folderPlaceholder" mono spellcheck="false" @update:model-value="set({ folder: $event })" />
       </FieldRow>
-      <FieldRow :label="text.password" :hint="text.passwordHint" class="glim-backup-password">
-        <PasswordField
-          v-model="typed"
-          autocomplete="new-password"
-          :text="text.passwordField"
-          :error="refused"
-          :note="locked ? text.passwordSet : text.passwordUnset"
-        />
-        <Button
-          :label="row.action === 'replace' ? text.passwordReplace : text.passwordSave"
-          :label-key="row.action === 'replace' ? keys.replace : keys.save"
-          :busy="busy"
-          :disabled="!row.canSave"
-          @click="lock(typed)"
-        />
-        <Button v-if="locked" :label="text.passwordRemove" :label-key="keys.remove" :disabled="!row.canRemove" @click="lock('')" />
+      <FieldRow :label="text.password" :hint="text.passwordHint">
+        <span class="glim-backup-password">
+          <PasswordField
+            v-model="typed"
+            autocomplete="new-password"
+            :placeholder="locked ? text.passwordKept : undefined"
+            :text="text.passwordField"
+            :error="refused"
+          />
+          <Button
+            :label="row.action === 'replace' ? text.passwordReplace : text.passwordSave"
+            :label-key="row.action === 'replace' ? keys.replace : keys.save"
+            :busy="busy"
+            :disabled="!row.canSave"
+            @click="lock(typed)"
+          />
+          <Button v-if="locked" :label="text.passwordRemove" :label-key="keys.remove" :disabled="!row.canRemove" @click="lock('')" />
+        </span>
       </FieldRow>
     </template>
     <FieldRow :label="text.latest" :value="latestBackup(latest, text, lang)" />

@@ -81,10 +81,9 @@ export const es: ComponentWords = {
     none: "Ninguna todavía",
     password: "Contraseña de las copias",
     passwordHint: "Opcional. Bloquea las contraseñas en cada copia que se haga a partir de ahora. Una copia bloqueada solo se puede restaurar con esta contraseña, así que guárdala en un lugar seguro.",
-    passwordSet: "Hay una contraseña. Escribe una nueva para sustituirla, o quítala para que las próximas copias se hagan sin contraseña.",
-    passwordUnset: "No hay contraseña, así que las próximas copias no quedan bloqueadas.",
+    passwordKept: "Hay una contraseña puesta",
     passwordSave: "Guardar la contraseña",
-    passwordReplace: "Sustituir la contraseña",
+    passwordReplace: "Reemplazar la contraseña",
     passwordRemove: "Quitar la contraseña",
   },
   versionCard: {

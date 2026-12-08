@@ -33,12 +33,12 @@ export function autoBackupCardText(w: ComponentWords): AutoBackupCardText {
 export const AUTO_BACKUP_CARD_TEXT: AutoBackupCardText = autoBackupCardText(en);
 
 /**
- * What the password row offers. A new password typed over a set one reads as
- * a replacement, so nobody takes it for a second password beside the first.
+ * What the password row offers. While a password is set the save button reads
+ * as a replacement, so nobody takes a new one for a second password beside it.
  */
 export function backupPasswordRow(locked: boolean, typed: string, busy = false): { action: "save" | "replace"; canSave: boolean; canRemove: boolean } {
   return {
-    action: locked && typed !== "" ? "replace" : "save",
+    action: locked ? "replace" : "save",
     canSave: typed !== "" && !busy,
     canRemove: locked && !busy,
   };

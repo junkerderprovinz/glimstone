@@ -138,18 +138,20 @@
         <TextField value={value.folder} oninput={(e) => set({ folder: e.currentTarget.value })} placeholder={folderPlaceholder} mono spellcheck={false} />
       {/if}
     </FieldRow>
-    <FieldRow label={text.password} hint={text.passwordHint} class="glim-backup-password">
-      <PasswordField bind:value={typed} autocomplete="new-password" text={text.passwordField} error={refused} note={locked ? text.passwordSet : text.passwordUnset} />
-      <Button
-        label={row.action === "replace" ? text.passwordReplace : text.passwordSave}
-        labelKey={row.action === "replace" ? keys.replace : keys.save}
-        {busy}
-        disabled={!row.canSave}
-        onClick={() => lock(typed)}
-      />
-      {#if locked}
-        <Button label={text.passwordRemove} labelKey={keys.remove} disabled={!row.canRemove} onClick={() => lock("")} />
-      {/if}
+    <FieldRow label={text.password} hint={text.passwordHint}>
+      <span class="glim-backup-password">
+        <PasswordField bind:value={typed} autocomplete="new-password" placeholder={locked ? text.passwordKept : undefined} text={text.passwordField} error={refused} />
+        <Button
+          label={row.action === "replace" ? text.passwordReplace : text.passwordSave}
+          labelKey={row.action === "replace" ? keys.replace : keys.save}
+          {busy}
+          disabled={!row.canSave}
+          onClick={() => lock(typed)}
+        />
+        {#if locked}
+          <Button label={text.passwordRemove} labelKey={keys.remove} disabled={!row.canRemove} onClick={() => lock("")} />
+        {/if}
+      </span>
     </FieldRow>
   {/if}
   <FieldRow label={text.latest} value={latestBackup(latest, text, lang)} />

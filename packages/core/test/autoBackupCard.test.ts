@@ -12,7 +12,7 @@ test('a typed password replaces the one that is set', () => {
 });
 
 test('with nothing typed there is nothing to save, and a set password can still go', () => {
-  assert.deepEqual(backupPasswordRow(true, ''), { action: 'save', canSave: false, canRemove: true });
+  assert.deepEqual(backupPasswordRow(true, ''), { action: 'replace', canSave: false, canRemove: true });
   assert.deepEqual(backupPasswordRow(false, ''), { action: 'save', canSave: false, canRemove: false });
 });
 

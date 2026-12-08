@@ -134,23 +134,25 @@ export function AutoBackupCard({
               <TextField value={value.folder} onChange={(e) => set({ folder: e.currentTarget.value })} placeholder={folderPlaceholder} mono spellCheck={false} />
             )}
           </FieldRow>
-          <FieldRow label={text.password} hint={text.passwordHint} className="glim-backup-password">
-            <PasswordField
-              value={typed}
-              onChange={(e) => setTyped(e.currentTarget.value)}
-              autoComplete="new-password"
-              text={text.passwordField}
-              error={refused}
-              note={locked ? text.passwordSet : text.passwordUnset}
-            />
-            <Button
-              label={row.action === "replace" ? text.passwordReplace : text.passwordSave}
-              labelKey={row.action === "replace" ? keys.replace : keys.save}
-              busy={busy}
-              disabled={!row.canSave}
-              onClick={() => lock(typed)}
-            />
-            {locked && <Button label={text.passwordRemove} labelKey={keys.remove} disabled={!row.canRemove} onClick={() => lock("")} />}
+          <FieldRow label={text.password} hint={text.passwordHint}>
+            <span className="glim-backup-password">
+              <PasswordField
+                value={typed}
+                onChange={(e) => setTyped(e.currentTarget.value)}
+                autoComplete="new-password"
+                placeholder={locked ? text.passwordKept : undefined}
+                text={text.passwordField}
+                error={refused}
+              />
+              <Button
+                label={row.action === "replace" ? text.passwordReplace : text.passwordSave}
+                labelKey={row.action === "replace" ? keys.replace : keys.save}
+                busy={busy}
+                disabled={!row.canSave}
+                onClick={() => lock(typed)}
+              />
+              {locked && <Button label={text.passwordRemove} labelKey={keys.remove} disabled={!row.canRemove} onClick={() => lock("")} />}
+            </span>
           </FieldRow>
         </>
       )}
