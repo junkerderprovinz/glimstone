@@ -13,7 +13,7 @@ export const nl: RelayCardText = {
   instanceSentence: "Elke verbonden instantie kan als relay dienen, zolang die van buitenaf bereikbaar is.",
   offSentence: "Je instanties bereiken elkaar alleen in hetzelfde netwerk.",
   needLabel: "Je hebt nodig:",
-  projectNeed: "Niets. Koppel gewoon je instantie.",
+  projectNeed: "Niets. Het werkt zonder instellen. Koppel gewoon je instantie.",
   ownNeed: "Een ParleyPort-container die van buitenaf bereikbaar is.",
   instanceNeed: "Een instantie in je groep die van buitenaf bereikbaar is.",
   offNeed: "Niets.",

@@ -13,7 +13,7 @@ export const ko: RelayCardText = {
   instanceSentence: "연결된 인스턴스는 외부에서 접근 가능하기만 하면 어느 것이든 릴레이 역할을 할 수 있습니다.",
   offSentence: "인스턴스끼리는 같은 네트워크에서만 연결됩니다.",
   needLabel: "필요한 것:",
-  projectNeed: "필요한 것이 없습니다. 인스턴스를 페어링하기만 하면 됩니다.",
+  projectNeed: "필요한 것이 없습니다. 별도 설정 없이 작동합니다. 인스턴스를 페어링하기만 하면 됩니다.",
   ownNeed: "외부에서 접근할 수 있는 ParleyPort 컨테이너.",
   instanceNeed: "외부에서 접근할 수 있는 그룹 내 인스턴스.",
   offNeed: "필요 없습니다.",

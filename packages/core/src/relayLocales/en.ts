@@ -13,7 +13,7 @@ export const en: RelayCardText = {
   instanceSentence: "Any connected instance can serve as the relay, as long as it is reachable from outside.",
   offSentence: "Your instances reach each other only on the same network.",
   needLabel: "You need:",
-  projectNeed: "Nothing. Just pair your instance.",
+  projectNeed: "Nothing. It works without setup. Just pair your instance.",
   ownNeed: "A ParleyPort container, reachable from outside.",
   instanceNeed: "An instance in your group that is reachable from outside.",
   offNeed: "Nothing.",

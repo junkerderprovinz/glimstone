@@ -13,7 +13,7 @@ export const cs: RelayCardText = {
   instanceSentence: "Jako přeposílač může sloužit libovolná připojená instance, pokud je dostupná zvenčí.",
   offSentence: "Tvoje instance se k sobě dostanou jen ve stejné síti.",
   needLabel: "Potřebuješ:",
-  projectNeed: "Nic. Stačí spárovat tvou instanci.",
+  projectNeed: "Nic. Funguje bez nastavení. Stačí spárovat tvou instanci.",
   ownNeed: "Kontejner ParleyPort dostupný zvenčí.",
   instanceNeed: "Instance ve tvé skupině dostupná zvenčí.",
   offNeed: "Nic.",

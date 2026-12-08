@@ -13,7 +13,7 @@ export const lt: RelayCardText = {
   instanceSentence: "Relay vaidmenį gali atlikti bet kuris prijungtas egzempliorius, jei tik jis pasiekiamas iš išorės.",
   offSentence: "Tavo egzemplioriai vienas kitą pasiekia tik tame pačiame tinkle.",
   needLabel: "Tau reikia:",
-  projectNeed: "Nieko. Tiesiog susiek savo egzempliorių.",
+  projectNeed: "Nieko. Veikia be jokio nustatymo. Tiesiog susiek savo egzempliorių.",
   ownNeed: "ParleyPort konteineris, pasiekiamas iš išorės.",
   instanceNeed: "Tavo grupės egzempliorius, pasiekiamas iš išorės.",
   offNeed: "Nieko.",

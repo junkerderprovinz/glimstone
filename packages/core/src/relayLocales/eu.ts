@@ -13,7 +13,7 @@ export const eu: RelayCardText = {
   instanceSentence: "Konektatutako edozein instantziak bitartekari gisa jardun dezake, kanpotik eskuragarri badago.",
   offSentence: "Zure instantziak sare berean bakarrik iristen dira elkarrengana.",
   needLabel: "Behar duzu:",
-  projectNeed: "Ezer ez. Parekatu zure instantzia, besterik ez.",
+  projectNeed: "Ezer ez. Konfiguraziorik gabe funtzionatzen du. Parekatu zure instantzia, besterik ez.",
   ownNeed: "ParleyPort edukiontzi bat, kanpotik iristeko modukoa.",
   instanceNeed: "Zure taldeko instantzia bat, kanpotik iristeko modukoa.",
   offNeed: "Ezer ez.",

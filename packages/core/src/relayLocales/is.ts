@@ -13,7 +13,7 @@ export const is: RelayCardText = {
   instanceSentence: "Sérhvert tengt tilvik getur þjónað sem relay, svo framarlega sem það er aðgengilegt utan frá.",
   offSentence: "Tilvikin þín ná aðeins hvert til annars á sama neti.",
   needLabel: "Þú þarft:",
-  projectNeed: "Ekkert. Paraðu bara tilvikið þitt.",
+  projectNeed: "Ekkert. Það virkar án uppsetningar. Paraðu bara tilvikið þitt.",
   ownNeed: "ParleyPort-gámur sem hægt er að ná í utan frá.",
   instanceNeed: "Tilvik í hópnum þínum sem hægt er að ná í utan frá.",
   offNeed: "Ekkert.",

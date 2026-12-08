@@ -13,7 +13,7 @@ export const ro: RelayCardText = {
   instanceSentence: "Orice instanță conectată poate servi drept relay, atâta timp cât e accesibilă din exterior.",
   offSentence: "Instanțele tale ajung una la alta doar în aceeași rețea.",
   needLabel: "Ai nevoie de:",
-  projectNeed: "Nimic. Doar împerechează-ți instanța.",
+  projectNeed: "Nimic. Funcționează fără configurare. Doar asociază-ți instanța.",
   ownNeed: "Un container ParleyPort accesibil din exterior.",
   instanceNeed: "O instanță din grupul tău accesibilă din exterior.",
   offNeed: "Nimic.",

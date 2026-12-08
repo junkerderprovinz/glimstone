@@ -13,7 +13,7 @@ export const gl: RelayCardText = {
   instanceSentence: "Calquera instancia conectada pode servir de relé, sempre que sexa accesible desde fóra.",
   offSentence: "As túas instancias só chegan unhas ás outras na mesma rede.",
   needLabel: "Precisas:",
-  projectNeed: "Nada. Só tes que emparellar a túa instancia.",
+  projectNeed: "Nada. Funciona sen configuración. Só tes que emparellar a túa instancia.",
   ownNeed: "Un contedor ParleyPort accesible desde fóra.",
   instanceNeed: "Unha instancia do teu grupo accesible desde fóra.",
   offNeed: "Nada.",

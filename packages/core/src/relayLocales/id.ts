@@ -13,7 +13,7 @@ export const id: RelayCardText = {
   instanceSentence: "Instance mana pun yang terhubung dapat berfungsi sebagai relay, selama dapat dijangkau dari luar.",
   offSentence: "Instance Anda hanya bisa saling menjangkau di jaringan yang sama.",
   needLabel: "Anda membutuhkan:",
-  projectNeed: "Tidak ada. Cukup pasangkan instance Anda.",
+  projectNeed: "Tidak ada. Ini berfungsi tanpa pengaturan. Cukup pasangkan instance-mu.",
   ownNeed: "Sebuah container ParleyPort yang dapat dijangkau dari luar.",
   instanceNeed: "Sebuah instance di grup Anda yang dapat dijangkau dari luar.",
   offNeed: "Tidak ada.",

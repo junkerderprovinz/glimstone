@@ -13,7 +13,7 @@ export const lv: RelayCardText = {
   instanceSentence: "Par relay var kalpot jebkura savienota instance, ja vien tā ir sasniedzama no ārpuses.",
   offSentence: "Tavas instances sasniedz cita citu tikai vienā tīklā.",
   needLabel: "Tev vajag:",
-  projectNeed: "Neko. Vienkārši sapāro savu instanci.",
+  projectNeed: "Neko. Tas darbojas bez iestatīšanas. Vienkārši sapāro savu instanci.",
   ownNeed: "ParleyPort konteineru, kas sasniedzams no ārpuses.",
   instanceNeed: "Tavas grupas instance, kas ir sasniedzama no ārpuses.",
   offNeed: "Neko.",

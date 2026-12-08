@@ -13,7 +13,7 @@ export const ca: RelayCardText = {
   instanceSentence: "Qualsevol instància connectada pot servir de repetidor, sempre que sigui accessible des de fora.",
   offSentence: "Les teves instàncies només es poden comunicar entre elles a la mateixa xarxa.",
   needLabel: "Necessites:",
-  projectNeed: "Res. Només has d'aparellar la teva instància.",
+  projectNeed: "Res. Funciona sense configuració. Només cal que aparellis la teva instància.",
   ownNeed: "Un contenidor ParleyPort accessible des de fora.",
   instanceNeed: "Una instància del teu grup accessible des de fora.",
   offNeed: "Res.",

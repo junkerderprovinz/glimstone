@@ -13,7 +13,7 @@ export const da: RelayCardText = {
   instanceSentence: "Enhver forbundet instans kan fungere som videresender, så længe den er tilgængelig udefra.",
   offSentence: "Dine instanser når kun hinanden på samme netværk.",
   needLabel: "Du skal bruge:",
-  projectNeed: "Intet. Par bare din instans.",
+  projectNeed: "Intet. Det virker uden opsætning. Par bare din instans.",
   ownNeed: "En ParleyPort-container, der kan nås udefra.",
   instanceNeed: "En instans i din gruppe, der kan nås udefra.",
   offNeed: "Ingenting.",

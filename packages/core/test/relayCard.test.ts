@@ -34,8 +34,8 @@ test('the project relay names its limits as a fact of their own', () => {
 test('the need of the project relay says to pair the instance', () => {
   const need = relayFacts(input(), en, 'en').find((f) => f.kind === 'need')!;
   assert.equal(need.lead, 'You need:');
-  assert.equal(need.text, 'Nothing. Just pair your instance.');
-  assert.equal(relayFacts(input(), de, 'de').find((f) => f.kind === 'need')!.text, 'Nichts. Kopple einfach deine Instanz.');
+  assert.equal(need.text, 'Nothing. It works without setup. Just pair your instance.');
+  assert.equal(relayFacts(input(), de, 'de').find((f) => f.kind === 'need')!.text, 'Nichts. Es läuft ohne Einrichtung. Kopple einfach deine Instanz.');
 });
 
 test("today's use shows on the project relay only", () => {

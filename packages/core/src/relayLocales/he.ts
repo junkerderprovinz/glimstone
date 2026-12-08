@@ -13,7 +13,7 @@ export const he: RelayCardText = {
   instanceSentence: "כל מופע מחובר יכול לשמש כממסר, כל עוד הוא נגיש מבחוץ.",
   offSentence: "המופעים שלך מגיעים זה לזה רק באותה רשת.",
   needLabel: "אתה צריך:",
-  projectNeed: "כלום. פשוט צמד את המופע שלך.",
+  projectNeed: "כלום. הוא עובד בלי הגדרה. פשוט צמד את המופע שלך.",
   ownNeed: "קונטיינר ParleyPort שנגיש מבחוץ.",
   instanceNeed: "מופע בקבוצה שנגיש מבחוץ.",
   offNeed: "כלום.",

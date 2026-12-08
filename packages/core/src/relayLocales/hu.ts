@@ -13,7 +13,7 @@ export const hu: RelayCardText = {
   instanceSentence: "Bármelyik kapcsolódó példány betöltheti a relay szerepét, amíg kívülről elérhető.",
   offSentence: "A példányaid csak ugyanazon a hálózaton érik el egymást.",
   needLabel: "Ehhez szükséged van:",
-  projectNeed: "Semmi. Csak párosítsd a példányodat.",
+  projectNeed: "Semmi. Beállítás nélkül működik. Csak párosítsd a példányodat.",
   ownNeed: "Egy kívülről elérhető ParleyPort-tároló.",
   instanceNeed: "A csoportod egy kívülről elérhető példánya.",
   offNeed: "Semmi.",

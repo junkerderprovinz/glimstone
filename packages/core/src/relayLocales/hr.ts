@@ -13,7 +13,7 @@ export const hr: RelayCardText = {
   instanceSentence: "Kao relej može poslužiti bilo koja povezana instanca, sve dok je dostupna izvana.",
   offSentence: "Tvoje instance dopiru jedna do druge samo u istoj mreži.",
   needLabel: "Trebaš:",
-  projectNeed: "Ništa. Samo upari svoju instancu.",
+  projectNeed: "Ništa. Radi bez postavljanja. Samo upari svoju instancu.",
   ownNeed: "ParleyPort kontejner dostupan izvana.",
   instanceNeed: "Instanca u tvojoj grupi dostupna izvana.",
   offNeed: "Ništa.",

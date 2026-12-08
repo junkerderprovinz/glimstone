@@ -6048,7 +6048,7 @@ test.describe("RelayCard", () => {
 
   test("[relay-need] each route says what it takes", async ({ page }) => {
     await open(page, "/components/relay-card");
-    await expect(fact(page, "need")).toHaveText("You need: Nothing. Just pair your instance.");
+    await expect(fact(page, "need")).toHaveText("You need: Nothing. It works without setup. Just pair your instance.");
     await expect(fact(page, "need").locator(".glim-relay-lead")).toHaveText("You need:");
     await pick(page, "Own relay");
     await expect(fact(page, "need")).toHaveText("You need: A ParleyPort container, reachable from outside.");

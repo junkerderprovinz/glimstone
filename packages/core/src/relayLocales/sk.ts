@@ -13,7 +13,7 @@ export const sk: RelayCardText = {
   instanceSentence: "Ako relay môže slúžiť ľubovoľná pripojená inštancia, pokiaľ je dostupná zvonku.",
   offSentence: "Tvoje inštancie sa navzájom dosiahnu len v rovnakej sieti.",
   needLabel: "Potrebuješ:",
-  projectNeed: "Nič. Stačí spárovať tvoju inštanciu.",
+  projectNeed: "Nič. Funguje bez nastavenia. Stačí spárovať tvoju inštanciu.",
   ownNeed: "Kontajner ParleyPort dostupný zvonka.",
   instanceNeed: "Inštancia v tvojej skupine dostupná zvonka.",
   offNeed: "Nič.",

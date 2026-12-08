@@ -13,7 +13,7 @@ export const zh: RelayCardText = {
   instanceSentence: "任何已连接的实例都可以充当中继，只要它能从外部访问。",
   offSentence: "你的实例只能在同一网络中互相连通。",
   needLabel: "你需要：",
-  projectNeed: "什么都不需要，只需配对你的实例。",
+  projectNeed: "什么都不用做。无需设置即可使用。只需配对你的实例。",
   ownNeed: "一个可从外部访问的 ParleyPort 容器。",
   instanceNeed: "你群组中一台可从外部访问的实例。",
   offNeed: "什么都不需要。",

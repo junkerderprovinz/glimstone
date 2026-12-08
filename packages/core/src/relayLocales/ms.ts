@@ -13,7 +13,7 @@ export const ms: RelayCardText = {
   instanceSentence: "Mana-mana instans yang bersambung boleh berfungsi sebagai relay, selagi ia boleh dicapai dari luar.",
   offSentence: "Instans anda hanya dapat saling berhubung dalam rangkaian yang sama.",
   needLabel: "Anda perlukan:",
-  projectNeed: "Tiada apa-apa. Gandingkan sahaja instans anda.",
+  projectNeed: "Tiada apa-apa. Ia berfungsi tanpa persediaan. Gandingkan sahaja instans anda.",
   ownNeed: "Sebuah bekas ParleyPort yang boleh dicapai dari luar.",
   instanceNeed: "Sebuah instans dalam kumpulan anda yang boleh dicapai dari luar.",
   offNeed: "Tiada apa-apa.",

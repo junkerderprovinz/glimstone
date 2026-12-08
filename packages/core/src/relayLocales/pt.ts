@@ -13,7 +13,7 @@ export const pt: RelayCardText = {
   instanceSentence: "Qualquer instância ligada pode servir de relay, desde que seja acessível a partir do exterior.",
   offSentence: "As tuas instâncias só se alcançam na mesma rede.",
   needLabel: "Precisas de:",
-  projectNeed: "Nada. Basta emparelhares a tua instância.",
+  projectNeed: "Nada. Funciona sem configuração. Basta emparelhar a tua instância.",
   ownNeed: "Um contentor ParleyPort acessível a partir do exterior.",
   instanceNeed: "Uma instância do teu grupo acessível a partir do exterior.",
   offNeed: "Nada.",

@@ -13,7 +13,7 @@ export const fi: RelayCardText = {
   instanceSentence: "Mikä tahansa yhdistetty instanssi voi toimia releenä, kunhan se on tavoitettavissa ulkopuolelta.",
   offSentence: "Instanssisi tavoittavat toisensa vain samassa verkossa.",
   needLabel: "Tarvitset:",
-  projectNeed: "Ei mitään. Yhdistä vain instanssisi.",
+  projectNeed: "Ei mitään. Se toimii ilman asetuksia. Yhdistä vain instanssisi.",
   ownNeed: "ParleyPort-säiliö, joka on tavoitettavissa ulkopuolelta.",
   instanceNeed: "Ryhmäsi instanssi, joka on tavoitettavissa ulkopuolelta.",
   offNeed: "Ei mitään.",

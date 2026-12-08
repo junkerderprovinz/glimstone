@@ -13,7 +13,7 @@ export const et: RelayCardText = {
   instanceSentence: "Edastajana võib toimida iga ühendatud eksemplar, kui see on väljastpoolt ligipääsetav.",
   offSentence: "Su eksemplarid jõuavad üksteiseni ainult samas võrgus.",
   needLabel: "Sul on vaja:",
-  projectNeed: "Mitte midagi. Lihtsalt seo oma eksemplar.",
+  projectNeed: "Mitte midagi. Töötab ilma seadistuseta. Seo lihtsalt oma eksemplar.",
   ownNeed: "ParleyPort-konteiner, mis on väljastpoolt ligipääsetav.",
   instanceNeed: "Sinu grupi eksemplar, mis on väljastpoolt ligipääsetav.",
   offNeed: "Mitte midagi.",

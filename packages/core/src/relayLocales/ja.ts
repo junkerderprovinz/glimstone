@@ -13,7 +13,7 @@ export const ja: RelayCardText = {
   instanceSentence: "接続済みのインスタンスならどれでもリレーとして機能できます。外部から到達可能であることが条件です。",
   offSentence: "インスタンス同士は、同じネットワーク内でのみつながります。",
   needLabel: "必要なもの:",
-  projectNeed: "何も必要ありません。インスタンスをペアリングするだけです。",
+  projectNeed: "何も必要ありません。設定なしで動作します。インスタンスをペアリングするだけです。",
   ownNeed: "外部から到達できる ParleyPort コンテナ。",
   instanceNeed: "グループ内の、外部から到達できるインスタンス。",
   offNeed: "何も要りません。",

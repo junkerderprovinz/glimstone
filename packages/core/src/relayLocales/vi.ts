@@ -13,7 +13,7 @@ export const vi: RelayCardText = {
   instanceSentence: "Bất kỳ phiên bản nào đã kết nối cũng có thể đóng vai trò relay, miễn là có thể truy cập được từ bên ngoài.",
   offSentence: "Các phiên bản của bạn chỉ liên lạc được với nhau trong cùng một mạng.",
   needLabel: "Bạn cần:",
-  projectNeed: "Không cần gì cả. Chỉ cần ghép nối phiên bản của bạn.",
+  projectNeed: "Không cần gì. Hoạt động mà không cần thiết lập. Chỉ cần ghép nối phiên bản của bạn.",
   ownNeed: "Một container ParleyPort có thể truy cập từ bên ngoài.",
   instanceNeed: "Một phiên bản trong nhóm của bạn có thể truy cập từ bên ngoài.",
   offNeed: "Không cần gì.",
