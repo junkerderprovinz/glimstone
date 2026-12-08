@@ -153,4 +153,8 @@ export interface ComponentWords {
   accentChoice: { system: string };
   /** The look setting that draws what lies on a card as surfaces of its own or not. */
   layout: { label: string; cards: string; flat: string; hint: string };
+  /** The word for the first swatch of the ground tone row, which follows the accent. The row takes the rest from hueChoice. */
+  toneChoice: { follow: string };
+  /** The look setting that leans the stone toward a hue, and how far. */
+  tone: { label: string; strength: string; neutral: string; soft: string; strong: string; hint: string };
 }

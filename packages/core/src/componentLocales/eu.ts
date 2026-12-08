@@ -118,10 +118,19 @@ export const eu: ComponentWords = {
     eyedropper: "Hartu pantailatik",
   },
   accentChoice: { system: "Sistemaren kolorea" },
+  toneChoice: { follow: "Azentuaren berdina" },
   layout: {
     label: "Diseinua",
     cards: "Txartelekin",
     flat: "Txartelik gabe",
     hint: "Txartelek ezarpen talde bakoitzari bere azalera ematen diote, eta ezarpen orriak mugi daitezkeen lauza bihurtzen dituzte.",
+  },
+  tone: {
+    label: "Oinarrizko tonua",
+    strength: "Indarra",
+    neutral: "Neutroa",
+    soft: "Leuna",
+    strong: "Bizia",
+    hint: "Oinarrizko tonuak kolore ukitu bat ematen dio azalera bakoitzari. Azentuari jarraitzen dio zuk kolore propio bat aukeratu arte, eta indarrak zehazten du zenbat nabaritzen den.",
   },
 };

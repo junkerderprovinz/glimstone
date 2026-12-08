@@ -125,10 +125,19 @@ export const sk: ComponentWords = {
     eyedropper: "Vybrať z obrazovky",
   },
   accentChoice: { system: "Farba systému" },
+  toneChoice: { follow: "Ako zvýraznenie" },
   layout: {
     label: "Rozloženie",
     cards: "S kartami",
     flat: "Bez kariet",
     hint: "Karty dávajú každej skupine nastavení vlastnú plochu a zo stránok nastavení robia dlaždice, ktoré sa dajú presúvať.",
+  },
+  tone: {
+    label: "Základný tón",
+    strength: "Sila",
+    neutral: "Neutrálna",
+    soft: "Jemná",
+    strong: "Výrazná",
+    hint: "Základný tón dáva každej ploche nádych farby. Riadi sa farbou zvýraznenia, kým mu nevyberieš vlastnú farbu, a sila určuje, nakoľko je vidieť.",
   },
 };

@@ -70,7 +70,8 @@ test('an accent that already reads keeps the stylesheet ink', () => {
 
 test('the stone contrast.ts measures on is the stone tokens.css paints', () => {
   const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
-  const step = ([l, share, cap]: readonly [number, number, number]) => `oklch(from var(--accent) ${l} min(calc(c * ${share}), ${cap}) h)`;
+  const step = ([l, share, cap]: readonly [number, number, number]) =>
+    `oklch(from var(--tone) ${l} calc(min(calc(c * ${share}), ${cap}) * var(--tone-strength)) h)`;
   assert.ok(css.includes(`--stone-surface: light-dark(${step(STONE.lightCard)}, ${step(STONE.darkCard)});`), 'the card');
   assert.ok(css.includes(`--stone-text: light-dark(${step(STONE.lightText)}, ${step(STONE.darkText)});`), 'the text');
 });

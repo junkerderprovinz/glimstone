@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { accentHovers, accentInks, accentRaised, componentText, CONTROL_AXES, contrastOn, DEFAULT_ACCENT, raisedCss, SYSTEM_ACCENT, type SelectorSize } from "@glimstone/core";
+import { accentHovers, accentInks, accentRaised, componentText, CONTROL_AXES, contrastOn, DEFAULT_ACCENT, DEFAULT_TONE_STRENGTH, raisedCss, SYSTEM_ACCENT, type SelectorSize } from "@glimstone/core";
 import type { Look } from "./look";
 import {
   AccentControl,
@@ -15,6 +15,8 @@ import {
   RotateControl,
   ShapeControl,
   ThemePicker,
+  ToneControl,
+  ToneStrengthControl,
 } from "./lookControls";
 
 /**
@@ -107,6 +109,26 @@ export const LOOK_AXES: LookAxis[] = [
       ];
     },
     store: (l) => ({ accent: l.accent }),
+  },
+  {
+    id: "tone",
+    kind: "swatches",
+    label: en.tone.label,
+    hint: en.tone.hint,
+    group: "Colour",
+    Control: ToneControl,
+    root: (l) => (l.tone ? [["--tone", l.tone]] : []),
+    store: (l) => (l.tone ? { tone: l.tone } : {}),
+  },
+  {
+    id: "tone-strength",
+    kind: "choice",
+    label: en.tone.strength,
+    hint: "Neutral leaves the surfaces grey, Soft leans them a little toward the ground tone and Strong tints them clearly. The text keeps its contrast at every step.",
+    group: "Colour",
+    Control: ToneStrengthControl,
+    root: (l) => (l.toneStrength === DEFAULT_TONE_STRENGTH ? [] : [["data-tone", l.toneStrength]]),
+    store: (l) => (l.toneStrength === DEFAULT_TONE_STRENGTH ? {} : { toneStrength: l.toneStrength }),
   },
   {
     id: "rainbow",

@@ -67,6 +67,11 @@ extension GlimDerived on GlimTheme {
         accentContrast: glimContrastOn(picked),
         accentSoft: picked.withValues(alpha: _softShare),
       );
+
+  /// This theme with the stone on a ground tone of its own, the way
+  /// applyTone and applyToneStrength set it on the web. The accent stays.
+  GlimTheme withTone(Color tone, {GlimToneStrength strength = glimDefaultToneStrength}) =>
+      stoneOn(tone, strength: strength.factor);
 }
 
 /// The ratio body text needs, and the floor of every ink worked out here.
@@ -159,14 +164,14 @@ List<double> _oklab(Color c) {
   ];
 }
 
-/// A stone step on [accent]'s hue: OKLCH [lightness] with [share] of the
-/// accent's chroma, at most [cap], as `oklch(from var(--accent) ...)` in
-/// tokens.css.
-Color glimStone(Color accent, double lightness, double share, double cap) {
-  final lab = _oklab(accent);
+/// A stone step on [tone]'s hue: OKLCH [lightness] with [share] of the tone's
+/// chroma, at most [cap], both times [strength], as
+/// `oklch(from var(--tone) ...)` in tokens.css.
+Color glimStone(Color tone, double lightness, double share, double cap, [double strength = 1]) {
+  final lab = _oklab(tone);
   final chroma = math.sqrt(lab[1] * lab[1] + lab[2] * lab[2]);
   if (chroma == 0) return _srgb(lightness, 0, 0);
-  final k = math.min(chroma * share, cap) / chroma;
+  final k = math.min(chroma * share, cap) * strength / chroma;
   return _srgb(lightness, lab[1] * k, lab[2] * k);
 }
 
@@ -191,12 +196,15 @@ const glimFontFamily = 'packages/glimstone/${GlimType.family}';
 /// has none of its own yet. An app with a theme adds [GlimTheme.dark] or
 /// [GlimTheme.light] and a [GlimEngines] to its own `extensions` instead.
 /// [oled] puts the dark theme on true black and leaves the light one as it is.
-/// [accent] tints the stone and the fills as a picked colour does on the web.
+/// [accent] tints the stone and the fills as a picked colour does on the web,
+/// and [tone] gives the stone a hue of its own at [toneStrength].
 ThemeData glimThemeData(
   Brightness brightness, {
   GlimShape shape = GlimShape.soft,
   bool oled = false,
   Color? accent,
+  Color? tone,
+  GlimToneStrength toneStrength = glimDefaultToneStrength,
   GlimLight light = glimDefaultLight,
   GlimGlyphStyle glyphs = glimDefaultGlyphs,
   GlimLayout layout = glimDefaultLayout,
@@ -205,6 +213,7 @@ ThemeData glimThemeData(
   final dark = oled ? GlimTheme.oled : GlimTheme.dark;
   var glim = (brightness == Brightness.dark ? dark : GlimTheme.light).copyWith(shape: shape);
   if (accent != null) glim = glim.withAccent(accent);
+  if (tone != null || toneStrength != glimDefaultToneStrength) glim = glim.withTone(tone ?? glim.accent, strength: toneStrength);
   final lit = light.on(brightness);
 
   TextStyle type(double size, double tracking, FontWeight weight, [Color? color]) => TextStyle(

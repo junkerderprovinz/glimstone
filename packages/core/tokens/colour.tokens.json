@@ -32,11 +32,11 @@
       }
     },
     "stone-ground": {
-      "$value": "oklch(from {colour.accent} 0.975 min(calc(c * 0.03), 0.005) h)",
+      "$value": "oklch(from {tone.tone} 0.975 calc(min(calc(c * 0.03), 0.005) * {tone.tone-strength}) h)",
       "$description": "Ground and surfaces: the stone ramp, OKLCH lightness steps tinted toward the accent's hue. The tint is a share of the accent's chroma that stops at 0.011 on the dark ramp and 0.006 on the light one, so a saturated accent warms or cools the stone without colouring it, and a grey accent leaves it grey.",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.175 min(calc(c * 0.07), 0.011) h)",
+          "dark": "oklch(from {tone.tone} 0.175 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
           "modes": {
             "oled": {
               "dark": "#000000"
@@ -47,13 +47,13 @@
       }
     },
     "stone-sidebar": {
-      "$value": "oklch(from {colour.accent} 0.995 min(calc(c * 0.015), 0.003) h)",
+      "$value": "oklch(from {tone.tone} 0.995 calc(min(calc(c * 0.015), 0.003) * {tone.tone-strength}) h)",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.215 min(calc(c * 0.07), 0.011) h)",
+          "dark": "oklch(from {tone.tone} 0.215 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
           "modes": {
             "oled": {
-              "dark": "oklch(from {colour.accent} 0.22 min(calc(c * 0.07), 0.011) h)"
+              "dark": "oklch(from {tone.tone} 0.22 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)"
             }
           },
           "tailwind": "color-stone-sidebar"
@@ -61,13 +61,13 @@
       }
     },
     "stone-surface": {
-      "$value": "oklch(from {colour.accent} 0.997 min(calc(c * 0.01), 0.002) h)",
+      "$value": "oklch(from {tone.tone} 0.997 calc(min(calc(c * 0.01), 0.002) * {tone.tone-strength}) h)",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.235 min(calc(c * 0.07), 0.011) h)",
+          "dark": "oklch(from {tone.tone} 0.235 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
           "modes": {
             "oled": {
-              "dark": "oklch(from {colour.accent} 0.22 min(calc(c * 0.07), 0.011) h)"
+              "dark": "oklch(from {tone.tone} 0.22 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)"
             }
           },
           "tailwind": "color-stone-surface"
@@ -75,13 +75,13 @@
       }
     },
     "stone-surface2": {
-      "$value": "oklch(from {colour.accent} 0.955 min(calc(c * 0.03), 0.005) h)",
+      "$value": "oklch(from {tone.tone} 0.955 calc(min(calc(c * 0.03), 0.005) * {tone.tone-strength}) h)",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.29 min(calc(c * 0.07), 0.011) h)",
+          "dark": "oklch(from {tone.tone} 0.29 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
           "modes": {
             "oled": {
-              "dark": "oklch(from {colour.accent} 0.28 min(calc(c * 0.07), 0.011) h)"
+              "dark": "oklch(from {tone.tone} 0.28 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)"
             }
           },
           "tailwind": "color-stone-surface2"
@@ -89,13 +89,13 @@
       }
     },
     "stone-surface3": {
-      "$value": "oklch(from {colour.accent} 0.905 min(calc(c * 0.035), 0.006) h)",
+      "$value": "oklch(from {tone.tone} 0.905 calc(min(calc(c * 0.035), 0.006) * {tone.tone-strength}) h)",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.36 min(calc(c * 0.07), 0.011) h)",
+          "dark": "oklch(from {tone.tone} 0.36 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
           "modes": {
             "oled": {
-              "dark": "oklch(from {colour.accent} 0.335 min(calc(c * 0.07), 0.011) h)"
+              "dark": "oklch(from {tone.tone} 0.335 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)"
             }
           },
           "tailwind": "color-stone-surface3"
@@ -103,13 +103,13 @@
       }
     },
     "stone-hover-raised": {
-      "$value": "oklch(from {colour.accent} 0.86 min(calc(c * 0.05), 0.009) h)",
+      "$value": "oklch(from {tone.tone} 0.86 calc(min(calc(c * 0.05), 0.009) * {tone.tone-strength}) h)",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.44 min(calc(c * 0.07), 0.011) h)",
+          "dark": "oklch(from {tone.tone} 0.44 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
           "modes": {
             "oled": {
-              "dark": "oklch(from {colour.accent} 0.405 min(calc(c * 0.07), 0.011) h)"
+              "dark": "oklch(from {tone.tone} 0.405 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)"
             }
           },
           "tailwind": "color-stone-hoverRaised"
@@ -122,21 +122,21 @@
       "$description": "Whatever floats over the page, a menu, a list, a bubble or a toast: one stone step above the card on the dark ramps, so it stands off the card it opens over without a frame. On the light ramp it is white, the card's own, and its shadow lifts it.",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.275 min(calc(c * 0.07), 0.011) h)",
+          "dark": "oklch(from {tone.tone} 0.275 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
           "modes": {
             "oled": {
-              "dark": "oklch(from {colour.accent} 0.28 min(calc(c * 0.07), 0.011) h)"
+              "dark": "oklch(from {tone.tone} 0.28 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)"
             }
           }
         }
       }
     },
     "toggle-off": {
-      "$value": "oklch(from {colour.accent} 0.64 min(calc(c * 0.05), 0.009) h)",
+      "$value": "oklch(from {tone.tone} 0.64 calc(min(calc(c * 0.05), 0.009) * {tone.tone-strength}) h)",
       "$description": "A switch that is off: 3:1 against the card and against the knob, so the track reads without the knob and the knob without the colour.",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.54 min(calc(c * 0.07), 0.011) h)"
+          "dark": "oklch(from {tone.tone} 0.54 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)"
         }
       }
     },
@@ -146,7 +146,7 @@
       "$description": "The switch's knob, the same off and on: white on the light ramp, a dark stone on the dark ones, where a white knob would glare.",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.2 min(calc(c * 0.07), 0.011) h)"
+          "dark": "oklch(from {tone.tone} 0.2 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)"
         }
       }
     },
@@ -154,17 +154,17 @@
       "$value": "0 1px 2px light-dark(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5))"
     },
     "stone-border": {
-      "$value": "oklch(from {colour.accent} 0.905 min(calc(c * 0.035), 0.006) h)",
+      "$value": "oklch(from {tone.tone} 0.905 calc(min(calc(c * 0.035), 0.006) * {tone.tone-strength}) h)",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.3 min(calc(c * 0.07), 0.011) h)",
+          "dark": "oklch(from {tone.tone} 0.3 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
           "modes": {
             "oled": {
-              "dark": "oklch(from {colour.accent} 0.28 min(calc(c * 0.07), 0.011) h)"
+              "dark": "oklch(from {tone.tone} 0.28 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)"
             },
             "contrast": {
-              "light": "oklch(from {colour.accent} 0.54 min(calc(c * 0.07), 0.011) h)",
-              "dark": "oklch(from {colour.accent} 0.64 min(calc(c * 0.07), 0.011) h)"
+              "light": "oklch(from {tone.tone} 0.54 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
+              "dark": "oklch(from {tone.tone} 0.64 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)"
             }
           },
           "tailwind": "color-stone-border"
@@ -270,24 +270,24 @@
       }
     },
     "stone-text": {
-      "$value": "oklch(from {colour.accent} 0.2 min(calc(c * 0.05), 0.009) h)",
+      "$value": "oklch(from {tone.tone} 0.2 calc(min(calc(c * 0.05), 0.009) * {tone.tone-strength}) h)",
       "$description": "Text ramp: three steps, the last still legible at 12px.",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.95 min(calc(c * 0.03), 0.005) h)",
+          "dark": "oklch(from {tone.tone} 0.95 calc(min(calc(c * 0.03), 0.005) * {tone.tone-strength}) h)",
           "tailwind": "color-stone-text"
         }
       }
     },
     "stone-text-sub": {
-      "$value": "oklch(from {colour.accent} 0.43 min(calc(c * 0.07), 0.011) h)",
+      "$value": "oklch(from {tone.tone} 0.43 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.8 min(calc(c * 0.05), 0.009) h)",
+          "dark": "oklch(from {tone.tone} 0.8 calc(min(calc(c * 0.05), 0.009) * {tone.tone-strength}) h)",
           "modes": {
             "contrast": {
-              "light": "oklch(from {colour.accent} 0.32 min(calc(c * 0.07), 0.011) h)",
-              "dark": "oklch(from {colour.accent} 0.88 min(calc(c * 0.05), 0.009) h)"
+              "light": "oklch(from {tone.tone} 0.32 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
+              "dark": "oklch(from {tone.tone} 0.88 calc(min(calc(c * 0.05), 0.009) * {tone.tone-strength}) h)"
             }
           },
           "tailwind": "color-stone-textSub"
@@ -295,14 +295,14 @@
       }
     },
     "stone-text-muted": {
-      "$value": "oklch(from {colour.accent} 0.52 min(calc(c * 0.07), 0.011) h)",
+      "$value": "oklch(from {tone.tone} 0.52 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.67 min(calc(c * 0.07), 0.011) h)",
+          "dark": "oklch(from {tone.tone} 0.67 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
           "modes": {
             "contrast": {
-              "light": "oklch(from {colour.accent} 0.43 min(calc(c * 0.07), 0.011) h)",
-              "dark": "oklch(from {colour.accent} 0.8 min(calc(c * 0.05), 0.009) h)"
+              "light": "oklch(from {tone.tone} 0.43 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
+              "dark": "oklch(from {tone.tone} 0.8 calc(min(calc(c * 0.05), 0.009) * {tone.tone-strength}) h)"
             }
           },
           "tailwind": "color-stone-textMuted"
@@ -310,29 +310,29 @@
       }
     },
     "sidebar-text": {
-      "$value": "oklch(from {colour.accent} 0.32 min(calc(c * 0.07), 0.011) h)",
+      "$value": "oklch(from {tone.tone} 0.32 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.88 min(calc(c * 0.05), 0.009) h)",
+          "dark": "oklch(from {tone.tone} 0.88 calc(min(calc(c * 0.05), 0.009) * {tone.tone-strength}) h)",
           "modes": {
             "contrast": {
-              "light": "oklch(from {colour.accent} 0.2 min(calc(c * 0.05), 0.009) h)",
-              "dark": "oklch(from {colour.accent} 0.95 min(calc(c * 0.03), 0.005) h)"
+              "light": "oklch(from {tone.tone} 0.2 calc(min(calc(c * 0.05), 0.009) * {tone.tone-strength}) h)",
+              "dark": "oklch(from {tone.tone} 0.95 calc(min(calc(c * 0.03), 0.005) * {tone.tone-strength}) h)"
             }
           }
         }
       }
     },
     "field-placeholder": {
-      "$value": "oklch(from {colour.accent} 0.43 min(calc(c * 0.07), 0.011) h)",
+      "$value": "oklch(from {tone.tone} 0.43 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
       "$description": "A field's placeholder. Muted text falls to 2.4:1 on a well's surface3 field, so a placeholder takes the sub step, the dimmest that reads at 4.5:1 on every field fill.",
       "$extensions": {
         "org.glimstone": {
-          "dark": "oklch(from {colour.accent} 0.8 min(calc(c * 0.05), 0.009) h)",
+          "dark": "oklch(from {tone.tone} 0.8 calc(min(calc(c * 0.05), 0.009) * {tone.tone-strength}) h)",
           "modes": {
             "contrast": {
-              "light": "oklch(from {colour.accent} 0.32 min(calc(c * 0.07), 0.011) h)",
-              "dark": "oklch(from {colour.accent} 0.88 min(calc(c * 0.05), 0.009) h)"
+              "light": "oklch(from {tone.tone} 0.32 calc(min(calc(c * 0.07), 0.011) * {tone.tone-strength}) h)",
+              "dark": "oklch(from {tone.tone} 0.88 calc(min(calc(c * 0.05), 0.009) * {tone.tone-strength}) h)"
             }
           }
         }
@@ -601,7 +601,7 @@
       }
     },
     "status-neutral-text": {
-      "$value": "#6f6f6f",
+      "$value": "#6e6e6e",
       "$type": "color",
       "$extensions": {
         "org.glimstone": {

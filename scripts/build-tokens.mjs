@@ -26,7 +26,7 @@ const X = "org.glimstone";
 // An entry such as @contrast is where the groups' shared mode of that name
 // stands, as one block.
 const REGIONS = {
-  main: ["shape", "layout", "space", "density", "light", "elevation", "focus", "colour", "field", "chart", "@contrast", "hover", "hover-tint", "font"],
+  main: ["shape", "layout", "space", "density", "light", "elevation", "focus", "tone", "colour", "field", "chart", "@contrast", "hover", "hover-tint", "font"],
   motion: ["direction", "motion"],
   drag: ["drag"],
   buttons: ["button"],
@@ -164,7 +164,12 @@ function tailwindTheme() {
 
 const h = (n) => Number(n).toString(16).padStart(2, "0").toUpperCase();
 
-const literal = (name) => ORDER.map((id) => groups[id][name]).find(Boolean)?.$value;
+/** A token's base value, followed through any token it names. */
+function literal(name) {
+  const v = ORDER.map((id) => groups[id][name]).find(Boolean)?.$value;
+  const ref = typeof v === "string" && v.match(/^\{[^.}]+\.([^}]+)\}$/);
+  return ref ? literal(ref[1]) : v;
+}
 
 /**
  * A relative oklch() on another token, worked out on that token's own value.
@@ -186,7 +191,7 @@ function relativeOklch(value) {
     else channels[channels.length - 1] += ch;
   }
   const [l, c, h] = channels.map((expr) => {
-    const js = expr.replace(/calc\(/g, "(").replace(/\b(min|max)\(/g, "Math.$1(").replace(/\b([lch])\b/g, (_, k) => String(origin[k]));
+    const js = expr.replace(/var\(--([\w-]+)\)/g, (_, name) => String(literal(name))).replace(/calc\(/g, "(").replace(/\b(min|max)\(/g, "Math.$1(").replace(/\b([lch])\b/g, (_, k) => String(origin[k]));
     if (!/^[\d.\s+\-*/(),Mathminax]+$/.test(js)) throw new Error(`cannot work out ${expr} in ${value}`);
     return Function(`return ${js}`)();
   });

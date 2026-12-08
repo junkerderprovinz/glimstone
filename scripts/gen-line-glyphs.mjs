@@ -35,6 +35,7 @@ const LINE = {
   MotionSubtle: "wind", MotionWild: "tornado", MotionStorm: "cloud-lightning", LabelText: "type", LabelTextGlyph: "text-cursor-input",
   LabelGlyph: "image", LabelReactive: "mouse-pointer-click", RowCompact: "rows-4", RowMedium: "rows-3", RowComfortable: "rows-2",
   LayoutCards: "gallery-vertical-end", LayoutFlat: "text-align-start",
+  ToneNeutral: "square", ToneSoft: "square-dot", ToneStrong: "square-square",
   LightOff: "lightbulb-off", LightEdge: "square-dashed-top-solid", LightGlow: "sparkle", LightStone: "gem", GlyphsLine: "droplet",
   AccentSystem: "wand-sparkles", Gear: "settings", Dashboard: "layout-dashboard", Folder: "folder", FolderOpen: "folder-open",
   FolderAdd: "folder-plus", Archive: "archive", FileVideo: "file-video-camera", FileAudio: "file-music", FileImage: "file-image",

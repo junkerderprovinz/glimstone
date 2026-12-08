@@ -4404,6 +4404,80 @@ test.describe("AccentChoice", () => {
   });
 });
 
+test.describe("ToneChoice", () => {
+  const demo = (page: Page) => stage(page, "ToneChoiceBasic");
+  const row = (page: Page) => demo(page).getByRole("radiogroup", { name: "Ground tone" });
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+
+  test("[tone-radio] the accent and the presets stand as one radio group with the accent in force", async ({ page }) => {
+    await open(page, "/components/tone-choice");
+    await expect(row(page).getByRole("radio")).toHaveCount(9);
+    const follow = row(page).getByRole("radio").first();
+    await expect(follow).toHaveAttribute("aria-label", "Like the accent");
+    await expect(follow).toHaveAttribute("aria-checked", "true");
+    await expect(follow).toHaveClass(/glim-tone-follow/);
+    await row(page).getByRole("radio", { name: "Teal" }).click();
+    await expect(said(page)).toHaveText("#3DDBD9");
+    await expect(row(page).getByRole("radio", { checked: true })).toHaveCount(1);
+  });
+
+  test("[tone-keys] the arrow keys choose round the row", async ({ page }) => {
+    await open(page, "/components/tone-choice");
+    await row(page).getByRole("radio", { name: "Like the accent" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(said(page)).toHaveText("#FCC419");
+    await expect(row(page).getByRole("radio", { name: "Sunflower" })).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    await expect(row(page).getByRole("radio", { name: "Magenta" })).toBeFocused();
+  });
+
+  test("[tone-follow] the ring hands the stone back to the accent", async ({ page }) => {
+    await open(page, "/components/tone-choice");
+    await row(page).getByRole("radio", { name: "Blue" }).click();
+    await expect(said(page)).toHaveText("#1D99F3");
+    await row(page).getByRole("radio", { name: "Like the accent" }).click();
+    await expect(said(page)).toHaveText("accent");
+  });
+
+  test("[tone-own] the swatch after the presets mixes a tone of one's own in the row's language", async ({ page }) => {
+    await open(page, "/components/tone-choice");
+    await demo(page).getByRole("button", { name: "Own colour" }).click();
+    const hex = page.getByRole("textbox", { name: "Hex" });
+    await expect(page.locator(".glim-picker-name")).toHaveCount(0);
+    await hex.fill("#123456");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(said(page)).toHaveText("#123456");
+    const mixed = demo(page).getByRole("button", { name: "Own colour #123456" });
+    await expect(mixed).toHaveAttribute("aria-pressed", "true");
+    await expect(row(page).getByRole("radio", { checked: true })).toHaveCount(0);
+  });
+
+  test("the look's ground tone and strength tint the page's stone and leave the accent", async ({ page }) => {
+    await open(page, "/components/tone-choice");
+    const chroma = () =>
+      page.evaluate(() => {
+        const probe = document.createElement("div");
+        probe.style.color = "var(--stone-surface)";
+        document.body.append(probe);
+        const colour = getComputedStyle(probe).color;
+        probe.remove();
+        const n = colour.match(/[\d.]+/g)!.map(Number);
+        // A relative oklch() may come back as oklch(), where the chroma is the second channel.
+        return colour.startsWith("oklch") ? n[1]! : Math.max(n[0]!, n[1]!, n[2]!) - Math.min(n[0]!, n[1]!, n[2]!);
+      });
+    await page.evaluate(() => {
+      document.documentElement.style.setProperty("--tone", "#1d99f3");
+      document.documentElement.setAttribute("data-tone", "neutral");
+    });
+    expect(await chroma()).toBe(0);
+    await page.evaluate(() => document.documentElement.setAttribute("data-tone", "strong"));
+    const strong = await chroma();
+    await page.evaluate(() => document.documentElement.setAttribute("data-tone", "soft"));
+    expect(strong).toBeGreaterThan((await chroma()) * 2);
+  });
+});
+
 test.describe("ConnectionRow", () => {
   const row = (page: Page, name: string) => stage(page, "ConnectionRowBasic").getByRole("group", { name, exact: true });
   const button = (page: Page, name: string, label: string) => row(page, name).getByRole("button", { name: label, exact: true });

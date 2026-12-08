@@ -113,10 +113,19 @@ export const sv: ComponentWords = {
     eyedropper: "Hämta från skärmen",
   },
   accentChoice: { system: "Systemfärg" },
+  toneChoice: { follow: "Som accenten" },
   layout: {
     label: "Layout",
     cards: "Med kort",
     flat: "Utan kort",
     hint: "Kort ger varje grupp av inställningar en egen yta och gör inställningssidorna till rutor som kan flyttas.",
+  },
+  tone: {
+    label: "Grundton",
+    strength: "Styrka",
+    neutral: "Neutral",
+    soft: "Svag",
+    strong: "Kraftig",
+    hint: "Grundtonen ger varje yta en aning färg. Den följer accenten tills du väljer en egen färg för den, och styrkan avgör hur mycket den syns.",
   },
 };

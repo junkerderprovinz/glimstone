@@ -125,10 +125,19 @@ export const pl: ComponentWords = {
     eyedropper: "Pobierz z ekranu",
   },
   accentChoice: { system: "Kolor systemu" },
+  toneChoice: { follow: "Jak akcent" },
   layout: {
     label: "Układ",
     cards: "Z kartami",
     flat: "Bez kart",
     hint: "Karty dają każdej grupie ustawień własną powierzchnię, a strony ustawień zamieniają w kafelki, które można przesuwać.",
+  },
+  tone: {
+    label: "Ton podstawowy",
+    strength: "Siła",
+    neutral: "Neutralna",
+    soft: "Delikatna",
+    strong: "Wyraźna",
+    hint: "Ton podstawowy nadaje każdej powierzchni odrobinę koloru. Podąża za kolorem akcentu, dopóki nie wybierzesz mu własnego, a siła decyduje, jak bardzo go widać.",
   },
 };

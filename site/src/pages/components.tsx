@@ -2068,6 +2068,31 @@ export function AccentChoicePage() {
   );
 }
 
+export function ToneChoicePage() {
+  return (
+    <>
+      <p className="lead">The ground tone of the Look page: the hue every surface leans toward. It follows the accent until one of the eight presets or a colour of one's own is picked.</p>
+      <Head file="react/ToneChoice.tsx" />
+      <Demo name="ToneChoiceBasic" />
+      <Usage code={`import { ToneChoice } from "@glimstone/react";
+import { applyTone } from "@glimstone/core";
+
+<ToneChoice label={t("tone")} value={look.tone} onChange={(tone) => { setTone(tone); applyTone(tone); }} />`} />
+      <H2>Rules</H2>
+      <ul>
+        <li>The ring stands first and is the accent. While it is checked the stone follows the accent, so a new accent tints the surfaces with it.</li>
+        <li>A preset or a colour of one's own gives the stone that hue and leaves the accent alone, so a yellow accent can sit on blue-grey stone.</li>
+        <li>The strength is a setting of its own, <code>applyToneStrength()</code> with neutral, soft or strong, drawn as a selector beside the row. Neutral leaves the stone grey whatever the tone.</li>
+        <li>The text keeps its contrast on every tone at every strength. The tint changes the hue and leaves the lightness where it was.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="ToneChoice" />
+      <H2>API</H2>
+      <PropsTable of="ToneChoice" />
+    </>
+  );
+}
+
 export function ListRowPage() {
   return (
     <>

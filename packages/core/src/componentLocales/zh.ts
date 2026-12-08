@@ -113,10 +113,19 @@ export const zh: ComponentWords = {
     eyedropper: "从屏幕取色",
   },
   accentChoice: { system: "系统颜色" },
+  toneChoice: { follow: "跟随强调色" },
   layout: {
     label: "布局",
     cards: "使用卡片",
     flat: "不使用卡片",
     hint: "卡片让每组设置拥有自己的底面，并把设置页面变成可以移动的磁贴。",
+  },
+  tone: {
+    label: "基调色",
+    strength: "强度",
+    neutral: "中性",
+    soft: "柔和",
+    strong: "浓郁",
+    hint: "基调色为每个底面添上一点颜色。在你为它另选颜色之前，它跟随强调色，强度决定它显现的程度。",
   },
 };

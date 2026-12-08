@@ -129,10 +129,19 @@ export const it: ComponentWords = {
     eyedropper: "Preleva dallo schermo",
   },
   accentChoice: { system: "Colore di sistema" },
+  toneChoice: { follow: "Come l'accento" },
   layout: {
     label: "Layout",
     cards: "Con schede",
     flat: "Senza schede",
     hint: "Le schede danno a ogni gruppo di impostazioni una superficie propria e trasformano le pagine delle impostazioni in riquadri spostabili.",
+  },
+  tone: {
+    label: "Tono di fondo",
+    strength: "Intensità",
+    neutral: "Neutra",
+    soft: "Tenue",
+    strong: "Decisa",
+    hint: "Il tono di fondo dà a ogni superficie un tocco di colore. Segue l'accento finché non gli scegli un colore tutto suo, e l'intensità decide quanto si vede.",
   },
 };

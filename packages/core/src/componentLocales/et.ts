@@ -113,10 +113,19 @@ export const et: ComponentWords = {
     eyedropper: "Võta ekraanilt",
   },
   accentChoice: { system: "Süsteemi värv" },
+  toneChoice: { follow: "Nagu rõhuvärv" },
   layout: {
     label: "Paigutus",
     cards: "Kaartidega",
     flat: "Kaartideta",
     hint: "Kaardid annavad igale seadete rühmale oma pinna ja muudavad seadete lehed paanideks, mida saab liigutada.",
+  },
+  tone: {
+    label: "Põhitoon",
+    strength: "Tugevus",
+    neutral: "Neutraalne",
+    soft: "Pehme",
+    strong: "Tugev",
+    hint: "Põhitoon annab igale pinnale kerge värvivarjundi. See järgib rõhuvärvi, kuni valid sellele oma värvi, ja tugevus määrab, kui palju seda näha on.",
   },
 };

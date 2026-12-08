@@ -118,10 +118,19 @@ export const nl: ComponentWords = {
     eyedropper: "Van het scherm kiezen",
   },
   accentChoice: { system: "Systeemkleur" },
+  toneChoice: { follow: "Zoals het accent" },
   layout: {
     label: "Indeling",
     cards: "Met kaarten",
     flat: "Zonder kaarten",
     hint: "Kaarten geven elke groep instellingen een eigen vlak en maken van de instellingspagina's tegels die je kunt verplaatsen.",
+  },
+  tone: {
+    label: "Grondtoon",
+    strength: "Sterkte",
+    neutral: "Neutraal",
+    soft: "Zacht",
+    strong: "Sterk",
+    hint: "De grondtoon geeft elk vlak een vleugje kleur. Hij volgt het accent tot je er een eigen kleur voor kiest, en de sterkte bepaalt hoeveel je ervan ziet.",
   },
 };

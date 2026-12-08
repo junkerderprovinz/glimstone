@@ -139,7 +139,7 @@ test('without cards no card draws a surface, while what floats over the page kee
   for (const floating of ['.glim-modal-card', '.glim-menu', '.glim-bubble', '.glim-toast-card']) {
     assert.ok(!rules.some((r) => r.selectors.some((s) => s.startsWith(FLAT) && s.includes(floating))), floating);
   }
-  assert.match(declared(card, '--stone-surface2'), /^light-dark\(oklch\(from var\(--accent\) 0\.94 /);
+  assert.match(declared(card, '--stone-surface2'), /^light-dark\(oklch\(from var\(--tone\) 0\.94 /);
   assert.ok(declared(card, '--field-rest'), 'no deeper field steps');
 });
 

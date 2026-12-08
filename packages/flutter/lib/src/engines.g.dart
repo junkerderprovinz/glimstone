@@ -22,61 +22,61 @@ enum GlimRamp {
 /// The share of the accent's chroma the hover takes.
 const glimHoverChroma = 0.22;
 
-/// The stone steps of tokens.css, tinted by the accent.
+/// The stone steps of tokens.css, tinted by the ground tone.
 extension GlimStoneRamp on GlimTheme {
-  /// This theme's stone worked out on [accent], as the browser does for the
-  /// relative oklch() of each step.
-  GlimTheme stoneOn(Color accent) => switch (ramp) {
+  /// This theme's stone worked out on [tone] at [strength], as the browser
+  /// does for the relative oklch() of each step.
+  GlimTheme stoneOn(Color tone, {double strength = 1}) => switch (ramp) {
         GlimRamp.light => copyWith(
-            stoneGround: glimStone(accent, 0.975, 0.03, 0.005),
-            stoneSidebar: glimStone(accent, 0.995, 0.015, 0.003),
-            stoneSurface: glimStone(accent, 0.997, 0.01, 0.002),
-            stoneSurface2: glimStone(accent, 0.955, 0.03, 0.005),
-            stoneSurface3: glimStone(accent, 0.905, 0.035, 0.006),
-            stoneHoverRaised: glimStone(accent, 0.86, 0.05, 0.009),
+            stoneGround: glimStone(tone, 0.975, 0.03, 0.005, strength),
+            stoneSidebar: glimStone(tone, 0.995, 0.015, 0.003, strength),
+            stoneSurface: glimStone(tone, 0.997, 0.01, 0.002, strength),
+            stoneSurface2: glimStone(tone, 0.955, 0.03, 0.005, strength),
+            stoneSurface3: glimStone(tone, 0.905, 0.035, 0.006, strength),
+            stoneHoverRaised: glimStone(tone, 0.86, 0.05, 0.009, strength),
             surfaceOverlay: const Color(0xFFFFFFFF),
-            toggleOff: glimStone(accent, 0.64, 0.05, 0.009),
+            toggleOff: glimStone(tone, 0.64, 0.05, 0.009, strength),
             toggleKnob: const Color(0xFFFFFFFF),
-            stoneBorder: glimStone(accent, 0.905, 0.035, 0.006),
-            stoneText: glimStone(accent, 0.2, 0.05, 0.009),
-            stoneTextSub: glimStone(accent, 0.43, 0.07, 0.011),
-            stoneTextMuted: glimStone(accent, 0.52, 0.07, 0.011),
-            sidebarText: glimStone(accent, 0.32, 0.07, 0.011),
-            fieldPlaceholder: glimStone(accent, 0.43, 0.07, 0.011),
+            stoneBorder: glimStone(tone, 0.905, 0.035, 0.006, strength),
+            stoneText: glimStone(tone, 0.2, 0.05, 0.009, strength),
+            stoneTextSub: glimStone(tone, 0.43, 0.07, 0.011, strength),
+            stoneTextMuted: glimStone(tone, 0.52, 0.07, 0.011, strength),
+            sidebarText: glimStone(tone, 0.32, 0.07, 0.011, strength),
+            fieldPlaceholder: glimStone(tone, 0.43, 0.07, 0.011, strength),
           ),
         GlimRamp.dark => copyWith(
-            stoneGround: glimStone(accent, 0.175, 0.07, 0.011),
-            stoneSidebar: glimStone(accent, 0.215, 0.07, 0.011),
-            stoneSurface: glimStone(accent, 0.235, 0.07, 0.011),
-            stoneSurface2: glimStone(accent, 0.29, 0.07, 0.011),
-            stoneSurface3: glimStone(accent, 0.36, 0.07, 0.011),
-            stoneHoverRaised: glimStone(accent, 0.44, 0.07, 0.011),
-            surfaceOverlay: glimStone(accent, 0.275, 0.07, 0.011),
-            toggleOff: glimStone(accent, 0.54, 0.07, 0.011),
-            toggleKnob: glimStone(accent, 0.2, 0.07, 0.011),
-            stoneBorder: glimStone(accent, 0.3, 0.07, 0.011),
-            stoneText: glimStone(accent, 0.95, 0.03, 0.005),
-            stoneTextSub: glimStone(accent, 0.8, 0.05, 0.009),
-            stoneTextMuted: glimStone(accent, 0.67, 0.07, 0.011),
-            sidebarText: glimStone(accent, 0.88, 0.05, 0.009),
-            fieldPlaceholder: glimStone(accent, 0.8, 0.05, 0.009),
+            stoneGround: glimStone(tone, 0.175, 0.07, 0.011, strength),
+            stoneSidebar: glimStone(tone, 0.215, 0.07, 0.011, strength),
+            stoneSurface: glimStone(tone, 0.235, 0.07, 0.011, strength),
+            stoneSurface2: glimStone(tone, 0.29, 0.07, 0.011, strength),
+            stoneSurface3: glimStone(tone, 0.36, 0.07, 0.011, strength),
+            stoneHoverRaised: glimStone(tone, 0.44, 0.07, 0.011, strength),
+            surfaceOverlay: glimStone(tone, 0.275, 0.07, 0.011, strength),
+            toggleOff: glimStone(tone, 0.54, 0.07, 0.011, strength),
+            toggleKnob: glimStone(tone, 0.2, 0.07, 0.011, strength),
+            stoneBorder: glimStone(tone, 0.3, 0.07, 0.011, strength),
+            stoneText: glimStone(tone, 0.95, 0.03, 0.005, strength),
+            stoneTextSub: glimStone(tone, 0.8, 0.05, 0.009, strength),
+            stoneTextMuted: glimStone(tone, 0.67, 0.07, 0.011, strength),
+            sidebarText: glimStone(tone, 0.88, 0.05, 0.009, strength),
+            fieldPlaceholder: glimStone(tone, 0.8, 0.05, 0.009, strength),
           ),
         GlimRamp.oled => copyWith(
             stoneGround: const Color(0xFF000000),
-            stoneSidebar: glimStone(accent, 0.22, 0.07, 0.011),
-            stoneSurface: glimStone(accent, 0.22, 0.07, 0.011),
-            stoneSurface2: glimStone(accent, 0.28, 0.07, 0.011),
-            stoneSurface3: glimStone(accent, 0.335, 0.07, 0.011),
-            stoneHoverRaised: glimStone(accent, 0.405, 0.07, 0.011),
-            surfaceOverlay: glimStone(accent, 0.28, 0.07, 0.011),
-            toggleOff: glimStone(accent, 0.54, 0.07, 0.011),
-            toggleKnob: glimStone(accent, 0.2, 0.07, 0.011),
-            stoneBorder: glimStone(accent, 0.28, 0.07, 0.011),
-            stoneText: glimStone(accent, 0.95, 0.03, 0.005),
-            stoneTextSub: glimStone(accent, 0.8, 0.05, 0.009),
-            stoneTextMuted: glimStone(accent, 0.67, 0.07, 0.011),
-            sidebarText: glimStone(accent, 0.88, 0.05, 0.009),
-            fieldPlaceholder: glimStone(accent, 0.8, 0.05, 0.009),
+            stoneSidebar: glimStone(tone, 0.22, 0.07, 0.011, strength),
+            stoneSurface: glimStone(tone, 0.22, 0.07, 0.011, strength),
+            stoneSurface2: glimStone(tone, 0.28, 0.07, 0.011, strength),
+            stoneSurface3: glimStone(tone, 0.335, 0.07, 0.011, strength),
+            stoneHoverRaised: glimStone(tone, 0.405, 0.07, 0.011, strength),
+            surfaceOverlay: glimStone(tone, 0.28, 0.07, 0.011, strength),
+            toggleOff: glimStone(tone, 0.54, 0.07, 0.011, strength),
+            toggleKnob: glimStone(tone, 0.2, 0.07, 0.011, strength),
+            stoneBorder: glimStone(tone, 0.28, 0.07, 0.011, strength),
+            stoneText: glimStone(tone, 0.95, 0.03, 0.005, strength),
+            stoneTextSub: glimStone(tone, 0.8, 0.05, 0.009, strength),
+            stoneTextMuted: glimStone(tone, 0.67, 0.07, 0.011, strength),
+            sidebarText: glimStone(tone, 0.88, 0.05, 0.009, strength),
+            fieldPlaceholder: glimStone(tone, 0.8, 0.05, 0.009, strength),
           ),
       };
 }
@@ -508,6 +508,18 @@ const glimDefaultGlyphs = GlimGlyphStyle.filled;
 enum GlimLayout { cards, flat }
 
 const glimDefaultLayout = GlimLayout.cards;
+
+/// How far the stone leans toward the ground tone, as `ToneStrength` in the
+/// core, with the factor tokens.css sets on its tint.
+enum GlimToneStrength {
+  neutral(0), soft(1), strong(3);
+
+  const GlimToneStrength(this.factor);
+
+  final double factor;
+}
+
+const glimDefaultToneStrength = GlimToneStrength.soft;
 
 /// The house type: the face this package ships, the fallbacks an app ships
 /// for the scripts it does not draw, three weights and a tracking per size.

@@ -129,10 +129,19 @@ export const lt: ComponentWords = {
     eyedropper: "Paimti iš ekrano",
   },
   accentChoice: { system: "Sistemos spalva" },
+  toneChoice: { follow: "Kaip akcentas" },
   layout: {
     label: "Išdėstymas",
     cards: "Su kortelėmis",
     flat: "Be kortelių",
     hint: "Kortelės kiekvienai nustatymų grupei suteikia savo paviršių, o nustatymų puslapius paverčia plytelėmis, kurias galima perkelti.",
+  },
+  tone: {
+    label: "Pagrindinis atspalvis",
+    strength: "Stiprumas",
+    neutral: "Neutralus",
+    soft: "Švelnus",
+    strong: "Ryškus",
+    hint: "Pagrindinis atspalvis suteikia kiekvienam paviršiui spalvos atspalvį. Jis seka akcento spalvą, kol pasirinksite jam savo spalvą, o stiprumas lemia, kiek jo matyti.",
   },
 };

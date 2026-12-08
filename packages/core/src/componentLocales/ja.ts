@@ -113,10 +113,19 @@ export const ja: ComponentWords = {
     eyedropper: "画面から取得",
   },
   accentChoice: { system: "システムの色" },
+  toneChoice: { follow: "アクセントと同じ" },
   layout: {
     label: "レイアウト",
     cards: "カードあり",
     flat: "カードなし",
     hint: "カードは設定のグループごとに専用の面を与え、設定ページを並べ替えられるタイルにします。",
+  },
+  tone: {
+    label: "ベースの色味",
+    strength: "強さ",
+    neutral: "ニュートラル",
+    soft: "控えめ",
+    strong: "強め",
+    hint: "ベースの色味は、すべての面にほんのり色をのせます。独自の色を選ぶまではアクセントカラーに合わせ、強さで見え方の度合いを決めます。",
   },
 };

@@ -113,10 +113,19 @@ export const da: ComponentWords = {
     eyedropper: "Hent fra skærmen",
   },
   accentChoice: { system: "Systemfarve" },
+  toneChoice: { follow: "Som accenten" },
   layout: {
     label: "Layout",
     cards: "Med kort",
     flat: "Uden kort",
     hint: "Kort giver hver gruppe af indstillinger sin egen flade og gør indstillingssiderne til fliser, der kan flyttes.",
+  },
+  tone: {
+    label: "Grundtone",
+    strength: "Styrke",
+    neutral: "Neutral",
+    soft: "Svag",
+    strong: "Kraftig",
+    hint: "Grundtonen giver alle flader et strejf af farve. Den følger accenten, indtil du vælger en farve til den, og styrken bestemmer, hvor meget den ses.",
   },
 };

@@ -113,10 +113,19 @@ export const ko: ComponentWords = {
     eyedropper: "화면에서 가져오기",
   },
   accentChoice: { system: "시스템 색상" },
+  toneChoice: { follow: "강조색과 같게" },
   layout: {
     label: "레이아웃",
     cards: "카드 사용",
     flat: "카드 없음",
     hint: "카드는 설정 그룹마다 고유한 면을 주고 설정 페이지를 옮길 수 있는 타일로 바꿉니다.",
+  },
+  tone: {
+    label: "바탕 톤",
+    strength: "강도",
+    neutral: "중립",
+    soft: "은은하게",
+    strong: "선명하게",
+    hint: "바탕 톤은 모든 면에 은은한 색을 더합니다. 따로 색을 고르기 전까지는 강조색을 따르며, 강도로 얼마나 드러날지 정합니다.",
   },
 };

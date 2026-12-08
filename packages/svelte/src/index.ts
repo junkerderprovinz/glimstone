@@ -25,6 +25,7 @@ export { default as GlyphField, type GlyphFieldProps } from "./GlyphField.svelte
 export { default as GlyphTile, type GlyphTileProps } from "./GlyphTile.svelte";
 export { default as HueChoice, type HueChoiceProps } from "./HueChoice.svelte";
 export { default as AccentChoice, type AccentChoiceProps } from "./AccentChoice.svelte";
+export { default as ToneChoice, type ToneChoiceProps } from "./ToneChoice.svelte";
 export { default as IconButton, type IconButtonProps } from "./IconButton.svelte";
 export { default as IconTipButton, type IconTipButtonProps } from "./IconTipButton.svelte";
 export { default as InfoAboutCard, type InfoAboutCardProps } from "./InfoAboutCard.svelte";

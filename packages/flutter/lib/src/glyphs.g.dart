@@ -206,6 +206,12 @@ abstract final class GlimGlyphs {
   static const layoutCards = GlimGlyphData('IconLayoutCards', '0 0 14 14', r'''<path fill="currentColor" d="M1.6 0.5H12.4A1.6 1.6 0 0 1 14 2.1V4.9A1.6 1.6 0 0 1 12.4 6.5H1.6A1.6 1.6 0 0 1 0 4.9V2.1A1.6 1.6 0 0 1 1.6 0.5ZM1.6 7.5H12.4A1.6 1.6 0 0 1 14 9.1V11.9A1.6 1.6 0 0 1 12.4 13.5H1.6A1.6 1.6 0 0 1 0 11.9V9.1A1.6 1.6 0 0 1 1.6 7.5Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10" /><path d="M5 6h14" /><rect width="18" height="12" x="3" y="10" rx="2" /></g>''');
   /// Layout without cards
   static const layoutFlat = GlimGlyphData('IconLayoutFlat', '0 0.25 14 14', r'''<path fill="currentColor" d="M1.2 0.5H6.8A1.2 1.2 0 0 1 8 1.7V1.7A1.2 1.2 0 0 1 6.8 2.9H1.2A1.2 1.2 0 0 1 0 1.7V1.7A1.2 1.2 0 0 1 1.2 0.5ZM0.9 5.6H13.1A0.9 0.9 0 0 1 14 6.5V6.5A0.9 0.9 0 0 1 13.1 7.4H0.9A0.9 0.9 0 0 1 0 6.5V6.5A0.9 0.9 0 0 1 0.9 5.6ZM0.9 8.9H13.1A0.9 0.9 0 0 1 14 9.8V9.8A0.9 0.9 0 0 1 13.1 10.7H0.9A0.9 0.9 0 0 1 0 9.8V9.8A0.9 0.9 0 0 1 0.9 8.9ZM0.9 12.2H13.1A0.9 0.9 0 0 1 14 13.1V13.1A0.9 0.9 0 0 1 13.1 14H0.9A0.9 0.9 0 0 1 0 13.1V13.1A0.9 0.9 0 0 1 0.9 12.2Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H3" /><path d="M15 12H3" /><path d="M17 19H3" /></g>''');
+  /// Ground tone, neutral
+  static const toneNeutral = GlimGlyphData('IconToneNeutral', '0 0 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M2.6 0H11.4A2.6 2.6 0 0 1 14 2.6V11.4A2.6 2.6 0 0 1 11.4 14H2.6A2.6 2.6 0 0 1 0 11.4V2.6A2.6 2.6 0 0 1 2.6 0ZM2.9 1.6H11.1A1.3 1.3 0 0 1 12.4 2.9V11.1A1.3 1.3 0 0 1 11.1 12.4H2.9A1.3 1.3 0 0 1 1.6 11.1V2.9A1.3 1.3 0 0 1 2.9 1.6Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /></g>''');
+  /// Ground tone, soft
+  static const toneSoft = GlimGlyphData('IconToneSoft', '0 0 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M2.6 0H11.4A2.6 2.6 0 0 1 14 2.6V11.4A2.6 2.6 0 0 1 11.4 14H2.6A2.6 2.6 0 0 1 0 11.4V2.6A2.6 2.6 0 0 1 2.6 0ZM2.9 1.6H11.1A1.3 1.3 0 0 1 12.4 2.9V11.1A1.3 1.3 0 0 1 11.1 12.4H2.9A1.3 1.3 0 0 1 1.6 11.1V2.9A1.3 1.3 0 0 1 2.9 1.6ZM5.4 7A1.6 1.6 0 1 0 8.6 7A1.6 1.6 0 1 0 5.4 7Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><circle cx="12" cy="12" r="1" /></g>''');
+  /// Ground tone, strong
+  static const toneStrong = GlimGlyphData('IconToneStrong', '0 0 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M2.6 0H11.4A2.6 2.6 0 0 1 14 2.6V11.4A2.6 2.6 0 0 1 11.4 14H2.6A2.6 2.6 0 0 1 0 11.4V2.6A2.6 2.6 0 0 1 2.6 0ZM2.9 1.6H11.1A1.3 1.3 0 0 1 12.4 2.9V11.1A1.3 1.3 0 0 1 11.1 12.4H2.9A1.3 1.3 0 0 1 1.6 11.1V2.9A1.3 1.3 0 0 1 2.9 1.6ZM4.9 4H9.1A0.9 0.9 0 0 1 10 4.9V9.1A0.9 0.9 0 0 1 9.1 10H4.9A0.9 0.9 0 0 1 4 9.1V4.9A0.9 0.9 0 0 1 4.9 4Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><rect x="8" y="8" width="8" height="8" rx="1" /></g>''');
   /// Light off, the plain shadows
   static const lightOff = GlimGlyphData('IconLightOff', '0 0 14 14', r'''<path fill-rule="evenodd" clip-rule="evenodd" d="M3.857 0.745A7 7 0 0 1 13.255 10.143L11.731 8.619A5 5 0 0 0 5.381 2.269ZM10.143 13.255A7 7 0 0 1 0.745 3.857L2.269 5.381A5 5 0 0 0 8.619 11.731ZM1.907 0.493L13.507 12.093A1 1 0 0 1 12.093 13.507L0.493 1.907A1 1 0 0 1 1.907 0.493Z" />''', line: r'''<g class="glim-glyph-line" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5" /><path d="m2 2 20 20" /><path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></g>''');
   /// Light on the top edge of every raised surface
@@ -519,6 +525,9 @@ abstract final class GlimGlyphs {
     'IconRowComfortable': rowComfortable,
     'IconLayoutCards': layoutCards,
     'IconLayoutFlat': layoutFlat,
+    'IconToneNeutral': toneNeutral,
+    'IconToneSoft': toneSoft,
+    'IconToneStrong': toneStrong,
     'IconLightOff': lightOff,
     'IconLightEdge': lightEdge,
     'IconLightGlow': lightGlow,

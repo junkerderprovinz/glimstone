@@ -5,7 +5,7 @@
 //
 // Run from the repository root: node scripts/gen-flutter.mjs [--check]
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { DEFAULT_LAYOUT, DEFAULT_LIGHT, DEFAULT_MOTION, LAYOUTS, LIGHT_LEVELS, LIGHT_STORED, MOTION_LEVELS, MOTION_STORED } from "../packages/core/src/appearance.ts";
+import { DEFAULT_LAYOUT, DEFAULT_LIGHT, DEFAULT_MOTION, DEFAULT_TONE_STRENGTH, LAYOUTS, LIGHT_LEVELS, LIGHT_STORED, MOTION_LEVELS, MOTION_STORED, TONE_STRENGTHS } from "../packages/core/src/appearance.ts";
 import { DEFAULT_GLYPHS, GLYPH_STYLES, glyphArt } from "../packages/core/src/glyphStyle.ts";
 import { srgbOf } from "../packages/core/src/oklab.ts";
 
@@ -250,8 +250,8 @@ const theme = readFileSync(new URL("tokens.g.dart", out), "utf8");
 const fields = new Set([...theme.matchAll(/^ {2}final Color\?? _?(\w+);/gm)].map((m) => m[1]));
 const themeGroups = Object.keys(groups).filter((id) => ext(groups[id]).theme);
 
-// The stone ramp: every step of GlimTheme that tokens.css tints by the accent.
-const STONE = /^oklch\(from \{colour\.accent\} ([\d.]+) min\(calc\(c \* ([\d.]+)\), ([\d.]+)\) h\)$/;
+// The stone ramp: every step of GlimTheme that tokens.css tints by the ground tone.
+const STONE = /^oklch\(from \{tone\.tone\} ([\d.]+) calc\(min\(calc\(c \* ([\d.]+)\), ([\d.]+)\) \* \{tone\.tone-strength\}\) h\)$/;
 const stoneSteps = themeGroups.flatMap((id) =>
   tokensOf(id)
     .filter(([name]) => fields.has(camel(name)))
@@ -263,8 +263,8 @@ const stoneSteps = themeGroups.flatMap((id) =>
         const oled = ext(t).modes?.oled;
         if (side === "oled" && oled !== undefined) v = typeof oled === "object" ? (oled.dark ?? v) : oled;
         const stone = String(v).match(STONE);
-        if (stone) return `glimStone(accent, ${stone.slice(1).map(num).join(", ")})`;
-        if (String(v).includes("from {colour.accent}")) throw new Error(`${name} is tinted in a way GlimStoneRamp cannot follow: ${v}`);
+        if (stone) return `glimStone(tone, ${stone.slice(1).map(num).join(", ")}, strength)`;
+        if (String(v).includes("from {tone.tone}")) throw new Error(`${name} is tinted in a way GlimStoneRamp cannot follow: ${v}`);
         const literal = dartColour(valueOf(id, name, at));
         if (!literal) throw new Error(`${name} is neither a stone step nor a literal on ${side}`);
         return `const ${literal}`;
@@ -363,6 +363,10 @@ const nestGap = String(token("layout", "radius-nested").$value).match(NESTED);
 if (!nestGap) throw new Error("radius-nested is not the card's radius less a gap, which GlimShapeNesting expects");
 
 const enumOf = (values) => values.map((v) => v).join(", ");
+const toneFactor = (strength) => {
+  const t = token("tone", "tone-strength");
+  return ext(t).modes?.[strength] ?? t.$value;
+};
 const doc = (text, pad = "  ") =>
   text
     ? text
@@ -395,11 +399,11 @@ ${SIDES.map((s) => `  ${s}(hover: ${hoverOn(s)})`).join(",\n")};
 /// The share of the accent's chroma the hover takes.
 const glimHoverChroma = ${num(token("hover-tint", "hover-chroma").$value)};
 
-/// The stone steps of tokens.css, tinted by the accent.
+/// The stone steps of tokens.css, tinted by the ground tone.
 extension GlimStoneRamp on GlimTheme {
-  /// This theme's stone worked out on [accent], as the browser does for the
-  /// relative oklch() of each step.
-  GlimTheme stoneOn(Color accent) => switch (ramp) {
+  /// This theme's stone worked out on [tone] at [strength], as the browser
+  /// does for the relative oklch() of each step.
+  GlimTheme stoneOn(Color tone, {double strength = 1}) => switch (ramp) {
 ${SIDES.map(
   (side, i) => `        GlimRamp.${side} => copyWith(\n${stoneSteps.map((s) => `${s.deprecated ? "            // ignore: deprecated_member_use_from_same_package\n" : ""}            ${s.name}: ${s.sides[i]},`).join("\n")}\n          ),`,
 ).join("\n")}
@@ -478,6 +482,18 @@ const glimDefaultGlyphs = GlimGlyphStyle.${DEFAULT_GLYPHS};
 enum GlimLayout { ${enumOf(LAYOUTS)} }
 
 const glimDefaultLayout = GlimLayout.${DEFAULT_LAYOUT};
+
+/// How far the stone leans toward the ground tone, as \`ToneStrength\` in the
+/// core, with the factor tokens.css sets on its tint.
+enum GlimToneStrength {
+  ${TONE_STRENGTHS.map((s) => `${s}(${num(toneFactor(s))})`).join(", ")};
+
+  const GlimToneStrength(this.factor);
+
+  final double factor;
+}
+
+const glimDefaultToneStrength = GlimToneStrength.${DEFAULT_TONE_STRENGTH};
 
 /// The house type: the face this package ships, the fallbacks an app ships
 /// for the scripts it does not draw, three weights and a tracking per size.

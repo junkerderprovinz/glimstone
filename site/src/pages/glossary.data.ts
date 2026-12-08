@@ -500,6 +500,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "tone-choice",
+        en: "Ground tone",
+        de: "Grundton",
+        code: ["ToneChoice", "applyTone", "applyToneStrength", "--tone", "data-tone"],
+        components: ["ToneChoice"],
+        rules: [56],
+        text: {
+          en: "The hue every surface of the stone leans toward. It follows the accent until a preset or a colour of one's own is picked, and its strength is neutral, soft or strong.",
+          de: "Der Farbton, zu dem jede Fläche des Steins hin neigt. Er folgt dem Akzent, bis eine Vorgabe oder eine eigene Farbe gewählt ist, und seine Stärke ist neutral, leise oder kräftig.",
+        },
+      },
+      {
         id: "steps",
         en: "Steps",
         de: "Schritte",

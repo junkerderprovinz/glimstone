@@ -129,10 +129,19 @@ export const pt: ComponentWords = {
     eyedropper: "Capturar do ecrã",
   },
   accentChoice: { system: "Cor do sistema" },
+  toneChoice: { follow: "Como o destaque" },
   layout: {
     label: "Disposição",
     cards: "Com cartões",
     flat: "Sem cartões",
     hint: "Os cartões dão a cada grupo de definições uma superfície própria e tornam as páginas de definições em mosaicos que se podem mover.",
+  },
+  tone: {
+    label: "Tom de fundo",
+    strength: "Intensidade",
+    neutral: "Neutra",
+    soft: "Suave",
+    strong: "Forte",
+    hint: "O tom de fundo dá a cada superfície um toque de cor. Segue a cor de destaque até escolher uma cor própria para ele, e a intensidade define quanto se vê.",
   },
 };

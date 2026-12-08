@@ -124,10 +124,19 @@ export const ca: ComponentWords = {
     eyedropper: "Agafa de la pantalla",
   },
   accentChoice: { system: "Color del sistema" },
+  toneChoice: { follow: "Com l'accent" },
   layout: {
     label: "Disposició",
     cards: "Amb targetes",
     flat: "Sense targetes",
     hint: "Les targetes donen a cada grup de paràmetres una superfície pròpia i converteixen les pàgines de configuració en mosaics que es poden moure.",
+  },
+  tone: {
+    label: "To de fons",
+    strength: "Intensitat",
+    neutral: "Neutre",
+    soft: "Suau",
+    strong: "Intens",
+    hint: "El to de fons dona a cada superfície un toc de color. Segueix l'accent fins que en triïs un color propi, i la intensitat decideix quant se'n veu.",
   },
 };

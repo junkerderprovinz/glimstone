@@ -123,10 +123,19 @@ export const gl: ComponentWords = {
     eyedropper: "Coller da pantalla",
   },
   accentChoice: { system: "Cor do sistema" },
+  toneChoice: { follow: "Coma o acento" },
   layout: {
     label: "Disposición",
     cards: "Con tarxetas",
     flat: "Sen tarxetas",
     hint: "As tarxetas dan a cada grupo de axustes unha superficie propia e converten as páxinas de axustes en mosaicos que se poden mover.",
+  },
+  tone: {
+    label: "Ton de fondo",
+    strength: "Intensidade",
+    neutral: "Neutra",
+    soft: "Suave",
+    strong: "Intensa",
+    hint: "O ton de fondo dá a cada superficie un toque de cor. Segue o acento ata que escollas unha cor propia, e a intensidade decide canto se nota.",
   },
 };

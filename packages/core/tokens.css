@@ -268,6 +268,29 @@
   --z-bubble: 2147483647;
 }
 
+/* The ground tone: the hue the stone ramp leans toward, and how far. It follows
+   the accent until a colour of its own is set as --tone on the root (applyTone
+   in appearance.ts). data-tone picks the strength (applyToneStrength): neutral
+   leaves the stone grey, soft is the stone's usual lean, and strong triples it,
+   which still keeps every text step at its contrast because the lean moves
+   chroma and not lightness. */
+:root {
+  /* The hue of the stone. Declared on the root alone, so a rainbow position's
+     own accent leaves the stone around it as it is. */
+  --tone: var(--accent);
+
+  /* The factor on the stone's share of the tone's chroma and on its cap. */
+  --tone-strength: 1;
+}
+
+:root[data-tone="neutral"] {
+  --tone-strength: 0;
+}
+
+:root[data-tone="strong"] {
+  --tone-strength: 3;
+}
+
 :root,
 [data-theme] {
   /* Ground and surfaces: the stone ramp, OKLCH lightness steps tinted toward
@@ -275,28 +298,28 @@
      0.011 on the dark ramp and 0.006 on the light one, so a saturated accent
      warms or cools the stone without colouring it, and a grey accent leaves it
      grey. */
-  --stone-ground: light-dark(oklch(from var(--accent) 0.975 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.175 min(calc(c * 0.07), 0.011) h));
-  --stone-sidebar: light-dark(oklch(from var(--accent) 0.995 min(calc(c * 0.015), 0.003) h), oklch(from var(--accent) 0.215 min(calc(c * 0.07), 0.011) h));
-  --stone-surface: light-dark(oklch(from var(--accent) 0.997 min(calc(c * 0.01), 0.002) h), oklch(from var(--accent) 0.235 min(calc(c * 0.07), 0.011) h));
-  --stone-surface2: light-dark(oklch(from var(--accent) 0.955 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.29 min(calc(c * 0.07), 0.011) h));
-  --stone-surface3: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.36 min(calc(c * 0.07), 0.011) h));
-  --stone-hover-raised: light-dark(oklch(from var(--accent) 0.86 min(calc(c * 0.05), 0.009) h), oklch(from var(--accent) 0.44 min(calc(c * 0.07), 0.011) h));
+  --stone-ground: light-dark(oklch(from var(--tone) 0.975 calc(min(calc(c * 0.03), 0.005) * var(--tone-strength)) h), oklch(from var(--tone) 0.175 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --stone-sidebar: light-dark(oklch(from var(--tone) 0.995 calc(min(calc(c * 0.015), 0.003) * var(--tone-strength)) h), oklch(from var(--tone) 0.215 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --stone-surface: light-dark(oklch(from var(--tone) 0.997 calc(min(calc(c * 0.01), 0.002) * var(--tone-strength)) h), oklch(from var(--tone) 0.235 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --stone-surface2: light-dark(oklch(from var(--tone) 0.955 calc(min(calc(c * 0.03), 0.005) * var(--tone-strength)) h), oklch(from var(--tone) 0.29 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --stone-surface3: light-dark(oklch(from var(--tone) 0.905 calc(min(calc(c * 0.035), 0.006) * var(--tone-strength)) h), oklch(from var(--tone) 0.36 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --stone-hover-raised: light-dark(oklch(from var(--tone) 0.86 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h), oklch(from var(--tone) 0.44 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
 
   /* Whatever floats over the page, a menu, a list, a bubble or a toast: one
      stone step above the card on the dark ramps, so it stands off the card it
      opens over without a frame. On the light ramp it is white, the card's own,
      and its shadow lifts it. */
-  --surface-overlay: light-dark(#ffffff, oklch(from var(--accent) 0.275 min(calc(c * 0.07), 0.011) h));
+  --surface-overlay: light-dark(#ffffff, oklch(from var(--tone) 0.275 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
 
   /* A switch that is off: 3:1 against the card and against the knob, so the
      track reads without the knob and the knob without the colour. */
-  --toggle-off: light-dark(oklch(from var(--accent) 0.64 min(calc(c * 0.05), 0.009) h), oklch(from var(--accent) 0.54 min(calc(c * 0.07), 0.011) h));
+  --toggle-off: light-dark(oklch(from var(--tone) 0.64 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h), oklch(from var(--tone) 0.54 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
 
   /* The switch's knob, the same off and on: white on the light ramp, a dark
      stone on the dark ones, where a white knob would glare. */
-  --toggle-knob: light-dark(#ffffff, oklch(from var(--accent) 0.2 min(calc(c * 0.07), 0.011) h));
+  --toggle-knob: light-dark(#ffffff, oklch(from var(--tone) 0.2 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
   --toggle-knob-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
-  --stone-border: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.3 min(calc(c * 0.07), 0.011) h));
+  --stone-border: light-dark(oklch(from var(--tone) 0.905 calc(min(calc(c * 0.035), 0.006) * var(--tone-strength)) h), oklch(from var(--tone) 0.3 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
 
   /* The About card's brand marks at rest, adjusted from the published brand
      colours. A brand colour is designed against white or its own fill, so on
@@ -331,15 +354,15 @@
   --brand-github: light-dark(#181717, #ffffff);
 
   /* Text ramp: three steps, the last still legible at 12px. */
-  --stone-text: light-dark(oklch(from var(--accent) 0.2 min(calc(c * 0.05), 0.009) h), oklch(from var(--accent) 0.95 min(calc(c * 0.03), 0.005) h));
-  --stone-text-sub: light-dark(oklch(from var(--accent) 0.43 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.8 min(calc(c * 0.05), 0.009) h));
-  --stone-text-muted: light-dark(oklch(from var(--accent) 0.52 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.67 min(calc(c * 0.07), 0.011) h));
-  --sidebar-text: light-dark(oklch(from var(--accent) 0.32 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.88 min(calc(c * 0.05), 0.009) h));
+  --stone-text: light-dark(oklch(from var(--tone) 0.2 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h), oklch(from var(--tone) 0.95 calc(min(calc(c * 0.03), 0.005) * var(--tone-strength)) h));
+  --stone-text-sub: light-dark(oklch(from var(--tone) 0.43 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.8 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h));
+  --stone-text-muted: light-dark(oklch(from var(--tone) 0.52 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.67 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --sidebar-text: light-dark(oklch(from var(--tone) 0.32 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.88 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h));
 
   /* A field's placeholder. Muted text falls to 2.4:1 on a well's surface3
      field, so a placeholder takes the sub step, the dimmest that reads at 4.5:1
      on every field fill. */
-  --field-placeholder: light-dark(oklch(from var(--accent) 0.43 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.8 min(calc(c * 0.05), 0.009) h));
+  --field-placeholder: light-dark(oklch(from var(--tone) 0.43 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.8 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h));
 
   /* Activity, and nothing else. Every sibling app opens with this accent, so a
      fresh install of any of them looks like the same product. */
@@ -407,7 +430,7 @@
   --status-warn-solid: light-dark(oklch(0.56 0.14 52), oklch(0.78 0.14 55));
   --status-warn-wash: color-mix(in srgb, var(--status-warn-solid) 17%, transparent);
   --status-warn-wash-hover: color-mix(in srgb, var(--status-warn-solid) 26%, transparent);
-  --status-neutral-text: light-dark(#6f6f6f, #a8a8a8);
+  --status-neutral-text: light-dark(#6e6e6e, #a8a8a8);
   --status-neutral-bg: light-dark(rgba(0, 0, 0, 0.045), rgba(255, 255, 255, 0.05));
   --status-neutral-solid: #8d8d8d;
 
@@ -461,14 +484,14 @@
    itself with --tile-edge. A coloured tile stands off the black by its own
    colour and wears no ring. */
 [data-oled] {
-  --stone-ground: light-dark(oklch(from var(--accent) 0.975 min(calc(c * 0.03), 0.005) h), #000000);
-  --stone-sidebar: light-dark(oklch(from var(--accent) 0.995 min(calc(c * 0.015), 0.003) h), oklch(from var(--accent) 0.22 min(calc(c * 0.07), 0.011) h));
-  --stone-surface: light-dark(oklch(from var(--accent) 0.997 min(calc(c * 0.01), 0.002) h), oklch(from var(--accent) 0.22 min(calc(c * 0.07), 0.011) h));
-  --stone-surface2: light-dark(oklch(from var(--accent) 0.955 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.28 min(calc(c * 0.07), 0.011) h));
-  --stone-surface3: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.335 min(calc(c * 0.07), 0.011) h));
-  --stone-hover-raised: light-dark(oklch(from var(--accent) 0.86 min(calc(c * 0.05), 0.009) h), oklch(from var(--accent) 0.405 min(calc(c * 0.07), 0.011) h));
-  --surface-overlay: light-dark(#ffffff, oklch(from var(--accent) 0.28 min(calc(c * 0.07), 0.011) h));
-  --stone-border: light-dark(oklch(from var(--accent) 0.905 min(calc(c * 0.035), 0.006) h), oklch(from var(--accent) 0.28 min(calc(c * 0.07), 0.011) h));
+  --stone-ground: light-dark(oklch(from var(--tone) 0.975 calc(min(calc(c * 0.03), 0.005) * var(--tone-strength)) h), #000000);
+  --stone-sidebar: light-dark(oklch(from var(--tone) 0.995 calc(min(calc(c * 0.015), 0.003) * var(--tone-strength)) h), oklch(from var(--tone) 0.22 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --stone-surface: light-dark(oklch(from var(--tone) 0.997 calc(min(calc(c * 0.01), 0.002) * var(--tone-strength)) h), oklch(from var(--tone) 0.22 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --stone-surface2: light-dark(oklch(from var(--tone) 0.955 calc(min(calc(c * 0.03), 0.005) * var(--tone-strength)) h), oklch(from var(--tone) 0.28 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --stone-surface3: light-dark(oklch(from var(--tone) 0.905 calc(min(calc(c * 0.035), 0.006) * var(--tone-strength)) h), oklch(from var(--tone) 0.335 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --stone-hover-raised: light-dark(oklch(from var(--tone) 0.86 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h), oklch(from var(--tone) 0.405 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --surface-overlay: light-dark(#ffffff, oklch(from var(--tone) 0.28 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --stone-border: light-dark(oklch(from var(--tone) 0.905 calc(min(calc(c * 0.035), 0.006) * var(--tone-strength)) h), oklch(from var(--tone) 0.28 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -566,11 +589,11 @@
   :root,
   [data-theme] {
     --focus-ring-width: 3px;
-    --stone-border: light-dark(oklch(from var(--accent) 0.54 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.64 min(calc(c * 0.07), 0.011) h));
-    --stone-text-sub: light-dark(oklch(from var(--accent) 0.32 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.88 min(calc(c * 0.05), 0.009) h));
-    --stone-text-muted: light-dark(oklch(from var(--accent) 0.43 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.8 min(calc(c * 0.05), 0.009) h));
-    --sidebar-text: light-dark(oklch(from var(--accent) 0.2 min(calc(c * 0.05), 0.009) h), oklch(from var(--accent) 0.95 min(calc(c * 0.03), 0.005) h));
-    --field-placeholder: light-dark(oklch(from var(--accent) 0.32 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.88 min(calc(c * 0.05), 0.009) h));
+    --stone-border: light-dark(oklch(from var(--tone) 0.54 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.64 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+    --stone-text-sub: light-dark(oklch(from var(--tone) 0.32 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.88 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h));
+    --stone-text-muted: light-dark(oklch(from var(--tone) 0.43 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.8 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h));
+    --sidebar-text: light-dark(oklch(from var(--tone) 0.2 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h), oklch(from var(--tone) 0.95 calc(min(calc(c * 0.03), 0.005) * var(--tone-strength)) h));
+    --field-placeholder: light-dark(oklch(from var(--tone) 0.32 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.88 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h));
     --ink-l-light: 0.40;
     --ink-l-dark: 0.84;
     --status-neutral-text: light-dark(#525252, #c6c6c6);
@@ -583,11 +606,11 @@
 :root[data-contrast="more"],
 :root[data-contrast="more"] [data-theme] {
   --focus-ring-width: 3px;
-  --stone-border: light-dark(oklch(from var(--accent) 0.54 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.64 min(calc(c * 0.07), 0.011) h));
-  --stone-text-sub: light-dark(oklch(from var(--accent) 0.32 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.88 min(calc(c * 0.05), 0.009) h));
-  --stone-text-muted: light-dark(oklch(from var(--accent) 0.43 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.8 min(calc(c * 0.05), 0.009) h));
-  --sidebar-text: light-dark(oklch(from var(--accent) 0.2 min(calc(c * 0.05), 0.009) h), oklch(from var(--accent) 0.95 min(calc(c * 0.03), 0.005) h));
-  --field-placeholder: light-dark(oklch(from var(--accent) 0.32 min(calc(c * 0.07), 0.011) h), oklch(from var(--accent) 0.88 min(calc(c * 0.05), 0.009) h));
+  --stone-border: light-dark(oklch(from var(--tone) 0.54 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.64 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
+  --stone-text-sub: light-dark(oklch(from var(--tone) 0.32 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.88 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h));
+  --stone-text-muted: light-dark(oklch(from var(--tone) 0.43 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.8 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h));
+  --sidebar-text: light-dark(oklch(from var(--tone) 0.2 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h), oklch(from var(--tone) 0.95 calc(min(calc(c * 0.03), 0.005) * var(--tone-strength)) h));
+  --field-placeholder: light-dark(oklch(from var(--tone) 0.32 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h), oklch(from var(--tone) 0.88 calc(min(calc(c * 0.05), 0.009) * var(--tone-strength)) h));
   --ink-l-light: 0.40;
   --ink-l-dark: 0.84;
   --status-neutral-text: light-dark(#525252, #c6c6c6);
@@ -4247,10 +4270,10 @@
     box-shadow: none;
   }
   :where(:root[data-layout="flat"]) :is(.glim-card, .glim-panel) {
-    --stone-surface2: light-dark(oklch(from var(--accent) 0.94 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.29 min(calc(c * 0.07), 0.011) h));
+    --stone-surface2: light-dark(oklch(from var(--tone) 0.94 calc(min(calc(c * 0.03), 0.005) * var(--tone-strength)) h), oklch(from var(--tone) 0.29 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
   }
   :where(:root[data-layout="flat"][data-oled]) :is(.glim-card, .glim-panel) {
-    --stone-surface2: light-dark(oklch(from var(--accent) 0.94 min(calc(c * 0.03), 0.005) h), oklch(from var(--accent) 0.28 min(calc(c * 0.07), 0.011) h));
+    --stone-surface2: light-dark(oklch(from var(--tone) 0.94 calc(min(calc(c * 0.03), 0.005) * var(--tone-strength)) h), oklch(from var(--tone) 0.28 calc(min(calc(c * 0.07), 0.011) * var(--tone-strength)) h));
   }
 
   /* The notch speaks louder on a window than on a card. */
@@ -6752,6 +6775,9 @@
      the device's own colour. */
   .glim-accent-system > span { display: grid; place-items: center; }
   .glim-accent-system svg { width: 0.875rem; height: 0.875rem; fill: currentColor; }
+  /* The ground tone row (ToneChoice) draws the accent it follows as a ring,
+     so it stands apart from the preset of the same colour beside it. */
+  .glim-tone-follow > span { background: radial-gradient(closest-side, transparent 52%, var(--accent) 56%); }
 
   /* One row of a list (ListRow). Its quiet action, its More button and any
      control of its own stay in view, on a screen with a pointer and on one

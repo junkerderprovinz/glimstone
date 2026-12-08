@@ -118,10 +118,19 @@ export const no: ComponentWords = {
     eyedropper: "Hent fra skjermen",
   },
   accentChoice: { system: "Systemfarge" },
+  toneChoice: { follow: "Som aksenten" },
   layout: {
     label: "Oppsett",
     cards: "Med kort",
     flat: "Uten kort",
     hint: "Kort gir hver gruppe innstillinger sin egen flate og gjør innstillingssidene til fliser som kan flyttes.",
+  },
+  tone: {
+    label: "Grunntone",
+    strength: "Styrke",
+    neutral: "Nøytral",
+    soft: "Svak",
+    strong: "Kraftig",
+    hint: "Grunntonen gir hver flate et anstrøk av farge. Den følger aksenten til du velger en egen farge for den, og styrken avgjør hvor mye den synes.",
   },
 };

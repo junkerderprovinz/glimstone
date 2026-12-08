@@ -123,10 +123,19 @@ export const ms: ComponentWords = {
     eyedropper: "Ambil dari skrin",
   },
   accentChoice: { system: "Warna sistem" },
+  toneChoice: { follow: "Seperti aksen" },
   layout: {
     label: "Susun atur",
     cards: "Dengan kad",
     flat: "Tanpa kad",
     hint: "Kad memberi setiap kumpulan tetapan permukaannya sendiri dan menjadikan halaman tetapan jubin yang boleh dialihkan.",
+  },
+  tone: {
+    label: "Ton asas",
+    strength: "Kekuatan",
+    neutral: "Neutral",
+    soft: "Lembut",
+    strong: "Kuat",
+    hint: "Ton asas memberi setiap permukaan sentuhan warna. Ia mengikut warna aksen sehingga anda memilih warnanya sendiri, dan kekuatan menentukan sejauh mana ia kelihatan.",
   },
 };

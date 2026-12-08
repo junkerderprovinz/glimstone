@@ -118,10 +118,19 @@ export const vi: ComponentWords = {
     eyedropper: "Lấy từ màn hình",
   },
   accentChoice: { system: "Màu hệ thống" },
+  toneChoice: { follow: "Giống màu nhấn" },
   layout: {
     label: "Bố cục",
     cards: "Có thẻ",
     flat: "Không có thẻ",
     hint: "Thẻ cho mỗi nhóm cài đặt một bề mặt riêng và biến các trang cài đặt thành ô có thể di chuyển.",
+  },
+  tone: {
+    label: "Tông nền",
+    strength: "Độ đậm",
+    neutral: "Trung tính",
+    soft: "Nhẹ",
+    strong: "Đậm",
+    hint: "Tông nền phủ lên mọi bề mặt một chút màu. Tông này theo màu nhấn cho đến khi bạn chọn màu riêng cho nó, và độ đậm quyết định màu hiện rõ đến đâu.",
   },
 };

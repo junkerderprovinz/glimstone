@@ -7,11 +7,14 @@ import {
   applyOled,
   applyRainbow,
   applyShape,
+  applyTone,
+  applyToneStrength,
   DEFAULT_ACCENT,
   DEFAULT_DENSITY,
   DEFAULT_LAYOUT,
   DEFAULT_MOTION,
   DEFAULT_SHAPE,
+  DEFAULT_TONE_STRENGTH,
   RAINBOW,
   CONTROL_AXES,
   DEFAULT_LABEL_MODE,
@@ -24,6 +27,7 @@ import {
   type LabelMode,
   type Motion,
   type Shape,
+  type ToneStrength,
 } from "@glimstone/core";
 
 export type Theme = "system" | "dark" | "light";
@@ -35,6 +39,9 @@ export interface Look {
   oled: boolean;
   shape: Shape;
   accent: string;
+  /** The ground tone as applyTone() takes it, empty to follow the accent. */
+  tone: string;
+  toneStrength: ToneStrength;
   rainbow: Rainbow;
   /** Offsets the palette by `seed`, so the colours do not always start at the same one. */
   rotate: boolean;
@@ -54,6 +61,8 @@ const DEFAULT: Look = {
   oled: false,
   shape: DEFAULT_SHAPE,
   accent: DEFAULT_ACCENT,
+  tone: "",
+  toneStrength: DEFAULT_TONE_STRENGTH,
   rainbow: "off",
   rotate: false,
   seed: 0,
@@ -83,6 +92,8 @@ function apply(l: Look) {
   applyOled(l.oled);
   applyShape(l.shape);
   applyAccent(l.accent);
+  applyTone(l.tone || undefined);
+  applyToneStrength(l.toneStrength);
   applyMotion(l.motion);
   applyDensity(l.density);
   applyLayout(l.layout);

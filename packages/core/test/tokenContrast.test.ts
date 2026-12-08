@@ -30,8 +30,12 @@ const more = props(bare.match(MORE_BLOCK)![1]!);
 const plain = bare.replace(MORE_BLOCK, '');
 
 // Every block declared wherever a theme is set: the palette, the hover steps and
-// the elevation.
-const themed = Object.assign({}, ...[...plain.matchAll(/:root,\s*\[data-theme\] \{([^}]*)\}/g)].map(([, body]) => props(body!))) as Record<string, string>;
+// the elevation, with the ground tone the stone takes from the root.
+const themed = Object.assign(
+  block(':root', '--tone'),
+  ...[...plain.matchAll(/:root,\s*\[data-theme\] \{([^}]*)\}/g)].map(([, body]) => props(body!)),
+) as Record<string, string>;
+const STRENGTHS = { neutral: block(':root[data-tone="neutral"]', '--tone-strength'), soft: {}, strong: block(':root[data-tone="strong"]', '--tone-strength') };
 const oledBlock = block('[data-oled]', '--stone-ground');
 
 // The hover tints, declared again inside a rainbow position so they take its hue.
@@ -314,6 +318,27 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
         assert.ok(r >= MIN_GRAPHIC_CONTRAST, `${g} ${hex(ground)}: ${r.toFixed(2)}:1`);
       }
       assert.equal(ring[3], 1, 'the ring is opaque');
+    });
+  }
+
+  for (const [strength, override] of Object.entries(STRENGTHS)) {
+    test(`every text pair reaches 4.5:1 and the ring 3:1 for each preset tone under each preset accent at ${strength} strength on ${themeName}`, () => {
+      const misses = ACCENTS.flatMap(({ hex: accent }) =>
+        ACCENTS.flatMap(({ name: toneName, hex: tone }) => {
+          const scope = { ...withAccent(theme, accent), ...override, '--tone': tone };
+          const ring = resolve('var(--focus-ring)', scope);
+          return [
+            ...[...RULE_PAIRS, ...GROUND_PAIRS]
+              .map(([ink, fill]) => [ink, fill, pairRatio(ink, fill, scope)] as const)
+              .filter(([, , r]) => r < MIN_TEXT_CONTRAST)
+              .map(([ink, fill, r]) => `${accent} on ${toneName}: ${ink} on ${fill} ${r.toFixed(2)}:1`),
+            ...RING_GROUNDS.map((g) => [g, resolve(`var(${g})`, scope)] as const)
+              .filter(([, ground]) => contrastRatio(over(ring, ground), hex(ground)) < MIN_GRAPHIC_CONTRAST)
+              .map(([g]) => `${accent} on ${toneName}: ring on ${g}`),
+          ];
+        }),
+      );
+      assert.deepEqual([...new Set(misses)], []);
     });
   }
 
@@ -681,8 +706,8 @@ const STONE = [
 ];
 const STONE_CHROMA = 0.011;
 
-test('every stone step is written relative to the accent', () => {
-  for (const name of STONE) assert.match(themed[name]!, /^light-dark\(oklch\(from var\(--accent\) /, name);
+test('every stone step is written relative to the ground tone', () => {
+  for (const name of STONE) assert.match(themed[name]!, /^light-dark\(oklch\(from var\(--tone\) /, name);
 });
 
 for (const [themeName, theme] of Object.entries(THEMES)) {

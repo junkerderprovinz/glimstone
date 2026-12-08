@@ -129,10 +129,19 @@ export const ro: ComponentWords = {
     eyedropper: "Preia de pe ecran",
   },
   accentChoice: { system: "Culoarea sistemului" },
+  toneChoice: { follow: "Ca accentul" },
   layout: {
     label: "Aspect",
     cards: "Cu carduri",
     flat: "Fără carduri",
     hint: "Cardurile dau fiecărui grup de setări o suprafață proprie și transformă paginile de setări în plăci care pot fi mutate.",
+  },
+  tone: {
+    label: "Ton de bază",
+    strength: "Intensitate",
+    neutral: "Neutră",
+    soft: "Discretă",
+    strong: "Puternică",
+    hint: "Tonul de bază dă fiecărei suprafețe o tentă de culoare. Urmează accentul până îi alegi o culoare proprie, iar intensitatea stabilește cât de mult se vede.",
   },
 };

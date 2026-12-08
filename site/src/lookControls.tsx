@@ -6,14 +6,16 @@ import {
   componentText,
   MOTION_LEVELS,
   SHAPES,
+  TONE_STRENGTHS,
   LABEL_MODES,
   oledRefusal,
   type Density,
   type Layout,
   type LabelMode,
   type SelectorSize,
+  type ToneStrength,
 } from "@glimstone/core";
-import { AccentChoice, Button, ColorPicker, Selector, Toggle } from "@glimstone/react";
+import { AccentChoice, Button, ColorPicker, Selector, Toggle, ToneChoice } from "@glimstone/react";
 import { Glyph } from "./glyph";
 import { DENSITY_GLYPHS } from "./glyphData";
 import { setLook, useLook, type Theme } from "./look";
@@ -218,6 +220,32 @@ export function PaletteControl() {
 }
 
 /** The accent row, dimmed and inert while the rainbow owns the colours. */
+const TONE_WORDS = componentText("en").tone;
+const TONE_GLYPHS: Record<ToneStrength, string> = { neutral: "IconToneNeutral", soft: "IconToneSoft", strong: "IconToneStrong" };
+
+export function ToneControl() {
+  const { tone } = useLook();
+  return (
+    <div className="look-swatches">
+      <ToneChoice label={TONE_WORDS.label} value={tone || undefined} onChange={(next) => setLook({ tone: next ?? "" })} />
+    </div>
+  );
+}
+
+export function ToneStrengthControl({ label, size }: Named) {
+  const { toneStrength } = useLook();
+  return (
+    <Selector
+      label={label}
+      size={size}
+      activation="manual"
+      value={toneStrength}
+      onChange={(toneStrength) => setLook({ toneStrength })}
+      items={TONE_STRENGTHS.map((s) => ({ id: s, label: TONE_WORDS[s], glyph: <Glyph name={TONE_GLYPHS[s]} /> }))}
+    />
+  );
+}
+
 export function AccentControl() {
   const { accent, rainbow } = useLook();
   const off = rainbow !== "off";

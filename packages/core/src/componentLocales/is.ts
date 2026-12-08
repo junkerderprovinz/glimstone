@@ -113,10 +113,19 @@ export const is: ComponentWords = {
     eyedropper: "Taka af skjánum",
   },
   accentChoice: { system: "Litur kerfisins" },
+  toneChoice: { follow: "Eins og áherslan" },
   layout: {
     label: "Uppsetning",
     cards: "Með spjöldum",
     flat: "Án spjalda",
     hint: "Spjöld gefa hverjum stillingahópi eigin flöt og breyta stillingasíðunum í reiti sem má færa.",
+  },
+  tone: {
+    label: "Grunntónn",
+    strength: "Styrkur",
+    neutral: "Hlutlaus",
+    soft: "Mildur",
+    strong: "Sterkur",
+    hint: "Grunntónninn gefur hverjum fleti keim af lit. Hann fylgir áherslulitnum þar til þú velur honum eigin lit og styrkurinn ræður hversu mikið hann sést.",
   },
 };

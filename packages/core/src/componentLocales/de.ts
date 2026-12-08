@@ -113,10 +113,19 @@ export const de: ComponentWords = {
     eyedropper: "Vom Bildschirm aufnehmen",
   },
   accentChoice: { system: "Systemfarbe" },
+  toneChoice: { follow: "Wie der Akzent" },
   layout: {
     label: "Layout",
     cards: "Mit Karten",
     flat: "Ohne Karten",
     hint: "Karten geben jeder Gruppe von Einstellungen eine eigene Fläche und machen die Einstellungsseiten zu Kacheln, die sich verschieben lassen.",
+  },
+  tone: {
+    label: "Grundton",
+    strength: "Stärke",
+    neutral: "Neutral",
+    soft: "Leise",
+    strong: "Kräftig",
+    hint: "Der Grundton gibt allen Flächen einen Hauch Farbe. Er folgt dem Akzent, bis du eine eigene Farbe wählst, und die Stärke bestimmt, wie viel davon zu sehen ist.",
   },
 };

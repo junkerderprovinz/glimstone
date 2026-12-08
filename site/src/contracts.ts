@@ -662,6 +662,15 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "accent-system", when: "The device gives a colour of its own", then: "A swatch wearing the wand stands first, filled with that colour, and choosing it stores the word system. Without such a colour it is absent." },
     ],
   },
+  ToneChoice: {
+    pattern: { name: "Radio Group", url: `${APG}radio/` },
+    rows: [
+      { id: "tone-radio", when: "It shows", then: "The accent and the eight presets stand as one radio group named by the label, each swatch named by its colour, and the one in force is checked: the accent, drawn as a ring, while the setting is untouched." },
+      { id: "tone-keys", keys: ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"], when: "A swatch has the focus", then: "The arrow keys choose the next or the previous swatch round the row and move the focus with it, left and right in the reading direction." },
+      { id: "tone-follow", when: "The ring is pressed", then: "It hands back nothing, so the stone follows the accent again and changes with it." },
+      { id: "tone-own", when: "The swatch of one's own after the presets is pressed", then: "The colour picker opens beside it in the language of the row, and Apply chooses the mixed colour, which the swatch then shows and names while no preset is checked." },
+    ],
+  },
   SubCard: {
     rows: [
       { id: "subcard-region", when: "Always", then: "A region named by its title alone." },

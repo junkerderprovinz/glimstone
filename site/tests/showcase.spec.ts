@@ -29,7 +29,7 @@ test("the panel and its snippet work while the site shows this framework", async
   if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "/", { theme: "dark" });
   await openPanel(page);
-  await panel(page).getByRole("radio", { name: "Blue" }).click();
+  await panel(page).locator('[data-axis="accent"]').getByRole("radio", { name: "Blue" }).click();
   await expect.poll(() => accentFill(page)).toBe("rgb(29, 153, 243)");
   await panel(page).locator('[data-look="copy"]').click();
   expect(await clipboard(page)).toContain('accent: "#1D99F3"');
@@ -41,7 +41,7 @@ test("the page follows the accent, the corners and the theme chosen in the panel
   await openPanel(page);
   // The button eases between colours, so each reading waits for it to land.
   await expect.poll(() => accentFill(page)).toBe("rgb(252, 196, 25)");
-  await panel(page).getByRole("radio", { name: "Blue" }).click();
+  await panel(page).locator('[data-axis="accent"]').getByRole("radio", { name: "Blue" }).click();
   await expect.poll(() => accentFill(page)).toBe("rgb(29, 153, 243)");
 
   await panel(page).getByRole("radio", { name: "Square" }).click();
@@ -272,6 +272,25 @@ test("Sunflower after a picked colour brings back the default accent on the page
   expect(snippet).not.toContain("--accent");
   expect(snippet).not.toContain("2e8b57");
   expect(snippet).toContain('accent: "#FCC419"');
+});
+
+test("a ground tone and its strength picked in the panel land on the page and in the snippet", async ({ page, context, browserName }) => {
+  inDepth();
+  if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page, "/", { theme: "dark" });
+  await openPanel(page);
+  await panel(page).locator('[data-axis="tone"]').getByRole("radio", { name: "Blue" }).click();
+  await panel(page).locator('[data-axis="tone-strength"]').getByRole("radio", { name: "Strong" }).click();
+  const root = () => page.evaluate(() => [document.documentElement.style.getPropertyValue("--tone"), document.documentElement.getAttribute("data-tone")]);
+  await expect.poll(root).toEqual(["#1D99F3", "strong"]);
+  await expect.poll(() => accentFill(page)).toBe("rgb(252, 196, 25)");
+  await panel(page).locator('[data-look="copy"]').click();
+  const snippet = await clipboard(page);
+  expect(snippet).toContain("--tone: #1D99F3");
+  expect(snippet).toContain('data-tone="strong"');
+  expect(snippet).toContain('toneStrength: "strong"');
+  await panel(page).locator('[data-axis="tone"]').getByRole("radio", { name: "Like the accent" }).click();
+  await expect.poll(root).toEqual(["", "strong"]);
 });
 
 test("the default look copies without a theme, an accent or a rainbow", async ({ page, context, browserName }) => {

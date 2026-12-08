@@ -124,10 +124,19 @@ export const hr: ComponentWords = {
     eyedropper: "Uzmi sa zaslona",
   },
   accentChoice: { system: "Boja sustava" },
+  toneChoice: { follow: "Kao naglasak" },
   layout: {
     label: "Raspored",
     cards: "S karticama",
     flat: "Bez kartica",
     hint: "Kartice svakoj skupini postavki daju vlastitu površinu, a stranice postavki pretvaraju u pločice koje se mogu premještati.",
+  },
+  tone: {
+    label: "Osnovni ton",
+    strength: "Jačina",
+    neutral: "Neutralno",
+    soft: "Blago",
+    strong: "Snažno",
+    hint: "Osnovni ton daje svakoj površini dašak boje. Prati boju naglaska dok mu ne odabereš vlastitu boju, a jačina određuje koliko se vidi.",
   },
 };

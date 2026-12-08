@@ -123,10 +123,19 @@ export const id: ComponentWords = {
     eyedropper: "Ambil dari layar",
   },
   accentChoice: { system: "Warna sistem" },
+  toneChoice: { follow: "Seperti aksen" },
   layout: {
     label: "Tata letak",
     cards: "Dengan kartu",
     flat: "Tanpa kartu",
     hint: "Kartu memberi setiap grup pengaturan permukaannya sendiri dan mengubah halaman pengaturan menjadi ubin yang dapat dipindahkan.",
+  },
+  tone: {
+    label: "Nada dasar",
+    strength: "Kekuatan",
+    neutral: "Netral",
+    soft: "Lembut",
+    strong: "Kuat",
+    hint: "Nada dasar memberi setiap permukaan sentuhan warna. Nada ini mengikuti warna aksen sampai kamu memilih warna sendiri, dan kekuatan menentukan seberapa terlihat.",
   },
 };

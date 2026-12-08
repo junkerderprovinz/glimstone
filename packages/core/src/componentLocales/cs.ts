@@ -120,10 +120,19 @@ export const cs: ComponentWords = {
     eyedropper: "Vybrat z obrazovky",
   },
   accentChoice: { system: "Barva systému" },
+  toneChoice: { follow: "Jako zvýraznění" },
   layout: {
     label: "Rozvržení",
     cards: "S kartami",
     flat: "Bez karet",
     hint: "Karty dávají každé skupině nastavení vlastní plochu a ze stránek nastavení dělají dlaždice, které lze přesouvat.",
+  },
+  tone: {
+    label: "Základní tón",
+    strength: "Síla",
+    neutral: "Neutrální",
+    soft: "Jemná",
+    strong: "Výrazná",
+    hint: "Základní tón dává každé ploše nádech barvy. Řídí se barvou zvýraznění, dokud si nevybereš vlastní barvu, a síla určuje, jak moc je vidět.",
   },
 };

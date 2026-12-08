@@ -118,10 +118,19 @@ export const hu: ComponentWords = {
     eyedropper: "Felvétel a képernyőről",
   },
   accentChoice: { system: "Rendszerszín" },
+  toneChoice: { follow: "Mint a kiemelés" },
   layout: {
     label: "Elrendezés",
     cards: "Kártyákkal",
     flat: "Kártyák nélkül",
     hint: "A kártyák minden beállításcsoportnak saját felületet adnak, a beállítási oldalakból pedig áthelyezhető csempék lesznek.",
+  },
+  tone: {
+    label: "Alaptónus",
+    strength: "Erősség",
+    neutral: "Semleges",
+    soft: "Halvány",
+    strong: "Erős",
+    hint: "Az alaptónus minden felületnek egy leheletnyi színt ad. A kiemelőszínt követi, amíg saját színt nem választasz neki, az erősség pedig azt szabja meg, mennyire látszik.",
   },
 };

@@ -240,4 +240,7 @@ Every segment of the Look selectors has a glyph of its own.
 | Row height selector, Comfortable | `IconRowComfortable` |
 | Layout selector, With cards | `IconLayoutCards` |
 | Layout selector, Without cards | `IconLayoutFlat` |
+| Ground tone strength selector, Neutral | `IconToneNeutral` |
+| Ground tone strength selector, Soft | `IconToneSoft` |
+| Ground tone strength selector, Strong | `IconToneStrong` |
 | Accent row, the swatch that takes the system's colour | `IconAccentSystem` |

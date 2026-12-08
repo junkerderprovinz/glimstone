@@ -125,10 +125,19 @@ export const sl: ComponentWords = {
     eyedropper: "Vzemi z zaslona",
   },
   accentChoice: { system: "Barva sistema" },
+  toneChoice: { follow: "Kot poudarek" },
   layout: {
     label: "Postavitev",
     cards: "S karticami",
     flat: "Brez kartic",
     hint: "Kartice vsaki skupini nastavitev dajo lastno površino, strani z nastavitvami pa spremenijo v ploščice, ki jih je mogoče premikati.",
+  },
+  tone: {
+    label: "Osnovni ton",
+    strength: "Moč",
+    neutral: "Nevtralno",
+    soft: "Nežno",
+    strong: "Močno",
+    hint: "Osnovni ton vsaki površini doda kanček barve. Sledi barvi poudarka, dokler mu ne izbereš lastne barve, moč pa določa, koliko se vidi.",
   },
 };

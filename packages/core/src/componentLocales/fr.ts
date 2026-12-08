@@ -124,10 +124,19 @@ export const fr: ComponentWords = {
     eyedropper: "Prélever à l'écran",
   },
   accentChoice: { system: "Couleur du système" },
+  toneChoice: { follow: "Comme l'accent" },
   layout: {
     label: "Disposition",
     cards: "Avec cartes",
     flat: "Sans cartes",
     hint: "Les cartes donnent à chaque groupe de réglages sa propre surface et font des pages de réglages des tuiles déplaçables.",
+  },
+  tone: {
+    label: "Teinte de fond",
+    strength: "Intensité",
+    neutral: "Neutre",
+    soft: "Douce",
+    strong: "Forte",
+    hint: "La teinte de fond donne à chaque surface une touche de couleur. Elle suit l'accent jusqu'à ce que vous lui choisissiez une couleur propre, et l'intensité règle combien elle se voit.",
   },
 };

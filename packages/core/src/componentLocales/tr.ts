@@ -113,10 +113,19 @@ export const tr: ComponentWords = {
     eyedropper: "Ekrandan al",
   },
   accentChoice: { system: "Sistem rengi" },
+  toneChoice: { follow: "Vurgu rengi gibi" },
   layout: {
     label: "Düzen",
     cards: "Kartlarla",
     flat: "Kartsız",
     hint: "Kartlar her ayar grubuna kendi yüzeyini verir ve ayar sayfalarını taşınabilen döşemelere dönüştürür.",
+  },
+  tone: {
+    label: "Zemin tonu",
+    strength: "Yoğunluk",
+    neutral: "Nötr",
+    soft: "Hafif",
+    strong: "Güçlü",
+    hint: "Zemin tonu her yüzeye hafif bir renk katar. Siz ona kendi rengini seçene kadar vurgu rengini izler, yoğunluk da ne kadar görüneceğini belirler.",
   },
 };

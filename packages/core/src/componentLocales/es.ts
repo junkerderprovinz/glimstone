@@ -129,10 +129,19 @@ export const es: ComponentWords = {
     eyedropper: "Tomar de la pantalla",
   },
   accentChoice: { system: "Color del sistema" },
+  toneChoice: { follow: "Como el acento" },
   layout: {
     label: "Diseño",
     cards: "Con tarjetas",
     flat: "Sin tarjetas",
     hint: "Las tarjetas dan a cada grupo de ajustes una superficie propia y convierten las páginas de ajustes en mosaicos que se pueden mover.",
+  },
+  tone: {
+    label: "Tono de fondo",
+    strength: "Intensidad",
+    neutral: "Neutra",
+    soft: "Suave",
+    strong: "Intensa",
+    hint: "El tono de fondo da a cada superficie un toque de color. Sigue al acento hasta que elijas un color propio, y la intensidad decide cuánto se nota.",
   },
 };

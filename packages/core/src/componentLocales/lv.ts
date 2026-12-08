@@ -124,10 +124,19 @@ export const lv: ComponentWords = {
     eyedropper: "Paņemt no ekrāna",
   },
   accentChoice: { system: "Sistēmas krāsa" },
+  toneChoice: { follow: "Kā akcents" },
   layout: {
     label: "Izkārtojums",
     cards: "Ar kartītēm",
     flat: "Bez kartītēm",
     hint: "Kartītes katrai iestatījumu grupai piešķir savu virsmu un iestatījumu lapas pārvērš flīzēs, kuras var pārvietot.",
+  },
+  tone: {
+    label: "Pamattonis",
+    strength: "Stiprums",
+    neutral: "Neitrāls",
+    soft: "Maigs",
+    strong: "Spēcīgs",
+    hint: "Pamattonis katrai virsmai piešķir vieglu krāsas nokrāsu. Tas seko akcenta krāsai, līdz izvēlaties tam savu krāsu, un stiprums nosaka, cik daudz tas redzams.",
   },
 };

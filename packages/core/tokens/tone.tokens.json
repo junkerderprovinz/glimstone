@@ -1,0 +1,37 @@
+{
+  "tone": {
+    "$description": "The ground tone: the hue the stone ramp leans toward, and how far. It follows the accent until a colour of its own is set as --tone on the root (applyTone in appearance.ts). data-tone picks the strength (applyToneStrength): neutral leaves the stone grey, soft is the stone's usual lean, and strong triples it, which still keeps every text step at its contrast because the lean moves chroma and not lightness.",
+    "$extensions": {
+      "org.glimstone": {
+        "selector": ":root",
+        "modes": [
+          {
+            "name": "neutral",
+            "selector": ":root[data-tone=\"neutral\"]"
+          },
+          {
+            "name": "strong",
+            "selector": ":root[data-tone=\"strong\"]"
+          }
+        ]
+      }
+    },
+    "tone": {
+      "$value": "{colour.accent}",
+      "$description": "The hue of the stone. Declared on the root alone, so a rainbow position's own accent leaves the stone around it as it is."
+    },
+    "tone-strength": {
+      "$value": 1,
+      "$type": "number",
+      "$description": "The factor on the stone's share of the tone's chroma and on its cap.",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "neutral": 0,
+            "strong": 3
+          }
+        }
+      }
+    }
+  }
+}

@@ -113,10 +113,19 @@ export const en: ComponentWords = {
     eyedropper: "Pick from the screen",
   },
   accentChoice: { system: "System colour" },
+  toneChoice: { follow: "Like the accent" },
   layout: {
     label: "Layout",
     cards: "With cards",
     flat: "Without cards",
     hint: "Cards give every group of settings a surface of its own and turn the settings pages into tiles that can be moved.",
+  },
+  tone: {
+    label: "Ground tone",
+    strength: "Strength",
+    neutral: "Neutral",
+    soft: "Soft",
+    strong: "Strong",
+    hint: "The ground tone gives every surface a touch of colour. It follows the accent until you pick a colour of its own, and the strength sets how much of it shows.",
   },
 };

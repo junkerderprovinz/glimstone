@@ -113,10 +113,19 @@ export const fi: ComponentWords = {
     eyedropper: "Poimi näytöltä",
   },
   accentChoice: { system: "Järjestelmän väri" },
+  toneChoice: { follow: "Kuten korostusväri" },
   layout: {
     label: "Asettelu",
     cards: "Kortein",
     flat: "Ilman kortteja",
     hint: "Kortit antavat jokaiselle asetusryhmälle oman pinnan ja tekevät asetussivuista ruutuja, joita voi siirtää.",
+  },
+  tone: {
+    label: "Pohjasävy",
+    strength: "Voimakkuus",
+    neutral: "Neutraali",
+    soft: "Hillitty",
+    strong: "Voimakas",
+    hint: "Pohjasävy antaa jokaiselle pinnalle häivähdyksen väriä. Se seuraa korostusväriä, kunnes valitset sille oman värin, ja voimakkuus määrää, kuinka paljon sitä näkyy.",
   },
 };

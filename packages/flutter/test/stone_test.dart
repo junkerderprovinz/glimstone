@@ -61,6 +61,39 @@ void main() {
     expect(GlimTheme.light.withAccent(blue).surfaceOverlay, const Color(0xFFFFFFFF));
   });
 
+  test('the strengths are neutral, soft and strong, soft the default, at the factors of tokens.css', () {
+    expect(GlimToneStrength.values.map((s) => s.factor), [0.0, 1.0, 3.0]);
+    expect(glimDefaultToneStrength, GlimToneStrength.soft);
+  });
+
+  test('a ground tone of its own tints the stone apart from the accent', () {
+    const sunflower = Color(0xFFFCC419);
+    final toned = GlimTheme.dark.withAccent(sunflower).withTone(blue);
+    expect(toned.accent, sunflower);
+    expect(steps(toned), steps(GlimTheme.dark.withAccent(blue)));
+  });
+
+  test('the soft strength gives back the stone the accent alone gives', () {
+    expect(steps(GlimTheme.light.withTone(blue, strength: GlimToneStrength.soft)), steps(GlimTheme.light.withAccent(blue)));
+  });
+
+  test('a neutral tone leaves the stone grey', () {
+    final c = GlimTheme.dark.withTone(blue, strength: GlimToneStrength.neutral).stoneSurface;
+    expect([(c.r * 255).round(), (c.g * 255).round()], [(c.b * 255).round(), (c.b * 255).round()]);
+  });
+
+  test('a strong tone moves the stone further from grey than a soft one', () {
+    int spread(Color c) => ((c.b - c.r) * 255).round().abs();
+    final soft = GlimTheme.dark.withTone(blue).stoneSurface;
+    final strong = GlimTheme.dark.withTone(blue, strength: GlimToneStrength.strong).stoneSurface;
+    expect(spread(strong), greaterThan(spread(soft) * 2));
+  });
+
+  test('glimThemeData takes a ground tone and its strength', () {
+    final glim = glimThemeData(Brightness.dark, accent: const Color(0xFFFCC419), tone: blue, toneStrength: GlimToneStrength.strong).extension<GlimTheme>()!;
+    expect(steps(glim), steps(GlimTheme.dark.withTone(blue, strength: GlimToneStrength.strong)));
+  });
+
   test('glimThemeData takes the accent and tints the theme with it', () {
     final glim = glimThemeData(Brightness.dark, accent: blue).extension<GlimTheme>()!;
     expect(glim.accent, blue);
