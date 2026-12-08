@@ -104,6 +104,7 @@ export const tr: ComponentWords = {
     purple: "Mor",
     magenta: "Eflatun",
   },
+  accentChoice: { system: "Sistem rengi" },
   layout: {
     label: "Düzen",
     cards: "Kartlarla",

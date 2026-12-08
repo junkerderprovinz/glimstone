@@ -114,6 +114,7 @@ export const id: ComponentWords = {
     purple: "Ungu",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Warna sistem" },
   layout: {
     label: "Tata letak",
     cards: "Dengan kartu",

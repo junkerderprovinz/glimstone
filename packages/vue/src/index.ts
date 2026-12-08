@@ -24,6 +24,7 @@ export { default as FortressStatusWindow } from "./FortressStatusWindow.vue";
 export { default as GlyphField } from "./GlyphField.vue";
 export { default as GlyphTile } from "./GlyphTile.vue";
 export { default as HueChoice } from "./HueChoice.vue";
+export { default as AccentChoice } from "./AccentChoice.vue";
 export { default as IconButton } from "./IconButton.vue";
 export { default as IconTipButton } from "./IconTipButton.vue";
 export { default as InfoAboutCard } from "./InfoAboutCard.vue";

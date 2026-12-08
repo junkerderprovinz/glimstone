@@ -104,6 +104,7 @@ export const is: ComponentWords = {
     purple: "Fjólublár",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Litur kerfisins" },
   layout: {
     label: "Uppsetning",
     cards: "Með spjöldum",

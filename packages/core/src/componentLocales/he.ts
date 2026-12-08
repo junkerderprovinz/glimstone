@@ -110,6 +110,7 @@ export const he: ComponentWords = {
     purple: "סגול",
     magenta: "מג׳נטה",
   },
+  accentChoice: { system: "צבע המערכת" },
   layout: {
     label: "פריסה",
     cards: "עם כרטיסים",

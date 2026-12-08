@@ -115,6 +115,7 @@ export const sr: ComponentWords = {
     purple: "Љубичаста",
     magenta: "Магента",
   },
+  accentChoice: { system: "Боја система" },
   layout: {
     label: "Распоред",
     cards: "Са картицама",

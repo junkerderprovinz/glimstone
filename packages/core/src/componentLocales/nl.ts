@@ -109,6 +109,7 @@ export const nl: ComponentWords = {
     purple: "Paars",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Systeemkleur" },
   layout: {
     label: "Indeling",
     cards: "Met kaarten",

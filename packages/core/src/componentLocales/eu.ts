@@ -109,6 +109,7 @@ export const eu: ComponentWords = {
     purple: "More",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Sistemaren kolorea" },
   layout: {
     label: "Diseinua",
     cards: "Txartelekin",

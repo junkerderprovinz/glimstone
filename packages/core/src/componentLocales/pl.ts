@@ -116,6 +116,7 @@ export const pl: ComponentWords = {
     purple: "Fioletowy",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Kolor systemu" },
   layout: {
     label: "Układ",
     cards: "Z kartami",

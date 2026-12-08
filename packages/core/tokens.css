@@ -6748,6 +6748,10 @@
   }
   .glim-hue-disc--none > span { background: linear-gradient(135deg, transparent 46%, var(--stone-text-sub) 46%, var(--stone-text-sub) 54%, transparent 54%); }
   .glim-hue-disc--own > span { background: conic-gradient(var(--rb-0), var(--rb-1), var(--rb-2), var(--rb-3), var(--rb-4), var(--rb-5), var(--rb-6), var(--rb-7), var(--rb-0)); }
+  /* The accent row (AccentChoice) draws on the same discs, with the wand on
+     the device's own colour. */
+  .glim-accent-system > span { display: grid; place-items: center; }
+  .glim-accent-system svg { width: 0.875rem; height: 0.875rem; fill: currentColor; }
 
   /* One row of a list (ListRow). Its quiet action, its More button and any
      control of its own stay in view, on a screen with a pointer and on one

@@ -115,6 +115,7 @@ export const ca: ComponentWords = {
     purple: "Porpra",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Color del sistema" },
   layout: {
     label: "Disposició",
     cards: "Amb targetes",

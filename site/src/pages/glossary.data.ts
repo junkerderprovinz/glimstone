@@ -488,6 +488,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "accent-choice",
+        en: "Accent choice",
+        de: "Akzentwahl",
+        code: ["AccentChoice", ".glim-accent-system"],
+        components: ["AccentChoice"],
+        rules: [44],
+        text: {
+          en: "The accent row of the Look page: the device's own colour behind the wand, the eight presets as fixed examples, and a colour of one's own mixed in the colour picker behind the last swatch.",
+          de: "Die Akzentreihe der Seite Aussehen: die Farbe des Geräts hinter dem Zauberstab, die acht Vorgaben als feste Beispiele und eine eigene Farbe, gemischt im Farbwähler hinter dem letzten Feld.",
+        },
+      },
+      {
         id: "steps",
         en: "Steps",
         de: "Schritte",

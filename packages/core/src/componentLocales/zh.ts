@@ -104,6 +104,7 @@ export const zh: ComponentWords = {
     purple: "紫色",
     magenta: "洋红",
   },
+  accentChoice: { system: "系统颜色" },
   layout: {
     label: "布局",
     cards: "使用卡片",

@@ -104,6 +104,7 @@ export const ko: ComponentWords = {
     purple: "보라",
     magenta: "마젠타",
   },
+  accentChoice: { system: "시스템 색상" },
   layout: {
     label: "레이아웃",
     cards: "카드 사용",

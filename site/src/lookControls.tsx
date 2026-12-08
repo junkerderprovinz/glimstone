@@ -1,7 +1,5 @@
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import {
-  ACCENTS,
-  DEFAULT_ACCENT,
   RAINBOW,
   DENSITIES,
   LAYOUTS,
@@ -9,17 +7,13 @@ import {
   MOTION_LEVELS,
   SHAPES,
   LABEL_MODES,
-  SYSTEM_ACCENT,
-  contrastOn,
   oledRefusal,
-  subscribeSystemAccent,
-  systemAccent,
   type Density,
   type Layout,
   type LabelMode,
   type SelectorSize,
 } from "@glimstone/core";
-import { Button, ColorPicker, Selector, Toggle } from "@glimstone/react";
+import { AccentChoice, Button, ColorPicker, Selector, Toggle } from "@glimstone/react";
 import { Glyph } from "./glyph";
 import { DENSITY_GLYPHS } from "./glyphData";
 import { setLook, useLook, type Theme } from "./look";
@@ -223,100 +217,13 @@ export function PaletteControl() {
   );
 }
 
-function rgb(hex: string) {
-  const n = parseInt(hex.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-// A colour of one's own belongs to the nearest preset's slot, which wears it,
-// stays marked and opens the picker on it again.
-function slotOf(accent: string): number {
-  if (!/^#[0-9a-f]{6}$/i.test(accent)) return -1;
-  const [r, g, b] = rgb(accent);
-  let best = 0;
-  let bestDistance = Infinity;
-  ACCENTS.forEach((a, i) => {
-    const [ar, ag, ab] = rgb(a.hex);
-    const d = (r - ar) ** 2 + (g - ag) ** 2 + (b - ab) ** 2;
-    if (d < bestDistance) [best, bestDistance] = [i, d];
-  });
-  return best;
-}
-
-/**
- * The eight presets, after the device's own colour where it gives one. A click
- * chooses a swatch, a click on the chosen one opens the picker for any colour,
- * and Reset accent puts back the default preset.
- */
+/** The accent row, dimmed and inert while the rainbow owns the colours. */
 export function AccentControl() {
   const { accent, rainbow } = useLook();
-  const system = useSyncExternalStore(subscribeSystemAccent, systemAccent);
-  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
-  const slot = accent === SYSTEM_ACCENT ? -1 : slotOf(accent);
   const off = rainbow !== "off";
   return (
     <div className="look-swatches" style={{ opacity: off ? 0.5 : 1, pointerEvents: off ? "none" : "auto" }}>
-      <div role="radiogroup" aria-label="Accent" style={{ display: "contents" }}>
-        {system && (
-          <button
-            type="button"
-            role="radio"
-            className="swatch swatch-system"
-            aria-label="System colour"
-            title="System colour"
-            aria-checked={accent === SYSTEM_ACCENT}
-            style={{ background: system, color: contrastOn(system) }}
-            onClick={() => setLook({ accent: SYSTEM_ACCENT })}
-          >
-            <Glyph name="IconAccentSystem" />
-          </button>
-        )}
-        {ACCENTS.map((a, i) => {
-          const chosen = i === slot;
-          const own = chosen && accent.toLowerCase() !== a.hex.toLowerCase();
-          const shown = chosen ? accent : a.hex;
-          const name = own ? accent.toUpperCase() : a.name;
-          return (
-            <button
-              key={a.hex}
-              type="button"
-              role="radio"
-              className="swatch"
-              data-swatch={a.name}
-              aria-label={chosen ? `${name}, click again for any colour` : name}
-              title={chosen ? `${name}. Click again for any colour.` : name}
-              aria-checked={chosen}
-              aria-haspopup={chosen ? "dialog" : undefined}
-              style={{ background: shown, color: contrastOn(shown) }}
-              onClick={(e) => (chosen ? setAnchor(anchor ? null : e.currentTarget) : setLook({ accent: a.hex }))}
-            >
-              {chosen && <Glyph name="IconPencil" size={12} />}
-            </button>
-          );
-        })}
-      </div>
-      <Button
-        label="Reset accent"
-        labelKey="reset"
-        tone="subtle"
-        title="Back to Sunflower, without a colour of your own."
-        disabled={accent.toUpperCase() === DEFAULT_ACCENT}
-        onClick={() => {
-          setAnchor(null);
-          setLook({ accent: DEFAULT_ACCENT });
-        }}
-        data-look="reset-accent"
-      />
-      {anchor && (
-        <ColorPicker
-          value={accent === SYSTEM_ACCENT ? (system ?? ACCENTS[0].hex) : accent}
-          anchor={anchor}
-          names={false}
-          onInput={(hex) => setLook({ accent: hex })}
-          onApply={(hex) => setLook({ accent: hex })}
-          onClose={() => setAnchor(null)}
-        />
-      )}
+      <AccentChoice label="Accent" value={accent} onChange={(next) => setLook({ accent: next })} />
     </div>
   );
 }

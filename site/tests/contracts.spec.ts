@@ -4332,6 +4332,76 @@ test.describe("HueChoice", () => {
   });
 });
 
+test.describe("AccentChoice", () => {
+  const demo = (page: Page) => stage(page, "AccentChoiceBasic");
+  const row = (page: Page) => demo(page).getByRole("radiogroup", { name: "Accent" });
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+  const own = (page: Page) => demo(page).locator(".glim-hue-disc--own");
+
+  test("[accent-radio] the presets stand as one radio group with Sunflower in force", async ({ page }) => {
+    await open(page, "/components/accent-choice");
+    await expect(row(page).getByRole("radio", { name: /^(Sunflower|Blue|Green|Red|Purple|Orange|Teal|Magenta)$/ })).toHaveCount(8);
+    await expect(row(page).getByRole("radio", { name: "Sunflower" })).toHaveAttribute("aria-checked", "true");
+    await row(page).getByRole("radio", { name: "Teal" }).click();
+    await expect(said(page)).toHaveText("#3DDBD9");
+    await expect(row(page).getByRole("radio", { name: "Teal" })).toHaveAttribute("aria-checked", "true");
+    await expect(row(page).getByRole("radio", { checked: true })).toHaveCount(1);
+  });
+
+  test("[accent-keys] the arrow keys choose round the row", async ({ page, browserName }) => {
+    await open(page, "/components/accent-choice");
+    await row(page).getByRole("radio", { name: "Sunflower" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(said(page)).toHaveText("#1D99F3");
+    await expect(row(page).getByRole("radio", { name: "Blue" })).toBeFocused();
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("ArrowUp");
+    // Before Sunflower stands the wand where the browser gives a colour, else the row turns round to Magenta.
+    await expect(row(page).getByRole("radio", { name: browserName === "firefox" ? "System colour" : "Magenta" })).toBeFocused();
+  });
+
+  test("[accent-fixed] a preset chooses and opens nothing, the chosen one too", async ({ page }) => {
+    await open(page, "/components/accent-choice");
+    const blue = row(page).getByRole("radio", { name: "Blue" });
+    await blue.click();
+    await blue.click();
+    await expect(page.locator('[data-glim="ColorPicker"]')).toHaveCount(0);
+    await row(page).getByRole("radio", { name: "Sunflower" }).click();
+    await expect(said(page)).toHaveText("#FCC419");
+    await expect(demo(page).getByRole("button", { name: /reset/i })).toHaveCount(0);
+  });
+
+  test("[accent-own] the swatch after the presets mixes a colour of one's own", async ({ page }) => {
+    await open(page, "/components/accent-choice");
+    await demo(page).getByRole("button", { name: "Own colour" }).click();
+    const hex = page.getByRole("textbox", { name: "Hex" });
+    await expect(hex).toHaveValue(/#fcc419/i);
+    await hex.fill("#123456");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(said(page)).toHaveText("#123456");
+    const mixed = demo(page).getByRole("button", { name: "Own colour #123456" });
+    await expect(mixed).toHaveAttribute("aria-pressed", "true");
+    await expect(mixed.locator("span")).toHaveCSS("background-color", "rgb(18, 52, 86)");
+    await expect(row(page).getByRole("radio", { checked: true })).toHaveCount(0);
+    await expect(own(page)).toHaveCount(1);
+  });
+
+  test("[accent-system] the device's own colour stands first behind the wand, and only where there is one", async ({ page, browserName }) => {
+    await open(page, "/components/accent-choice");
+    const wand = row(page).getByRole("radio", { name: "System colour" });
+    // Firefox hands out the system's AccentColor, Chromium counts as no source.
+    if (browserName !== "firefox") {
+      await expect(wand).toHaveCount(0);
+      return;
+    }
+    await expect(row(page).getByRole("radio").first()).toHaveAttribute("aria-label", "System colour");
+    await expect(wand.locator("svg")).toBeVisible();
+    await wand.click();
+    await expect(said(page)).toHaveText("system");
+    await expect(wand).toHaveAttribute("aria-checked", "true");
+  });
+});
+
 test.describe("ConnectionRow", () => {
   const row = (page: Page, name: string) => stage(page, "ConnectionRowBasic").getByRole("group", { name, exact: true });
   const button = (page: Page, name: string, label: string) => row(page, name).getByRole("button", { name: label, exact: true });

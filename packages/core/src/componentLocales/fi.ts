@@ -104,6 +104,7 @@ export const fi: ComponentWords = {
     purple: "Violetti",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Järjestelmän väri" },
   layout: {
     label: "Asettelu",
     cards: "Kortein",

@@ -104,6 +104,7 @@ export const th: ComponentWords = {
     purple: "ม่วง",
     magenta: "ม่วงแดง",
   },
+  accentChoice: { system: "สีของระบบ" },
   layout: {
     label: "เลย์เอาต์",
     cards: "มีการ์ด",

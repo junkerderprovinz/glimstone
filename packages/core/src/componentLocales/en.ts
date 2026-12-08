@@ -104,6 +104,7 @@ export const en: ComponentWords = {
     purple: "Purple",
     magenta: "Magenta",
   },
+  accentChoice: { system: "System colour" },
   layout: {
     label: "Layout",
     cards: "With cards",

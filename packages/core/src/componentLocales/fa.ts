@@ -104,6 +104,7 @@ export const fa: ComponentWords = {
     purple: "بنفش",
     magenta: "سرخابی",
   },
+  accentChoice: { system: "رنگ سیستم" },
   layout: {
     label: "چیدمان",
     cards: "با کارت‌ها",

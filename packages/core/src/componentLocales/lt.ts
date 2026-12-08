@@ -120,6 +120,7 @@ export const lt: ComponentWords = {
     purple: "Violetinė",
     magenta: "Purpurinė",
   },
+  accentChoice: { system: "Sistemos spalva" },
   layout: {
     label: "Išdėstymas",
     cards: "Su kortelėmis",

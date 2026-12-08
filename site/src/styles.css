@@ -440,7 +440,6 @@ pre.code {
   outline-offset: 2px;
 }
 .swatch[aria-checked="true"] { outline: 2px solid var(--stone-text); }
-.swatch-system { display: inline-grid; place-items: center; padding: 0; }
 .look-swatches { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
 .look-swatches .swatch { display: inline-grid; place-items: center; padding: 0; }
 /* Eight swatches need their own line in a narrow row; the row then puts them

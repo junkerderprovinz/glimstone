@@ -114,6 +114,7 @@ export const el: ComponentWords = {
     purple: "Μοβ",
     magenta: "Ματζέντα",
   },
+  accentChoice: { system: "Χρώμα συστήματος" },
   layout: {
     label: "Διάταξη",
     cards: "Με κάρτες",

@@ -116,6 +116,7 @@ export const sk: ComponentWords = {
     purple: "Fialová",
     magenta: "Purpurová",
   },
+  accentChoice: { system: "Farba systému" },
   layout: {
     label: "Rozloženie",
     cards: "S kartami",

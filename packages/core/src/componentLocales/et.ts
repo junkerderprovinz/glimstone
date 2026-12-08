@@ -104,6 +104,7 @@ export const et: ComponentWords = {
     purple: "Lilla",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Süsteemi värv" },
   layout: {
     label: "Paigutus",
     cards: "Kaartidega",

@@ -120,6 +120,7 @@ export const ro: ComponentWords = {
     purple: "Mov",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Culoarea sistemului" },
   layout: {
     label: "Aspect",
     cards: "Cu carduri",

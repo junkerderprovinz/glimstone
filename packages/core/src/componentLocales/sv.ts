@@ -104,6 +104,7 @@ export const sv: ComponentWords = {
     purple: "Lila",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Systemfärg" },
   layout: {
     label: "Layout",
     cards: "Med kort",

@@ -109,6 +109,7 @@ export const hu: ComponentWords = {
     purple: "Lila",
     magenta: "Bíbor",
   },
+  accentChoice: { system: "Rendszerszín" },
   layout: {
     label: "Elrendezés",
     cards: "Kártyákkal",

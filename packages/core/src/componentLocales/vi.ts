@@ -109,6 +109,7 @@ export const vi: ComponentWords = {
     purple: "Tím",
     magenta: "Đỏ tươi",
   },
+  accentChoice: { system: "Màu hệ thống" },
   layout: {
     label: "Bố cục",
     cards: "Có thẻ",

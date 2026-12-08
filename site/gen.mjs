@@ -41,6 +41,7 @@ const COMPONENTS = {
   ProgressBar: "react/ProgressBar.tsx",
   ColorPicker: "react/ColorPicker.tsx",
   HueChoice: "react/HueChoice.tsx",
+  AccentChoice: "react/AccentChoice.tsx",
   TextField: "react/TextField.tsx",
   TextArea: "react/TextField.tsx",
   FieldRow: "react/FieldRow.tsx",

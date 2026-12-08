@@ -2044,6 +2044,30 @@ export function HueChoicePage() {
   );
 }
 
+export function AccentChoicePage() {
+  return (
+    <>
+      <p className="lead">The accent of the Look page: the device's own colour, the eight presets as examples, or a colour of one's own from the colour picker.</p>
+      <Head file="react/AccentChoice.tsx" />
+      <Demo name="AccentChoiceBasic" />
+      <Usage code={`import { AccentChoice } from "@glimstone/react";
+
+<AccentChoice label={t("accent")} value={look.accent} onChange={setAccent} />`} />
+      <H2>Rules</H2>
+      <ul>
+        <li>The presets are fixed examples. A press chooses one, and the way back to the default is a press on Sunflower, so the row has no reset.</li>
+        <li>A colour of one's own comes from the swatch after the presets, which opens the colour picker and then shows and names that colour.</li>
+        <li>The wand stands first only where the app hands the core a colour with <code>setSystemAccent()</code>, and choosing it stores the word <code>system</code>.</li>
+        <li>The value is what <code>applyAccent()</code> takes, so the app stores it and applies it as it did before.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="AccentChoice" />
+      <H2>API</H2>
+      <PropsTable of="AccentChoice" />
+    </>
+  );
+}
+
 export function ListRowPage() {
   return (
     <>

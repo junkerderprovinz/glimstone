@@ -104,6 +104,7 @@ export const hi: ComponentWords = {
     purple: "बैंगनी",
     magenta: "मैजेंटा",
   },
+  accentChoice: { system: "सिस्टम रंग" },
   layout: {
     label: "लेआउट",
     cards: "कार्ड के साथ",

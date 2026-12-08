@@ -121,6 +121,7 @@ export const uk: ComponentWords = {
     purple: "Фіолетовий",
     magenta: "Пурпуровий",
   },
+  accentChoice: { system: "Колір системи" },
   layout: {
     label: "Макет",
     cards: "З картками",

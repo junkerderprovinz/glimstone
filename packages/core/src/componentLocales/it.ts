@@ -120,6 +120,7 @@ export const it: ComponentWords = {
     purple: "Viola",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Colore di sistema" },
   layout: {
     label: "Layout",
     cards: "Con schede",

@@ -139,6 +139,7 @@ export const ar: ComponentWords = {
     purple: "بنفسجي",
     magenta: "أرجواني",
   },
+  accentChoice: { system: "لون النظام" },
   layout: {
     label: "التخطيط",
     cards: "مع البطاقات",

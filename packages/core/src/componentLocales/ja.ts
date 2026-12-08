@@ -104,6 +104,7 @@ export const ja: ComponentWords = {
     purple: "紫",
     magenta: "マゼンタ",
   },
+  accentChoice: { system: "システムの色" },
   layout: {
     label: "レイアウト",
     cards: "カードあり",

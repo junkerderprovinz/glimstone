@@ -204,24 +204,24 @@ test("with the rainbow on, the panel shows its palette and the settings under it
   expect(await page.evaluate(() => document.documentElement.style.getPropertyValue("--rb-0"))).toBe("#2e8b57");
 });
 
-test("a click on the chosen swatch opens the picker, and the colour picked lands on the page and in the snippet", async ({ page, context, browserName }) => {
+test("the own swatch opens the picker, and the colour picked lands on the page and in the snippet", async ({ page, context, browserName }) => {
   inDepth();
   if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "/", { theme: "dark" });
   await openPanel(page);
-  const chosen = panel(page).locator('[data-axis="accent"] [aria-checked="true"]');
+  const own = panel(page).locator('[data-axis="accent"] .glim-hue-disc--own');
   // The picker closes when what it is anchored to scrolls, and Playwright
   // scrolls the swatch into view before it clicks, so that scroll has to land
   // before the click opens the picker.
-  await chosen.scrollIntoViewIfNeeded();
+  await own.scrollIntoViewIfNeeded();
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-  await chosen.click();
+  await own.click();
   await expect(page.locator('[data-glim="ColorPicker"]')).toBeVisible();
   const hex = page.getByRole("textbox", { name: "Hex" });
   await hex.fill("#2E8B57");
   await page.getByRole("button", { name: "Apply" }).click();
   await expect.poll(() => accentFill(page)).toBe("rgb(46, 139, 87)");
-  await expect(chosen).toHaveAttribute("aria-label", /#2E8B57/);
+  await expect(own).toHaveAttribute("aria-label", /#2e8b57/);
   await panel(page).locator('[data-look="copy"]').click();
   const snippet = await clipboard(page);
   expect(snippet).toContain("--accent: #2e8b57");
@@ -248,27 +248,25 @@ test("a picked colour copies every step applyAccent() works out for it", async (
   for (const step of steps) expect(snippet).toContain(step);
 });
 
-test("Reset accent after a picked colour brings back the default accent on the page and in the snippet", async ({ page, context, browserName }) => {
+test("Sunflower after a picked colour brings back the default accent on the page and in the snippet", async ({ page, context, browserName }) => {
   inDepth();
   if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "/", { theme: "dark" });
   await openPanel(page);
   const row = panel(page).locator('[data-axis="accent"]');
-  const reset = row.locator('[data-look="reset-accent"]');
-  await expect(reset).toBeDisabled();
-  const chosen = row.locator('[aria-checked="true"]');
-  await chosen.scrollIntoViewIfNeeded();
+  const own = row.locator(".glim-hue-disc--own");
+  await own.scrollIntoViewIfNeeded();
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-  await chosen.click();
+  await own.click();
   await page.getByRole("textbox", { name: "Hex" }).fill("#2E8B57");
   await page.getByRole("button", { name: "Apply" }).click();
   await expect.poll(() => accentFill(page)).toBe("rgb(46, 139, 87)");
 
-  await reset.click();
+  const sunflower = row.getByRole("radio", { name: "Sunflower" });
+  await sunflower.click();
   await expect.poll(() => accentFill(page)).toBe("rgb(252, 196, 25)");
-  await expect(row.locator('[data-swatch="Sunflower"]')).toHaveAttribute("aria-checked", "true");
-  await expect(row.locator('[data-swatch="Sunflower"]')).not.toHaveAttribute("aria-label", /#2E8B57/i);
-  await expect(reset).toBeDisabled();
+  await expect(sunflower).toHaveAttribute("aria-checked", "true");
+  await expect(own).toHaveAttribute("aria-pressed", "false");
   await panel(page).locator('[data-look="copy"]').click();
   const snippet = await clipboard(page);
   expect(snippet).not.toContain("--accent");

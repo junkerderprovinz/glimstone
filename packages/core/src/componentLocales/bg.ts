@@ -109,6 +109,7 @@ export const bg: ComponentWords = {
     purple: "Лилав",
     magenta: "Магента",
   },
+  accentChoice: { system: "Системен цвят" },
   layout: {
     label: "Оформление",
     cards: "С карти",

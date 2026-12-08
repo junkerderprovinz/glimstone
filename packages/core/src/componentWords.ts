@@ -147,6 +147,8 @@ export interface ComponentWords {
     fine: string;
   };
   hueChoice: HueChoiceText;
+  /** The word for the device's own colour. The accent row takes the rest from hueChoice. */
+  accentChoice: { system: string };
   /** The look setting that draws what lies on a card as surfaces of its own or not. */
   layout: { label: string; cards: string; flat: string; hint: string };
 }

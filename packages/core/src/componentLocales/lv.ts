@@ -115,6 +115,7 @@ export const lv: ComponentWords = {
     purple: "Violeta",
     magenta: "Fuksīna",
   },
+  accentChoice: { system: "Sistēmas krāsa" },
   layout: {
     label: "Izkārtojums",
     cards: "Ar kartītēm",

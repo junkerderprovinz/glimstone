@@ -114,6 +114,7 @@ export const gl: ComponentWords = {
     purple: "Morado",
     magenta: "Maxenta",
   },
+  accentChoice: { system: "Cor do sistema" },
   layout: {
     label: "Disposición",
     cards: "Con tarxetas",

@@ -114,6 +114,7 @@ export const ms: ComponentWords = {
     purple: "Ungu",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Warna sistem" },
   layout: {
     label: "Susun atur",
     cards: "Dengan kad",

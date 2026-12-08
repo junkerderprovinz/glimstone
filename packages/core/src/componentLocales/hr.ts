@@ -115,6 +115,7 @@ export const hr: ComponentWords = {
     purple: "Ljubičasta",
     magenta: "Magenta",
   },
+  accentChoice: { system: "Boja sustava" },
   layout: {
     label: "Raspored",
     cards: "S karticama",
