@@ -6645,6 +6645,7 @@
      reaches a pixel under the piece above, so no half pixel shows a seam. */
   .glim-list-groups {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     margin: 0;
     padding: 0;
     list-style: none;

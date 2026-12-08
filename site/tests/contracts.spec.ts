@@ -4287,6 +4287,18 @@ test.describe("ListGroupHead", () => {
     await page.keyboard.press("Escape");
     await page.mouse.up();
   });
+
+  test("[group-width] a long unwrapped line stays inside the list's frame", async ({ page }) => {
+    await open(page, "/components/list-group");
+    const widths = await list(page).evaluate((l) => {
+      const line = document.createElement("span");
+      line.style.cssText = "display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis";
+      line.textContent = "a failure line that runs on ".repeat(80);
+      l.querySelector(".glim-list-group-item")!.append(line);
+      return { frame: l.parentElement!.clientWidth, list: l.getBoundingClientRect().width };
+    });
+    expect(widths.list).toBeLessThanOrEqual(widths.frame);
+  });
 });
 
 test.describe("HueChoice", () => {
