@@ -219,14 +219,14 @@ test.describe("PickerWindow", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
-  test("[picker-form-width] the form narrows to a form's width around the same middle", async ({ page }) => {
+  test("[picker-form-width] the form keeps the tiles' width", async ({ page }) => {
     await open(page, "/components/picker-window", { motion: "off" });
     await stage(page, "PickerWindowForm").getByRole("button", { name: "Connect a service" }).click();
     const tilesBox = (await page.getByRole("dialog").boundingBox())!;
     await page.getByRole("dialog").getByRole("button", { name: "Gotify", exact: true }).click();
-    await expect.poll(async () => (await page.getByRole("dialog", { name: "Gotify" }).boundingBox())!.width).toBeLessThan(tilesBox.width - 64);
     const formBox = (await page.getByRole("dialog", { name: "Gotify" }).boundingBox())!;
-    expect(formBox.x + formBox.width / 2).toBeCloseTo(tilesBox.x + tilesBox.width / 2, 0);
+    expect(formBox.width).toBeCloseTo(tilesBox.width, 0);
+    expect(formBox.x).toBeCloseTo(tilesBox.x, 0);
   });
 
   test("[picker-hue] a picker opened from a card wears the card's rainbow colour", async ({ page }) => {

@@ -24,11 +24,10 @@
 </script>
 
 <script lang="ts">
-  import { LIST_GROUP_TEXT, badgeClassName, groupState, hueStyle, hueVars, menuPointUnder, takePageHue } from "@glimstone/core";
+  import { LIST_GROUP_TEXT, badgeClassName, groupState, hueStyle, hueVars, menuPointUnder } from "@glimstone/core";
   import Button from "./Button.svelte";
   import EmptyState from "./EmptyState.svelte";
   import ContextMenu from "./ContextMenu.svelte";
-  import IconTipButton from "./IconTipButton.svelte";
   import { IconExpand, IconMore } from "./glyphs.js";
   import { css } from "./style.js";
 
@@ -47,10 +46,8 @@
   let more = $state<HTMLElement | null>(null);
 
   const stay = (e: MouseEvent) => e.stopPropagation();
-  const reach = (e: Event) => takePageHue(e.currentTarget as HTMLElement);
-  function toggleMenu(e: MouseEvent & { currentTarget: EventTarget & HTMLElement }) {
-    more = e.currentTarget;
-    menuAt = menuAt ? null : menuPointUnder(e.currentTarget);
+  function toggleMenu() {
+    menuAt = menuAt ? null : menuPointUnder(more!);
   }
 
   const standing = $derived(groupState(items));
@@ -72,17 +69,17 @@
   {#if action || menu}
     <span class="glim-list-group-end" onclick={stay}>
       {#if menu}
-        <IconTipButton
-          tip={menu.label}
+        <Button
+          bind:ref={more}
+          tone="neutral"
+          compact
+          label={menu.label}
+          labelKey={null}
+          glyph={IconMore}
           aria-haspopup="menu"
-          ariaExpanded={menuAt !== null}
-          class="glim-btn-bare glim-icon-btn"
-          onpointerenter={reach}
-          onfocusin={reach}
-          onclick={toggleMenu}
-        >
-          {@render IconMore()}
-        </IconTipButton>
+          aria-expanded={menuAt !== null}
+          onClick={toggleMenu}
+        />
         {#if menuAt}
           <ContextMenu x={menuAt.x} y={menuAt.y} end items={menu.items} label={menu.label} opener={more} onClose={() => (menuAt = null)} />
         {/if}

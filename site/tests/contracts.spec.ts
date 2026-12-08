@@ -4198,6 +4198,18 @@ test.describe("ListGroupHead", () => {
     await expect(said(page)).toHaveText("Run Backups");
   });
 
+  test("[group-more] More is a neutral button showing its glyph alone", async ({ page }) => {
+    for (const labels of ["text", "textGlyph", "glyph", "reactive"]) {
+      await open(page, "/components/list-group", { labels });
+      const more = head(page, "Backups").getByRole("button", { name: "More" });
+      await expect(more, labels).toHaveClass(/glim-btn-neutral/);
+      await expect(more, labels).toHaveAttribute("aria-haspopup", "menu");
+      await expect(more.locator("svg"), labels).toBeVisible();
+      await expect(more.locator(".glim-btn-label, .glim-label-reactive"), labels).toHaveCount(0);
+      expect(await more.evaluate((b) => getComputedStyle(b).backgroundColor), labels).not.toBe("rgba(0, 0, 0, 0)");
+    }
+  });
+
   test("[group-card] a heading and its items make one card with the name in the notch, each item a card inside it", async ({ page }) => {
     await open(page, "/components/list-group");
     const box = async (l: Locator) => (await l.boundingBox())!;

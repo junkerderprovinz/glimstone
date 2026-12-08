@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef } from "vue";
-import { LIST_GROUP_TEXT, badgeClassName, groupState, hueStyle, hueVars, menuPointUnder, takePageHue, type ListGroupText, type ListItemState } from "@glimstone/core";
+import { LIST_GROUP_TEXT, badgeClassName, groupState, hueStyle, hueVars, menuPointUnder, type ListGroupText, type ListItemState } from "@glimstone/core";
 import Button from "./Button.vue";
 import EmptyState from "./EmptyState.vue";
 import ContextMenu from "./ContextMenu.vue";
-import IconTipButton from "./IconTipButton.vue";
 import { IconExpand, IconMore } from "./glyphs";
 import type { ListRowAction, ListRowMenu } from "./windowParts";
 
@@ -51,9 +50,6 @@ function toggleMenu(e: MouseEvent) {
   more.value = e.currentTarget as HTMLElement;
   menuAt.value = menuAt.value ? null : menuPointUnder(more.value);
 }
-function reach(e: Event) {
-  takePageHue(e.currentTarget as HTMLElement);
-}
 </script>
 
 <template>
@@ -69,18 +65,17 @@ function reach(e: Event) {
     </button>
     <span v-if="state.state !== 'empty'" class="glim-list-group-state" :data-state="state.state">{{ text.state(state) }}</span>
     <span v-if="action || menu" class="glim-list-group-end" @click.stop>
-      <IconTipButton
+      <Button
         v-if="menu"
-        :tip="menu.label"
+        tone="neutral"
+        compact
+        :label="menu.label"
+        :label-key="null"
+        :glyph="IconMore"
         aria-haspopup="menu"
         :aria-expanded="menuAt !== null"
-        class="glim-btn-bare glim-icon-btn"
-        @pointerenter="reach"
-        @focusin="reach"
         @click="toggleMenu"
-      >
-        <IconMore />
-      </IconTipButton>
+      />
       <ContextMenu v-if="menu && menuAt" :x="menuAt.x" :y="menuAt.y" end :items="menu.items" :label="menu.label" :opener="more" @close="menuAt = null" />
       <Button
         v-if="action"

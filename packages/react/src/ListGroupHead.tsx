@@ -1,9 +1,8 @@
 import { useRef, useState, type CSSProperties, type LiHTMLAttributes, type MouseEvent } from "react";
-import { LIST_GROUP_TEXT, badgeClassName, groupState, hueStyle, hueVars, menuPointUnder, takePageHue, type ListGroupText, type ListItemState } from "@glimstone/core";
+import { LIST_GROUP_TEXT, badgeClassName, groupState, hueStyle, hueVars, menuPointUnder, type ListGroupText, type ListItemState } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { EmptyState } from "./EmptyState.tsx";
 import { ContextMenu } from "./ContextMenu.tsx";
-import { IconTipButton } from "./IconTipButton.tsx";
 import { IconExpand, IconMore } from "./glyphs.tsx";
 import type { ListRowAction, ListRowMenu } from "./ListRow.tsx";
 
@@ -40,7 +39,7 @@ const NARROW = 640;
 
 export function ListGroupHead({ name, items, folded, onFold, hue, place, action, menu, text = LIST_GROUP_TEXT, className, style, ...rest }: ListGroupHeadProps) {
   const [menuAt, setMenuAt] = useState<{ x: number; y: number } | null>(null);
-  const more = useRef<HTMLElement | null>(null);
+  const more = useRef<HTMLButtonElement | null>(null);
   const state = groupState(items);
   const own = hueStyle(hue);
   const vars = own ?? (place === undefined ? undefined : hueVars(place));
@@ -60,20 +59,17 @@ export function ListGroupHead({ name, items, folded, onFold, hue, place, action,
       {(action || menu) && (
         <span className="glim-list-group-end" onClick={stay}>
           {menu && (
-            <IconTipButton
-              tip={menu.label}
+            <Button
+              ref={more}
+              tone="neutral"
+              compact
+              label={menu.label}
+              labelKey={null}
+              glyph={<IconMore />}
               aria-haspopup="menu"
-              ariaExpanded={menuAt !== null}
-              className="glim-btn-bare glim-icon-btn"
-              onPointerEnter={(e) => takePageHue(e.currentTarget)}
-              onFocusCapture={(e) => takePageHue(e.currentTarget)}
-              onClick={(e) => {
-                more.current = e.currentTarget;
-                setMenuAt(menuAt ? null : menuPointUnder(e.currentTarget));
-              }}
-            >
-              <IconMore />
-            </IconTipButton>
+              aria-expanded={menuAt !== null}
+              onClick={() => setMenuAt(menuAt ? null : menuPointUnder(more.current!))}
+            />
           )}
           {menu && menuAt && <ContextMenu x={menuAt.x} y={menuAt.y} end items={menu.items} label={menu.label} opener={more.current} onClose={() => setMenuAt(null)} />}
           {action && <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />}

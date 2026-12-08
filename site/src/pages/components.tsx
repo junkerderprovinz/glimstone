@@ -1457,7 +1457,7 @@ import { SERVICE_MARKS } from "@glimstone/core/serviceMarks";
       <H2>A form after the pick</H2>
       <p>
         When a pick needs a few fields first, the app passes them as <code>children</code> and its buttons in{" "}
-        <code>actions</code>. The form takes the tiles' place, the window narrows to a form's width, and Cancel and Back
+        <code>actions</code>. The form takes the tiles' place at the same width, and Cancel and Back
         join the foot. Back calls <code>onBack</code>, and the tiles come back with the search as it was. A press beside
         the window leaves a form open, so nothing typed is lost. An action such as Test connection can show{" "}
         <code>busy</code> while it runs and turn <code>ok</code> or <code>danger</code> with <code>tone</code> when it

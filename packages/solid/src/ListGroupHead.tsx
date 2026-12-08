@@ -1,9 +1,8 @@
 import { createMemo, createSignal, mergeProps, Show, splitProps, type JSX } from "solid-js";
-import { LIST_GROUP_TEXT, badgeClassName, groupState, hueStyle, hueVars, menuPointUnder, takePageHue, type ListGroupText, type ListItemState } from "@glimstone/core";
+import { LIST_GROUP_TEXT, badgeClassName, groupState, hueStyle, hueVars, menuPointUnder, type ListGroupText, type ListItemState } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { EmptyState } from "./EmptyState.tsx";
 import { ContextMenu } from "./ContextMenu.tsx";
-import { IconTipButton } from "./IconTipButton.tsx";
 import { IconExpand, IconMore } from "./glyphs.tsx";
 import type { ListRowAction, ListRowMenu } from "./ListRow.tsx";
 import { css } from "./style.ts";
@@ -36,7 +35,6 @@ export interface ListGroupHeadProps extends Omit<JSX.LiHTMLAttributes<HTMLLIElem
 }
 
 const stay = (e: MouseEvent) => e.stopPropagation();
-const reach = (e: Event) => takePageHue(e.currentTarget as HTMLElement);
 
 // The action narrows to its glyph below this window width, as a list row's does.
 const NARROW = 640;
@@ -68,20 +66,17 @@ export function ListGroupHead(props: ListGroupHeadProps) {
           <Show when={own.menu}>
             {(menu) => (
               <>
-                <IconTipButton
-                  tip={menu().label}
+                <Button
+                  ref={(el) => (more = el)}
+                  tone="neutral"
+                  compact
+                  label={menu().label}
+                  labelKey={null}
+                  glyph={<IconMore />}
                   aria-haspopup="menu"
-                  ariaExpanded={menuAt() !== null}
-                  class="glim-btn-bare glim-icon-btn"
-                  onPointerEnter={reach}
-                  onFocusIn={reach}
-                  onClick={(e) => {
-                    more = e.currentTarget;
-                    setMenuAt(menuAt() ? null : menuPointUnder(e.currentTarget));
-                  }}
-                >
-                  <IconMore />
-                </IconTipButton>
+                  aria-expanded={menuAt() !== null}
+                  onClick={() => setMenuAt(menuAt() ? null : menuPointUnder(more!))}
+                />
                 <Show when={menuAt()}>
                   {(at) => <ContextMenu x={at().x} y={at().y} end items={menu().items} label={menu().label} opener={more} onClose={() => setMenuAt(null)} />}
                 </Show>
