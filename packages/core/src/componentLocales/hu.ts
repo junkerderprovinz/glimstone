@@ -109,6 +109,14 @@ export const hu: ComponentWords = {
     purple: "Lila",
     magenta: "Bíbor",
   },
+  colorPicker: {
+    area: "Telítettség és fényerő",
+    hue: "Színárnyalat",
+    hex: "Hex",
+    apply: "Alkalmaz",
+    swatches: "Kész színek",
+    eyedropper: "Felvétel a képernyőről",
+  },
   accentChoice: { system: "Rendszerszín" },
   layout: {
     label: "Elrendezés",

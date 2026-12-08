@@ -76,6 +76,6 @@ function start(): string {
     >
       <span :style="mixed ? { background: mixed } : undefined" />
     </button>
-    <ColorPicker v-if="mixing" :model-value="start()" :anchor="ownDisc" @apply="(hex) => (model = hex)" @close="mixing = false" />
+    <ColorPicker v-if="mixing" :model-value="start()" :anchor="ownDisc" :text="text.picker" :names="false" @apply="(hex) => (model = hex)" @close="mixing = false" />
   </div>
 </template>

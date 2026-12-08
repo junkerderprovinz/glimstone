@@ -96,6 +96,8 @@ export function AccentChoice({ value, onChange, label, text = ACCENT_CHOICE_TEXT
         <ColorPicker
           value={resolveAccent(value, system) ?? DEFAULT_ACCENT}
           anchor={ownSwatch.current}
+          text={text.picker}
+          names={false}
           onApply={(hex) => onChange(hex)}
           onClose={() => setMixing(false)}
         />

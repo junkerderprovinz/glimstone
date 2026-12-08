@@ -104,6 +104,14 @@ export const ja: ComponentWords = {
     purple: "紫",
     magenta: "マゼンタ",
   },
+  colorPicker: {
+    area: "彩度と明るさ",
+    hue: "色相",
+    hex: "Hex",
+    apply: "適用",
+    swatches: "用意された色",
+    eyedropper: "画面から取得",
+  },
   accentChoice: { system: "システムの色" },
   layout: {
     label: "レイアウト",

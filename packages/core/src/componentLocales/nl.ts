@@ -109,6 +109,14 @@ export const nl: ComponentWords = {
     purple: "Paars",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Verzadiging en helderheid",
+    hue: "Tint",
+    hex: "Hex",
+    apply: "Toepassen",
+    swatches: "Kant-en-klare kleuren",
+    eyedropper: "Van het scherm kiezen",
+  },
   accentChoice: { system: "Systeemkleur" },
   layout: {
     label: "Indeling",

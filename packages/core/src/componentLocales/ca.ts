@@ -115,6 +115,14 @@ export const ca: ComponentWords = {
     purple: "Porpra",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Saturació i brillantor",
+    hue: "To",
+    hex: "Hex",
+    apply: "Aplica",
+    swatches: "Colors preparats",
+    eyedropper: "Agafa de la pantalla",
+  },
   accentChoice: { system: "Color del sistema" },
   layout: {
     label: "Disposició",

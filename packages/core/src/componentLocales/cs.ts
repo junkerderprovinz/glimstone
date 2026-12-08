@@ -111,6 +111,14 @@ export const cs: ComponentWords = {
     purple: "Fialová",
     magenta: "Purpurová",
   },
+  colorPicker: {
+    area: "Sytost a jas",
+    hue: "Odstín",
+    hex: "Hex",
+    apply: "Použít",
+    swatches: "Hotové barvy",
+    eyedropper: "Vybrat z obrazovky",
+  },
   accentChoice: { system: "Barva systému" },
   layout: {
     label: "Rozvržení",

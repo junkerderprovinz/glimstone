@@ -7,6 +7,7 @@
 import type { Plural } from "./fortressText.ts";
 import type { DateView } from "./datePicker.ts";
 import type { FileRefusal } from "./fileUpload.ts";
+import type { ColorPickerPanelText } from "./colorPicker.ts";
 import type { HueChoiceText } from "./hueChoice.ts";
 
 export interface ComponentWords {
@@ -146,6 +147,7 @@ export interface ComponentWords {
     failed: string;
     fine: string;
   };
+  colorPicker: ColorPickerPanelText;
   hueChoice: HueChoiceText;
   /** The word for the device's own colour. The accent row takes the rest from hueChoice. */
   accentChoice: { system: string };

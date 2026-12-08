@@ -104,6 +104,14 @@ export const et: ComponentWords = {
     purple: "Lilla",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Küllastus ja heledus",
+    hue: "Toon",
+    hex: "Hex",
+    apply: "Rakenda",
+    swatches: "Valmisvärvid",
+    eyedropper: "Võta ekraanilt",
+  },
   accentChoice: { system: "Süsteemi värv" },
   layout: {
     label: "Paigutus",

@@ -121,6 +121,14 @@ export const ru: ComponentWords = {
     purple: "Фиолетовый",
     magenta: "Пурпурный",
   },
+  colorPicker: {
+    area: "Насыщенность и яркость",
+    hue: "Оттенок",
+    hex: "Hex",
+    apply: "Применить",
+    swatches: "Готовые цвета",
+    eyedropper: "Взять с экрана",
+  },
   accentChoice: { system: "Цвет системы" },
   layout: {
     label: "Макет",

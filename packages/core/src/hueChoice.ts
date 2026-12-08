@@ -4,6 +4,7 @@
 // colour mode and a palette picked under Look; a mixed one as #rrggbb.
 
 import { hueVars } from "./appearance.ts";
+import type { ColorPickerPanelText } from "./colorPicker.ts";
 import { en } from "./componentLocales/en.ts";
 import { contrastOn } from "./contrast.ts";
 import { inkCss } from "./oklab.ts";
@@ -19,9 +20,11 @@ export interface HueChoiceText extends Record<HueName, string> {
   none: string;
   own: string;
   ownHint: string;
+  /** The words of the colour picker behind the own swatch. */
+  picker?: Partial<ColorPickerPanelText>;
 }
 
-export const HUE_CHOICE_TEXT: HueChoiceText = en.hueChoice;
+export const HUE_CHOICE_TEXT: HueChoiceText = { ...en.hueChoice, picker: en.colorPicker };
 
 /** The palette place of a colour, or undefined for none and for a mixed one. */
 export function huePlace(value: string | undefined): number | undefined {

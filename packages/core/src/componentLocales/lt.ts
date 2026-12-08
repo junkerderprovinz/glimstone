@@ -120,6 +120,14 @@ export const lt: ComponentWords = {
     purple: "Violetinė",
     magenta: "Purpurinė",
   },
+  colorPicker: {
+    area: "Sodrumas ir ryškumas",
+    hue: "Atspalvis",
+    hex: "Hex",
+    apply: "Taikyti",
+    swatches: "Paruoštos spalvos",
+    eyedropper: "Paimti iš ekrano",
+  },
   accentChoice: { system: "Sistemos spalva" },
   layout: {
     label: "Išdėstymas",

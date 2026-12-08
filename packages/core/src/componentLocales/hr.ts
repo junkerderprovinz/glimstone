@@ -115,6 +115,14 @@ export const hr: ComponentWords = {
     purple: "Ljubičasta",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Zasićenost i svjetlina",
+    hue: "Nijansa",
+    hex: "Hex",
+    apply: "Primijeni",
+    swatches: "Gotove boje",
+    eyedropper: "Uzmi sa zaslona",
+  },
   accentChoice: { system: "Boja sustava" },
   layout: {
     label: "Raspored",

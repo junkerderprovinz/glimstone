@@ -114,6 +114,14 @@ export const el: ComponentWords = {
     purple: "Μοβ",
     magenta: "Ματζέντα",
   },
+  colorPicker: {
+    area: "Κορεσμός και φωτεινότητα",
+    hue: "Απόχρωση",
+    hex: "Hex",
+    apply: "Εφαρμογή",
+    swatches: "Έτοιμα χρώματα",
+    eyedropper: "Λήψη από την οθόνη",
+  },
   accentChoice: { system: "Χρώμα συστήματος" },
   layout: {
     label: "Διάταξη",

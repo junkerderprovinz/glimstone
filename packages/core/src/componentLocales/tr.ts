@@ -104,6 +104,14 @@ export const tr: ComponentWords = {
     purple: "Mor",
     magenta: "Eflatun",
   },
+  colorPicker: {
+    area: "Doygunluk ve parlaklık",
+    hue: "Renk tonu",
+    hex: "Hex",
+    apply: "Uygula",
+    swatches: "Hazır renkler",
+    eyedropper: "Ekrandan al",
+  },
   accentChoice: { system: "Sistem rengi" },
   layout: {
     label: "Düzen",

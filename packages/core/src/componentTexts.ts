@@ -32,6 +32,7 @@ import type { TimePickerText } from "./timePicker.ts";
 import { settingsNavText, type SettingsNavText } from "./settingsNav.ts";
 import { listGroupText, type ListGroupText } from "./listGroup.ts";
 import type { AccentChoiceText } from "./accentChoice.ts";
+import type { ColorPickerPanelText } from "./colorPicker.ts";
 import type { HueChoiceText } from "./hueChoice.ts";
 import { componentsCardText, versionCardText, type ComponentsCardText, type VersionCardText } from "./versionCards.ts";
 import { en } from "./componentLocales/en.ts";
@@ -105,6 +106,7 @@ export interface ComponentText {
   componentsCard: ComponentsCardText;
   settingsNav: SettingsNavText;
   listGroup: ListGroupText;
+  colorPicker: ColorPickerPanelText;
   hueChoice: HueChoiceText;
   accentChoice: AccentChoiceText;
   /** The words of the layout setting, for an app's Look page. */
@@ -139,8 +141,9 @@ export function componentText(lang: string): ComponentText {
     componentsCard: componentsCardText(w.componentsCard),
     settingsNav: settingsNavText(w.settingsNav, code),
     listGroup: listGroupText(w.listGroup, code),
-    hueChoice: w.hueChoice,
-    accentChoice: { ...w.hueChoice, ...w.accentChoice },
+    colorPicker: w.colorPicker,
+    hueChoice: { ...w.hueChoice, picker: w.colorPicker },
+    accentChoice: { ...w.hueChoice, ...w.accentChoice, picker: w.colorPicker },
     layout: w.layout,
   };
 }

@@ -104,6 +104,14 @@ export const de: ComponentWords = {
     purple: "Lila",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Sättigung und Helligkeit",
+    hue: "Farbton",
+    hex: "Hex",
+    apply: "Übernehmen",
+    swatches: "Fertige Farben",
+    eyedropper: "Vom Bildschirm aufnehmen",
+  },
   accentChoice: { system: "Systemfarbe" },
   layout: {
     label: "Layout",

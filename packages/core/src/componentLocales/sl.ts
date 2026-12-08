@@ -116,6 +116,14 @@ export const sl: ComponentWords = {
     purple: "Vijolična",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Nasičenost in svetlost",
+    hue: "Odtenek",
+    hex: "Hex",
+    apply: "Uporabi",
+    swatches: "Pripravljene barve",
+    eyedropper: "Vzemi z zaslona",
+  },
   accentChoice: { system: "Barva sistema" },
   layout: {
     label: "Postavitev",

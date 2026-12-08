@@ -109,6 +109,14 @@ export const bg: ComponentWords = {
     purple: "Лилав",
     magenta: "Магента",
   },
+  colorPicker: {
+    area: "Наситеност и яркост",
+    hue: "Нюанс",
+    hex: "Hex",
+    apply: "Приложи",
+    swatches: "Готови цветове",
+    eyedropper: "Вземи от екрана",
+  },
   accentChoice: { system: "Системен цвят" },
   layout: {
     label: "Оформление",

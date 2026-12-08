@@ -114,6 +114,14 @@ export const gl: ComponentWords = {
     purple: "Morado",
     magenta: "Maxenta",
   },
+  colorPicker: {
+    area: "Saturación e brillo",
+    hue: "Ton",
+    hex: "Hex",
+    apply: "Aplicar",
+    swatches: "Cores listas",
+    eyedropper: "Coller da pantalla",
+  },
   accentChoice: { system: "Cor do sistema" },
   layout: {
     label: "Disposición",

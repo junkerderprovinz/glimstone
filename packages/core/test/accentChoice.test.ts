@@ -67,3 +67,17 @@ test('the row speaks the language it is asked for', () => {
   assert.equal(de.own, 'Eigene Farbe');
   assert.equal(accentName('#FCC419', de), 'Sonnenblume');
 });
+
+test('the colour picker behind the own swatch speaks the language of the row', () => {
+  const { accentChoice, hueChoice } = componentText('de');
+  assert.equal(accentChoice.picker?.apply, 'Übernehmen');
+  assert.equal(accentChoice.picker?.hue, 'Farbton');
+  assert.equal(hueChoice.picker?.apply, 'Übernehmen');
+});
+
+test('every language has all words of the colour picker', () => {
+  for (const lang of ['en', 'de', 'fr', 'ja', 'ar', 'sr', 'zh']) {
+    const picker = componentText(lang).accentChoice.picker!;
+    for (const key of ['area', 'hue', 'hex', 'apply', 'swatches', 'eyedropper'] as const) assert.ok(picker[key], `${lang} ${key}`);
+  }
+});

@@ -104,6 +104,14 @@ export const zh: ComponentWords = {
     purple: "紫色",
     magenta: "洋红",
   },
+  colorPicker: {
+    area: "饱和度和亮度",
+    hue: "色相",
+    hex: "Hex",
+    apply: "应用",
+    swatches: "预设颜色",
+    eyedropper: "从屏幕取色",
+  },
   accentChoice: { system: "系统颜色" },
   layout: {
     label: "布局",

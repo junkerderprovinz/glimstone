@@ -120,6 +120,14 @@ export const ro: ComponentWords = {
     purple: "Mov",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Saturație și luminozitate",
+    hue: "Nuanță",
+    hex: "Hex",
+    apply: "Aplică",
+    swatches: "Culori gata",
+    eyedropper: "Preia de pe ecran",
+  },
   accentChoice: { system: "Culoarea sistemului" },
   layout: {
     label: "Aspect",

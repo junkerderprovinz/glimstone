@@ -9,6 +9,7 @@
 // outside the page, where no Playwright check can reach it either.
 
 import { rainbowAt } from "./appearance.ts";
+import { en } from "./componentLocales/en.ts";
 import { keepTabInside } from "./dialog.ts";
 import { claimMenu, closeMenuOutside } from "./menu.ts";
 
@@ -40,14 +41,7 @@ export interface ColorPickerPanelText extends ColorPickerText {
   eyedropper: string;
 }
 
-export const COLOR_PICKER_TEXT: ColorPickerPanelText = {
-  area: "Saturation and brightness",
-  hue: "Hue",
-  hex: "Hex",
-  apply: "Apply",
-  swatches: "Ready colours",
-  eyedropper: "Pick from the screen",
-};
+export const COLOR_PICKER_TEXT: ColorPickerPanelText = en.colorPicker;
 
 /**
  * The eight colours of the page's rainbow, as `#rrggbb`, for the picker's

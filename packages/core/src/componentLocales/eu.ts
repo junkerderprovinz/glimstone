@@ -109,6 +109,14 @@ export const eu: ComponentWords = {
     purple: "More",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Saturazioa eta distira",
+    hue: "Ñabardura",
+    hex: "Hex",
+    apply: "Aplikatu",
+    swatches: "Kolore prestatuak",
+    eyedropper: "Hartu pantailatik",
+  },
   accentChoice: { system: "Sistemaren kolorea" },
   layout: {
     label: "Diseinua",

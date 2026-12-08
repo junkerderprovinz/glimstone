@@ -104,6 +104,14 @@ export const hi: ComponentWords = {
     purple: "बैंगनी",
     magenta: "मैजेंटा",
   },
+  colorPicker: {
+    area: "संतृप्ति और चमक",
+    hue: "रंगत",
+    hex: "Hex",
+    apply: "लागू करें",
+    swatches: "तैयार रंग",
+    eyedropper: "स्क्रीन से चुनें",
+  },
   accentChoice: { system: "सिस्टम रंग" },
   layout: {
     label: "लेआउट",

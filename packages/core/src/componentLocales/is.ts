@@ -104,6 +104,14 @@ export const is: ComponentWords = {
     purple: "Fjólublár",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Mettun og birta",
+    hue: "Litblær",
+    hex: "Hex",
+    apply: "Nota",
+    swatches: "Tilbúnir litir",
+    eyedropper: "Taka af skjánum",
+  },
   accentChoice: { system: "Litur kerfisins" },
   layout: {
     label: "Uppsetning",

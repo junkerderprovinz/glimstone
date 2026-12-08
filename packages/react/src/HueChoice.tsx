@@ -79,7 +79,7 @@ export function HueChoice({ value, onChange, label, text = HUE_CHOICE_TEXT, clas
       >
         <span style={mixed ? { background: mixed } : undefined} />
       </button>
-      {mixing && <ColorPicker value={start()} anchor={ownDisc.current} onApply={(hex) => onChange(hex)} onClose={() => setMixing(false)} />}
+      {mixing && <ColorPicker value={start()} anchor={ownDisc.current} text={text.picker} names={false} onApply={(hex) => onChange(hex)} onClose={() => setMixing(false)} />}
     </div>
   );
 }

@@ -104,6 +104,14 @@ export const en: ComponentWords = {
     purple: "Purple",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Saturation and brightness",
+    hue: "Hue",
+    hex: "Hex",
+    apply: "Apply",
+    swatches: "Ready colours",
+    eyedropper: "Pick from the screen",
+  },
   accentChoice: { system: "System colour" },
   layout: {
     label: "Layout",

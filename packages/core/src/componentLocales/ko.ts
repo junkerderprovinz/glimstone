@@ -104,6 +104,14 @@ export const ko: ComponentWords = {
     purple: "보라",
     magenta: "마젠타",
   },
+  colorPicker: {
+    area: "채도와 밝기",
+    hue: "색조",
+    hex: "Hex",
+    apply: "적용",
+    swatches: "준비된 색상",
+    eyedropper: "화면에서 가져오기",
+  },
   accentChoice: { system: "시스템 색상" },
   layout: {
     label: "레이아웃",

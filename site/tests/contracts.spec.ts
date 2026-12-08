@@ -4322,6 +4322,7 @@ test.describe("HueChoice", () => {
     await demo(page).getByRole("button", { name: "Own colour" }).click();
     const hex = page.getByRole("textbox", { name: "Hex" });
     await expect(hex).toBeVisible();
+    await expect(page.locator(".glim-picker-name")).toHaveCount(0);
     await hex.fill("#123456");
     await page.getByRole("button", { name: "Apply" }).click();
     await expect(said(page)).toHaveText("#123456");
@@ -4376,6 +4377,7 @@ test.describe("AccentChoice", () => {
     await demo(page).getByRole("button", { name: "Own colour" }).click();
     const hex = page.getByRole("textbox", { name: "Hex" });
     await expect(hex).toHaveValue(/#fcc419/i);
+    await expect(page.locator(".glim-picker-name")).toHaveCount(0);
     await hex.fill("#123456");
     await page.getByRole("button", { name: "Apply" }).click();
     await expect(said(page)).toHaveText("#123456");

@@ -115,6 +115,14 @@ export const fr: ComponentWords = {
     purple: "Violet",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Saturation et luminosité",
+    hue: "Teinte",
+    hex: "Hex",
+    apply: "Appliquer",
+    swatches: "Couleurs prêtes",
+    eyedropper: "Prélever à l'écran",
+  },
   accentChoice: { system: "Couleur du système" },
   layout: {
     label: "Disposition",

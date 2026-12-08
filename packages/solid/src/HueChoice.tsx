@@ -87,7 +87,7 @@ export function HueChoice(props: HueChoiceProps) {
         <span style={mixed() ? { background: mixed() } : undefined} />
       </button>
       <Show when={mixing()}>
-        <ColorPicker value={start()} anchor={ownDisc} onApply={(hex) => merged.onChange(hex)} onClose={() => setMixing(false)} />
+        <ColorPicker value={start()} anchor={ownDisc} text={merged.text.picker} names={false} onApply={(hex) => merged.onChange(hex)} onClose={() => setMixing(false)} />
       </Show>
     </div>
   );

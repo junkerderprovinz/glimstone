@@ -115,6 +115,14 @@ export const sr: ComponentWords = {
     purple: "Љубичаста",
     magenta: "Магента",
   },
+  colorPicker: {
+    area: "Засићеност и осветљеност",
+    hue: "Нијанса",
+    hex: "Hex",
+    apply: "Примени",
+    swatches: "Готове боје",
+    eyedropper: "Узми са екрана",
+  },
   accentChoice: { system: "Боја система" },
   layout: {
     label: "Распоред",

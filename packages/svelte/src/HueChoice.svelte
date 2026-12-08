@@ -80,6 +80,6 @@
     <span style:background={mixed}></span>
   </button>
   {#if mixing}
-    <ColorPicker value={start()} anchor={ownDisc} onApply={(hex) => onChange(hex)} onClose={() => (mixing = false)} />
+    <ColorPicker value={start()} anchor={ownDisc} text={text.picker} names={false} onApply={(hex) => onChange(hex)} onClose={() => (mixing = false)} />
   {/if}
 </div>

@@ -109,6 +109,14 @@ export const vi: ComponentWords = {
     purple: "Tím",
     magenta: "Đỏ tươi",
   },
+  colorPicker: {
+    area: "Độ bão hòa và độ sáng",
+    hue: "Sắc độ",
+    hex: "Hex",
+    apply: "Áp dụng",
+    swatches: "Màu có sẵn",
+    eyedropper: "Lấy từ màn hình",
+  },
   accentChoice: { system: "Màu hệ thống" },
   layout: {
     label: "Bố cục",

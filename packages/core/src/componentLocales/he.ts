@@ -110,6 +110,14 @@ export const he: ComponentWords = {
     purple: "סגול",
     magenta: "מג׳נטה",
   },
+  colorPicker: {
+    area: "רוויה ובהירות",
+    hue: "גוון",
+    hex: "Hex",
+    apply: "החל",
+    swatches: "צבעים מוכנים",
+    eyedropper: "בחירה מהמסך",
+  },
   accentChoice: { system: "צבע המערכת" },
   layout: {
     label: "פריסה",

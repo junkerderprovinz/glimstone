@@ -139,6 +139,14 @@ export const ar: ComponentWords = {
     purple: "بنفسجي",
     magenta: "أرجواني",
   },
+  colorPicker: {
+    area: "التشبع والسطوع",
+    hue: "درجة اللون",
+    hex: "Hex",
+    apply: "تطبيق",
+    swatches: "ألوان جاهزة",
+    eyedropper: "التقاط من الشاشة",
+  },
   accentChoice: { system: "لون النظام" },
   layout: {
     label: "التخطيط",

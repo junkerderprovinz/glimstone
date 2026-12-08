@@ -114,6 +114,14 @@ export const ms: ComponentWords = {
     purple: "Ungu",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Ketepuan dan kecerahan",
+    hue: "Rona",
+    hex: "Hex",
+    apply: "Guna",
+    swatches: "Warna sedia ada",
+    eyedropper: "Ambil dari skrin",
+  },
   accentChoice: { system: "Warna sistem" },
   layout: {
     label: "Susun atur",

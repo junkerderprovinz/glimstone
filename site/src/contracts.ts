@@ -649,7 +649,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "hue-radio", when: "It shows", then: "No colour and the palette's eight stand as one radio group named by the label, each disc named by its colour, and the one in force is checked." },
       { id: "hue-keys", keys: ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"], when: "A disc has the focus", then: "The arrow keys choose the next or the previous colour round the row and move the focus with it, left and right in the reading direction." },
-      { id: "hue-own", when: "The last disc is pressed", then: "The colour picker opens beside it, and Apply chooses the mixed colour, which the disc then shows and names." },
+      { id: "hue-own", when: "The last disc is pressed", then: "The colour picker opens beside it, and Apply chooses the mixed colour, which the disc then shows and names The picker speaks the language of the row and shows no colour name." },
     ],
   },
   AccentChoice: {
@@ -658,7 +658,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "accent-radio", when: "It shows", then: "The eight presets stand as one radio group named by the label, each swatch named by its colour, and the one in force is checked: Sunflower while the setting is untouched." },
       { id: "accent-keys", keys: ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"], when: "A swatch has the focus", then: "The arrow keys choose the next or the previous colour round the row and move the focus with it, left and right in the reading direction." },
       { id: "accent-fixed", when: "A preset is pressed, the chosen one too", then: "It chooses that colour and opens nothing. The presets are examples, and the way back to the default is a press on Sunflower, so the row has no reset." },
-      { id: "accent-own", when: "The swatch of one's own after the presets is pressed", then: "The colour picker opens beside it on the colour in force, and Apply chooses the mixed colour, which the swatch then shows and names while no preset is checked." },
+      { id: "accent-own", when: "The swatch of one's own after the presets is pressed", then: "The colour picker opens beside it on the colour in force, and Apply chooses the mixed colour, which the swatch then shows and names while no preset is checked The picker speaks the language of the row and shows no colour name." },
       { id: "accent-system", when: "The device gives a colour of its own", then: "A swatch wearing the wand stands first, filled with that colour, and choosing it stores the word system. Without such a colour it is absent." },
     ],
   },

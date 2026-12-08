@@ -101,6 +101,8 @@ export function AccentChoice(props: AccentChoiceProps) {
         <ColorPicker
           value={resolveAccent(merged.value, system()) ?? DEFAULT_ACCENT}
           anchor={ownSwatch}
+          text={merged.text.picker}
+          names={false}
           onApply={(hex) => merged.onChange(hex)}
           onClose={() => setMixing(false)}
         />

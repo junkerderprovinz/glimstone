@@ -104,6 +104,14 @@ export const fi: ComponentWords = {
     purple: "Violetti",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Kylläisyys ja kirkkaus",
+    hue: "Sävy",
+    hex: "Hex",
+    apply: "Käytä",
+    swatches: "Valmiit värit",
+    eyedropper: "Poimi näytöltä",
+  },
   accentChoice: { system: "Järjestelmän väri" },
   layout: {
     label: "Asettelu",

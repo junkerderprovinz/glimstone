@@ -104,6 +104,14 @@ export const fa: ComponentWords = {
     purple: "بنفش",
     magenta: "سرخابی",
   },
+  colorPicker: {
+    area: "اشباع و روشنایی",
+    hue: "فام",
+    hex: "Hex",
+    apply: "اعمال",
+    swatches: "رنگ‌های آماده",
+    eyedropper: "برداشتن از صفحه",
+  },
   accentChoice: { system: "رنگ سیستم" },
   layout: {
     label: "چیدمان",

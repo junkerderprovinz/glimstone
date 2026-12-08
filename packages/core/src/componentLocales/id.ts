@@ -114,6 +114,14 @@ export const id: ComponentWords = {
     purple: "Ungu",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Saturasi dan kecerahan",
+    hue: "Rona",
+    hex: "Hex",
+    apply: "Terapkan",
+    swatches: "Warna siap pakai",
+    eyedropper: "Ambil dari layar",
+  },
   accentChoice: { system: "Warna sistem" },
   layout: {
     label: "Tata letak",

@@ -92,6 +92,6 @@
     <span style:background={mixed}></span>
   </button>
   {#if mixing}
-    <ColorPicker value={resolveAccent(value, system) ?? DEFAULT_ACCENT} anchor={ownSwatch} onApply={(hex) => onChange(hex)} onClose={() => (mixing = false)} />
+    <ColorPicker value={resolveAccent(value, system) ?? DEFAULT_ACCENT} anchor={ownSwatch} text={text.picker} names={false} onApply={(hex) => onChange(hex)} onClose={() => (mixing = false)} />
   {/if}
 </div>

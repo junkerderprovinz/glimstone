@@ -109,6 +109,14 @@ export const no: ComponentWords = {
     purple: "Lilla",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Metning og lysstyrke",
+    hue: "Fargetone",
+    hex: "Hex",
+    apply: "Bruk",
+    swatches: "Ferdige farger",
+    eyedropper: "Hent fra skjermen",
+  },
   accentChoice: { system: "Systemfarge" },
   layout: {
     label: "Oppsett",

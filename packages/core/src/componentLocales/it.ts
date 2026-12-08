@@ -120,6 +120,14 @@ export const it: ComponentWords = {
     purple: "Viola",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Saturazione e luminosità",
+    hue: "Tonalità",
+    hex: "Hex",
+    apply: "Applica",
+    swatches: "Colori pronti",
+    eyedropper: "Preleva dallo schermo",
+  },
   accentChoice: { system: "Colore di sistema" },
   layout: {
     label: "Layout",

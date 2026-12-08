@@ -12,7 +12,7 @@ export interface AccentChoiceText extends HueChoiceText {
   system: string;
 }
 
-export const ACCENT_CHOICE_TEXT: AccentChoiceText = { ...en.hueChoice, ...en.accentChoice };
+export const ACCENT_CHOICE_TEXT: AccentChoiceText = { ...en.hueChoice, ...en.accentChoice, picker: en.colorPicker };
 
 /** The preset a setting marks, or undefined for the system colour and an own one. An untouched setting marks the default. */
 export function accentPlace(value: string | undefined): number | undefined {

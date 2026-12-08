@@ -104,6 +104,14 @@ export const th: ComponentWords = {
     purple: "ม่วง",
     magenta: "ม่วงแดง",
   },
+  colorPicker: {
+    area: "ความอิ่มตัวและความสว่าง",
+    hue: "เฉดสี",
+    hex: "Hex",
+    apply: "ใช้",
+    swatches: "สีสำเร็จรูป",
+    eyedropper: "เลือกจากหน้าจอ",
+  },
   accentChoice: { system: "สีของระบบ" },
   layout: {
     label: "เลย์เอาต์",

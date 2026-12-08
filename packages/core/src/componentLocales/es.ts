@@ -120,6 +120,14 @@ export const es: ComponentWords = {
     purple: "Morado",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Saturación y brillo",
+    hue: "Tono",
+    hex: "Hex",
+    apply: "Aplicar",
+    swatches: "Colores listos",
+    eyedropper: "Tomar de la pantalla",
+  },
   accentChoice: { system: "Color del sistema" },
   layout: {
     label: "Diseño",

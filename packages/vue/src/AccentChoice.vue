@@ -90,6 +90,8 @@ function step(e: KeyboardEvent, at: number) {
       v-if="mixing"
       :model-value="resolveAccent(model, system) ?? DEFAULT_ACCENT"
       :anchor="ownSwatch"
+      :text="text.picker"
+      :names="false"
       @apply="(hex) => (model = hex)"
       @close="mixing = false"
     />

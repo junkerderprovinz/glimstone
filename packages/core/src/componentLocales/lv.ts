@@ -115,6 +115,14 @@ export const lv: ComponentWords = {
     purple: "Violeta",
     magenta: "Fuksīna",
   },
+  colorPicker: {
+    area: "Piesātinājums un spilgtums",
+    hue: "Nokrāsa",
+    hex: "Hex",
+    apply: "Lietot",
+    swatches: "Gatavās krāsas",
+    eyedropper: "Paņemt no ekrāna",
+  },
   accentChoice: { system: "Sistēmas krāsa" },
   layout: {
     label: "Izkārtojums",

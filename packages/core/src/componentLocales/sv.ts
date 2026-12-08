@@ -104,6 +104,14 @@ export const sv: ComponentWords = {
     purple: "Lila",
     magenta: "Magenta",
   },
+  colorPicker: {
+    area: "Mättnad och ljusstyrka",
+    hue: "Nyans",
+    hex: "Hex",
+    apply: "Använd",
+    swatches: "Färdiga färger",
+    eyedropper: "Hämta från skärmen",
+  },
   accentChoice: { system: "Systemfärg" },
   layout: {
     label: "Layout",

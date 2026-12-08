@@ -121,6 +121,14 @@ export const uk: ComponentWords = {
     purple: "Фіолетовий",
     magenta: "Пурпуровий",
   },
+  colorPicker: {
+    area: "Насиченість і яскравість",
+    hue: "Відтінок",
+    hex: "Hex",
+    apply: "Застосувати",
+    swatches: "Готові кольори",
+    eyedropper: "Взяти з екрана",
+  },
   accentChoice: { system: "Колір системи" },
   layout: {
     label: "Макет",
