@@ -4150,22 +4150,11 @@
      because the flat accent measures 1.5:1 on that wash in the light theme.
      solid is the heading's fill: any translucent accent wash reads as dimmed.
      muted has no ground at all, for a quiet caption such as a version link. */
-  /* One status table for Badge and Pill: each tone is a wash, an ink and a
-     6px dot before the words. A neutral pill holds a size or a figure and
-     keeps no dot. */
-  :is(.glim-badge--ok, .glim-pill--ok) { --status-dot: var(--status-ok-solid); background-color: var(--status-ok-bg); color: var(--status-ok-text); }
-  :is(.glim-badge--fail, .glim-pill--fail) { --status-dot: var(--status-fail-solid); background-color: var(--status-fail-bg); color: var(--status-fail-text); }
-  :is(.glim-badge--warn, .glim-pill--warn) { --status-dot: var(--status-warn-solid); background-color: var(--status-warn-bg-strong); color: var(--status-warn-text); }
-  :is(.glim-badge--active, .glim-pill--state) { --status-dot: var(--accent); background-color: var(--accent-soft); color: var(--accent-ink); }
-  :is(.glim-badge--ok, .glim-badge--warn, .glim-badge--fail, .glim-badge--active, .glim-pill--ok, .glim-pill--warn, .glim-pill--fail, .glim-pill--state):not(.glim-badge--icon-only)::before {
-    content: "";
-    flex: none;
-    width: 6px;
-    height: 6px;
-    margin-inline-end: var(--space-1);
-    border-radius: 50%;
-    background-color: var(--status-dot);
-  }
+  /* One status table for Badge and Pill: each tone is a wash and an ink. */
+  :is(.glim-badge--ok, .glim-pill--ok) { background-color: var(--status-ok-bg); color: var(--status-ok-text); }
+  :is(.glim-badge--fail, .glim-pill--fail) { background-color: var(--status-fail-bg); color: var(--status-fail-text); }
+  :is(.glim-badge--warn, .glim-pill--warn) { background-color: var(--status-warn-bg-strong); color: var(--status-warn-text); }
+  :is(.glim-badge--active, .glim-pill--state) { background-color: var(--accent-soft); color: var(--accent-ink); }
   .glim-badge--neutral { background-color: var(--stone-surface2); color: var(--stone-text-sub); }
   .glim-badge--solid { background-color: var(--accent); color: var(--accent-contrast); }
   .glim-badge--muted { color: var(--stone-text-muted); }

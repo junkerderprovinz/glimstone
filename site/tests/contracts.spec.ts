@@ -2684,14 +2684,16 @@ test.describe("SubCard", () => {
 });
 
 test.describe("Pill", () => {
-  test("[pill-status] a pill and a badge of one state share its wash, its ink and its dot", async ({ page }) => {
+  test("[pill-status] a pill and a badge of one state share its wash and its ink and carry no dot", async ({ page }) => {
+    const look = (l: Locator) => l.evaluate((e) => ({ ground: getComputedStyle(e).backgroundColor, ink: getComputedStyle(e).color }));
+    const dots = (l: Locator) => l.evaluateAll((all) => all.map((e) => getComputedStyle(e, "::before").content).filter((c) => c !== "none"));
     await open(page, "/components/pill");
-    const look = (l: Locator) => l.evaluate((e) => ({ ground: getComputedStyle(e).backgroundColor, ink: getComputedStyle(e).color, dot: getComputedStyle(e, "::before").backgroundColor, size: getComputedStyle(e, "::before").width }));
     const pill = await look(stage(page, "PillTones").locator(".glim-pill--ok").first());
+    expect(await dots(stage(page, "PillTones").locator(".glim-pill"))).toEqual([]);
     await open(page, "/components/badge");
     const badge = await look(stage(page, "BadgeTones").locator(".glim-badge--ok").first());
+    expect(await dots(stage(page, "BadgeTones").locator(".glim-badge"))).toEqual([]);
     expect(pill).toEqual(badge);
-    expect(pill.size).toBe("6px");
   });
 
   for (const layout of ["cards", "flat"]) {

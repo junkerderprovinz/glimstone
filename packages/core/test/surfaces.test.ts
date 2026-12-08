@@ -149,14 +149,13 @@ test('a scroll area fades its content only toward an edge it scrolls on to', () 
   assert.equal(declared('.glim-scroll-viewport[data-overflow-y]:not([data-at-bottom])', '--glim-fade-bottom'), 'var(--space-10)');
 });
 
-test('a badge and a pill share one status table: a wash, an ink and a dot', () => {
+test('a badge and a pill share one status table: a wash and an ink, with no dot', () => {
   for (const tone of ['ok', 'fail']) {
     assert.equal(declared(`:is(.glim-badge--${tone}, .glim-pill--${tone})`, 'background-color'), `var(--status-${tone}-bg)`);
     assert.equal(declared(`:is(.glim-badge--${tone}, .glim-pill--${tone})`, 'color'), `var(--status-${tone}-text)`);
-    assert.equal(declared(`:is(.glim-badge--${tone}, .glim-pill--${tone})`, '--status-dot'), `var(--status-${tone}-solid)`);
   }
   assert.equal(declared(':is(.glim-badge--warn, .glim-pill--warn)', 'background-color'), 'var(--status-warn-bg-strong)');
-  assert.match(css, /:is\(\.glim-badge--ok, \.glim-badge--warn, \.glim-badge--fail, \.glim-badge--active, \.glim-pill--ok, \.glim-pill--warn, \.glim-pill--fail, \.glim-pill--state\):not\(\.glim-badge--icon-only\)::before \{[^}]*width: 6px;/);
+  assert.doesNotMatch(css, /\.glim-(badge|pill)--(ok|warn|fail|active|state)[^{]*::before/);
   assert.equal(declared('.glim-pill', 'height'), '1.25rem');
 });
 
