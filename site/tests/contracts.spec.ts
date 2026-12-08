@@ -2180,6 +2180,17 @@ test.describe("Selector", () => {
     await expect(panel).toHaveCSS("--tab-dir", "-1");
   });
 
+  test("[sel-direction] the fill follows its segment when the page turns right to left", async ({ page }) => {
+    await open(page, "/components/selector");
+    const thumb = tabs(page).locator(".glim-sel-thumb");
+    await expect(thumb).toHaveAttribute("data-placed", "");
+    await page.evaluate(() => (document.documentElement.dir = "rtl"));
+    await expect.poll(async () => {
+      const [a, b] = await Promise.all([thumb.boundingBox(), tab(page, "General").boundingBox()]);
+      return Math.abs(Math.round(a!.x - b!.x));
+    }).toBe(0);
+  });
+
   test("[sel-labels] a strip with its own label mode keeps it under any setting", async ({ page }) => {
     await open(page, "/components/selector", { labels: "glyph" });
     const light = theme(page).getByRole("radio", { name: "Light" });
