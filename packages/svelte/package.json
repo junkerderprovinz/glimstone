@@ -1,6 +1,6 @@
 {
   "name": "@glimstone/svelte",
-  "version": "5.0.7",
+  "version": "5.0.8",
   "description": "GlimStone's components for Svelte",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -146,7 +146,7 @@
     "build": "svelte-package -i src -o dist"
   },
   "dependencies": {
-    "@glimstone/core": "5.0.7"
+    "@glimstone/core": "5.0.8"
   },
   "peerDependencies": {
     "@internationalized/date": "^3.12.4",

@@ -1,3 +1,7 @@
+## 5.0.8
+
+- No changes for Flutter. The backup and relay cards, the group heading's More button and the page entrance fix are in the web packages.
+
 ## 5.0.7
 
 - The ground tone: `glimThemeData` takes `tone` and `toneStrength`, and `GlimTheme.withTone` puts the stone on a hue of its own, as `applyTone` and `applyToneStrength` do on the web. `GlimGlyphs.note` joins the glyphs.
