@@ -1,3 +1,7 @@
+## 5.0.7
+
+- The ground tone: `glimThemeData` takes `tone` and `toneStrength`, and `GlimTheme.withTone` puts the stone on a hue of its own, as `applyTone` and `applyToneStrength` do on the web. `GlimGlyphs.note` joins the glyphs.
+
 ## 5.0.6
 
 - No changes for Flutter. The list groups, the hue choice, the one update switch and the empty cards are in the web packages.
