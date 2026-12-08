@@ -1093,6 +1093,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "relay-card",
+        en: "Relay card",
+        de: "Relay-Karte",
+        proposal: true,
+        code: ["RelayCard", "relayFacts", ".glim-relay-body"],
+        components: ["RelayCard"],
+        text: {
+          en: "The settings card that picks the relay a group of paired instances talks through: the route, what it needs, today's use of the project relay and what to check.",
+          de: "Die Einstellungskarte, die das Relay wählt, über das eine Gruppe gekoppelter Instanzen spricht: der Weg, was er braucht, die heutige Nutzung des Projekt-Relays und was zu prüfen ist.",
+        },
+      },
+      {
         id: "hover-card",
         en: "Hover card",
         de: "Vorschaukarte",

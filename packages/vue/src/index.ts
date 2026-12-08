@@ -65,6 +65,7 @@ export { default as SignInCard } from "./SignInCard.vue";
 export { default as SignInReauthWindow } from "./SignInReauthWindow.vue";
 export { default as SignInTile } from "./SignInTile.vue";
 export { default as NotifyCard } from "./NotifyCard.vue";
+export { default as RelayCard } from "./RelayCard.vue";
 export { default as SkeletonRow } from "./SkeletonRow.vue";
 export { default as StatusSummary } from "./StatusSummary.vue";
 export { default as SignInField } from "./SignInField.vue";
@@ -94,7 +95,7 @@ export type { SelectEntry, SelectGroup, SelectOption, SelectSubmenu } from "./se
 export type { SelectorItem } from "./selectorItem";
 export type { SettingsNavGroup, SettingsNavItem } from "./settingsNavItem";
 export type { ConnectionAction, ListRowAction, ListRowMenu, MenuBarMenu, MenuEntry, MenuHead, MenuItem, PickerItem, StatusNeed, TreeNode, WindowAction } from "./windowParts";
-export type { ConnectionRowLabelKeys, ConnectionRowText, ConnectionTest, NotifyCardLabelKeys, NotifyCardText, PickBadge, PickGroup, PickerText, ResetAnswer, SignInAnswer, SignInCardService, SignInReauthText, SignInText, SignInTileCard, SignInTileLabelKeys, SignInTileText, TileMark } from "@glimstone/core";
+export type { ConnectionRowLabelKeys, ConnectionRowText, ConnectionTest, NotifyCardLabelKeys, NotifyCardText, PickBadge, PickGroup, PickerText, RelayCardText, RelayForm, RelayUsage, ResetAnswer, SignInAnswer, SignInCardService, SignInReauthText, SignInText, SignInTileCard, SignInTileLabelKeys, SignInTileText, TileMark } from "@glimstone/core";
 export type { ChangeAnswer, FortressAnswer, FortressApp, FortressInstance, FortressLogLine, FortressPermission, FortressStatusReport, FortressText, PhraseAnswer } from "@glimstone/core";
 export type { BadgeSize, BadgeTone, ButtonTone, ButtonVariant, CryptoCoin, CryptoNetwork, FortressLabelKeys, InstanceFigure, MenuBarHandle, NotchInset, ReadmeBrand, ReadmePart } from "@glimstone/core";
 export type { SelectMode, SelectSize, SelectWidth, SelectorActivation, SelectorOrientation, SelectorSize, SelectorVariant, SidebarCount, SignInLabelKeys, ToastViewportEntry, UpdateCheck, VersionRow } from "@glimstone/core";

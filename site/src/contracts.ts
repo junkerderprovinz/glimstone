@@ -798,6 +798,21 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "notify-phone", when: "The window is a phone's, 390px wide", then: "The card and a channel's form fit without a sideways scroll." },
     ],
   },
+  RelayCard: {
+    rows: [
+      { id: "relay-routes", when: "Always", then: "One picker offers the project relay, an own relay, an instance of the app and no relay. Beside it the state says Connected, Relay not reachable, No group yet or No relay." },
+      { id: "relay-limits", when: "The project relay is picked", then: "Its sentence names the host, and its limits follow as a list item of their own." },
+      { id: "relay-usage", when: "The project relay reports a daily limit", then: "Today's use stands under the limits. No other route shows it." },
+      { id: "relay-own-unlimited", when: "An own relay or an instance is picked", then: "Nothing on the card calls it limited, and no use is shown." },
+      { id: "relay-need", when: "A route is picked", then: "A line that starts with You need: says what it takes. For the project relay that is Nothing. Just pair your instance." },
+      { id: "relay-plaintext", when: "An own relay's address starts with ws:// or http://", then: "A warning says that the relay key then crosses the network in plain text." },
+      { id: "relay-check", when: "The instance is paired and its relay cannot be reached", then: "The card says what to check, and Check again asks the app to look again." },
+      { id: "relay-serve", keys: ["Space"], when: "The instance route is picked on an instance that can serve", then: "A switch serves the relay from this instance. While it is on, a line counts the instances connected to it." },
+      { id: "relay-sees", when: "What the relay sees is pressed", then: "A window lists what the relay sees and what it does not. Without a relay the button is gone." },
+      { id: "relay-picture", when: "A route is picked", then: "The picture shows two networks and how a message gets across: through the relay, through an instance that is the relay, or not at all. A screen reader hears it described." },
+      { id: "relay-phone", when: "The window is a phone's, 390px wide", then: "The card fits without a sideways scroll." },
+    ],
+  },
   useDragArmed: {
     rows: [
       { id: "drag-wiggle", when: "An item of a reorderable list is held", then: "Every other item trembles out of step with its neighbours, and the held one does not. On release they stop." },
