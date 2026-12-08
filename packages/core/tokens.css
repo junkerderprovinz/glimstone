@@ -4640,8 +4640,10 @@
     background-color: var(--stone-surface2);
   }
   .glim-give-qr {
-    width: 8rem;
-    height: 8rem;
+    width: 15rem;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
     border-radius: var(--radius-control);
   }
   .glim-give-address {
@@ -7352,7 +7354,7 @@
   }
   .glim-fortress-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 32rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
     gap: var(--space-8);
   }
   /* An app without cards of its own above the switch leaves the grid empty,

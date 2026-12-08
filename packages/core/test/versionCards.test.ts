@@ -110,9 +110,10 @@ test('a time before now picks the largest unit that fits', () => {
   assert.equal(timeAgo(new Date(now.getTime() - 26 * 3_600_000), 'en', now), 'yesterday');
 });
 
-test('components stand as parts, programs by name, then the design language, then the installer', () => {
+test('components stand as parts, programs by name, the installer, ParleyPort, and the design language last', () => {
   const rows: ComponentRow[] = [
     { name: 'Installer', version: '1.2.5', kind: 'installer' },
+    { name: 'ParleyPort', version: '1.5.1' },
     { name: 'GlimStone', version: '4.8.1', kind: 'design' },
     { name: 'rclone', version: '1.75.2' },
     { name: 'Engine', version: '3.9.2', kind: 'part' },
@@ -121,7 +122,7 @@ test('components stand as parts, programs by name, then the design language, the
     { name: 'Server', version: '3.9.2', kind: 'part' },
     { name: 'ffmpeg', version: '9.0.2' },
   ];
-  assert.deepEqual(componentRows(rows).map((r) => r.name), ['Engine', 'Server', '7-Zip', 'ffmpeg', 'MuPDF', 'rclone', 'GlimStone', 'Installer']);
+  assert.deepEqual(componentRows(rows).map((r) => r.name), ['Engine', 'Server', '7-Zip', 'ffmpeg', 'MuPDF', 'rclone', 'Installer', 'ParleyPort', 'GlimStone']);
 });
 
 test('every number opens the newest release of its project, and an unreleased build links nowhere', () => {

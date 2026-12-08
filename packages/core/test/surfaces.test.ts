@@ -159,6 +159,15 @@ test('a badge and a pill share one status table: a wash and an ink, with no dot'
   assert.equal(declared('.glim-pill', 'height'), '1.25rem');
 });
 
+test('the donation QR code is drawn large enough for a phone held to the screen', () => {
+  assert.equal(declared('.glim-give-qr', 'width'), '15rem');
+  assert.equal(declared('.glim-give-qr', 'max-width'), '100%');
+});
+
+test('a lone fortress card takes the whole row', () => {
+  assert.match(declared('.glim-fortress-grid', 'grid-template-columns'), /^repeat\(auto-fit,/);
+});
+
 test('a tour spotlight stands 6px off its target and rounds by the same', () => {
   assert.equal(TOUR_SPOTLIGHT_GAP, 6);
   assert.equal(tourSpotlightRadius(8), 14);

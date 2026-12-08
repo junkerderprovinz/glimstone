@@ -239,15 +239,15 @@ export interface ComponentRow extends VersionRow {
   action?: { label: string; labelKey: string; onClick: () => void };
 }
 
-const KIND_ORDER: ComponentKind[] = ["part", "tool", "design", "installer"];
+const RANKS = ["part", "tool", "installer", "parleyport", "design"] as const;
 
 /**
  * The rows in the card's fixed order: the app's own parts as the app lists
- * them, then the programs it brings along by name, then the design language,
- * then the installer.
+ * them, the programs it brings along by name, the installer, then ParleyPort
+ * and GlimStone at the foot, the two every app of the family shares.
  */
 export function componentRows(rows: ComponentRow[]): ComponentRow[] {
-  const rank = (r: ComponentRow) => KIND_ORDER.indexOf(r.kind ?? "tool");
+  const rank = (r: ComponentRow) => RANKS.indexOf(r.name === "ParleyPort" ? "parleyport" : (r.kind ?? "tool"));
   return rows
     .map((row, at) => ({ row, at }))
     .sort((a, b) => {
