@@ -5716,6 +5716,37 @@ test.describe("SignInCard refusals and engines", () => {
   });
 });
 
+test.describe("glim-page-enter", () => {
+  noFramework();
+
+  test("[page-enter-settled] a page that has come in holds no transform", async ({ page }) => {
+    await open(page, "/engines/motion");
+    const levels: [string, boolean][] = [["off", false], ["subtle", false], ["wild", false], ["storm", false], ["subtle", true], ["storm", true]];
+    for (const [motion, reduce] of levels) {
+      await page.emulateMedia({ reducedMotion: reduce ? "reduce" : "no-preference" });
+      await relook(page, { motion });
+      const settled = await page.evaluate(async () => {
+        const entered = document.createElement("div");
+        entered.className = "glim-page-enter";
+        document.querySelector("main")!.append(entered);
+        await Promise.all(entered.getAnimations().map((a) => a.finished));
+        const backdrop = document.createElement("div");
+        backdrop.style.cssText = "position: fixed; inset: 0";
+        entered.append(backdrop);
+        const r = backdrop.getBoundingClientRect();
+        const transform = getComputedStyle(entered).transform;
+        entered.remove();
+        const view = document.documentElement;
+        return {
+          transform,
+          pinnedToWindow: r.top === 0 && r.left === 0 && r.width === view.clientWidth && r.height === view.clientHeight,
+        };
+      });
+      expect(settled, `${motion}${reduce ? ", reduced" : ""}`).toEqual({ transform: "none", pinnedToWindow: true });
+    }
+  });
+});
+
 test.describe("useDragArmed", () => {
   const tiles = (page: Page) => stage(page, "DragArmedTiles").getByRole("list");
   const rows = (page: Page) => stage(page, "DragArmedRows").getByRole("list");

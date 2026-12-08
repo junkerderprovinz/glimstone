@@ -209,6 +209,14 @@ export function MotionEngine() {
   transition-duration: var(--motion-control-dur);
 }`}
       />
+      <H2>Entrances</H2>
+      <p>
+        <code>glim-page-enter</code> brings a page in: it rises a few pixels and fades, by the level's distance and
+        curve. Once it has come in it holds no transform, since any transform, even one that moves nothing, would make the
+        page the frame of every fixed element inside it, and a dialog's backdrop would cover the page instead of the
+        window.
+      </p>
+      <ContractTable of="glim-page-enter" />
       <H2>Reordering</H2>
       <p>
         Hold a tile and the others tremble, which says at once that they can be moved. It happens in every list and grid

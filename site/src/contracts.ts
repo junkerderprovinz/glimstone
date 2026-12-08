@@ -827,6 +827,11 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "relay-phone", when: "The window is a phone's, 390px wide", then: "The card fits without a sideways scroll." },
     ],
   },
+  "glim-page-enter": {
+    rows: [
+      { id: "page-enter-settled", when: "A page has come in", then: "It holds no transform at any motion level, so a fixed window inside it, such as a dialog's backdrop, is placed against the window." },
+    ],
+  },
   useDragArmed: {
     rows: [
       { id: "drag-wiggle", when: "An item of a reorderable list is held", then: "Every other item trembles out of step with its neighbours, and the held one does not. On release they stop." },

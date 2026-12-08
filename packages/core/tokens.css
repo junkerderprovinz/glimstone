@@ -1770,15 +1770,16 @@
        curve, the fade on one that cannot overshoot. A two-animation shorthand
        costs parse time, so for an element that appears by the dozen, such as a
        staggered list row, keep the fade inside one keyframe on a curve without
-       spring instead. */
+       spring instead.
+
+       Backwards, not both: a held end is an identity matrix rather than none,
+       and any transform makes the page or card the containing block of a fixed
+       element inside it, so a dialog's backdrop would cover the page alone. */
     .glim-page-enter {
       animation:
-        glim-page-in var(--motion-page-dur) var(--motion-page-ease) both,
-        glim-fade-in var(--motion-page-dur) ease-out both;
+        glim-page-in var(--motion-page-dur) var(--motion-page-ease) backwards,
+        glim-fade-in var(--motion-page-dur) ease-out backwards;
     }
-    /* Backwards, not both: a held end is an identity matrix rather than none,
-       and any transform makes the card the containing block of a fixed element
-       inside it. */
     .glim-toast {
       animation:
         glim-toast-in var(--motion-toast-dur) var(--motion-toast-ease, var(--motion-page-ease)) backwards,
@@ -1832,8 +1833,8 @@
     /* Storm restored, with the values from :root[data-motion='storm']. */
     :root[data-motion='storm'] .glim-page-enter {
       animation:
-        glim-page-in var(--motion-page-dur) var(--motion-page-ease) both,
-        glim-fade-in var(--motion-page-dur) ease-out both;
+        glim-page-in var(--motion-page-dur) var(--motion-page-ease) backwards,
+        glim-fade-in var(--motion-page-dur) ease-out backwards;
     }
     :root[data-motion='storm'] .glim-toast {
       animation:
