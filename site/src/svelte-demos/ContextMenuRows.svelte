@@ -9,6 +9,7 @@
   let hidden = $state(false);
   let sort = $state("Name");
   let kind = $state(true);
+  let date = $state("Month");
   let more = $state<HTMLElement | null>(null);
 
   const items: MenuEntry[] = $derived([
@@ -19,6 +20,7 @@
     "-",
     {
       label: "Sort by",
+      detail: sort,
       subId: "demo-sort-menu",
       glyph: glyph("IconSort"),
       sub: ["Name", "Size", "Modified"].map((s) => ({ label: s, checked: sort === s, radio: true, onSelect: () => (sort = s) })),
@@ -26,7 +28,14 @@
     {
       label: "Group",
       glyph: glyph("IconFiles"),
-      sub: [{ label: "By kind", checked: kind, onSelect: () => (kind = !kind) }],
+      sub: [
+        { label: "By kind", checked: kind, onSelect: () => (kind = !kind) },
+        {
+          label: "By date",
+          detail: date,
+          sub: ["Day", "Month", "Year"].map((d) => ({ label: d, checked: date === d, radio: true, onSelect: () => (date = d) })),
+        },
+      ],
     },
     { label: "Show hidden files", checked: hidden, onSelect: () => (hidden = !hidden) },
     { label: "Select the same kind", glyph: glyph("IconSelectAll"), count: 3, onSelect: () => (last = "Select the same kind") },

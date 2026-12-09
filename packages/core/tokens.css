@@ -6308,6 +6308,18 @@
     align-items: center;
     margin-inline-start: auto;
   }
+  /* A detail is a quiet value, so it takes the label's room only once the label has its own. */
+  .glim-menu-detail {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 50%;
+    overflow: hidden;
+    padding-inline-start: var(--space-9);
+    font-size: var(--text-meta);
+    color: var(--stone-text-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .glim-menu-tick { color: var(--accent-glyph); }
   .glim-menu-count {
     padding-inline-start: var(--space-9);
@@ -6325,7 +6337,7 @@
      over, ink for its ground and the accent for its tick, so it does not
      vanish into the fill. */
   :is(.glim-menu-item:not(:disabled):is(:hover, [aria-expanded="true"]), .glim-menu:not([data-pointer]) .glim-menu-item:not(:disabled):focus-visible, .glim-select-content--menu .glim-menu-item[data-highlighted]:not([data-disabled]))
-    :is(.glim-menu-glyph, .glim-menu-tick, .glim-menu-count, .glim-menu-caret, [data-search]) { color: inherit; }
+    :is(.glim-menu-glyph, .glim-menu-tick, .glim-menu-count, .glim-menu-detail, .glim-menu-caret, [data-search]) { color: inherit; }
   :is(.glim-menu-item:not(:disabled):is(:hover, [aria-expanded="true"]), .glim-menu:not([data-pointer]) .glim-menu-item:not(:disabled):focus-visible)[aria-checked="true"] > .glim-checkbox-box {
     background-color: var(--accent-contrast);
     color: var(--accent-raised);

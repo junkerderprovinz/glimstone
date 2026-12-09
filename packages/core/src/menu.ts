@@ -17,6 +17,8 @@ export interface MenuItem<G> {
   shortcut?: string;
   /** A figure at the row's end, such as how many files a filter would show. */
   count?: number;
+  /** A quiet word or two at the row's end, such as the current choice of a submenu. It stands before a shortcut, a count or the caret. */
+  detail?: string;
   disabled?: boolean;
   /** Set for an item that is on or off. A checkbox item leaves the menu open,
    *  so several can be ticked in a row. */
@@ -24,7 +26,7 @@ export interface MenuItem<G> {
   /** With `checked`: one choice among several. It keeps its glyph, ticks the
    *  current choice at the end and closes the menu like a plain item. */
   radio?: boolean;
-  /** Entries that open beside this row. */
+  /** Entries that open beside this row, which may have submenus of their own. */
   sub?: MenuEntry<G>[];
   /** The id of the menu `sub` opens, for a caller or a script that looks for it. */
   subId?: string;
@@ -64,6 +66,7 @@ export interface MenuRowView {
   lead: "box" | "dot" | "glyph" | "blank";
   /** What stands at the row's end, one thing at most. */
   end: "submenu" | "tick" | "shortcut" | "count" | null;
+  detail: boolean;
   /** The radio item that is the current choice, washed with the accent. */
   current: boolean;
   /** A press leaves the menu open. */
@@ -87,9 +90,30 @@ export function menuRowView<G>(item: MenuItem<G>): MenuRowView {
           : item.count !== undefined
             ? "count"
             : null,
+    detail: !!item.detail,
     current: !!item.radio && on,
     staysOpen: box,
   };
+}
+
+/** Whether pressing or resting on an entry opens a submenu. */
+export function menuOpensSub<G>(entry: MenuEntry<G> | undefined): entry is MenuItem<G> & { sub: MenuEntry<G>[] } {
+  return !!entry && entry !== "-" && !isMenuHead(entry) && !!entry.sub && !entry.disabled;
+}
+
+/**
+ * The lists a menu shows for a path of open rows: its own tidied entries,
+ * then each open submenu's, as deep as the path leads to a row with a
+ * submenu.
+ */
+export function menuLevels<G>(entries: readonly MenuEntry<G>[], path: readonly number[]): MenuEntry<G>[][] {
+  const levels = [tidyMenu(entries)];
+  for (const at of path) {
+    const host = levels[levels.length - 1]![at];
+    if (!menuOpensSub(host)) break;
+    levels.push(tidyMenu(host.sub));
+  }
+  return levels;
 }
 
 interface Size {

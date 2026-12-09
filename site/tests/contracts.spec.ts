@@ -3197,6 +3197,50 @@ test.describe("ContextMenu", () => {
     await expect(sortMenu(page)).toHaveCount(0);
   });
 
+  test("[menu-sub-nested] a submenu's row opens a deeper menu by key and by pointer", async ({ page }) => {
+    await openMenu(page);
+    const group = page.getByRole("menu", { name: "Group" });
+    const date = page.getByRole("menu", { name: "By date" });
+    await menu(page).getByRole("menuitem", { name: "Group" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(group.getByRole("menuitemcheckbox", { name: "By kind" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowRight");
+    await expect(date.getByRole("menuitemradio", { name: "Day" })).toBeFocused();
+    const row = (await group.getByRole("menuitem", { name: /^By date/ }).boundingBox())!;
+    const deep = (await date.boundingBox())!;
+    expect(deep.x).toBeGreaterThanOrEqual(row.x + row.width);
+    await page.keyboard.press("ArrowLeft");
+    await expect(date).toHaveCount(0);
+    await expect(group.getByRole("menuitem", { name: /^By date/ })).toBeFocused();
+    await group.getByRole("menuitem", { name: /^By date/ }).hover();
+    await expect(date).toBeVisible();
+    await group.getByRole("menuitemcheckbox", { name: "By kind" }).hover();
+    await expect(date).toHaveCount(0);
+    await expect(group).toBeVisible();
+    await group.getByRole("menuitem", { name: /^By date/ }).hover();
+    await date.getByRole("menuitemradio", { name: "Year" }).click();
+    await expect(page.getByRole("menu")).toHaveCount(0);
+    await openMenu(page);
+    await menu(page).getByRole("menuitem", { name: "Group" }).hover();
+    await expect(group.getByRole("menuitem", { name: /^By date/ }).locator(".glim-menu-detail")).toHaveText("Year");
+  });
+
+  test("[menu-detail] a detail stands quiet before the caret and names the row", async ({ page }) => {
+    await openMenu(page);
+    const sort = menu(page).getByRole("menuitem", { name: "Sort by Name", exact: true });
+    await expect(sort).toHaveCount(1);
+    const detail = (await sort.locator(".glim-menu-detail").boundingBox())!;
+    const caret = (await sort.locator(".glim-menu-caret").boundingBox())!;
+    const label = (await sort.locator(".glim-menu-label").boundingBox())!;
+    expect(detail.x).toBeGreaterThan(label.x);
+    expect(caret.x).toBeGreaterThanOrEqual(detail.x + detail.width);
+    const colour = (el: Element) => getComputedStyle(el).color;
+    expect(await sort.locator(".glim-menu-detail").evaluate(colour)).not.toBe(await sort.locator(".glim-menu-label").evaluate(colour));
+    await sort.hover();
+    await expect.poll(() => sort.locator(".glim-menu-detail").evaluate(colour)).toBe(await sort.locator(".glim-menu-label").evaluate(colour));
+  });
+
   test("[menu-head-edit] the pencil is a row named by its tip", async ({ page }) => {
     await openMenu(page);
     await page.keyboard.press("End");
@@ -3427,6 +3471,18 @@ test.describe("MenuBar", () => {
     const box = await word(page, "File").evaluate((e) => ({ h: e.getBoundingClientRect().height, size: getComputedStyle(e).fontSize }));
     expect(box.h).toBeCloseTo(30, 0);
     expect(box.size).toBe("14px");
+  });
+
+  test("[bar-sub] a bar's submenu row shows its detail and opens its menu", async ({ page }) => {
+    await open(page, "/components/menu-bar");
+    const bar = stage(page, "MenuBarDemo").getByRole("menubar", { name: "Menu" });
+    await bar.getByRole("menuitem", { name: "View" }).click();
+    const layout = page.getByRole("menuitem", { name: "Layout Details", exact: true });
+    await expect(layout.locator(".glim-menu-detail")).toHaveText("Details");
+    await layout.hover();
+    await page.getByRole("menu", { name: "Layout" }).getByRole("menuitemradio", { name: "Tiles" }).click();
+    await bar.getByRole("menuitem", { name: "View" }).click();
+    await expect(page.getByRole("menuitem", { name: "Layout Tiles", exact: true })).toHaveCount(1);
   });
 });
 

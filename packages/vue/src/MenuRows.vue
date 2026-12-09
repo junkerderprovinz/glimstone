@@ -63,6 +63,7 @@ const rows = computed(() =>
         <component :is="row.item.glyph" v-if="row.view.lead === 'glyph'" />
       </span>
       <span class="glim-menu-label">{{ row.item.label }}</span>
+      <span v-if="row.view.detail" class="glim-menu-detail">{{ row.item.detail }}</span>
       <span v-if="row.view.end === 'submenu'" class="glim-menu-end glim-menu-caret" aria-hidden="true"><IconExpand /></span>
       <span v-else-if="row.view.end === 'tick'" class="glim-menu-end glim-menu-tick" aria-hidden="true"><IconCheck /></span>
       <Kbd v-else-if="row.view.end === 'shortcut'" class="glim-menu-end">{{ row.item.shortcut }}</Kbd>

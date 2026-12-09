@@ -20,12 +20,12 @@
     "brotli": 57856
   },
   "@glimstone/svelte": {
-    "gzip": 81920,
-    "brotli": 63488
+    "gzip": 82432,
+    "brotli": 64000
   },
   "@glimstone/vue": {
-    "gzip": 70144,
-    "brotli": 56428
+    "gzip": 70656,
+    "brotli": 56832
   },
   "plugin glimstone.js": {
     "gzip": 343040,

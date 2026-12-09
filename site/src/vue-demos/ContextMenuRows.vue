@@ -10,6 +10,7 @@ const last = ref("nothing yet");
 const hidden = ref(false);
 const sort = ref("Name");
 const kind = ref(true);
+const date = ref("Month");
 const more = shallowRef<{ el: HTMLButtonElement | null } | null>(null);
 
 const items = computed<MenuEntry[]>(() => [
@@ -20,6 +21,7 @@ const items = computed<MenuEntry[]>(() => [
   "-",
   {
     label: "Sort by",
+    detail: sort.value,
     subId: "demo-sort-menu",
     glyph: glyph("IconSort"),
     sub: ["Name", "Size", "Modified"].map((s) => ({ label: s, checked: sort.value === s, radio: true, onSelect: () => (sort.value = s) })),
@@ -27,7 +29,14 @@ const items = computed<MenuEntry[]>(() => [
   {
     label: "Group",
     glyph: glyph("IconFiles"),
-    sub: [{ label: "By kind", checked: kind.value, onSelect: () => (kind.value = !kind.value) }],
+    sub: [
+      { label: "By kind", checked: kind.value, onSelect: () => (kind.value = !kind.value) },
+      {
+        label: "By date",
+        detail: date.value,
+        sub: ["Day", "Month", "Year"].map((d) => ({ label: d, checked: date.value === d, radio: true, onSelect: () => (date.value = d) })),
+      },
+    ],
   },
   { label: "Show hidden files", checked: hidden.value, onSelect: () => (hidden.value = !hidden.value) },
   { label: "Select the same kind", glyph: glyph("IconSelectAll"), count: 3, onSelect: () => (last.value = "Select the same kind") },
