@@ -578,8 +578,10 @@ test.describe("Select", () => {
 
     await stage(page, "SelectMenuRows").locator(".glim-select-trigger").first().click();
     const sort = page.getByRole("listbox", { name: "Sort by", exact: true });
+    // The list takes the focus a frame after it opens, which moves the highlight to the chosen option.
+    await expect.poll(() => sort.evaluate((l) => l.contains(document.activeElement))).toBe(true);
     await sort.getByRole("option", { name: "Kind" }).hover();
-    expect(await lit(sort.getByRole("option", { name: "Kind" }))).toEqual(LIT);
+    await expect.poll(() => lit(sort.getByRole("option", { name: "Kind" }))).toEqual(LIT);
   });
 
   test("[select-open-focus] opens on the selected option", async ({ page }) => {
