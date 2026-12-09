@@ -69,9 +69,10 @@ the stylesheet before the page's own:
   </script>
 
 glimstone.js puts the core on window.GlimStone: wireTooltips() and infoIcon()
-for hover names and the (i), mountSelect() for the select, attachNumberSteppers()
-for a number field, enableSelectScroll() for a plain <select> and the appearance
-engine. glimstone.mjs is the same code as a module, for <script type="module">.
+for hover names and the (i), mountSelect() for the select, mountColorPicker()
+for the colour picker, attachNumberSteppers() for a number field,
+enableSelectScroll() for a plain <select> and the appearance engine.
+glimstone.mjs is the same code as a module, for <script type="module">.
 
 The fortress card is fortress-card.js with fortress-card.css; call
 GlimFortressCard.mount(element, adapter, options) as the design language

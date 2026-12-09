@@ -18,6 +18,7 @@ export * from "./connectionRow.ts";
 export * from "./deprecated.ts";
 export * from "./colorNames.ts";
 export * from "./colorPicker.ts";
+export * from "./colorPickerPanel.ts";
 export * from "./contrast.ts";
 export * from "./controls.ts";
 export * from "./crypto.ts";

@@ -2619,6 +2619,29 @@ export function ColorPickerPage() {
         it. Without an anchor it sits in the page, for a settings page with room for it.
       </p>
       <Demo name="ColorPickerInline" />
+      <H2>Without a framework</H2>
+      <p>
+        A page without a framework, such as a browser extension's popup or a plugin page, calls{" "}
+        <code>mountColorPicker(host, options)</code> from the core, also <code>GlimStone.mountColorPicker</code> in the
+        plugin bundle's <code>glimstone.js</code>. It draws the same picker, element for element, and takes the
+        component's props as options: <code>value</code>, <code>anchor</code>, <code>names</code>, <code>swatches</code>,{" "}
+        <code>text</code>, <code>onApply</code> and <code>onInput</code>, and <code>onCancel</code> for Escape or a click
+        beside it. A floating picker goes into <code>document.body</code> or the open dialog. It returns{" "}
+        <code>setValue</code>, <code>getValue</code>, <code>focus</code> and <code>destroy</code>.
+      </p>
+      <Demo name="ColorPickerVanilla" />
+      <Usage
+        code={`<script src="include/glimstone/glimstone.js"></script>
+<script>
+  swatch.addEventListener("click", () => {
+    GlimStone.mountColorPicker(document.body, {
+      value: swatch.dataset.colour,
+      anchor: swatch,
+      onApply: (hex, name) => save(hex, name),
+    });
+  });
+</script>`}
+      />
       <H2>The name</H2>
       <p>
         The name is the nearest entry of a list, measured in OKLab, where distances follow what the eye sees.{" "}

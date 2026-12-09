@@ -44,7 +44,7 @@ test('the service marks come on a global of their own, with the sources and lice
 test('the script tag build puts the core on one global without touching the page', () => {
   const sandbox: { GlimStone?: Record<string, unknown> } = {};
   vm.runInNewContext(readFileSync(join(out, 'glimstone.js'), 'utf8'), sandbox);
-  for (const name of ['wireTooltips', 'infoIcon', 'mountSelect', 'attachNumberSteppers', 'enableSelectScroll', 'applyCachedAppearance', 'GLIMSTONE_VERSION']) {
+  for (const name of ['wireTooltips', 'infoIcon', 'mountSelect', 'attachNumberSteppers', 'enableSelectScroll', 'mountColorPicker', 'applyCachedAppearance', 'GLIMSTONE_VERSION']) {
     assert.ok(sandbox.GlimStone?.[name] !== undefined, name);
   }
 });
