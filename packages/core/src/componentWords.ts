@@ -113,6 +113,24 @@ export interface ComponentWords {
     passwordReplace: string;
     passwordRemove: string;
   };
+  backupCard: {
+    title: string;
+    /** "{app}". */
+    hint: string;
+    export: string;
+    import: string;
+    /** The export window's question. */
+    exportAsk: string;
+    /** Under the question: what the optional password does. */
+    exportHint: string;
+    password: string;
+    /** The import window's question, with "{file}". */
+    importAsk: string;
+    /** Under the password field while the file picked is locked. */
+    locked: string;
+    wrongPassword: string;
+    cancel: string;
+  };
   versionCard: {
     title: string;
     /** "{app}". */

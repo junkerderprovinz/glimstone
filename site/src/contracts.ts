@@ -813,6 +813,18 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "backup-phone", when: "The window is a phone's, 390px wide", then: "The card fits without a sideways scroll, and the password's buttons wrap under the field." },
     ],
   },
+  BackupCard: {
+    rows: [
+      { id: "backup-card-rest", when: "The card is at rest", then: "Export settings and Import settings stand side by side on one line at the card's end, both neutral." },
+      { id: "backup-card-export-ask", when: "Export settings is pressed", then: "A window asks whether to write all settings to one file, with what a password does under the question and a password field that may stay empty. Cancel saves nothing." },
+      { id: "backup-card-export-plain", when: "The window's Export settings is pressed with the field empty", then: "onExport hears an empty password, and the file is saved under the app's name and the day." },
+      { id: "backup-card-export-password", when: "A password is typed", then: "A second field asks for it again, and Export settings waits until both agree. onExport hears the password." },
+      { id: "backup-card-import-confirm", when: "A file is picked", then: "A window names the file and asks whether to replace every setting with it. Cancel leaves everything as it was, and Import settings hands the file to onImport." },
+      { id: "backup-card-import-locked", when: "The file picked has a password", then: "The window asks for it and waits until one is typed. A password that does not open the file brings the window back with a line saying so." },
+      { id: "backup-card-failed", when: "The export or the import fails", then: "Its message stands under the buttons as an alert." },
+      { id: "backup-card-phone", when: "The window is a phone's, 390px wide", then: "The card and its windows fit without a sideways scroll." },
+    ],
+  },
   RelayCard: {
     rows: [
       { id: "relay-routes", when: "Always", then: "One picker offers the project relay, an own relay, an instance of the app and no relay. Beside it the state says Connected, Relay not reachable, No group yet or No relay." },

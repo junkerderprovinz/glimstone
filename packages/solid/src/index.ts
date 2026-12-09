@@ -1,4 +1,5 @@
 export * from "./AutoBackupCard.tsx";
+export * from "./BackupCard.tsx";
 export * from "./Badge.tsx";
 export * from "./BusyRing.tsx";
 export * from "./Button.tsx";
