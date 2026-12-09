@@ -630,10 +630,11 @@
   --accent-hover: light-dark(var(--accent-hover-light, color-mix(in srgb, var(--accent) 85%, var(--stone-text))), var(--accent-hover-dark, color-mix(in srgb, var(--accent) 85%, var(--stone-text))));
 
   /* The accent a quiet button fills with under the pointer where it rests on
-     --hover-raised, as a list row's action does on the lit row. Where the
-     accent sits within a hair of that step, applyAccent sets one a step further
-     the way the ramp goes as --accent-raised-light or --accent-raised-dark
-     (accentRaised in contrast.ts). */
+     --hover-raised, as a list row's action does on the lit row, and a lit menu
+     row or dropdown option on the menu's ground. Where the accent sits within a
+     hair of either, applyAccent sets one a step further the way the ramp goes
+     as --accent-raised-light or --accent-raised-dark (accentRaised in
+     contrast.ts). */
   --accent-raised: light-dark(var(--accent-raised-light, var(--accent)), var(--accent-raised-dark, var(--accent)));
 }
 
@@ -3697,9 +3698,15 @@
     font-size: var(--text-body);
     cursor: pointer;
   }
-  .glim-select-item[data-highlighted] { background: var(--hover); }
+  /* The option the pointer or the keys reach fills with the accent, as a menu
+     row does (rule 21), so in a long list it reads as the one about to be
+     taken. Its glyph, tick and matched letters take the fill's ink. */
+  .glim-select-item[data-highlighted]:not([data-disabled]) {
+    background-color: var(--accent-raised);
+    color: var(--accent-contrast);
+  }
   .glim-select-item .glim-select-glyph { color: var(--stone-text-muted); }
-  .glim-select-item[data-highlighted] .glim-select-glyph { color: var(--accent-glyph); }
+  .glim-select-item[data-highlighted]:not([data-disabled]) :is(.glim-select-glyph, .glim-select-check, [data-search], .glim-combobox-hit) { color: inherit; }
   .glim-select-item[data-state="checked"] { font-weight: 600; }
   .glim-select-item[data-disabled] { color: var(--stone-text-muted); cursor: default; }
   .glim-select-check { display: inline-flex; color: var(--accent-ink); }
@@ -3746,7 +3753,10 @@
     box-shadow: var(--elevation-float), var(--hairline);
   }
   .glim-select-content--menu .glim-menu-item[data-state="checked"] { background-color: var(--accent-soft); }
-  .glim-select-content--menu .glim-menu-item[data-highlighted] { background-color: var(--hover); }
+  .glim-select-content--menu .glim-menu-item[data-highlighted] {
+    background-color: var(--accent-raised);
+    color: var(--accent-contrast);
+  }
   .glim-select-content--menu .glim-menu-item[data-disabled] {
     background-color: transparent;
     color: color-mix(in oklab, var(--stone-text) 38%, transparent);
@@ -6203,22 +6213,27 @@
     white-space: nowrap;
     cursor: pointer;
   }
-  /* A menu the pointer opened carries data-pointer until a key is pressed in
-     it, so the first row it focused stays unlit (focusFirstMenuRow). */
-  .glim-menu-item:hover,
-  .glim-menu:not([data-pointer]) .glim-menu-item:focus-visible,
-  .glim-menu-item[aria-expanded="true"] { background-color: var(--hover); }
+  /* The row the pointer or the keys reach fills with the accent, so it reads
+     as the one a click takes, the same in every menu and every app. The raised
+     step is the accent itself unless the accent sits within a hair of the
+     menu's ground. A menu the pointer opened carries data-pointer until a key
+     is pressed in it, so the first row it focused stays unlit
+     (focusFirstMenuRow). */
+  .glim-menu-item:not(:disabled):is(:hover, [aria-expanded="true"]),
+  .glim-menu:not([data-pointer]) .glim-menu-item:not(:disabled):focus-visible {
+    background-color: var(--accent-raised);
+    color: var(--accent-contrast);
+  }
   .glim-menu-item:disabled {
     color: color-mix(in oklab, var(--stone-text) 38%, transparent);
     cursor: default;
   }
-  .glim-menu-item:disabled:hover { background-color: transparent; }
   /* The current choice of a radio group, washed rather than filled, since the
      tick at its end already says which. */
   .glim-menu-item--current { background-color: var(--accent-soft); }
-  /* Also the empty room of a row without a glyph, so every label starts at one edge. */
-  /* The glyph rests grey and takes the accent when its row is reached, as
-     every lit glyph does (rule 21). */
+  /* Also the empty room of a row without a glyph, so every label starts at one
+     edge. The glyph rests grey, takes the accent on the current choice and the
+     fill's ink when its row is lit (rule 21). */
   .glim-menu-glyph {
     display: inline-grid;
     flex: none;
@@ -6226,10 +6241,7 @@
     height: var(--glyph-m);
     color: var(--stone-text-muted);
   }
-  .glim-menu-item:is(:hover, [aria-expanded="true"], [data-highlighted], .glim-menu-item--current) > .glim-menu-glyph,
-  .glim-menu:not([data-pointer]) .glim-menu-item:focus-visible > .glim-menu-glyph {
-    color: var(--accent-glyph);
-  }
+  .glim-menu-item--current > .glim-menu-glyph { color: var(--accent-glyph); }
   .glim-menu-item:disabled > .glim-menu-glyph { color: inherit; }
   .glim-menu-glyph > svg {
     width: 100%;
@@ -6266,6 +6278,15 @@
     rotate: -90deg;
   }
   .glim-menu-caret:dir(rtl) svg { rotate: 90deg; }
+  /* On a lit row every mark takes the fill's ink, and a ticked box turns
+     over, ink for its ground and the accent for its tick, so it does not
+     vanish into the fill. */
+  :is(.glim-menu-item:not(:disabled):is(:hover, [aria-expanded="true"]), .glim-menu:not([data-pointer]) .glim-menu-item:not(:disabled):focus-visible, .glim-select-content--menu .glim-menu-item[data-highlighted]:not([data-disabled]))
+    :is(.glim-menu-glyph, .glim-menu-tick, .glim-menu-count, .glim-menu-caret, [data-search]) { color: inherit; }
+  :is(.glim-menu-item:not(:disabled):is(:hover, [aria-expanded="true"]), .glim-menu:not([data-pointer]) .glim-menu-item:not(:disabled):focus-visible)[aria-checked="true"] > .glim-checkbox-box {
+    background-color: var(--accent-contrast);
+    color: var(--accent-raised);
+  }
   .glim-menu-sep {
     flex: none;
     height: 1px;
@@ -8024,7 +8045,7 @@
    `a, button { color: inherit }`, stands outside any layer and so outranks every
    rule in one. These take their colour back from the layer, where the ink on a
    filled one is the computed contrast (rule 45). */
-:is(a, button):is(.glim-btn, .glim-icon-btn, .glim-badge, .glim-sel-seg, .glim-sel-tile, .glim-nav-row, .glim-settings-back, .glim-give-network, .glim-give-coin) {
+:is(a, button):is(.glim-btn, .glim-icon-btn, .glim-badge, .glim-sel-seg, .glim-sel-tile, .glim-nav-row, .glim-settings-back, .glim-give-network, .glim-give-coin, .glim-menu-item) {
   color: revert-layer;
 }
 @layer components {
@@ -9046,7 +9067,9 @@
       --mark-cut: Highlight;
     }
     :is(.glim-sel .glim-sel-seg.glim-active, .glim-sel-tile.glim-active, .glim-nav-row.glim-active, .glim-tree-row[aria-selected="true"]) svg { color: inherit; }
-    :is(.glim-select-item, .glim-menu-item)[data-highlighted] {
+    :is(.glim-select-item, .glim-menu-item)[data-highlighted],
+    .glim-menu-item:not(:disabled):is(:hover, [aria-expanded="true"]),
+    .glim-menu:not([data-pointer]) .glim-menu-item:not(:disabled):focus-visible {
       forced-color-adjust: none;
       background-color: Highlight;
       color: HighlightText;

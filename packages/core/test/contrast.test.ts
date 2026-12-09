@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { accentHovers, accentInks, accentRaised, contrastOn, contrastRatio, HOVER_RAISED, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, STONE } from '../src/contrast.ts';
+import { accentHovers, accentInks, accentRaised, contrastOn, contrastRatio, HOVER_RAISED, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, OVERLAY, STONE } from '../src/contrast.ts';
 import { ACCENTS } from '../src/appearance.ts';
 import { darkenTo, INK_LIGHTNESS, lightenTo, oklabOf, srgbOf, stoneOf } from '../src/oklab.ts';
 
@@ -156,6 +156,14 @@ test('the raised hover contrast.ts measures on is the one tokens.css paints', ()
   assert.ok(css.includes(`--hover-raised: light-dark(${step(HOVER_RAISED.light)}, ${step(HOVER_RAISED.oled)});`), 'OLED');
 });
 
+test("the menu's ground contrast.ts measures on is the one tokens.css paints", () => {
+  const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
+  const ground = (l: number) => `--surface-overlay: light-dark(#ffffff, oklch(from var(--tone) ${l} `;
+  assert.equal(OVERLAY.light, 1);
+  assert.ok(css.includes(ground(OVERLAY.dark)), 'dark');
+  assert.ok(css.includes(ground(OVERLAY.oled)), 'OLED');
+});
+
 test('Sunflower fills a quiet button a deeper step on the light ramp and keeps its own fill on the dark ones', () => {
   const { light, dark } = accentRaised('#FCC419');
   assert.ok(light);
@@ -169,10 +177,10 @@ test('every other preset fills a quiet button with itself on both ramps', () => 
   for (const a of ACCENTS.filter((a) => a.name !== 'Sunflower')) assert.deepEqual(accentRaised(a.hex), { light: undefined, dark: undefined }, a.name);
 });
 
-test('every colour fills a quiet button a visible step off the raised hover, the way the ramp goes, and keeps its ink', () => {
+test("every colour fills a quiet button and a lit menu row a visible step off the raised hover and the menu's ground, the way the ramp goes, and keeps its ink", () => {
   const ramps = [
-    ['light', [HOVER_RAISED.light], false],
-    ['dark', [HOVER_RAISED.dark, HOVER_RAISED.oled], true],
+    ['light', [HOVER_RAISED.light], [OVERLAY.light], false],
+    ['dark', [HOVER_RAISED.dark, HOVER_RAISED.oled], [OVERLAY.dark, OVERLAY.oled], true],
   ] as const;
   const misses: string[] = [];
   for (let r = 0; r < 256; r += 15) {
@@ -181,11 +189,11 @@ test('every colour fills a quiet button a visible step off the raised hover, the
         const hex = '#' + [r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase();
         const ink = contrastOn(hex);
         const raised = accentRaised(hex);
-        for (const [ramp, steps, up] of ramps) {
-          const grounds = steps.map((l) => raisedHover(hex, l));
+        for (const [ramp, steps, overlays, up] of ramps) {
+          const grounds = [...steps.map((l) => raisedHover(hex, l)), ...overlays.map((l) => srgbOf([l, 0, 0]))];
           const clears = (c: string) => grounds.every((ground) => contrastRatio(c, ground) >= MIN_HOVER_STEP);
           const fill = raised[ramp] ?? hex;
-          if (!clears(fill)) misses.push(`${hex} on ${ramp}: ${fill} within a hair of the raised hover`);
+          if (!clears(fill)) misses.push(`${hex} on ${ramp}: ${fill} within a hair of its ground`);
           if (raised[ramp] && clears(hex)) misses.push(`${hex} on ${ramp}: moved though it stood clear`);
           if (raised[ramp] && lighter(fill, hex) !== up) misses.push(`${hex} on ${ramp}: moved against the ramp`);
           if (contrastRatio(ink, fill) < MIN_TEXT_CONTRAST) misses.push(`${hex} on ${ramp}: its ink at ${contrastRatio(ink, fill).toFixed(2)}:1`);

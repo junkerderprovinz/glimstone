@@ -75,6 +75,7 @@ export const CONTRACTS: Record<string, Contract> = {
     pattern: { name: "Select-only combobox", url: `${APG}combobox/examples/combobox-select-only/` },
     rows: [
       { id: "select-toggle", when: "The place of the trigger is pressed again while the list is open", then: "The chosen option there is taken again, so the list closes with the value unchanged and the focus back on the trigger." },
+      { id: "select-lit", keys: ["ArrowDown"], when: "An option is highlighted, by the pointer or the keys", then: "It fills with the accent, and its words, glyph and tick take the accent's ink. In a list with menu rows the same." },
       { id: "select-menu-rows", when: "rows is menu", then: "The options are the rows of a context menu: the glyph's room, the words, the tick at the end and the wash on the value in force." },
       { id: "select-trigger-attrs", when: "triggerAttrs are given", then: "The trigger carries them, and they follow the value." },
       { id: "select-list-id", when: "listId is given", then: "The open list carries it as its id." },
@@ -119,6 +120,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "combo-toggle", when: "The arrow is pressed while the list is open", then: "The list closes and the focus stays in the field." },
       { id: "combo-filter", when: "Somebody types", then: "The list opens and shows only matching entries." },
+      { id: "combo-lit", keys: ["ArrowDown"], when: "An entry is highlighted", then: "It fills with the accent and its words take the accent's ink." },
       { id: "combo-pick", keys: ["ArrowDown", "Enter"], when: "The list is open", then: "The highlighted entry fills the field." },
       { id: "combo-alt-down", keys: ["Alt+ArrowDown"], when: "The field has focus and the list is closed", then: "The list opens, and the text and the focus stay in the field." },
       { id: "combo-active", when: "An entry is highlighted", then: "The field points at it with aria-activedescendant; focus stays in the field." },
@@ -556,6 +558,8 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "menu-outside", when: "A click lands outside the menu", then: "It closes." },
       { id: "menu-edge", when: "The point is near the window's edge", then: "The menu stays fully inside the window." },
       { id: "menu-end", when: "It opens with end", then: "Its end edge lines up with the point, its right edge, or its left under right to left." },
+      { id: "menu-lit", when: "A row is under the pointer or reached with a key", then: "It fills with the accent, and its words, glyph, key, count and marks take the accent's ink. A disabled row stays unlit." },
+      { id: "menu-lit-look", when: "A row is lit in the light, dark or OLED look, under rainbow, with more contrast or with a near-black accent", then: "Its fill stands at least 1.08:1 off the menu and its words keep 4.5:1." },
       { id: "menu-delete", when: "A row deletes", then: "It looks like every other row: no separator above it unless the app put one there, and the text colour, never red (rule 54)." },
     ],
   },

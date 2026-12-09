@@ -132,6 +132,10 @@ Reverses "a button takes the hue of the card or row it sits in", which made ever
 
 Decided on a prototype that had the sheen on every bar.
 
+## Rule 21: a dropdown entry lights in the accent
+
+Until 2026-12-09 a menu row and a dropdown option hovered in `--hover` like every other row, and their glyph turned to `--accent-glyph`. In a long menu that tint was too quiet to say which entry a click would take, and an entry under the pointer was asked to read as plainly chosen, the same in every app. Since then a menu row and a Select or Combobox option under the pointer or the keys fill with the accent, with the words, the glyph and every mark in `--accent-contrast`, the pair a solid badge already holds at 4.5:1 for every accent. The fill is `--accent-raised`: with the plain accent, a near-black one such as #222222 stood 1.079:1 off a menu on the dark ramp, under the step every hover has to move, so `accentRaised()` steps off the menu's ground as well as off `--hover-raised`. A ticked box in such a row turns over, because an accent box vanished on the accent fill. The words in the menu bar and the edit button in a menu's head keep `--hover`, since neither is an entry a click picks.
+
 ## Rule 42: a menu opened with the pointer shows its focus on the first key
 
 Found where every right-click lit the first row.
