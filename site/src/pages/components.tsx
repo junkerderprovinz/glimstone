@@ -2240,6 +2240,14 @@ export function ListRowPage() {
         the badges and the status move to a line of their own under the name instead of going.
       </p>
       <Demo name="ListRowStates" />
+      <H2>Delete in view</H2>
+      <p>
+        In a list whose rows people remove all the time, such as downloads or collected links, Delete also stands in view
+        as a glyph between the action and the More button. It takes the action's quiet fill and never the fault
+        colour, and the confirmation it opens says what goes. <code>remove</code> takes the same shape as{" "}
+        <code>action</code>.
+      </p>
+      <Demo name="ListRowRemove" />
       <H2>In a window</H2>
       <p>
         In a window, a toast, a popover, a hover card and a floating panel the buttons around the More button stand on a
@@ -2259,7 +2267,8 @@ export function ListRowPage() {
         </li>
         <li>
           Delete is an entry of that menu like the others: no separator above it and no red (rule 54). It opens the
-          confirmation, which says what goes.
+          confirmation, which says what goes. Where rows are removed all the time, <code>remove</code> keeps Delete in
+          view as a glyph between the action and the More button, in the same quiet fill.
         </li>
         <li>
           How the row stands is a <code>status</code>: a small mark in the state colour with neutral words, never a strip

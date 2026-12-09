@@ -4,7 +4,7 @@ import { Button } from "./Button.tsx";
 import { ContextMenu } from "./ContextMenu.tsx";
 import { IconTipButton } from "./IconTipButton.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
-import { IconMore, MarkSvg } from "./glyphs.tsx";
+import { glyphFor, IconMore, IconTrash, MarkSvg } from "./glyphs.tsx";
 
 export type { ListRowStatus } from "@glimstone/core";
 export type ListRowAction = CoreListRowAction<ReactNode>;
@@ -40,6 +40,8 @@ export interface ListRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "chil
   actions?: ReactNode;
   /** The one action the row keeps in view, such as Run, as a quiet button. */
   action?: ListRowAction;
+  /** Delete in view between the action and the More button, for a list whose rows are removed often, such as downloads. Its glyph alone, never in the fault colour. */
+  remove?: ListRowAction;
   /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
   menu?: ListRowMenu;
   className?: string;
@@ -65,7 +67,7 @@ function Status({ status }: { status: ListRowStatus }) {
 // The row narrows its action to the glyph below this window width, as a connection row does.
 const NARROW = 640;
 
-export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, value, actions, action, menu, className, onClick, onKeyDown, ...rest }: ListRowProps) {
+export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, value, actions, action, remove, menu, className, onClick, onKeyDown, ...rest }: ListRowProps) {
   const [menuAt, setMenuAt] = useState<{ x: number; y: number } | null>(null);
   const more = useRef<HTMLElement | null>(null);
   function keys(e: KeyboardEvent<HTMLDivElement>) {
@@ -109,9 +111,21 @@ export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, v
         </span>
       )}
       {/* The menu's clicks pass up the component tree through its portal, so it stands in here, where they stop short of the row. */}
-      {(action || menu) && (
+      {(action || remove || menu) && (
         <span className="glim-list-row-end" onClick={stay}>
           {action && <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} title={action.tip} compactBelow={NARROW} onClick={action.onClick} />}
+          {remove && (
+            <Button
+              tone="subtle"
+              compact
+              label={remove.label}
+              labelKey={remove.labelKey}
+              glyph={remove.glyph ?? (remove.labelKey ? glyphFor(remove.labelKey) : undefined) ?? <IconTrash />}
+              disabled={remove.disabled}
+              title={remove.tip}
+              onClick={remove.onClick}
+            />
+          )}
           {menu && (
             <IconTipButton
               tip={menu.label}

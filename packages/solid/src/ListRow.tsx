@@ -4,7 +4,7 @@ import { Button } from "./Button.tsx";
 import { ContextMenu } from "./ContextMenu.tsx";
 import { IconTipButton } from "./IconTipButton.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
-import { IconMore, MarkSvg } from "./glyphs.tsx";
+import { glyphFor, IconMore, IconTrash, MarkSvg } from "./glyphs.tsx";
 
 export type { ListRowStatus } from "@glimstone/core";
 export type ListRowAction = CoreListRowAction<JSX.Element>;
@@ -40,6 +40,8 @@ export interface ListRowProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "
   actions?: JSX.Element;
   /** The one action the row keeps in view, such as Run, as a quiet button. */
   action?: ListRowAction;
+  /** Delete in view between the action and the More button, for a list whose rows are removed often, such as downloads. Its glyph alone, never in the fault colour. */
+  remove?: ListRowAction;
   /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
   menu?: ListRowMenu;
   class?: string;
@@ -52,7 +54,7 @@ const reach = (e: Event) => takePageHue(e.currentTarget as HTMLElement);
 const NARROW = 640;
 
 export function ListRow(props: ListRowProps) {
-  const [own, rest] = splitProps(props, ["name", "tip", "mono", "meta", "steady", "tile", "badges", "status", "value", "actions", "action", "menu", "class", "onClick", "onKeyDown"]);
+  const [own, rest] = splitProps(props, ["name", "tip", "mono", "meta", "steady", "tile", "badges", "status", "value", "actions", "action", "remove", "menu", "class", "onClick", "onKeyDown"]);
   const [menuAt, setMenuAt] = createSignal<{ x: number; y: number } | null>(null);
   let more: HTMLElement | undefined;
   const keys: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {
@@ -123,10 +125,24 @@ export function ListRow(props: ListRowProps) {
         </span>
       </Show>
       {/* The menu's clicks reach the row through its portal, so it stands in here, where they stop short of the row. */}
-      <Show when={own.action || own.menu}>
+      <Show when={own.action || own.remove || own.menu}>
         <span class="glim-list-row-end" onClick={stay}>
           <Show when={own.action}>
             {(action) => <Button tone="subtle" label={action().label} labelKey={action().labelKey} glyph={action().glyph} disabled={action().disabled} title={action().tip} compactBelow={NARROW} onClick={() => action().onClick()} />}
+          </Show>
+          <Show when={own.remove}>
+            {(remove) => (
+              <Button
+                tone="subtle"
+                compact
+                label={remove().label}
+                labelKey={remove().labelKey}
+                glyph={remove().glyph ?? (remove().labelKey ? glyphFor(remove().labelKey!) : undefined) ?? <IconTrash />}
+                disabled={remove().disabled}
+                title={remove().tip}
+                onClick={() => remove().onClick()}
+              />
+            )}
           </Show>
           <Show when={own.menu}>
             {(menu) => (
