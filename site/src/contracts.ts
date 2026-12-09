@@ -857,7 +857,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "relay-routes", when: "Always", then: "One picker offers the project relay, an own relay, an instance of the app and no relay. Beside it the state says Connected, Relay not reachable, No group yet or No relay." },
       { id: "relay-limits", when: "The project relay is picked", then: "Its sentence names the host, and its limits follow as a list item of their own." },
-      { id: "relay-usage", when: "The project relay reports a daily limit", then: "Today's use stands under the limits. No other route shows it." },
+      { id: "relay-usage", when: "The relay reports a daily limit", then: "Today's use stands among the facts, under the limits on the project relay and also on an own relay started with a daily limit. A relay that reports no limit shows none." },
       { id: "relay-own-unlimited", when: "An own relay or an instance is picked", then: "Nothing on the card calls it limited, and no use is shown." },
       { id: "relay-need", when: "A route is picked", then: "A line that starts with You need: says what it takes. For the project relay that is Nothing. It works without setup. Just pair your instance." },
       { id: "relay-plaintext", when: "An own relay's address starts with ws:// or http://", then: "A warning says that the relay key then crosses the network in plain text." },

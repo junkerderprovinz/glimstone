@@ -31,6 +31,10 @@ GlimStone 5.0.9 adds a card for exporting and importing settings, a colour row w
 - **Every (i) in the Components card ends as a sentence,** with the full stop of its language.
 - **A second press on the control that opened a menu closes it.** The design language says so, and tests hold a row's More, a group's More, a menu button, a Select and a Combobox to it.
 
+## 🐛 Fixed
+
+- **An own relay that reports a daily limit shows today's use on `RelayCard`,** as the project relay does, so somebody can see why paired files wait. Only the project relay names fixed limits.
+
 ## 5.0.8 - 2026-12-08
 
 GlimStone 5.0.8 adds a card for automatic backups and one for the relay, draws a group heading's More as a button, and fixes a dialog that a page entrance could cut off at the top of the window.

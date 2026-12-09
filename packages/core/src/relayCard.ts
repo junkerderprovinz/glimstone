@@ -137,14 +137,12 @@ export function relayUsageLine(usage: RelayUsage, text: RelayCardText, lang: str
   return fill(text.usedToday, { used: size(usage.used, usedUnit, lang), daily: size(usage.daily, unit, lang) });
 }
 
-/** The facts beside the picture, in the order the card shows them. Only the project relay has limits, so only it shows them and today's use. */
+/** The facts beside the picture, in the order the card shows them. Only the project relay has fixed limits, and today's use shows for any relay that reports a daily limit. */
 export function relayFacts(input: RelayCardInput, text: RelayCardText, lang: string): RelayFact[] {
   const { form } = input;
   const facts: RelayFact[] = [{ kind: "route", text: fill(text[SENTENCE[form]], { host: input.projectHost, app: input.app }) }];
-  if (form === "project") {
-    facts.push({ kind: "limits", text: text.projectLimits });
-    if (input.usage && input.usage.daily > 0) facts.push({ kind: "usage", text: relayUsageLine(input.usage, text, lang) });
-  }
+  if (form === "project") facts.push({ kind: "limits", text: text.projectLimits });
+  if (form !== "off" && input.usage && input.usage.daily > 0) facts.push({ kind: "usage", text: relayUsageLine(input.usage, text, lang) });
   facts.push({ kind: "need", lead: text.needLabel, text: text[NEED[form]] });
   if (form === "instance") facts.push({ kind: "cert", text: text.instanceCert, tip: text.instanceCertTip });
   if (form !== "off") facts.push({ kind: "e2e", text: text.e2e, tip: text.e2eTip });

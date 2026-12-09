@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { RelayCard, type RelayForm } from "@glimstone/vue";
-import { RELAY_APP, RELAY_HOST, RELAY_RUN, RELAY_TEXT, RELAY_USAGE, relayConnected } from "../relayData";
+import { RELAY_APP, RELAY_HOST, RELAY_RUN, RELAY_TEXT, relayConnected, relayUsage } from "../relayData";
 
 // A paired instance of a made-up app on the project's relay. Every other route
 // stands unreachable, so it shows what to check.
@@ -37,7 +37,7 @@ function serve(on: boolean) {
       :connected="relayConnected(form)"
       grouped
       paired
-      :usage="RELAY_USAGE"
+      :usage="relayUsage(form)"
       can-serve
       :serving="serving"
       :serve-clients="2"

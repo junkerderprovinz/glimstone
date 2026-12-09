@@ -908,7 +908,7 @@ Which relay carries a group of paired instances between networks is one card, "R
 - **Four routes in one picker**: the project relay, an own relay, an instance of the app that serves the relay, and no relay. The state stands beside the picker: Connected, Relay not reachable, No group yet before the group's words exist, or No relay.
 - **Each route says what it is and what it needs.** The sentence comes first, then "You need:" in bold. For the project relay it is "Nothing. It works without setup. Just pair your instance."
 - **Only the project relay has limits**, and they stand as a list item of their own under its sentence. An own relay or an instance has no data limit, so nothing on the card calls it limited.
-- **Today's use stands under the limits** and shows only for the project relay, and only when it reports a daily limit. It is written in the limit's unit unless the use would round to nothing there.
+- **Today's use shows for any relay that reports a daily limit**: under the limits on the project relay, and on an own relay started with a daily limit, so somebody can see why paired files wait. A relay that reports no limit shows none, and only the project relay names fixed limits. It is written in the limit's unit unless the use would round to nothing there.
 - **An address without TLS gets a warning**, since the relay key then crosses the network in plain text.
 - **The own route can carry the command that starts a relay.** An app that hands in `ownRelay` shows it under the address in a field with a Copy button, so nobody types a long `docker run` line from a README.
 - **What to check shows once the instance is paired** and its relay cannot be reached. It names the project's host on that route, and Check again asks the app to look again.

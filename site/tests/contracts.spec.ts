@@ -6720,10 +6720,12 @@ test.describe("RelayCard", () => {
     expect(await kinds(page)).toEqual(["route", "limits", "usage", "need", "e2e"]);
   });
 
-  test("[relay-usage] today's use shows on the project relay only", async ({ page }) => {
+  test("[relay-usage] today's use shows for any relay that reports a daily limit", async ({ page }) => {
     await open(page, "/components/relay-card");
     await expect(fact(page, "usage")).toHaveText("Today 0.8 GB of 2 GB");
-    for (const name of ["Own relay", "Bravo instance", "No relay"]) {
+    await pick(page, "Own relay");
+    await expect(fact(page, "usage")).toHaveText("Today 240 MB of 300 MB");
+    for (const name of ["Bravo instance", "No relay"]) {
       await pick(page, name);
       await expect(fact(page, "usage")).toHaveCount(0);
     }

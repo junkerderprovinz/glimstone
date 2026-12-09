@@ -38,17 +38,24 @@ test('the need of the project relay says to pair the instance', () => {
   assert.equal(relayFacts(input(), de, 'de').find((f) => f.kind === 'need')!.text, 'Nichts. Es läuft ohne Einrichtung. Kopple einfach deine Instanz.');
 });
 
-test("today's use shows on the project relay only", () => {
+test("today's use shows for any relay that reports a daily limit", () => {
   const usage = { used: 800_000_000, daily: 2_000_000_000 };
   assert.deepEqual(kinds(input({ usage })), ['route', 'limits', 'usage', 'need', 'e2e']);
   assert.equal(relayFacts(input({ usage }), en, 'en')[2]!.text, 'Today 0.8 GB of 2 GB');
-  for (const form of ['own', 'instance', 'off'] as const) assert.ok(!kinds(input({ form, usage })).includes('usage'), form);
+  const own = { used: 299_990_000, daily: 300_000_000 };
+  assert.deepEqual(kinds(input({ form: 'own', usage: own })), ['route', 'usage', 'need', 'e2e']);
+  assert.ok(kinds(input({ form: 'instance', usage: own })).includes('usage'));
+  for (const form of ['own', 'instance'] as const) {
+    assert.ok(!kinds(input({ form })).includes('usage'), form);
+    assert.ok(!kinds(input({ form, usage: { used: 5, daily: 0 } })).includes('usage'), form);
+  }
+  assert.ok(!kinds(input({ form: 'off', usage })).includes('usage'));
 });
 
-test('an own relay is never called limited', () => {
+test("an own relay never carries the project relay's limits", () => {
   for (const form of ['own', 'instance'] as const) {
     const all = relayFacts(input({ form, usage: { used: 1, daily: 2 } }), en, 'en').map((f) => f.text).join(' ');
-    assert.doesNotMatch(all, /MB\/s|GB|limit/i, form);
+    assert.doesNotMatch(all, /MB\/s|limit/i, form);
     assert.ok(!kinds(input({ form })).includes('limits'), form);
   }
 });
