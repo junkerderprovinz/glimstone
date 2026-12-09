@@ -207,6 +207,7 @@ Two meanings never share a drawing. `IconCloud` and `IconTabOffsite` are the one
 | `IconFlash` | Boot flash drive | Streamline `computer-devices/usb-drive.svg` |
 | `IconCloud` | Off-site, cloud | Font Awesome Free `cloud` (CC BY 4.0) |
 | `IconLocal` | Local storage | Streamline `computer-devices/hard-disk.svg` |
+| `IconNvme` | An NVMe drive | Drawn for GlimStone |
 | `IconDatabase` | A database | Streamline `computer-devices/database.svg` |
 | `IconZFS` | ZFS datasets | Drawn: three separated platters |
 | `IconAnomalies` | Anomalies | Drawn: four columns, the third far above the rest |

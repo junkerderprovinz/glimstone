@@ -169,6 +169,7 @@
 | Boot flash drive | `IconFlash` |
 | Off-site, cloud | `IconCloud` |
 | Local storage | `IconLocal` |
+| An NVMe drive | `IconNvme` |
 | A database | `IconDatabase` |
 | ZFS datasets | `IconZFS` |
 | Anomalies | `IconAnomalies` |

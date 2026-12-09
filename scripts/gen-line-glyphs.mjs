@@ -1,8 +1,9 @@
 // Writes packages/core/glyphs-line.json, the line set the glyph engine shows
 // under data-glyphs="line": for every glyph in glyphs.json that has one, the
-// Lucide drawing that means the same, on Lucide's 24-unit grid. A glyph left
-// out of the table keeps its filled drawing in both styles, and so does every
-// brand mark. With --check it only says whether the file is current.
+// Lucide drawing that means the same, on Lucide's 24-unit grid, or one drawn
+// for GlimStone on that grid where Lucide has none. A glyph left out of both
+// tables keeps its filled drawing in both styles, and so does every brand
+// mark. With --check it only says whether the file is current.
 //
 // Run from the repository root: node scripts/gen-line-glyphs.mjs [--check]
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -56,6 +57,15 @@ const LINE = {
   Magnet: "magnet", Cube: "box", Calendar: "calendar", Clock: "clock", Hourglass: "hourglass",
 };
 
+// Drawn in Lucide's manner, with every two lines at least three units apart,
+// so they stay apart at the line set's stroke width.
+const DRAWN = {
+  // An M.2 stick: the key notch on the left, the screw notch on the right, two chips.
+  Nvme:
+    '<path d="M4 7h16a2 2 0 0 1 2 2v1.6a1.4 1.4 0 0 0 0 2.8v1.6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1.5h1.5v-3H2V9a2 2 0 0 1 2-2z" />' +
+    '<rect width="4" height="4" x="6.5" y="10" rx=".5" /><rect width="4" height="4" x="13.5" y="10" rx=".5" />',
+};
+
 const names = new Set(glyphs.map((g) => g.name));
 const entries = Object.entries(LINE).map(([name, icon]) => {
   if (!names.has(`Icon${name}`)) throw new Error(`no glyph Icon${name} in glyphs.json`);
@@ -71,6 +81,10 @@ const entries = Object.entries(LINE).map(([name, icon]) => {
     .join("");
   return { name: `Icon${name}`, source: `Lucide ${icon}`, svg };
 });
+for (const [name, svg] of Object.entries(DRAWN)) {
+  if (!names.has(`Icon${name}`)) throw new Error(`no glyph Icon${name} in glyphs.json`);
+  entries.push({ name: `Icon${name}`, source: "Drawn for GlimStone", svg });
+}
 // In the order of glyphs.json, so a diff of the two lines up.
 const order = new Map(glyphs.map((g, i) => [g.name, i]));
 entries.sort((a, b) => order.get(a.name) - order.get(b.name));
