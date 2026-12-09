@@ -166,4 +166,9 @@ export const et: ComponentWords = {
     strong: "Tugev",
     hint: "Põhitoon annab igale pinnale kerge värvivarjundi. See järgib rõhuvärvi, kuni valid sellele oma värvi, ja tugevus määrab, kui palju seda näha on.",
   },
+  region: {
+    label: "Piirkond",
+    hint: "Kuidas kuupäevi, kellaaegu ja numbreid kirjutatakse.",
+    auto: "Automaatne ({region})",
+  },
 };

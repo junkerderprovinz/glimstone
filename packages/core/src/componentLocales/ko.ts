@@ -166,4 +166,9 @@ export const ko: ComponentWords = {
     strong: "선명하게",
     hint: "바탕 톤은 모든 면에 은은한 색을 더합니다. 따로 색을 고르기 전까지는 강조색을 따르며, 강도로 얼마나 드러날지 정합니다.",
   },
+  region: {
+    label: "지역",
+    hint: "날짜, 시간, 숫자를 쓰는 방식입니다.",
+    auto: "자동 ({region})",
+  },
 };

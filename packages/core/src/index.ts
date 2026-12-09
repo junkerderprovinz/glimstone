@@ -68,6 +68,7 @@ export * from "./portalHue.ts";
 export * from "./qr.ts";
 export * from "./rating.ts";
 export * from "./readmeButton.ts";
+export * from "./region.ts";
 export * from "./reorderList.ts";
 export * from "./segmentLayout.ts";
 export * from "./select.ts";

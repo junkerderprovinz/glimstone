@@ -177,4 +177,9 @@ export const ca: ComponentWords = {
     strong: "Intens",
     hint: "El to de fons dona a cada superfície un toc de color. Segueix l'accent fins que en triïs un color propi, i la intensitat decideix quant se'n veu.",
   },
+  region: {
+    label: "Regió",
+    hint: "Com s’escriuen les dates, les hores i els nombres.",
+    auto: "Automàtic ({region})",
+  },
 };

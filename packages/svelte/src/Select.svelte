@@ -43,6 +43,8 @@
     shake?: number;
     /** Classes for the trigger, for a size the call site needs. */
     class?: string;
+    /** The name of a component built on it, for its root's data-glim. */
+    "data-glim"?: string;
   }
 </script>
 

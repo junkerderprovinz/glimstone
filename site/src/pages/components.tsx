@@ -2294,6 +2294,38 @@ import { applyTone } from "@glimstone/core";
   );
 }
 
+export function RegionPickerPage() {
+  return (
+    <>
+      <p className="lead">The region of the Look page: the country whose way of writing dates, times and numbers the app follows, apart from the language it speaks.</p>
+      <Head file="react/RegionPicker.tsx" />
+      <Demo name="RegionPickerBasic" />
+      <Usage code={`import { RegionPicker } from "@glimstone/react";
+import { componentText, regionLocale } from "@glimstone/core";
+import "@glimstone/core/flags.css";
+
+const text = componentText(lang).region;
+<FieldRow label={text.label} hint={text.hint}>
+  <RegionPicker lang="en-GB" text={text} value={look.region} onChange={setRegion} />
+</FieldRow>
+
+// Everything that formats or sorts keys on the locale, not the language.
+const locale = regionLocale("en-GB", look.region);`} />
+      <H2>Rules</H2>
+      <ul>
+        <li>Automatic stands first and is in force while the setting is untouched. It names the country it found: the first browser language in the app's language that names one, else the country of the app's own locale for that language.</li>
+        <li>The language list has no Automatic entry, and this one does: a region that follows the browser changes when the browser does, a country picked by hand never does.</li>
+        <li>A cache keyed on the language keys on the locale too, or a sorted list or a formatter keeps the old region after a change.</li>
+        <li>Every country has its flag, and Automatic carries the flag of the country it found. The drawings are flag-icons', one file a flag, through <code>@glimstone/core/flags.css</code>. Without that sheet each flag stays its emoji, which Windows draws as two letters.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="RegionPicker" />
+      <H2>API</H2>
+      <PropsTable of="RegionPicker" />
+    </>
+  );
+}
+
 export function ListRowPage() {
   return (
     <>

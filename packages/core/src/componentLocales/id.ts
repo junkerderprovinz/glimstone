@@ -176,4 +176,9 @@ export const id: ComponentWords = {
     strong: "Kuat",
     hint: "Nada dasar memberi setiap permukaan sentuhan warna. Nada ini mengikuti warna aksen sampai kamu memilih warna sendiri, dan kekuatan menentukan seberapa terlihat.",
   },
+  region: {
+    label: "Wilayah",
+    hint: "Cara penulisan tanggal, waktu, dan angka.",
+    auto: "Otomatis ({region})",
+  },
 };

@@ -166,4 +166,9 @@ export const da: ComponentWords = {
     strong: "Kraftig",
     hint: "Grundtonen giver alle flader et strejf af farve. Den følger accenten, indtil du vælger en farve til den, og styrken bestemmer, hvor meget den ses.",
   },
+  region: {
+    label: "Område",
+    hint: "Hvordan datoer, klokkeslæt og tal skrives.",
+    auto: "Automatisk ({region})",
+  },
 };

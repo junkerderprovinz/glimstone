@@ -166,4 +166,9 @@ export const de: ComponentWords = {
     strong: "Kräftig",
     hint: "Der Grundton gibt allen Flächen einen Hauch Farbe. Er folgt dem Akzent, bis du eine eigene Farbe wählst, und die Stärke bestimmt, wie viel davon zu sehen ist.",
   },
+  region: {
+    label: "Region",
+    hint: "Wie Datum, Uhrzeit und Zahlen geschrieben werden.",
+    auto: "Automatisch ({region})",
+  },
 };

@@ -166,4 +166,9 @@ export const zh: ComponentWords = {
     strong: "浓郁",
     hint: "基调色为每个底面添上一点颜色。在你为它另选颜色之前，它跟随强调色，强度决定它显现的程度。",
   },
+  region: {
+    label: "地区",
+    hint: "日期、时间和数字的写法。",
+    auto: "自动（{region}）",
+  },
 };

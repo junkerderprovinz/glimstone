@@ -166,4 +166,9 @@ export const sv: ComponentWords = {
     strong: "Kraftig",
     hint: "Grundtonen ger varje yta en aning färg. Den följer accenten tills du väljer en egen färg för den, och styrkan avgör hur mycket den syns.",
   },
+  region: {
+    label: "Region",
+    hint: "Hur datum, tider och tal skrivs.",
+    auto: "Automatiskt ({region})",
+  },
 };

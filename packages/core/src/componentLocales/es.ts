@@ -182,4 +182,9 @@ export const es: ComponentWords = {
     strong: "Intensa",
     hint: "El tono de fondo da a cada superficie un toque de color. Sigue al acento hasta que elijas un color propio, y la intensidad decide cuánto se nota.",
   },
+  region: {
+    label: "Región",
+    hint: "Cómo se escriben las fechas, las horas y los números.",
+    auto: "Automática ({region})",
+  },
 };

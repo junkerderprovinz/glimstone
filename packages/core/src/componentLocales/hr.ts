@@ -177,4 +177,9 @@ export const hr: ComponentWords = {
     strong: "Snažno",
     hint: "Osnovni ton daje svakoj površini dašak boje. Prati boju naglaska dok mu ne odabereš vlastitu boju, a jačina određuje koliko se vidi.",
   },
+  region: {
+    label: "Regija",
+    hint: "Kako se pišu datumi, vrijeme i brojevi.",
+    auto: "Automatski ({region})",
+  },
 };

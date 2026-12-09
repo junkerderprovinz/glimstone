@@ -171,4 +171,9 @@ export const no: ComponentWords = {
     strong: "Kraftig",
     hint: "Grunntonen gir hver flate et anstrøk av farge. Den følger aksenten til du velger en egen farge for den, og styrken avgjør hvor mye den synes.",
   },
+  region: {
+    label: "Region",
+    hint: "Hvordan datoer, klokkeslett og tall skrives.",
+    auto: "Automatisk ({region})",
+  },
 };

@@ -182,4 +182,9 @@ export const lt: ComponentWords = {
     strong: "Ryškus",
     hint: "Pagrindinis atspalvis suteikia kiekvienam paviršiui spalvos atspalvį. Jis seka akcento spalvą, kol pasirinksite jam savo spalvą, o stiprumas lemia, kiek jo matyti.",
   },
+  region: {
+    label: "Regionas",
+    hint: "Kaip rašomos datos, laikas ir skaičiai.",
+    auto: "Automatiškai ({region})",
+  },
 };

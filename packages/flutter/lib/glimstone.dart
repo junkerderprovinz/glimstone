@@ -9,6 +9,7 @@ export 'src/engines.g.dart';
 export 'src/glyph.dart';
 export 'src/glyphs.g.dart';
 export 'src/paint.dart';
+export 'src/region.dart';
 export 'src/surface.dart';
 export 'src/switch.dart';
 export 'src/theme.dart';

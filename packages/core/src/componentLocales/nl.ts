@@ -171,4 +171,9 @@ export const nl: ComponentWords = {
     strong: "Sterk",
     hint: "De grondtoon geeft elk vlak een vleugje kleur. Hij volgt het accent tot je er een eigen kleur voor kiest, en de sterkte bepaalt hoeveel je ervan ziet.",
   },
+  region: {
+    label: "Regio",
+    hint: "Hoe datums, tijden en getallen worden geschreven.",
+    auto: "Automatisch ({region})",
+  },
 };

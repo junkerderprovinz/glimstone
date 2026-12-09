@@ -512,6 +512,17 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "region-picker",
+        en: "Region",
+        de: "Region",
+        code: ["RegionPicker", "regionLocale", "regionOptions", "REGIONS"],
+        components: ["RegionPicker"],
+        text: {
+          en: "The country whose way of writing dates, times and numbers the app follows. Automatic takes it from the first browser language tag in the app's language that names a country.",
+          de: "Das Land, nach dessen Art die App Datum, Uhrzeit und Zahlen schreibt. Automatisch nimmt es aus dem ersten Sprach-Tag des Browsers, das die Sprache der App spricht und ein Land nennt.",
+        },
+      },
+      {
         id: "color-choice",
         en: "Colour choice",
         de: "Farbwahl",

@@ -173,4 +173,9 @@ export const cs: ComponentWords = {
     strong: "Výrazná",
     hint: "Základní tón dává každé ploše nádech barvy. Řídí se barvou zvýraznění, dokud si nevybereš vlastní barvu, a síla určuje, jak moc je vidět.",
   },
+  region: {
+    label: "Oblast",
+    hint: "Jak se píše datum, čas a čísla.",
+    auto: "Automaticky ({region})",
+  },
 };
