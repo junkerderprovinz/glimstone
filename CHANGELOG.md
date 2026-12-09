@@ -2,9 +2,9 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## 5.0.10 - 2026-12-09
+## 5.1.0 - 2026-12-09
 
-GlimStone 5.0.10 draws the relay card's picture with the app's own mark and ParleyPort's flag, puts the latest backup on the automatic backups card's switch row and fits the crypto window into short browser windows.
+GlimStone 5.1.0 draws the relay card's picture with the app's own mark and ParleyPort's flag, puts the latest backup on the automatic backups card's switch row and fits the crypto window into short browser windows.
 
 ## 🧩 Adopting apps
 
