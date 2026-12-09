@@ -5,6 +5,7 @@
 // no route of the app's and works for every app built on the ParleyPort kit.
 
 import { fill } from "./fortressText.ts";
+import { PARLEYPORT_SVG } from "./relayMarks.ts";
 
 /** The routes in the order the picker shows them. */
 export const RELAY_FORMS = ["project", "own", "instance", "off"] as const;
@@ -71,6 +72,8 @@ export interface RelayCardText {
   yourNetwork: string;
   otherNetwork: string;
   relay: string;
+  /** The tag under ParleyPort in the picture of the own route. */
+  selfHosted: string;
   picRelay: string;
   /** With `{app}`. */
   picInstance: string;
@@ -92,7 +95,7 @@ export interface RelayCardInput {
 }
 
 export interface RelayFact {
-  kind: "route" | "limits" | "usage" | "need" | "cert" | "e2e";
+  kind: "route" | "limits" | "usage" | "need" | "cert" | "e2e" | "sees" | "hidden";
   text: string;
   /** The bold words before the text, such as "You need:". */
   lead?: string;
@@ -137,7 +140,11 @@ export function relayUsageLine(usage: RelayUsage, text: RelayCardText, lang: str
   return fill(text.usedToday, { used: size(usage.used, usedUnit, lang), daily: size(usage.daily, unit, lang) });
 }
 
-/** The facts beside the picture, in the order the card shows them. Only the project relay has fixed limits, and today's use shows for any relay that reports a daily limit. */
+/**
+ * The facts beside the picture, in the order the card shows them. Only the
+ * project relay has fixed limits, today's use shows for any relay that reports
+ * a daily limit, and every relay ends on what it sees and what it does not.
+ */
 export function relayFacts(input: RelayCardInput, text: RelayCardText, lang: string): RelayFact[] {
   const { form } = input;
   const facts: RelayFact[] = [{ kind: "route", text: fill(text[SENTENCE[form]], { host: input.projectHost, app: input.app }) }];
@@ -145,7 +152,11 @@ export function relayFacts(input: RelayCardInput, text: RelayCardText, lang: str
   if (form !== "off" && input.usage && input.usage.daily > 0) facts.push({ kind: "usage", text: relayUsageLine(input.usage, text, lang) });
   facts.push({ kind: "need", lead: text.needLabel, text: text[NEED[form]] });
   if (form === "instance") facts.push({ kind: "cert", text: text.instanceCert, tip: text.instanceCertTip });
-  if (form !== "off") facts.push({ kind: "e2e", text: text.e2e, tip: text.e2eTip });
+  if (form !== "off") {
+    facts.push({ kind: "e2e", text: text.e2e, tip: text.e2eTip });
+    facts.push({ kind: "sees", lead: text.seesLabel, text: text.sees });
+    facts.push({ kind: "hidden", lead: text.notSeesLabel, text: text.notSees });
+  }
   return facts;
 }
 
@@ -210,25 +221,105 @@ export function relayModeOf(form: RelayForm): RelayMode {
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+const GLYPH = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const EYE = '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2.1"/>';
+const FACT_GLYPHS: Record<RelayFact["kind"], string> = {
+  route: '<path d="M2.8 5.6h9.6M10 3.2l2.4 2.4L10 8M13.2 10.4H3.6M6 8l-2.4 2.4L6 12.8"/>',
+  limits: '<path d="M2.2 11.8a5.8 5.8 0 1 1 11.6 0"/><path d="M8 11.8l2.7-3.4"/><circle cx="8" cy="11.8" r="1" fill="currentColor" stroke="none"/>',
+  usage: "",
+  need: '<path d="M5 2.5h6M5 2.5a1 1 0 0 0-1 1V14h8V3.5a1 1 0 0 0-1-1"/><path d="M6.2 7.3l1.3 1.3 2.4-2.6M6.2 11h3.6"/>',
+  cert: '<path d="M8 1.6 13.2 3.7v4c0 3.1-2.2 5.4-5.2 6.7-3-1.3-5.2-3.6-5.2-6.7v-4z"/><path d="M5.8 8.1 7.4 9.7 10.4 6.4"/>',
+  e2e: '<rect x="3" y="7" width="10" height="7" rx="1.6" fill="currentColor" stroke="none"/><path d="M5.2 7V5.1a2.8 2.8 0 0 1 5.6 0V7"/>',
+  sees: EYE,
+  hidden: `${EYE}<path d="M2.6 2.6l10.8 10.8"/>`,
+};
+
+/** The glyph at the start of a fact line. Today's use has none, since it reads as a footnote to the line above it. */
+export function relayFactGlyph(kind: RelayFact["kind"]): string {
+  const paths = FACT_GLYPHS[kind];
+  return paths && `${GLYPH}${paths}</svg>`;
+}
+
 const PIC: Record<RelayForm, keyof RelayCardText> = { project: "picRelay", own: "picRelay", instance: "picInstance", off: "picOff" };
+
+const at = (x: number, y: number, inner: string, cls?: string) => `<g transform="translate(${x} ${y})"${cls ? ` class="${cls}"` : ""}>${inner}</g>`;
+
+// A message with the small lock of what is sealed end to end.
+const LETTER =
+  '<rect class="glim-relay-seal" x="-9" y="-6.5" width="18" height="13" rx="2.5"/>' +
+  '<path class="glim-relay-cut-line" d="M-6.8 -4.2 0 .8 6.8 -4.2" stroke-linejoin="round"/>' +
+  '<g transform="translate(7.5 5)"><circle class="glim-relay-ground" r="4.6"/><rect class="glim-relay-seal" x="-2.1" y="-.7" width="4.2" height="3.4" rx=".8"/><path class="glim-relay-shackle" d="M-1.3 -.7v-1a1.3 1.3 0 0 1 2.6 0v1"/></g>';
+
+const travel = (path: string, leg: "arc" | "in" | "out", back = false) =>
+  `<g class="glim-relay-letter glim-relay-letter--${leg}${back ? " glim-relay-letter--back" : ""}" style="offset-path: path('${path}')"><g class="glim-relay-letter-size">${LETTER}</g></g>`;
+
+const parked = (x: number, y: number) => at(x, y, LETTER, "glim-relay-parked");
+
+const area = (x: number, label: string) =>
+  `<rect class="glim-relay-area" x="${x}" y="20" width="104" height="98" rx="18"/><text class="glim-relay-caption" x="${x + 52}" y="138" font-size="12" text-anchor="middle">${esc(label)}</text>`;
+
+// Wide enough for the label at the picture's 9.5 units, so a long translation keeps its ground.
+const pill = (x: number, y: number, label: string) => {
+  const width = Math.max(44, Math.round(label.length * 5.8 + 16));
+  return at(x, y, `<rect class="glim-relay-pill" x="${-width / 2}" y="-9" width="${width}" height="18" rx="6"/><text class="glim-relay-pill-text" y="3.5" font-size="9.5" text-anchor="middle">${esc(label)}</text>`);
+};
+
+// An instance by its top left corner: the app's mark where it hands one in, the accent node where not.
+const instance = (x: number, y: number, side: "here" | "there", mark?: string, faded = false) => {
+  const drawn = mark ? `<image href="${esc(mark)}" x="${x}" y="${y}" width="56" height="56"/>` : `<circle class="glim-relay-node" cx="${x + 28}" cy="${y + 28}" r="20"/>`;
+  return `<g data-relay-node="${side}"${faded ? ' opacity="0.45"' : ""}>${drawn}</g>`;
+};
+
+const PARLEYPORT = PARLEYPORT_SVG.replace(/^<svg xmlns="[^"]*"/, '<svg x="148" y="38" width="64" height="62"');
 
 /**
  * The picture beside the facts: two networks, an instance in each, and how a
- * message gets across. It draws with the theme's tokens through its classes
- * and takes the hue of the card it sits in.
+ * message gets across. A relay passes sealed letters on, an instance that is
+ * the relay takes them itself, and without one they stop at the cross. It
+ * draws with the theme's tokens through its classes, takes the hue of the card
+ * it sits in, and moves only where the motion engine lets it. `mark` is the
+ * app's own logo as a URL or data URI.
  */
-export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = ""): string {
-  const node = (x: number, kind: string) => `<circle class="glim-relay-node" data-relay-node="${kind}" cx="${x}" cy="62" r="16"/>`;
-  const area = (x: number, label: string) =>
-    `<rect class="glim-relay-area" x="${x}" y="22" width="96" height="80" rx="16"/><text class="glim-relay-caption" x="${x + 48}" y="122" text-anchor="middle">${esc(label)}</text>`;
-  let middle: string;
-  if (form === "off") {
-    middle = `<path class="glim-relay-path glim-relay-path--blocked" d="M76 62H244"/><path class="glim-relay-cross" data-relay-node="cross" d="M152 54l16 16M168 54l-16 16"/>`;
-  } else if (form === "instance") {
-    middle = `<path class="glim-relay-path" d="M76 62Q160 36 244 62"/><circle class="glim-relay-ring" cx="60" cy="62" r="24"/><text class="glim-relay-tag" x="60" y="14" text-anchor="middle">${esc(text.relay)}</text>`;
+export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", mark?: string): string {
+  const areas = area(8, text.yourNetwork) + area(248, text.otherNetwork);
+  let body: string;
+  if (form === "instance") {
+    body =
+      areas +
+      '<path class="glim-relay-path" d="M90 70 Q180 46 270 70"/>' +
+      at(60, 70, '<circle class="glim-relay-ring glim-relay-home" r="34"/>') +
+      `<g class="glim-relay-hop glim-relay-home">${instance(32, 42, "here", mark)}</g>` +
+      pill(60, 114, text.relay) +
+      instance(272, 42, "there", mark) +
+      travel("M90 70 Q180 46 270 70", "arc") +
+      travel("M270 70 Q180 46 90 70", "arc", true) +
+      parked(180, 58);
+  } else if (form === "off") {
+    body =
+      areas +
+      '<path class="glim-relay-path glim-relay-path--blocked" d="M92 70 H268"/>' +
+      '<path class="glim-relay-cross" data-relay-node="cross" d="M175 64l10 12M185 64l-10 12"/>' +
+      instance(32, 42, "here", mark) +
+      instance(272, 42, "there", mark, true) +
+      at(158, 70, `<g class="glim-relay-refused">${LETTER}</g>`) +
+      at(180, 70, '<circle class="glim-relay-refusal" r="6"/>');
   } else {
-    middle = `<path class="glim-relay-path" d="M76 62Q160 4 244 62"/><circle class="glim-relay-node glim-relay-node--relay" data-relay-node="relay" cx="160" cy="34" r="14"/><text class="glim-relay-tag" x="160" y="14" text-anchor="middle">${esc(text.relay)}</text>`;
+    body =
+      areas +
+      '<path class="glim-relay-path" d="M90 70 Q120 58 148 70 M212 70 Q240 82 270 70"/>' +
+      at(180, 70, '<circle class="glim-relay-ring" r="30"/>') +
+      `<g class="glim-relay-hop" data-relay-node="relay">${PARLEYPORT}</g>` +
+      '<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">ParleyPort</text>' +
+      (form === "own" ? pill(180, 155, text.selfHosted) : "") +
+      instance(32, 42, "here", mark) +
+      instance(272, 42, "there", mark) +
+      travel("M90 70 Q120 58 150 70 L180 70", "in") +
+      travel("M180 70 L210 70 Q240 82 270 70", "out") +
+      travel("M270 70 Q240 82 210 70 L180 70", "in", true) +
+      travel("M180 70 L150 70 Q120 58 90 70", "out", true) +
+      parked(120, 64) +
+      parked(240, 76);
   }
   const label = esc(fill(text[PIC[form]], { app }));
-  return `<svg class="glim-relay-picture" viewBox="0 0 320 132" role="img" aria-label="${label}">${area(12, text.yourNetwork)}${area(212, text.otherNetwork)}${middle}${node(60, "here")}${node(260, "there")}</svg>`;
+  return `<svg class="glim-relay-picture" viewBox="0 0 360 166" role="img" aria-label="${label}">${body}</svg>`;
 }

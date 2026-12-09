@@ -563,6 +563,33 @@
         }
       }
     },
+    "motion-scene-dur": {
+      "$value": "9s",
+      "$type": "duration",
+      "$description": "The relay picture: one pass of its letters there and back, and how far the relay hops when a letter reaches it.",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "6s",
+            "off": "12s",
+            "storm": "4s"
+          }
+        }
+      }
+    },
+    "motion-scene-hop": {
+      "$value": "8px",
+      "$type": "dimension",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "21px",
+            "off": "0px",
+            "storm": "32px"
+          }
+        }
+      }
+    },
     "motion-slosh-dur": {
       "$value": "5s",
       "$type": "duration",

@@ -45,6 +45,7 @@ export const nl: RelayCardText = {
   yourNetwork: "Jouw netwerk",
   otherNetwork: "Ander netwerk",
   relay: "Relay",
+  selfHosted: "Zelf gehost",
   picRelay: "Twee instanties in verschillende netwerken praten via de relay. Alleen de twee instanties hebben de sleutels.",
   picInstance: "Eén {app} is zelf de relay en geeft de berichten door aan de instantie in het andere netwerk. Alleen de twee instanties hebben de sleutels.",
   picOff: "Zonder relay bereiken je instanties elkaar alleen in hetzelfde netwerk.",

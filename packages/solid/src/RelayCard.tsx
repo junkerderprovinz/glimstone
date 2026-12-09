@@ -1,8 +1,9 @@
-import { createMemo, createSignal, For, mergeProps, Show } from "solid-js";
+import { createMemo, For, mergeProps, Show } from "solid-js";
 import {
   fill,
   relayAddressExample,
   relayCheck,
+  relayFactGlyph,
   relayFacts,
   relayPlaintext,
   relayRouteSvg,
@@ -17,12 +18,11 @@ import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { CopyField } from "./CopyField.tsx";
 import { FieldRow } from "./FieldRow.tsx";
-import { IconEye, IconResetArrow } from "./glyphs.tsx";
+import { IconResetArrow } from "./glyphs.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
 import { Selector } from "./Selector.tsx";
 import { TextField } from "./TextField.tsx";
 import { Toggle } from "./Toggle.tsx";
-import { Window } from "./Window.tsx";
 
 export type { RelayCardText, RelayForm, RelayUsage } from "@glimstone/core";
 
@@ -63,13 +63,14 @@ export interface RelayCardProps {
   onRefresh?: () => void;
   /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
   ownRelay?: string;
+  /** The app's own logo as a URL or data URI, drawn for both instances in the picture. Without one they are accent dots. */
+  mark?: string;
   /** The card's rainbow position. */
   hueIndex?: number;
 }
 
 export function RelayCard(props: RelayCardProps) {
   const p = mergeProps({ paired: false, canServe: false, serving: false, serveClients: 0 }, props);
-  const [seesOpen, setSeesOpen] = createSignal(false);
   const badge = createMemo(() => relayState({ form: p.form, grouped: p.grouped, connected: p.connected }, p.text));
   const check = createMemo(() => relayCheck({ form: p.form, paired: p.paired, connected: p.connected, projectHost: p.projectHost }, p.text));
   const facts = createMemo(() => relayFacts({ form: p.form, app: p.app, projectHost: p.projectHost, usage: p.usage }, p.text, p.lang));
@@ -99,11 +100,14 @@ export function RelayCard(props: RelayCardProps) {
                 <For each={facts()}>
                   {(f) => (
                     <li class="glim-relay-fact" data-relay-fact={f.kind}>
-                      <Show when={f.lead}>
-                        <strong class="glim-relay-lead">{f.lead}</strong>{" "}
-                      </Show>
-                      {f.text}
-                      <Show when={f.tip}>{(tip) => <InfoBubble tip={tip()} />}</Show>
+                      <span class="glim-relay-fact-glyph" innerHTML={relayFactGlyph(f.kind)} />
+                      <span class="glim-relay-fact-text">
+                        <Show when={f.lead}>
+                          <strong class="glim-relay-lead">{f.lead}</strong>{" "}
+                        </Show>
+                        {f.text}
+                        <Show when={f.tip}>{(tip) => <InfoBubble tip={tip()} />}</Show>
+                      </span>
                     </li>
                   )}
                 </For>
@@ -155,27 +159,10 @@ export function RelayCard(props: RelayCardProps) {
                 )}
               </Show>
             </div>
-            <div class="glim-relay-pic" innerHTML={relayRouteSvg(p.form, p.text, p.app)} />
+            <div class="glim-relay-pic" innerHTML={relayRouteSvg(p.form, p.text, p.app, p.mark)} />
           </div>
-          <Show when={p.form !== "off"}>
-            <div class="glim-relay-foot">
-              <Button label={p.text.seesTitle} labelKey="relay.seesTitle" glyph={<IconEye />} data-relay="sees" onClick={() => setSeesOpen(true)} />
-            </div>
-          </Show>
         </div>
       </Card>
-      <Show when={seesOpen()}>
-        <Window title={p.text.seesTitle} text={{ cancel: p.text.close, close: p.text.close }} onClose={() => setSeesOpen(false)}>
-          <ul class="glim-relay-facts">
-            <li class="glim-relay-fact" data-relay-fact="sees">
-              <strong class="glim-relay-lead">{p.text.seesLabel}</strong> {p.text.sees}
-            </li>
-            <li class="glim-relay-fact" data-relay-fact="hidden">
-              <strong class="glim-relay-lead">{p.text.notSeesLabel}</strong> {p.text.notSees}
-            </li>
-          </ul>
-        </Window>
-      </Show>
     </div>
   );
 }

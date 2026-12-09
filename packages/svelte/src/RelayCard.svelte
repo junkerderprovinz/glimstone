@@ -36,13 +36,15 @@
     onRefresh?: () => void;
     /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
     ownRelay?: string;
+    /** The app's own logo as a URL or data URI, drawn for both instances in the picture. Without one they are accent dots. */
+    mark?: string;
     /** The card's rainbow position. */
     hueIndex?: number;
   }
 </script>
 
 <script lang="ts">
-  import { fill, relayAddressExample, relayCheck, relayFacts, relayPlaintext, relayRouteSvg, relayState, RELAY_FORMS } from "@glimstone/core";
+  import { fill, relayAddressExample, relayCheck, relayFactGlyph, relayFacts, relayPlaintext, relayRouteSvg, relayState, RELAY_FORMS } from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
@@ -52,8 +54,7 @@
   import Selector from "./Selector.svelte";
   import TextField from "./TextField.svelte";
   import Toggle from "./Toggle.svelte";
-  import Window from "./Window.svelte";
-  import { IconEye, IconResetArrow } from "./glyphs.js";
+  import { IconResetArrow } from "./glyphs.js";
 
   // The settings card "Relay" ("The relay card" in the design language): which
   // relay carries a group of paired instances between networks. The app keeps
@@ -78,10 +79,10 @@
     onServe,
     onRefresh,
     ownRelay,
+    mark,
     hueIndex,
   }: RelayCardProps = $props();
 
-  let seesOpen = $state(false);
   const badge = $derived(relayState({ form, grouped, connected }, text));
   const check = $derived(relayCheck({ form, paired, connected, projectHost }, text));
   const facts = $derived(relayFacts({ form, app, projectHost, usage }, text, lang));
@@ -102,7 +103,8 @@
           <ul class="glim-relay-facts">
             {#each facts as f (f.kind)}
               <li class="glim-relay-fact" data-relay-fact={f.kind}>
-                {#if f.lead}<strong class="glim-relay-lead">{f.lead}</strong>{" "}{/if}{f.text}{#if f.tip}<InfoBubble tip={f.tip} />{/if}
+                <span class="glim-relay-fact-glyph">{@html relayFactGlyph(f.kind)}</span>
+                <span class="glim-relay-fact-text">{#if f.lead}<strong class="glim-relay-lead">{f.lead}</strong>{" "}{/if}{f.text}{#if f.tip}<InfoBubble tip={f.tip} />{/if}</span>
               </li>
             {/each}
           </ul>
@@ -145,21 +147,8 @@
             </section>
           {/if}
         </div>
-        <div class="glim-relay-pic">{@html relayRouteSvg(form, text, app)}</div>
+        <div class="glim-relay-pic">{@html relayRouteSvg(form, text, app, mark)}</div>
       </div>
-      {#if form !== "off"}
-        <div class="glim-relay-foot">
-          <Button label={text.seesTitle} labelKey="relay.seesTitle" glyph={IconEye} data-relay="sees" onClick={() => (seesOpen = true)} />
-        </div>
-      {/if}
     </div>
   </Card>
-  {#if seesOpen}
-    <Window title={text.seesTitle} text={{ cancel: text.close, close: text.close }} onClose={() => (seesOpen = false)}>
-      <ul class="glim-relay-facts">
-        <li class="glim-relay-fact" data-relay-fact="sees"><strong class="glim-relay-lead">{text.seesLabel}</strong> {text.sees}</li>
-        <li class="glim-relay-fact" data-relay-fact="hidden"><strong class="glim-relay-lead">{text.notSeesLabel}</strong> {text.notSees}</li>
-      </ul>
-    </Window>
-  {/if}
 </div>

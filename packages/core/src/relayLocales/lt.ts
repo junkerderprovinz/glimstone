@@ -45,6 +45,7 @@ export const lt: RelayCardText = {
   yourNetwork: "Tavo tinklas",
   otherNetwork: "Kitas tinklas",
   relay: "Relay",
+  selfHosted: "Savas serveris",
   picRelay: "Du egzemplioriai skirtinguose tinkluose kalbasi per relay. Raktus turi tik tie du egzemplioriai.",
   picInstance: "Vienas {app} pats yra relay ir perduoda žinutes kito tinklo egzemplioriui. Raktus turi tik tie du egzemplioriai.",
   picOff: "Be relay tavo egzemplioriai vienas kitą pasiekia tik tame pačiame tinkle.",

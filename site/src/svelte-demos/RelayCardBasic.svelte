@@ -1,6 +1,6 @@
 <script lang="ts">
   import { RelayCard, type RelayForm } from "@glimstone/svelte";
-  import { RELAY_APP, RELAY_HOST, RELAY_RUN, RELAY_TEXT, relayConnected, relayUsage } from "../relayData";
+  import { RELAY_APP, RELAY_HOST, RELAY_MARK, RELAY_RUN, RELAY_TEXT, relayConnected, relayUsage } from "../relayData";
 
   // A paired instance of a made-up app on the project's relay. Every other route
   // stands unreachable, so it shows what to check.
@@ -39,6 +39,7 @@
     }}
     onRefresh={() => (said = "Checked again")}
     ownRelay={RELAY_RUN}
+    mark={RELAY_MARK}
   />
   <output data-hook="said">{said}</output>
 </div>

@@ -45,6 +45,7 @@ export const fr: RelayCardText = {
   yourNetwork: "Votre réseau",
   otherNetwork: "Autre réseau",
   relay: "Relais",
+  selfHosted: "Auto-hébergé",
   picRelay: "Deux instances dans des réseaux différents se parlent par le relais. Seules les deux instances détiennent les clés.",
   picInstance: "Un {app} fait lui-même office de relais et transmet les messages à l'instance de l'autre réseau. Seules les deux instances détiennent les clés.",
   picOff: "Sans relais, vos instances ne se joignent que sur le même réseau.",

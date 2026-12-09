@@ -1,8 +1,8 @@
-import { useState } from "react";
 import {
   fill,
   relayAddressExample,
   relayCheck,
+  relayFactGlyph,
   relayFacts,
   relayPlaintext,
   relayRouteSvg,
@@ -17,12 +17,11 @@ import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { CopyField } from "./CopyField.tsx";
 import { FieldRow } from "./FieldRow.tsx";
-import { IconEye, IconResetArrow } from "./glyphs.tsx";
+import { IconResetArrow } from "./glyphs.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
 import { Selector } from "./Selector.tsx";
 import { TextField } from "./TextField.tsx";
 import { Toggle } from "./Toggle.tsx";
-import { Window } from "./Window.tsx";
 
 export type { RelayCardText, RelayForm, RelayUsage } from "@glimstone/core";
 
@@ -63,6 +62,8 @@ export interface RelayCardProps {
   onRefresh?: () => void;
   /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
   ownRelay?: string;
+  /** The app's own logo as a URL or data URI, drawn for both instances in the picture. Without one they are accent dots. */
+  mark?: string;
   /** The card's rainbow position. */
   hueIndex?: number;
 }
@@ -87,9 +88,9 @@ export function RelayCard({
   onServe,
   onRefresh,
   ownRelay,
+  mark,
   hueIndex,
 }: RelayCardProps) {
-  const [seesOpen, setSeesOpen] = useState(false);
   const badge = relayState({ form, grouped, connected }, text);
   const check = relayCheck({ form, paired, connected, projectHost }, text);
   const facts = relayFacts({ form, app, projectHost, usage }, text, lang);
@@ -111,13 +112,16 @@ export function RelayCard({
               <ul className="glim-relay-facts">
                 {facts.map((f) => (
                   <li key={f.kind} className="glim-relay-fact" data-relay-fact={f.kind}>
-                    {f.lead && (
-                      <>
-                        <strong className="glim-relay-lead">{f.lead}</strong>{" "}
-                      </>
-                    )}
-                    {f.text}
-                    {f.tip && <InfoBubble tip={f.tip} />}
+                    <span className="glim-relay-fact-glyph" dangerouslySetInnerHTML={{ __html: relayFactGlyph(f.kind) }} />
+                    <span className="glim-relay-fact-text">
+                      {f.lead && (
+                        <>
+                          <strong className="glim-relay-lead">{f.lead}</strong>{" "}
+                        </>
+                      )}
+                      {f.text}
+                      {f.tip && <InfoBubble tip={f.tip} />}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -164,27 +168,10 @@ export function RelayCard({
                 </section>
               )}
             </div>
-            <div className="glim-relay-pic" dangerouslySetInnerHTML={{ __html: relayRouteSvg(form, text, app) }} />
+            <div className="glim-relay-pic" dangerouslySetInnerHTML={{ __html: relayRouteSvg(form, text, app, mark) }} />
           </div>
-          {form !== "off" && (
-            <div className="glim-relay-foot">
-              <Button label={text.seesTitle} labelKey="relay.seesTitle" glyph={<IconEye />} data-relay="sees" onClick={() => setSeesOpen(true)} />
-            </div>
-          )}
         </div>
       </Card>
-      {seesOpen && (
-        <Window title={text.seesTitle} text={{ cancel: text.close, close: text.close }} onClose={() => setSeesOpen(false)}>
-          <ul className="glim-relay-facts">
-            <li className="glim-relay-fact" data-relay-fact="sees">
-              <strong className="glim-relay-lead">{text.seesLabel}</strong> {text.sees}
-            </li>
-            <li className="glim-relay-fact" data-relay-fact="hidden">
-              <strong className="glim-relay-lead">{text.notSeesLabel}</strong> {text.notSees}
-            </li>
-          </ul>
-        </Window>
-      )}
     </div>
   );
 }

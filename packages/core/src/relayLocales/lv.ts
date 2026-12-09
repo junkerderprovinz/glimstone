@@ -45,6 +45,7 @@ export const lv: RelayCardText = {
   yourNetwork: "Tavs tīkls",
   otherNetwork: "Cits tīkls",
   relay: "Relay",
+  selfHosted: "Pašmitināts",
   picRelay: "Divas instances dažādos tīklos sarunājas caur relay. Atslēgas ir tikai abām instancēm.",
   picInstance: "Viens {app} pats ir relay un pārsūta ziņas uz instanci otrā tīklā. Atslēgas ir tikai abām instancēm.",
   picOff: "Bez relay tavas instances sasniedz cita citu tikai vienā tīklā.",

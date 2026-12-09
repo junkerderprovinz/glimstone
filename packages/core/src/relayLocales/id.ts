@@ -45,6 +45,7 @@ export const id: RelayCardText = {
   yourNetwork: "Jaringan Anda",
   otherNetwork: "Jaringan lain",
   relay: "Relay",
+  selfHosted: "Dihosting sendiri",
   picRelay: "Dua instance di jaringan berbeda berbicara lewat relay. Hanya kedua instance yang memegang kunci.",
   picInstance: "Satu {app} menjadi relay itu sendiri dan meneruskan pesan ke instance di jaringan lain. Hanya kedua instance yang memegang kunci.",
   picOff: "Tanpa relay, instance Anda hanya bisa saling menjangkau di jaringan yang sama.",
