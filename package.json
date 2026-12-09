@@ -72,6 +72,6 @@
     "style-dictionary": "^5.7.1"
   },
   "overrides": {
-    "glob": "15.0.2"
+    "glob": "15.0.3"
   }
 }
