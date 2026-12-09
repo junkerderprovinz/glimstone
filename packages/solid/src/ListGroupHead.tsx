@@ -63,9 +63,6 @@ export function ListGroupHead(props: ListGroupHeadProps) {
       </Show>
       <Show when={own.action || own.menu}>
         <span class="glim-list-group-end" onClick={stay}>
-          <Show when={own.action}>
-            {(action) => <Button tone="neutral" label={action().label} labelKey={action().labelKey} glyph={action().glyph} disabled={action().disabled} compactBelow={NARROW} onClick={() => action().onClick()} />}
-          </Show>
           <Show when={own.menu}>
             {(menu) => (
               <>
@@ -85,6 +82,9 @@ export function ListGroupHead(props: ListGroupHeadProps) {
                 </Show>
               </>
             )}
+          </Show>
+          <Show when={own.action}>
+            {(action) => <Button tone="neutral" label={action().label} labelKey={action().labelKey} glyph={action().glyph} disabled={action().disabled} compactBelow={NARROW} onClick={() => action().onClick()} />}
           </Show>
         </span>
       </Show>

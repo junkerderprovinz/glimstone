@@ -32,9 +32,9 @@
     actions?: Snippet;
     /** The one action the row keeps in view, such as Run, as a quiet button. */
     action?: ListRowAction;
-    /** Delete in view between the action and the More button, for a list whose rows are removed often, such as downloads. Its glyph alone, never in the fault colour. */
+    /** Delete in view between the More button and the action, for a list whose rows are removed often, such as downloads. Its glyph alone, never in the fault colour. */
     remove?: ListRowAction;
-    /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
+    /** Every other action, such as pause, edit and delete, in the menu of the More button before the action. */
     menu?: ListRowMenu;
     class?: string;
   }
@@ -49,8 +49,8 @@
   import MarkSvg from "./MarkSvg.svelte";
   import { glyphFor, IconMore, IconTrash } from "./glyphs.js";
 
-  // One row of a list: a glyph tile, the name, badges, and at its end one quiet
-  // action and a More button for the rest, both in view (rule 6). A click
+  // One row of a list: a glyph tile, the name, badges, and at its end a More button
+  // for the rest and one quiet action, both in view (rule 6). A click
   // handler makes the whole row a way into its object, by keyboard too. The
   // other props of a <div> go to the row.
   let { name, tip, mono, meta, steady, tile, badges, status, value, actions, action, remove, menu, class: className, onclick, onkeydown, ...rest }: ListRowProps = $props();
@@ -115,21 +115,6 @@
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   {#if action || remove || menu}
     <span class="glim-list-row-end" onclick={stay}>
-      {#if action}
-        <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} title={action.tip} compactBelow={NARROW} onClick={action.onClick} />
-      {/if}
-      {#if remove}
-        <Button
-          tone="subtle"
-          compact
-          label={remove.label}
-          labelKey={remove.labelKey}
-          glyph={remove.glyph ?? (remove.labelKey ? glyphFor(remove.labelKey) : undefined) ?? IconTrash}
-          disabled={remove.disabled}
-          title={remove.tip}
-          onClick={remove.onClick}
-        />
-      {/if}
       {#if menu}
         <IconTipButton
           tip={menu.label}
@@ -145,6 +130,21 @@
         {#if menuAt}
           <ContextMenu x={menuAt.x} y={menuAt.y} end items={menu.items} label={menu.label} opener={more} onClose={() => (menuAt = null)} />
         {/if}
+      {/if}
+      {#if remove}
+        <Button
+          tone="subtle"
+          compact
+          label={remove.label}
+          labelKey={remove.labelKey}
+          glyph={remove.glyph ?? (remove.labelKey ? glyphFor(remove.labelKey) : undefined) ?? IconTrash}
+          disabled={remove.disabled}
+          title={remove.tip}
+          onClick={remove.onClick}
+        />
+      {/if}
+      {#if action}
+        <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} title={action.tip} compactBelow={NARROW} onClick={action.onClick} />
       {/if}
     </span>
   {/if}

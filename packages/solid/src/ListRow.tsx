@@ -10,8 +10,8 @@ export type { ListRowStatus } from "@glimstone/core";
 export type ListRowAction = CoreListRowAction<JSX.Element>;
 export type ListRowMenu = CoreListRowMenu<JSX.Element>;
 
-// One row of a list: a glyph tile, the name, badges, and at its end one quiet
-// action and a More button for the rest, both in view (rule 6). A click
+// One row of a list: a glyph tile, the name, badges, and at its end a More button
+// for the rest and one quiet action, both in view (rule 6). A click
 // handler makes the whole row a way into its object, by keyboard too. The
 // other props of a <div> go to the row.
 
@@ -40,9 +40,9 @@ export interface ListRowProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "
   actions?: JSX.Element;
   /** The one action the row keeps in view, such as Run, as a quiet button. */
   action?: ListRowAction;
-  /** Delete in view between the action and the More button, for a list whose rows are removed often, such as downloads. Its glyph alone, never in the fault colour. */
+  /** Delete in view between the More button and the action, for a list whose rows are removed often, such as downloads. Its glyph alone, never in the fault colour. */
   remove?: ListRowAction;
-  /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
+  /** Every other action, such as pause, edit and delete, in the menu of the More button before the action. */
   menu?: ListRowMenu;
   class?: string;
 }
@@ -127,23 +127,6 @@ export function ListRow(props: ListRowProps) {
       {/* The menu's clicks reach the row through its portal, so it stands in here, where they stop short of the row. */}
       <Show when={own.action || own.remove || own.menu}>
         <span class="glim-list-row-end" onClick={stay}>
-          <Show when={own.action}>
-            {(action) => <Button tone="subtle" label={action().label} labelKey={action().labelKey} glyph={action().glyph} disabled={action().disabled} title={action().tip} compactBelow={NARROW} onClick={() => action().onClick()} />}
-          </Show>
-          <Show when={own.remove}>
-            {(remove) => (
-              <Button
-                tone="subtle"
-                compact
-                label={remove().label}
-                labelKey={remove().labelKey}
-                glyph={remove().glyph ?? (remove().labelKey ? glyphFor(remove().labelKey!) : undefined) ?? <IconTrash />}
-                disabled={remove().disabled}
-                title={remove().tip}
-                onClick={() => remove().onClick()}
-              />
-            )}
-          </Show>
           <Show when={own.menu}>
             {(menu) => (
               <>
@@ -166,6 +149,23 @@ export function ListRow(props: ListRowProps) {
                 </Show>
               </>
             )}
+          </Show>
+          <Show when={own.remove}>
+            {(remove) => (
+              <Button
+                tone="subtle"
+                compact
+                label={remove().label}
+                labelKey={remove().labelKey}
+                glyph={remove().glyph ?? (remove().labelKey ? glyphFor(remove().labelKey!) : undefined) ?? <IconTrash />}
+                disabled={remove().disabled}
+                title={remove().tip}
+                onClick={() => remove().onClick()}
+              />
+            )}
+          </Show>
+          <Show when={own.action}>
+            {(action) => <Button tone="subtle" label={action().label} labelKey={action().labelKey} glyph={action().glyph} disabled={action().disabled} title={action().tip} compactBelow={NARROW} onClick={() => action().onClick()} />}
           </Show>
         </span>
       </Show>

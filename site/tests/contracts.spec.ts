@@ -4050,15 +4050,15 @@ test.describe("ListRow", () => {
     await expect.poll(() => ground(action(page, "nightly-backup"))).not.toBe(actionRest);
   });
 
-  test("[list-row-focus] Tab reaches the action, then the More button", async ({ page }) => {
+  test("[list-row-focus] Tab reaches the More button, then the action", async ({ page }) => {
     await open(page, "/components/list-row");
     await row(page, "nightly-backup").focus();
     await page.keyboard.press("Tab");
     await expect(page.locator(":focus")).toHaveAttribute("aria-label", "Runs at three in the morning.");
     await page.keyboard.press("Tab");
-    await expect(action(page, "nightly-backup")).toBeFocused();
-    await page.keyboard.press("Tab");
     await expect(more(page, "nightly-backup")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(action(page, "nightly-backup")).toBeFocused();
   });
 
   test("[list-row-more] the More button opens every other action under it", async ({ page }) => {
@@ -4222,12 +4222,12 @@ test.describe("ListRow with remove", () => {
   const output = (page: Page) => stage(page, "ListRowRemove").locator("output");
   const NAME = "ubuntu-24.04.iso";
 
-  test("[list-row-remove] Delete stands between the action and More, a glyph in view at rest", async ({ page }) => {
+  test("[list-row-remove] Delete stands between More and the action, a glyph in view at rest", async ({ page }) => {
     await open(page, "/components/list-row", { motion: "off" });
     await centre(row(page, NAME));
     await page.mouse.move(0, 0);
     const order = await end(page, NAME).getByRole("button").evaluateAll((bs) => bs.map((b) => b.getAttribute("aria-label") ?? b.textContent?.trim()));
-    expect(order).toEqual(["Pause", "Delete", "More"]);
+    expect(order).toEqual(["More", "Delete", "Pause"]);
     const remove = end(page, NAME).getByRole("button", { name: "Delete" });
     await expect(remove).toBeVisible();
     await expect(remove.locator("svg")).toBeVisible();
@@ -4352,11 +4352,11 @@ test.describe("ListGroupHead", () => {
     expect(await order(page)).toContain("films");
   });
 
-  test("[group-end] its action and then More stand at its end, in the order a row puts its buttons", async ({ page }) => {
+  test("[group-end] More and then its action stand at its end, in the order a row puts its buttons", async ({ page }) => {
     await open(page, "/components/list-group");
     const run = await head(page, "Backups").getByRole("button", { name: "Run group" }).boundingBox();
     const more = await head(page, "Backups").getByRole("button", { name: "More" }).boundingBox();
-    expect(run!.x + run!.width).toBeLessThanOrEqual(more!.x);
+    expect(more!.x + more!.width).toBeLessThanOrEqual(run!.x);
     await head(page, "Backups").getByRole("button", { name: "Run group" }).click();
     await expect(said(page)).toHaveText("Run Backups");
   });

@@ -8,8 +8,8 @@ import InfoBubble from "./InfoBubble.vue";
 import { glyphFor, IconMore, IconTrash, MarkSvg } from "./glyphs";
 import type { ListRowAction, ListRowMenu } from "./windowParts";
 
-// One row of a list: a glyph tile, the name, badges, and at its end one quiet
-// action and a More button for the rest, both in view (rule 6), in the slots
+// One row of a list: a glyph tile, the name, badges, and at its end a More button
+// for the rest and one quiet action, both in view (rule 6), in the slots
 // `tile`, `badges` and `actions` and the props `action` and `menu`, and the
 // row's figure in the slot `value`, a column of fixed width at its end. A click
 // listener makes the whole row a way into its object, by keyboard too.
@@ -28,9 +28,9 @@ const props = defineProps<{
   status?: ListRowStatus;
   /** The one action the row keeps in view, such as Run, as a quiet button. */
   action?: ListRowAction;
-  /** Delete in view between the action and the More button, for a list whose rows are removed often, such as downloads. Its glyph alone, never in the fault colour. */
+  /** Delete in view between the More button and the action, for a list whose rows are removed often, such as downloads. Its glyph alone, never in the fault colour. */
   remove?: ListRowAction;
-  /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
+  /** Every other action, such as pause, edit and delete, in the menu of the More button before the action. */
   menu?: ListRowMenu;
 }>();
 const look = computed(() => (props.status ? listRowStatus(props.status.tone) : undefined));
@@ -90,28 +90,6 @@ function reach(e: Event) {
     <span v-if="$slots.value" class="glim-list-row-value"><slot name="value" /></span>
     <span v-if="$slots.actions" class="glim-list-row-actions" @click.stop><slot name="actions" /></span>
     <span v-if="action || remove || menu" class="glim-list-row-end" @click.stop>
-      <Button
-        v-if="action"
-        tone="subtle"
-        :label="action.label"
-        :label-key="action.labelKey"
-        :glyph="action.glyph"
-        :disabled="action.disabled"
-        :title="action.tip"
-        :compact-below="NARROW"
-        @click="action.onClick()"
-      />
-      <Button
-        v-if="remove"
-        tone="subtle"
-        compact
-        :label="remove.label"
-        :label-key="remove.labelKey"
-        :glyph="remove.glyph ?? (remove.labelKey ? glyphFor(remove.labelKey) : undefined) ?? IconTrash"
-        :disabled="remove.disabled"
-        :title="remove.tip"
-        @click="remove.onClick()"
-      />
       <IconTipButton
         v-if="menu"
         :tip="menu.label"
@@ -124,6 +102,28 @@ function reach(e: Event) {
       >
         <IconMore />
       </IconTipButton>
+      <Button
+        v-if="remove"
+        tone="subtle"
+        compact
+        :label="remove.label"
+        :label-key="remove.labelKey"
+        :glyph="remove.glyph ?? (remove.labelKey ? glyphFor(remove.labelKey) : undefined) ?? IconTrash"
+        :disabled="remove.disabled"
+        :title="remove.tip"
+        @click="remove.onClick()"
+      />
+      <Button
+        v-if="action"
+        tone="subtle"
+        :label="action.label"
+        :label-key="action.labelKey"
+        :glyph="action.glyph"
+        :disabled="action.disabled"
+        :title="action.tip"
+        :compact-below="NARROW"
+        @click="action.onClick()"
+      />
     </span>
     <ContextMenu v-if="menu && menuAt" :x="menuAt.x" :y="menuAt.y" end :items="menu.items" :label="menu.label" :opener="more" @close="menuAt = null" />
   </div>

@@ -66,16 +66,6 @@ function toggleMenu(e: MouseEvent) {
     <span v-if="state.state !== 'empty'" class="glim-list-group-state" :data-state="state.state">{{ text.state(state) }}</span>
     <span v-if="action || menu" class="glim-list-group-end" @click.stop>
       <Button
-        v-if="action"
-        tone="neutral"
-        :label="action.label"
-        :label-key="action.labelKey"
-        :glyph="action.glyph"
-        :disabled="action.disabled"
-        :compact-below="NARROW"
-        @click="action.onClick()"
-      />
-      <Button
         v-if="menu"
         tone="neutral"
         compact
@@ -87,6 +77,16 @@ function toggleMenu(e: MouseEvent) {
         @click="toggleMenu"
       />
       <ContextMenu v-if="menu && menuAt" :x="menuAt.x" :y="menuAt.y" end :items="menu.items" :label="menu.label" :opener="more" @close="menuAt = null" />
+      <Button
+        v-if="action"
+        tone="neutral"
+        :label="action.label"
+        :label-key="action.labelKey"
+        :glyph="action.glyph"
+        :disabled="action.disabled"
+        :compact-below="NARROW"
+        @click="action.onClick()"
+      />
     </span>
     <EmptyState v-if="state.state === 'empty' && !folded" nested :title="text.state(state)" />
   </li>

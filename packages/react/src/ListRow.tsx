@@ -10,8 +10,8 @@ export type { ListRowStatus } from "@glimstone/core";
 export type ListRowAction = CoreListRowAction<ReactNode>;
 export type ListRowMenu = CoreListRowMenu<ReactNode>;
 
-// One row of a list: a glyph tile, the name, badges, and at its end one quiet
-// action and a More button for the rest, both in view (rule 6). A click
+// One row of a list: a glyph tile, the name, badges, and at its end a More button
+// for the rest and one quiet action, both in view (rule 6). A click
 // handler makes the whole row a way into its object, by keyboard too. The
 // other props of a <div> go to the row.
 
@@ -40,9 +40,9 @@ export interface ListRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "chil
   actions?: ReactNode;
   /** The one action the row keeps in view, such as Run, as a quiet button. */
   action?: ListRowAction;
-  /** Delete in view between the action and the More button, for a list whose rows are removed often, such as downloads. Its glyph alone, never in the fault colour. */
+  /** Delete in view between the More button and the action, for a list whose rows are removed often, such as downloads. Its glyph alone, never in the fault colour. */
   remove?: ListRowAction;
-  /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
+  /** Every other action, such as pause, edit and delete, in the menu of the More button before the action. */
   menu?: ListRowMenu;
   className?: string;
 }
@@ -113,19 +113,6 @@ export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, v
       {/* The menu's clicks pass up the component tree through its portal, so it stands in here, where they stop short of the row. */}
       {(action || remove || menu) && (
         <span className="glim-list-row-end" onClick={stay}>
-          {action && <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} title={action.tip} compactBelow={NARROW} onClick={action.onClick} />}
-          {remove && (
-            <Button
-              tone="subtle"
-              compact
-              label={remove.label}
-              labelKey={remove.labelKey}
-              glyph={remove.glyph ?? (remove.labelKey ? glyphFor(remove.labelKey) : undefined) ?? <IconTrash />}
-              disabled={remove.disabled}
-              title={remove.tip}
-              onClick={remove.onClick}
-            />
-          )}
           {menu && (
             <IconTipButton
               tip={menu.label}
@@ -143,6 +130,19 @@ export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, v
             </IconTipButton>
           )}
           {menu && menuAt && <ContextMenu x={menuAt.x} y={menuAt.y} end items={menu.items} label={menu.label} opener={more.current} onClose={() => setMenuAt(null)} />}
+          {remove && (
+            <Button
+              tone="subtle"
+              compact
+              label={remove.label}
+              labelKey={remove.labelKey}
+              glyph={remove.glyph ?? (remove.labelKey ? glyphFor(remove.labelKey) : undefined) ?? <IconTrash />}
+              disabled={remove.disabled}
+              title={remove.tip}
+              onClick={remove.onClick}
+            />
+          )}
+          {action && <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} title={action.tip} compactBelow={NARROW} onClick={action.onClick} />}
         </span>
       )}
     </div>

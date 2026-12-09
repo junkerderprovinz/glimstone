@@ -39,7 +39,7 @@ export interface ListRowAction<G> {
 
 /**
  * Every other action of a row, such as pause, edit and delete, behind the
- * More button at the row's end. `label` is that button's word, its tip and
+ * More button before the action. `label` is that button's word, its tip and
  * its name, and the menu's name.
  */
 export interface ListRowMenu<G> {

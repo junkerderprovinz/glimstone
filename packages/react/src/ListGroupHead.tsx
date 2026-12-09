@@ -58,7 +58,6 @@ export function ListGroupHead({ name, items, folded, onFold, hue, place, action,
       )}
       {(action || menu) && (
         <span className="glim-list-group-end" onClick={stay}>
-          {action && <Button tone="neutral" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />}
           {menu && (
             <Button
               ref={more}
@@ -73,6 +72,7 @@ export function ListGroupHead({ name, items, folded, onFold, hue, place, action,
             />
           )}
           {menu && menuAt && <ContextMenu x={menuAt.x} y={menuAt.y} end items={menu.items} label={menu.label} opener={more.current} onClose={() => setMenuAt(null)} />}
+          {action && <Button tone="neutral" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />}
         </span>
       )}
       {state.state === "empty" && !folded && <EmptyState nested title={text.state(state)} />}
