@@ -136,6 +136,7 @@ export const th: ComponentWords = {
   },
   accentChoice: { system: "สีของระบบ" },
   toneChoice: { follow: "เหมือนสีเน้น" },
+  colorChoice: { pick: "เลือกสี", reset: "รีเซ็ตสี" },
   layout: {
     label: "เลย์เอาต์",
     cards: "มีการ์ด",

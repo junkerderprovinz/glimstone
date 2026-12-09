@@ -146,6 +146,7 @@ export const gl: ComponentWords = {
   },
   accentChoice: { system: "Cor do sistema" },
   toneChoice: { follow: "Coma o acento" },
+  colorChoice: { pick: "Escolle unha cor", reset: "Restablecer a cor" },
   layout: {
     label: "Disposición",
     cards: "Con tarxetas",

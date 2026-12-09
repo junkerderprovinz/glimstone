@@ -147,6 +147,7 @@ export const ca: ComponentWords = {
   },
   accentChoice: { system: "Color del sistema" },
   toneChoice: { follow: "Com l'accent" },
+  colorChoice: { pick: "Tria un color", reset: "Restableix el color" },
   layout: {
     label: "Disposició",
     cards: "Amb targetes",

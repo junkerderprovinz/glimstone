@@ -136,6 +136,7 @@ export const fa: ComponentWords = {
   },
   accentChoice: { system: "رنگ سیستم" },
   toneChoice: { follow: "مانند رنگ تأکیدی" },
+  colorChoice: { pick: "یک رنگ انتخاب کنید", reset: "بازنشانی رنگ" },
   layout: {
     label: "چیدمان",
     cards: "با کارت‌ها",

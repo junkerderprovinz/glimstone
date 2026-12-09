@@ -35,6 +35,7 @@ import { listGroupText, type ListGroupText } from "./listGroup.ts";
 import type { AccentChoiceText } from "./accentChoice.ts";
 import type { ToneChoiceText } from "./toneChoice.ts";
 import type { ColorPickerPanelText } from "./colorPicker.ts";
+import type { ColorChoiceText } from "./colorChoice.ts";
 import type { HueChoiceText } from "./hueChoice.ts";
 import { componentsCardText, versionCardText, type ComponentsCardText, type VersionCardText } from "./versionCards.ts";
 import { en } from "./componentLocales/en.ts";
@@ -115,6 +116,7 @@ export interface ComponentText {
   /** The words of the layout setting, for an app's Look page. */
   layout: ComponentWords["layout"];
   toneChoice: ToneChoiceText;
+  colorChoice: ColorChoiceText;
   /** The words of the ground tone setting and its strength, for an app's Look page. */
   tone: ComponentWords["tone"];
 }
@@ -153,6 +155,7 @@ export function componentText(lang: string): ComponentText {
     accentChoice: { ...w.hueChoice, ...w.accentChoice, picker: w.colorPicker },
     layout: w.layout,
     toneChoice: { ...w.hueChoice, ...w.toneChoice, picker: w.colorPicker },
+    colorChoice: { ...w.colorChoice, picker: w.colorPicker },
     tone: w.tone,
   };
 }

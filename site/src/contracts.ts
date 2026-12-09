@@ -682,6 +682,14 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "tone-own", when: "The swatch of one's own after the presets is pressed", then: "The colour picker opens beside it in the language of the row, and Apply chooses the mixed colour, which the swatch then shows and names while no preset is checked." },
     ],
   },
+  ColorChoice: {
+    rows: [
+      { id: "color-choice-swatch", when: "It shows", then: "One swatch filled with the colour in force, the app's default while the setting is untouched. Its name is the label and the colour, and its tooltip says Choose a colour." },
+      { id: "color-choice-pick", when: "The swatch is pressed", then: "The colour picker opens beside it on that colour, in the language of the row, and Apply chooses the mixed colour, which the swatch then shows." },
+      { id: "color-choice-reset", when: "A colour other than the default is in force", then: "Reset colour stands beside the swatch. Pressing it hands back nothing, so the default is in force again and the button goes." },
+      { id: "color-choice-default", when: "The default is applied in the picker", then: "It hands back nothing, so a later default reaches the setting too, and no Reset colour shows." },
+    ],
+  },
   SubCard: {
     rows: [
       { id: "subcard-region", when: "Always", then: "A region named by its title alone." },

@@ -2180,6 +2180,32 @@ export function AccentChoicePage() {
   );
 }
 
+export function ColorChoicePage() {
+  return (
+    <>
+      <p className="lead">A colour an app lets somebody change from its own default, such as a line of a speed graph. One swatch opens the colour picker, and Reset colour brings the default back.</p>
+      <Head file="react/ColorChoice.tsx" />
+      <Demo name="ColorChoiceBasic" />
+      <Usage code={`import { ColorChoice, FieldRow } from "@glimstone/react";
+
+<FieldRow label={t("downloadLine")}>
+  <ColorChoice defaultValue="#1d99f3" value={graph.download} onChange={(download) => save({ download })} />
+</FieldRow>`} />
+      <H2>Rules</H2>
+      <ul>
+        <li>It stands in a <code>FieldRow</code> and takes the row's label as the swatch's name, with the colour after it.</li>
+        <li>The setting holds nothing while the default stands. Applying the default in the picker hands back nothing too, so a default the app changes later reaches everybody who never chose a colour.</li>
+        <li>Reset colour shows only while another colour is in force. A button that does nothing would sit beside every untouched swatch.</li>
+        <li>For a colour from the palette, with no colour as a choice, take <code>HueChoice</code>. For the accent and the ground tone, take <code>AccentChoice</code> and <code>ToneChoice</code>.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="ColorChoice" />
+      <H2>API</H2>
+      <PropsTable of="ColorChoice" />
+    </>
+  );
+}
+
 export function ToneChoicePage() {
   return (
     <>

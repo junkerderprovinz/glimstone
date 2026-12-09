@@ -141,6 +141,7 @@ export const nl: ComponentWords = {
   },
   accentChoice: { system: "Systeemkleur" },
   toneChoice: { follow: "Zoals het accent" },
+  colorChoice: { pick: "Kies een kleur", reset: "Kleur herstellen" },
   layout: {
     label: "Indeling",
     cards: "Met kaarten",

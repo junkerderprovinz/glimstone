@@ -152,6 +152,7 @@ export const ro: ComponentWords = {
   },
   accentChoice: { system: "Culoarea sistemului" },
   toneChoice: { follow: "Ca accentul" },
+  colorChoice: { pick: "Alege o culoare", reset: "Resetează culoarea" },
   layout: {
     label: "Aspect",
     cards: "Cu carduri",

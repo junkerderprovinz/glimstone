@@ -43,6 +43,7 @@ const COMPONENTS = {
   HueChoice: "react/HueChoice.tsx",
   AccentChoice: "react/AccentChoice.tsx",
   ToneChoice: "react/ToneChoice.tsx",
+  ColorChoice: "react/ColorChoice.tsx",
   TextField: "react/TextField.tsx",
   TextArea: "react/TextField.tsx",
   FieldRow: "react/FieldRow.tsx",

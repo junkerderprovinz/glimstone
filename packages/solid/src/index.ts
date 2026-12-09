@@ -27,6 +27,7 @@ export * from "./glyphs.tsx";
 export * from "./HueChoice.tsx";
 export * from "./AccentChoice.tsx";
 export * from "./ToneChoice.tsx";
+export * from "./ColorChoice.tsx";
 export * from "./IconButton.tsx";
 export * from "./IconTipButton.tsx";
 export * from "./InfoBubble.tsx";

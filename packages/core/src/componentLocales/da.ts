@@ -136,6 +136,7 @@ export const da: ComponentWords = {
   },
   accentChoice: { system: "Systemfarve" },
   toneChoice: { follow: "Som accenten" },
+  colorChoice: { pick: "Vælg en farve", reset: "Nulstil farven" },
   layout: {
     label: "Layout",
     cards: "Med kort",

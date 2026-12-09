@@ -136,6 +136,7 @@ export const ko: ComponentWords = {
   },
   accentChoice: { system: "시스템 색상" },
   toneChoice: { follow: "강조색과 같게" },
+  colorChoice: { pick: "색을 고르세요", reset: "색 초기화" },
   layout: {
     label: "레이아웃",
     cards: "카드 사용",

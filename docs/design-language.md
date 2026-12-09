@@ -1654,6 +1654,15 @@ A long list that somebody sorts by hand, such as jobs, downloads or feeds, gets 
 - **The row is one radio group.** Arrow keys move round it, in the reading direction, and only the chosen disc is in the tab order.
 - **The last disc mixes a colour of its own** in the colour picker, starting from the colour in force. A mixed colour is stored as `#rrggbb`, and `hueStyle` turns either kind into the hue variables of the item that wears it.
 
+## Colour choice
+
+`ColorChoice` is a colour an app lets somebody change from its own default, such as a line of a speed graph. It stands in a `FieldRow`: one swatch that opens the colour picker, and Reset colour beside it while another colour is in force.
+
+- **The swatch is named by the row and the colour,** such as "Download line, #1d99f3", and its tooltip says what a press does.
+- **The setting holds nothing while the default stands.** Applying the default in the picker hands back nothing as well, so a default the app changes later reaches everybody who never chose a colour.
+- **Reset colour shows only while it would change something.** Beside an untouched swatch it would be a button that does nothing.
+- A colour from the palette, with no colour as a choice, is a `HueChoice`. The accent and the ground tone have rows of their own.
+
 ## The overview cards
 
 An overview is a set of cards that the person arranges. In customize mode each card can be moved, hidden and resized. Outside it the cards simply stand there.

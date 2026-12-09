@@ -136,6 +136,7 @@ export const ja: ComponentWords = {
   },
   accentChoice: { system: "システムの色" },
   toneChoice: { follow: "アクセントと同じ" },
+  colorChoice: { pick: "色を選びます", reset: "色をリセット" },
   layout: {
     label: "レイアウト",
     cards: "カードあり",

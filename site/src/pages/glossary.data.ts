@@ -512,6 +512,17 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "color-choice",
+        en: "Colour choice",
+        de: "Farbwahl",
+        code: ["ColorChoice", "colorChoiceShown", "colorChoiceTaken"],
+        components: ["ColorChoice"],
+        text: {
+          en: "A colour an app lets somebody change from its own default, such as a line of a speed graph. Its swatch opens the colour picker, and Reset colour brings the default back.",
+          de: "Eine Farbe, die eine App von ihrer eigenen Vorgabe aus ändern lässt, etwa eine Linie im Geschwindigkeitsgraphen. Das Farbfeld öffnet den Farbwähler, und „Farbe zurücksetzen“ holt die Vorgabe zurück.",
+        },
+      },
+      {
         id: "steps",
         en: "Steps",
         de: "Schritte",

@@ -35,6 +35,7 @@ export * from "./hoverCard.ts";
 export * from "./hueChoice.ts";
 export * from "./accentChoice.ts";
 export * from "./toneChoice.ts";
+export * from "./colorChoice.ts";
 export * from "./glyphStyle.ts";
 export * from "./fortress.ts";
 export * from "./fortressText.ts";

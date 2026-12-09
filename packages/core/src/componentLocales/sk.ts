@@ -148,6 +148,7 @@ export const sk: ComponentWords = {
   },
   accentChoice: { system: "Farba systému" },
   toneChoice: { follow: "Ako zvýraznenie" },
+  colorChoice: { pick: "Vyber farbu", reset: "Obnoviť farbu" },
   layout: {
     label: "Rozloženie",
     cards: "S kartami",

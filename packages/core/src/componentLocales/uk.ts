@@ -153,6 +153,7 @@ export const uk: ComponentWords = {
   },
   accentChoice: { system: "Колір системи" },
   toneChoice: { follow: "Як акцент" },
+  colorChoice: { pick: "Виберіть колір", reset: "Скинути колір" },
   layout: {
     label: "Макет",
     cards: "З картками",

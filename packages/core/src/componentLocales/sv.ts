@@ -136,6 +136,7 @@ export const sv: ComponentWords = {
   },
   accentChoice: { system: "Systemfärg" },
   toneChoice: { follow: "Som accenten" },
+  colorChoice: { pick: "Välj en färg", reset: "Återställ färgen" },
   layout: {
     label: "Layout",
     cards: "Med kort",
