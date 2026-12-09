@@ -68,6 +68,9 @@
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   {#if action || menu}
     <span class="glim-list-group-end" onclick={stay}>
+      {#if action}
+        <Button tone="neutral" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />
+      {/if}
       {#if menu}
         <Button
           bind:ref={more}
@@ -83,9 +86,6 @@
         {#if menuAt}
           <ContextMenu x={menuAt.x} y={menuAt.y} end items={menu.items} label={menu.label} opener={more} onClose={() => (menuAt = null)} />
         {/if}
-      {/if}
-      {#if action}
-        <Button tone="neutral" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />
       {/if}
     </span>
   {/if}

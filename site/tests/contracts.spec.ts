@@ -4352,11 +4352,11 @@ test.describe("ListGroupHead", () => {
     expect(await order(page)).toContain("films");
   });
 
-  test("[group-end] More and then its action stand at its end", async ({ page }) => {
+  test("[group-end] its action and then More stand at its end, in the order a row puts its buttons", async ({ page }) => {
     await open(page, "/components/list-group");
     const run = await head(page, "Backups").getByRole("button", { name: "Run group" }).boundingBox();
     const more = await head(page, "Backups").getByRole("button", { name: "More" }).boundingBox();
-    expect(more!.x + more!.width).toBeLessThanOrEqual(run!.x);
+    expect(run!.x + run!.width).toBeLessThanOrEqual(more!.x);
     await head(page, "Backups").getByRole("button", { name: "Run group" }).click();
     await expect(said(page)).toHaveText("Run Backups");
   });
@@ -8030,6 +8030,17 @@ test.describe("CryptoDonateDialog", () => {
       expect(await body.evaluate((b) => b.scrollHeight - b.clientHeight), `${height}px`).toBeLessThanOrEqual(1);
       expect(await scan(card(page).locator(".glim-give-qr"))).toBe("bc1qexample7v9wq3k2m8xn4h5r6t0yz2a3s4d5f6g7");
     }
+  });
+
+  test("[crypto-window-short] in a space too short for it the crypto window keeps its title and its foot inside", async ({ page }) => {
+    await open(page, "/components/crypto-donate-dialog");
+    const backdrop = stage(page, "CryptoDonateDialogBasic").locator(".glim-modal-backdrop");
+    await backdrop.evaluate((b) => (b.parentElement!.style.height = "520px"));
+    const room = (await backdrop.boundingBox())!;
+    const chip = (await card(page).locator(".glim-modal-title").boundingBox())!;
+    const window = (await card(page).boundingBox())!;
+    expect(chip.y).toBeGreaterThanOrEqual(room.y);
+    expect(window.y + window.height).toBeLessThanOrEqual(room.y + room.height);
   });
 
   test("[crypto-coin-own] in a contrast theme the chosen coin stands apart from the others", async ({ page }) => {
