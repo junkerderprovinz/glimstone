@@ -3917,7 +3917,10 @@
     flex-direction: column;
     width: 100%;
     max-width: 28rem;
-    max-height: 85vh;
+    /* The backdrop's padding is the room the notch needs above the card, so a
+       card no taller than the backdrop's inside keeps its notch on the screen
+       even where the backdrop is shorter than the viewport. */
+    max-height: min(85vh, 100%);
     border-radius: var(--radius-card);
     /* The card's step on the dark ramps, so a sub-card, a well or a quiet
        button stands off a window as it does off a card. The shadow lifts the
