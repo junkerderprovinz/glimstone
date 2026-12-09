@@ -4,234 +4,91 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 5.1.0 - 2026-12-09
 
-GlimStone 5.1.0 draws the relay card's picture with the app's own mark and ParleyPort's flag, puts the latest backup on the automatic backups card's switch row and fits the crypto window into short browser windows.
+GlimStone 5.1.0 brings cards for backups and for the relay, gathers a hand-sorted list into groups and gives the stone a tone of its own. The accent row turns into fixed presets with a swatch of your own, the crypto window draws its coins as tiles with their marks and fits into a short browser window, and the rail catches the light the cards beside it do. Empty states turn quiet, menu entries light in the accent, and a list row puts More, Delete and its action in the same order everywhere.
 
 ## 🧩 Adopting apps
 
-- **`RelayCard` takes `mark`,** the app's logo as a URL or data URI. The picture draws it for both instances. Without it they are accent dots.
-- **What the relay sees and what it does not see are part of the card's facts.** The window behind the "What the relay sees" button is gone, and so is the button. Each fact has a glyph in front of it.
-- **An app with its own copy of `tokens.css` takes it again** for the relay picture, the backup card's switch row and password field, the crypto window, a group head's action and the height of every window.
+- **Put `glim-sidebar` on the rail.** It gives the rail its stone, the card's radius and the light engine's top edge. It replaces a background and a radius the app set by hand, such as `rounded-card bg-stone-sidebar`.
+- **The Look page gets a ground tone row under the accent.** `ToneChoice` picks the tone, and a strength of neutral, soft or strong sets how much of it shows. Store both with the other look settings, apply them with `applyTone` and `applyToneStrength`, and hand them to `cacheAppearance` as its last two arguments so the first paint after a reload is right.
+- **The accent row becomes `AccentChoice`.** It takes and gives the value `applyAccent` takes. An app drops its own swatches and its reset button, because a preset can no longer be painted over and Sunflower is the way back.
+- **A list without headings stays as it was.** Groups start once the list carries `glim-list-groups` and a `ListGroupHead` among its own items, and an item inside a group carries `glim-list-group-item` on its `<li>`. `groupRows` from `@glimstone/core` lays the rows out, and `moveRows` and `dropRows` hand back every item's group and the groups' order after a move, ready to store in one call.
+- **A `ListRow` takes `remove`** for a Delete button between More and the action.
+- **An app that backs up its settings on a schedule shows it with `AutoBackupCard`,** keeping the schedule and the password itself and handing in the calls. Leave out `onPassword` where the app locks its backups with a key of its own, and the password row reads "Locked by {app}". Leave out `at` in the schedule, and the time of day row goes away.
+- **An app that lets people save and restore their settings shows it with `BackupCard`.** The app builds and reads the file in `onExport(password)` and `onImport(file, password)`. The card asks again for the password when `onImport` rejects with `BackupPasswordError`.
+- **An app on the ParleyPort kit shows its relay with `RelayCard`.** It takes the route, the address, whether the relay is connected, whether the instance is in a group and today's use, and saves nothing itself. `mark`, the app's logo as a URL or data URI, draws the app in the picture, and `ownRelay`, the command that starts an own relay, stands under the address ready to copy while the own route is picked.
+- **`autoCheck` and `autoCheckHint` are gone from the version card's words.** An app that passed its own words drops those two. An app in a container passes `autoRefused`, and `InfoVersionCard` shows "Update automatically" refused, with that reason in its bubble.
+- **A component row takes `license` and `licenseUrl`.** The card shows the short name before the number and opens the licence text, the way the number opens its release.
+- **The buttons of an empty card go in a `glim-empty-foot` row** right after the nested `EmptyState`.
+- **`.glim-instance--out` and `.glim-instance-hint` are gone.** `Fortress` draws the state outside a fortress as an empty card, so an app that styled those classes itself drops the rules.
+- **A coin's name in the crypto window starts with its ticker.** A screen reader announces a coin as `BTC, Bitcoin`, so a test that finds a coin by `Bitcoin (BTC)` looks for `BTC, Bitcoin`. `CryptoDonateDialog` draws the QR code and the marks itself, and an app that hands `renderQr` or `renderMark` keeps its own drawing.
+- **A lit row of the app's own that fills a button with `--accent` under the pointer takes `--accent-raised` instead,** or `hover:bg-accentRaised` with Tailwind. `applyAccent()` and `applyRainbow()` work it out.
+- **A page without a build step mounts the colour picker with `GlimStone.mountColorPicker(host, options)`** from `glimstone.js` in the plugin zip.
+- **An app with its own copy of `tokens.css` and `tailwind-theme.css` takes them again.** They bring the rail, the ground tone, empty cards, list groups, the hue choice and the drag target, the backup and relay cards, the crypto window, the colour row, the menu's accent, quiet buttons and More in a window, disabled buttons, badges without a dot, the fortress grid, the picker's form and the height of every window.
+
+## ✨ Added
+
+- **`AutoBackupCard`.** It draws the switch, the days between backups, the time of day, how many to keep, the folder and the password in all 42 languages, with the latest backup as a pill before the switch. A password that is set keeps its field empty and says so, with Replace password and Remove password beside it, and a password the app turns down keeps its reason under the field.
+- **`BackupCard`** in React, Vue, Solid and Svelte, in all 42 languages. Export and Import stand side by side, an optional password is typed twice, and the card asks before an import replaces anything. The saved file is named after the app and the day, such as `bravo-2026-12-09.json`.
+- **`RelayCard`.** One picker chooses the route, and a line that starts with "You need:" says what it takes. Its facts come from `relayFacts` in the core, so every app says the same about the project relay, an own relay, an instance and no relay, including what the relay sees and what it does not see, each with a glyph in front of it. The project relay names its host, its limits and today's use, and an own relay that reports a daily limit shows today's use as well.
+- **List groups.** `ListGroupHead` is a heading among a list's own items that gathers the items below it into a card, folds them away and says in one line whether they run, failed or are all fine. The reorder carries a heading with its items, an item let go on a heading goes to the top of that group, and a folded group opens under an item that rests on it for half a second (`LIST_GROUP_REST_MS`).
+- **`HueChoice`** picks the colour of a group: none, one of the palette's eight or one mixed in the colour picker. A palette colour is stored by its name, so a group marked teal stays teal in every palette, and `glim-hue-own` keeps it with the rainbow look off.
+- **The ground tone and `ToneChoice`.** The stone follows the accent until someone picks one of eight presets or a colour of their own. Neutral leaves it grey, soft is the usual lean and strong triples it, and text keeps 4.5:1 for every tone, accent, strength and theme.
+- **`AccentChoice`** draws the accent row the way `HueChoice` draws a group's colour: the device's colour behind the wand, the eight presets as fixed examples and a swatch of your own that opens the colour picker.
+- **`ColorChoice`.** One swatch opens the colour picker, and Reset colour stands beside it while another colour is in force. Taking the default stores nothing, so a later default reaches everybody who never changed it.
+- **`mountColorPicker`** in the core: the whole picker with preview, eyedropper, names and swatches, floating beside a control or set into a page, returning `setValue`, `getValue`, `focus` and `destroy`.
+- **A `ListRow` status can say it runs or rests.** `tone: "active"` pulses an accent dot, `tone: "idle"` shows a quiet one, and the status's `tip` puts the reason in an (i) beside its words. The action's `tip` explains what it does, or why it is greyed.
+- **`reorderList` takes `hold`, `takes`, `onDrop` and `onRest`.** With `hold: true` a mouse arms the drag by holding still, as a finger does, so a slightly shaky click stays a click.
+- **The crypto window's marks.** Bitcoin, Ether, Tether, BNB, Solana, Sui, Cardano, Dogecoin, Polkadot and Litecoin come from Simple Icons, USD Coin and XRP from cryptocurrency-icons, all under CC0. They load from `@glimstone/core/cryptoMarks`, outside the core's main bundle.
+- **`IconNote`,** a sheet with a folded corner and two lines, and **`IconNvme`,** an M.2 drive with its key notch and screw notch, in the filled and the line set and in Flutter as `GlimGlyphs.nvme`.
 
 ## 🎨 Design
 
+- **The rail catches the light.** `.glim-sidebar` draws the light engine's edge without the raised step's shadow, rings it under the contrast step and edges it in a Windows contrast theme.
+- **An empty state is quiet.** Its glyph stands bare, with no tile behind it, and the glyph and the title take the muted text colour, so a page of empty cards no longer reads as a page of messages. The muted colour keeps 4.5:1 on a card and on the ground in every theme.
+- **Every empty card is as tall as the next.** A nested empty state is 3.625rem tall on a phone. From 40rem on it is 7.5rem tall, with its glyph and title in the middle and the card's buttons in its bottom-right corner.
+- **Outside a fortress, the fortress is an empty card:** "Not in a fortress yet" with the join glyph, what joining brings in the (i) beside its name, and Enter phrase at its foot. A lone fortress card takes the whole row.
+- **A quiet button stands off a window.** In a window, a toast, a popover, a hover card and a floating panel it rests on surface3 on the dark ramps, 1.36:1 off the window on dark and 1.20:1 on OLED. A list row's More button there wears the action's fill, and on a card it stays a bare glyph.
+- **A quiet button under the pointer stands off the step it rested on.** Where an accent stands closer than 1.08:1 to `--hover-raised`, the fill takes it one step further the way the ramp goes, just far enough to reach 1.08:1. The hue and the ink stay, and a rainbow position gets the same through `--rb-raised-N`.
+- **A window stands on the card's step in the dark themes,** so the sub-cards, wells, quiet buttons and pills inside it stand off it as they do on a card.
+- **A list row puts More first, then Delete, then its action,** so the action stands at the end of every row and every group head in the same place. A group head's More and its action are neutral buttons, More with its three dots alone and its label as name and tooltip.
+- **Items in a group lie one step lower,** on `--stone-surface2`, with no notch badge of their own. Loose items stand first, each as a card of its own.
+- **A narrow `ListRow` keeps its badges and status.** Below 30rem they move to a line under the name.
+- **Status badges and pills have no dot.** Ok, warn, fail and running show by their wash and ink alone.
+- **A menu entry under the pointer lights in the accent,** and so does the highlighted option of a Select or Combobox. A ticked box on a lit entry turns over to stay visible, and a second press on the control that opened a menu closes it.
+- **A coin in the crypto window is a square tile with its mark.** The mark stands above the ticker in the brand's colour, and a chosen coin keeps its colour with the accent's lift around it. Coins and networks wear the neutral button's fill at rest, so they read as buttons.
+- **The crypto window fits without scrolling.** It draws the chosen network's address as a QR code, dark on white in every theme and 15rem wide. On a short window the code gets smaller first, down to 8rem, which a phone camera still reads.
 - **The relay picture is the one the apps on the ParleyPort kit share.** Sealed letters travel through ParleyPort, through an instance that is the relay itself, or stop at a cross when there is no relay. They move only as far as the motion level allows, paced by `motion-scene-dur` and `motion-scene-hop`, and Flutter's motion levels carry the pace as `sceneDur`.
-- **`AutoBackupCard` shows the latest backup as a pill before the switch,** so it no longer needs a row of its own.
 - **The backup password field stops at 16rem,** wide enough for a password, with Save or Replace and Remove beside it.
-- **The crypto window fits without scrolling.** On a short window the code gets smaller first, down to 8rem, which a phone camera still reads.
-- **A group head's action has the same neutral fill as More.**
-- **A list row puts More first, then Delete, then its action,** so the action stands at the end of every row and every group head in the same place.
+- **One switch for updates.** `InfoVersionCard` shows only "Update automatically". An app that cannot replace itself shows the same switch refused, with its reason.
+- **The Components card ends with ParleyPort and then GlimStone,** the two every app of the family shares, after the installer. Every (i) in it ends as a sentence, with the full stop of its language.
+- **`SignInTile` keeps the buttons of two-factor, passkeys and sessions greyed, with the reason, while there is no password,** so each card shows what it will offer once there is one.
+- **The colour picker behind `HueChoice` and `AccentChoice` speaks the row's language** in all 42 languages and shows no colour names. Glyphs on hue buttons rest grey and take the accent on hover and focus.
+- **On OLED only a near-black brand tile such as GitHub's gets the light ring.** PayPal, coffee, crypto and the other coloured marks stand off the black by their own colour.
+- **The picker's form keeps the window's 48rem,** so long field names in French and Russian stay on one line and the window keeps its width between the tiles and the form.
 
 ## 🐛 Fixed
 
-- **A window stays inside the space it opens in.** Where that space is shorter than the window, as on a short browser window or in a page that holds the window in a box of its own, the window shrinks and its body scrolls, so the title above its top edge and the buttons at its foot stay visible.
+- **A window stays inside the space it opens in.** Where that space is shorter than the window, as on a short browser window or in a page that holds the window in a box of its own, the window shrinks and its body scrolls, so the title above its top edge and the buttons at its foot stay visible. A dialog on a page that has just come in sits in the middle of the window, because the page entrance drops its transform once it ends.
 - **Ether's tile in the crypto window lights in Ether's blue, `#627eea`.** Its grey `#3c3c3d` was the colour of a resting tile on the dark theme, so the coin under the pointer looked unlit. An app that passes its own tile colour keeps it.
+- **A fold's text starts where its label does.** `Collapsible` and `Accordion` pulled the label out to the content edge but left the text under it indented by the row's padding.
+- **A disabled button keeps its wash under the pointer,** where a disabled accent button took the accent's hover and turned mustard. In a Windows contrast theme it stays grey instead of looking like an active one.
+- **The busy ring shows in a Windows contrast theme.** Its arcs are gradients, which a contrast theme drops, so it draws in the system's text colour there, also inside a button.
+- **A control can take its own row away.** A `FieldRow` whose button hides the row threw a TypeError from the row's click handler once the row was gone, in Vue on every such click and in React and Svelte in some setups. The row's click reads the row from the event, which outlives the ref.
+- **A settings tile's words start at its glyph.** `SettingsNav` draws a page without an `href` as a button, which centred its words away from the glyph.
+- **The look the site copies carries a picked accent's hover steps,** `--accent-hover-light` and `--accent-hover-dark`, so a root pasted from Make it yours hovers a light accent as `applyAccent()` would.
+- **`bg-hoverRaised` takes a rainbow position's hue,** where a control of the app's own that hovered to it kept the single accent's tint in a hued row.
+- **A selector's fill moves with the page when it turns right to left,** so it stays under the chosen tab.
+- **A grouped list stays inside its frame** when a line does not wrap, so a long name with an ellipsis no longer pushes the whole list off the screen.
+
+## 📚 Docs
+
+- **What is named left or right stays physical in a right-to-left language.** The design language says that two sides the words call left and right keep their places under `dir="rtl"`, and that an arrow between them keeps pointing at the side it means.
 
 ## 🔧 Under the hood
 
 - Updated web dev dependencies: rolldown 1.4.0, Vite and minimatch.
+- The check for deprecated names reads a style block in linear time, where a long run of dashes made it backtrack.
 - The Select highlight test keeps the pointer moving until the highlight holds, so it no longer fails now and then in Firefox.
-
-## 5.0.9 - 2026-12-09
-
-GlimStone 5.0.9 adds a card for exporting and importing settings, a colour row with a default of its own, the colour picker for pages without a framework and an NVMe drive glyph. A component row names its licence, and menu entries light in the accent.
-
-## 🧩 Adopting apps
-
-- **An app that lets people save and restore their settings shows it with `BackupCard`.** The app builds and reads the file in `onExport(password)` and `onImport(file, password)`. The card draws Export and Import side by side, asks for an optional password typed twice, asks before an import replaces anything, and asks again for the password when `onImport` rejects with `BackupPasswordError`.
-- **`AutoBackupCard` also works for an app that locks its backups with a key of its own.** Leave out `onPassword` and the password row reads "Locked by {app}". Leave out `at` in the schedule and the time of day row goes away.
-- **`RelayCard` takes `ownRelay`,** the command that starts an own relay, such as a `docker run` line. While the own route is picked it stands under the address, ready to copy.
-- **A component row takes `license` and `licenseUrl`.** The card shows the short name before the number and opens the licence text, the way the number opens its release.
-- **A ListRow takes `remove`** for a Delete button beside More.
-- **A page without a build step mounts the colour picker with `GlimStone.mountColorPicker(host, options)`** from `glimstone.js` in the plugin zip.
-- **An app with its own copy of `tokens.css` takes it again** for the backup card, the colour row, the menu's accent and the coin and hue glyph colours.
-
-## ✨ Added
-
-- **`BackupCard`** in React, Vue, Solid and Svelte, in all 42 languages. The saved file is named after the app and the day, such as `bravo-2026-12-09.json`.
-- **`ColorChoice`.** One swatch opens the colour picker, and Reset colour stands beside it while another colour is in force. Taking the default stores nothing, so a later default reaches everybody who never changed it.
-- **`mountColorPicker`** in the core: the whole picker with preview, eyedropper, names and swatches, floating beside a control or set into a page, returning `setValue`, `getValue`, `focus` and `destroy`.
-- **`IconNvme`,** an M.2 drive with its key notch and screw notch, in the filled and the line set and in Flutter as `GlimGlyphs.nvme`.
-
-## 🎨 Design
-
-- **A menu entry under the pointer lights in the accent,** and so does the highlighted option of a Select or Combobox. A ticked box on a lit entry turns over to stay visible.
-- **A chosen coin in the crypto window keeps its own colour,** with the accent's lift around it.
-- **Glyphs on hue buttons rest grey** and take the accent on hover and focus.
-- **Every (i) in the Components card ends as a sentence,** with the full stop of its language.
-- **A second press on the control that opened a menu closes it.** The design language says so, and tests hold a row's More, a group's More, a menu button, a Select and a Combobox to it.
-
-## 🐛 Fixed
-
-- **An own relay that reports a daily limit shows today's use on `RelayCard`,** as the project relay does, so somebody can see why paired files wait. Only the project relay names fixed limits.
-
-## 5.0.8 - 2026-12-08
-
-GlimStone 5.0.8 adds a card for automatic backups and one for the relay, draws a group heading's More as a button, and fixes a dialog that a page entrance could cut off at the top of the window.
-
-## 🧩 Adopting apps
-
-- **An app that backs up its settings on a schedule shows it with `AutoBackupCard`.** The app keeps the schedule and the password and hands in the calls. The card draws the switch, the days between backups, the time of day, how many to keep, the folder, the password and how long ago the last backup ran, in all 42 languages.
-- **An app on the ParleyPort kit shows its relay with `RelayCard`.** It takes the route, the address, whether the relay is connected, whether the instance is in a group and today's use, and saves nothing itself. Its sentences come from `relayFacts` in the core, so every app says the same about the project relay, an own relay, an instance and no relay.
-- **An app with its own copy of `tokens.css` takes it again** for the two cards, the page entrance and the picker's form.
-
-## ✨ Added
-
-- **`AutoBackupCard`.** Turned off, only the latest backup stays on the card. A password that is set keeps its field empty and says so, and Replace password and Remove password stand on the same line. A password the app turns down keeps its reason under the field and stays there for fixing.
-- **`RelayCard`.** One picker chooses the route, and a line that starts with "You need:" says what it takes. The project relay names its host and lists its limits and today's use. An own relay or an instance is never called limited. A picture shows two networks and how a message gets across, and a screen reader hears it described.
-
-## 🎨 Design
-
-- **A group heading's More is a neutral button** with its three dots alone, its label as name and tooltip, so it reads as something to press beside the group's action.
-- **The picker's form keeps the window's 48rem.** At 40rem long field names in French and Russian broke onto a second line. The window also no longer changes width between the tiles and the form.
-
-## 🐛 Fixed
-
-- **A dialog on a page that has just come in sits in the middle of the window.** The page entrance held a transform after it ended, so a fixed backdrop inside the page lined up with the page and could be cut off at the top.
-- **A selector's fill moves with the page when it turns right to left,** so it stays under the chosen tab.
-
-## 5.0.7 - 2026-12-08
-
-GlimStone 5.0.7 gives the stone a tone of its own, turns the accent row into fixed presets with a swatch of your own, lets a list row say why it runs or rests, and takes the dot off status badges.
-
-## 🧩 Adopting apps
-
-- **The Look page gets a ground tone row under the accent.** `ToneChoice` picks the tone, and a strength of neutral, soft or strong sets how much of it shows. Store both with the other look settings, apply them with `applyTone` and `applyToneStrength`, and hand them to `cacheAppearance` as its last two arguments so the first paint after a reload is right. An app that sets neither keeps the soft lean the stone always had.
-- **The accent row becomes `AccentChoice`.** It takes and gives the value `applyAccent` takes. An app drops its own swatches and its reset button, because a preset can no longer be painted over and Sunflower is the way back.
-- **An app with its own copy of `tokens.css` takes it again** for the ground tone, the window step on the dark ramps, badges without a dot, the list group's width, the donation QR code and the fortress grid.
-
-## ✨ Added
-
-- **The ground tone and `ToneChoice`.** The stone follows the accent until someone picks one of eight presets or a colour of their own. Neutral leaves it grey, soft is the usual lean and strong triples it. Text keeps 4.5:1 for every tone, accent, strength and theme, which takes `--status-neutral-text` one step darker on light.
-- **`AccentChoice`** draws the accent row the way `HueChoice` draws a group's colour: the device's colour behind the wand, the eight presets as fixed examples, and a swatch of your own that opens the colour picker.
-- **A `ListRow` status can say it runs or rests.** `tone: "active"` pulses an accent dot, `tone: "idle"` shows a quiet one, and the status's `tip` puts the reason in an (i) beside its words. The action's `tip` explains what it does, or why it is greyed.
-- **`IconNote`**, a sheet with a folded corner and two lines.
-
-## 🎨 Design
-
-- **Status badges and pills have no dot.** Ok, warn, fail and running show by their wash and ink alone. The green dot before a time in a quiet row is not a badge and keeps its dot.
-- **A window stands on the card's step in the dark themes,** so the sub-cards, wells, quiet buttons and pills inside it stand off it as they do on a card. The modal shadow still lifts the window off the page.
-- **On OLED only a near-black brand tile such as GitHub's gets the light ring.** PayPal, coffee, crypto and the other coloured marks stand off the black by their own colour.
-- **A narrow `ListRow` keeps its badges and status.** Below 30rem they move to a line under the name.
-- **`SignInTile` keeps the buttons of two-factor, passkeys and sessions greyed, with the reason, while there is no password,** so each card shows what it will offer once there is one.
-- **The colour picker behind `HueChoice` and `AccentChoice` speaks the row's language** in all 42 languages and shows no colour names.
-- **The donation QR code is 15rem wide,** large enough to scan with a phone held to the screen.
-- **The Components card ends with ParleyPort and then GlimStone,** the two every app of the family shares, after the installer. `componentRows` places ParleyPort by its name, so an app passes its rows as before.
-- **A lone fortress card takes the whole row** instead of leaving an empty column beside it.
-
-## 🐛 Fixed
-
-- **A grouped list stays inside its frame** when a line does not wrap, so a long name with an ellipsis no longer pushes the whole list off the screen.
-
-## 5.0.6 - 2026-12-06
-
-GlimStone 5.0.6 gathers a hand-sorted list into groups, lets a group wear a colour of its own, keeps one switch for updates and gives every empty card the same height.
-
-## 🧩 Adopting apps
-
-- **A list without headings stays as it was.** Groups start once the list carries `glim-list-groups` and a `ListGroupHead` among its own items. `groupRows` from `@glimstone/core` lays the rows out, and `moveRows` and `dropRows` hand back every item's group and the groups' order after a move, ready to store in one call. An item inside a group carries `glim-list-group-item` on its `<li>`.
-- **`autoCheck` and `autoCheckHint` are gone from the version card's words.** An app that passed its own words drops those two. A build that only looks for updates shows no switch, and "Check for updates" does that by hand.
-- **An app in a container passes `autoRefused`.** `InfoVersionCard` then shows "Update automatically" refused, with that reason in its bubble.
-- **The buttons of an empty card go in a `glim-empty-foot` row** right after the nested `EmptyState`.
-- **`.glim-instance--out` and `.glim-instance-hint` are gone.** `Fortress` draws the state outside a fortress as an empty card, so an app that styled those classes itself drops the rules.
-- **An app with its own copy of `tokens.css` takes it again** for the rules of list groups, the hue choice, the drag target and empty cards.
-
-## ✨ Added
-
-- **List groups.** `ListGroupHead` is a heading among a list's own items. It gathers the items below it into a card, folds them away, says in one line whether they run, failed or are all fine, and keeps one action such as Run and a More menu on its line. The reorder carries a heading with its items, an item let go on a heading goes to the top of that group, and a folded group opens under an item that rests on it for half a second (`LIST_GROUP_REST_MS`). Loose items stand first, each as a card of its own. Items in a group have no notch badge of their own and lie one step lower, on `--stone-surface2`.
-- **`HueChoice`** picks the colour of a group: none, one of the palette's eight or one mixed in the colour picker. A palette colour is stored by its name, so a group marked teal stays teal in every palette, and `glim-hue-own` keeps it with the rainbow look off.
-- **`reorderList` takes `hold`, `takes`, `onDrop` and `onRest`.** With `hold: true` a mouse arms the drag by holding still, as a finger does, so a slightly shaky click stays a click.
-
-## 🎨 Design
-
-- **One switch for updates.** `InfoVersionCard` shows only "Update automatically". An app that cannot replace itself shows the same switch refused, with its reason, so nobody looks for it elsewhere.
-- **Every empty card is as tall as the next.** A nested empty state is 3.625rem tall on a phone. From 40rem on it is 7.5rem tall, its glyph and title stand in the middle of the card, and the card's buttons stand in its bottom-right corner. Narrower, title and buttons stack, so a long title never runs into a button.
-- **Outside a fortress, the fortress is an empty card.** "Not in a fortress yet" with the join glyph, what joining brings in the (i) beside its name, and Enter phrase at its foot. The same holds for the vanilla fortress card.
-
-## 5.0.5 - 2026-12-05
-
-GlimStone 5.0.5 draws the crypto window's coins as square tiles with their marks and brings back its QR code.
-
-## 🧩 Adopting apps
-
-- **Nothing to change in the app.** `CryptoDonateDialog` draws the address's QR code and the coins' marks itself. An app that hands `renderQr` or `renderMark` keeps its own drawing. An app that keeps its own copy of `tokens.css` takes the rules for `.glim-give-coin`, `.glim-give-network` and `.glim-give-qr` from it again.
-- **A coin's name starts with its ticker.** A screen reader announces a coin as `BTC, Bitcoin`, the word on its tile first. A test that finds a coin by `Bitcoin (BTC)` looks for `BTC, Bitcoin`.
-
-## 🎨 Design
-
-- **The coins and networks read as buttons.** On a card of the same lightness they stood as bare text. At rest they wear the neutral button's fill and edge, once chosen the accent with its sheen and halo, and under the pointer they step up to `--hover-raised`.
-- **A coin is a square tile with its mark.** The mark stands at half the tile's height above the ticker, in the brand's colour, and takes the accent's ink once the coin is chosen. The marks of Bitcoin, Ether, Tether, BNB, Solana, Sui, Cardano, Dogecoin, Polkadot and Litecoin come from Simple Icons, those of USD Coin and XRP from cryptocurrency-icons, all under CC0. They load from `@glimstone/core/cryptoMarks`, outside the core's main bundle.
-
-## 🐛 Fixed
-
-- **The crypto window shows a QR code again.** It drew one only when the app handed `renderQr`, so a window without it showed the address alone. It draws the chosen network's address as a QR code, dark on white in every theme so a camera reads it.
-
-## 5.0.4 - 2026-12-01
-
-GlimStone 5.0.4 lifts a quiet button's accent fill off the step it rests on and fixes disabled buttons, the busy ring in a Windows contrast theme and five smaller faults.
-
-## 🧩 Adopting apps
-
-- **Nothing to change.** `applyAccent()` and `applyRainbow()` work out the new fill, so a list row's action and its More button in a window take it as soon as the app moves up. An app that keeps its own copy of `tokens.css` and `tailwind-theme.css` takes `--accent-raised`, the list row rule that fills with it, its line in `[data-rainbow] .glim-hue` and the two Tailwind lines inside a rainbow position from them again, along with the button rules for the disabled state and the busy ring's line for a Windows contrast theme. A lit row of the app's own that fills a button with `--accent` under the pointer takes `--accent-raised` instead, or `hover:bg-accentRaised` with Tailwind.
-
-## 🎨 Design
-
-- **A quiet button under the pointer stands off the step it rested on.** A list row's action on the lit row, and its More button in a window, rest on `--hover-raised` and fill with the accent under the pointer. On the light ramp Sunflower stood only 1.05:1 off that step, six colours of the picker's sweep stood between 1.01:1 and 1.08:1, and on the dark ramp one deep purple stood at 1.076:1, all under the house minimum of 1.08:1. Where an accent stands that close, the fill takes it one step further the way the ramp goes, deeper on light and lighter on dark, just far enough to reach 1.08:1. The hue and the ink stay, and the ink reads at 8.3 to 11:1 on the fills that moved. Sunflower moves by 0.009 in OKLab lightness, no other preset moves, and the accent looks as it did everywhere else. A rainbow position gets the same through `--rb-raised-N`, which `applyRainbow()` and disco write beside `--rb-ink-N`.
-
-## 🐛 Fixed
-
-- **A disabled button keeps its wash under the pointer.** The tone hovers stood after the disabled rule with the same weight, so a disabled accent button under the pointer took the accent's hover and turned mustard, with its words at 38%.
-- **A disabled accent button stays grey in a Windows contrast theme.** The highlight that marks a chosen control and the accent button outranked the disabled rule, so a disabled accent button looked like an active one.
-- **The busy ring shows in a Windows contrast theme.** Its arcs are gradients, which a contrast theme drops, so the ring vanished there, also inside a button. It draws in the system's text colour instead.
-- **A control can take its own row away.** A `FieldRow` whose button hides the row, such as a reset offered only while there is something to reset, threw a TypeError from the row's click handler once the row was gone. Vue logged it on every such click, React when the button's handler used `flushSync`, and Svelte when the control added a click listener of its own. The row's click reads the row from the event, which outlives the ref.
-- **A settings tile's words start at its glyph.** `SettingsNav` draws a page without an `href` as a button, and a button centres its text, so the words of every tile stood in the middle of the tile, away from its glyph. They start beside the glyph, as on a tile that is a link.
-- **The look the site copies carries a picked accent's hover steps.** The snippet from Make it yours repeated the inks `applyAccent()` works out for a picked colour but left out `--accent-hover-light` and `--accent-hover-dark`, so a root pasted from it hovered a light accent such as Green or Teal by a hair on the dark ramp until the app ran `applyAccent()` itself.
-- **`bg-hoverRaised` takes a rainbow position's hue.** The Tailwind theme declared `hover` again inside a rainbow position but not `hoverRaised`, so a control of the app's own that hovered to it kept the single accent's tint in a hued row.
-- **The check for deprecated names reads a style block in linear time.** A long run of dashes in a block made it backtrack, so the time grew with the square of the block's length.
-
-## 5.0.3 - 2026-12-01
-
-GlimStone 5.0.3 gives a list row's More button the action's fill in a window.
-
-## 🧩 Adopting apps
-
-- **Nothing to change.** A list row's More button takes its fill in a window as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes the rules for `.glim-list-row-more` in a window from it again, with its lines under the contrast step and in a Windows contrast theme.
-
-## 🎨 Design
-
-- **A list row's More button stands off a window.** In a window, a toast, a popover, a hover card and a floating panel it stood as a bare glyph, 1.00:1 off the window in every theme, while the action beside it stood on a fill. There it wears the action's fill and stands 1.36:1 off the window on dark, 1.20:1 on OLED and 1.14:1 on light. It steps up to `--hover-raised` with the action on the lit row and fills with the accent under the pointer, as the action does, and under the contrast step and in a Windows contrast theme it draws the action's edge. On a card it stays a bare glyph.
-
-## 5.0.2 - 2026-12-01
-
-GlimStone 5.0.2 makes an empty state quiet and lifts a quiet button off a window on the dark ramps.
-
-## 🧩 Adopting apps
-
-- **Nothing to change.** Empty states turn quiet, a fold's text lines up with its label and a quiet button stands off a window as soon as the app moves up. An app that keeps its own copy of `tokens.css` takes `.glim-empty-glyph`, `.glim-empty-title`, `.glim-disclosure-body` and the two rules for a quiet button in a window from it again.
-
-## 🎨 Design
-
-- **An empty state is quiet.** Its glyph stands bare, with no tile behind it, and the glyph and the title take the muted text colour, so a page of empty cards no longer reads as a page of messages. The muted colour keeps 4.5:1 on a card and on the ground in every theme, and an empty state inside a card stays 80px tall.
-- **A quiet button stands off a window.** On the dark ramps a window's ground sat within a hair of surface2, and on OLED exactly on it, so a quiet button there, such as a list row's action or a toast's Undo, read as plain words. In a window, a toast, a popover, a hover card and a floating panel it rests on surface3 and hovers to `--hover-raised` on the dark ramps, and stands 1.36:1 off the window on dark and 1.20:1 on OLED, up from 1.04:1 and 1.00:1. The light ramp keeps surface2, which already stood 1.14:1 off the white window, as far as it stands off a card.
-
-## 🐛 Fixed
-
-- **A fold's text starts where its label does.** `Collapsible` and `Accordion` pulled the label out to the content edge but left the text under it indented by the row's padding, so a group inside a fold stood 8px in from the groups outside it at the default density.
-
-## 📚 Docs
-
-- **What is named left or right stays physical in a right-to-left language.** Beside the rule that mirrors arrows, the design language now says that two sides the words call left and right keep their places under `dir="rtl"`, and that an arrow between them keeps pointing at the side it means.
-
-## 5.0.1 - 2026-12-01
-
-GlimStone 5.0.1 brings the rail into the light engine.
-
-## 🧩 Adopting apps
-
-- **Put `glim-sidebar` on the rail.** It gives the rail its stone, the card's radius and the light engine's top edge, so the rail catches the light the cards beside it do. It replaces a background and a radius the app set by hand, such as `rounded-card bg-stone-sidebar`.
-
-## 🐛 Fixed
-
-- **The rail catches the light.** It stood outside the light engine, plain at every level while the cards beside it took the edge and the glow. `.glim-sidebar` draws the edge without the raised step's shadow, rings it under the contrast step and edges it in a Windows contrast theme.
 
 ## 5.0.0 - 2026-11-28
 
