@@ -8031,7 +8031,7 @@
    `a, button { color: inherit }`, stands outside any layer and so outranks every
    rule in one. These take their colour back from the layer, where the ink on a
    filled one is the computed contrast (rule 45). */
-:is(a, button):is(.glim-btn, .glim-icon-btn, .glim-badge, .glim-sel-seg, .glim-sel-tile, .glim-nav-row, .glim-settings-back, .glim-give-network, .glim-give-coin) {
+:is(a, button):is(.glim-btn, .glim-icon-btn, .glim-badge, .glim-sel-seg, .glim-sel-tile, .glim-nav-row, .glim-settings-back, .glim-give-network, .glim-give-coin, .glim-menu-item) {
   color: revert-layer;
 }
 @layer components {
