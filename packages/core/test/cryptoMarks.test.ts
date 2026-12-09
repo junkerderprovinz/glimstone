@@ -52,6 +52,14 @@ test('the ink on a lit tile is white wherever white reaches 2:1, near-black belo
   }
 });
 
+test('a grey tile stands off the dark resting tile, so the coin under the pointer visibly lights', () => {
+  for (const [id, mark] of marks) {
+    const rgb = [1, 3, 5].map((i) => parseInt(mark.tile!.slice(i, i + 2), 16));
+    if (Math.max(...rgb) - Math.min(...rgb) >= 16) continue;
+    assert.ok(contrastRatio(mark.tile!, '#393939') >= 1.2, `${id}: ${mark.tile}`);
+  }
+});
+
 test('a colour that changes with the theme reaches 3:1 on the dark tile', () => {
   for (const [id, mark] of marks) {
     for (const [, , dark] of mark.svg.matchAll(/light-dark\((#[0-9a-fA-F]{6}), (#[0-9a-fA-F]{6})\)/g)) {

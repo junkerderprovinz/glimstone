@@ -13,6 +13,9 @@ coin wears the mark whose id matches its `CryptoCoin.id`, so
 nothing, and none of these icons names a licence of its own: `ada` (cardano),
 `bnb` (binance), `btc` (bitcoin), `doge` (dogecoin), `dot` (polkadot), `eth`
 (ethereum), `ltc` (litecoin), `sol` (solana), `sui` (sui) and `usdt` (tether).
+Ether's tile lights in `#627eea`, the colour of the Ether coin in
+cryptocurrency-icons, since Ethereum's own `#3c3c3d` is the grey of a resting
+tile on the dark theme.
 
 **cryptocurrency-icons** (<https://github.com/spothq/cryptocurrency-icons>),
 version 0.18.1, under **CC0 1.0** as well: `usdc.svg` is

@@ -55,7 +55,10 @@ HEAD = """// The coins' marks, as markup for BrandMark, each with the colour its
 import type { TileMark } from "./picker.ts";
 """
 
-MARKS = MarkSet(ROOT / "packages" / "core" / "crypto-marks")
+# Ethereum's own #3c3c3d is the grey of a resting tile on the dark theme, so a
+# lit Ether tile would look unlit. It takes the blue of the Ether coin in
+# cryptocurrency-icons, the colour wallets and exchanges show it in.
+MARKS = MarkSet(ROOT / "packages" / "core" / "crypto-marks", tile_colour={"ethereum": ("#627eea", None)})
 
 if SRC is None or not SRC.is_dir():
     raise SystemExit("pass the icons folder of simple-icons@16: python scripts/gen_crypto_marks.py <path>")

@@ -47,7 +47,7 @@ const dot: TileMark = {
 /** Ether. Simple Icons: ethereum (CC0), in its own #3C3C3D, lifted on the ground it cannot be read on. */
 const eth: TileMark = {
   svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.58 0 14.84 24" fill="var(--mark-ink, light-dark(#3C3C3D, #ffffff))"><path d="M11.944 17.97L4.58 13.62 11.943 24l7.37-10.38-7.372 4.35h.003zM12.056 0L4.69 12.223l7.365 4.354 7.365-4.35L12.056 0z"/></svg>',
-  tile: '#3c3c3d',
+  tile: '#627eea',
   ink: '#ffffff',
 };
 
