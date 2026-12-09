@@ -37,8 +37,8 @@ test("every viewBox is the square around the glyph's ink", () => {
   }
 });
 
-test('a server and a laptop stand beside the phone and the browser', () => {
-  for (const name of ['IconServer', 'IconLaptop']) {
+test('a server, a laptop and a desktop stand beside the phone and the browser', () => {
+  for (const name of ['IconServer', 'IconLaptop', 'IconDesktop']) {
     const g = glyphs.find((x) => x.name === name);
     assert.ok(g, name);
     assert.match(g.svg, /fill="currentColor"/);

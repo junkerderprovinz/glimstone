@@ -64,6 +64,9 @@ const DRAWN = {
   Nvme:
     '<path d="M4 7h16a2 2 0 0 1 2 2v1.6a1.4 1.4 0 0 0 0 2.8v1.6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1.5h1.5v-3H2V9a2 2 0 0 1 2-2z" />' +
     '<rect width="4" height="4" x="6.5" y="10" rx=".5" /><rect width="4" height="4" x="13.5" y="10" rx=".5" />',
+  // A screen beside its tower, the tower with a drive slot and a power light.
+  Desktop:
+    '<rect width="12" height="9" x="2" y="6" rx="2" /><path d="M8 15v4" /><path d="M5 19h6" /><rect width="5" height="14" x="17" y="5" rx="1.5" /><path d="M19 9h1" /><path d="M19.5 16h.01" />',
 };
 
 const names = new Set(glyphs.map((g) => g.name));

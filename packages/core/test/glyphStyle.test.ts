@@ -24,7 +24,7 @@ beforeEach(() => {
   root = fakeDocument();
 });
 
-test('the line set matches what its generator writes from Lucide', () => {
+test('the line set matches what its generator writes', () => {
   const run = spawnSync(process.execPath, [fileURLToPath(new URL('../../../scripts/gen-line-glyphs.mjs', import.meta.url)), '--check'], { encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
 });
