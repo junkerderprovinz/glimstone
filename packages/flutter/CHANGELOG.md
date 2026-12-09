@@ -1,3 +1,7 @@
+## 5.0.9
+
+- `GlimGlyphs.nvme` joins the glyphs, an M.2 drive beside the hard disk. The backup card, the colour row, the plain colour picker, the licence on component rows and the menu changes are in the web packages.
+
 ## 5.0.8
 
 - No changes for Flutter. The backup and relay cards, the group heading's More button and the page entrance fix are in the web packages.
