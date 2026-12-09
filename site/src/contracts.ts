@@ -657,6 +657,10 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "picker-escape", keys: ["Escape"], when: "The picker is open", then: "It closes without applying and focus goes back to its control." },
       { id: "picker-outside", when: "A click lands beside the picker", then: "It closes without applying." },
       { id: "picker-window", keys: ["Escape", "Tab"], when: "The picker floats over a window", then: "Escape closes the picker alone, and Tab stays inside the picker." },
+      { id: "picker-vanilla-markup", when: "A page without a framework opens it with mountColorPicker", then: "It is the same picker, element for element and class for class: the square, the hue bar, the ready colours, the preview with its name, the hex field, the eyedropper where the browser has one and Apply." },
+      { id: "picker-vanilla-preview", keys: ["ArrowRight"], when: "Without a framework, the colour moves by key, a ready colour or the hex field", then: "The preview, the name and the hex field follow, and onInput hears each step." },
+      { id: "picker-vanilla-apply", keys: ["Enter"], when: "Without a framework, Apply or Enter is pressed", then: "onApply hears the colour and its name, the picker closes and the focus goes back to its control." },
+      { id: "picker-vanilla-cancel", keys: ["Escape"], when: "Without a framework, Escape or a click beside it closes the picker", then: "onCancel is called, nothing is applied and the focus goes back to its control." },
     ],
   },
   HueChoice: {

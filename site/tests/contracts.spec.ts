@@ -5435,6 +5435,99 @@ test.describe("ColorPicker", () => {
   });
 });
 
+test.describe("ColorPicker without a framework", () => {
+  noFramework();
+  const plain = (page: Page) => stage(page, "ColorPickerVanilla");
+  const swatch = (page: Page) => page.getByRole("button", { name: "Label colour, no framework", exact: true });
+  const panel = (page: Page) => page.locator(".glim-picker-panel--float");
+  const hex = (page: Page) => panel(page).getByRole("textbox", { name: "Hex" });
+  const said = (page: Page) => plain(page).locator("[data-event]");
+  const applied = (page: Page) => plain(page).locator("[data-applied]");
+
+  async function openPlain(page: Page) {
+    await open(page, "/components/color-picker");
+    await centre(swatch(page));
+    await swatch(page).click();
+    await expect(panel(page)).toBeVisible();
+  }
+
+  // Every element of the open panel by tag, classes, role and name, the
+  // drawings inside the glyphs left out.
+  const shape = (page: Page) =>
+    panel(page).evaluate((root) =>
+      [root, ...root.querySelectorAll("*:not(svg *)")].map((e) =>
+        [e.tagName, [...e.classList].sort().join("."), e.getAttribute("role") ?? "", e.getAttribute("aria-label") ?? ""].join(" "),
+      ),
+    );
+
+  test("[picker-vanilla-markup] the same picker as the components draw", async ({ page }) => {
+    await open(page, "/components/color-picker");
+    const framework = page.getByRole("button", { name: "Label colour", exact: true });
+    await centre(framework);
+    await framework.click();
+    await expect(panel(page)).toBeVisible();
+    const drawn = await shape(page);
+    await page.keyboard.press("Escape");
+    await expect(panel(page)).toHaveCount(0);
+    await centre(swatch(page));
+    await swatch(page).click();
+    await expect(panel(page)).toBeVisible();
+    expect(await shape(page)).toEqual(drawn);
+    await expect(panel(page).getByRole("slider", { name: "Saturation and brightness" })).toBeFocused();
+  });
+
+  test("[picker-vanilla-preview] the preview, the name and onInput follow every step", async ({ page }) => {
+    await openPlain(page);
+    await expect(panel(page).locator(".glim-picker-name")).toHaveText("Petrol");
+    await page.keyboard.press("ArrowRight");
+    const moved = await hex(page).inputValue();
+    expect(moved).not.toBe("#1b6b73");
+    await expect(said(page)).toHaveText(`Preview ${moved}`);
+    await hex(page).fill("#e53935");
+    await expect(panel(page).locator(".glim-picker-name")).toHaveText("Rot");
+    expect(await panel(page).evaluate((e) => e.style.getPropertyValue("--glim-picker-colour"))).toBe("#e53935");
+    await expect(said(page)).toHaveText("Preview #e53935");
+    const presets = panel(page).getByRole("group", { name: "Ready colours" }).getByRole("button");
+    await expect(presets).toHaveCount(8);
+    const ready = (await presets.nth(2).getAttribute("aria-label"))!;
+    await presets.nth(2).click();
+    await expect(hex(page)).toHaveValue(ready);
+    await expect(presets.nth(2)).toHaveAttribute("aria-pressed", "true");
+    await expect(applied(page)).toHaveText("Petrol #1b6b73");
+  });
+
+  test("[picker-vanilla-apply] Apply and Enter hand the colour over and close", async ({ page }) => {
+    await openPlain(page);
+    await hex(page).fill("#1e6fe0");
+    await page.keyboard.press("Enter");
+    await expect(panel(page)).toHaveCount(0);
+    await expect(applied(page)).toHaveText("Blau #1e6fe0");
+    await expect(swatch(page)).toBeFocused();
+    await swatch(page).click();
+    await hex(page).fill("#e53935");
+    await panel(page).getByRole("button", { name: "Apply" }).click();
+    await expect(panel(page)).toHaveCount(0);
+    await expect(applied(page)).toHaveText("Rot #e53935");
+    await expect(swatch(page)).toBeFocused();
+  });
+
+  test("[picker-vanilla-cancel] Escape and a click beside it apply nothing", async ({ page }) => {
+    await openPlain(page);
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Escape");
+    await expect(panel(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("Cancelled");
+    await expect(applied(page)).toHaveText("Petrol #1b6b73");
+    await expect(swatch(page)).toBeFocused();
+    await swatch(page).click();
+    await page.keyboard.press("ArrowUp");
+    await page.locator("main h1").click();
+    await expect(panel(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("Cancelled");
+    await expect(applied(page)).toHaveText("Petrol #1b6b73");
+  });
+});
+
 test.describe("SignInCard", () => {
   const card = (page: Page, demo = "SignInCardBasic") => stage(page, demo).locator(".glim-signin-card");
   const field = (page: Page, name: string, demo?: string) => card(page, demo).getByLabel(name, { exact: true });
