@@ -71,18 +71,32 @@ test('the Tailwind hover colour takes a rainbow position\'s hue', () => {
 });
 
 // Rule 21: whatever lights up with a glyph lights the glyph in the accent too,
-// so a glyph that rests in the accent would have nothing left to show.
-test('a menu row, a list option and a tree row rest their glyph grey and light it in the accent', () => {
-  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, s, body]) => ({ selector: s!.trim().replace(/\s+/g, ' '), body: body! }));
-  const rest = (selector: string) => rules.find((r) => r.selector === selector)?.body ?? '';
-  const lit = (selector: string) => rules.find((r) => r.selector.startsWith(selector))?.body ?? '';
-  for (const [resting, reached] of [
-    ['.glim-menu-glyph', '.glim-menu-item:is(:hover, [aria-expanded="true"], [data-highlighted], .glim-menu-item--current) > .glim-menu-glyph'],
-    ['.glim-select-item .glim-select-glyph', '.glim-select-item[data-highlighted] .glim-select-glyph'],
-    ['.glim-tree-glyph', '.glim-tree-row:not([aria-selected="true"]):is(:hover, :focus-visible) > .glim-tree-glyph'],
+// so a glyph that rests in the accent would have nothing left to show. A lit
+// dropdown entry is filled with the accent, so its glyph takes the fill's ink.
+const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+  .map(([, s, body]) => ({ selector: s!.trim().replace(/\s+/g, ' '), body: body! }));
+const ruleFor = (selector: string) => rules.find((r) => r.selector.startsWith(selector))?.body ?? '';
+
+test('a menu row, a list option and a tree row rest their glyph grey and light it', () => {
+  for (const [resting, reached, ink] of [
+    ['.glim-menu-glyph', '.glim-menu-item--current > .glim-menu-glyph', /(?<![\w-])color:\s*var\(--accent-glyph\)/],
+    ['.glim-select-item .glim-select-glyph', '.glim-select-item[data-highlighted]:not([data-disabled]) :is(.glim-select-glyph', /(?<![\w-])color:\s*inherit/],
+    ['.glim-tree-glyph', '.glim-tree-row:not([aria-selected="true"]):is(:hover, :focus-visible) > .glim-tree-glyph', /(?<![\w-])color:\s*var\(--accent-glyph\)/],
+  ] as const) {
+    assert.match(rules.find((r) => r.selector === resting)?.body ?? '', /(?<![\w-])color:\s*var\(--stone-text-muted\)/, resting);
+    assert.match(ruleFor(reached), ink, reached);
+  }
+});
+
+test('a dropdown entry under the pointer or the keys fills with the accent', () => {
+  for (const selector of [
+    '.glim-menu-item:not(:disabled):is(:hover, [aria-expanded="true"]), .glim-menu:not([data-pointer])',
+    '.glim-select-item[data-highlighted]:not([data-disabled])',
+    '.glim-select-content--menu .glim-menu-item[data-highlighted]',
   ]) {
-    assert.match(rest(resting!), /(?<![\w-])color:\s*var\(--stone-text-muted\)/, resting);
-    assert.match(lit(reached!), /(?<![\w-])color:\s*var\(--accent-glyph\)/, reached);
+    const body = ruleFor(selector);
+    assert.match(body, /background-color:\s*var\(--accent-raised\);/, selector);
+    assert.match(body, /(?<![\w-])color:\s*var\(--accent-contrast\);/, selector);
   }
 });
 

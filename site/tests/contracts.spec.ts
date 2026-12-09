@@ -24,6 +24,27 @@ async function open(page: Page, path: string, look?: Record<string, unknown>) {
 
 const stage = (page: Page, demo: string) => page.locator(`[data-demo="${demo}"]`);
 
+// Whether a menu row or an option stands lit: filled with the accent, its words
+// and its marks in the accent's ink. Compared through a probe inside the row,
+// so a row under a hue compares with that hue's accent.
+function lit(row: Locator) {
+  return row.evaluate((el) => {
+    const probe = document.createElement("span");
+    probe.style.cssText = "position: absolute; background-color: var(--accent-raised); color: var(--accent-contrast)";
+    el.append(probe);
+    const want = getComputedStyle(probe);
+    const [fill, ink] = [want.backgroundColor, want.color];
+    probe.remove();
+    const marks = [...el.querySelectorAll(".glim-menu-glyph, .glim-select-glyph, .glim-select-check, .glim-menu-tick, .glim-menu-count, .glim-menu-caret")];
+    return {
+      fill: getComputedStyle(el).backgroundColor === fill,
+      ink: getComputedStyle(el).color === ink,
+      marks: marks.every((m) => getComputedStyle(m).color === ink),
+    };
+  });
+}
+const LIT = { fill: true, ink: true, marks: true };
+
 // A scroll puts a bubble away, and the scroll event of scrollIntoView arrives a
 // frame later, so whatever opens a bubble waits for it.
 async function centre(el: Locator) {
@@ -543,6 +564,23 @@ test.describe("Select", () => {
     // Zag moves focus into the list on the next frame; nobody types faster than that.
     await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('[role="listbox"]'))).toBe(true);
   }
+
+  test("[select-lit] the highlighted option fills with the accent", async ({ page }) => {
+    await openSelect(page);
+    const option = (name: string) => list(page).getByRole("option", { name, exact: true });
+    expect(await lit(option("Europe/Vienna"))).toEqual(LIT);
+    await page.keyboard.press("ArrowDown");
+    expect(await lit(option("Europe/Berlin"))).toEqual(LIT);
+    expect((await lit(option("Europe/Vienna"))).fill).toBe(false);
+    await option("UTC").hover();
+    expect(await lit(option("UTC"))).toEqual(LIT);
+    await page.keyboard.press("Escape");
+
+    await stage(page, "SelectMenuRows").locator(".glim-select-trigger").first().click();
+    const sort = page.getByRole("listbox", { name: "Sort by", exact: true });
+    await sort.getByRole("option", { name: "Kind" }).hover();
+    expect(await lit(sort.getByRole("option", { name: "Kind" }))).toEqual(LIT);
+  });
 
   test("[select-open-focus] opens on the selected option", async ({ page }) => {
     await openSelect(page);
@@ -1220,6 +1258,15 @@ test.describe("Combobox", () => {
     await expect(list(page)).toBeVisible();
     const items = await list(page).getByRole("option").allInnerTexts();
     expect(items.sort()).toEqual(["bazarr", "lidarr", "prowlarr", "radarr", "sonarr"]);
+  });
+
+  test("[combo-lit] the highlighted entry fills with the accent", async ({ page }) => {
+    await open(page, "/components/combobox");
+    await input(page).fill("arr");
+    await page.keyboard.press("ArrowDown");
+    const row = list(page).locator('[role="option"][data-highlighted]');
+    await expect(row).toHaveCount(1);
+    expect(await lit(row)).toEqual(LIT);
   });
 
   test("[combo-pick] arrow and Enter fill the field", async ({ page }) => {
@@ -3212,6 +3259,46 @@ test.describe("ContextMenu", () => {
     await page.evaluate(() => (document.documentElement.dir = "rtl"));
     const rtl = await edges();
     expect(rtl.list.x).toBeCloseTo(rtl.button.x, 0);
+  });
+
+  test("[menu-lit] the row under the pointer or the keys fills with the accent", async ({ page }) => {
+    const row = (name: string) => menu(page).getByRole("menuitem", { name: new RegExp(`^${name}`) });
+    await openMenu(page);
+    expect(await lit(row("Open"))).toEqual(LIT);
+    await row("Select the same kind").hover();
+    expect(await lit(row("Select the same kind"))).toEqual(LIT);
+    await row("Paste").hover();
+    expect((await lit(row("Paste"))).fill).toBe(false);
+    await row("Sort by").hover();
+    expect(await lit(row("Sort by"))).toEqual(LIT);
+    const current = sortMenu(page).getByRole("menuitemradio", { name: "Name" });
+    await current.hover();
+    expect(await lit(current)).toEqual(LIT);
+
+    const hidden = menu(page).getByRole("menuitemcheckbox", { name: "Show hidden files" });
+    await hidden.click();
+    await expect(hidden).toHaveAttribute("aria-checked", "true");
+    // The box fades into its ticked fill, so it is read once it settles.
+    const turned = () => hidden.evaluate((row) => {
+      const box = getComputedStyle(row.querySelector(".glim-checkbox-box")!).backgroundColor;
+      return box === getComputedStyle(row).color && box !== getComputedStyle(row).backgroundColor;
+    });
+    await expect.poll(turned).toBe(true);
+  });
+
+  test("[menu-lit-look] a lit row stands off the menu with its words legible in every look", async ({ page }) => {
+    await open(page, "/components/context-menu");
+    for (const look of [{ theme: "light" }, { theme: "dark" }, { theme: "dark", oled: true }, { theme: "dark", rainbow: "on" }, { theme: "light", contrast: "more" }, { theme: "dark", accent: "#222222" }]) {
+      const what = JSON.stringify(look);
+      await relook(page, { ...look, motion: "off" });
+      await stage(page, "ContextMenuRows").getByRole("button", { name: "More" }).click();
+      const row = menu(page).getByRole("menuitem", { name: /^Select the same kind/ });
+      await row.hover();
+      expect(await lit(row), what).toEqual(LIT);
+      expect(await contrast(row, true), what).toBeGreaterThanOrEqual(1.08);
+      expect(await contrast(row), what).toBeGreaterThanOrEqual(4.5);
+      await page.keyboard.press("Escape");
+    }
   });
 
   test("[menu-delete] Delete stands like every other row", async ({ page }) => {

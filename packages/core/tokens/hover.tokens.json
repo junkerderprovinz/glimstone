@@ -18,7 +18,7 @@
       }
     },
     "accent-raised": {
-      "$description": "The accent a quiet button fills with under the pointer where it rests on --hover-raised, as a list row's action does on the lit row. Where the accent sits within a hair of that step, applyAccent sets one a step further the way the ramp goes as --accent-raised-light or --accent-raised-dark (accentRaised in contrast.ts).",
+      "$description": "The accent a quiet button fills with under the pointer where it rests on --hover-raised, as a list row's action does on the lit row, and a lit menu row or dropdown option on the menu's ground. Where the accent sits within a hair of either, applyAccent sets one a step further the way the ramp goes as --accent-raised-light or --accent-raised-dark (accentRaised in contrast.ts).",
       "$value": "var(--accent-raised-light, {colour.accent})",
       "$extensions": {
         "org.glimstone": {

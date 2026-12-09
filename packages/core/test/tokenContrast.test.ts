@@ -454,12 +454,11 @@ function rule(selector: string): Record<string, string> {
   return Object.fromEntries([...body.matchAll(/([\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1]!, m[2]!.trim()]));
 }
 
-// What a button, a row, a menu entry and a tile on a card's surfaces each declare
-// under the pointer.
+// What a button, a row and a tile on a card's surfaces each declare under the
+// pointer. A dropdown entry fills with the accent instead.
 const HOVERED = {
   'a quiet button': rule(':is(.glim-btn-neutral, .glim-btn-subtle):not(:disabled):is(:hover, :focus-visible)')['background-color'],
   'a navigation row': rule('.glim-nav-row:not(.glim-active):hover')['background-color'],
-  'a menu entry': rule('.glim-menu-item:hover,\n  .glim-menu:not([data-pointer]) .glim-menu-item:focus-visible,\n  .glim-menu-item[aria-expanded="true"]')['background-color'],
   'a tile': rule('.glim-sel-tile:not(.glim-active):hover')['background-color'],
 };
 
@@ -479,7 +478,7 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
     assert.ok(chroma(labOf('--hover', withAccent(theme, '#777777'))) < 0.005);
   });
 
-  test(`a button, a row, a menu entry and a tile light up in the same colour for ${SWEEP.length} picked accents on ${themeName}`, () => {
+  test(`a button, a row and a tile light up in the same colour for ${SWEEP.length} picked accents on ${themeName}`, () => {
     const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
       const scope = { ...withAccent(theme, accent), '--btn-tint': 'var(--accent-glyph)' };
       const colours = Object.entries(HOVERED).map(([what, ground]) => [what, hex(resolve(ground!, scope))] as const);
@@ -537,7 +536,9 @@ const fillOf = (selector: string) => {
   let fill: string | undefined;
   for (const [, list, body] of bare.matchAll(/([^{};]+)\{([^{}]*)\}/g)) {
     if (!members(list!).includes(selector)) continue;
-    fill = body!.match(/background(?:-color)?\s*:\s*([^;]+);/)?.[1]?.trim() ?? fill;
+    const declared = body!.match(/background(?:-color)?\s*:\s*([^;]+);/)?.[1]?.trim();
+    // The forced-colours block paints with the system's colours, which no theme sees.
+    if (declared && !/^[A-Z]/.test(declared)) fill = declared;
   }
   assert.ok(fill, `no fill for ${selector}`);
   return fill;
@@ -560,7 +561,8 @@ const HOVERABLE: [string, string, string | undefined, string][] = [
   ['a tile', '.glim-sel-tile:not(.glim-active):hover', 'var(--tile-rest)', '--stone-surface'],
   ['a tile in a well or a sub-card with cards', ':is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-well) .glim-sel-tile:not(.glim-active):hover', 'var(--stone-surface3)', '--stone-surface2'],
   ['a navigation row', '.glim-nav-row:not(.glim-active):hover', undefined, '--stone-sidebar'],
-  ['a menu entry', '.glim-menu-item:hover', undefined, '--surface-overlay'],
+  ['a menu entry', '.glim-menu-item:not(:disabled):is(:hover, [aria-expanded="true"])', undefined, '--surface-overlay'],
+  ['a dropdown option', '.glim-select-item[data-highlighted]:not([data-disabled])', undefined, '--surface-overlay'],
   ['a menu bar entry', '.glim-menubar-item:hover:not([aria-expanded="true"])', undefined, '--stone-surface'],
   ['a list row', '.glim-list-row:is(:hover, :focus-within)', undefined, '--stone-surface'],
   ["a list row's quiet action on the lit row", '.glim-list-row:is(:hover, :focus-within) > :is(.glim-list-row-actions, .glim-list-row-end) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)', 'var(--hover-raised)', '--hover'],
