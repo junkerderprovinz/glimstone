@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, shallowRef, watch, type Component } from "vue";
 import {
   claimMenu,
   closeMenuOutside,
@@ -9,24 +9,26 @@ import {
   focusMenuRowByLetter,
   isTypeahead,
   isMenuHead,
+  menuLevels,
   menuMove,
+  menuOpensSub,
   menuRowView,
   placeMenu,
   placeSubmenu,
   returnFocus,
-  tidyMenu,
   portalTarget,
 } from "@glimstone/core";
 import MenuRows from "./MenuRows.vue";
-import type { MenuEntry } from "./windowParts";
+import type { MenuEntry, MenuItem } from "./windowParts";
 
 // A menu at a point: a right-click on a row, the More button of a list, or a
 // menu of the bar. Mount it with v-if and unmount it on `close`. The model,
 // the placing and the keys come from menu.ts in the core.
 //
-// A submenu opens beside its row as a second menu on the body, one level deep.
-// A checkbox item leaves the menu open, so several can be ticked in a row; the
-// caller flips `checked` and the row follows.
+// A submenu opens beside its row as a menu of its own on the body, and a
+// submenu's row can open one in turn. A checkbox item leaves the menu open, so
+// several can be ticked in a row; the caller flips `checked` and the row
+// follows.
 const props = withDefaults(
   defineProps<{
     /** The point the menu hangs from, in viewport pixels, such as the pointer's. */
@@ -53,20 +55,21 @@ const props = withDefaults(
 // on left or right over a row without a submenu, for a bar that moves on.
 const emit = defineEmits<{ close: []; step: [direction: 1 | -1] }>();
 
-const menu = shallowRef<HTMLElement | null>(null);
-const subMenu = shallowRef<HTMLElement | null>(null);
+const panels: (HTMLElement | null)[] = [];
 const asker = focusedAsker();
 const pos = ref({ left: props.x, top: props.y });
-const sub = shallowRef<{ at: number; focus: boolean } | null>(null);
-const subPos = ref<{ left: number; top: number } | null>(null);
+// The open row of each level, the first menu's first.
+const open = shallowRef<{ at: number; focus: boolean }[]>([]);
+const subPos = ref<{ left: number; top: number }[]>([]);
+const placed: string[] = [];
 
-const rows = computed(() => tidyMenu(props.items));
-const host = computed(() => {
-  const entry = sub.value ? rows.value[sub.value.at] : undefined;
-  return entry && entry !== "-" && !isMenuHead(entry) && entry.sub ? entry : null;
-});
-const subRows = computed(() => (host.value?.sub ? tidyMenu(host.value.sub) : null));
+const levels = computed(() => menuLevels<Component>(props.items, open.value.map((o) => o.at)));
+const hostOf = (level: number) => {
+  const o = open.value[level - 1];
+  return o && (levels.value[level - 1]?.[o.at] as MenuItem | undefined);
+};
 const viewport = () => ({ width: innerWidth, height: innerHeight });
+const panel = (level: number) => panels[level] ?? undefined;
 
 // Focus goes back only on a way out somebody chose; a click elsewhere keeps
 // the focus it gave.
@@ -76,7 +79,7 @@ function finish(handBack: boolean) {
 }
 
 function place() {
-  const el = menu.value;
+  const el = panel(0);
   if (el) pos.value = placeMenu(props.x, props.y, { width: el.offsetWidth, height: el.offsetHeight }, viewport(), props.above, props.end, getComputedStyle(el).direction === "rtl");
 }
 watch(() => [props.x, props.y, props.above, props.end], place, { flush: "post" });
@@ -87,41 +90,48 @@ onMounted(() => {
   place();
   release = claimMenu(finish);
   outside = closeMenuOutside(
-    () => [menu.value, subMenu.value, props.opener],
+    () => [...panels, props.opener],
     () => finish(false),
   );
-  if (menu.value && props.fromEnd) focusMenuRow(menu.value, "last");
-  else if (menu.value) focusFirstMenuRow(menu.value);
+  const first = panel(0);
+  if (first && props.fromEnd) focusMenuRow(first, "last");
+  else if (first) focusFirstMenuRow(first);
 });
 onUnmounted(() => {
   release?.();
   outside?.();
 });
 
+// Only the deepest level can be new: opening goes one level at a time, and a
+// level that stays where it was keeps its place and its focus.
 watch(
-  sub,
-  (open) => {
-    subPos.value = null;
-    const row = open && menu.value?.querySelector(`[data-row="${open.at}"]`);
-    const el = subMenu.value;
-    if (!open || !row || !el) return;
-    const rtl = getComputedStyle(menu.value!).direction === "rtl";
-    subPos.value = placeSubmenu(row.getBoundingClientRect(), { width: el.offsetWidth, height: el.offsetHeight }, viewport(), rtl);
-    if (open.focus) focusFirstMenuRow(el);
+  [open, () => levels.value.length],
+  ([path, count]) => {
+    const depth = count - 1;
+    const key = path.slice(0, depth).map((o) => o.at).join("/");
+    placed.length = depth;
+    if (depth === 0 || placed[depth - 1] === key) return;
+    const row = panel(depth - 1)?.querySelector(`[data-row="${path[depth - 1]!.at}"]`);
+    const el = panel(depth);
+    if (!row || !el) return;
+    placed[depth - 1] = key;
+    const rtl = getComputedStyle(panel(0)!).direction === "rtl";
+    subPos.value = [...subPos.value.slice(0, depth - 1), placeSubmenu(row.getBoundingClientRect(), { width: el.offsetWidth, height: el.offsetHeight }, viewport(), rtl)];
+    if (path[depth - 1]!.focus) focusFirstMenuRow(el);
   },
   { flush: "post" },
 );
 
-function pick(list: MenuEntry[], at: number) {
-  const entry = list[at]!;
+function pick(level: number, at: number) {
+  const entry = levels.value[level]![at]!;
   if (entry === "-") return;
   if (isMenuHead(entry)) {
     finish(true);
     entry.edit?.onSelect();
     return;
   }
-  if (entry.sub && list === rows.value) {
-    sub.value = { at, focus: true };
+  if (menuOpensSub(entry)) {
+    open.value = [...open.value.slice(0, level), { at, focus: true }];
     return;
   }
   if (menuRowView(entry).staysOpen) {
@@ -132,39 +142,33 @@ function pick(list: MenuEntry[], at: number) {
   entry.onSelect?.();
 }
 
-function keys(e: KeyboardEvent, inSub: boolean) {
+function keys(e: KeyboardEvent, level: number) {
   if (e.key === "Tab") return finish(false);
-  const panel = e.currentTarget as HTMLElement;
+  const el = e.currentTarget as HTMLElement;
   if (isTypeahead(e)) {
-    if (focusMenuRowByLetter(panel, e.key)) e.preventDefault();
+    if (focusMenuRowByLetter(el, e.key)) e.preventDefault();
     return;
   }
-  const move = menuMove(e.key, getComputedStyle(panel).direction === "rtl");
+  const move = menuMove(e.key, getComputedStyle(el).direction === "rtl");
   if (!move) return;
   e.preventDefault();
-  if (move !== "in" && move !== "out") return focusMenuRow(panel, move);
-  if (inSub) {
-    if (move === "out" && sub.value) {
-      menu.value?.querySelector<HTMLElement>(`[data-row="${sub.value.at}"]`)?.focus();
-      sub.value = null;
-    }
-    return;
-  }
+  if (move !== "in" && move !== "out") return focusMenuRow(el, move);
   const at = Number((document.activeElement as HTMLElement | null)?.dataset.row);
-  const entry = rows.value[at];
-  if (move === "in" && entry && entry !== "-" && !isMenuHead(entry) && entry.sub && !entry.disabled) sub.value = { at, focus: true };
-  else emit("step", move === "in" ? 1 : -1);
+  if (move === "in" && menuOpensSub(levels.value[level]![at])) open.value = [...open.value.slice(0, level), { at, focus: true }];
+  else if (level === 0) emit("step", move === "in" ? 1 : -1);
+  else if (move === "out") {
+    panel(level - 1)?.querySelector<HTMLElement>(`[data-row="${open.value[level - 1]!.at}"]`)?.focus();
+    open.value = open.value.slice(0, level - 1);
+  }
 }
 
-// The pointer opens a submenu by resting on its row and closes it on any other row.
-function hover(e: MouseEvent) {
+function hover(e: MouseEvent, level: number) {
   const row = (e.target as Element).closest<HTMLElement>("[data-row]");
   if (!row) return;
   const at = Number(row.dataset.row);
-  const entry = rows.value[at]!;
-  const opens = entry !== "-" && !isMenuHead(entry) && !!entry.sub && !entry.disabled;
-  if (opens && sub.value?.at !== at) sub.value = { at, focus: false };
-  else if (!opens && sub.value) sub.value = null;
+  if (menuOpensSub(levels.value[level]![at])) {
+    if (open.value[level]?.at !== at) open.value = [...open.value.slice(0, level), { at, focus: false }];
+  } else if (open.value.length > level) open.value = open.value.slice(0, level);
 }
 </script>
 
@@ -172,30 +176,32 @@ function hover(e: MouseEvent) {
   <Teleport :to="portalTarget()">
     <div
       :id="id"
-      ref="menu"
+      :ref="(el) => (panels[0] = el as HTMLElement | null)"
       data-glim="ContextMenu"
       role="menu"
       :aria-label="label"
       class="glim-menu"
       :style="{ left: `${pos.left}px`, top: `${pos.top}px` }"
-      @keydown="keys($event, false)"
-      @mouseover="hover"
+      @keydown="keys($event, 0)"
+      @mouseover="hover($event, 0)"
       @contextmenu.prevent
     >
-      <MenuRows :entries="rows" :open-at="sub?.at" @pick="pick(rows, $event)" />
+      <MenuRows :entries="levels[0]!" :open-at="open[0]?.at" @pick="pick(0, $event)" />
     </div>
     <div
-      v-if="subRows"
-      :id="host?.subId"
-      ref="subMenu"
+      v-for="(entries, i) in levels.slice(1)"
+      :id="hostOf(i + 1)?.subId"
+      :key="i + 1"
+      :ref="(el) => (panels[i + 1] = el as HTMLElement | null)"
       role="menu"
-      :aria-label="host?.label"
+      :aria-label="hostOf(i + 1)?.label"
       class="glim-menu"
-      :style="{ left: `${subPos?.left ?? 0}px`, top: `${subPos?.top ?? 0}px` }"
-      @keydown="keys($event, true)"
+      :style="{ left: `${subPos[i]?.left ?? 0}px`, top: `${subPos[i]?.top ?? 0}px` }"
+      @keydown="keys($event, i + 1)"
+      @mouseover="hover($event, i + 1)"
       @contextmenu.prevent
     >
-      <MenuRows :entries="subRows" @pick="pick(subRows, $event)" />
+      <MenuRows :entries="entries" :open-at="open[i + 1]?.at" @pick="pick(i + 1, $event)" />
     </div>
   </Teleport>
 </template>

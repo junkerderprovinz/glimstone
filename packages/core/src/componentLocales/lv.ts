@@ -82,6 +82,8 @@ export const lv: ComponentWords = {
     passwordRemove: "Noņemt paroli",
     sealed: "Bloķējis {app}",
     sealedHint: "{app} katras rezerves kopijas paroles bloķē ar savu atslēgu, tāpēc šeit nav jāiestata parole.",
+    unlocked: "Nav bloķēts",
+    unlockedHint: "{app} nebloķē rezerves kopijas, tāpēc ikviens, kas var atvērt mapi, var izlasīt tajās esošās paroles. Izvēlies mapi, kurai piekļūsti tikai tu.",
   },
   backupCard: {
     title: "Iestatījumu rezerves kopija",
@@ -95,6 +97,9 @@ export const lv: ComponentWords = {
     locked: "Šim failam ir parole. Ievadi to, lai importētu iestatījumus.",
     wrongPassword: "Šī parole neatver failu.",
     cancel: "Atcelt",
+    seal: "Aizzīmogot ar {app} atslēgu",
+    sealHint: "Failu var atvērt tikai {app} instance ar to pašu atslēgu, tāpēc parole nav vajadzīga.",
+    reportAsk: "Lūk, kas ir {file}. Importēt šos iestatījumus pašreizējo vietā?",
   },
   versionCard: {
     title: "Versija",

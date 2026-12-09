@@ -2,9 +2,10 @@
 // menu of the bar. Mount it to open it and unmount it on onClose. The model,
 // the placing and the keys come from menu.ts in the core.
 //
-// A submenu opens beside its row as a second menu on the body, one level deep.
-// A checkbox item leaves the menu open, so several can be ticked in a row; the
-// caller flips `checked` and the row follows.
+// A submenu opens beside its row as a menu of its own on the body, and a
+// submenu's row can open one in turn. A checkbox item leaves the menu open, so
+// several can be ticked in a row; the caller flips `checked` and the row
+// follows.
 
 import { createEffect, createMemo, createSignal, Index, Match, mergeProps, onCleanup, onMount, Show, Switch, type JSX } from "solid-js";
 import {
@@ -16,12 +17,13 @@ import {
   focusMenuRowByLetter,
   isTypeahead,
   isMenuHead,
+  menuLevels,
   menuMove,
+  menuOpensSub,
   menuRowView,
   placeMenu,
   placeSubmenu,
   returnFocus,
-  tidyMenu,
   type MenuEntry as CoreMenuEntry,
   type MenuHead as CoreMenuHead,
   type MenuItem as CoreMenuItem,
@@ -61,7 +63,6 @@ export interface ContextMenuProps {
 
 const viewport = () => ({ width: innerWidth, height: innerHeight });
 const px = (at: { left: number; top: number }) => ({ left: `${at.left}px`, top: `${at.top}px` });
-const opensSub = (entry: MenuEntry | undefined): entry is MenuItem => !!entry && entry !== "-" && !isMenuHead(entry) && !!entry.sub;
 
 function HeadEdit(props: { tip: string; glyph?: JSX.Element; row: number; onPress: () => void }) {
   const tooltip = useTipBubble(() => props.tip);
@@ -121,6 +122,9 @@ function ItemRow(props: { entry: MenuItem; row: number; openAt?: number; onPick:
         </Match>
       </Switch>
       <span class="glim-menu-label">{props.entry.label}</span>
+      <Show when={view().detail}>
+        <span class="glim-menu-detail">{props.entry.detail}</span>
+      </Show>
       <Show when={view().end === "submenu"}>
         <span class="glim-menu-end glim-menu-caret" aria-hidden="true">
           <IconExpand />
@@ -173,25 +177,19 @@ function Rows(props: { entries: MenuEntry[]; openAt?: number; onPick: (row: numb
   );
 }
 
+type Open = { at: number; focus: boolean };
+
 export function ContextMenu(props: ContextMenuProps) {
   const merged = mergeProps({ above: false, end: false, fromEnd: false }, props);
-  let menu!: HTMLDivElement;
-  let subMenu: HTMLDivElement | undefined;
+  const panels: (HTMLDivElement | undefined)[] = [];
   const asker = focusedAsker();
   const [pos, setPos] = createSignal({ left: merged.x, top: merged.y });
-  const [sub, setSub] = createSignal<{ at: number; focus: boolean } | null>(null);
-  const [subPos, setSubPos] = createSignal<{ left: number; top: number } | null>(null);
+  // The open row of each level, the first menu's first.
+  const [open, setOpen] = createSignal<Open[]>([]);
+  const [subPos, setSubPos] = createSignal<{ left: number; top: number }[]>([]);
+  const placed: string[] = [];
 
-  const rows = createMemo(() => tidyMenu(merged.items));
-  const host = createMemo(() => {
-    const s = sub();
-    const entry = s ? rows()[s.at] : undefined;
-    return opensSub(entry) ? entry : undefined;
-  });
-  const subRows = createMemo(() => {
-    const entries = host()?.sub;
-    return entries ? tidyMenu(entries) : null;
-  });
+  const levels = createMemo(() => menuLevels(merged.items, open().map((o) => o.at)));
 
   // Focus goes back only on a way out somebody chose; a click elsewhere keeps
   // the focus it gave. The opener is read first, since closing unmounts the
@@ -203,45 +201,52 @@ export function ContextMenu(props: ContextMenuProps) {
   };
 
   createEffect(() => {
+    const menu = panels[0]!;
     setPos(placeMenu(merged.x, merged.y, { width: menu.offsetWidth, height: menu.offsetHeight }, viewport(), merged.above, merged.end, getComputedStyle(menu).direction === "rtl"));
   });
 
   onMount(() => {
     const release = claimMenu(finish);
     const outside = closeMenuOutside(
-      () => [menu, subMenu, merged.opener],
+      () => [...panels, merged.opener],
       () => finish(false),
     );
-    if (merged.fromEnd) focusMenuRow(menu, "last");
-    else focusFirstMenuRow(menu);
+    if (merged.fromEnd) focusMenuRow(panels[0]!, "last");
+    else focusFirstMenuRow(panels[0]!);
     onCleanup(() => {
       release();
       outside();
     });
   });
 
+  // Only the deepest level can be new: opening goes one level at a time, and
+  // a level that stays where it was keeps its place and its focus.
   createEffect(() => {
-    const s = sub();
-    const row = s && subRows() && menu.querySelector(`[data-row="${s.at}"]`);
-    if (!s || !row || !subMenu) {
-      setSubPos(null);
-      return;
-    }
-    const rtl = getComputedStyle(menu).direction === "rtl";
-    setSubPos(placeSubmenu(row.getBoundingClientRect(), { width: subMenu.offsetWidth, height: subMenu.offsetHeight }, viewport(), rtl));
-    if (s.focus) focusFirstMenuRow(subMenu);
+    const path = open();
+    const depth = levels().length - 1;
+    const key = path.slice(0, depth).map((o) => o.at).join("/");
+    placed.length = depth;
+    if (depth === 0 || placed[depth - 1] === key) return;
+    const row = panels[depth - 1]?.querySelector(`[data-row="${path[depth - 1]!.at}"]`);
+    const el = panels[depth];
+    if (!row || !el) return;
+    placed[depth - 1] = key;
+    const rtl = getComputedStyle(panels[0]!).direction === "rtl";
+    const at = placeSubmenu(row.getBoundingClientRect(), { width: el.offsetWidth, height: el.offsetHeight }, viewport(), rtl);
+    setSubPos((all) => [...all.slice(0, depth - 1), at]);
+    if (path[depth - 1]!.focus) focusFirstMenuRow(el);
   });
 
-  function pick(list: MenuEntry[], at: number) {
-    const entry = list[at]!;
+  function pick(level: number, at: number) {
+    const entry = levels()[level]![at]!;
     if (entry === "-") return;
     if (isMenuHead(entry)) {
       finish(true);
       entry.edit?.onSelect();
       return;
     }
-    if (entry.sub && list === rows()) {
-      setSub({ at, focus: true });
+    if (menuOpensSub(entry)) {
+      setOpen([...open().slice(0, level), { at, focus: true }]);
       return;
     }
     if (menuRowView(entry).staysOpen) {
@@ -252,7 +257,7 @@ export function ContextMenu(props: ContextMenuProps) {
     entry.onSelect?.();
   }
 
-  function keys(e: KeyboardEvent & { currentTarget: HTMLDivElement }, inSub: boolean) {
+  function keys(e: KeyboardEvent & { currentTarget: HTMLDivElement }, level: number) {
     if (e.key === "Tab") return finish(false);
     if (isTypeahead(e)) {
       if (focusMenuRowByLetter(e.currentTarget, e.key)) e.preventDefault();
@@ -262,67 +267,57 @@ export function ContextMenu(props: ContextMenuProps) {
     if (!move) return;
     e.preventDefault();
     if (move !== "in" && move !== "out") return focusMenuRow(e.currentTarget, move);
-    if (inSub) {
-      const s = sub();
-      if (move === "out" && s) {
-        menu.querySelector<HTMLElement>(`[data-row="${s.at}"]`)?.focus();
-        setSub(null);
-      }
-      return;
-    }
     const at = Number((document.activeElement as HTMLElement | null)?.dataset.row);
-    const entry = rows()[at];
-    if (move === "in" && opensSub(entry) && !entry.disabled) setSub({ at, focus: true });
-    else merged.onStep?.(move === "in" ? 1 : -1);
+    if (move === "in" && menuOpensSub(levels()[level]![at])) setOpen([...open().slice(0, level), { at, focus: true }]);
+    else if (level === 0) merged.onStep?.(move === "in" ? 1 : -1);
+    else if (move === "out") {
+      panels[level - 1]?.querySelector<HTMLElement>(`[data-row="${open()[level - 1]!.at}"]`)?.focus();
+      setOpen(open().slice(0, level - 1));
+    }
   }
 
-  // The pointer opens a submenu by resting on its row and closes it on any other row.
-  function hover(e: MouseEvent) {
+  function hover(e: MouseEvent, level: number) {
     const row = (e.target as Element).closest<HTMLElement>("[data-row]");
     if (!row) return;
     const at = Number(row.dataset.row);
-    const entry = rows()[at];
-    const opens = opensSub(entry) && !entry.disabled;
-    if (opens && sub()?.at !== at) setSub({ at, focus: false });
-    else if (!opens && sub()) setSub(null);
+    if (menuOpensSub(levels()[level]![at])) {
+      if (open()[level]?.at !== at) setOpen([...open().slice(0, level), { at, focus: false }]);
+    } else if (open().length > level) setOpen(open().slice(0, level));
+  }
+
+  // Every level is a menu on the body. Only the first is the component.
+  function Panel(props: { level: number; "data-glim"?: string }) {
+    const level = props.level;
+    // Read loosely: a level that is closing can update once more before it goes.
+    const host = () => {
+      const o = open()[level - 1];
+      return o && (levels()[level - 1]?.[o.at] as MenuItem | undefined);
+    };
+    onCleanup(() => (panels[level] = undefined));
+    return (
+      <Lift>
+        <div
+          data-glim={props["data-glim"]}
+          ref={(el) => (panels[level] = el)}
+          role="menu"
+          id={level === 0 ? merged.id : host()?.subId}
+          aria-label={level === 0 ? merged.label : host()?.label}
+          class="glim-menu"
+          style={px(level === 0 ? pos() : (subPos()[level - 1] ?? { left: 0, top: 0 }))}
+          onKeyDown={(e) => keys(e, level)}
+          onMouseOver={(e) => hover(e, level)}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <Rows entries={levels()[level] ?? []} openAt={open()[level]?.at} onPick={(i) => pick(level, i)} />
+        </div>
+      </Lift>
+    );
   }
 
   return (
     <>
-      <Lift>
-        <div
-          data-glim="ContextMenu"
-          ref={menu}
-          role="menu"
-          id={merged.id}
-          aria-label={merged.label}
-          class="glim-menu"
-          style={px(pos())}
-          onKeyDown={(e) => keys(e, false)}
-          onMouseOver={hover}
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          <Rows entries={rows()} openAt={sub()?.at} onPick={(i) => pick(rows(), i)} />
-        </div>
-      </Lift>
-      <Show when={subRows()}>
-        {(list) => (
-          <Lift>
-            <div
-              ref={subMenu}
-              id={host()?.subId}
-              role="menu"
-              aria-label={host()?.label}
-              class="glim-menu"
-              style={px(subPos() ?? { left: 0, top: 0 })}
-              onKeyDown={(e) => keys(e, true)}
-              onContextMenu={(e) => e.preventDefault()}
-            >
-              <Rows entries={list()} onPick={(i) => pick(list(), i)} />
-            </div>
-          </Lift>
-        )}
-      </Show>
+      <Panel level={0} data-glim="ContextMenu" />
+      <Index each={levels().slice(1)}>{(_, i) => <Panel level={i + 1} />}</Index>
     </>
   );
 }

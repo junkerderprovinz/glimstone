@@ -81,6 +81,8 @@ export const gl: ComponentWords = {
     passwordRemove: "Quitar o contrasinal",
     sealed: "Bloqueado por {app}",
     sealedHint: "{app} bloquea os contrasinais de cada copia de seguridade cunha chave propia, así que aquí non hai contrasinal que poñer.",
+    unlocked: "Sen bloquear",
+    unlockedHint: "{app} non bloquea as copias de seguridade, así que calquera que poida abrir o cartafol pode ler os contrasinais que levan. Escolle un cartafol ao que só chegues ti.",
   },
   backupCard: {
     title: "Copia de seguridade dos axustes",
@@ -94,6 +96,9 @@ export const gl: ComponentWords = {
     locked: "Este ficheiro ten contrasinal. Escríbeo para importar os axustes.",
     wrongPassword: "Ese contrasinal non abre este ficheiro.",
     cancel: "Cancelar",
+    seal: "Selar coa chave de {app}",
+    sealHint: "Só unha instancia de {app} coa mesma chave pode abrir o ficheiro, así que non precisa contrasinal.",
+    reportAsk: "Isto é o que contén {file}. Importar estes axustes no canto dos actuais?",
   },
   versionCard: {
     title: "Versión",

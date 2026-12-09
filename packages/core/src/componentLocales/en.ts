@@ -71,6 +71,8 @@ export const en: ComponentWords = {
     passwordRemove: "Remove password",
     sealed: "Locked by {app}",
     sealedHint: "{app} locks the passwords in every backup with a key of its own, so there is no password to set here.",
+    unlocked: "Not locked",
+    unlockedHint: "{app} leaves the backups unlocked, so anyone who can open the folder can read the passwords in them. Pick a folder only you can reach.",
   },
   backupCard: {
     title: "Settings backup",
@@ -84,6 +86,9 @@ export const en: ComponentWords = {
     locked: "This file has a password. Enter it to import the settings.",
     wrongPassword: "That password doesn't open this file.",
     cancel: "Cancel",
+    seal: "Seal with the key of {app}",
+    sealHint: "Only an instance of {app} with the same key can open the file, so it needs no password.",
+    reportAsk: "Here is what {file} holds. Import these settings in place of the current ones?",
   },
   versionCard: {
     title: "Version",

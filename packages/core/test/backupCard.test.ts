@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BACKUP_CARD_KEYS, BACKUP_CARD_TEXT, BackupPasswordError, backupExportReady, backupFileName, isBackupPasswordError } from '../src/backupCard.ts';
+import { BACKUP_CARD_KEYS, BACKUP_CARD_TEXT, BackupPasswordError, backupExportReady, backupExtension, backupFileName, backupImportQuestion, backupSecret, isBackupPasswordError, readBackupFile, type BackupAsked } from '../src/backupCard.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 test("the file is named after the app and the day", () => {
@@ -44,4 +44,40 @@ test('the English words are the English table, with the field beside them', () =
 
 test('another language brings its own words', () => {
   assert.equal(componentText('de').backupCard.import, 'Einstellungen importieren');
+});
+
+test('a sealed export or a zip keeps its own ending', () => {
+  assert.equal(backupFileName('Bravo', new Date(2026, 11, 9), 'sealed'), 'bravo-2026-12-09.sealed');
+  assert.equal(backupExtension('{}', false), 'json');
+  assert.equal(backupExtension(new Blob(['PK'], { type: 'application/zip' }), false), 'zip');
+  assert.equal(backupExtension(new Blob(['{}'], { type: 'application/json' }), false), 'json');
+  assert.equal(backupExtension(new Blob(['x']), true), 'sealed');
+});
+
+test('a file without a lock asks for nothing, a locked one for its password', () => {
+  assert.equal(backupSecret(undefined, BACKUP_CARD_TEXT), null);
+  assert.equal(backupSecret(false, BACKUP_CARD_TEXT), null);
+  assert.deepEqual(backupSecret(true, BACKUP_CARD_TEXT), { label: 'Password', note: BACKUP_CARD_TEXT.locked, wrong: BACKUP_CARD_TEXT.wrongPassword });
+});
+
+test("a file locked with another install's key asks in the app's words", () => {
+  const key = { label: 'App key', note: 'Enter the key of the install that made this file.', wrong: 'That key does not open this file.' };
+  assert.deepEqual(backupSecret(key, BACKUP_CARD_TEXT), key);
+});
+
+test('the import window asks to replace the settings, or to confirm the report once it is in', () => {
+  const file = { name: 'bravo.json', text: '{}', data: new Blob(['{}']) };
+  const asked: BackupAsked = { file, secret: null, wrong: false, key: '' };
+  assert.match(backupImportQuestion(asked, BACKUP_CARD_TEXT, false)!, /^Replace every setting with the ones in bravo\.json\?/);
+  assert.equal(backupImportQuestion({ ...asked, secret: backupSecret(true, BACKUP_CARD_TEXT) }, BACKUP_CARD_TEXT, true), null);
+  assert.equal(backupImportQuestion({ ...asked, report: ['Theme: dark'] }, BACKUP_CARD_TEXT, true), 'Here is what bravo.json holds. Import these settings in place of the current ones?');
+});
+
+test('a picked file comes with its bytes as well as its text', async () => {
+  const blob = new File(['PK'], 'bravo.zip', { type: 'application/zip' });
+  const input = { files: [blob], value: 'bravo.zip' } as unknown as HTMLInputElement;
+  const file = (await readBackupFile(input))!;
+  assert.equal(file.name, 'bravo.zip');
+  assert.equal(file.data, blob);
+  assert.equal(input.value, '');
 });

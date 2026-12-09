@@ -82,6 +82,8 @@ export const fr: ComponentWords = {
     passwordRemove: "Retirer le mot de passe",
     sealed: "Verrouillé par {app}",
     sealedHint: "{app} verrouille les mots de passe de chaque sauvegarde avec sa propre clé, il n'y a donc pas de mot de passe à définir ici.",
+    unlocked: "Non verrouillé",
+    unlockedHint: "{app} ne verrouille pas les sauvegardes, donc toute personne qui peut ouvrir le dossier peut y lire les mots de passe. Choisissez un dossier auquel vous seul avez accès.",
   },
   backupCard: {
     title: "Sauvegarde des réglages",
@@ -95,6 +97,9 @@ export const fr: ComponentWords = {
     locked: "Ce fichier a un mot de passe. Saisissez-le pour importer les réglages.",
     wrongPassword: "Ce mot de passe n'ouvre pas ce fichier.",
     cancel: "Annuler",
+    seal: "Sceller avec la clé de {app}",
+    sealHint: "Seule une instance de {app} qui a la même clé peut ouvrir le fichier, il n'a donc pas besoin de mot de passe.",
+    reportAsk: "Voici ce que contient {file}. Importer ces réglages à la place des réglages actuels ?",
   },
   versionCard: {
     title: "Version",

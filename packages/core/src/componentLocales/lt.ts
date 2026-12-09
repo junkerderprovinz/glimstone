@@ -87,6 +87,8 @@ export const lt: ComponentWords = {
     passwordRemove: "Pašalinti slaptažodį",
     sealed: "Užrakino {app}",
     sealedHint: "{app} kiekvienos atsarginės kopijos slaptažodžius užrakina savo raktu, todėl čia slaptažodžio nustatyti nereikia.",
+    unlocked: "Neužrakinta",
+    unlockedHint: "{app} neužrakina atsarginių kopijų, tad kiekvienas, galintis atidaryti aplanką, gali perskaityti jose esančius slaptažodžius. Rinkis aplanką, prie kurio prieini tik tu.",
   },
   backupCard: {
     title: "Nustatymų atsarginė kopija",
@@ -100,6 +102,9 @@ export const lt: ComponentWords = {
     locked: "Šis failas turi slaptažodį. Įvesk jį, kad importuotum nustatymus.",
     wrongPassword: "Šis slaptažodis neatidaro failo.",
     cancel: "Atšaukti",
+    seal: "Užantspauduoti {app} raktu",
+    sealHint: "Failą gali atidaryti tik {app} egzempliorius su tuo pačiu raktu, todėl slaptažodžio nereikia.",
+    reportAsk: "Štai kas yra faile {file}. Importuoti šiuos nustatymus vietoj dabartinių?",
   },
   versionCard: {
     title: "Versija",

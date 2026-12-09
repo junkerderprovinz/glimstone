@@ -71,6 +71,8 @@ export const et: ComponentWords = {
     passwordRemove: "Eemalda parool",
     sealed: "Lukustanud {app}",
     sealedHint: "{app} lukustab iga varukoopia paroolid oma võtmega, seega siin pole parooli vaja määrata.",
+    unlocked: "Lukustamata",
+    unlockedHint: "{app} ei lukusta varukoopiaid, nii et igaüks, kes kausta avada saab, loeb neist paroole. Vali kaust, kuhu pääsed ainult sina.",
   },
   backupCard: {
     title: "Seadete varundus",
@@ -84,6 +86,9 @@ export const et: ComponentWords = {
     locked: "Sellel failil on parool. Sisesta see, et seaded importida.",
     wrongPassword: "See parool ei ava seda faili.",
     cancel: "Loobu",
+    seal: "Pitseeri rakenduse {app} võtmega",
+    sealHint: "Faili saab avada ainult sama võtmega rakenduse {app} eksemplar, nii et parooli pole vaja.",
+    reportAsk: "Selline on faili {file} sisu. Kas importida need seaded praeguste asemele?",
   },
   versionCard: {
     title: "Versioon",

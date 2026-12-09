@@ -116,6 +116,10 @@ export interface ComponentWords {
     sealed: string;
     /** "{app}". */
     sealedHint: string;
+    /** The password row of an app that leaves the copies unlocked. */
+    unlocked: string;
+    /** Why the folder matters while the copies are unlocked, with "{app}". */
+    unlockedHint: string;
   };
   backupCard: {
     title: string;
@@ -134,6 +138,12 @@ export interface ComponentWords {
     locked: string;
     wrongPassword: string;
     cancel: string;
+    /** The export window's switch that seals the file with the app's key, with "{app}". */
+    seal: string;
+    /** "{app}". */
+    sealHint: string;
+    /** The question over the app's check of a picked file, with "{file}". */
+    reportAsk: string;
   };
   versionCard: {
     title: string;

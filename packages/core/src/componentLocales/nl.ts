@@ -76,6 +76,8 @@ export const nl: ComponentWords = {
     passwordRemove: "Wachtwoord verwijderen",
     sealed: "Vergrendeld door {app}",
     sealedHint: "{app} vergrendelt de wachtwoorden in elke back-up met een eigen sleutel, dus hier valt geen wachtwoord in te stellen.",
+    unlocked: "Niet vergrendeld",
+    unlockedHint: "{app} vergrendelt de back-ups niet, dus iedereen die de map kan openen, kan de wachtwoorden erin lezen. Kies een map waar alleen jij bij kunt.",
   },
   backupCard: {
     title: "Back-up van de instellingen",
@@ -89,6 +91,9 @@ export const nl: ComponentWords = {
     locked: "Dit bestand heeft een wachtwoord. Vul het in om de instellingen te importeren.",
     wrongPassword: "Met dat wachtwoord gaat dit bestand niet open.",
     cancel: "Annuleren",
+    seal: "Verzegelen met de sleutel van {app}",
+    sealHint: "Alleen een instantie van {app} met dezelfde sleutel kan het bestand openen, dus het heeft geen wachtwoord nodig.",
+    reportAsk: "Dit staat er in {file}. Deze instellingen importeren in plaats van de huidige?",
   },
   versionCard: {
     title: "Versie",

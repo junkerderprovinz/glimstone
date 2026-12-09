@@ -1,44 +1,56 @@
 import { useRef, useState, type ReactNode } from "react";
 import {
   backupExportReady,
+  backupExtension,
   backupFileName,
-  fill,
+  backupImportQuestion,
+  backupSecret,
   isBackupPasswordError,
   readBackupFile,
   saveBackupFile,
   withApp,
   BACKUP_CARD_KEYS,
+  type BackupAsked,
   type BackupCardLabelKeys,
   type BackupCardText,
+  type BackupExportOptions,
   type BackupFile,
+  type BackupLock,
+  type BackupSecretText,
 } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { FieldRow } from "./FieldRow.tsx";
 import { PasswordField } from "./PasswordField.tsx";
+import { Toggle } from "./Toggle.tsx";
 import { Window } from "./Window.tsx";
 
-export type { BackupCardLabelKeys, BackupCardText, BackupFile } from "@glimstone/core";
+export type { BackupCardLabelKeys, BackupCardText, BackupExportOptions, BackupFile, BackupLock, BackupSecretText } from "@glimstone/core";
 
 // The settings card "Settings backup" ("The settings backup card" in the
 // design language): Export writes every setting to one file, with a password
-// if one is typed, and Import puts such a file back after a question. The app
-// builds and reads the file, so the card names no route.
+// if one is typed or sealed with the app's key, and Import puts such a file
+// back after a question. The app builds, reads and checks the file, so the
+// card names no route.
 
 export interface BackupCardProps {
   /** The card's words, `componentText(lang).backupCard` or the app's own. */
   text: BackupCardText;
   /** The app's name, for the hint and the saved file's name. */
   app: string;
-  /** Builds the file, locked with the password unless it is empty. A string or a Blob is saved as a download, and nothing back means the app saved it itself. A rejection's message stands under the buttons. */
-  onExport: (password: string) => Promise<string | Blob | void>;
+  /** Builds the file, locked with the password unless it is empty, or sealed with the app's key. A string or a Blob is saved as a download, and nothing back means the app saved it itself. A rejection's message stands under the buttons. */
+  onExport: (password: string, options: BackupExportOptions) => Promise<string | Blob | void>;
   /** Puts the picked file in place of the settings. A BackupPasswordError asks for the password again, and any other rejection's message stands under the buttons. */
   onImport: (file: BackupFile, password: string) => Promise<unknown>;
-  /** Whether a picked file is locked with a password, so the import window asks for it at once. */
-  locked?: (file: BackupFile) => boolean;
+  /** Whether a picked file is locked, so the import window asks at once: true for a password, or the words of the secret it asks for instead, such as another instance's key. */
+  locked?: (file: BackupFile) => BackupLock;
+  /** Reads the picked file with the secret typed and answers what it holds, a line each. The window shows the lines and imports only on a confirmation. A BackupPasswordError asks for the secret again. */
+  check?: (file: BackupFile, password: string) => Promise<readonly string[]>;
+  /** Offers to seal the export with the app's key in place of a password. */
+  sealable?: boolean;
   /** The saved file's name, the app's name and the day where left out. */
   fileName?: string;
-  /** The kinds of file Import offers, as on an <input type="file">. */
+  /** The kinds of file Import offers, as on an <input type="file">, such as ".json,.zip,.sealed". */
   accept?: string;
   /** The card's rainbow position. */
   hueIndex?: number;
@@ -47,50 +59,70 @@ export interface BackupCardProps {
   children?: ReactNode;
 }
 
-type Asked = { file: BackupFile; locked: boolean; wrong: boolean };
-
-export function BackupCard({ text, app, onExport, onImport, locked, fileName, accept = ".json,application/json", hueIndex, labelKeys, children }: BackupCardProps) {
+export function BackupCard({
+  text,
+  app,
+  onExport,
+  onImport,
+  locked,
+  check,
+  sealable = false,
+  fileName,
+  accept = ".json,application/json",
+  hueIndex,
+  labelKeys,
+  children,
+}: BackupCardProps) {
   const keys: BackupCardLabelKeys = { ...BACKUP_CARD_KEYS, ...labelKeys };
   const input = useRef<HTMLInputElement>(null);
   const [exporting, setExporting] = useState(false);
-  const [asked, setAsked] = useState<Asked | null>(null);
+  const [asked, setAsked] = useState<BackupAsked | null>(null);
   const [password, setPassword] = useState("");
   const [confirmed, setConfirmed] = useState(false);
+  const [sealed, setSealed] = useState(false);
   const [busy, setBusy] = useState<"export" | "import" | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   // Keys the message, so each failure remounts it and shakes again.
   const [failures, setFailures] = useState(0);
+  const question = asked && backupImportQuestion(asked, text, check !== undefined);
 
   function fail(e: unknown) {
     setFailed(e instanceof Error ? e.message : String(e));
     setFailures((n) => n + 1);
   }
 
-  function ask(next: Asked | null) {
+  function ask(next: BackupAsked | null) {
     setPassword("");
     setAsked(next);
   }
 
-  function runExport(key: string) {
+  function runExport(key: string, seal: boolean) {
     setBusy("export");
     setFailed(null);
-    onExport(key)
+    onExport(key, { sealed: seal })
       .then((data) => {
-        if (data) saveBackupFile(fileName ?? backupFileName(app), data);
+        if (data) saveBackupFile(fileName ?? backupFileName(app, undefined, backupExtension(data, seal)), data);
       }, fail)
       .finally(() => setBusy(null));
   }
 
-  function runImport(file: BackupFile, key: string) {
+  // Nothing was replaced on a refusal, so the window comes back for the secret.
+  function refused(e: unknown, file: BackupFile, secret: BackupSecretText | null, key: string) {
+    if (isBackupPasswordError(e)) ask({ file, secret: secret ?? backupSecret(true, text), wrong: key !== "", key: "" });
+    else fail(e);
+  }
+
+  function run(file: BackupFile, secret: BackupSecretText | null, key: string, report: readonly string[] | undefined) {
     setBusy("import");
     setFailed(null);
-    onImport(file, key)
-      .then(undefined, (e: unknown) => {
-        // Nothing was replaced, so the window comes back for the password.
-        if (isBackupPasswordError(e)) ask({ file, locked: true, wrong: key !== "" });
-        else fail(e);
-      })
-      .finally(() => setBusy(null));
+    const step = check && !report ? check(file, key).then((lines) => ask({ file, secret, wrong: false, report: lines, key })) : onImport(file, key);
+    step.then(undefined, (e: unknown) => refused(e, file, secret, key)).finally(() => setBusy(null));
+  }
+
+  function picked(file: BackupFile) {
+    const secret = backupSecret(locked?.(file), text);
+    if (check && !secret) run(file, null, "", undefined);
+    else ask({ file, secret, wrong: false, key: "" });
   }
 
   return (
@@ -105,6 +137,7 @@ export function BackupCard({ text, app, onExport, onImport, locked, fileName, ac
           onClick={() => {
             setPassword("");
             setConfirmed(false);
+            setSealed(false);
             setExporting(true);
           }}
         />
@@ -116,7 +149,7 @@ export function BackupCard({ text, app, onExport, onImport, locked, fileName, ac
           hidden
           onChange={(e) => {
             void readBackupFile(e.currentTarget).then((file) => {
-              if (file) ask({ file, locked: locked?.(file) ?? false, wrong: false });
+              if (file) picked(file);
             });
           }}
         />
@@ -140,23 +173,32 @@ export function BackupCard({ text, app, onExport, onImport, locked, fileName, ac
               label: text.export,
               labelKey: keys.export,
               primary: true,
-              disabled: !backupExportReady(password, confirmed),
-              onClick: () => runExport(password),
+              disabled: !sealed && !backupExportReady(password, confirmed),
+              onClick: () => runExport(sealed ? "" : password, sealed),
             },
           ]}
         >
           <p className="glim-modal-question">{text.exportAsk}</p>
-          <p className="glim-modal-text">{text.exportHint}</p>
-          <FieldRow label={text.password}>
-            <PasswordField
-              value={password}
-              autoComplete="new-password"
-              text={text.passwordField}
-              confirm
-              onConfirmedChange={setConfirmed}
-              onChange={(e) => setPassword(e.currentTarget.value)}
-            />
-          </FieldRow>
+          {sealable && (
+            <FieldRow label={withApp(text.seal, app)} hint={withApp(text.sealHint, app)}>
+              <Toggle checked={sealed} onChange={setSealed} label={withApp(text.seal, app)} hideLabel />
+            </FieldRow>
+          )}
+          {!sealed && (
+            <>
+              <p className="glim-modal-text">{text.exportHint}</p>
+              <FieldRow label={text.password}>
+                <PasswordField
+                  value={password}
+                  autoComplete="new-password"
+                  text={text.passwordField}
+                  confirm
+                  onConfirmedChange={setConfirmed}
+                  onChange={(e) => setPassword(e.currentTarget.value)}
+                />
+              </FieldRow>
+            </>
+          )}
         </Window>
       )}
 
@@ -164,7 +206,7 @@ export function BackupCard({ text, app, onExport, onImport, locked, fileName, ac
         <Window
           title={text.import}
           size="small"
-          closeOnBackdrop={!asked.locked}
+          closeOnBackdrop={!asked.secret}
           text={{ cancel: text.cancel, close: text.cancel }}
           onClose={() => ask(null)}
           actions={[
@@ -172,20 +214,26 @@ export function BackupCard({ text, app, onExport, onImport, locked, fileName, ac
               label: text.import,
               labelKey: keys.import,
               primary: true,
-              disabled: asked.locked && password === "",
-              onClick: () => runImport(asked.file, password),
+              disabled: !asked.report && asked.secret !== null && password === "",
+              onClick: () => run(asked.file, asked.secret, asked.report ? asked.key : password, asked.report),
             },
           ]}
         >
-          <p className="glim-modal-question">{fill(text.importAsk, { file: asked.file.name })}</p>
-          {asked.locked && (
-            <FieldRow label={text.password}>
+          {question && <p className="glim-modal-question">{question}</p>}
+          {asked.report ? (
+            <ul className="glim-backup-report">
+              {asked.report.map((line, i) => (
+                <li key={i}>{line}</li>
+              ))}
+            </ul>
+          ) : asked.secret && (
+            <FieldRow label={asked.secret.label}>
               <PasswordField
                 value={password}
                 autoComplete="current-password"
                 text={text.passwordField}
-                note={text.locked}
-                error={asked.wrong ? text.wrongPassword : undefined}
+                note={asked.secret.note}
+                error={asked.wrong ? asked.secret.wrong : undefined}
                 onChange={(e) => {
                   setPassword(e.currentTarget.value);
                   if (asked.wrong) setAsked({ ...asked, wrong: false });

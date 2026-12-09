@@ -1042,6 +1042,14 @@ import { componentText } from "@glimstone/core";
         <code>at</code> has no time row, for an app that backs up on its own clock every few days.
       </p>
       <Demo name="AutoBackupCardSealed" />
+      <H2>Copies without a lock</H2>
+      <p>
+        An app that leaves the copies unlocked sets <code>sealed={"{false}"}</code> and hands in no{" "}
+        <code>onPassword</code>. The row then reads Not locked in a warning pill, and its bubble says why the folder
+        matters. <code>folderError</code> is the app's reason a folder cannot stand, and it stays under the folder field
+        until the app takes it back.
+      </p>
+      <Demo name="AutoBackupCardUnlocked" />
       <H2>Rules</H2>
       <ul>
         <li>While the switch is off, the schedule, the folder and the password are gone and only the latest backup stays.</li>
@@ -1101,11 +1109,25 @@ import { BackupPasswordError, componentText } from "@glimstone/core";
         <code>onImport</code> brings the window back with the password field, and any other rejection's message stands
         under the buttons.
       </p>
+      <H2>Sealed files and a check before the import</H2>
+      <p>
+        With <code>sealable</code> the export window offers to seal the file with the app's key. Sealed, the password
+        field goes, <code>onExport</code> hears an empty password and <code>{"{ sealed: true }"}</code>, and a Blob is
+        saved with the ending <code>.sealed</code>. A Blob of type <code>application/zip</code> is saved as{" "}
+        <code>.zip</code>. A picked file comes with <code>data</code>, the file itself, so an archive reaches the app
+        whole, and <code>accept</code> can offer <code>.zip</code> and <code>.sealed</code>.
+      </p>
+      <p>
+        <code>locked</code> may answer the words of another secret in place of <code>true</code>, such as the key of the
+        instance that sealed the file. With <code>check</code>, the app reads the file first and answers what it holds, a
+        line each. The window shows the lines and imports only once that is confirmed.
+      </p>
+      <Demo name="BackupCardChecked" />
       <H2>Rules</H2>
       <ul>
         <li>Export and Import are neutral and share one line at the card's end. The page's one accent button is its own.</li>
         <li>The password is optional. Typed, it is asked for twice, and Export waits until both agree.</li>
-        <li>Import always asks first, naming the file, since the settings it replaces are gone afterwards.</li>
+        <li>Import always asks first, naming the file, since the settings it replaces are gone afterwards. With a check it asks once, over the report.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="BackupCard" />
@@ -2091,6 +2113,7 @@ export function PathFieldPage() {
         <li>The path is set in monospace, and the field takes the focus back once the picker has answered.</li>
         <li>The button is an ordinary icon button that follows the label mode. <code>glyph</code> swaps the open folder for a file.</li>
         <li>With less than 20rem of room, or with <code>compact</code>, the button shows its glyph alone and leaves the room to the path.</li>
+        <li><code>error</code> draws the same line a text field does, under the field and its button.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="PathField" />

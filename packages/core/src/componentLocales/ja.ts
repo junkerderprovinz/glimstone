@@ -71,6 +71,8 @@ export const ja: ComponentWords = {
     passwordRemove: "パスワードを削除",
     sealed: "{app} がロック",
     sealedHint: "{app} はすべてのバックアップのパスワードを独自のキーでロックするので、ここで設定するパスワードはありません。",
+    unlocked: "ロックなし",
+    unlockedHint: "{app} はバックアップをロックしないため、フォルダーを開ける人なら誰でも中のパスワードを読めます。ご自分だけが開けるフォルダーを選んでください。",
   },
   backupCard: {
     title: "設定のバックアップ",
@@ -84,6 +86,9 @@ export const ja: ComponentWords = {
     locked: "このファイルにはパスワードがあります。入力すると設定をインポートします。",
     wrongPassword: "このパスワードではファイルを開けません。",
     cancel: "キャンセル",
+    seal: "{app} の鍵で封印",
+    sealHint: "同じ鍵を持つ {app} のインスタンスだけがファイルを開けるため、パスワードは要りません。",
+    reportAsk: "{file} の内容は次のとおりです。今の設定の代わりにこの設定をインポートしますか？",
   },
   versionCard: {
     title: "バージョン",

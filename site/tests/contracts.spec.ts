@@ -3204,6 +3204,50 @@ test.describe("ContextMenu", () => {
     await expect(sortMenu(page)).toHaveCount(0);
   });
 
+  test("[menu-sub-nested] a submenu's row opens a deeper menu by key and by pointer", async ({ page }) => {
+    await openMenu(page);
+    const group = page.getByRole("menu", { name: "Group" });
+    const date = page.getByRole("menu", { name: "By date" });
+    await menu(page).getByRole("menuitem", { name: "Group" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(group.getByRole("menuitemcheckbox", { name: "By kind" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowRight");
+    await expect(date.getByRole("menuitemradio", { name: "Day" })).toBeFocused();
+    const row = (await group.getByRole("menuitem", { name: /^By date/ }).boundingBox())!;
+    const deep = (await date.boundingBox())!;
+    expect(deep.x).toBeGreaterThanOrEqual(row.x + row.width);
+    await page.keyboard.press("ArrowLeft");
+    await expect(date).toHaveCount(0);
+    await expect(group.getByRole("menuitem", { name: /^By date/ })).toBeFocused();
+    await group.getByRole("menuitem", { name: /^By date/ }).hover();
+    await expect(date).toBeVisible();
+    await group.getByRole("menuitemcheckbox", { name: "By kind" }).hover();
+    await expect(date).toHaveCount(0);
+    await expect(group).toBeVisible();
+    await group.getByRole("menuitem", { name: /^By date/ }).hover();
+    await date.getByRole("menuitemradio", { name: "Year" }).click();
+    await expect(page.getByRole("menu")).toHaveCount(0);
+    await openMenu(page);
+    await menu(page).getByRole("menuitem", { name: "Group" }).hover();
+    await expect(group.getByRole("menuitem", { name: /^By date/ }).locator(".glim-menu-detail")).toHaveText("Year");
+  });
+
+  test("[menu-detail] a detail stands quiet before the caret and names the row", async ({ page }) => {
+    await openMenu(page);
+    const sort = menu(page).getByRole("menuitem", { name: "Sort by Name", exact: true });
+    await expect(sort).toHaveCount(1);
+    const detail = (await sort.locator(".glim-menu-detail").boundingBox())!;
+    const caret = (await sort.locator(".glim-menu-caret").boundingBox())!;
+    const label = (await sort.locator(".glim-menu-label").boundingBox())!;
+    expect(detail.x).toBeGreaterThan(label.x);
+    expect(caret.x).toBeGreaterThanOrEqual(detail.x + detail.width);
+    const colour = (el: Element) => getComputedStyle(el).color;
+    expect(await sort.locator(".glim-menu-detail").evaluate(colour)).not.toBe(await sort.locator(".glim-menu-label").evaluate(colour));
+    await sort.hover();
+    await expect.poll(() => sort.locator(".glim-menu-detail").evaluate(colour)).toBe(await sort.locator(".glim-menu-label").evaluate(colour));
+  });
+
   test("[menu-head-edit] the pencil is a row named by its tip", async ({ page }) => {
     await openMenu(page);
     await page.keyboard.press("End");
@@ -3434,6 +3478,18 @@ test.describe("MenuBar", () => {
     const box = await word(page, "File").evaluate((e) => ({ h: e.getBoundingClientRect().height, size: getComputedStyle(e).fontSize }));
     expect(box.h).toBeCloseTo(30, 0);
     expect(box.size).toBe("14px");
+  });
+
+  test("[bar-sub] a bar's submenu row shows its detail and opens its menu", async ({ page }) => {
+    await open(page, "/components/menu-bar");
+    const bar = stage(page, "MenuBarDemo").getByRole("menubar", { name: "Menu" });
+    await bar.getByRole("menuitem", { name: "View" }).click();
+    const layout = page.getByRole("menuitem", { name: "Layout Details", exact: true });
+    await expect(layout.locator(".glim-menu-detail")).toHaveText("Details");
+    await layout.hover();
+    await page.getByRole("menu", { name: "Layout" }).getByRole("menuitemradio", { name: "Tiles" }).click();
+    await bar.getByRole("menuitem", { name: "View" }).click();
+    await expect(page.getByRole("menuitem", { name: "Layout Tiles", exact: true })).toHaveCount(1);
   });
 });
 
@@ -3852,6 +3908,23 @@ test.describe("PathField", () => {
     await open(page, "/components/path-field");
     await expect(field(page)).toHaveAttribute("data-hook", "target");
     await expect(button(page)).toHaveAttribute("data-pick-for", "target");
+  });
+
+  test("[path-error] the error line stands under the field and the button", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const folder = stage(page, "AutoBackupCardUnlocked").locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: /^Backup folder$/ }) });
+    const input = folder.locator(".glim-path input");
+    const line = folder.locator(".glim-field-error");
+    await expect(input).toHaveAttribute("aria-invalid", "true");
+    const id = await line.getAttribute("id");
+    expect(id).toBeTruthy();
+    expect((await input.getAttribute("aria-describedby"))!.split(" ")).toContain(id);
+    const path = (await folder.locator(".glim-path").boundingBox())!;
+    const under = (await line.boundingBox())!;
+    expect(under.y).toBeGreaterThanOrEqual(path.y + path.height - 1);
+    await input.fill("/mnt/user/backups");
+    await expect(input).not.toHaveAttribute("aria-invalid", "true");
+    await expect(folder.locator('.glim-field-error:not([data-closing])')).toHaveCount(0);
   });
 });
 
@@ -6654,6 +6727,27 @@ test.describe("AutoBackupCard", () => {
     await expect(sealed.locator(".glim-field-row-label", { hasText: /^Days between backups$/ })).toHaveCount(1);
     await expect(row(page, "Time of day")).toHaveCount(1);
   });
+
+  test("[backup-unlocked] an app that leaves the copies unlocked says so and warns", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const unlocked = stage(page, "AutoBackupCardUnlocked").locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: /^Backup password$/ }) });
+    await expect(unlocked.locator(".glim-pill")).toHaveText("Not locked");
+    await expect(unlocked.locator(".glim-pill")).toHaveClass(/glim-pill--warn/);
+    await expect(unlocked.locator("input")).toHaveCount(0);
+    await expect(unlocked.getByRole("button", { name: /password/ })).toHaveCount(0);
+    await expect(unlocked.locator(".glim-info-icon")).toHaveAttribute("aria-label", /^Bravo leaves the backups unlocked/);
+  });
+
+  test("[backup-folder-error] the app's folder error stands under the folder field", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const folder = stage(page, "AutoBackupCardUnlocked").locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: /^Backup folder$/ }) });
+    await expect(folder.locator(".glim-field-error")).toHaveText("Use a full path that starts with /.");
+    await folder.getByRole("button", { name: "Choose a folder" }).click();
+    await expect(folder.locator("input")).toHaveValue("/mnt/user/backups/bravo");
+    await expect(folder.locator('.glim-field-error:not([data-closing])')).toHaveCount(0);
+    await folder.locator("input").fill("bravo");
+    await expect(folder.locator(".glim-field-error")).toHaveText("Use a full path that starts with /.");
+  });
 });
 
 test.describe("BackupCard", () => {
@@ -6783,6 +6877,75 @@ test.describe("BackupCard", () => {
     expect(card.x).toBeGreaterThanOrEqual(0);
     expect(card.x + card.width).toBeLessThanOrEqual(390);
     expect(await wide()).toBe(false);
+  });
+
+  test.describe("checked", () => {
+    const checked = (page: Page) => stage(page, "BackupCardChecked");
+    const told = (page: Page) => checked(page).locator('[data-hook="said"]');
+    const SEALED = JSON.stringify({ app: "Bravo", locked: false, sealed: true, settings: { theme: "dark" } });
+
+    async function pickInto(page: Page, name: string, text: string, mimeType = "application/json") {
+      const chooser = page.waitForEvent("filechooser");
+      await checked(page).getByRole("button", { name: "Import settings" }).click();
+      const picker = await chooser;
+      await picker.setFiles({ name, mimeType, buffer: Buffer.from(text) });
+      await expect(dialog(page)).toBeVisible();
+    }
+
+    test("[backup-card-seal] a sealed export needs no password and keeps its own ending", async ({ page }) => {
+      await open(page, "/components/backup-card");
+      await checked(page).getByRole("button", { name: "Export settings" }).click();
+      const seal = dialog(page).getByRole("switch", { name: "Seal with the key of Bravo" });
+      await expect(seal).not.toBeChecked();
+      await expect(dialog(page).locator('input[type="password"]')).toHaveCount(1);
+      await seal.click();
+      await expect(dialog(page).locator('input[type="password"]')).toHaveCount(0);
+      await expect(dialog(page).locator(".glim-modal-text")).toHaveCount(0);
+      await expect(dialog(page).locator(".glim-info-icon")).toHaveAttribute("aria-label", /^Only an instance of Bravo with the same key/);
+      const download = page.waitForEvent("download");
+      await dialog(page).getByRole("button", { name: "Export settings" }).click();
+      expect((await download).suggestedFilename()).toMatch(/^bravo-\d{4}-\d{2}-\d{2}\.sealed$/);
+      await expect(told(page)).toHaveText("Exported sealed.");
+    });
+
+    test("[backup-card-archive] Import offers zip and sealed files and hands the file on whole", async ({ page }) => {
+      await open(page, "/components/backup-card");
+      await expect(checked(page).locator('input[type="file"]')).toHaveAttribute("accept", ".json,.sealed,.zip");
+      await expect(demo(page).locator('input[type="file"]')).toHaveAttribute("accept", ".json,application/json");
+      await pickInto(page, "bravo.zip", PLAIN, "application/zip");
+      await expect(dialog(page).locator(".glim-backup-report li").last()).toHaveText(`Read from ${Buffer.byteLength(PLAIN)} bytes`);
+    });
+
+    test("[backup-card-secret] a file sealed by another instance asks for its key in the app's words", async ({ page }) => {
+      await open(page, "/components/backup-card");
+      await pickInto(page, "bravo.sealed", SEALED, "application/octet-stream");
+      const field = dialog(page).locator('input[type="password"]');
+      await expect(dialog(page).locator(".glim-field-row-label")).toHaveText("App key");
+      await expect(dialog(page).locator(".glim-field-note")).toHaveText("Another instance of Bravo sealed this file. Enter its app key to open it.");
+      await expect(dialog(page).locator(".glim-modal-question")).toHaveCount(0);
+      await field.fill("castle-keep");
+      await dialog(page).getByRole("button", { name: "Import settings" }).click();
+      await expect(dialog(page).locator(".glim-field-error")).toHaveText("That key doesn't open this file.");
+      await dialog(page).locator('input[type="password"]').fill("bravo-key");
+      await dialog(page).getByRole("button", { name: "Import settings" }).click();
+      await expect(dialog(page).locator(".glim-backup-report li")).toHaveCount(3);
+      await dialog(page).getByRole("button", { name: "Import settings" }).click();
+      await expect(told(page)).toHaveText("Imported bravo.sealed.");
+    });
+
+    test("[backup-card-check] the report stands under one question and only Import goes on", async ({ page }) => {
+      await open(page, "/components/backup-card");
+      await pickInto(page, "bravo-plain.json", PLAIN);
+      await expect(dialog(page).locator(".glim-modal-question")).toHaveText("Here is what bravo-plain.json holds. Import these settings in place of the current ones?");
+      await expect(dialog(page).locator(".glim-backup-report li")).toHaveText(["Theme: dark", "Language: English", `Read from ${Buffer.byteLength(PLAIN)} bytes`]);
+      await dialog(page).getByRole("button", { name: "Cancel" }).click();
+      await expect(dialog(page)).toHaveCount(0);
+      await expect(told(page)).toHaveText("Nothing yet.");
+      await pickInto(page, "bravo-plain.json", PLAIN);
+      await dialog(page).getByRole("button", { name: "Import settings" }).click();
+      await expect(dialog(page)).toHaveCount(0);
+      await expect(told(page)).toHaveText("Imported bravo-plain.json.");
+    });
   });
 });
 

@@ -83,6 +83,8 @@ export const pl: ComponentWords = {
     passwordRemove: "Usuń hasło",
     sealed: "Zablokowane przez {app}",
     sealedHint: "{app} blokuje hasła w każdej kopii zapasowej własnym kluczem, więc nie ma tu hasła do ustawienia.",
+    unlocked: "Niezablokowane",
+    unlockedHint: "{app} nie blokuje kopii zapasowych, więc każdy, kto może otworzyć folder, przeczyta zapisane w nich hasła. Wybierz folder, do którego dostęp masz tylko ty.",
   },
   backupCard: {
     title: "Kopia zapasowa ustawień",
@@ -96,6 +98,9 @@ export const pl: ComponentWords = {
     locked: "Ten plik ma hasło. Wpisz je, aby zaimportować ustawienia.",
     wrongPassword: "To hasło nie otwiera tego pliku.",
     cancel: "Anuluj",
+    seal: "Zapieczętuj kluczem {app}",
+    sealHint: "Plik otworzy tylko instancja {app} z tym samym kluczem, więc nie potrzebuje hasła.",
+    reportAsk: "Oto co zawiera {file}. Zaimportować te ustawienia w miejsce obecnych?",
   },
   versionCard: {
     title: "Wersja",

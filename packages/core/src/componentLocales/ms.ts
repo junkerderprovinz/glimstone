@@ -81,6 +81,8 @@ export const ms: ComponentWords = {
     passwordRemove: "Buang kata laluan",
     sealed: "Dikunci oleh {app}",
     sealedHint: "{app} mengunci kata laluan dalam setiap sandaran dengan kuncinya sendiri, jadi tiada kata laluan untuk ditetapkan di sini.",
+    unlocked: "Tidak dikunci",
+    unlockedHint: "{app} tidak mengunci sandaran, jadi sesiapa yang boleh membuka folder itu boleh membaca kata laluan di dalamnya. Pilih folder yang hanya anda boleh capai.",
   },
   backupCard: {
     title: "Sandaran tetapan",
@@ -94,6 +96,9 @@ export const ms: ComponentWords = {
     locked: "Fail ini mempunyai kata laluan. Masukkannya untuk mengimport tetapan.",
     wrongPassword: "Kata laluan itu tidak membuka fail ini.",
     cancel: "Batal",
+    seal: "Meterai dengan kunci {app}",
+    sealHint: "Hanya instans {app} dengan kunci yang sama boleh membuka fail ini, jadi ia tidak memerlukan kata laluan.",
+    reportAsk: "Inilah kandungan {file}. Import tetapan ini sebagai ganti tetapan semasa?",
   },
   versionCard: {
     title: "Versi",

@@ -78,6 +78,8 @@ export const cs: ComponentWords = {
     passwordRemove: "Odebrat heslo",
     sealed: "Zamčeno aplikací {app}",
     sealedHint: "{app} zamyká hesla v každé záloze vlastním klíčem, takže tu žádné heslo nastavovat není potřeba.",
+    unlocked: "Nezamčeno",
+    unlockedHint: "{app} zálohy nezamyká, takže kdo otevře složku, přečte si v nich hesla. Vyber složku, ke které se dostaneš jen ty.",
   },
   backupCard: {
     title: "Záloha nastavení",
@@ -91,6 +93,9 @@ export const cs: ComponentWords = {
     locked: "Tento soubor má heslo. Zadej ho a nastavení se naimportují.",
     wrongPassword: "Tohle heslo soubor neotevře.",
     cancel: "Zrušit",
+    seal: "Zapečetit klíčem aplikace {app}",
+    sealHint: "Soubor otevře jen instance aplikace {app} se stejným klíčem, takže nepotřebuje heslo.",
+    reportAsk: "Tohle obsahuje soubor {file}. Importovat tato nastavení místo současných?",
   },
   versionCard: {
     title: "Verze",

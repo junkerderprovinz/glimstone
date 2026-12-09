@@ -87,6 +87,8 @@ export const es: ComponentWords = {
     passwordRemove: "Quitar la contraseña",
     sealed: "Bloqueado por {app}",
     sealedHint: "{app} bloquea las contraseñas de cada copia de seguridad con una clave propia, así que aquí no hay contraseña que poner.",
+    unlocked: "Sin bloquear",
+    unlockedHint: "{app} no bloquea las copias de seguridad, así que cualquiera que pueda abrir la carpeta puede leer las contraseñas que contienen. Elige una carpeta a la que solo llegues tú.",
   },
   backupCard: {
     title: "Copia de seguridad de los ajustes",
@@ -100,6 +102,9 @@ export const es: ComponentWords = {
     locked: "Este archivo tiene contraseña. Escríbela para importar los ajustes.",
     wrongPassword: "Esa contraseña no abre este archivo.",
     cancel: "Cancelar",
+    seal: "Sellar con la clave de {app}",
+    sealHint: "Solo una instancia de {app} con la misma clave puede abrir el archivo, así que no necesita contraseña.",
+    reportAsk: "Esto es lo que contiene {file}. ¿Importar estos ajustes en lugar de los actuales?",
   },
   versionCard: {
     title: "Versión",

@@ -10,6 +10,7 @@ export default function ContextMenuRows() {
   const [hidden, setHidden] = createSignal(false);
   const [sort, setSort] = createSignal("Name");
   const [kind, setKind] = createSignal(true);
+  const [date, setDate] = createSignal("Month");
   let more!: HTMLButtonElement;
 
   const items = (): MenuEntry[] => [
@@ -20,6 +21,7 @@ export default function ContextMenuRows() {
     "-",
     {
       label: "Sort by",
+      detail: sort(),
       subId: "demo-sort-menu",
       glyph: glyph("IconSort"),
       sub: ["Name", "Size", "Modified"].map((s) => ({ label: s, checked: sort() === s, radio: true, onSelect: () => setSort(s) })),
@@ -27,7 +29,14 @@ export default function ContextMenuRows() {
     {
       label: "Group",
       glyph: glyph("IconFiles"),
-      sub: [{ label: "By kind", checked: kind(), onSelect: () => setKind((k) => !k) }],
+      sub: [
+        { label: "By kind", checked: kind(), onSelect: () => setKind((k) => !k) },
+        {
+          label: "By date",
+          detail: date(),
+          sub: ["Day", "Month", "Year"].map((d) => ({ label: d, checked: date() === d, radio: true, onSelect: () => setDate(d) })),
+        },
+      ],
     },
     { label: "Show hidden files", checked: hidden(), onSelect: () => setHidden((h) => !h) },
     { label: "Select the same kind", glyph: glyph("IconSelectAll"), count: 3, onSelect: () => setLast("Select the same kind") },

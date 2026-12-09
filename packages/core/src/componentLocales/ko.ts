@@ -71,6 +71,8 @@ export const ko: ComponentWords = {
     passwordRemove: "비밀번호 제거",
     sealed: "{app}이(가) 잠금",
     sealedHint: "{app}은(는) 모든 백업의 비밀번호를 자체 키로 잠그므로 여기서 설정할 비밀번호가 없습니다.",
+    unlocked: "잠기지 않음",
+    unlockedHint: "{app}은(는) 백업을 잠그지 않으므로 폴더를 열 수 있는 사람은 누구나 그 안의 비밀번호를 읽을 수 있습니다. 본인만 들어갈 수 있는 폴더를 고르세요.",
   },
   backupCard: {
     title: "설정 백업",
@@ -84,6 +86,9 @@ export const ko: ComponentWords = {
     locked: "이 파일에는 비밀번호가 있습니다. 입력하면 설정을 가져옵니다.",
     wrongPassword: "이 비밀번호로는 파일이 열리지 않습니다.",
     cancel: "취소",
+    seal: "{app}의 키로 봉인",
+    sealHint: "같은 키를 가진 {app} 인스턴스만 파일을 열 수 있으므로 비밀번호가 필요 없습니다.",
+    reportAsk: "{file}에 담긴 내용입니다. 지금 설정 대신 이 설정을 가져올까요?",
   },
   versionCard: {
     title: "버전",

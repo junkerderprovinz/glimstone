@@ -82,6 +82,8 @@ export const ca: ComponentWords = {
     passwordRemove: "Elimina la contrasenya",
     sealed: "Bloquejat per {app}",
     sealedHint: "{app} bloqueja les contrasenyes de cada còpia de seguretat amb una clau pròpia, així que aquí no cal posar cap contrasenya.",
+    unlocked: "Sense bloquejar",
+    unlockedHint: "{app} no bloqueja les còpies de seguretat, així que qualsevol que pugui obrir la carpeta hi pot llegir les contrasenyes. Tria una carpeta a la qual només arribis tu.",
   },
   backupCard: {
     title: "Còpia de seguretat de la configuració",
@@ -95,6 +97,9 @@ export const ca: ComponentWords = {
     locked: "Aquest fitxer té contrasenya. Escriu-la per importar la configuració.",
     wrongPassword: "Aquesta contrasenya no obre el fitxer.",
     cancel: "Cancel·la",
+    seal: "Segella amb la clau de {app}",
+    sealHint: "Només una instància de {app} amb la mateixa clau pot obrir el fitxer, així que no necessita contrasenya.",
+    reportAsk: "Això és el que conté {file}. Vols importar aquesta configuració en lloc de l'actual?",
   },
   versionCard: {
     title: "Versió",

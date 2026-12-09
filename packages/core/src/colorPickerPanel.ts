@@ -17,7 +17,8 @@ import {
   type ColorPickerPanelText,
 } from "./colorPicker.ts";
 import { getLabelMode, subscribeLabelMode } from "./controls.ts";
-import { markSvg, MARKS, type Mark } from "./marks.ts";
+import { MARKS, type Mark } from "./marks.ts";
+import { markNode } from "./svgNode.ts";
 
 export interface ColorPickerOptions {
   /** The colour the picker starts from, as `#rrggbb`. */
@@ -54,8 +55,10 @@ export interface MountedColorPicker {
   destroy: () => void;
 }
 
-function svg(mark: Mark): string {
-  return markSvg(mark).replace("<svg ", '<svg class="glim-mark" ');
+function svg(mark: Mark): SVGSVGElement {
+  const el = markNode(mark);
+  el.classList.add("glim-mark");
+  return el;
 }
 
 /**
@@ -130,7 +133,7 @@ export function mountColorPicker(host: HTMLElement, options: ColorPickerOptions)
     dropper.className = "glim-btn-bare glim-icon-btn";
     dropper.setAttribute("aria-label", words.eyedropper);
     dropper.dataset.tip = words.eyedropper;
-    dropper.innerHTML = svg(MARKS.eyedropper);
+    dropper.append(svg(MARKS.eyedropper));
     const reach = () => takePageHue(dropper);
     dropper.addEventListener("pointerenter", reach);
     dropper.addEventListener("focus", reach);
@@ -163,8 +166,15 @@ export function mountColorPicker(host: HTMLElement, options: ColorPickerOptions)
     for (const [key, value] of Object.entries(view.style ?? {})) apply.style.setProperty(key, value);
     if (view.tip) apply.dataset.tip = view.tip;
     else delete apply.dataset.tip;
-    apply.innerHTML = `${view.showGlyph ? `<span class="glim-btn-glyph">${svg(MARKS.check)}</span>` : ""}<span class="${view.labelClass}"></span>`;
-    apply.lastElementChild!.textContent = words.apply;
+    const name = document.createElement("span");
+    name.className = view.labelClass;
+    name.textContent = words.apply;
+    if (view.showGlyph) {
+      const glyph = document.createElement("span");
+      glyph.className = "glim-btn-glyph";
+      glyph.append(svg(MARKS.check));
+      apply.replaceChildren(glyph, name);
+    } else apply.replaceChildren(name);
   }
   drawApply();
   const unsubscribe = subscribeLabelMode(drawApply);

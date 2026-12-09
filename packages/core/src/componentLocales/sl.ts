@@ -83,6 +83,8 @@ export const sl: ComponentWords = {
     passwordRemove: "Odstrani geslo",
     sealed: "Zaklenil {app}",
     sealedHint: "{app} zaklene gesla v vsaki varnostni kopiji z lastnim ključem, zato tu ni gesla za nastavitev.",
+    unlocked: "Ni zaklenjeno",
+    unlockedHint: "{app} varnostnih kopij ne zaklepa, zato lahko vsak, ki odpre mapo, prebere gesla v njih. Izberi mapo, do katere prideš samo ti.",
   },
   backupCard: {
     title: "Varnostna kopija nastavitev",
@@ -96,6 +98,9 @@ export const sl: ComponentWords = {
     locked: "Ta datoteka ima geslo. Vnesi ga, da uvoziš nastavitve.",
     wrongPassword: "To geslo ne odpre te datoteke.",
     cancel: "Prekliči",
+    seal: "Zapečati s ključem aplikacije {app}",
+    sealHint: "Datoteko lahko odpre samo instanca aplikacije {app} z istim ključem, zato ne potrebuje gesla.",
+    reportAsk: "To je v {file}. Uvozim te nastavitve namesto trenutnih?",
   },
   versionCard: {
     title: "Različica",

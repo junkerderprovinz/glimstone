@@ -29,6 +29,7 @@
       items: [
         {
           label: "Layout",
+          detail: layout,
           glyph: glyph("IconTabApps"),
           sub: ["Details", "List", "Tiles"].map((l) => ({ label: l, checked: layout === l, radio: true, onSelect: () => (layout = l) })),
         },

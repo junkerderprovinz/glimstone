@@ -43,6 +43,9 @@
         <span class="glim-menu-glyph" aria-hidden="true">{#if view.lead === "glyph"}{@render entry.glyph?.()}{/if}</span>
       {/if}
       <span class="glim-menu-label">{entry.label}</span>
+      {#if view.detail}
+        <span class="glim-menu-detail">{entry.detail}</span>
+      {/if}
       {#if view.end === "submenu"}
         <span class="glim-menu-end glim-menu-caret" aria-hidden="true">{@render IconExpand()}</span>
       {:else if view.end === "tick"}

@@ -71,6 +71,8 @@ export const is: ComponentWords = {
     passwordRemove: "Fjarlægja lykilorð",
     sealed: "Læst af {app}",
     sealedHint: "{app} læsir lykilorðunum í hverju afriti með eigin lykli, svo hér er ekkert lykilorð að stilla.",
+    unlocked: "Ekki læst",
+    unlockedHint: "{app} læsir ekki afritunum, svo hver sem getur opnað möppuna getur lesið lykilorðin í þeim. Veldu möppu sem aðeins þú kemst í.",
   },
   backupCard: {
     title: "Afrit af stillingum",
@@ -84,6 +86,9 @@ export const is: ComponentWords = {
     locked: "Þessi skrá er með lykilorð. Sláðu það inn til að flytja inn stillingarnar.",
     wrongPassword: "Þetta lykilorð opnar ekki skrána.",
     cancel: "Hætta við",
+    seal: "Innsigla með lykli {app}",
+    sealHint: "Aðeins tilvik af {app} með sama lykil getur opnað skrána, svo hún þarf ekkert lykilorð.",
+    reportAsk: "Þetta er í {file}. Flytja inn þessar stillingar í stað núverandi stillinga?",
   },
   versionCard: {
     title: "Útgáfa",

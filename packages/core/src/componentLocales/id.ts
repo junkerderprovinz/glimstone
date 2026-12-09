@@ -81,6 +81,8 @@ export const id: ComponentWords = {
     passwordRemove: "Hapus kata sandi",
     sealed: "Dikunci oleh {app}",
     sealedHint: "{app} mengunci kata sandi di setiap cadangan dengan kuncinya sendiri, jadi tidak ada kata sandi yang perlu diatur di sini.",
+    unlocked: "Tidak dikunci",
+    unlockedHint: "{app} tidak mengunci cadangan, jadi siapa pun yang bisa membuka foldernya dapat membaca kata sandi di dalamnya. Pilih folder yang hanya bisa Anda jangkau.",
   },
   backupCard: {
     title: "Cadangan pengaturan",
@@ -94,6 +96,9 @@ export const id: ComponentWords = {
     locked: "File ini memakai kata sandi. Masukkan untuk mengimpor pengaturan.",
     wrongPassword: "Kata sandi itu tidak membuka file ini.",
     cancel: "Batal",
+    seal: "Segel dengan kunci {app}",
+    sealHint: "Hanya instance {app} dengan kunci yang sama yang bisa membuka file ini, jadi tidak perlu kata sandi.",
+    reportAsk: "Inilah isi {file}. Impor pengaturan ini sebagai ganti pengaturan saat ini?",
   },
   versionCard: {
     title: "Versi",

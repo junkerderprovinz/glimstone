@@ -76,6 +76,8 @@ export const no: ComponentWords = {
     passwordRemove: "Fjern passordet",
     sealed: "Låst av {app}",
     sealedHint: "{app} låser passordene i hver sikkerhetskopi med sin egen nøkkel, så det er ikke noe passord å angi her.",
+    unlocked: "Ikke låst",
+    unlockedHint: "{app} låser ikke sikkerhetskopiene, så alle som kan åpne mappen, kan lese passordene i dem. Velg en mappe bare du kommer til.",
   },
   backupCard: {
     title: "Sikkerhetskopi av innstillingene",
@@ -89,6 +91,9 @@ export const no: ComponentWords = {
     locked: "Denne filen har et passord. Skriv det inn for å importere innstillingene.",
     wrongPassword: "Det passordet åpner ikke denne filen.",
     cancel: "Avbryt",
+    seal: "Forsegl med nøkkelen til {app}",
+    sealHint: "Bare en instans av {app} med samme nøkkel kan åpne filen, så den trenger ikke passord.",
+    reportAsk: "Dette er innholdet i {file}. Vil du importere disse innstillingene i stedet for de nåværende?",
   },
   versionCard: {
     title: "Versjon",

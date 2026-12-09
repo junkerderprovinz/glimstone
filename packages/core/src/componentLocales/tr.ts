@@ -71,6 +71,8 @@ export const tr: ComponentWords = {
     passwordRemove: "Parolayı kaldır",
     sealed: "{app} tarafından kilitli",
     sealedHint: "{app}, her yedekteki parolaları kendi anahtarıyla kilitler, bu yüzden burada ayarlanacak bir parola yok.",
+    unlocked: "Kilitli değil",
+    unlockedHint: "{app} yedekleri kilitlemiyor, bu yüzden klasörü açabilen herkes içlerindeki parolaları okuyabilir. Yalnızca senin erişebileceğin bir klasör seç.",
   },
   backupCard: {
     title: "Ayarların yedeği",
@@ -84,6 +86,9 @@ export const tr: ComponentWords = {
     locked: "Bu dosyanın parolası var. Ayarları içe aktarmak için parolayı gir.",
     wrongPassword: "Bu parola dosyayı açmıyor.",
     cancel: "İptal",
+    seal: "{app} anahtarıyla mühürle",
+    sealHint: "Dosyayı yalnızca aynı anahtara sahip bir {app} örneği açabilir, bu yüzden parola gerekmez.",
+    reportAsk: "{file} içinde bunlar var. Bu ayarlar şu ankilerin yerine içe aktarılsın mı?",
   },
   versionCard: {
     title: "Sürüm",

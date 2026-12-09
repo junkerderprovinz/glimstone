@@ -71,6 +71,8 @@ export const zh: ComponentWords = {
     passwordRemove: "移除密码",
     sealed: "由 {app} 锁定",
     sealedHint: "{app} 用自己的密钥锁定每个备份中的密码，所以这里无需设置密码。",
+    unlocked: "未锁定",
+    unlockedHint: "{app} 不会锁定备份，任何能打开该文件夹的人都能读到其中的密码。请选一个只有你能进入的文件夹。",
   },
   backupCard: {
     title: "设置备份",
@@ -84,6 +86,9 @@ export const zh: ComponentWords = {
     locked: "此文件设有密码。输入密码即可导入设置。",
     wrongPassword: "这个密码打不开此文件。",
     cancel: "取消",
+    seal: "用 {app} 的密钥封存",
+    sealHint: "只有持有相同密钥的 {app} 实例才能打开这个文件，所以不需要密码。",
+    reportAsk: "{file} 中包含以下内容。要用这些设置替换当前设置吗？",
   },
   versionCard: {
     title: "版本",

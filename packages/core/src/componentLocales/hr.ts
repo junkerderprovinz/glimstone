@@ -82,6 +82,8 @@ export const hr: ComponentWords = {
     passwordRemove: "Ukloni lozinku",
     sealed: "Zaključao {app}",
     sealedHint: "{app} zaključava lozinke u svakoj sigurnosnoj kopiji vlastitim ključem, pa ovdje nema lozinke za postaviti.",
+    unlocked: "Nije zaključano",
+    unlockedHint: "{app} ne zaključava sigurnosne kopije, pa svatko tko može otvoriti mapu može pročitati lozinke u njima. Odaberi mapu do koje dolaziš samo ti.",
   },
   backupCard: {
     title: "Sigurnosna kopija postavki",
@@ -95,6 +97,9 @@ export const hr: ComponentWords = {
     locked: "Ova datoteka ima lozinku. Upiši je da uvezeš postavke.",
     wrongPassword: "Ta lozinka ne otvara ovu datoteku.",
     cancel: "Odustani",
+    seal: "Zapečati ključem aplikacije {app}",
+    sealHint: "Datoteku može otvoriti samo instanca aplikacije {app} s istim ključem, pa joj ne treba lozinka.",
+    reportAsk: "Ovo sadrži {file}. Uvesti ove postavke umjesto trenutnih?",
   },
   versionCard: {
     title: "Verzija",

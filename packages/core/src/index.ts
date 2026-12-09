@@ -49,6 +49,7 @@ export * from "./listGroup.ts";
 export * from "./listModel.ts";
 export * from "./listRow.ts";
 export * from "./marks.ts";
+export * from "./svgNode.ts";
 export * from "./marquee.ts";
 export * from "./media.ts";
 export * from "./menu.ts";

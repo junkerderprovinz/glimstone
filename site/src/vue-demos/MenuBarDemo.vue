@@ -30,6 +30,7 @@ const menus = computed<MenuBarMenu[]>(() => [
     items: [
       {
         label: "Layout",
+        detail: layout.value,
         glyph: glyph("IconTabApps"),
         sub: ["Details", "List", "Tiles"].map((l) => ({ label: l, checked: layout.value === l, radio: true, onSelect: () => (layout.value = l) })),
       },

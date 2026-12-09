@@ -87,6 +87,8 @@ export const ro: ComponentWords = {
     passwordRemove: "Elimină parola",
     sealed: "Blocat de {app}",
     sealedHint: "{app} blochează parolele din fiecare copie de rezervă cu o cheie proprie, așa că aici nu e nicio parolă de setat.",
+    unlocked: "Neblocat",
+    unlockedHint: "{app} nu blochează copiile de rezervă, așa că oricine poate deschide dosarul poate citi parolele din ele. Alege un dosar la care ajungi doar tu.",
   },
   backupCard: {
     title: "Copie de rezervă a setărilor",
@@ -100,6 +102,9 @@ export const ro: ComponentWords = {
     locked: "Acest fișier are parolă. Introdu-o ca să imporți setările.",
     wrongPassword: "Parola asta nu deschide fișierul.",
     cancel: "Anulează",
+    seal: "Sigilează cu cheia {app}",
+    sealHint: "Doar o instanță {app} cu aceeași cheie poate deschide fișierul, așa că nu are nevoie de parolă.",
+    reportAsk: "Iată ce conține {file}. Imporți aceste setări în locul celor actuale?",
   },
   versionCard: {
     title: "Versiune",
