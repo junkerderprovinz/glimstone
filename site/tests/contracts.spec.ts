@@ -6160,6 +6160,13 @@ test.describe("BackupCard", () => {
   const PLAIN = JSON.stringify({ app: "Bravo", locked: false, settings: { theme: "dark" } });
   const LOCKED = JSON.stringify({ app: "Bravo", locked: true, settings: { theme: "dark" } });
 
+  // Playwright intercepts the picker only while something listens for it, and
+  // switching that on finishes after the call returns. Under load a second
+  // pick's click can beat it, so one listener keeps it on for the whole test.
+  test.beforeEach(({ page }) => {
+    page.on("filechooser", () => {});
+  });
+
   async function pick(page: Page, name: string, text: string) {
     const chooser = page.waitForEvent("filechooser");
     await importButton(page).click();
