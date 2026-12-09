@@ -166,4 +166,9 @@ export const fi: ComponentWords = {
     strong: "Voimakas",
     hint: "Pohjasävy antaa jokaiselle pinnalle häivähdyksen väriä. Se seuraa korostusväriä, kunnes valitset sille oman värin, ja voimakkuus määrää, kuinka paljon sitä näkyy.",
   },
+  region: {
+    label: "Alue",
+    hint: "Miten päivämäärät, kellonajat ja luvut kirjoitetaan.",
+    auto: "Automaattinen ({region})",
+  },
 };

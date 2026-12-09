@@ -11,6 +11,7 @@
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./tokens.css": "./tokens.css",
+    "./flags.css": "./flags.css",
     "./tailwind-theme.css": "./tailwind-theme.css",
     "./glyphs.json": "./glyphs.json",
     "./glyphs-line.json": "./glyphs-line.json",
@@ -18,7 +19,7 @@
     "./tokens/*.json": "./tokens/*.json",
     "./*": { "types": "./dist/*.d.ts", "default": "./dist/*.js" }
   },
-  "files": ["dist", "vanilla", "service-marks", "storage-marks", "mcp-marks", "registry-marks", "vpn-marks", "download-marks", "captcha-marks", "office-marks", "transfer-marks", "identity-marks", "tokens", "tokens.css", "tailwind-theme.css", "figma-variables.json", "glyphs.json", "glyphs-line.json", "LICENSE-lucide.txt", "glyphs.md", "glyph-map.md", "check-bare-buttons.mjs", "check-drift.mjs", "drift-manifest.json", "migrate.mjs"],
+  "files": ["dist", "vanilla", "service-marks", "storage-marks", "mcp-marks", "registry-marks", "vpn-marks", "download-marks", "captcha-marks", "office-marks", "transfer-marks", "identity-marks", "tokens", "tokens.css", "flags", "flags.css", "LICENSE-flag-icons.txt", "tailwind-theme.css", "figma-variables.json", "glyphs.json", "glyphs-line.json", "LICENSE-lucide.txt", "glyphs.md", "glyph-map.md", "check-bare-buttons.mjs", "check-drift.mjs", "drift-manifest.json", "migrate.mjs"],
   "scripts": {
     "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && node ../../scripts/gen-drift-manifest.mjs"
   },

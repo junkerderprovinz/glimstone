@@ -182,4 +182,9 @@ export const ro: ComponentWords = {
     strong: "Puternică",
     hint: "Tonul de bază dă fiecărei suprafețe o tentă de culoare. Urmează accentul până îi alegi o culoare proprie, iar intensitatea stabilește cât de mult se vede.",
   },
+  region: {
+    label: "Regiune",
+    hint: "Cum se scriu datele, orele și numerele.",
+    auto: "Automat ({region})",
+  },
 };

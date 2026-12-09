@@ -178,4 +178,9 @@ export const pl: ComponentWords = {
     strong: "Wyraźna",
     hint: "Ton podstawowy nadaje każdej powierzchni odrobinę koloru. Podąża za kolorem akcentu, dopóki nie wybierzesz mu własnego, a siła decyduje, jak bardzo go widać.",
   },
+  region: {
+    label: "Region",
+    hint: "Jak zapisywane są daty, godziny i liczby.",
+    auto: "Automatycznie ({region})",
+  },
 };

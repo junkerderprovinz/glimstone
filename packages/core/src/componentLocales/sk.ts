@@ -178,4 +178,9 @@ export const sk: ComponentWords = {
     strong: "Výrazná",
     hint: "Základný tón dáva každej ploche nádych farby. Riadi sa farbou zvýraznenia, kým mu nevyberieš vlastnú farbu, a sila určuje, nakoľko je vidieť.",
   },
+  region: {
+    label: "Oblasť",
+    hint: "Ako sa píše dátum, čas a čísla.",
+    auto: "Automaticky ({region})",
+  },
 };

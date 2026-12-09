@@ -171,4 +171,9 @@ export const hu: ComponentWords = {
     strong: "Erős",
     hint: "Az alaptónus minden felületnek egy leheletnyi színt ad. A kiemelőszínt követi, amíg saját színt nem választasz neki, az erősség pedig azt szabja meg, mennyire látszik.",
   },
+  region: {
+    label: "Régió",
+    hint: "Hogyan íródnak a dátumok, időpontok és számok.",
+    auto: "Automatikus ({region})",
+  },
 };

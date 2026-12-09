@@ -3606,6 +3606,9 @@
     height: 1rem;
   }
   .glim-select-glyph svg { width: 0.875rem; height: 0.875rem; }
+  /* A flag is wider than a glyph: an emoji keeps its font's width, a drawn flag is 4:3. */
+  .glim-select-glyph:has(> .glim-flag) { width: auto; height: auto; }
+  .glim-flag { display: inline-block; flex: none; line-height: 1; }
   /* The two smaller sizes. A row keeps the field's height in small type; an
      inset trigger sits inside another field, one step up from its fill. */
   .glim-select-trigger--row,

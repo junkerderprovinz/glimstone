@@ -166,4 +166,9 @@ export const tr: ComponentWords = {
     strong: "Güçlü",
     hint: "Zemin tonu her yüzeye hafif bir renk katar. Siz ona kendi rengini seçene kadar vurgu rengini izler, yoğunluk da ne kadar görüneceğini belirler.",
   },
+  region: {
+    label: "Bölge",
+    hint: "Tarih, saat ve sayıların nasıl yazıldığı.",
+    auto: "Otomatik ({region})",
+  },
 };

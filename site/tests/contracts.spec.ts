@@ -4616,6 +4616,69 @@ test.describe("AccentChoice", () => {
   });
 });
 
+test.describe("RegionPicker", () => {
+  const demo = (page: Page) => stage(page, "RegionPickerBasic");
+  const trigger = (page: Page) => demo(page).locator(".glim-select-trigger");
+  const list = (page: Page) => page.getByRole("listbox", { name: "Region", exact: true });
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+
+  async function pick(page: Page, name: string) {
+    await trigger(page).click();
+    await list(page).getByRole("option", { name, exact: true }).click();
+    await expect(list(page)).toBeHidden();
+  }
+
+  test("[region-auto] Automatic is in force and names the country it found", async ({ page }) => {
+    await open(page, "/components/region-picker");
+    await expect(trigger(page)).toContainText("Automatic (United States)");
+    await expect(trigger(page).locator('.glim-select-glyph .glim-flag[data-flag="us"]')).toHaveCount(1);
+    await expect(said(page)).toHaveText("auto 12/9/2026");
+  });
+
+  test("[region-list] Automatic first, then every country in the language's order with its flag", async ({ page }) => {
+    await open(page, "/components/region-picker");
+    await trigger(page).click();
+    const options = list(page).getByRole("option");
+    await expect(options).toHaveCount(251);
+    await expect(options.nth(0)).toHaveAccessibleName("Automatic (United States)");
+    await expect(options.nth(1)).toHaveAccessibleName("Afghanistan");
+    await expect(options.nth(2)).toHaveAccessibleName("Åland Islands");
+    await expect(options.locator(".glim-flag")).toHaveCount(251);
+    const austria = list(page).getByRole("option", { name: "Austria", exact: true }).locator(".glim-flag");
+    await expect(austria).toHaveAttribute("data-flag", "at");
+    await expect.poll(() => austria.evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/at\.svg|^url\("data:image\/svg/);
+  });
+
+  test("[region-pick] a country hands back its code and the dates follow it", async ({ page }) => {
+    await open(page, "/components/region-picker");
+    await pick(page, "United Kingdom");
+    await expect(said(page)).toHaveText("GB 09/12/2026");
+    await expect(trigger(page)).toContainText("United Kingdom");
+    await expect(trigger(page).locator('.glim-select-glyph .glim-flag[data-flag="gb"]')).toHaveCount(1);
+  });
+
+  test("[region-back] Automatic hands back an empty code", async ({ page }) => {
+    await open(page, "/components/region-picker");
+    await pick(page, "Austria");
+    await expect(said(page)).toHaveText("AT 09/12/2026");
+    await pick(page, "Automatic (United States)");
+    await expect(said(page)).toHaveText("auto 12/9/2026");
+  });
+
+  test("[region-row] in a FieldRow it takes the select field's width and the flag its own", async ({ page }) => {
+    await open(page, "/components/region-picker");
+    const root = demo(page).locator('[data-glim="RegionPicker"]');
+    await expect(root).toHaveClass(/glim-select/);
+    expect(await root.evaluate((el) => !!el.parentElement?.matches(".glim-field-row, .glim-field-row-controls"))).toBe(true);
+    const select = await root.evaluate((el) => el.getBoundingClientRect().width);
+    const row = await root.evaluate((el) => el.parentElement!.getBoundingClientRect().width);
+    expect(select).toBeGreaterThan(row / 3);
+    await pick(page, "Austria");
+    const [slot, flag] = await trigger(page).locator(".glim-select-glyph").evaluate((el) => [el.getBoundingClientRect().width, el.firstElementChild!.getBoundingClientRect().width]);
+    expect(Math.abs(slot - flag)).toBeLessThan(0.5);
+  });
+});
+
 test.describe("ColorChoice", () => {
   const demo = (page: Page) => stage(page, "ColorChoiceBasic");
   const swatch = (page: Page) => demo(page).locator(".glim-color-choice-swatch");

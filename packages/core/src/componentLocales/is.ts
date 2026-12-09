@@ -166,4 +166,9 @@ export const is: ComponentWords = {
     strong: "Sterkur",
     hint: "Grunntónninn gefur hverjum fleti keim af lit. Hann fylgir áherslulitnum þar til þú velur honum eigin lit og styrkurinn ræður hversu mikið hann sést.",
   },
+  region: {
+    label: "Svæði",
+    hint: "Hvernig dagsetningar, tímar og tölur eru skrifaðar.",
+    auto: "Sjálfvirkt ({region})",
+  },
 };

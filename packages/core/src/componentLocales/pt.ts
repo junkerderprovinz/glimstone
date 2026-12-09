@@ -182,4 +182,9 @@ export const pt: ComponentWords = {
     strong: "Forte",
     hint: "O tom de fundo dá a cada superfície um toque de cor. Segue a cor de destaque até escolher uma cor própria para ele, e a intensidade define quanto se vê.",
   },
+  region: {
+    label: "Região",
+    hint: "Como se escrevem as datas, as horas e os números.",
+    auto: "Automática ({region})",
+  },
 };

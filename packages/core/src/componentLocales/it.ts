@@ -182,4 +182,9 @@ export const it: ComponentWords = {
     strong: "Decisa",
     hint: "Il tono di fondo dà a ogni superficie un tocco di colore. Segue l'accento finché non gli scegli un colore tutto suo, e l'intensità decide quanto si vede.",
   },
+  region: {
+    label: "Area geografica",
+    hint: "Come si scrivono date, orari e numeri.",
+    auto: "Automatica ({region})",
+  },
 };

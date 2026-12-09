@@ -209,4 +209,6 @@ export interface ComponentWords {
   colorChoice: { pick: string; reset: string };
   /** The look setting that leans the stone toward a hue, and how far. */
   tone: { label: string; strength: string; neutral: string; soft: string; strong: string; hint: string };
+  /** The setting that picks the country dates and numbers follow. `auto` is the first choice, with "{region}". */
+  region: { label: string; hint: string; auto: string };
 }

@@ -94,6 +94,8 @@ export interface SelectProps<T extends string = string> {
   shake?: number;
   /** Classes for the trigger, for a size the call site needs. */
   class?: string;
+  /** The name of a component built on it, for its root's data-glim. */
+  "data-glim"?: string;
 }
 
 export function Select<T extends string = string>(props: SelectProps<T>) {
@@ -123,8 +125,8 @@ export function Select<T extends string = string>(props: SelectProps<T>) {
     },
   };
   return (
-    <Show when={hasSubmenu(runs())} fallback={<ListSelect {...rest} {...shared} />}>
-      <MenuSelect {...rest} {...shared} />
+    <Show when={hasSubmenu(runs())} fallback={<ListSelect data-glim="Select" {...rest} {...shared} />}>
+      <MenuSelect data-glim="Select" {...rest} {...shared} />
     </Show>
   );
 }
@@ -178,7 +180,7 @@ function ListSelect<T extends string>(props: Inner<T>) {
   };
 
   return (
-    <div data-glim="Select" {...api().getRootProps()} class={selectRootClass(props.width)}>
+    <div data-glim={props["data-glim"]} {...api().getRootProps()} class={selectRootClass(props.width)}>
       <label {...api().getLabelProps()} class={props.hideLabel ? "glim-sr-only" : "glim-field-label"}>
         {props.label}
       </label>
@@ -291,7 +293,7 @@ function MenuSelect<T extends string>(props: Inner<T>) {
   };
 
   return (
-    <div data-glim="Select" class={selectRootClass(props.width)}>
+    <div data-glim={props["data-glim"]} class={selectRootClass(props.width)}>
       <Show when={!props.hideLabel}>
         <span aria-hidden="true" class="glim-field-label">
           {props.label}

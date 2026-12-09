@@ -88,6 +88,8 @@ export interface SelectProps<T extends string = string> {
   shake?: number;
   /** Classes for the trigger, for a size the call site needs. */
   className?: string;
+  /** The name of a component built on it, for its root's data-glim. */
+  "data-glim"?: string;
 }
 
 export function Select<T extends string = string>({
@@ -108,9 +110,9 @@ export function Select<T extends string = string>({
   const runs = groups ?? [{ entries: options ?? [] }];
   const look = `${selectTriggerClass(size, wrap)} ${className}`.trim();
   return hasSubmenu(runs) ? (
-    <MenuSelect {...rest} {...shared} groups={runs} className={look} />
+    <MenuSelect data-glim="Select" {...rest} {...shared} groups={runs} className={look} />
   ) : (
-    <ListSelect {...rest} {...shared} groups={runs} className={look} />
+    <ListSelect data-glim="Select" {...rest} {...shared} groups={runs} className={look} />
   );
 }
 
@@ -124,6 +126,7 @@ type Inner<T extends string> = Omit<SelectProps<T>, "groups" | "options" | "labe
 
 function ListSelect<T extends string>({
   label,
+  "data-glim": glim,
   hideLabel,
   groups,
   value,
@@ -182,7 +185,7 @@ function ListSelect<T extends string>({
   };
 
   return (
-    <div data-glim="Select" {...api.getRootProps()} className={selectRootClass(width)}>
+    <div data-glim={glim} {...api.getRootProps()} className={selectRootClass(width)}>
       <label {...api.getLabelProps()} className={hideLabel ? "glim-sr-only" : "glim-field-label"}>
         {label}
       </label>
@@ -243,6 +246,7 @@ function ListSelect<T extends string>({
 
 function MenuSelect<T extends string>({
   label,
+  "data-glim": glim,
   hideLabel,
   groups,
   value,
@@ -305,7 +309,7 @@ function MenuSelect<T extends string>({
   const positioner = api.getPositionerProps();
 
   return (
-    <div data-glim="Select" className={selectRootClass(width)}>
+    <div data-glim={glim} className={selectRootClass(width)}>
       {!hideLabel && (
         <span aria-hidden="true" className="glim-field-label">
           {label}

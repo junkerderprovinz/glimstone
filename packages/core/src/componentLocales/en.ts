@@ -166,4 +166,9 @@ export const en: ComponentWords = {
     strong: "Strong",
     hint: "The ground tone gives every surface a touch of colour. It follows the accent until you pick a colour of its own, and the strength sets how much of it shows.",
   },
+  region: {
+    label: "Region",
+    hint: "How dates, times and numbers are written.",
+    auto: "Automatic ({region})",
+  },
 };

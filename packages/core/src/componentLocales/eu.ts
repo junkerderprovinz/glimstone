@@ -171,4 +171,9 @@ export const eu: ComponentWords = {
     strong: "Bizia",
     hint: "Oinarrizko tonuak kolore ukitu bat ematen dio azalera bakoitzari. Azentuari jarraitzen dio zuk kolore propio bat aukeratu arte, eta indarrak zehazten du zenbat nabaritzen den.",
   },
+  region: {
+    label: "Eskualdea",
+    hint: "Nola idazten diren datak, orduak eta zenbakiak.",
+    auto: "Automatikoa ({region})",
+  },
 };

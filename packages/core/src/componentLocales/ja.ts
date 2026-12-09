@@ -166,4 +166,9 @@ export const ja: ComponentWords = {
     strong: "強め",
     hint: "ベースの色味は、すべての面にほんのり色をのせます。独自の色を選ぶまではアクセントカラーに合わせ、強さで見え方の度合いを決めます。",
   },
+  region: {
+    label: "地域",
+    hint: "日付、時刻、数値の書き方です。",
+    auto: "自動 ({region})",
+  },
 };

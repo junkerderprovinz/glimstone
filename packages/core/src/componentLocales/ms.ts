@@ -176,4 +176,9 @@ export const ms: ComponentWords = {
     strong: "Kuat",
     hint: "Ton asas memberi setiap permukaan sentuhan warna. Ia mengikut warna aksen sehingga anda memilih warnanya sendiri, dan kekuatan menentukan sejauh mana ia kelihatan.",
   },
+  region: {
+    label: "Wilayah",
+    hint: "Cara tarikh, masa dan nombor ditulis.",
+    auto: "Automatik ({region})",
+  },
 };

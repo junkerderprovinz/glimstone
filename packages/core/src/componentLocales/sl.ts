@@ -178,4 +178,9 @@ export const sl: ComponentWords = {
     strong: "Močno",
     hint: "Osnovni ton vsaki površini doda kanček barve. Sledi barvi poudarka, dokler mu ne izbereš lastne barve, moč pa določa, koliko se vidi.",
   },
+  region: {
+    label: "Regija",
+    hint: "Kako se pišejo datumi, čas in števila.",
+    auto: "Samodejno ({region})",
+  },
 };

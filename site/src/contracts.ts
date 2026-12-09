@@ -691,6 +691,16 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "tone-own", when: "The swatch of one's own after the presets is pressed", then: "The colour picker opens beside it in the language of the row, and Apply chooses the mixed colour, which the swatch then shows and names while no preset is checked." },
     ],
   },
+  RegionPicker: {
+    pattern: { name: "Select-only combobox", url: `${APG}combobox/examples/combobox-select-only/` },
+    rows: [
+      { id: "region-auto", when: "No country is picked", then: "Automatic is in force and names the country it found in brackets, with its flag: the first browser language in the app's language that names one, else the country of the app's own locale." },
+      { id: "region-list", when: "It opens", then: "Automatic stands first, then every country by its name in the app's language and in that language's order, each with its flag before the name, drawn from a file of its own." },
+      { id: "region-pick", when: "A country is picked", then: "It hands back the country code, and the trigger shows the country with its flag. Dates and numbers formatted with regionLocale() follow it." },
+      { id: "region-back", when: "Automatic is picked again", then: "It hands back an empty code, so the region follows the browser again." },
+      { id: "region-row", when: "It stands in a FieldRow", then: "The row names it, and it takes the select field's width there, the flag's slot as wide as the flag." },
+    ],
+  },
   ColorChoice: {
     rows: [
       { id: "color-choice-swatch", when: "It shows", then: "One swatch filled with the colour in force, the app's default while the setting is untouched. Its name is the label and the colour, and its tooltip says Choose a colour." },

@@ -121,6 +121,8 @@ export interface ComponentText {
   colorChoice: ColorChoiceText;
   /** The words of the ground tone setting and its strength, for an app's Look page. */
   tone: ComponentWords["tone"];
+  /** The words of the region setting, for an app's Look page. */
+  region: ComponentWords["region"];
 }
 
 /** The words for a language tag such as `pt-BR`: its own, its base language's, or English. */
@@ -160,5 +162,6 @@ export function componentText(lang: string): ComponentText {
     toneChoice: { ...w.hueChoice, ...w.toneChoice, picker: w.colorPicker },
     colorChoice: { ...w.colorChoice, picker: w.colorPicker },
     tone: w.tone,
+    region: w.region,
   };
 }

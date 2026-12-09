@@ -177,4 +177,9 @@ export const lv: ComponentWords = {
     strong: "Spēcīgs",
     hint: "Pamattonis katrai virsmai piešķir vieglu krāsas nokrāsu. Tas seko akcenta krāsai, līdz izvēlaties tam savu krāsu, un stiprums nosaka, cik daudz tas redzams.",
   },
+  region: {
+    label: "Reģions",
+    hint: "Kā tiek rakstīti datumi, laiks un skaitļi.",
+    auto: "Automātiski ({region})",
+  },
 };

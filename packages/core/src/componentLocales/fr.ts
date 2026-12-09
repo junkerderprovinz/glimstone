@@ -177,4 +177,9 @@ export const fr: ComponentWords = {
     strong: "Forte",
     hint: "La teinte de fond donne à chaque surface une touche de couleur. Elle suit l'accent jusqu'à ce que vous lui choisissiez une couleur propre, et l'intensité règle combien elle se voit.",
   },
+  region: {
+    label: "Région",
+    hint: "La façon d’écrire les dates, les heures et les nombres.",
+    auto: "Automatique ({region})",
+  },
 };

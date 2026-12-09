@@ -176,4 +176,9 @@ export const gl: ComponentWords = {
     strong: "Intensa",
     hint: "O ton de fondo dá a cada superficie un toque de cor. Segue o acento ata que escollas unha cor propia, e a intensidade decide canto se nota.",
   },
+  region: {
+    label: "Rexión",
+    hint: "Como se escriben as datas, as horas e os números.",
+    auto: "Automática ({region})",
+  },
 };

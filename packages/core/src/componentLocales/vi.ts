@@ -171,4 +171,9 @@ export const vi: ComponentWords = {
     strong: "Đậm",
     hint: "Tông nền phủ lên mọi bề mặt một chút màu. Tông này theo màu nhấn cho đến khi bạn chọn màu riêng cho nó, và độ đậm quyết định màu hiện rõ đến đâu.",
   },
+  region: {
+    label: "Khu vực",
+    hint: "Cách viết ngày, giờ và số.",
+    auto: "Tự động ({region})",
+  },
 };
