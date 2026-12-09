@@ -48,4 +48,7 @@ export const et: RelayCardText = {
   picRelay: "Kaks eksemplari eri võrkudes räägivad edastaja kaudu. Võtmed on ainult kahel eksemplaril.",
   picInstance: "Üks {app} on ise edastaja ja annab sõnumid edasi teise võrgu eksemplarile. Võtmed on ainult kahel eksemplaril.",
   picOff: "Ilma edastajata jõuavad su eksemplarid üksteiseni ainult samas võrgus.",
+  runOwn: "Oma edastaja käivitamiseks käivita see masinas, mis on väljastpoolt kättesaadav, ja sisesta siis selle aadress ülal.",
+  copy: "Kopeeri",
+  copied: "Kopeeritud",
 };

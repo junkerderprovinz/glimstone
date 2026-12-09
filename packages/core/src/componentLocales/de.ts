@@ -69,6 +69,8 @@ export const de: ComponentWords = {
     passwordSave: "Passwort speichern",
     passwordReplace: "Passwort ersetzen",
     passwordRemove: "Passwort entfernen",
+    sealed: "Von {app} gesperrt",
+    sealedHint: "{app} sperrt die Passwörter in jeder Sicherung mit einem eigenen Schlüssel, deshalb gibt es hier kein Passwort zu setzen.",
   },
   versionCard: {
     title: "Version",

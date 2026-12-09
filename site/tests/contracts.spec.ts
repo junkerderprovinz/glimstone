@@ -6400,6 +6400,23 @@ test.describe("AutoBackupCard", () => {
     const remove = (await row(page, "Backup password").getByRole("button", { name: "Remove password" }).boundingBox())!;
     expect(remove.y).toBeGreaterThanOrEqual(box.y + box.height);
   });
+
+  test("[backup-sealed] an app that locks the copies itself shows that in place of the password field", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const sealed = stage(page, "AutoBackupCardSealed").locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: /^Backup password$/ }) });
+    await expect(sealed.locator(".glim-pill")).toHaveText("Locked by Bravo");
+    await expect(sealed.locator("input")).toHaveCount(0);
+    await expect(sealed.getByRole("button", { name: /password/ })).toHaveCount(0);
+    await expect(sealed.locator(".glim-info-icon")).toHaveCount(1);
+  });
+
+  test("[backup-no-time] a schedule without a time of day has no time row", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const sealed = stage(page, "AutoBackupCardSealed");
+    await expect(sealed.locator(".glim-field-row-label", { hasText: /^Time of day$/ })).toHaveCount(0);
+    await expect(sealed.locator(".glim-field-row-label", { hasText: /^Days between backups$/ })).toHaveCount(1);
+    await expect(row(page, "Time of day")).toHaveCount(1);
+  });
 });
 
 test.describe("RelayCard", () => {
@@ -6514,6 +6531,21 @@ test.describe("RelayCard", () => {
     await expect(picture.locator('[data-relay-node="relay"]')).toHaveCount(0);
     await pick(page, "No relay");
     await expect(picture.locator('[data-relay-node="cross"]')).toHaveCount(1);
+  });
+
+  test("[relay-run-own] the own route shows how to start a relay, with the command to copy", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    const run = demo(page).locator('[data-relay="run-own"]');
+    await expect(run).toHaveCount(0);
+    await pick(page, "Own relay");
+    await expect(run).toBeVisible();
+    await expect(run.locator(".glim-relay-said")).toHaveText("To start one, run this on a machine that can be reached from outside, then enter its address above.");
+    await expect(run.locator("input")).toHaveValue(/^docker run /);
+    await expect(run.getByRole("button", { name: "Copy" })).toBeVisible();
+    const field = (await demo(page).locator('[data-relay="address"]').boundingBox())!;
+    expect((await run.boundingBox())!.y).toBeGreaterThan(field.y);
+    await pick(page, "Bravo instance");
+    await expect(run).toHaveCount(0);
   });
 
   test("[relay-phone] the card fits a phone without a sideways scroll", async ({ page }) => {

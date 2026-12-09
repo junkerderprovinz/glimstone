@@ -81,6 +81,8 @@ export const sk: ComponentWords = {
     passwordSave: "Uložiť heslo",
     passwordReplace: "Nahradiť heslo",
     passwordRemove: "Odobrať heslo",
+    sealed: "Zamknuté aplikáciou {app}",
+    sealedHint: "{app} zamyká heslá v každej zálohe vlastným kľúčom, takže tu nie je potrebné nastavovať heslo.",
   },
   versionCard: {
     title: "Verzia",

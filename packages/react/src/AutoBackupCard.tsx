@@ -32,9 +32,9 @@ export interface AutoBackupCardProps {
   /** Called with the whole schedule after each change. */
   onChange: (next: AutoBackupSettings) => void;
   /** Whether a backup password is set. The password itself never comes back. */
-  locked: boolean;
-  /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. */
-  onPassword: (password: string) => Promise<unknown>;
+  locked?: boolean;
+  /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the app locks the copies with its own key and the row says so. */
+  onPassword?: (password: string) => Promise<unknown>;
   /** When the newest copy was made, or nothing yet. */
   latest?: Date | null;
   /** The card's words, `componentText(lang).autoBackupCard` or the app's own. */
@@ -59,7 +59,7 @@ export interface AutoBackupCardProps {
 export function AutoBackupCard({
   value,
   onChange,
-  locked,
+  locked = false,
   onPassword,
   latest,
   text,
@@ -85,7 +85,7 @@ export function AutoBackupCard({
   function lock(password: string) {
     setBusy(true);
     setRefused(undefined);
-    onPassword(password).then(
+    onPassword!(password).then(
       () => setTyped(""),
       (e: unknown) => setRefused(e instanceof Error ? e.message : String(e)),
     ).finally(() => setBusy(false));
@@ -111,9 +111,11 @@ export function AutoBackupCard({
               onBlur={() => setDays(null)}
             />
           </FieldRow>
-          <FieldRow label={text.at} hint={withApp(text.atHint, app)}>
-            <TimePicker value={value.at} onChange={(at) => at && set({ at })} text={text.timePicker} />
-          </FieldRow>
+          {value.at !== undefined && (
+            <FieldRow label={text.at} hint={withApp(text.atHint, app)}>
+              <TimePicker value={value.at} onChange={(at) => at && set({ at })} text={text.timePicker} />
+            </FieldRow>
+          )}
           <FieldRow label={text.keep} hint={text.keepHint}>
             <NumberField
               min={1}
@@ -134,26 +136,30 @@ export function AutoBackupCard({
               <TextField value={value.folder} onChange={(e) => set({ folder: e.currentTarget.value })} placeholder={folderPlaceholder} mono spellCheck={false} />
             )}
           </FieldRow>
-          <FieldRow label={text.password} hint={text.passwordHint}>
-            <span className="glim-backup-password">
-              <PasswordField
-                value={typed}
-                onChange={(e) => setTyped(e.currentTarget.value)}
-                autoComplete="new-password"
-                placeholder={locked ? text.passwordKept : undefined}
-                text={text.passwordField}
-                error={refused}
-              />
-              <Button
-                label={row.action === "replace" ? text.passwordReplace : text.passwordSave}
-                labelKey={row.action === "replace" ? keys.replace : keys.save}
-                busy={busy}
-                disabled={!row.canSave}
-                onClick={() => lock(typed)}
-              />
-              {locked && <Button label={text.passwordRemove} labelKey={keys.remove} disabled={!row.canRemove} onClick={() => lock("")} />}
-            </span>
-          </FieldRow>
+          {onPassword ? (
+            <FieldRow label={text.password} hint={text.passwordHint}>
+              <span className="glim-backup-password">
+                <PasswordField
+                  value={typed}
+                  onChange={(e) => setTyped(e.currentTarget.value)}
+                  autoComplete="new-password"
+                  placeholder={locked ? text.passwordKept : undefined}
+                  text={text.passwordField}
+                  error={refused}
+                />
+                <Button
+                  label={row.action === "replace" ? text.passwordReplace : text.passwordSave}
+                  labelKey={row.action === "replace" ? keys.replace : keys.save}
+                  busy={busy}
+                  disabled={!row.canSave}
+                  onClick={() => lock(typed)}
+                />
+                {locked && <Button label={text.passwordRemove} labelKey={keys.remove} disabled={!row.canRemove} onClick={() => lock("")} />}
+              </span>
+            </FieldRow>
+          ) : (
+            <FieldRow label={text.password} hint={withApp(text.sealedHint, app)} value={withApp(text.sealed, app)} />
+          )}
         </>
       )}
       <FieldRow label={text.latest} value={latestBackup(latest, text, lang)} />

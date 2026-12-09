@@ -74,6 +74,8 @@ export const vi: ComponentWords = {
     passwordSave: "Lưu mật khẩu",
     passwordReplace: "Thay mật khẩu",
     passwordRemove: "Gỡ mật khẩu",
+    sealed: "Được khóa bởi {app}",
+    sealedHint: "{app} khóa mật khẩu trong mọi bản sao lưu bằng khóa riêng của nó, nên ở đây không có mật khẩu nào để đặt.",
   },
   versionCard: {
     title: "Phiên bản",

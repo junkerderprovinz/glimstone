@@ -48,4 +48,7 @@ export const da: RelayCardText = {
   picRelay: "To instanser på forskellige netværk taler sammen via videresenderen. Kun de to instanser har nøglerne.",
   picInstance: "Én {app} er selv videresenderen og sender beskederne videre til instansen på det andet netværk. Kun de to instanser har nøglerne.",
   picOff: "Uden videresender når dine instanser kun hinanden på samme netværk.",
+  runOwn: "For at starte et, kør dette på en maskine, der kan nås udefra, og skriv derefter dens adresse ovenfor.",
+  copy: "Kopiér",
+  copied: "Kopieret",
 };

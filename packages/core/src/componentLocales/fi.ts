@@ -69,6 +69,8 @@ export const fi: ComponentWords = {
     passwordSave: "Tallenna salasana",
     passwordReplace: "Korvaa salasana",
     passwordRemove: "Poista salasana",
+    sealed: "Lukinnut {app}",
+    sealedHint: "{app} lukitsee jokaisen varmuuskopion salasanat omalla avaimellaan, joten tässä ei ole salasanaa asetettavana.",
   },
   versionCard: {
     title: "Versio",

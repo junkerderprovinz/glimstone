@@ -85,6 +85,8 @@ export const pt: ComponentWords = {
     passwordSave: "Guardar a palavra-passe",
     passwordReplace: "Substituir a palavra-passe",
     passwordRemove: "Remover a palavra-passe",
+    sealed: "Bloqueado por {app}",
+    sealedHint: "{app} bloqueia as palavras-passe de cada backup com uma chave própria, por isso não há palavra-passe a definir aqui.",
   },
   versionCard: {
     title: "Versão",

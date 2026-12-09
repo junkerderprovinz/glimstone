@@ -80,6 +80,8 @@ export const fr: ComponentWords = {
     passwordSave: "Enregistrer le mot de passe",
     passwordReplace: "Remplacer le mot de passe",
     passwordRemove: "Retirer le mot de passe",
+    sealed: "Verrouillé par {app}",
+    sealedHint: "{app} verrouille les mots de passe de chaque sauvegarde avec sa propre clé, il n'y a donc pas de mot de passe à définir ici.",
   },
   versionCard: {
     title: "Version",

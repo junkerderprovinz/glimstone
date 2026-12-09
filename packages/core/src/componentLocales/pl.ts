@@ -81,6 +81,8 @@ export const pl: ComponentWords = {
     passwordSave: "Zapisz hasło",
     passwordReplace: "Zastąp hasło",
     passwordRemove: "Usuń hasło",
+    sealed: "Zablokowane przez {app}",
+    sealedHint: "{app} blokuje hasła w każdej kopii zapasowej własnym kluczem, więc nie ma tu hasła do ustawienia.",
   },
   versionCard: {
     title: "Wersja",

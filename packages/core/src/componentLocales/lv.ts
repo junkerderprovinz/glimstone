@@ -80,6 +80,8 @@ export const lv: ComponentWords = {
     passwordSave: "Saglabāt paroli",
     passwordReplace: "Aizstāt paroli",
     passwordRemove: "Noņemt paroli",
+    sealed: "Bloķējis {app}",
+    sealedHint: "{app} katras rezerves kopijas paroles bloķē ar savu atslēgu, tāpēc šeit nav jāiestata parole.",
   },
   versionCard: {
     title: "Versija",

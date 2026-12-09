@@ -69,6 +69,8 @@ export const ko: ComponentWords = {
     passwordSave: "비밀번호 저장",
     passwordReplace: "비밀번호 바꾸기",
     passwordRemove: "비밀번호 제거",
+    sealed: "{app}이(가) 잠금",
+    sealedHint: "{app}은(는) 모든 백업의 비밀번호를 자체 키로 잠그므로 여기서 설정할 비밀번호가 없습니다.",
   },
   versionCard: {
     title: "버전",

@@ -10,9 +10,9 @@
     /** Called with the whole schedule after each change. */
     onChange?: (next: AutoBackupSettings) => void;
     /** Whether a backup password is set. The password itself never comes back. */
-    locked: boolean;
-    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. */
-    onPassword: (password: string) => Promise<unknown>;
+    locked?: boolean;
+    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the app locks the copies with its own key and the row says so. */
+    onPassword?: (password: string) => Promise<unknown>;
     /** When the newest copy was made, or nothing yet. */
     latest?: Date | null;
     /** The card's words, `componentText(lang).autoBackupCard` or the app's own. */
@@ -54,7 +54,7 @@
   let {
     value = $bindable(),
     onChange,
-    locked,
+    locked = false,
     onPassword,
     latest = null,
     text,
@@ -88,7 +88,7 @@
   function lock(password: string) {
     busy = true;
     refused = undefined;
-    onPassword(password)
+    onPassword!(password)
       .then(
         () => (typed = ""),
         (e: unknown) => (refused = e instanceof Error ? e.message : String(e)),
@@ -115,9 +115,11 @@
         onblur={() => (days = undefined)}
       />
     </FieldRow>
-    <FieldRow label={text.at} hint={withApp(text.atHint, app)}>
-      <TimePicker value={value.at} onChange={(at) => at && set({ at })} text={text.timePicker} />
-    </FieldRow>
+    {#if value.at !== undefined}
+      <FieldRow label={text.at} hint={withApp(text.atHint, app)}>
+        <TimePicker value={value.at} onChange={(at) => at && set({ at })} text={text.timePicker} />
+      </FieldRow>
+    {/if}
     <FieldRow label={text.keep} hint={text.keepHint}>
       <NumberField
         min={1}
@@ -138,21 +140,25 @@
         <TextField value={value.folder} oninput={(e) => set({ folder: e.currentTarget.value })} placeholder={folderPlaceholder} mono spellcheck={false} />
       {/if}
     </FieldRow>
-    <FieldRow label={text.password} hint={text.passwordHint}>
-      <span class="glim-backup-password">
-        <PasswordField bind:value={typed} autocomplete="new-password" placeholder={locked ? text.passwordKept : undefined} text={text.passwordField} error={refused} />
-        <Button
-          label={row.action === "replace" ? text.passwordReplace : text.passwordSave}
-          labelKey={row.action === "replace" ? keys.replace : keys.save}
-          {busy}
-          disabled={!row.canSave}
-          onClick={() => lock(typed)}
-        />
-        {#if locked}
-          <Button label={text.passwordRemove} labelKey={keys.remove} disabled={!row.canRemove} onClick={() => lock("")} />
-        {/if}
-      </span>
-    </FieldRow>
+    {#if onPassword}
+      <FieldRow label={text.password} hint={text.passwordHint}>
+        <span class="glim-backup-password">
+          <PasswordField bind:value={typed} autocomplete="new-password" placeholder={locked ? text.passwordKept : undefined} text={text.passwordField} error={refused} />
+          <Button
+            label={row.action === "replace" ? text.passwordReplace : text.passwordSave}
+            labelKey={row.action === "replace" ? keys.replace : keys.save}
+            {busy}
+            disabled={!row.canSave}
+            onClick={() => lock(typed)}
+          />
+          {#if locked}
+            <Button label={text.passwordRemove} labelKey={keys.remove} disabled={!row.canRemove} onClick={() => lock("")} />
+          {/if}
+        </span>
+      </FieldRow>
+    {:else}
+      <FieldRow label={text.password} hint={withApp(text.sealedHint, app)} value={withApp(text.sealed, app)} />
+    {/if}
   {/if}
   <FieldRow label={text.latest} value={latestBackup(latest, text, lang)} />
   {#each failures as line (line)}

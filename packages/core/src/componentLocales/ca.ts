@@ -80,6 +80,8 @@ export const ca: ComponentWords = {
     passwordSave: "Desa la contrasenya",
     passwordReplace: "Substitueix la contrasenya",
     passwordRemove: "Elimina la contrasenya",
+    sealed: "Bloquejat per {app}",
+    sealedHint: "{app} bloqueja les contrasenyes de cada còpia de seguretat amb una clau pròpia, així que aquí no cal posar cap contrasenya.",
   },
   versionCard: {
     title: "Versió",

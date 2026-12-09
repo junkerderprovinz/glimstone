@@ -74,6 +74,8 @@ export const eu: ComponentWords = {
     passwordSave: "Gorde pasahitza",
     passwordReplace: "Ordeztu pasahitza",
     passwordRemove: "Kendu pasahitza",
+    sealed: "{app}-k blokeatuta",
+    sealedHint: "{app}-k babeskopia bakoitzeko pasahitzak bere gako batekin blokeatzen ditu, beraz hemen ez dago pasahitzik ezartzeko.",
   },
   versionCard: {
     title: "Bertsioa",

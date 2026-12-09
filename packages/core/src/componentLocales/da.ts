@@ -69,6 +69,8 @@ export const da: ComponentWords = {
     passwordSave: "Gem adgangskode",
     passwordReplace: "Erstat adgangskode",
     passwordRemove: "Fjern adgangskode",
+    sealed: "Låst af {app}",
+    sealedHint: "{app} låser adgangskoderne i hver sikkerhedskopi med sin egen nøgle, så der er ingen adgangskode at angive her.",
   },
   versionCard: {
     title: "Version",

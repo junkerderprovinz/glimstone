@@ -86,6 +86,8 @@ export const uk: ComponentWords = {
     passwordSave: "Зберегти пароль",
     passwordReplace: "Замінити пароль",
     passwordRemove: "Видалити пароль",
+    sealed: "Закрито ключем {app}",
+    sealedHint: "{app} захищає паролі в кожній резервній копії власним ключем, тож задавати пароль тут не треба.",
   },
   versionCard: {
     title: "Версія",

@@ -32,9 +32,9 @@ export interface AutoBackupCardProps {
   /** Called with the whole schedule after each change. */
   onChange: (next: AutoBackupSettings) => void;
   /** Whether a backup password is set. The password itself never comes back. */
-  locked: boolean;
-  /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. */
-  onPassword: (password: string) => Promise<unknown>;
+  locked?: boolean;
+  /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the app locks the copies with its own key and the row says so. */
+  onPassword?: (password: string) => Promise<unknown>;
   /** When the newest copy was made, or nothing yet. */
   latest?: Date | null;
   /** The card's words, `componentText(lang).autoBackupCard` or the app's own. */
@@ -57,7 +57,7 @@ export interface AutoBackupCardProps {
 }
 
 export function AutoBackupCard(props: AutoBackupCardProps) {
-  const merged = mergeProps({ failures: [] }, props);
+  const merged = mergeProps({ failures: [], locked: false }, props);
   const keys = (): AutoBackupCardLabelKeys => ({ ...AUTO_BACKUP_CARD_KEYS, ...merged.labelKeys });
   const [typed, setTyped] = createSignal("");
   const [busy, setBusy] = createSignal(false);
@@ -72,7 +72,7 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
     setBusy(true);
     setRefused(undefined);
     merged
-      .onPassword(password)
+      .onPassword!(password)
       .then(
         () => setTyped(""),
         (e: unknown) => setRefused(e instanceof Error ? e.message : String(e)),
@@ -99,9 +99,13 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
             onBlur={() => setDays(null)}
           />
         </FieldRow>
-        <FieldRow label={merged.text.at} hint={withApp(merged.text.atHint, merged.app)}>
-          <TimePicker value={merged.value.at} onChange={(at) => at && set({ at })} text={merged.text.timePicker} />
-        </FieldRow>
+        <Show when={merged.value.at}>
+          {(at) => (
+            <FieldRow label={merged.text.at} hint={withApp(merged.text.atHint, merged.app)}>
+              <TimePicker value={at()} onChange={(next) => next && set({ at: next })} text={merged.text.timePicker} />
+            </FieldRow>
+          )}
+        </Show>
         <FieldRow label={merged.text.keep} hint={merged.text.keepHint}>
           <NumberField
             min={1}
@@ -133,28 +137,33 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
             )}
           </Show>
         </FieldRow>
-        <FieldRow label={merged.text.password} hint={merged.text.passwordHint}>
-          <span class="glim-backup-password">
-            <PasswordField
-              value={typed()}
-              onInput={(e) => setTyped(e.currentTarget.value)}
-              autocomplete="new-password"
-              placeholder={merged.locked ? merged.text.passwordKept : undefined}
-              text={merged.text.passwordField}
-              error={refused()}
-            />
-            <Button
-              label={row().action === "replace" ? merged.text.passwordReplace : merged.text.passwordSave}
-              labelKey={row().action === "replace" ? keys().replace : keys().save}
-              busy={busy()}
-              disabled={!row().canSave}
-              onClick={() => lock(typed())}
-            />
-            <Show when={merged.locked}>
-              <Button label={merged.text.passwordRemove} labelKey={keys().remove} disabled={!row().canRemove} onClick={() => lock("")} />
-            </Show>
-          </span>
-        </FieldRow>
+        <Show
+          when={merged.onPassword}
+          fallback={<FieldRow label={merged.text.password} hint={withApp(merged.text.sealedHint, merged.app)} value={withApp(merged.text.sealed, merged.app)} />}
+        >
+          <FieldRow label={merged.text.password} hint={merged.text.passwordHint}>
+            <span class="glim-backup-password">
+              <PasswordField
+                value={typed()}
+                onInput={(e) => setTyped(e.currentTarget.value)}
+                autocomplete="new-password"
+                placeholder={merged.locked ? merged.text.passwordKept : undefined}
+                text={merged.text.passwordField}
+                error={refused()}
+              />
+              <Button
+                label={row().action === "replace" ? merged.text.passwordReplace : merged.text.passwordSave}
+                labelKey={row().action === "replace" ? keys().replace : keys().save}
+                busy={busy()}
+                disabled={!row().canSave}
+                onClick={() => lock(typed())}
+              />
+              <Show when={merged.locked}>
+                <Button label={merged.text.passwordRemove} labelKey={keys().remove} disabled={!row().canRemove} onClick={() => lock("")} />
+              </Show>
+            </span>
+          </FieldRow>
+        </Show>
       </Show>
       <FieldRow label={merged.text.latest} value={latestBackup(merged.latest, merged.text, merged.lang)} />
       <For each={merged.failures}>

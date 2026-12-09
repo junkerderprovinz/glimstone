@@ -15,6 +15,7 @@ import {
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
+import { CopyField } from "./CopyField.tsx";
 import { FieldRow } from "./FieldRow.tsx";
 import { IconEye, IconResetArrow } from "./glyphs.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
@@ -60,6 +61,8 @@ export interface RelayCardProps {
   onAddress: (address: string) => void;
   onServe?: (on: boolean) => void;
   onRefresh?: () => void;
+  /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
+  ownRelay?: string;
   /** The card's rainbow position. */
   hueIndex?: number;
 }
@@ -126,6 +129,14 @@ export function RelayCard(props: RelayCardProps) {
                     </p>
                   </Show>
                 </div>
+              </Show>
+              <Show when={p.form === "own" && p.ownRelay}>
+                {(command) => (
+                  <div class="glim-relay-control" data-relay="run-own">
+                    <p class="glim-relay-said">{p.text.runOwn}</p>
+                    <CopyField value={command()} label={p.text.runOwn} text={{ copy: p.text.copy, copied: p.text.copied }} />
+                  </div>
+                )}
               </Show>
               <Show when={check()}>
                 {(c) => (

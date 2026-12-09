@@ -74,6 +74,8 @@ export const hu: ComponentWords = {
     passwordSave: "Jelszó mentése",
     passwordReplace: "Jelszó cseréje",
     passwordRemove: "Jelszó eltávolítása",
+    sealed: "Zárolta: {app}",
+    sealedHint: "{app} a saját kulcsával zárolja a jelszavakat minden biztonsági mentésben, így itt nincs beállítandó jelszó.",
   },
   versionCard: {
     title: "Verzió",

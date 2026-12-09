@@ -10,6 +10,9 @@ export const BACKUP_APP = "Bravo";
 
 export const BACKUP_START = AUTO_BACKUP_DEFAULTS;
 
+// An app that backs up on its own clock and locks the copies with its own key.
+export const BACKUP_SEALED_START = { on: true, everyDays: 3, keep: 7, folder: "" };
+
 export const BACKUP_FOLDER = "/config/backups";
 
 export const backupLatest = () => new Date(Date.now() - 3 * 60 * 60 * 1000);

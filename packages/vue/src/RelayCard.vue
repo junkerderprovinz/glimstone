@@ -16,6 +16,7 @@ import {
 import Badge from "./Badge.vue";
 import Button from "./Button.vue";
 import Card from "./Card.vue";
+import CopyField from "./CopyField.vue";
 import FieldRow from "./FieldRow.vue";
 import { IconEye, IconResetArrow } from "./glyphs";
 import InfoBubble from "./InfoBubble.vue";
@@ -58,6 +59,8 @@ const props = withDefaults(
     onPick: (form: RelayForm) => void;
     onServe?: (on: boolean) => void;
     onRefresh?: () => void;
+    /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
+    ownRelay?: string;
     /** The card's rainbow position. */
     hueIndex?: number;
   }>(),
@@ -100,6 +103,10 @@ const items = computed(() => RELAY_FORMS.map((f) => ({ id: f, label: f === "inst
                 <TextField mono dir="ltr" :model-value="address" :placeholder="relayAddressExample(form, app)" :error="addressError" @update:model-value="emit('update:address', $event)" />
               </FieldRow>
               <p v-if="!addressError && relayPlaintext(address)" class="glim-relay-warning" role="status">{{ text.plaintextWarning }}</p>
+            </div>
+            <div v-if="form === 'own' && ownRelay" class="glim-relay-control" data-relay="run-own">
+              <p class="glim-relay-said">{{ text.runOwn }}</p>
+              <CopyField :value="ownRelay" :label="text.runOwn" :text="{ copy: text.copy, copied: text.copied }" />
             </div>
             <section v-if="check" class="glim-relay-check" data-relay="check">
               <h3 class="glim-relay-check-title">{{ check.title }}</h3>

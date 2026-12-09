@@ -69,6 +69,8 @@ export const hi: ComponentWords = {
     passwordSave: "पासवर्ड सहेजें",
     passwordReplace: "पासवर्ड बदलें",
     passwordRemove: "पासवर्ड हटाएँ",
+    sealed: "{app} द्वारा लॉक",
+    sealedHint: "{app} हर बैकअप के पासवर्ड अपनी कुंजी से लॉक करता है, इसलिए यहाँ कोई पासवर्ड सेट नहीं करना है।",
   },
   versionCard: {
     title: "संस्करण",

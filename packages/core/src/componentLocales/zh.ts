@@ -69,6 +69,8 @@ export const zh: ComponentWords = {
     passwordSave: "保存密码",
     passwordReplace: "替换密码",
     passwordRemove: "移除密码",
+    sealed: "由 {app} 锁定",
+    sealedHint: "{app} 用自己的密钥锁定每个备份中的密码，所以这里无需设置密码。",
   },
   versionCard: {
     title: "版本",

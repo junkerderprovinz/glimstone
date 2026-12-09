@@ -69,6 +69,8 @@ export const tr: ComponentWords = {
     passwordSave: "Parolayı kaydet",
     passwordReplace: "Parolayı değiştir",
     passwordRemove: "Parolayı kaldır",
+    sealed: "{app} tarafından kilitli",
+    sealedHint: "{app}, her yedekteki parolaları kendi anahtarıyla kilitler, bu yüzden burada ayarlanacak bir parola yok.",
   },
   versionCard: {
     title: "Sürüm",

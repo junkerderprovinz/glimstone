@@ -69,6 +69,8 @@ export const ja: ComponentWords = {
     passwordSave: "パスワードを保存",
     passwordReplace: "パスワードを置き換え",
     passwordRemove: "パスワードを削除",
+    sealed: "{app} がロック",
+    sealedHint: "{app} はすべてのバックアップのパスワードを独自のキーでロックするので、ここで設定するパスワードはありません。",
   },
   versionCard: {
     title: "バージョン",

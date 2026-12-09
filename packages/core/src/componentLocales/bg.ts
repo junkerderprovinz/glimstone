@@ -74,6 +74,8 @@ export const bg: ComponentWords = {
     passwordSave: "Запази паролата",
     passwordReplace: "Замени паролата",
     passwordRemove: "Премахни паролата",
+    sealed: "Заключено от {app}",
+    sealedHint: "{app} заключва паролите във всяко резервно копие със собствен ключ, затова тук няма парола за задаване.",
   },
   versionCard: {
     title: "Версия",

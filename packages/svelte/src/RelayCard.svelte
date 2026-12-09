@@ -34,6 +34,8 @@
     onAddress: (address: string) => void;
     onServe?: (on: boolean) => void;
     onRefresh?: () => void;
+    /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
+    ownRelay?: string;
     /** The card's rainbow position. */
     hueIndex?: number;
   }
@@ -44,6 +46,7 @@
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
+  import CopyField from "./CopyField.svelte";
   import FieldRow from "./FieldRow.svelte";
   import InfoBubble from "./InfoBubble.svelte";
   import Selector from "./Selector.svelte";
@@ -74,6 +77,7 @@
     onAddress,
     onServe,
     onRefresh,
+    ownRelay,
     hueIndex,
   }: RelayCardProps = $props();
 
@@ -118,6 +122,12 @@
               {#if !addressError && relayPlaintext(address)}
                 <p class="glim-relay-warning" role="status">{text.plaintextWarning}</p>
               {/if}
+            </div>
+          {/if}
+          {#if form === "own" && ownRelay}
+            <div class="glim-relay-control" data-relay="run-own">
+              <p class="glim-relay-said">{text.runOwn}</p>
+              <CopyField value={ownRelay} label={text.runOwn} text={{ copy: text.copy, copied: text.copied }} />
             </div>
           {/if}
           {#if check}

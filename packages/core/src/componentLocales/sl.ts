@@ -81,6 +81,8 @@ export const sl: ComponentWords = {
     passwordSave: "Shrani geslo",
     passwordReplace: "Zamenjaj geslo",
     passwordRemove: "Odstrani geslo",
+    sealed: "Zaklenil {app}",
+    sealedHint: "{app} zaklene gesla v vsaki varnostni kopiji z lastnim ključem, zato tu ni gesla za nastavitev.",
   },
   versionCard: {
     title: "Različica",

@@ -48,4 +48,7 @@ export const cs: RelayCardText = {
   picRelay: "Dvě instance v různých sítích spolu komunikují přes přeposílač. Klíče mají jen obě instance.",
   picInstance: "Jeden {app} je sám přeposílačem a předává zprávy instanci v druhé síti. Klíče mají jen obě instance.",
   picOff: "Bez přeposílače se tvoje instance k sobě dostanou jen ve stejné síti.",
+  runOwn: "Pro spuštění vlastního spusť tohle na stroji dostupném zvenčí a pak nahoře zadej jeho adresu.",
+  copy: "Kopírovat",
+  copied: "Zkopírováno",
 };

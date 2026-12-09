@@ -85,6 +85,8 @@ export const ro: ComponentWords = {
     passwordSave: "Salvează parola",
     passwordReplace: "Înlocuiește parola",
     passwordRemove: "Elimină parola",
+    sealed: "Blocat de {app}",
+    sealedHint: "{app} blochează parolele din fiecare copie de rezervă cu o cheie proprie, așa că aici nu e nicio parolă de setat.",
   },
   versionCard: {
     title: "Versiune",

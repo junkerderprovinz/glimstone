@@ -79,6 +79,8 @@ export const ms: ComponentWords = {
     passwordSave: "Simpan kata laluan",
     passwordReplace: "Ganti kata laluan",
     passwordRemove: "Buang kata laluan",
+    sealed: "Dikunci oleh {app}",
+    sealedHint: "{app} mengunci kata laluan dalam setiap sandaran dengan kuncinya sendiri, jadi tiada kata laluan untuk ditetapkan di sini.",
   },
   versionCard: {
     title: "Versi",

@@ -825,6 +825,8 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "backup-refused", when: "The app turns a password down", then: "Its reason stands under the field, and the typed password stays for fixing." },
       { id: "backup-latest", when: "The app has made a backup", then: "The last row says how long ago, in the interface language, or that there is none yet." },
       { id: "backup-phone", when: "The window is a phone's, 390px wide", then: "The card fits without a sideways scroll, and the password's buttons wrap under the field." },
+      { id: "backup-sealed", when: "The app locks the copies with a key of its own and hands in no onPassword", then: "The password row says the copies are locked by the app, with why in its bubble, and offers no field and no buttons." },
+      { id: "backup-no-time", when: "The schedule has no time of day", then: "The time row is left out, and the days between backups stay." },
     ],
   },
   RelayCard: {
@@ -839,6 +841,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "relay-serve", keys: ["Space"], when: "The instance route is picked on an instance that can serve", then: "A switch serves the relay from this instance. While it is on, a line counts the instances connected to it." },
       { id: "relay-sees", when: "What the relay sees is pressed", then: "A window lists what the relay sees and what it does not. Without a relay the button is gone." },
       { id: "relay-picture", when: "A route is picked", then: "The picture shows two networks and how a message gets across: through the relay, through an instance that is the relay, or not at all. A screen reader hears it described." },
+      { id: "relay-run-own", when: "The own relay is picked and the app hands in ownRelay", then: "Under the address a line says how to start one, and the command stands in a field with a Copy button. On another route, or without ownRelay, it is gone." },
       { id: "relay-phone", when: "The window is a phone's, 390px wide", then: "The card fits without a sideways scroll." },
     ],
   },

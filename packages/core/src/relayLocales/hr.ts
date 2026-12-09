@@ -48,4 +48,7 @@ export const hr: RelayCardText = {
   picRelay: "Dvije instance u različitim mrežama razgovaraju preko releja. Ključeve imaju samo te dvije instance.",
   picInstance: "Jedan {app} je sam relej i prosljeđuje poruke instanci u drugoj mreži. Ključeve imaju samo te dvije instance.",
   picOff: "Bez releja tvoje instance dopiru jedna do druge samo u istoj mreži.",
+  runOwn: "Da pokreneš svoj, pokreni ovo na stroju dostupnom izvana, a zatim gore upiši njegovu adresu.",
+  copy: "Kopiraj",
+  copied: "Kopirano",
 };

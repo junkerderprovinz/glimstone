@@ -28,9 +28,9 @@ import Toggle from "./Toggle.vue";
 const props = withDefaults(
   defineProps<{
     /** Whether a backup password is set. The password itself never comes back. */
-    locked: boolean;
-    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. */
-    onPassword: (password: string) => Promise<unknown>;
+    locked?: boolean;
+    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the app locks the copies with its own key and the row says so. */
+    onPassword?: (password: string) => Promise<unknown>;
     /** When the newest copy was made, or nothing yet. */
     latest?: Date | null;
     /** The card's words, `componentText(lang).autoBackupCard` or the app's own. */
@@ -75,7 +75,7 @@ function lock(password: string) {
   busy.value = true;
   refused.value = undefined;
   props
-    .onPassword(password)
+    .onPassword!(password)
     .then(
       () => (typed.value = ""),
       (e: unknown) => (refused.value = e instanceof Error ? e.message : String(e)),
@@ -99,7 +99,7 @@ function lock(password: string) {
           @blur="days = undefined"
         />
       </FieldRow>
-      <FieldRow :label="text.at" :hint="withApp(text.atHint, app)">
+      <FieldRow v-if="value.at !== undefined" :label="text.at" :hint="withApp(text.atHint, app)">
         <TimePicker :model-value="value.at" :text="text.timePicker" @update:model-value="$event && set({ at: $event })" />
       </FieldRow>
       <FieldRow :label="text.keep" :hint="text.keepHint">
@@ -122,7 +122,7 @@ function lock(password: string) {
         />
         <TextField v-else :model-value="value.folder" :placeholder="folderPlaceholder" mono spellcheck="false" @update:model-value="set({ folder: $event })" />
       </FieldRow>
-      <FieldRow :label="text.password" :hint="text.passwordHint">
+      <FieldRow v-if="onPassword" :label="text.password" :hint="text.passwordHint">
         <span class="glim-backup-password">
           <PasswordField
             v-model="typed"
@@ -141,6 +141,7 @@ function lock(password: string) {
           <Button v-if="locked" :label="text.passwordRemove" :label-key="keys.remove" :disabled="!row.canRemove" @click="lock('')" />
         </span>
       </FieldRow>
+      <FieldRow v-else :label="text.password" :hint="withApp(text.sealedHint, app)" :value="withApp(text.sealed, app)" />
     </template>
     <FieldRow :label="text.latest" :value="latestBackup(latest, text, lang)" />
     <p v-for="line in failures" :key="line" class="glim-backup-said" role="alert">{{ line }}</p>
