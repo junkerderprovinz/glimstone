@@ -9,6 +9,8 @@ export const RELAY_APP = "Bravo";
 
 export const RELAY_HOST = "relay.example.org";
 
+export const RELAY_RUN = "docker run -d --name relay -p 8443:8443 example/relay";
+
 export const RELAY_USAGE: RelayUsage = { used: 800_000_000, daily: 2_000_000_000 };
 
 export const relayConnected = (form: RelayForm) => form === "project";

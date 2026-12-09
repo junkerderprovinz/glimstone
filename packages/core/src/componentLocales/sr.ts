@@ -80,6 +80,8 @@ export const sr: ComponentWords = {
     passwordSave: "Сачувај лозинку",
     passwordReplace: "Замени лозинку",
     passwordRemove: "Уклони лозинку",
+    sealed: "Закључао {app}",
+    sealedHint: "{app} закључава лозинке у свакој резервној копији сопственим кључем, па овде нема лозинке за подешавање.",
   },
   versionCard: {
     title: "Верзија",

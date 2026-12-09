@@ -48,4 +48,7 @@ export const fi: RelayCardText = {
   picRelay: "Kaksi instanssia eri verkoissa puhuu releen kautta. Avaimet ovat vain näillä kahdella instanssilla.",
   picInstance: "Yksi {app} toimii itse releenä ja välittää viestit toisen verkon instanssille. Avaimet ovat vain näillä kahdella instanssilla.",
   picOff: "Ilman relettä instanssisi tavoittavat toisensa vain samassa verkossa.",
+  runOwn: "Käynnistä oma ajamalla tämä koneella, joka on tavoitettavissa ulkoa, ja kirjoita sitten sen osoite yllä olevaan kenttään.",
+  copy: "Kopioi",
+  copied: "Kopioitu",
 };

@@ -48,4 +48,7 @@ export const ca: RelayCardText = {
   picRelay: "Dues instàncies en xarxes diferents parlen a través del repetidor. Només les dues instàncies tenen les claus.",
   picInstance: "Un {app} fa ell mateix de repetidor i passa els missatges a la instància de l'altra xarxa. Només les dues instàncies tenen les claus.",
   picOff: "Sense repetidor, les teves instàncies només es poden comunicar entre elles a la mateixa xarxa.",
+  runOwn: "Per engegar-ne un, executa això en una màquina accessible des de fora i després escriu-ne l'adreça a dalt.",
+  copy: "Copia",
+  copied: "Copiat",
 };

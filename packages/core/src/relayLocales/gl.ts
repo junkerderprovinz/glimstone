@@ -48,4 +48,7 @@ export const gl: RelayCardText = {
   picRelay: "Dúas instancias en redes distintas falan a través do relé. Só as dúas instancias teñen as chaves.",
   picInstance: "Un {app} fai el mesmo de relé e pasa as mensaxes á instancia da outra rede. Só as dúas instancias teñen as chaves.",
   picOff: "Sen relé, as túas instancias só chegan unhas ás outras na mesma rede.",
+  runOwn: "Para arrancar un, executa isto nunha máquina accesible desde fóra e despois escribe o seu enderezo arriba.",
+  copy: "Copiar",
+  copied: "Copiado",
 };

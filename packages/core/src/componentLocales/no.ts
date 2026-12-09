@@ -74,6 +74,8 @@ export const no: ComponentWords = {
     passwordSave: "Lagre passordet",
     passwordReplace: "Erstatt passordet",
     passwordRemove: "Fjern passordet",
+    sealed: "Låst av {app}",
+    sealedHint: "{app} låser passordene i hver sikkerhetskopi med sin egen nøkkel, så det er ikke noe passord å angi her.",
   },
   versionCard: {
     title: "Versjon",

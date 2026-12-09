@@ -69,6 +69,8 @@ export const et: ComponentWords = {
     passwordSave: "Salvesta parool",
     passwordReplace: "Asenda parool",
     passwordRemove: "Eemalda parool",
+    sealed: "Lukustanud {app}",
+    sealedHint: "{app} lukustab iga varukoopia paroolid oma võtmega, seega siin pole parooli vaja määrata.",
   },
   versionCard: {
     title: "Versioon",

@@ -79,6 +79,8 @@ export const gl: ComponentWords = {
     passwordSave: "Gardar o contrasinal",
     passwordReplace: "Substituír o contrasinal",
     passwordRemove: "Quitar o contrasinal",
+    sealed: "Bloqueado por {app}",
+    sealedHint: "{app} bloquea os contrasinais de cada copia de seguridade cunha chave propia, así que aquí non hai contrasinal que poñer.",
   },
   versionCard: {
     title: "Versión",

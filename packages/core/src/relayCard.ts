@@ -75,6 +75,10 @@ export interface RelayCardText {
   /** With `{app}`. */
   picInstance: string;
   picOff: string;
+  /** Above the command that starts an own relay. */
+  runOwn: string;
+  copy: string;
+  copied: string;
 }
 
 export interface RelayCardInput {

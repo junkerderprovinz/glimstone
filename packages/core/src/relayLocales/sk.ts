@@ -48,4 +48,7 @@ export const sk: RelayCardText = {
   picRelay: "Dve inštancie v rôznych sieťach spolu komunikujú cez relay. Kľúče majú len obe inštancie.",
   picInstance: "Jeden {app} je sám relayom a odovzdáva správy inštancii v druhej sieti. Kľúče majú len obe inštancie.",
   picOff: "Bez relaya sa tvoje inštancie navzájom dosiahnu len v rovnakej sieti.",
+  runOwn: "Ak chceš spustiť vlastný, spusti toto na stroji dostupnom zvonku a potom hore zadaj jeho adresu.",
+  copy: "Kopírovať",
+  copied: "Skopírované",
 };

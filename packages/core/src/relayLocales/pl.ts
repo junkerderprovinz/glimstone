@@ -48,4 +48,7 @@ export const pl: RelayCardText = {
   picRelay: "Dwie instancje w różnych sieciach rozmawiają przez relay. Klucze mają tylko te dwie instancje.",
   picInstance: "Jeden {app} sam jest relayem i przekazuje wiadomości instancji w drugiej sieci. Klucze mają tylko te dwie instancje.",
   picOff: "Bez relaya twoje instancje łączą się ze sobą tylko w tej samej sieci.",
+  runOwn: "Aby uruchomić własny, uruchom to na maszynie dostępnej z zewnątrz, a potem wpisz jej adres powyżej.",
+  copy: "Kopiuj",
+  copied: "Skopiowano",
 };

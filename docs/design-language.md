@@ -889,6 +889,7 @@ An app that keeps copies of its settings on a schedule shows them in one card, "
 - **The folder is optional.** Empty, the copies go where the app keeps them, which the field shows as its placeholder. An app that can show a folder picker hands it in and the field gets its button.
 - **The password keeps its buttons**, since a password only makes sense once it is whole. Save and Remove share the field's line and wrap under it only where the three do not fit. While a password is set, Save reads "Replace password", so nobody takes a new one for a second password beside the first.
 - **A stored password never comes back.** The app answers only whether one is set, and the empty field then says "A password is set".
+- **An app with a key of its own has no password to offer.** It hands in no `onPassword`, and the password row says "Locked by" and the app's name, with why in its bubble, instead of a field nobody needs. A schedule without a time of day, for an app that backs up on its own clock, leaves the time row out.
 - **The app words its own failures.** Each one it hands in stands as a red line under the rows, and the app's own rows, such as a backup made by hand, come after them.
 
 ## The relay card
@@ -900,6 +901,7 @@ Which relay carries a group of paired instances between networks is one card, "R
 - **Only the project relay has limits**, and they stand as a list item of their own under its sentence. An own relay or an instance has no data limit, so nothing on the card calls it limited.
 - **Today's use stands under the limits** and shows only for the project relay, and only when it reports a daily limit. It is written in the limit's unit unless the use would round to nothing there.
 - **An address without TLS gets a warning**, since the relay key then crosses the network in plain text.
+- **The own route can carry the command that starts a relay.** An app that hands in `ownRelay` shows it under the address in a field with a Copy button, so nobody types a long `docker run` line from a README.
 - **What to check shows once the instance is paired** and its relay cannot be reached. It names the project's host on that route, and Check again asks the app to look again.
 - **The picture beside the facts is small and plain**: two networks, an instance in each, and the way across through the relay, through an instance that is the relay, or not at all. It takes the card's hue, and a screen reader hears it described.
 - **What the relay sees** opens a window listing what the relay sees and what it never does. Without a relay the button is gone.

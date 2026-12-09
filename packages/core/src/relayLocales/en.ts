@@ -48,4 +48,7 @@ export const en: RelayCardText = {
   picRelay: "Two instances in different networks talk through the relay. Only the two instances hold the keys.",
   picInstance: "One {app} is the relay itself and passes the messages on to the instance in the other network. Only the two instances hold the keys.",
   picOff: "Without a relay your instances reach each other only on the same network.",
+  runOwn: "To start one, run this on a machine that can be reached from outside, then enter its address above.",
+  copy: "Copy",
+  copied: "Copied",
 };

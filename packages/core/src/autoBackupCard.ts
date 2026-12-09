@@ -1,7 +1,8 @@
 // The automatic backups card without a framework ("The automatic backups
 // card" in design-language.md): the schedule an app keeps copies of its
-// settings on, the folder they go to, and the password that locks them. The
-// app stores the schedule and the password, so the card names no route.
+// settings on, the folder they go to, and the password that locks them where
+// the app has no key of its own. The app stores the schedule and the password,
+// so the card names no route.
 
 import { en } from "./componentLocales/en.ts";
 import type { ComponentWords } from "./componentWords.ts";
@@ -18,8 +19,8 @@ export type AutoBackupCardText = ComponentWords["autoBackupCard"] & {
 export interface AutoBackupSettings {
   on: boolean;
   everyDays: number;
-  /** The time of day as "HH:MM". */
-  at: string;
+  /** The time of day as "HH:MM", or nothing for an app that backs up on its own clock. */
+  at?: string;
   keep: number;
   folder: string;
 }

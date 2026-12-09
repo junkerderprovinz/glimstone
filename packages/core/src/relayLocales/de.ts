@@ -48,4 +48,7 @@ export const de: RelayCardText = {
   picRelay: "Zwei Instanzen in verschiedenen Netzen sprechen über das Relay. Die Schlüssel liegen nur bei den beiden Instanzen.",
   picInstance: "Ein {app} ist selbst das Relay und reicht die Nachrichten zur Instanz im anderen Netz weiter. Die Schlüssel liegen nur bei den beiden Instanzen.",
   picOff: "Ohne Relay erreichen sich deine Instanzen nur im selben Netzwerk.",
+  runOwn: "Zum Starten führ das hier auf einem Rechner aus, der von außen erreichbar ist, und trag dann oben seine Adresse ein.",
+  copy: "Kopieren",
+  copied: "Kopiert",
 };

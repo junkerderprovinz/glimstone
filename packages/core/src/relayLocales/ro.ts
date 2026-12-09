@@ -48,4 +48,7 @@ export const ro: RelayCardText = {
   picRelay: "Două instanțe din rețele diferite vorbesc prin relay. Cheile le au doar cele două instanțe.",
   picInstance: "Un {app} este el însuși relay-ul și trece mesajele mai departe instanței din cealaltă rețea. Cheile le au doar cele două instanțe.",
   picOff: "Fără relay, instanțele tale ajung una la alta doar în aceeași rețea.",
+  runOwn: "Ca să pornești unul, rulează asta pe o mașină accesibilă din exterior, apoi scrie adresa ei mai sus.",
+  copy: "Copiază",
+  copied: "Copiat",
 };

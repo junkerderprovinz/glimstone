@@ -112,6 +112,10 @@ export interface ComponentWords {
     /** The save button while a password is set, since a new one takes its place. */
     passwordReplace: string;
     passwordRemove: string;
+    /** The password row of an app that locks the copies with its own key, with "{app}". */
+    sealed: string;
+    /** "{app}". */
+    sealedHint: string;
   };
   versionCard: {
     title: string;

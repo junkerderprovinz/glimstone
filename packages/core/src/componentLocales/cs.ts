@@ -76,6 +76,8 @@ export const cs: ComponentWords = {
     passwordSave: "Uložit heslo",
     passwordReplace: "Nahradit heslo",
     passwordRemove: "Odebrat heslo",
+    sealed: "Zamčeno aplikací {app}",
+    sealedHint: "{app} zamyká hesla v každé záloze vlastním klíčem, takže tu žádné heslo nastavovat není potřeba.",
   },
   versionCard: {
     title: "Verze",

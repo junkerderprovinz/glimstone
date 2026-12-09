@@ -69,6 +69,8 @@ export const th: ComponentWords = {
     passwordSave: "บันทึกรหัสผ่าน",
     passwordReplace: "แทนที่รหัสผ่าน",
     passwordRemove: "ลบรหัสผ่าน",
+    sealed: "ล็อกโดย {app}",
+    sealedHint: "{app} ล็อกรหัสผ่านในทุกข้อมูลสำรองด้วยกุญแจของตัวเอง จึงไม่ต้องตั้งรหัสผ่านที่นี่",
   },
   versionCard: {
     title: "เวอร์ชัน",

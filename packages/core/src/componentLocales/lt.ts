@@ -85,6 +85,8 @@ export const lt: ComponentWords = {
     passwordSave: "Išsaugoti slaptažodį",
     passwordReplace: "Pakeisti slaptažodį",
     passwordRemove: "Pašalinti slaptažodį",
+    sealed: "Užrakino {app}",
+    sealedHint: "{app} kiekvienos atsarginės kopijos slaptažodžius užrakina savo raktu, todėl čia slaptažodžio nustatyti nereikia.",
   },
   versionCard: {
     title: "Versija",

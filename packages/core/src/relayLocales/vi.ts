@@ -48,4 +48,7 @@ export const vi: RelayCardText = {
   picRelay: "Hai phiên bản ở các mạng khác nhau nói chuyện qua relay. Chỉ hai phiên bản đó giữ khóa.",
   picInstance: "Một {app} tự làm relay và chuyển tiếp tin nhắn đến phiên bản ở mạng kia. Chỉ hai phiên bản đó giữ khóa.",
   picOff: "Không có relay, các phiên bản của bạn chỉ liên lạc được với nhau trong cùng một mạng.",
+  runOwn: "Để tự chạy một cái, hãy chạy lệnh này trên một máy truy cập được từ bên ngoài, rồi nhập địa chỉ của nó ở trên.",
+  copy: "Sao chép",
+  copied: "Đã sao chép",
 };

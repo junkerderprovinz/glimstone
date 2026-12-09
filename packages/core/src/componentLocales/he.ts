@@ -75,6 +75,8 @@ export const he: ComponentWords = {
     passwordSave: "שמור סיסמה",
     passwordReplace: "החלף סיסמה",
     passwordRemove: "הסר סיסמה",
+    sealed: "נעול על ידי {app}",
+    sealedHint: "{app} נועל את הסיסמאות בכל גיבוי במפתח משלו, ולכן אין כאן סיסמה להגדיר.",
   },
   versionCard: {
     title: "גרסה",

@@ -1035,6 +1035,13 @@ import { componentText } from "@glimstone/core";
         A rejection's message stands under the field and the typed password stays. The stored password never comes back:
         the app answers <code>locked</code>, and the empty field then says that a password is set.
       </p>
+      <H2>An app with its own key</H2>
+      <p>
+        An app that locks the copies with a key of its own hands in no <code>onPassword</code>. The password row then
+        says the copies are locked by the app, with why in its bubble, and offers nothing to type. A schedule without{" "}
+        <code>at</code> has no time row, for an app that backs up on its own clock every few days.
+      </p>
+      <Demo name="AutoBackupCardSealed" />
       <H2>Rules</H2>
       <ul>
         <li>While the switch is off, the schedule, the folder and the password are gone and only the latest backup stays.</li>
@@ -1090,6 +1097,7 @@ import { relayCardText } from "@glimstone/core/relayCardTexts";
   :on-pick="(form) => save({ mode: relayModeOf(form) })"
   :on-serve="(serve) => save({ serve })"
   :on-refresh="reload"
+  own-relay="docker run -d -p 8443:8443 example/relay"
 />`}
       />
       <H2>Rules</H2>
@@ -1101,6 +1109,10 @@ import { relayCardText } from "@glimstone/core/relayCardTexts";
         </li>
         <li>Today's use shows only for the project relay, and only when it reports a daily limit.</li>
         <li>An address without TLS gets a warning, since the relay key then travels in the clear.</li>
+        <li>
+          With <code>ownRelay</code>, the own route shows the command that starts a relay under the address, in a field
+          with a Copy button.
+        </li>
         <li>Once the instance is paired and its relay cannot be reached, the card says what to check.</li>
         <li>The picture shows two networks, an instance in each and how a message gets across.</li>
       </ul>

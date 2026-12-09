@@ -69,6 +69,8 @@ export const fa: ComponentWords = {
     passwordSave: "ذخیره گذرواژه",
     passwordReplace: "جایگزینی گذرواژه",
     passwordRemove: "برداشتن گذرواژه",
+    sealed: "قفل‌شده توسط {app}",
+    sealedHint: "{app} گذرواژه‌های هر پشتیبان را با کلید خودش قفل می‌کند، پس اینجا گذرواژه‌ای برای تنظیم نیست.",
   },
   versionCard: {
     title: "نسخه",

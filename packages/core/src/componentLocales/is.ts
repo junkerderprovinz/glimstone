@@ -69,6 +69,8 @@ export const is: ComponentWords = {
     passwordSave: "Vista lykilorð",
     passwordReplace: "Skipta um lykilorð",
     passwordRemove: "Fjarlægja lykilorð",
+    sealed: "Læst af {app}",
+    sealedHint: "{app} læsir lykilorðunum í hverju afriti með eigin lykli, svo hér er ekkert lykilorð að stilla.",
   },
   versionCard: {
     title: "Útgáfa",

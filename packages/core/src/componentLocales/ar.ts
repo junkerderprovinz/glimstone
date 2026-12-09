@@ -104,6 +104,8 @@ export const ar: ComponentWords = {
     passwordSave: "احفظ كلمة المرور",
     passwordReplace: "استبدل كلمة المرور",
     passwordRemove: "إزالة كلمة المرور",
+    sealed: "مقفل بواسطة {app}",
+    sealedHint: "يقفل {app} كلمات المرور في كل نسخة احتياطية بمفتاح خاص به، لذلك لا توجد هنا كلمة مرور لتعيينها.",
   },
   versionCard: {
     title: "الإصدار",

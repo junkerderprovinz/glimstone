@@ -79,6 +79,8 @@ export const id: ComponentWords = {
     passwordSave: "Simpan kata sandi",
     passwordReplace: "Ganti kata sandi",
     passwordRemove: "Hapus kata sandi",
+    sealed: "Dikunci oleh {app}",
+    sealedHint: "{app} mengunci kata sandi di setiap cadangan dengan kuncinya sendiri, jadi tidak ada kata sandi yang perlu diatur di sini.",
   },
   versionCard: {
     title: "Versi",

@@ -69,6 +69,8 @@ export const sv: ComponentWords = {
     passwordSave: "Spara lösenordet",
     passwordReplace: "Ersätt lösenordet",
     passwordRemove: "Ta bort lösenordet",
+    sealed: "Låst av {app}",
+    sealedHint: "{app} låser lösenorden i varje säkerhetskopia med en egen nyckel, så här finns inget lösenord att ange.",
   },
   versionCard: {
     title: "Version",

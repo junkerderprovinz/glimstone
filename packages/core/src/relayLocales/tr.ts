@@ -48,4 +48,7 @@ export const tr: RelayCardText = {
   picRelay: "Farklı ağlardaki iki örnek röle üzerinden konuşur. Anahtarlar yalnızca iki örnekte bulunur.",
   picInstance: "Bir {app} kendisi röle olur ve mesajları diğer ağdaki örneğe iletir. Anahtarlar yalnızca iki örnekte bulunur.",
   picOff: "Röle olmadan örneklerin birbirine yalnızca aynı ağda ulaşır.",
+  runOwn: "Kendin çalıştırmak için bunu dışarıdan erişilebilen bir makinede çalıştır, sonra adresini yukarıya gir.",
+  copy: "Kopyala",
+  copied: "Kopyalandı",
 };

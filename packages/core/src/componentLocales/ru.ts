@@ -86,6 +86,8 @@ export const ru: ComponentWords = {
     passwordSave: "Сохранить пароль",
     passwordReplace: "Заменить пароль",
     passwordRemove: "Удалить пароль",
+    sealed: "Закрыто ключом {app}",
+    sealedHint: "{app} защищает пароли в каждой резервной копии собственным ключом, поэтому задавать пароль здесь не нужно.",
   },
   versionCard: {
     title: "Версия",

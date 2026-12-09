@@ -74,6 +74,8 @@ export const nl: ComponentWords = {
     passwordSave: "Wachtwoord opslaan",
     passwordReplace: "Wachtwoord vervangen",
     passwordRemove: "Wachtwoord verwijderen",
+    sealed: "Vergrendeld door {app}",
+    sealedHint: "{app} vergrendelt de wachtwoorden in elke back-up met een eigen sleutel, dus hier valt geen wachtwoord in te stellen.",
   },
   versionCard: {
     title: "Versie",

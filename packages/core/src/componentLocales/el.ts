@@ -79,6 +79,8 @@ export const el: ComponentWords = {
     passwordSave: "Αποθήκευση κωδικού",
     passwordReplace: "Αντικατάσταση κωδικού",
     passwordRemove: "Αφαίρεση κωδικού",
+    sealed: "Κλειδωμένο από το {app}",
+    sealedHint: "Το {app} κλειδώνει τους κωδικούς σε κάθε αντίγραφο ασφαλείας με δικό του κλειδί, οπότε εδώ δεν ορίζεται κωδικός.",
   },
   versionCard: {
     title: "Έκδοση",
