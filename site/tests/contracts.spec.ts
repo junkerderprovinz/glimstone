@@ -4122,6 +4122,75 @@ test.describe("ListRow on a touch screen", () => {
   });
 });
 
+test.describe("ListRow with remove", () => {
+  const row = (page: Page, name: string) => stage(page, "ListRowRemove").getByRole("group", { name, exact: true });
+  const end = (page: Page, name: string) => row(page, name).locator(".glim-list-row-end");
+  const output = (page: Page) => stage(page, "ListRowRemove").locator("output");
+  const NAME = "ubuntu-24.04.iso";
+
+  test("[list-row-remove] Delete stands between the action and More, a glyph in view at rest", async ({ page }) => {
+    await open(page, "/components/list-row", { motion: "off" });
+    await centre(row(page, NAME));
+    await page.mouse.move(0, 0);
+    const order = await end(page, NAME).getByRole("button").evaluateAll((bs) => bs.map((b) => b.getAttribute("aria-label") ?? b.textContent?.trim()));
+    expect(order).toEqual(["Pause", "Delete", "More"]);
+    const remove = end(page, NAME).getByRole("button", { name: "Delete" });
+    await expect(remove).toBeVisible();
+    await expect(remove.locator("svg")).toBeVisible();
+    await expect(remove.locator(".glim-btn-label, .glim-label-reactive")).toHaveCount(0);
+    const before = await remove.boundingBox();
+    await row(page, NAME).hover({ position: { x: 60, y: 10 } });
+    expect(await remove.boundingBox()).toEqual(before);
+    await remove.hover();
+    await expect(page.locator(".glim-bubble", { hasText: "Delete" })).toBeVisible();
+  });
+
+  test("[list-row-remove-quiet] Delete wears the action's quiet fill, never the fault colour", async ({ page }) => {
+    for (const theme of ["dark", "light"]) {
+      await open(page, "/components/list-row", { theme, motion: "off" });
+      await centre(row(page, NAME));
+      await page.mouse.move(0, 0);
+      const pause = end(page, NAME).getByRole("button", { name: "Pause" });
+      const remove = end(page, NAME).getByRole("button", { name: "Delete" });
+      await expect(remove, theme).toHaveClass(/glim-btn-subtle/);
+      await expect(remove, theme).not.toHaveClass(/glim-btn--danger/);
+      const look = (b: Locator) => b.evaluate((e) => ({ fill: getComputedStyle(e).backgroundColor, ink: getComputedStyle(e).color }));
+      expect(await look(remove), theme).toEqual(await look(pause));
+      await row(page, NAME).hover({ position: { x: 60, y: 10 } });
+      expect(await look(remove), `${theme}, lit`).toEqual(await look(pause));
+    }
+  });
+
+  test("[list-row-remove-run] Delete runs once and the row stays shut", async ({ page }) => {
+    await open(page, "/components/list-row");
+    await end(page, NAME).getByRole("button", { name: "Delete" }).click();
+    await expect(output(page)).toHaveText(`Opened 0. Last choice: Delete ${NAME}.`);
+  });
+
+  test("[list-row-remove-phone] Delete stays in view on a phone, inside the row", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/list-row");
+    const box = (await row(page, NAME).boundingBox())!;
+    for (const name of ["Pause", "Delete", "More"]) {
+      const b = end(page, NAME).getByRole("button", { name });
+      await expect(b, name).toBeVisible();
+      const r = (await b.boundingBox())!;
+      expect(r.x, name).toBeGreaterThanOrEqual(box.x);
+      expect(r.x + r.width, name).toBeLessThanOrEqual(box.x + box.width + 0.5);
+    }
+  });
+});
+
+test.describe("ListRow with remove on a touch screen", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 800, height: 800 } });
+
+  test("[list-row-remove] Delete is in view without a hover", async ({ page }) => {
+    await open(page, "/components/list-row");
+    const end = stage(page, "ListRowRemove").locator(".glim-list-row-end").first();
+    await expect(end.getByRole("button", { name: "Delete" })).toBeVisible();
+  });
+});
+
 test.describe("ListGroupHead", () => {
   const demo = (page: Page) => stage(page, "ListGroupBasic");
   const list = (page: Page) => demo(page).getByRole("list");

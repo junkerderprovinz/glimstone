@@ -5,7 +5,7 @@ import Button from "./Button.vue";
 import ContextMenu from "./ContextMenu.vue";
 import IconTipButton from "./IconTipButton.vue";
 import InfoBubble from "./InfoBubble.vue";
-import { IconMore, MarkSvg } from "./glyphs";
+import { glyphFor, IconMore, IconTrash, MarkSvg } from "./glyphs";
 import type { ListRowAction, ListRowMenu } from "./windowParts";
 
 // One row of a list: a glyph tile, the name, badges, and at its end one quiet
@@ -28,6 +28,8 @@ const props = defineProps<{
   status?: ListRowStatus;
   /** The one action the row keeps in view, such as Run, as a quiet button. */
   action?: ListRowAction;
+  /** Delete in view between the action and the More button, for a list whose rows are removed often, such as downloads. Its glyph alone, never in the fault colour. */
+  remove?: ListRowAction;
   /** Every other action, such as pause, edit and delete, in the menu of the More button at the row's end. */
   menu?: ListRowMenu;
 }>();
@@ -87,7 +89,7 @@ function reach(e: Event) {
     </span>
     <span v-if="$slots.value" class="glim-list-row-value"><slot name="value" /></span>
     <span v-if="$slots.actions" class="glim-list-row-actions" @click.stop><slot name="actions" /></span>
-    <span v-if="action || menu" class="glim-list-row-end" @click.stop>
+    <span v-if="action || remove || menu" class="glim-list-row-end" @click.stop>
       <Button
         v-if="action"
         tone="subtle"
@@ -98,6 +100,17 @@ function reach(e: Event) {
         :title="action.tip"
         :compact-below="NARROW"
         @click="action.onClick()"
+      />
+      <Button
+        v-if="remove"
+        tone="subtle"
+        compact
+        :label="remove.label"
+        :label-key="remove.labelKey"
+        :glyph="remove.glyph ?? (remove.labelKey ? glyphFor(remove.labelKey) : undefined) ?? IconTrash"
+        :disabled="remove.disabled"
+        :title="remove.tip"
+        @click="remove.onClick()"
       />
       <IconTipButton
         v-if="menu"
