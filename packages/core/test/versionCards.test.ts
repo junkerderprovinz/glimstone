@@ -6,6 +6,7 @@ import {
   autoSwitch,
   designRow,
   COMPONENTS_CARD_TEXT,
+  licenseLink,
   checkButton,
   componentRows,
   numberLink,
@@ -159,4 +160,32 @@ test('the design language row carries the version of the package it comes from',
   assert.deepEqual(numberLink(designRow(COMPONENTS_CARD_TEXT)), { shown: GLIMSTONE_VERSION, released: true, href: 'https://github.com/junkerderprovinz/glimstone/releases/latest' });
   assert.equal(designRow(COMPONENTS_CARD_TEXT).kind, 'design');
   assert.equal(designRow(componentText('de').componentsCard).hint, 'Design-System');
+});
+
+test('a component names its licence, linked to the licence text where the app knows it', () => {
+  assert.deepEqual(licenseLink({ name: 'age', version: '1.4.0', license: 'BSD-3-Clause', licenseUrl: 'https://example.org/age/LICENSE' }), {
+    shown: 'BSD-3-Clause',
+    href: 'https://example.org/age/LICENSE',
+  });
+  assert.deepEqual(licenseLink({ name: '7-Zip', version: '26.01', license: 'LGPL-2.1' }), { shown: 'LGPL-2.1' });
+  assert.equal(licenseLink({ name: 'Engine', version: '3.9.2' }), null);
+});
+
+test('the design language row names the licence GlimStone ships under', () => {
+  assert.deepEqual(licenseLink(designRow(COMPONENTS_CARD_TEXT)), {
+    shown: 'AGPL-3.0',
+    href: 'https://github.com/junkerderprovinz/glimstone/blob/main/LICENSE',
+  });
+});
+
+test('every hint in the card ends as a sentence', () => {
+  const hints = (rows: ComponentRow[]) => componentRows(rows).map((r) => r.hint);
+  assert.deepEqual(hints([{ name: 'age', version: '1.4.0', hint: 'Encrypts the backups' }]), ['Encrypts the backups.']);
+  assert.deepEqual(hints([{ name: 'rclone', version: '1.75.2', hint: 'Talks to cloud storage.' }]), ['Talks to cloud storage.']);
+  assert.deepEqual(hints([{ name: 'Relay', version: '0.5.15', hint: 'Used for your own relay?' }]), ['Used for your own relay?']);
+  assert.deepEqual(hints([{ name: 'GlimStone', version: '5.0.4', kind: 'design', hint: 'デザインシステム' }]), ['デザインシステム。']);
+  assert.deepEqual(hints([{ name: 'GlimStone', version: '5.0.4', kind: 'design', hint: 'डिज़ाइन सिस्टम' }]), ['डिज़ाइन सिस्टम।']);
+  assert.deepEqual(hints([{ name: 'GlimStone', version: '5.0.4', kind: 'design', hint: 'ระบบการออกแบบ' }]), ['ระบบการออกแบบ']);
+  assert.deepEqual(hints([{ name: 'Engine', version: '3.9.2' }]), [undefined]);
+  assert.equal(componentRows([designRow(componentText('de').componentsCard)])[0]?.hint, 'Design-System.');
 });

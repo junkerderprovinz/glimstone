@@ -5,6 +5,7 @@ import {
   componentRows,
   designRow,
   mailHref,
+  licenseLink,
   numberLink,
   offersDiscord,
   offersMail,
@@ -268,6 +269,7 @@ export function InfoComponentsCard({
               )}
               <span className="glim-version-tail">
                 {row.action && <Button label={row.action.label} labelKey={row.action.labelKey} onClick={row.action.onClick} />}
+                <LicenseName row={row} openUrl={openUrl} />
                 <VersionNumber row={row} unreleased={text.unreleased} openUrl={openUrl} />
               </span>
             </span>
@@ -285,6 +287,28 @@ export function InfoComponentsCard({
         </div>
       )}
     </Card>
+  );
+}
+
+/** The licence's short name, opening its text where the row names one. */
+function LicenseName({ row, openUrl }: { row: ComponentRow; openUrl: OpenUrl }) {
+  const license = licenseLink(row);
+  if (!license) return null;
+  const { shown, href } = license;
+  if (!href) return <span className="glim-version-license">{shown}</span>;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(e) => {
+        e.preventDefault();
+        openUrl(href);
+      }}
+      className="glim-version-license"
+    >
+      {shown}
+    </a>
   );
 }
 

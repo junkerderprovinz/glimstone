@@ -30,7 +30,7 @@ export default function InfoPage() {
           text: COMPONENTS_CARD_TEXT,
           name: "Your app",
           rows: [
-            { name: "rclone", hint: "Cloud transfers", version: "1.75.2" },
+            { name: "rclone", hint: "Moves files to and from cloud storage", version: "1.75.2", repoUrl: "https://github.com/rclone/rclone", license: "MIT", licenseUrl: "https://github.com/rclone/rclone/blob/master/COPYING" },
             { name: "Installer", hint: COMPONENTS_CARD_TEXT.installer, version: "1.2.5", kind: "installer" },
           ],
         }}

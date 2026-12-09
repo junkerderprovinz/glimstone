@@ -23,7 +23,7 @@
 </script>
 
 <script lang="ts">
-  import { componentRows, designRow, numberLink, openInBrowser, withApp } from "@glimstone/core";
+  import { componentRows, designRow, licenseLink, numberLink, openInBrowser, withApp } from "@glimstone/core";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import FieldRow from "./FieldRow.svelte";
@@ -51,6 +51,7 @@
   <ul class="glim-version-rows">
     {#each sorted as row (row.name)}
       {@const link = numberLink(row)}
+      {@const license = licenseLink(row)}
       <li class="glim-version-row">
         <span class="glim-version-name">
           <span class="glim-version-part">{row.name}</span>
@@ -62,6 +63,11 @@
             {#if row.action}
               {@const a = row.action}
               <Button label={a.label} labelKey={a.labelKey} onClick={() => a.onClick()} />
+            {/if}
+            {#if license?.href}
+              <a href={license.href} target="_blank" rel="noopener noreferrer" class="glim-version-license" onclick={(e) => open(e, license.href!)}>{license.shown}</a>
+            {:else if license}
+              <span class="glim-version-license">{license.shown}</span>
             {/if}
             {#if link.href}
               <a href={link.href} target="_blank" rel="noopener noreferrer" class="glim-num glim-version-number" onclick={(e) => open(e, link.href!)}>{link.shown}</a>

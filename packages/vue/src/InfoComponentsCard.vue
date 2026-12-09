@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { componentRows, designRow, numberLink, openInBrowser, withApp } from "@glimstone/core";
+import { componentRows, designRow, licenseLink, numberLink, openInBrowser, withApp } from "@glimstone/core";
 import type { InfoComponentsCardProps } from "./info";
 import Button from "./Button.vue";
 import Card from "./Card.vue";
@@ -15,7 +15,7 @@ import Toggle from "./Toggle.vue";
 const props = withDefaults(defineProps<InfoComponentsCardProps>(), { updating: false, openUrl: openInBrowser });
 const autoUpdate = defineModel<boolean | undefined>("autoUpdate", { default: undefined });
 
-const sorted = computed(() => componentRows([...props.rows, designRow(props.text)]).map((row) => ({ row, link: numberLink(row) })));
+const sorted = computed(() => componentRows([...props.rows, designRow(props.text)]).map((row) => ({ row, link: numberLink(row), license: licenseLink(row) })));
 
 function open(e: MouseEvent, href: string) {
   e.preventDefault();
@@ -26,7 +26,7 @@ function open(e: MouseEvent, href: string) {
 <template>
   <Card data-glim="InfoComponentsCard" :title="text.title" :hint="withApp(text.hint, name)" :hue-index="hueIndex">
     <ul class="glim-version-rows">
-      <li v-for="{ row, link } in sorted" :key="row.name" class="glim-version-row">
+      <li v-for="{ row, link, license } in sorted" :key="row.name" class="glim-version-row">
         <span class="glim-version-name">
           <span class="glim-version-part">{{ row.name }}</span>
           <InfoBubble v-if="row.hint" :tip="row.hint" />
@@ -35,6 +35,12 @@ function open(e: MouseEvent, href: string) {
           <span v-if="row.status" class="glim-version-status" :data-tone="row.tone">{{ row.status }}</span>
           <span class="glim-version-tail">
             <Button v-if="row.action" :label="row.action.label" :label-key="row.action.labelKey" @click="row.action.onClick()" />
+            <template v-if="license">
+              <a v-if="license.href" :href="license.href" target="_blank" rel="noopener noreferrer" class="glim-version-license" @click="open($event, license.href)">{{
+                license.shown
+              }}</a>
+              <span v-else class="glim-version-license">{{ license.shown }}</span>
+            </template>
             <a v-if="link.href" :href="link.href" target="_blank" rel="noopener noreferrer" class="glim-num glim-version-number" @click="open($event, link.href)">{{
               link.shown
             }}</a>
