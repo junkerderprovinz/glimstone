@@ -154,6 +154,7 @@ export const lt: ComponentWords = {
   },
   accentChoice: { system: "Sistemos spalva" },
   toneChoice: { follow: "Kaip akcentas" },
+  colorChoice: { pick: "Pasirinkite spalvą", reset: "Atstatyti spalvą" },
   layout: {
     label: "Išdėstymas",
     cards: "Su kortelėmis",

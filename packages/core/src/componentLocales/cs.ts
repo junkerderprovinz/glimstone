@@ -145,6 +145,7 @@ export const cs: ComponentWords = {
   },
   accentChoice: { system: "Barva systému" },
   toneChoice: { follow: "Jako zvýraznění" },
+  colorChoice: { pick: "Vyber barvu", reset: "Obnovit barvu" },
   layout: {
     label: "Rozvržení",
     cards: "S kartami",

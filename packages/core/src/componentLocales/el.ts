@@ -148,6 +148,7 @@ export const el: ComponentWords = {
   },
   accentChoice: { system: "Χρώμα συστήματος" },
   toneChoice: { follow: "Όπως η έμφαση" },
+  colorChoice: { pick: "Διάλεξε χρώμα", reset: "Επαναφορά χρώματος" },
   layout: {
     label: "Διάταξη",
     cards: "Με κάρτες",

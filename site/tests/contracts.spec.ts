@@ -4597,6 +4597,58 @@ test.describe("AccentChoice", () => {
   });
 });
 
+test.describe("ColorChoice", () => {
+  const demo = (page: Page) => stage(page, "ColorChoiceBasic");
+  const swatch = (page: Page) => demo(page).locator(".glim-color-choice-swatch");
+  const reset = (page: Page) => demo(page).getByRole("button", { name: "Reset colour" });
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+
+  async function apply(page: Page, hex: string) {
+    await swatch(page).click();
+    await page.getByRole("textbox", { name: "Hex" }).fill(hex);
+    await page.getByRole("button", { name: "Apply" }).click();
+  }
+
+  test("[color-choice-swatch] the swatch shows the app's default and is named by the label and the colour", async ({ page }) => {
+    await open(page, "/components/color-choice");
+    await expect(swatch(page)).toHaveAccessibleName("Download line, #1d99f3");
+    await expect(swatch(page)).toHaveAttribute("title", "Choose a colour");
+    await expect(swatch(page).locator("span")).toHaveCSS("background-color", "rgb(29, 153, 243)");
+    await expect(reset(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("default");
+  });
+
+  test("[color-choice-pick] the swatch opens the picker on its colour and Apply takes the mixed one", async ({ page }) => {
+    await open(page, "/components/color-choice");
+    await swatch(page).click();
+    await expect(page.getByRole("textbox", { name: "Hex" })).toHaveValue(/1d99f3/i);
+    await expect(page.locator(".glim-picker-name")).toHaveCount(0);
+    await page.getByRole("textbox", { name: "Hex" }).fill("#ff832b");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(said(page)).toHaveText("#ff832b");
+    await expect(swatch(page)).toHaveAccessibleName("Download line, #ff832b");
+    await expect(swatch(page).locator("span")).toHaveCSS("background-color", "rgb(255, 131, 43)");
+  });
+
+  test("[color-choice-reset] Reset colour shows while another colour is in force and brings the default back", async ({ page }) => {
+    await open(page, "/components/color-choice");
+    await apply(page, "#ff832b");
+    await expect(reset(page)).toBeVisible();
+    await reset(page).click();
+    await expect(said(page)).toHaveText("default");
+    await expect(reset(page)).toHaveCount(0);
+    await expect(swatch(page)).toHaveAccessibleName("Download line, #1d99f3");
+  });
+
+  test("[color-choice-default] applying the default hands back nothing", async ({ page }) => {
+    await open(page, "/components/color-choice");
+    await apply(page, "#ff832b");
+    await apply(page, "#1D99F3");
+    await expect(said(page)).toHaveText("default");
+    await expect(reset(page)).toHaveCount(0);
+  });
+});
+
 test.describe("ToneChoice", () => {
   const demo = (page: Page) => stage(page, "ToneChoiceBasic");
   const row = (page: Page) => demo(page).getByRole("radiogroup", { name: "Ground tone" });

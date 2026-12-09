@@ -138,6 +138,7 @@ export const hi: ComponentWords = {
   },
   accentChoice: { system: "सिस्टम रंग" },
   toneChoice: { follow: "एक्सेंट जैसा" },
+  colorChoice: { pick: "रंग चुनें", reset: "रंग रीसेट करें" },
   layout: {
     label: "लेआउट",
     cards: "कार्ड के साथ",

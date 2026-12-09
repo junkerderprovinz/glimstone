@@ -150,6 +150,7 @@ export const pl: ComponentWords = {
   },
   accentChoice: { system: "Kolor systemu" },
   toneChoice: { follow: "Jak akcent" },
+  colorChoice: { pick: "Wybierz kolor", reset: "Przywróć kolor" },
   layout: {
     label: "Układ",
     cards: "Z kartami",

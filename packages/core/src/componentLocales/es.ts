@@ -154,6 +154,7 @@ export const es: ComponentWords = {
   },
   accentChoice: { system: "Color del sistema" },
   toneChoice: { follow: "Como el acento" },
+  colorChoice: { pick: "Elige un color", reset: "Restablecer el color" },
   layout: {
     label: "Diseño",
     cards: "Con tarjetas",

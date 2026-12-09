@@ -150,6 +150,7 @@ export const sl: ComponentWords = {
   },
   accentChoice: { system: "Barva sistema" },
   toneChoice: { follow: "Kot poudarek" },
+  colorChoice: { pick: "Izberi barvo", reset: "Ponastavi barvo" },
   layout: {
     label: "Postavitev",
     cards: "S karticami",

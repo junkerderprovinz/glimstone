@@ -143,6 +143,7 @@ export const vi: ComponentWords = {
   },
   accentChoice: { system: "Màu hệ thống" },
   toneChoice: { follow: "Giống màu nhấn" },
+  colorChoice: { pick: "Chọn một màu", reset: "Đặt lại màu" },
   layout: {
     label: "Bố cục",
     cards: "Có thẻ",

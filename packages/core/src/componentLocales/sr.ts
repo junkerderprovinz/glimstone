@@ -149,6 +149,7 @@ export const sr: ComponentWords = {
   },
   accentChoice: { system: "Боја система" },
   toneChoice: { follow: "Као наглашавање" },
+  colorChoice: { pick: "Изабери боју", reset: "Врати боју" },
   layout: {
     label: "Распоред",
     cards: "Са картицама",

@@ -155,6 +155,7 @@ export const ru: ComponentWords = {
   },
   accentChoice: { system: "Цвет системы" },
   toneChoice: { follow: "Как акцент" },
+  colorChoice: { pick: "Выберите цвет", reset: "Сбросить цвет" },
   layout: {
     label: "Макет",
     cards: "С карточками",

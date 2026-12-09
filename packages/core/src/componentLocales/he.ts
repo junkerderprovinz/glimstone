@@ -144,6 +144,7 @@ export const he: ComponentWords = {
   },
   accentChoice: { system: "צבע המערכת" },
   toneChoice: { follow: "כמו צבע ההדגשה" },
+  colorChoice: { pick: "בחרו צבע", reset: "איפוס הצבע" },
   layout: {
     label: "פריסה",
     cards: "עם כרטיסים",
