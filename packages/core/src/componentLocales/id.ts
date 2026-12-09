@@ -96,6 +96,9 @@ export const id: ComponentWords = {
     locked: "File ini memakai kata sandi. Masukkan untuk mengimpor pengaturan.",
     wrongPassword: "Kata sandi itu tidak membuka file ini.",
     cancel: "Batal",
+    seal: "Segel dengan kunci {app}",
+    sealHint: "Hanya instance {app} dengan kunci yang sama yang bisa membuka file ini, jadi tidak perlu kata sandi.",
+    reportAsk: "Inilah isi {file}. Impor pengaturan ini sebagai ganti pengaturan saat ini?",
   },
   versionCard: {
     title: "Versi",

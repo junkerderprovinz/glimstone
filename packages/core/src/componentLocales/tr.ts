@@ -86,6 +86,9 @@ export const tr: ComponentWords = {
     locked: "Bu dosyanın parolası var. Ayarları içe aktarmak için parolayı gir.",
     wrongPassword: "Bu parola dosyayı açmıyor.",
     cancel: "İptal",
+    seal: "{app} anahtarıyla mühürle",
+    sealHint: "Dosyayı yalnızca aynı anahtara sahip bir {app} örneği açabilir, bu yüzden parola gerekmez.",
+    reportAsk: "{file} içinde bunlar var. Bu ayarlar şu ankilerin yerine içe aktarılsın mı?",
   },
   versionCard: {
     title: "Sürüm",

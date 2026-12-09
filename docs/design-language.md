@@ -900,6 +900,9 @@ An app whose settings can move to another install shows "Settings backup", usual
 - **Export and Import are neutral and share one line** at the card's end. Neither is what the settings page is for, and the page's one accent button is its own.
 - **Export asks first and the password is optional.** The window asks whether to write all settings to one file and says under the question what a password does. A password typed is asked for twice, and Export waits until both agree. The file is saved under the app's name and the day.
 - **Import always asks**, naming the file, since the settings it replaces are gone afterwards. A file that carries a password gets the field in the same window. A password that does not open it brings the window back with a line saying so, and nothing has changed by then.
+- **A sealed export needs no password.** An app with a key of its own can offer to seal the file with it (`sealable`). The switch is off by default, and turned on it takes the password field and its hint away, since only an instance with the same key opens the file. The card saves a sealed file with the ending `.sealed` and a zip with `.zip`.
+- **A file locked with another secret asks in the app's words.** `locked` answers `true` for a password, or a label, a note and the line for a refusal, such as the key of the instance that sealed the file. The field and its behaviour stay the password's.
+- **A check comes before the import, and the import waits for a yes.** An app that can read a file without applying it hands in `check`. The card shows its report, a line each, under one question, and only Import replaces the settings. A locked file's first window then only takes the secret, so the person is asked once.
 - **A failure stands under the buttons** in the app's words, as an alert that shakes once.
 
 ## The relay card

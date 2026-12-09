@@ -6752,6 +6752,75 @@ test.describe("BackupCard", () => {
     expect(card.x + card.width).toBeLessThanOrEqual(390);
     expect(await wide()).toBe(false);
   });
+
+  test.describe("checked", () => {
+    const checked = (page: Page) => stage(page, "BackupCardChecked");
+    const told = (page: Page) => checked(page).locator('[data-hook="said"]');
+    const SEALED = JSON.stringify({ app: "Bravo", locked: false, sealed: true, settings: { theme: "dark" } });
+
+    async function pickInto(page: Page, name: string, text: string, mimeType = "application/json") {
+      const chooser = page.waitForEvent("filechooser");
+      await checked(page).getByRole("button", { name: "Import settings" }).click();
+      const picker = await chooser;
+      await picker.setFiles({ name, mimeType, buffer: Buffer.from(text) });
+      await expect(dialog(page)).toBeVisible();
+    }
+
+    test("[backup-card-seal] a sealed export needs no password and keeps its own ending", async ({ page }) => {
+      await open(page, "/components/backup-card");
+      await checked(page).getByRole("button", { name: "Export settings" }).click();
+      const seal = dialog(page).getByRole("switch", { name: "Seal with the key of Bravo" });
+      await expect(seal).not.toBeChecked();
+      await expect(dialog(page).locator('input[type="password"]')).toHaveCount(1);
+      await seal.click();
+      await expect(dialog(page).locator('input[type="password"]')).toHaveCount(0);
+      await expect(dialog(page).locator(".glim-modal-text")).toHaveCount(0);
+      await expect(dialog(page).locator(".glim-info-icon")).toHaveAttribute("aria-label", /^Only an instance of Bravo with the same key/);
+      const download = page.waitForEvent("download");
+      await dialog(page).getByRole("button", { name: "Export settings" }).click();
+      expect((await download).suggestedFilename()).toMatch(/^bravo-\d{4}-\d{2}-\d{2}\.sealed$/);
+      await expect(told(page)).toHaveText("Exported sealed.");
+    });
+
+    test("[backup-card-archive] Import offers zip and sealed files and hands the file on whole", async ({ page }) => {
+      await open(page, "/components/backup-card");
+      await expect(checked(page).locator('input[type="file"]')).toHaveAttribute("accept", ".json,.sealed,.zip");
+      await expect(demo(page).locator('input[type="file"]')).toHaveAttribute("accept", ".json,application/json");
+      await pickInto(page, "bravo.zip", PLAIN, "application/zip");
+      await expect(dialog(page).locator(".glim-backup-report li").last()).toHaveText(`Read from ${Buffer.byteLength(PLAIN)} bytes`);
+    });
+
+    test("[backup-card-secret] a file sealed by another instance asks for its key in the app's words", async ({ page }) => {
+      await open(page, "/components/backup-card");
+      await pickInto(page, "bravo.sealed", SEALED, "application/octet-stream");
+      const field = dialog(page).locator('input[type="password"]');
+      await expect(dialog(page).locator(".glim-field-row-label")).toHaveText("App key");
+      await expect(dialog(page).locator(".glim-field-note")).toHaveText("Another instance of Bravo sealed this file. Enter its app key to open it.");
+      await expect(dialog(page).locator(".glim-modal-question")).toHaveCount(0);
+      await field.fill("castle-keep");
+      await dialog(page).getByRole("button", { name: "Import settings" }).click();
+      await expect(dialog(page).locator(".glim-field-error")).toHaveText("That key doesn't open this file.");
+      await dialog(page).locator('input[type="password"]').fill("bravo-key");
+      await dialog(page).getByRole("button", { name: "Import settings" }).click();
+      await expect(dialog(page).locator(".glim-backup-report li")).toHaveCount(3);
+      await dialog(page).getByRole("button", { name: "Import settings" }).click();
+      await expect(told(page)).toHaveText("Imported bravo.sealed.");
+    });
+
+    test("[backup-card-check] the report stands under one question and only Import goes on", async ({ page }) => {
+      await open(page, "/components/backup-card");
+      await pickInto(page, "bravo-plain.json", PLAIN);
+      await expect(dialog(page).locator(".glim-modal-question")).toHaveText("Here is what bravo-plain.json holds. Import these settings in place of the current ones?");
+      await expect(dialog(page).locator(".glim-backup-report li")).toHaveText(["Theme: dark", "Language: English", `Read from ${Buffer.byteLength(PLAIN)} bytes`]);
+      await dialog(page).getByRole("button", { name: "Cancel" }).click();
+      await expect(dialog(page)).toHaveCount(0);
+      await expect(told(page)).toHaveText("Nothing yet.");
+      await pickInto(page, "bravo-plain.json", PLAIN);
+      await dialog(page).getByRole("button", { name: "Import settings" }).click();
+      await expect(dialog(page)).toHaveCount(0);
+      await expect(told(page)).toHaveText("Imported bravo-plain.json.");
+    });
+  });
 });
 
 test.describe("RelayCard", () => {

@@ -98,6 +98,9 @@ export const sl: ComponentWords = {
     locked: "Ta datoteka ima geslo. Vnesi ga, da uvoziš nastavitve.",
     wrongPassword: "To geslo ne odpre te datoteke.",
     cancel: "Prekliči",
+    seal: "Zapečati s ključem aplikacije {app}",
+    sealHint: "Datoteko lahko odpre samo instanca aplikacije {app} z istim ključem, zato ne potrebuje gesla.",
+    reportAsk: "To je v {file}. Uvozim te nastavitve namesto trenutnih?",
   },
   versionCard: {
     title: "Različica",

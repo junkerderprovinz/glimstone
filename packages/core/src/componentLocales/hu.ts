@@ -91,6 +91,9 @@ export const hu: ComponentWords = {
     locked: "Ennek a fájlnak jelszava van. Add meg a beállítások importálásához.",
     wrongPassword: "Ez a jelszó nem nyitja meg a fájlt.",
     cancel: "Mégse",
+    seal: "Lezárás a(z) {app} kulcsával",
+    sealHint: "A fájlt csak a(z) {app} azonos kulccsal rendelkező példánya nyithatja meg, ezért nem kell hozzá jelszó.",
+    reportAsk: "Ez van a(z) {file} fájlban. Importálod ezeket a beállításokat a mostaniak helyett?",
   },
   versionCard: {
     title: "Verzió",

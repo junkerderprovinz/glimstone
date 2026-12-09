@@ -86,6 +86,9 @@ export const fi: ComponentWords = {
     locked: "Tällä tiedostolla on salasana. Anna se, niin asetukset tuodaan.",
     wrongPassword: "Tuo salasana ei avaa tätä tiedostoa.",
     cancel: "Peruuta",
+    seal: "Sinetöi sovelluksen {app} avaimella",
+    sealHint: "Vain sovelluksen {app} instanssi, jolla on sama avain, voi avata tiedoston, joten se ei tarvitse salasanaa.",
+    reportAsk: "Tämä on tiedoston {file} sisältö. Tuodaanko nämä asetukset nykyisten tilalle?",
   },
   versionCard: {
     title: "Versio",

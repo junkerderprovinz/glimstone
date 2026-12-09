@@ -91,6 +91,9 @@ export const eu: ComponentWords = {
     locked: "Fitxategi honek pasahitza du. Idatzi ezarpenak inportatzeko.",
     wrongPassword: "Pasahitz horrek ez du fitxategi hau irekitzen.",
     cancel: "Utzi",
+    seal: "Zigilatu {app}-en gakoarekin",
+    sealHint: "Gako bera duen {app}-en instantzia batek bakarrik ireki dezake fitxategia, beraz ez du pasahitzik behar.",
+    reportAsk: "Hau dago {file} fitxategian. Ezarpen hauek inportatu oraingoen ordez?",
   },
   versionCard: {
     title: "Bertsioa",

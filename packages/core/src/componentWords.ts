@@ -138,6 +138,12 @@ export interface ComponentWords {
     locked: string;
     wrongPassword: string;
     cancel: string;
+    /** The export window's switch that seals the file with the app's key, with "{app}". */
+    seal: string;
+    /** "{app}". */
+    sealHint: string;
+    /** The question over the app's check of a picked file, with "{file}". */
+    reportAsk: string;
   };
   versionCard: {
     title: string;

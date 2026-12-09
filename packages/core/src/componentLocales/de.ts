@@ -86,6 +86,9 @@ export const de: ComponentWords = {
     locked: "Diese Datei hat ein Passwort. Gib es ein, um die Einstellungen zu importieren.",
     wrongPassword: "Mit diesem Passwort geht die Datei nicht auf.",
     cancel: "Abbrechen",
+    seal: "Mit dem Schlüssel von {app} versiegeln",
+    sealHint: "Nur eine Instanz von {app} mit demselben Schlüssel öffnet die Datei, deshalb braucht sie kein Passwort.",
+    reportAsk: "Das steht in {file}. Diese Einstellungen statt der jetzigen importieren?",
   },
   versionCard: {
     title: "Version",

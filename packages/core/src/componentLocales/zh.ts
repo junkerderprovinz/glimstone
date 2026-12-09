@@ -86,6 +86,9 @@ export const zh: ComponentWords = {
     locked: "此文件设有密码。输入密码即可导入设置。",
     wrongPassword: "这个密码打不开此文件。",
     cancel: "取消",
+    seal: "用 {app} 的密钥封存",
+    sealHint: "只有持有相同密钥的 {app} 实例才能打开这个文件，所以不需要密码。",
+    reportAsk: "{file} 中包含以下内容。要用这些设置替换当前设置吗？",
   },
   versionCard: {
     title: "版本",

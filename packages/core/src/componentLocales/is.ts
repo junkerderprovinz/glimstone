@@ -86,6 +86,9 @@ export const is: ComponentWords = {
     locked: "Þessi skrá er með lykilorð. Sláðu það inn til að flytja inn stillingarnar.",
     wrongPassword: "Þetta lykilorð opnar ekki skrána.",
     cancel: "Hætta við",
+    seal: "Innsigla með lykli {app}",
+    sealHint: "Aðeins tilvik af {app} með sama lykil getur opnað skrána, svo hún þarf ekkert lykilorð.",
+    reportAsk: "Þetta er í {file}. Flytja inn þessar stillingar í stað núverandi stillinga?",
   },
   versionCard: {
     title: "Útgáfa",

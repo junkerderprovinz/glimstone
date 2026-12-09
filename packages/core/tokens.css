@@ -4533,6 +4533,15 @@
     order: 1;
     flex-basis: 100%;
   }
+  /* The app's check of a picked file, a line each, read before the import goes ahead. */
+  .glim-backup-report {
+    margin: var(--space-3) 0 0;
+    padding-left: var(--space-9);
+    font-size: var(--text-body);
+    line-height: 1.625;
+    color: var(--stone-text-sub);
+    overflow-wrap: break-word;
+  }
   .glim-backup-said {
     margin: 0;
     font-size: var(--text-subline);

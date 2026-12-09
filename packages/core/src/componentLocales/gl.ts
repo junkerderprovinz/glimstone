@@ -96,6 +96,9 @@ export const gl: ComponentWords = {
     locked: "Este ficheiro ten contrasinal. Escríbeo para importar os axustes.",
     wrongPassword: "Ese contrasinal non abre este ficheiro.",
     cancel: "Cancelar",
+    seal: "Selar coa chave de {app}",
+    sealHint: "Só unha instancia de {app} coa mesma chave pode abrir o ficheiro, así que non precisa contrasinal.",
+    reportAsk: "Isto é o que contén {file}. Importar estes axustes no canto dos actuais?",
   },
   versionCard: {
     title: "Versión",

@@ -97,6 +97,9 @@ export const lv: ComponentWords = {
     locked: "Šim failam ir parole. Ievadi to, lai importētu iestatījumus.",
     wrongPassword: "Šī parole neatver failu.",
     cancel: "Atcelt",
+    seal: "Aizzīmogot ar {app} atslēgu",
+    sealHint: "Failu var atvērt tikai {app} instance ar to pašu atslēgu, tāpēc parole nav vajadzīga.",
+    reportAsk: "Lūk, kas ir {file}. Importēt šos iestatījumus pašreizējo vietā?",
   },
   versionCard: {
     title: "Versija",

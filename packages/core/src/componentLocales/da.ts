@@ -86,6 +86,9 @@ export const da: ComponentWords = {
     locked: "Denne fil har en adgangskode. Skriv den for at importere indstillingerne.",
     wrongPassword: "Den adgangskode åbner ikke filen.",
     cancel: "Annullér",
+    seal: "Forsegl med nøglen fra {app}",
+    sealHint: "Kun en instans af {app} med samme nøgle kan åbne filen, så den behøver ingen adgangskode.",
+    reportAsk: "Her er, hvad {file} indeholder. Vil du importere disse indstillinger i stedet for de nuværende?",
   },
   versionCard: {
     title: "Version",

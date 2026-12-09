@@ -102,6 +102,9 @@ export const pt: ComponentWords = {
     locked: "Este ficheiro tem palavra-passe. Introduz-a para importar as definições.",
     wrongPassword: "Essa palavra-passe não abre este ficheiro.",
     cancel: "Cancelar",
+    seal: "Selar com a chave do {app}",
+    sealHint: "Só uma instância do {app} com a mesma chave consegue abrir o ficheiro, por isso não precisa de palavra-passe.",
+    reportAsk: "Isto é o que {file} contém. Importar estas definições em vez das atuais?",
   },
   versionCard: {
     title: "Versão",

@@ -91,6 +91,9 @@ export const nl: ComponentWords = {
     locked: "Dit bestand heeft een wachtwoord. Vul het in om de instellingen te importeren.",
     wrongPassword: "Met dat wachtwoord gaat dit bestand niet open.",
     cancel: "Annuleren",
+    seal: "Verzegelen met de sleutel van {app}",
+    sealHint: "Alleen een instantie van {app} met dezelfde sleutel kan het bestand openen, dus het heeft geen wachtwoord nodig.",
+    reportAsk: "Dit staat er in {file}. Deze instellingen importeren in plaats van de huidige?",
   },
   versionCard: {
     title: "Versie",

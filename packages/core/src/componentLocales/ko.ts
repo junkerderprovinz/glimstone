@@ -86,6 +86,9 @@ export const ko: ComponentWords = {
     locked: "이 파일에는 비밀번호가 있습니다. 입력하면 설정을 가져옵니다.",
     wrongPassword: "이 비밀번호로는 파일이 열리지 않습니다.",
     cancel: "취소",
+    seal: "{app}의 키로 봉인",
+    sealHint: "같은 키를 가진 {app} 인스턴스만 파일을 열 수 있으므로 비밀번호가 필요 없습니다.",
+    reportAsk: "{file}에 담긴 내용입니다. 지금 설정 대신 이 설정을 가져올까요?",
   },
   versionCard: {
     title: "버전",

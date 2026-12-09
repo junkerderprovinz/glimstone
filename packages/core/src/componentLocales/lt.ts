@@ -102,6 +102,9 @@ export const lt: ComponentWords = {
     locked: "Šis failas turi slaptažodį. Įvesk jį, kad importuotum nustatymus.",
     wrongPassword: "Šis slaptažodis neatidaro failo.",
     cancel: "Atšaukti",
+    seal: "Užantspauduoti {app} raktu",
+    sealHint: "Failą gali atidaryti tik {app} egzempliorius su tuo pačiu raktu, todėl slaptažodžio nereikia.",
+    reportAsk: "Štai kas yra faile {file}. Importuoti šiuos nustatymus vietoj dabartinių?",
   },
   versionCard: {
     title: "Versija",

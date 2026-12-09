@@ -98,6 +98,9 @@ export const pl: ComponentWords = {
     locked: "Ten plik ma hasło. Wpisz je, aby zaimportować ustawienia.",
     wrongPassword: "To hasło nie otwiera tego pliku.",
     cancel: "Anuluj",
+    seal: "Zapieczętuj kluczem {app}",
+    sealHint: "Plik otworzy tylko instancja {app} z tym samym kluczem, więc nie potrzebuje hasła.",
+    reportAsk: "Oto co zawiera {file}. Zaimportować te ustawienia w miejsce obecnych?",
   },
   versionCard: {
     title: "Wersja",

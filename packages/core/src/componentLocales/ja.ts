@@ -86,6 +86,9 @@ export const ja: ComponentWords = {
     locked: "このファイルにはパスワードがあります。入力すると設定をインポートします。",
     wrongPassword: "このパスワードではファイルを開けません。",
     cancel: "キャンセル",
+    seal: "{app} の鍵で封印",
+    sealHint: "同じ鍵を持つ {app} のインスタンスだけがファイルを開けるため、パスワードは要りません。",
+    reportAsk: "{file} の内容は次のとおりです。今の設定の代わりにこの設定をインポートしますか？",
   },
   versionCard: {
     title: "バージョン",

@@ -102,6 +102,9 @@ export const ro: ComponentWords = {
     locked: "Acest fișier are parolă. Introdu-o ca să imporți setările.",
     wrongPassword: "Parola asta nu deschide fișierul.",
     cancel: "Anulează",
+    seal: "Sigilează cu cheia {app}",
+    sealHint: "Doar o instanță {app} cu aceeași cheie poate deschide fișierul, așa că nu are nevoie de parolă.",
+    reportAsk: "Iată ce conține {file}. Imporți aceste setări în locul celor actuale?",
   },
   versionCard: {
     title: "Versiune",

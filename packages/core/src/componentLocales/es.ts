@@ -102,6 +102,9 @@ export const es: ComponentWords = {
     locked: "Este archivo tiene contraseña. Escríbela para importar los ajustes.",
     wrongPassword: "Esa contraseña no abre este archivo.",
     cancel: "Cancelar",
+    seal: "Sellar con la clave de {app}",
+    sealHint: "Solo una instancia de {app} con la misma clave puede abrir el archivo, así que no necesita contraseña.",
+    reportAsk: "Esto es lo que contiene {file}. ¿Importar estos ajustes en lugar de los actuales?",
   },
   versionCard: {
     title: "Versión",

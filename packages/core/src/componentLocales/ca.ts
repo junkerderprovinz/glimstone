@@ -97,6 +97,9 @@ export const ca: ComponentWords = {
     locked: "Aquest fitxer té contrasenya. Escriu-la per importar la configuració.",
     wrongPassword: "Aquesta contrasenya no obre el fitxer.",
     cancel: "Cancel·la",
+    seal: "Segella amb la clau de {app}",
+    sealHint: "Només una instància de {app} amb la mateixa clau pot obrir el fitxer, així que no necessita contrasenya.",
+    reportAsk: "Això és el que conté {file}. Vols importar aquesta configuració en lloc de l'actual?",
   },
   versionCard: {
     title: "Versió",

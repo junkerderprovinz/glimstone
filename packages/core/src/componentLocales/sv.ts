@@ -86,6 +86,9 @@ export const sv: ComponentWords = {
     locked: "Den här filen har ett lösenord. Skriv det för att importera inställningarna.",
     wrongPassword: "Det lösenordet öppnar inte filen.",
     cancel: "Avbryt",
+    seal: "Försegla med nyckeln från {app}",
+    sealHint: "Bara en instans av {app} med samma nyckel kan öppna filen, så den behöver inget lösenord.",
+    reportAsk: "Det här finns i {file}. Importera de här inställningarna i stället för de nuvarande?",
   },
   versionCard: {
     title: "Version",

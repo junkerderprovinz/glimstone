@@ -97,6 +97,9 @@ export const fr: ComponentWords = {
     locked: "Ce fichier a un mot de passe. Saisissez-le pour importer les réglages.",
     wrongPassword: "Ce mot de passe n'ouvre pas ce fichier.",
     cancel: "Annuler",
+    seal: "Sceller avec la clé de {app}",
+    sealHint: "Seule une instance de {app} qui a la même clé peut ouvrir le fichier, il n'a donc pas besoin de mot de passe.",
+    reportAsk: "Voici ce que contient {file}. Importer ces réglages à la place des réglages actuels ?",
   },
   versionCard: {
     title: "Version",

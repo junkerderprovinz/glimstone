@@ -98,6 +98,9 @@ export const sk: ComponentWords = {
     locked: "Tento súbor má heslo. Zadaj ho a nastavenia sa naimportujú.",
     wrongPassword: "Toto heslo súbor neotvorí.",
     cancel: "Zrušiť",
+    seal: "Zapečatiť kľúčom aplikácie {app}",
+    sealHint: "Súbor otvorí len inštancia aplikácie {app} s rovnakým kľúčom, takže nepotrebuje heslo.",
+    reportAsk: "Toto obsahuje súbor {file}. Importovať tieto nastavenia namiesto súčasných?",
   },
   versionCard: {
     title: "Verzia",

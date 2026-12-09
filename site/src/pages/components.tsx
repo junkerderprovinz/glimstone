@@ -1109,11 +1109,25 @@ import { BackupPasswordError, componentText } from "@glimstone/core";
         <code>onImport</code> brings the window back with the password field, and any other rejection's message stands
         under the buttons.
       </p>
+      <H2>Sealed files and a check before the import</H2>
+      <p>
+        With <code>sealable</code> the export window offers to seal the file with the app's key. Sealed, the password
+        field goes, <code>onExport</code> hears an empty password and <code>{"{ sealed: true }"}</code>, and a Blob is
+        saved with the ending <code>.sealed</code>. A Blob of type <code>application/zip</code> is saved as{" "}
+        <code>.zip</code>. A picked file comes with <code>data</code>, the file itself, so an archive reaches the app
+        whole, and <code>accept</code> can offer <code>.zip</code> and <code>.sealed</code>.
+      </p>
+      <p>
+        <code>locked</code> may answer the words of another secret in place of <code>true</code>, such as the key of the
+        instance that sealed the file. With <code>check</code>, the app reads the file first and answers what it holds, a
+        line each. The window shows the lines and imports only once that is confirmed.
+      </p>
+      <Demo name="BackupCardChecked" />
       <H2>Rules</H2>
       <ul>
         <li>Export and Import are neutral and share one line at the card's end. The page's one accent button is its own.</li>
         <li>The password is optional. Typed, it is asked for twice, and Export waits until both agree.</li>
-        <li>Import always asks first, naming the file, since the settings it replaces are gone afterwards.</li>
+        <li>Import always asks first, naming the file, since the settings it replaces are gone afterwards. With a check it asks once, over the report.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="BackupCard" />

@@ -86,6 +86,9 @@ export const et: ComponentWords = {
     locked: "Sellel failil on parool. Sisesta see, et seaded importida.",
     wrongPassword: "See parool ei ava seda faili.",
     cancel: "Loobu",
+    seal: "Pitseeri rakenduse {app} võtmega",
+    sealHint: "Faili saab avada ainult sama võtmega rakenduse {app} eksemplar, nii et parooli pole vaja.",
+    reportAsk: "Selline on faili {file} sisu. Kas importida need seaded praeguste asemele?",
   },
   versionCard: {
     title: "Versioon",

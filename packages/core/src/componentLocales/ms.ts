@@ -96,6 +96,9 @@ export const ms: ComponentWords = {
     locked: "Fail ini mempunyai kata laluan. Masukkannya untuk mengimport tetapan.",
     wrongPassword: "Kata laluan itu tidak membuka fail ini.",
     cancel: "Batal",
+    seal: "Meterai dengan kunci {app}",
+    sealHint: "Hanya instans {app} dengan kunci yang sama boleh membuka fail ini, jadi ia tidak memerlukan kata laluan.",
+    reportAsk: "Inilah kandungan {file}. Import tetapan ini sebagai ganti tetapan semasa?",
   },
   versionCard: {
     title: "Versi",

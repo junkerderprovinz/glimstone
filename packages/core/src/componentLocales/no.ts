@@ -91,6 +91,9 @@ export const no: ComponentWords = {
     locked: "Denne filen har et passord. Skriv det inn for å importere innstillingene.",
     wrongPassword: "Det passordet åpner ikke denne filen.",
     cancel: "Avbryt",
+    seal: "Forsegl med nøkkelen til {app}",
+    sealHint: "Bare en instans av {app} med samme nøkkel kan åpne filen, så den trenger ikke passord.",
+    reportAsk: "Dette er innholdet i {file}. Vil du importere disse innstillingene i stedet for de nåværende?",
   },
   versionCard: {
     title: "Versjon",
