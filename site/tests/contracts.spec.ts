@@ -568,12 +568,13 @@ test.describe("Select", () => {
   test("[select-lit] the highlighted option fills with the accent", async ({ page }) => {
     await openSelect(page);
     const option = (name: string) => list(page).getByRole("option", { name, exact: true });
-    expect(await lit(option("Europe/Vienna"))).toEqual(LIT);
+    // The fill eases in, so each check waits for it to settle rather than reading it mid-way.
+    await expect.poll(() => lit(option("Europe/Vienna"))).toEqual(LIT);
     await page.keyboard.press("ArrowDown");
-    expect(await lit(option("Europe/Berlin"))).toEqual(LIT);
-    expect((await lit(option("Europe/Vienna"))).fill).toBe(false);
+    await expect.poll(() => lit(option("Europe/Berlin"))).toEqual(LIT);
+    await expect.poll(async () => (await lit(option("Europe/Vienna"))).fill).toBe(false);
     await option("UTC").hover();
-    expect(await lit(option("UTC"))).toEqual(LIT);
+    await expect.poll(() => lit(option("UTC"))).toEqual(LIT);
     await page.keyboard.press("Escape");
 
     await stage(page, "SelectMenuRows").locator(".glim-select-trigger").first().click();
