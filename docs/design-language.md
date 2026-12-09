@@ -892,6 +892,15 @@ An app that keeps copies of its settings on a schedule shows them in one card, "
 - **An app with a key of its own has no password to offer.** It hands in no `onPassword`, and the password row says "Locked by" and the app's name, with why in its bubble, instead of a field nobody needs. A schedule without a time of day, for an app that backs up on its own clock, leaves the time row out.
 - **The app words its own failures.** Each one it hands in stands as a red line under the rows, and the app's own rows, such as a backup made by hand, come after them.
 
+## The settings backup card
+
+An app whose settings can move to another install shows "Settings backup", usually under System. `BackupCard` draws it: Export writes every setting to one file and Import puts such a file back. The app builds and reads the file, so the card names no route.
+
+- **Export and Import are neutral and share one line** at the card's end. Neither is what the settings page is for, and the page's one accent button is its own.
+- **Export asks first and the password is optional.** The window asks whether to write all settings to one file and says under the question what a password does. A password typed is asked for twice, and Export waits until both agree. The file is saved under the app's name and the day.
+- **Import always asks**, naming the file, since the settings it replaces are gone afterwards. A file that carries a password gets the field in the same window. A password that does not open it brings the window back with a line saying so, and nothing has changed by then.
+- **A failure stands under the buttons** in the app's words, as an alert that shakes once.
+
 ## The relay card
 
 Which relay carries a group of paired instances between networks is one card, "Relay", in an app's settings. `RelayCard` draws it from values the app hands in: the route, the address, whether the relay is connected, whether the instance is in a group and today's use. The card saves nothing itself, and its sentences come from `relayFacts` in the core, so every app on the ParleyPort kit says the same.

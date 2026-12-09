@@ -1064,6 +1064,57 @@ import { componentText } from "@glimstone/core";
   );
 }
 
+export function BackupCardPage() {
+  return (
+    <>
+      <p className="lead">
+        The settings card "Settings backup": Export writes every setting to one file, locked with a password if one is
+        typed, and Import puts such a file back after asking. The app builds and reads the file.
+      </p>
+      <Head file="react/BackupCard.tsx" />
+      <Demo name="BackupCardBasic" />
+      <Usage
+        code={`import { BackupCard } from "@glimstone/react";
+import { BackupPasswordError, componentText } from "@glimstone/core";
+
+<BackupCard
+  text={componentText(lang).backupCard}
+  app="CastleParcel"
+  onExport={(password) => get("/api/backup", { password })}
+  onImport={async (file, password) => {
+    const res = await post("/api/restore", { file: file.text, password });
+    if (res.status === 423) throw new BackupPasswordError();
+    location.reload();
+  }}
+  locked={(file) => JSON.parse(file.text).locked === true}
+/>`}
+      />
+      <H2>The file</H2>
+      <p>
+        <code>onExport</code> gets the password, empty when none was typed, and answers with the file's contents. The card
+        saves them under the app's name and the day, such as <code>castleparcel-2026-12-09.json</code>, unless{" "}
+        <code>fileName</code> names it. An app that saves the file itself answers with nothing.
+      </p>
+      <p>
+        Import picks a file and hands it to <code>onImport</code> as its name and text once the question is answered. When{" "}
+        <code>locked</code> says the file has a password, the window asks for it. A <code>BackupPasswordError</code> from{" "}
+        <code>onImport</code> brings the window back with the password field, and any other rejection's message stands
+        under the buttons.
+      </p>
+      <H2>Rules</H2>
+      <ul>
+        <li>Export and Import are neutral and share one line at the card's end. The page's one accent button is its own.</li>
+        <li>The password is optional. Typed, it is asked for twice, and Export waits until both agree.</li>
+        <li>Import always asks first, naming the file, since the settings it replaces are gone afterwards.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="BackupCard" />
+      <H2>API</H2>
+      <PropsTable of="BackupCard" />
+    </>
+  );
+}
+
 export function RelayCardPage() {
   return (
     <>

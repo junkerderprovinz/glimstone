@@ -1116,6 +1116,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "backup-card",
+        en: "Settings backup card",
+        de: "Karte für die Sicherung der Einstellungen",
+        proposal: true,
+        code: ["BackupCard", "BackupPasswordError", ".glim-backup-actions"],
+        components: ["BackupCard"],
+        text: {
+          en: "The settings card that exports every setting of an app to one file, locked with a password if one is typed, and imports such a file back after asking.",
+          de: "Die Einstellungskarte, die alle Einstellungen einer App in eine Datei exportiert, mit Passwort gesperrt, wenn eins eingegeben ist, und so eine Datei nach einer Rückfrage wieder importiert.",
+        },
+      },
+      {
         id: "relay-card",
         en: "Relay card",
         de: "Relay-Karte",

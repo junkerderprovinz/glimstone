@@ -33,6 +33,8 @@ const KEYS: Record<string, string> = {
   refresh: "IconRetry",
   download: "IconDownload",
   upload: "IconUpload",
+  export: "IconExport",
+  import: "IconImport",
   add: "IconAdd",
   edit: "IconPencil",
   search: "IconSearch",

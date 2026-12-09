@@ -4530,6 +4530,14 @@
     font-size: var(--text-subline);
     color: var(--status-fail-text);
   }
+  /* The settings backup card (BackupCard): Export and Import share one line
+     at the card's end and wrap on a narrow one. */
+  .glim-backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-6);
+  }
   .glim-notify-headers {
     display: flex;
     flex-direction: column;

@@ -61,6 +61,7 @@ const COMPONENTS = {
   SignInTile: "react/SignInTile.tsx",
   NotifyCard: "react/NotifyCard.tsx",
   AutoBackupCard: "react/AutoBackupCard.tsx",
+  BackupCard: "react/BackupCard.tsx",
   RelayCard: "react/RelayCard.tsx",
   SignInReauthWindow: "react/SignInReauthWindow.tsx",
   Fortress: "react/Fortress.tsx",

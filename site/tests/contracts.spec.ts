@@ -6471,6 +6471,136 @@ test.describe("AutoBackupCard", () => {
   });
 });
 
+test.describe("BackupCard", () => {
+  const demo = (page: Page) => stage(page, "BackupCardBasic");
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+  const dialog = (page: Page) => page.getByRole("dialog");
+  const exportButton = (page: Page) => demo(page).getByRole("button", { name: "Export settings" });
+  const importButton = (page: Page) => demo(page).getByRole("button", { name: "Import settings" });
+  const PLAIN = JSON.stringify({ app: "Bravo", locked: false, settings: { theme: "dark" } });
+  const LOCKED = JSON.stringify({ app: "Bravo", locked: true, settings: { theme: "dark" } });
+
+  // Playwright intercepts the picker only while something listens for it, and
+  // switching that on finishes after the call returns. Under load a second
+  // pick's click can beat it, so one listener keeps it on for the whole test.
+  test.beforeEach(({ page }) => {
+    page.on("filechooser", () => {});
+  });
+
+  async function pick(page: Page, name: string, text: string) {
+    const chooser = page.waitForEvent("filechooser");
+    await importButton(page).click();
+    await (await chooser).setFiles({ name, mimeType: "application/json", buffer: Buffer.from(text) });
+    await expect(dialog(page)).toBeVisible();
+  }
+
+  test("[backup-card-rest] Export and Import stand side by side at the card's end, both neutral", async ({ page }) => {
+    await open(page, "/components/backup-card");
+    const a = (await exportButton(page).boundingBox())!;
+    const b = (await importButton(page).boundingBox())!;
+    expect(Math.abs(a.y + a.height / 2 - (b.y + b.height / 2))).toBeLessThan(2);
+    expect(b.x).toBeGreaterThan(a.x);
+    const card = (await demo(page).locator('[data-glim="BackupCard"]').boundingBox())!;
+    expect(card.x + card.width - (b.x + b.width)).toBeLessThan(40);
+    await expect(exportButton(page)).toHaveClass(/glim-btn-neutral/);
+    await expect(importButton(page)).toHaveClass(/glim-btn-neutral/);
+  });
+
+  test("[backup-card-export-ask] the export window asks its question, and Cancel saves nothing", async ({ page }) => {
+    await open(page, "/components/backup-card");
+    await exportButton(page).click();
+    await expect(dialog(page).locator(".glim-modal-question")).toHaveText("Write all settings to one file?");
+    await expect(dialog(page).locator(".glim-modal-text")).toContainText("optional");
+    await expect(dialog(page).locator('input[type="password"]')).toHaveCount(1);
+    await expect(dialog(page).getByRole("button", { name: "Export settings" })).toBeEnabled();
+    await dialog(page).getByRole("button", { name: "Cancel" }).click();
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("Nothing yet.");
+  });
+
+  test("[backup-card-export-plain] an empty password exports the file under the app's name and the day", async ({ page }) => {
+    await open(page, "/components/backup-card");
+    await exportButton(page).click();
+    const download = page.waitForEvent("download");
+    await dialog(page).getByRole("button", { name: "Export settings" }).click();
+    expect((await download).suggestedFilename()).toMatch(/^bravo-\d{4}-\d{2}-\d{2}\.json$/);
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("Exported without a password.");
+  });
+
+  test("[backup-card-export-password] a password is asked for twice and exported once both agree", async ({ page }) => {
+    await open(page, "/components/backup-card");
+    await exportButton(page).click();
+    const go = dialog(page).getByRole("button", { name: "Export settings" });
+    await dialog(page).locator('input[type="password"]').first().fill("castle-keep");
+    await expect(dialog(page).locator('input[type="password"]')).toHaveCount(2);
+    await expect(go).toBeDisabled();
+    await dialog(page).locator('input[type="password"]').nth(1).fill("castle-kee");
+    await expect(go).toBeDisabled();
+    await dialog(page).locator('input[type="password"]').nth(1).fill("castle-keep");
+    await expect(go).toBeEnabled();
+    const download = page.waitForEvent("download");
+    await go.click();
+    await download;
+    await expect(said(page)).toHaveText("Exported with a password.");
+  });
+
+  test("[backup-card-import-confirm] a picked file is named in the question, and only Import hands it on", async ({ page }) => {
+    await open(page, "/components/backup-card");
+    await pick(page, "bravo-plain.json", PLAIN);
+    await expect(dialog(page).locator(".glim-modal-question")).toContainText("bravo-plain.json");
+    await expect(dialog(page).locator('input[type="password"]')).toHaveCount(0);
+    await dialog(page).getByRole("button", { name: "Cancel" }).click();
+    await expect(said(page)).toHaveText("Nothing yet.");
+    await pick(page, "bravo-plain.json", PLAIN);
+    await dialog(page).getByRole("button", { name: "Import settings" }).click();
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("Imported bravo-plain.json.");
+  });
+
+  test("[backup-card-import-locked] a locked file asks for its password and asks again when it is wrong", async ({ page }) => {
+    await open(page, "/components/backup-card");
+    await pick(page, "bravo-locked.json", LOCKED);
+    const field = dialog(page).locator('input[type="password"]');
+    const go = dialog(page).getByRole("button", { name: "Import settings" });
+    await expect(field).toHaveCount(1);
+    await expect(dialog(page).locator(".glim-field-note")).toHaveText("This file has a password. Enter it to import the settings.");
+    await expect(go).toBeDisabled();
+    await field.fill("wrong");
+    await go.click();
+    await expect(dialog(page).locator(".glim-field-error")).toHaveText("That password doesn't open this file.");
+    await expect(said(page)).toHaveText("Nothing yet.");
+    await dialog(page).locator('input[type="password"]').fill("castle-keep");
+    await dialog(page).getByRole("button", { name: "Import settings" }).click();
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("Imported bravo-locked.json.");
+  });
+
+  test("[backup-card-failed] a refused import says why under the buttons", async ({ page }) => {
+    await open(page, "/components/backup-card");
+    await pick(page, "notes.txt", "shopping list");
+    await dialog(page).getByRole("button", { name: "Import settings" }).click();
+    const alert = demo(page).getByRole("alert");
+    await expect(alert).toHaveText("That file is not a Bravo backup.");
+    const box = (await alert.boundingBox())!;
+    const button = (await importButton(page).boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(button.y + button.height);
+  });
+
+  test("[backup-card-phone] the card and its windows fit a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/backup-card");
+    const wide = () => page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    expect(await wide()).toBe(false);
+    await exportButton(page).click();
+    await dialog(page).locator('input[type="password"]').first().fill("castle-keep");
+    const card = (await dialog(page).boundingBox())!;
+    expect(card.x).toBeGreaterThanOrEqual(0);
+    expect(card.x + card.width).toBeLessThanOrEqual(390);
+    expect(await wide()).toBe(false);
+  });
+});
+
 test.describe("RelayCard", () => {
   const demo = (page: Page) => stage(page, "RelayCardBasic");
   const fact = (page: Page, kind: string) => demo(page).locator(`[data-relay-fact="${kind}"]`);
