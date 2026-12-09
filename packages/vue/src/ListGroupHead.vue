@@ -79,7 +79,7 @@ function toggleMenu(e: MouseEvent) {
       <ContextMenu v-if="menu && menuAt" :x="menuAt.x" :y="menuAt.y" end :items="menu.items" :label="menu.label" :opener="more" @close="menuAt = null" />
       <Button
         v-if="action"
-        tone="subtle"
+        tone="neutral"
         :label="action.label"
         :label-key="action.labelKey"
         :glyph="action.glyph"

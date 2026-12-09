@@ -43,6 +43,7 @@
   import NumberField from "./NumberField.svelte";
   import PasswordField from "./PasswordField.svelte";
   import PathField from "./PathField.svelte";
+  import Pill from "./Pill.svelte";
   import TextField from "./TextField.svelte";
   import TimePicker from "./TimePicker.svelte";
   import Toggle from "./Toggle.svelte";
@@ -99,6 +100,10 @@
 
 <Card data-glim="AutoBackupCard" title={text.title} hint={withApp(text.hint, app)} {hueIndex}>
   <FieldRow label={text.on}>
+    <span class="glim-backup-latest">
+      {text.latest}
+      <Pill class="glim-num">{latestBackup(latest, text, lang)}</Pill>
+    </span>
     <Toggle checked={value.on} onChange={(on) => set({ on })} label={text.on} hideLabel />
   </FieldRow>
   {#if value.on}
@@ -160,7 +165,6 @@
       <FieldRow label={text.password} hint={withApp(text.sealedHint, app)} value={withApp(text.sealed, app)} />
     {/if}
   {/if}
-  <FieldRow label={text.latest} value={latestBackup(latest, text, lang)} />
   {#each failures as line (line)}
     <p class="glim-backup-said" role="alert">{line}</p>
   {/each}

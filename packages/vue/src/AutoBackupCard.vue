@@ -16,6 +16,7 @@ import FieldRow from "./FieldRow.vue";
 import NumberField from "./NumberField.vue";
 import PasswordField from "./PasswordField.vue";
 import PathField from "./PathField.vue";
+import Pill from "./Pill.vue";
 import TextField from "./TextField.vue";
 import TimePicker from "./TimePicker.vue";
 import Toggle from "./Toggle.vue";
@@ -87,6 +88,10 @@ function lock(password: string) {
 <template>
   <Card data-glim="AutoBackupCard" :title="text.title" :hint="withApp(text.hint, app)" :hue-index="hueIndex">
     <FieldRow :label="text.on">
+      <span class="glim-backup-latest">
+        {{ text.latest }}
+        <Pill class="glim-num">{{ latestBackup(latest, text, lang) }}</Pill>
+      </span>
       <Toggle :model-value="value.on" :label="text.on" hide-label @update:model-value="set({ on: $event })" />
     </FieldRow>
     <template v-if="value.on">
@@ -143,7 +148,6 @@ function lock(password: string) {
       </FieldRow>
       <FieldRow v-else :label="text.password" :hint="withApp(text.sealedHint, app)" :value="withApp(text.sealed, app)" />
     </template>
-    <FieldRow :label="text.latest" :value="latestBackup(latest, text, lang)" />
     <p v-for="line in failures" :key="line" class="glim-backup-said" role="alert">{{ line }}</p>
     <slot />
   </Card>

@@ -15,6 +15,7 @@ import { FieldRow } from "./FieldRow.tsx";
 import { NumberField } from "./NumberField.tsx";
 import { PasswordField } from "./PasswordField.tsx";
 import { PathField } from "./PathField.tsx";
+import { Pill } from "./Pill.tsx";
 import { TextField } from "./TextField.tsx";
 import { TimePicker } from "./TimePicker.tsx";
 import { Toggle } from "./Toggle.tsx";
@@ -83,6 +84,10 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
   return (
     <Card data-glim="AutoBackupCard" title={merged.text.title} hint={withApp(merged.text.hint, merged.app)} hueIndex={merged.hueIndex}>
       <FieldRow label={merged.text.on}>
+        <span class="glim-backup-latest">
+          {merged.text.latest}
+          <Pill class="glim-num">{latestBackup(merged.latest, merged.text, merged.lang)}</Pill>
+        </span>
         <Toggle checked={merged.value.on} onChange={(on) => set({ on })} label={merged.text.on} hideLabel />
       </FieldRow>
       <Show when={merged.value.on}>
@@ -165,7 +170,6 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
           </FieldRow>
         </Show>
       </Show>
-      <FieldRow label={merged.text.latest} value={latestBackup(merged.latest, merged.text, merged.lang)} />
       <For each={merged.failures}>
         {(line) => (
           <p class="glim-backup-said" role="alert">

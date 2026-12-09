@@ -4354,6 +4354,18 @@ test.describe("ListGroupHead", () => {
     await expect(said(page)).toHaveText("Run Backups");
   });
 
+  test("[group-action-tone] the action wears More's neutral fill and lights under the pointer like it", async ({ page }) => {
+    await open(page, "/components/list-group");
+    const fill = (b: Locator) => b.evaluate((e) => getComputedStyle(e).backgroundColor);
+    const run = head(page, "Backups").getByRole("button", { name: "Run group" });
+    const more = head(page, "Backups").getByRole("button", { name: "More" });
+    await expect(run).toHaveClass(/glim-btn-neutral/);
+    expect(await fill(run)).toBe(await fill(more));
+    const rest = await fill(run);
+    await run.hover();
+    await expect.poll(() => fill(run)).not.toBe(rest);
+  });
+
   test("[group-more] More is a neutral button showing its glyph alone", async ({ page }) => {
     for (const labels of ["text", "textGlyph", "glyph", "reactive"]) {
       await open(page, "/components/list-group", { labels });
@@ -6459,12 +6471,12 @@ test.describe("AutoBackupCard", () => {
 
   test("[backup-off] the switch takes the schedule, the folder and the password away and brings them back", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveCount(7);
+    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveCount(6);
     await row(page, "Back up automatically").getByRole("switch").press("Space");
-    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveCount(2);
-    await expect(row(page, "Latest backup")).toBeVisible();
+    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveCount(1);
+    await expect(row(page, "Back up automatically").locator(".glim-backup-latest")).toBeVisible();
     await row(page, "Back up automatically").getByRole("switch").click();
-    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveCount(7);
+    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveCount(6);
     await expect(row(page, "Backups to keep").locator("input")).toHaveValue("7");
   });
 
@@ -6532,9 +6544,19 @@ test.describe("AutoBackupCard", () => {
     await expect(field(page)).toHaveValue("abc");
   });
 
-  test("[backup-latest] the last row says how long ago the newest copy was made", async ({ page }) => {
+  test("[backup-latest] the switch row says how long ago the newest copy was made", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    await expect(row(page, "Latest backup").locator(".glim-pill")).toHaveText("3 hours ago");
+    const latest = row(page, "Back up automatically").locator(".glim-backup-latest");
+    await expect(latest).toHaveText(/^Latest backup\s*3 hours ago$/);
+    await expect(latest.locator(".glim-pill")).toHaveText("3 hours ago");
+    await expect(row(page, "Latest backup")).toHaveCount(0);
+  });
+
+  test("[backup-password-width] the password field is only as wide as a password needs", async ({ page }) => {
+    await page.setViewportSize({ width: 1918, height: 1000 });
+    await open(page, "/components/auto-backup-card");
+    const secret = (await row(page, "Backup password").locator(".glim-secret").boundingBox())!;
+    expect(secret.width).toBeLessThanOrEqual(16 * 16 + 1);
   });
 
   test("[backup-phone] the card fits a phone, with the password's buttons under the field", async ({ page }) => {
@@ -7950,6 +7972,29 @@ test.describe("CryptoDonateDialog", () => {
       await page.mouse.move(0, 0);
       await expect(eth, JSON.stringify(look)).toHaveCSS("background-color", hexToRgb("#627eea"));
       await expect(eth.locator(".glim-give-ticker")).toHaveCSS("color", hexToRgb("#ffffff"));
+    }
+  });
+
+  test("[crypto-coin-hover] every coin lights in its own colour under the pointer and keeps it once chosen", async ({ page }) => {
+    await open(page, "/components/crypto-donate-dialog");
+    for (const [name, colour] of [["ETH, Ether", "#627eea"], ["USDT, Tether", "#26a17b"], ["SOL, Solana", "#9945ff"]] as const) {
+      const coin = card(page).getByRole("option", { name });
+      await coin.hover();
+      await expect(coin, name).toHaveCSS("background-color", hexToRgb(colour));
+      await coin.click();
+      await expect(coin, name).toHaveCSS("background-color", hexToRgb(colour));
+      await page.mouse.move(0, 0);
+      await expect(coin, name).toHaveCSS("background-color", hexToRgb(colour));
+    }
+  });
+
+  test("[crypto-fits] on a short window the code shrinks and the window needs no scrolling", async ({ page }) => {
+    for (const height of [950, 860]) {
+      await page.setViewportSize({ width: 1918, height });
+      await open(page, "/components/crypto-donate-dialog");
+      const body = card(page).locator(".glim-give-body");
+      expect(await body.evaluate((b) => b.scrollHeight - b.clientHeight), `${height}px`).toBeLessThanOrEqual(1);
+      expect(await scan(card(page).locator(".glim-give-qr"))).toBe("bc1qexample7v9wq3k2m8xn4h5r6t0yz2a3s4d5f6g7");
     }
   });
 

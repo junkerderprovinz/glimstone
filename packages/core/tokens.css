@@ -4504,9 +4504,17 @@
   .glim-notify-said--fail,
   .glim-notify-problem { color: var(--status-fail-text); }
 
-  /* The automatic backups card (AutoBackupCard). The password field shares its
-     line with Save or Replace and with Remove, and they wrap under it only
-     where the three do not fit. An error goes under all three. */
+  /* The automatic backups card (AutoBackupCard). The latest backup stands
+     before the switch. The password field is as wide as a password needs and
+     shares its line with Save or Replace and with Remove, which wrap under it
+     only where the three do not fit. An error goes under all three. */
+  .glim-backup-latest {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
+  }
   .glim-backup-password {
     display: flex;
     flex: 1 1 auto;
@@ -4515,11 +4523,11 @@
     justify-content: flex-end;
     gap: var(--space-4) var(--space-6);
     min-width: 0;
-    max-width: 40rem;
   }
   .glim-backup-password > .glim-secret {
     flex: 1 1 12rem;
     min-width: min(12rem, 100%);
+    max-width: 16rem;
   }
   .glim-backup-password > .glim-field-error {
     order: 1;
@@ -4813,8 +4821,11 @@
     border-radius: var(--radius-nested);
     background-color: var(--stone-surface2);
   }
+  /* The code gives up height first on a short window, so the window fits
+     without scrolling, and keeps enough size for a camera. 37rem is what the
+     rest of the window takes around it. */
   .glim-give-qr {
-    width: 15rem;
+    width: clamp(8rem, 85vh - 37rem, 15rem);
     max-width: 100%;
     height: auto;
     aspect-ratio: 1;

@@ -85,7 +85,7 @@
         {/if}
       {/if}
       {#if action}
-        <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />
+        <Button tone="neutral" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} compactBelow={NARROW} onClick={action.onClick} />
       {/if}
     </span>
   {/if}
