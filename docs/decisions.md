@@ -586,6 +586,14 @@ The tiles once resolved the label mode to something of their own, on the argumen
 
 The rule that a tile filled with an engine colour paints its mark in that colour's ink predates the brand hover and is kept for the picked coin. It rests on a measurement on one default accent, where a coin's own orange came out at 1.45:1, which on screen is an empty tile.
 
+## The crypto window: the picked coin's colour
+
+Until 2026-12-09 the picked coin filled with the accent, or its rainbow hue, while every other coin lit up in its own colour under the pointer. An adopting app asked for the chosen tile to stay the coin's colour: the accent on the picked Bitcoin read as a different coin from the orange one the pointer had just left. A coin with a colour of its own keeps it, as the lit brand tile does, and only a coin without one takes the accent.
+
+## Rule 3: a hue glyph at rest
+
+Until 2026-12-09 `.glim-hue-icon` painted its glyph in the position's hue at rest whenever the rainbow was on, and an app whose bottom bar carried the class showed a lit More glyph nobody had reached. Rule 3 already said a resting glyph is grey, so the class follows it: grey at rest in every colour mode, `--accent-glyph` under the pointer and the keyboard focus.
+
 ## Brand tiles: the hover colour
 
 The hover on a brand tile used to be one grey for every tile, before each tile took its brand's colour.

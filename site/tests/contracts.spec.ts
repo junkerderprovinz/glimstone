@@ -5855,6 +5855,43 @@ test.describe("A second press on the opener", () => {
   });
 });
 
+test.describe("glim-hue-icon", () => {
+  noFramework();
+
+  test("[hue-icon-rest] a glyph in the hue rests grey and lights only when reached", async ({ page }) => {
+    await open(page, "/engines/colour");
+    for (const rainbow of ["on", "reactive", "off"]) {
+      await relook(page, { rainbow });
+      const colours = await page.evaluate(() => {
+        const paint = (value: string) => {
+          const probe = document.createElement("div");
+          probe.style.color = value;
+          document.body.append(probe);
+          const c = getComputedStyle(probe).color;
+          probe.remove();
+          return c;
+        };
+        const item = document.createElement("button");
+        item.className = "glim-hue glim-hue-icon";
+        item.style.cssText = "--item-hue: #c81e1e; --item-hue-glyph: #c81e1e; position: fixed; top: 40px; left: 40px; width: 60px; height: 60px";
+        item.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M2 2h20v20H2z" fill="currentColor"/></svg>';
+        item.id = "hue-probe";
+        document.body.append(item);
+        return { muted: paint("var(--stone-text-muted)"), lit: paint(document.documentElement.dataset.rainbow ? "#c81e1e" : "var(--accent-glyph)") };
+      });
+      const glyph = page.locator("#hue-probe svg");
+      await page.mouse.move(0, 0);
+      await expect(glyph, `${rainbow} at rest`).toHaveCSS("color", colours.muted);
+      await page.locator("#hue-probe").hover();
+      await expect(glyph, `${rainbow} under the pointer`).toHaveCSS("color", colours.lit);
+      await page.mouse.move(0, 0);
+      await page.locator("#hue-probe").focus();
+      await expect(glyph, `${rainbow} with the focus`).toHaveCSS("color", colours.lit);
+      await page.evaluate(() => document.getElementById("hue-probe")!.remove());
+    }
+  });
+});
+
 test.describe("glim-page-enter", () => {
   noFramework();
 
@@ -7497,5 +7534,33 @@ test.describe("CryptoDonateDialog", () => {
     const sui = card(page).getByRole("option", { name: "SUI, Sui" });
     await expect(sui.locator('[data-glim="BrandMark"] svg')).toHaveCount(1);
     await expect(sui).toContainText("SUI");
+  });
+
+  test("[crypto-coin-own] a chosen coin fills with its own colour in every look", async ({ page }) => {
+    const looks: Record<string, unknown>[] = [
+      { rainbow: "on" },
+      { rainbow: "reactive" },
+      { rainbow: "off", accent: "#22c55e" },
+      { rainbow: "off", theme: "dark", oled: true },
+    ];
+    await open(page, "/components/crypto-donate-dialog");
+    for (const look of looks) {
+      await relook(page, look);
+      const btc = card(page).getByRole("option", { name: "BTC, Bitcoin" });
+      await expect(btc, JSON.stringify(look)).toHaveCSS("background-color", hexToRgb("#f7931a"));
+      await expect(btc.locator(".glim-give-ticker")).toHaveCSS("color", hexToRgb("#1a1a1a"));
+      const eth = card(page).getByRole("option", { name: "ETH, Ether" });
+      await eth.click();
+      await page.mouse.move(0, 0);
+      await expect(eth, JSON.stringify(look)).toHaveCSS("background-color", hexToRgb("#627eea"));
+      await expect(eth.locator(".glim-give-ticker")).toHaveCSS("color", hexToRgb("#ffffff"));
+    }
+  });
+
+  test("[crypto-coin-own] in a contrast theme the chosen coin stands apart from the others", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await open(page, "/components/crypto-donate-dialog");
+    const fill = (name: string) => card(page).getByRole("option", { name }).evaluate((e) => getComputedStyle(e).backgroundColor);
+    expect(await fill("BTC, Bitcoin")).not.toBe(await fill("ETH, Ether"));
   });
 });

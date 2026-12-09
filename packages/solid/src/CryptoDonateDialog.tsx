@@ -156,14 +156,13 @@ export function CryptoDonateDialog(props: CryptoDonateDialogProps) {
             />
           </div>
 
-          {/* `.glim-hue-icon` tints the mark while the ticker is shown and is
-              dropped in glyph mode, where only the fill of an icon-only tile
-              carries colour. */}
+          {/* `.glim-hue-icon` lights the mark in the coin's hue when the tile is
+              reached while the ticker is shown, and is dropped in glyph mode, where
+              only the fill of an icon-only tile carries colour. */}
           <div class="glim-give-coins" role="listbox" aria-label={props.text.title}>
             <For each={props.coins}>
               {(c, i) => {
                 const picked = () => c.id === props.coin.id;
-                const lit = () => !picked() && c.tile;
                 return (
                   <button
                     type="button"
@@ -172,9 +171,9 @@ export function CryptoDonateDialog(props: CryptoDonateDialogProps) {
                     aria-label={`${c.symbol}, ${c.name}`}
                     title={c.name}
                     onClick={() => props.onPick(c, c.networks[0]!)}
-                    style={css({ ...hueVars(i()), ...(lit() && { "--tile": c.tile!.color, "--tile-ink": c.tile!.ink }) })}
+                    style={css({ ...hueVars(i()), ...(c.tile && { "--tile": c.tile.color, "--tile-ink": c.tile.ink }) })}
                     class={`glim-give-coin ${showTicker() ? "glim-hue glim-hue-icon" : "glim-hue"} ${
-                      picked() ? "glim-active" : lit() ? "glim-brand-tile" : ""
+                      picked() ? (c.tile ? "glim-active glim-give-coin--own" : "glim-active") : c.tile ? "glim-brand-tile" : ""
                     }`}
                   >
                     <Show when={showMark()}><CoinMark coin={c} renderMark={props.renderMark} /></Show>
