@@ -23,6 +23,6 @@ export interface CryptoCoin {
   /** Never empty, and every entry carries an address. */
   networks: CryptoNetwork[];
   /** The coin's own colour and the ink that holds on it, which its tile lights
-   *  up in under the pointer ("Brand tiles"). The picked coin keeps the accent. */
+   *  up in under the pointer and keeps while the coin is picked ("Brand tiles"). */
   tile?: { color: string; ink: string };
 }

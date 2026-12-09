@@ -1,7 +1,7 @@
 {
   "tokens.css": {
-    "gzip": 86528,
-    "brotli": 69632
+    "gzip": 87040,
+    "brotli": 70144
   },
   "tailwind-theme.css": {
     "gzip": 1779,

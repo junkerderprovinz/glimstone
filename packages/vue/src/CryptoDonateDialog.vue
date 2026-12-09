@@ -65,12 +65,11 @@ const MARKS: Record<string, TileMark | undefined> = CRYPTO_MARKS;
 const code = computed(() => qrCode(props.network.address));
 
 function coinStyle(c: CryptoCoin, i: number): StyleValue {
-  const lit = c.id !== props.coin.id && c.tile;
-  return { ...hueVars(i), ...(lit ? { "--tile": c.tile!.color, "--tile-ink": c.tile!.ink } : {}) };
+  return { ...hueVars(i), ...(c.tile ? { "--tile": c.tile.color, "--tile-ink": c.tile.ink } : {}) };
 }
 function coinClass(c: CryptoCoin) {
   const picked = c.id === props.coin.id;
-  const state = picked ? "glim-active" : c.tile ? "glim-brand-tile" : "";
+  const state = picked ? (c.tile ? "glim-active glim-give-coin--own" : "glim-active") : c.tile ? "glim-brand-tile" : "";
   return `glim-give-coin ${showTicker.value ? "glim-hue glim-hue-icon" : "glim-hue"} ${state}`;
 }
 </script>
@@ -141,9 +140,9 @@ function coinClass(c: CryptoCoin) {
           />
         </div>
 
-        <!-- `.glim-hue-icon` tints the mark while the ticker is shown and is
-             dropped in glyph mode, where only the fill of an icon-only tile
-             carries colour. -->
+        <!-- `.glim-hue-icon` lights the mark in the coin's hue when the tile is
+             reached while the ticker is shown, and is dropped in glyph mode, where
+             only the fill of an icon-only tile carries colour. -->
         <div class="glim-give-coins" role="listbox" :aria-label="text.title">
           <button
             v-for="(c, i) in coins"

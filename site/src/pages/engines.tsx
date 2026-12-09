@@ -92,6 +92,11 @@ export function ColourEngine() {
         that changes nothing teaches people the setting is broken.
       </Callout>
       <p>
+        <code>glim-hue-icon</code> lets an element's glyph take its hue too, and only when the element is reached: at rest
+        the glyph is grey, so the colour at rest stays with what is chosen.
+      </p>
+      <ContractTable of="glim-hue-icon" />
+      <p>
         Reference: <SourceLink file="appearance.ts" /> <SourceLink file="colorPicker.ts" />
       </p>
     </>

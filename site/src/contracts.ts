@@ -688,6 +688,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "crypto-qr", when: "The app hands no renderQr", then: "The address stands above it as a QR code, light with dark modules in every theme, and a camera reads the address from it. Picking another network draws that network's address." },
       { id: "crypto-mark", when: "A coin's id names a mark of the core, such as btc", then: "Its tile shows that mark above the ticker, and renderMark draws the app's own mark instead." },
+      { id: "crypto-coin-own", when: "A coin with a colour of its own is chosen, in any colour mode, light, dark or OLED", then: "Its tile fills with that colour, never the accent, and its mark and ticker take the ink that holds on it. In a contrast theme it takes the system's selection colours." },
     ],
   },
   Fortress: {
@@ -826,6 +827,11 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "relay-sees", when: "What the relay sees is pressed", then: "A window lists what the relay sees and what it does not. Without a relay the button is gone." },
       { id: "relay-picture", when: "A route is picked", then: "The picture shows two networks and how a message gets across: through the relay, through an instance that is the relay, or not at all. A screen reader hears it described." },
       { id: "relay-phone", when: "The window is a phone's, 390px wide", then: "The card fits without a sideways scroll." },
+    ],
+  },
+  "glim-hue-icon": {
+    rows: [
+      { id: "hue-icon-rest", when: "An element carries glim-hue-icon and is not the chosen one, with the rainbow on, reactive or off", then: "Its glyph rests grey and takes the accent, or its rainbow hue, only under the pointer or the keyboard focus." },
     ],
   },
   "glim-page-enter": {

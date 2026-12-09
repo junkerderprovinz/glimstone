@@ -159,13 +159,12 @@ export function CryptoDonateDialog({
             />
           </div>
 
-          {/* `.glim-hue-icon` tints the mark while the ticker is shown and is
-              dropped in glyph mode, where only the fill of an icon-only tile
-              carries colour. */}
+          {/* `.glim-hue-icon` lights the mark in the coin's hue when the tile is
+              reached while the ticker is shown, and is dropped in glyph mode, where
+              only the fill of an icon-only tile carries colour. */}
           <div className="glim-give-coins" role="listbox" aria-label={text.title}>
             {coins.map((c, i) => {
               const picked = c.id === coin.id;
-              const lit = !picked && c.tile;
               return (
                 <button
                   key={c.id}
@@ -178,11 +177,11 @@ export function CryptoDonateDialog({
                   style={
                     {
                       ...hueVars(i),
-                      ...(lit && { "--tile": c.tile!.color, "--tile-ink": c.tile!.ink }),
+                      ...(c.tile && { "--tile": c.tile.color, "--tile-ink": c.tile.ink }),
                     } as CSSProperties
                   }
                   className={`glim-give-coin ${showTicker ? "glim-hue glim-hue-icon" : "glim-hue"} ${
-                    picked ? "glim-active" : lit ? "glim-brand-tile" : ""
+                    picked ? (c.tile ? "glim-active glim-give-coin--own" : "glim-active") : c.tile ? "glim-brand-tile" : ""
                   }`}
                 >
                   {showMark && <CoinMark coin={c} renderMark={renderMark} />}
