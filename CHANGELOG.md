@@ -2,6 +2,29 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.0.10 - 2026-12-09
+
+GlimStone 5.0.10 draws the relay card's picture with the app's own mark and ParleyPort's flag, puts the latest backup on the automatic backups card's switch row and fits the crypto window into short browser windows.
+
+## 🧩 Adopting apps
+
+- **`RelayCard` takes `mark`,** the app's logo as a URL or data URI. The picture draws it for both instances. Without it they are accent dots.
+- **What the relay sees and what it does not see are part of the card's facts.** The window behind the "What the relay sees" button is gone, and so is the button. Each fact has a glyph in front of it.
+- **An app with its own copy of `tokens.css` takes it again** for the relay picture, the backup card's switch row and password field, the crypto window and a group head's action.
+
+## 🎨 Design
+
+- **The relay picture is the one the apps on the ParleyPort kit share.** Sealed letters travel through ParleyPort, through an instance that is the relay itself, or stop at a cross when there is no relay. They move only as far as the motion level allows, paced by `motion-scene-dur` and `motion-scene-hop`, and Flutter's motion levels carry the pace as `sceneDur`.
+- **`AutoBackupCard` shows the latest backup as a pill before the switch,** so it no longer needs a row of its own.
+- **The backup password field stops at 16rem,** wide enough for a password, with Save or Replace and Remove beside it.
+- **The crypto window fits without scrolling.** On a short window the code gets smaller first, down to 8rem, which a phone camera still reads.
+- **A group head's action has the same neutral fill as More.**
+
+## 🔧 Under the hood
+
+- Updated web dev dependencies: rolldown 1.4.0, Vite and minimatch.
+- The Select highlight test keeps the pointer moving until the highlight holds, so it no longer fails now and then in Firefox.
+
 ## 5.0.9 - 2026-12-09
 
 GlimStone 5.0.9 adds a card for exporting and importing settings, a colour row with a default of its own, the colour picker for pages without a framework and an NVMe drive glyph. A component row names its licence, and menu entries light in the accent.

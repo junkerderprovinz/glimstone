@@ -1,3 +1,7 @@
+## 5.0.10
+
+- The motion levels carry `sceneDur`, the pace of the relay picture. The relay card, the backup card, the crypto window and the group head changes are in the web packages.
+
 ## 5.0.9
 
 - `GlimGlyphs.nvme` joins the glyphs, an M.2 drive beside the hard disk. The backup card, the colour row, the plain colour picker, the licence on component rows and the menu changes are in the web packages.
