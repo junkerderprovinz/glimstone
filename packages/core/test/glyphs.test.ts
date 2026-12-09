@@ -15,7 +15,7 @@ const dir = new URL('../', import.meta.url);
 const glyphs: Glyph[] = JSON.parse(readFileSync(new URL('glyphs.json', dir), 'utf8'));
 const listed = readFileSync(new URL('glyphs.md', dir), 'utf8');
 const mapped = readFileSync(new URL('glyph-map.md', dir), 'utf8');
-const lines: { name: string }[] = JSON.parse(readFileSync(new URL('glyphs-line.json', dir), 'utf8'));
+const lines: { name: string; source: string }[] = JSON.parse(readFileSync(new URL('glyphs-line.json', dir), 'utf8'));
 const language = readFileSync(new URL('../../docs/design-language.md', dir), 'utf8');
 
 test('every glyph has a name of its own', () => {
@@ -57,4 +57,17 @@ test('a note is a filled sheet on the 14-unit grid with a line drawing of its ow
   assert.ok(mapped.includes(`| ${g.means} | \`IconNote\` |`), 'IconNote in glyph-map.md');
   assert.ok(lines.some((x) => x.name === 'IconNote'), 'IconNote in glyphs-line.json');
   assert.ok(language.includes('| `IconNote` | note, comment, annotate | notiz, kommentar, anmerken |'), 'IconNote in the caption table');
+});
+
+test('an NVMe drive is a filled M.2 stick beside the hard disk, with a line drawing of its own', () => {
+  const g = glyphs.find((x) => x.name === 'IconNvme');
+  assert.ok(g, 'IconNvme');
+  assert.equal(g.viewBox, '0 0 14 14');
+  assert.deepEqual(g.ink, [0, 3.5, 14, 7]);
+  assert.match(g.svg, /fill="currentColor"/);
+  assert.equal(glyphs.findIndex((x) => x.name === 'IconNvme'), glyphs.findIndex((x) => x.name === 'IconLocal') + 1);
+  assert.ok(listed.includes(`| \`IconNvme\` | ${g.means} |`), 'IconNvme in glyphs.md');
+  assert.ok(mapped.includes(`| ${g.means} | \`IconNvme\` |`), 'IconNvme in glyph-map.md');
+  const line = lines.find((x) => x.name === 'IconNvme');
+  assert.equal(line?.source, 'Drawn for GlimStone');
 });
