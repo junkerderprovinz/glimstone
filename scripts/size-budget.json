@@ -29,7 +29,7 @@
   },
   "plugin glimstone.js": {
     "gzip": 340480,
-    "brotli": 272384
+    "brotli": 272896
   },
   "plugin fortress-card.js": {
     "gzip": 65024,
