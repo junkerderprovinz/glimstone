@@ -55,7 +55,7 @@ function toggleMore() {
       <div v-for="f in FILES" :key="f" role="listitem" class="glim-well" style="padding: 6px 10px">{{ f }}</div>
     </div>
     <div style="display: flex; gap: 12px; align-items: center">
-      <Button ref="more" label="More" label-key="more" @click="toggleMore" />
+      <Button ref="more" label="More" label-key="more" aria-haspopup="menu" :aria-expanded="at?.opener !== undefined" @click="toggleMore" />
       <span data-last>Last choice: {{ last }}. Sorted by {{ sort }}. Hidden files {{ hidden ? "shown" : "hidden" }}.</span>
     </div>
     <ContextMenu v-if="at" id="demo-file-menu" :x="at.x" :y="at.y" :items="items" label="File" :opener="at.opener" @close="at = null" />

@@ -74,6 +74,7 @@ export const CONTRACTS: Record<string, Contract> = {
   Select: {
     pattern: { name: "Select-only combobox", url: `${APG}combobox/examples/combobox-select-only/` },
     rows: [
+      { id: "select-toggle", when: "The place of the trigger is pressed again while the list is open", then: "The chosen option there is taken again, so the list closes with the value unchanged and the focus back on the trigger." },
       { id: "select-menu-rows", when: "rows is menu", then: "The options are the rows of a context menu: the glyph's room, the words, the tick at the end and the wash on the value in force." },
       { id: "select-trigger-attrs", when: "triggerAttrs are given", then: "The trigger carries them, and they follow the value." },
       { id: "select-list-id", when: "listId is given", then: "The open list carries it as its id." },
@@ -116,6 +117,7 @@ export const CONTRACTS: Record<string, Contract> = {
   Combobox: {
     pattern: { name: "Combobox", url: `${APG}combobox/` },
     rows: [
+      { id: "combo-toggle", when: "The arrow is pressed while the list is open", then: "The list closes and the focus stays in the field." },
       { id: "combo-filter", when: "Somebody types", then: "The list opens and shows only matching entries." },
       { id: "combo-pick", keys: ["ArrowDown", "Enter"], when: "The list is open", then: "The highlighted entry fills the field." },
       { id: "combo-alt-down", keys: ["Alt+ArrowDown"], when: "The field has focus and the list is closed", then: "The list opens, and the text and the focus stay in the field." },
@@ -370,6 +372,7 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   ListRow: {
     rows: [
+      { id: "list-row-more-toggle", when: "More is pressed while its menu is open", then: "The menu closes and the focus stays on More." },
       { id: "list-row-rest", when: "The row is at rest", then: "Its one action and its More button are in view at their places, so a hover moves nothing (rule 6)." },
       { id: "list-row-hover", when: "The pointer is over the row", then: "The whole row lights up, the tile fills with the accent and the quiet action steps up a shade." },
       { id: "list-row-focus", when: "The focus is inside the row", then: "The row lights up, and Tab reaches the action and then the More button." },
@@ -390,6 +393,7 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   ListGroupHead: {
     rows: [
+      { id: "group-more-toggle", when: "More is pressed while its menu is open", then: "The menu closes and the focus stays on More." },
       { id: "group-state", when: "Its items stand in different states", then: "The line beside the fold counts the fine ones, says Running while one runs, and says Not all fine in the failure's colour while one failed." },
       { id: "group-fold", when: "The fold button is pressed", then: "onFold hears the other state, the button says what the next press does, the arrow turns and the group's items hide or show again." },
       { id: "group-card", when: "It heads a grouped list", then: "The heading and its items make one card with the name in the notch, and each item inside it is a card of its own." },
@@ -527,6 +531,7 @@ export const CONTRACTS: Record<string, Contract> = {
   ContextMenu: {
     pattern: { name: "Menu", url: `${APG}menubar/` },
     rows: [
+      { id: "menu-opener-toggle", when: "The control that opened the menu is pressed again", then: "The menu closes and the focus stays on the control." },
       { id: "menu-role", when: "The menu is open", then: "role=\"menu\" of menuitem rows; an on or off row is a menuitemcheckbox and a choice a menuitemradio, each with aria-checked." },
       { id: "menu-id", when: "It has an id", then: "The menu element carries it." },
       { id: "menu-focus", when: "The menu opens", then: "Focus is on its first row that can be chosen." },

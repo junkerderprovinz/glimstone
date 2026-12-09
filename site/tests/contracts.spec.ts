@@ -5728,6 +5728,64 @@ test.describe("SignInCard refusals and engines", () => {
   });
 });
 
+test.describe("A second press on the opener", () => {
+  async function twice(opener: Locator, popup: Locator) {
+    await opener.click();
+    await expect(popup).toBeVisible();
+    await expect(opener).toHaveAttribute("aria-expanded", "true");
+    await opener.click();
+    await expect(popup).toHaveCount(0);
+    await expect(opener).toHaveAttribute("aria-expanded", "false");
+    await expect(opener).toBeFocused();
+  }
+
+  test("[list-row-more-toggle] a second press on More closes the row's menu", async ({ page }) => {
+    await open(page, "/components/list-row");
+    const more = stage(page, "ListRowBasic").getByRole("group", { name: "nightly-backup", exact: true }).locator(".glim-list-row-end").getByRole("button", { name: "More" });
+    await twice(more, page.getByRole("menu", { name: "More" }));
+  });
+
+  test("[group-more-toggle] a second press on a heading's More closes its menu", async ({ page }) => {
+    await open(page, "/components/list-group");
+    const more = stage(page, "ListGroupBasic").locator(".glim-list-group-head").filter({ hasText: "Backups" }).getByRole("button", { name: "More" });
+    await twice(more, page.getByRole("menu"));
+  });
+
+  test("[menu-opener-toggle] a second press on the control that opened the menu closes it", async ({ page }) => {
+    await open(page, "/components/context-menu");
+    await twice(stage(page, "ContextMenuRows").getByRole("button", { name: "More" }), page.getByRole("menu", { name: "File" }));
+  });
+
+  test("[select-toggle] a second press where the trigger stands closes the list", async ({ page }) => {
+    await open(page, "/components/select");
+    const trigger = stage(page, "SelectZag").locator(".glim-select-trigger");
+    const before = await trigger.innerText();
+    await trigger.click();
+    const list = page.getByRole("listbox", { name: "Time zone", exact: true });
+    await expect(list).toBeVisible();
+    // The list opens on the chosen option, which covers the trigger, so the
+    // second press lands on that option and keeps the value.
+    const box = (await trigger.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(list).toBeHidden();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(trigger).toHaveText(before);
+    await expect(trigger).toBeFocused();
+  });
+
+  test("[combo-toggle] a second press on the arrow closes the list", async ({ page }) => {
+    await open(page, "/components/combobox");
+    const arrow = stage(page, "ComboboxZag").locator(".glim-combobox-toggle");
+    const field = stage(page, "ComboboxZag").getByRole("combobox");
+    await arrow.click();
+    await expect(page.getByRole("listbox")).toBeVisible();
+    await arrow.click();
+    await expect(page.getByRole("listbox")).toBeHidden();
+    await expect(field).toHaveAttribute("aria-expanded", "false");
+    await expect(field).toBeFocused();
+  });
+});
+
 test.describe("glim-page-enter", () => {
   noFramework();
 

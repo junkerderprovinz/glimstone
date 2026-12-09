@@ -58,6 +58,8 @@ export default function ContextMenuRows() {
           ref={more}
           label="More"
           labelKey="more"
+          aria-haspopup="menu"
+          aria-expanded={at()?.opener !== undefined}
           onClick={() => {
             const r = more.getBoundingClientRect();
             setAt(at() ? null : { x: r.left, y: r.bottom + 6, opener: more });

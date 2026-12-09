@@ -54,7 +54,7 @@
     {/each}
   </div>
   <div style="display: flex; gap: 12px; align-items: center">
-    <Button bind:ref={more} label="More" labelKey="more" onClick={toggleMore} />
+    <Button bind:ref={more} label="More" labelKey="more" aria-haspopup="menu" aria-expanded={at?.opener !== undefined} onClick={toggleMore} />
     <span data-last>Last choice: {last}. Sorted by {sort}. Hidden files {hidden ? "shown" : "hidden"}.</span>
   </div>
   {#if at}
