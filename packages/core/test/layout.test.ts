@@ -131,6 +131,17 @@ test('with cards each settings page is a card 48px high, 8px from the next', () 
   assert.equal(declared('.glim-settings-tiles--reorder > .glim-settings-tile', 'user-select'), 'none');
 });
 
+// A sticky box never rises above its line, so a list that stuck at 0 would sit
+// its own margin below the column's top line.
+test("the settings list sticks as far above the column's top line as its margin reaches", () => {
+  for (const list of ['.glim-settings-nav', '.glim-settings-tiles']) {
+    const { body } = rules.find((r) => r.selectors.includes(list))!;
+    const margin = body.match(/(?<![\w-])margin:\s*(calc\(-1 \* var\(--space-\d+\)\));/)?.[1];
+    assert.ok(margin, list);
+    assert.equal(body.match(/(?<![\w-])top:\s*([^;]+);/)?.[1], margin, list);
+  }
+});
+
 test('without cards no card draws a surface, while what floats over the page keeps its own', () => {
   const card = `${FLAT} :is(.glim-card, .glim-panel)`;
   assert.equal(declared(card, 'background-color'), 'transparent');

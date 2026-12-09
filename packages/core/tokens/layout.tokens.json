@@ -11,7 +11,7 @@
     },
     "page-gutter": {
       "$value": "{space.space-8}",
-      "$description": "The distance from the window edge to everything on it, and between the rail and the content, set on the frame that holds both (see \"The rail is a CARD, not a wall\" in docs/design-language.md). The content's own padding is a separate distance."
+      "$description": "The distance from the window edge to everything on it, and between the rail and the column that holds the content, set on the frame that holds both (see \"The rail is a CARD, not a wall\" in docs/design-language.md). The column pads its start by the rest of --space-12, so the content stands 2rem from the rail."
     },
     "rail-narrow": {
       "$value": "85px",

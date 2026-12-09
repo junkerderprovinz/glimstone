@@ -2431,14 +2431,23 @@ test.describe("SettingsNav", () => {
       await expect(page).toHaveURL(/#\/components\/settings-nav/);
     });
 
-    test(`[settings-top] the first page starts on the column's top line and the list is sticky, ${named}`, async ({ page }) => {
+    test(`[settings-top] the first page starts on the column's top line and stays there while the page scrolls, ${named}`, async ({ page }) => {
       await open(page, "/components/settings-nav", look);
-      const tops = await stage(page, "SettingsNavBasic").locator('[data-glim="SettingsNav"]').evaluate((root) => ({
-        root: root.getBoundingClientRect().top,
-        first: root.querySelector(".glim-settings-nav > *")!.getBoundingClientRect().top,
-        position: getComputedStyle(root.querySelector(".glim-settings-nav")!).position,
-      }));
-      expect(Math.abs(tops.first - tops.root)).toBeLessThanOrEqual(1);
+      // The stage turns into an app's settings column: a box that scrolls, with
+      // the gutter above the list and a page longer than the list.
+      const tops = await stage(page, "SettingsNavBasic").evaluate(async (column) => {
+        column.style.cssText = "display: block; height: 24rem; overflow-y: auto; padding: var(--page-gutter) 0 0";
+        column.querySelector<HTMLElement>(".glim-settings-page")!.style.minHeight = "200rem";
+        const nav = column.querySelector(".glim-settings-nav")!;
+        const line = () => column.getBoundingClientRect().top + parseFloat(getComputedStyle(column).paddingTop);
+        const below = () => nav.firstElementChild!.getBoundingClientRect().top - line();
+        const rest = below();
+        column.scrollTop = 400;
+        await new Promise(requestAnimationFrame);
+        return { rest, scrolled: below(), position: getComputedStyle(nav).position };
+      });
+      expect(Math.abs(tops.rest)).toBeLessThanOrEqual(1);
+      expect(Math.abs(tops.scrolled)).toBeLessThanOrEqual(1);
       expect(tops.position).toBe("sticky");
     });
   }
@@ -2575,12 +2584,16 @@ test.describe("SettingsNav", () => {
     for (const chevron of await phone(page).locator(".glim-settings-chevron").all()) await expect(chevron).toBeVisible();
   });
 
-  test("[settings-phone-page] narrow, a row opens its page under a back link", async ({ page }) => {
+  test("[settings-phone-page] narrow, a row opens its page under a back link that keeps clear of the first card's badge", async ({ page }) => {
     await open(page, "/components/settings-nav");
     await phone(page).getByRole("link", { name: "Safety net", exact: true }).click();
     await expect(phone(page).locator(".glim-settings-nav")).toBeHidden();
     await expect(phone(page).getByText("The Safety net page.")).toBeVisible();
-    await expect(phone(page).getByRole("link", { name: "Settings", exact: true })).toBeVisible();
+    const link = phone(page).getByRole("link", { name: "Settings", exact: true });
+    await expect(link).toBeVisible();
+    const back = (await link.boundingBox())!;
+    const badge = (await phone(page).locator(".glim-settings-page .glim-panel .glim-badge").first().boundingBox())!;
+    expect(badge.y - (back.y + back.height)).toBeGreaterThanOrEqual(4);
   });
 
   test("[settings-back] the back link leads to the list again", async ({ page }) => {

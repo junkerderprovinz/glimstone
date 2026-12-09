@@ -38,7 +38,7 @@ export default function SettingsPage() {
   const [weekly, setWeekly] = createSignal(false);
   return (
     <SettingsNav label="Settings" groups={GROUPS} value={page()} onChange={setPage} style={{ width: "100%", "min-height": "360px" }}>
-      <div style={{ display: "grid", "align-content": "start", gap: "40px", "padding-top": "12px" }}>
+      <div style={{ display: "grid", "align-content": "start", gap: "40px" }}>
         <Switch>
           <Match when={page() === "general"}>
             <Card title="General">

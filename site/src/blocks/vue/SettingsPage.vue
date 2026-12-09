@@ -40,7 +40,7 @@ const weekly = ref(false);
 
 <template>
   <SettingsNav v-model="page" label="Settings" :groups="GROUPS" style="width: 100%; min-height: 360px">
-    <div style="display: grid; align-content: start; gap: 40px; padding-top: 12px">
+    <div style="display: grid; align-content: start; gap: 40px">
       <template v-if="page === 'general'">
         <Card title="General">
           <FieldRowGroup>

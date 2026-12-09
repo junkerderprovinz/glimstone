@@ -310,6 +310,8 @@ The rule first said only that the gap between rail and content and the gap aroun
 
 Asked for live on a Settings tab strip, and then taken for every page, because a list page's first row sat just as low.
 
+A page that opened with a card first started at the card's title badge, with the card half a badge lower. Once the settings navigation stood beside the page with its first tile on the line, the first card sat 11px below that tile. The line moved to the card's edge, and the column that scrolls the page reaches up through the gutter so the badge is not cut off. In the same round the distance from the rail to the content became 2rem on every page, the distance the settings navigation keeps from its page, where each page had padded its start as it liked.
+
 ## The sidebar: rainbow positions in the rail
 
 The rail first shipped as "the rail never routes a rainbow position". The objection then was that a destination list is user-configured and can change length and order on any render, so a static literal index could never hold a stable position. One round later it was reported live that the sidebar's tabs were again outside rainbow mode and outside the colour engine. The objection turned out to be against a static index, not against a rainbow position as such, and the rule was reversed: the rail takes its position from a `nextHue()` counter in render order, like the horizontal selector's tabs.
