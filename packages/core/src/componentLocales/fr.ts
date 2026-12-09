@@ -82,6 +82,8 @@ export const fr: ComponentWords = {
     passwordRemove: "Retirer le mot de passe",
     sealed: "Verrouillé par {app}",
     sealedHint: "{app} verrouille les mots de passe de chaque sauvegarde avec sa propre clé, il n'y a donc pas de mot de passe à définir ici.",
+    unlocked: "Non verrouillé",
+    unlockedHint: "{app} ne verrouille pas les sauvegardes, donc toute personne qui peut ouvrir le dossier peut y lire les mots de passe. Choisissez un dossier auquel vous seul avez accès.",
   },
   backupCard: {
     title: "Sauvegarde des réglages",

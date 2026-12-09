@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, shallowRef, type Component, type StyleValue } from "vue";
-import { fieldWidthClass, PATH_ROOM_PX, type FieldWidth } from "@glimstone/core";
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useAttrs, useId, type Component, type StyleValue } from "vue";
+import { fieldErrorView, fieldWidthClass, PATH_ROOM_PX, type FieldWidth } from "@glimstone/core";
 import Button from "./Button.vue";
+import FieldErrorLine from "./FieldErrorLine.vue";
 import { useFieldName } from "./fieldName";
 import { IconFolderOpen } from "./glyphs";
 
@@ -26,6 +27,8 @@ const props = withDefaults(
     compact?: boolean;
     /** Attributes for the button, such as a data hook. */
     buttonAttrs?: Record<string, string>;
+    /** Why the path cannot stand, as a line under the field until it is fixed. */
+    error?: string;
     disabled?: boolean;
   }>(),
   { text: () => ({ pick: "Choose" }), disabled: false },
@@ -34,6 +37,9 @@ const value = defineModel<string>({ default: "" });
 /** A path the picker answered with, after it landed in the field. */
 const emit = defineEmits<{ picked: [path: string] }>();
 const name = useFieldName(() => props.label);
+const attrs = useAttrs();
+const own = useId();
+const err = computed(() => fieldErrorView(props.error, (attrs.id as string | undefined) ?? own, attrs["aria-describedby"] as string | undefined));
 const input = shallowRef<HTMLInputElement | null>(null);
 defineExpose({ input });
 
@@ -66,6 +72,8 @@ async function ask() {
       autocomplete="off"
       :aria-label="name"
       v-bind="{ ...$attrs, class: undefined, style: undefined }"
+      :aria-invalid="err.invalid"
+      :aria-describedby="err.describedBy"
       :disabled="disabled"
       class="glim-input glim-input--mono"
     />
@@ -80,4 +88,5 @@ async function ask() {
       @click="ask"
     />
   </span>
+  <FieldErrorLine :id="err.errorId" :error="error" />
 </template>

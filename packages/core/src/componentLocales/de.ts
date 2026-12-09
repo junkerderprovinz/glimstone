@@ -71,6 +71,8 @@ export const de: ComponentWords = {
     passwordRemove: "Passwort entfernen",
     sealed: "Von {app} gesperrt",
     sealedHint: "{app} sperrt die Passwörter in jeder Sicherung mit einem eigenen Schlüssel, deshalb gibt es hier kein Passwort zu setzen.",
+    unlocked: "Nicht gesperrt",
+    unlockedHint: "{app} sperrt die Sicherungen nicht. Wer den Ordner öffnen kann, liest die Passwörter darin, also nimm einen Ordner, an den nur du kommst.",
   },
   backupCard: {
     title: "Sicherung der Einstellungen",

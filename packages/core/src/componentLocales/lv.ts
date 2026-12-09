@@ -82,6 +82,8 @@ export const lv: ComponentWords = {
     passwordRemove: "Noņemt paroli",
     sealed: "Bloķējis {app}",
     sealedHint: "{app} katras rezerves kopijas paroles bloķē ar savu atslēgu, tāpēc šeit nav jāiestata parole.",
+    unlocked: "Nav bloķēts",
+    unlockedHint: "{app} nebloķē rezerves kopijas, tāpēc ikviens, kas var atvērt mapi, var izlasīt tajās esošās paroles. Izvēlies mapi, kurai piekļūsti tikai tu.",
   },
   backupCard: {
     title: "Iestatījumu rezerves kopija",

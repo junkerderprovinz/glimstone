@@ -83,6 +83,8 @@ export const sk: ComponentWords = {
     passwordRemove: "Odobrať heslo",
     sealed: "Zamknuté aplikáciou {app}",
     sealedHint: "{app} zamyká heslá v každej zálohe vlastným kľúčom, takže tu nie je potrebné nastavovať heslo.",
+    unlocked: "Nezamknuté",
+    unlockedHint: "{app} zálohy nezamyká, takže kto otvorí priečinok, prečíta si v nich heslá. Vyber priečinok, ku ktorému sa dostaneš len ty.",
   },
   backupCard: {
     title: "Záloha nastavení",

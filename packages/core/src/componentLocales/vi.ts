@@ -76,6 +76,8 @@ export const vi: ComponentWords = {
     passwordRemove: "Gỡ mật khẩu",
     sealed: "Được khóa bởi {app}",
     sealedHint: "{app} khóa mật khẩu trong mọi bản sao lưu bằng khóa riêng của nó, nên ở đây không có mật khẩu nào để đặt.",
+    unlocked: "Không khóa",
+    unlockedHint: "{app} không khóa các bản sao lưu, nên ai mở được thư mục cũng đọc được mật khẩu bên trong. Hãy chọn thư mục chỉ bạn mới vào được.",
   },
   backupCard: {
     title: "Bản sao lưu cài đặt",

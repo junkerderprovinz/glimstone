@@ -345,6 +345,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "path-width", when: "It has a width", then: "It takes the same widths as a text field." },
       { id: "path-narrow", when: "It has less than 20rem of room", then: "The button shows its glyph alone and leaves the room to the path, and its label stays its name." },
       { id: "path-narrow-first", when: "A narrow field first shows", then: "Its button is the glyph alone from the first frame, never drawn wide and then narrowed." },
+      { id: "path-error", when: "It is given an error", then: "The line stands under the field and the button, and the field is marked invalid and described by it. A fixed path takes the line away." },
     ],
   },
   Tree: {
@@ -843,6 +844,8 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "backup-phone", when: "The window is a phone's, 390px wide", then: "The card fits without a sideways scroll, and the password's buttons wrap under the field." },
       { id: "backup-sealed", when: "The app locks the copies with a key of its own and hands in no onPassword", then: "The password row says the copies are locked by the app, with why in its bubble, and offers no field and no buttons." },
       { id: "backup-no-time", when: "The schedule has no time of day", then: "The time row is left out, and the days between backups stay." },
+      { id: "backup-unlocked", when: "The app leaves the copies unlocked: sealed is false and there is no onPassword", then: "The password row says Not locked in a warning pill, with why in its bubble, and offers no field and no buttons." },
+      { id: "backup-folder-error", when: "The app hands in a folderError", then: "It stands under the folder field as the field's error line, typed or picked, until the app takes it back." },
     ],
   },
   BackupCard: {

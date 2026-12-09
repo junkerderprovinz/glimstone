@@ -71,6 +71,8 @@ export const is: ComponentWords = {
     passwordRemove: "Fjarlægja lykilorð",
     sealed: "Læst af {app}",
     sealedHint: "{app} læsir lykilorðunum í hverju afriti með eigin lykli, svo hér er ekkert lykilorð að stilla.",
+    unlocked: "Ekki læst",
+    unlockedHint: "{app} læsir ekki afritunum, svo hver sem getur opnað möppuna getur lesið lykilorðin í þeim. Veldu möppu sem aðeins þú kemst í.",
   },
   backupCard: {
     title: "Afrit af stillingum",

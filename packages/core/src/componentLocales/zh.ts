@@ -71,6 +71,8 @@ export const zh: ComponentWords = {
     passwordRemove: "移除密码",
     sealed: "由 {app} 锁定",
     sealedHint: "{app} 用自己的密钥锁定每个备份中的密码，所以这里无需设置密码。",
+    unlocked: "未锁定",
+    unlockedHint: "{app} 不会锁定备份，任何能打开该文件夹的人都能读到其中的密码。请选一个只有你能进入的文件夹。",
   },
   backupCard: {
     title: "设置备份",

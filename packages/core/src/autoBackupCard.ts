@@ -7,8 +7,9 @@
 import { en } from "./componentLocales/en.ts";
 import type { ComponentWords } from "./componentWords.ts";
 import type { PasswordFieldText } from "./passwordField.ts";
+import type { PillTone } from "./pill.ts";
 import type { TimePickerText } from "./timePicker.ts";
-import { timeAgo } from "./versionCards.ts";
+import { timeAgo, withApp } from "./versionCards.ts";
 
 export type AutoBackupCardText = ComponentWords["autoBackupCard"] & {
   passwordField: PasswordFieldText;
@@ -43,6 +44,17 @@ export function backupPasswordRow(locked: boolean, typed: string, busy = false):
     canSave: typed !== "" && !busy,
     canRemove: locked && !busy,
   };
+}
+
+/**
+ * The password row of an app that hands in no password call: the copies are
+ * locked with the app's own key, or `sealed` is false and they are not locked
+ * at all, which the row warns about.
+ */
+export function backupKeyRow(sealed: boolean, text: AutoBackupCardText, app: string): { value: string; hint: string; tone: PillTone | undefined } {
+  return sealed
+    ? { value: withApp(text.sealed, app), hint: withApp(text.sealedHint, app), tone: undefined }
+    : { value: withApp(text.unlocked, app), hint: withApp(text.unlockedHint, app), tone: "warn" };
 }
 
 /** The latest backup as a time before now, or the words for none yet. */

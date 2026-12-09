@@ -83,6 +83,8 @@ export const pl: ComponentWords = {
     passwordRemove: "Usuń hasło",
     sealed: "Zablokowane przez {app}",
     sealedHint: "{app} blokuje hasła w każdej kopii zapasowej własnym kluczem, więc nie ma tu hasła do ustawienia.",
+    unlocked: "Niezablokowane",
+    unlockedHint: "{app} nie blokuje kopii zapasowych, więc każdy, kto może otworzyć folder, przeczyta zapisane w nich hasła. Wybierz folder, do którego dostęp masz tylko ty.",
   },
   backupCard: {
     title: "Kopia zapasowa ustawień",

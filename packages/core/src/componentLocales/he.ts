@@ -77,6 +77,8 @@ export const he: ComponentWords = {
     passwordRemove: "הסר סיסמה",
     sealed: "נעול על ידי {app}",
     sealedHint: "{app} נועל את הסיסמאות בכל גיבוי במפתח משלו, ולכן אין כאן סיסמה להגדיר.",
+    unlocked: "לא נעול",
+    unlockedHint: "{app} לא נועל את הגיבויים, כך שכל מי שיכול לפתוח את התיקייה יכול לקרוא את הסיסמאות שבהם. בחר תיקייה שרק אתה מגיע אליה.",
   },
   backupCard: {
     title: "גיבוי ההגדרות",

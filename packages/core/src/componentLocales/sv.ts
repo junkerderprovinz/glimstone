@@ -71,6 +71,8 @@ export const sv: ComponentWords = {
     passwordRemove: "Ta bort lösenordet",
     sealed: "Låst av {app}",
     sealedHint: "{app} låser lösenorden i varje säkerhetskopia med en egen nyckel, så här finns inget lösenord att ange.",
+    unlocked: "Inte låst",
+    unlockedHint: "{app} låser inte säkerhetskopiorna, så alla som kan öppna mappen kan läsa lösenorden i dem. Välj en mapp som bara du kommer åt.",
   },
   backupCard: {
     title: "Säkerhetskopia av inställningarna",

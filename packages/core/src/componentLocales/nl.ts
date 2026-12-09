@@ -76,6 +76,8 @@ export const nl: ComponentWords = {
     passwordRemove: "Wachtwoord verwijderen",
     sealed: "Vergrendeld door {app}",
     sealedHint: "{app} vergrendelt de wachtwoorden in elke back-up met een eigen sleutel, dus hier valt geen wachtwoord in te stellen.",
+    unlocked: "Niet vergrendeld",
+    unlockedHint: "{app} vergrendelt de back-ups niet, dus iedereen die de map kan openen, kan de wachtwoorden erin lezen. Kies een map waar alleen jij bij kunt.",
   },
   backupCard: {
     title: "Back-up van de instellingen",

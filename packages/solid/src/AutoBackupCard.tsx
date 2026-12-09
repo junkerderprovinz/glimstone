@@ -1,6 +1,7 @@
 import { createSignal, For, mergeProps, Show, type JSX } from "solid-js";
 import {
   backupCount,
+  backupKeyRow,
   backupPasswordRow,
   latestBackup,
   withApp,
@@ -34,8 +35,10 @@ export interface AutoBackupCardProps {
   onChange: (next: AutoBackupSettings) => void;
   /** Whether a backup password is set. The password itself never comes back. */
   locked?: boolean;
-  /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the app locks the copies with its own key and the row says so. */
+  /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the row says how the app locks the copies (`sealed`). */
   onPassword?: (password: string) => Promise<unknown>;
+  /** Without onPassword: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
+  sealed?: boolean;
   /** When the newest copy was made, or nothing yet. */
   latest?: Date | null;
   /** The card's words, `componentText(lang).autoBackupCard` or the app's own. */
@@ -48,6 +51,8 @@ export interface AutoBackupCardProps {
   pickFolder?: (current: string) => string | null | undefined | Promise<string | null | undefined>;
   /** The folder the copies go to while the field is empty. */
   folderPlaceholder?: string;
+  /** Why the folder cannot stand, in the app's words, as a line under the field until it is fixed. */
+  folderError?: string;
   /** Why the last backups went wrong, in the app's words, each a line under the card's rows. */
   failures?: readonly string[];
   /** The card's rainbow position. */
@@ -58,7 +63,7 @@ export interface AutoBackupCardProps {
 }
 
 export function AutoBackupCard(props: AutoBackupCardProps) {
-  const merged = mergeProps({ failures: [], locked: false }, props);
+  const merged = mergeProps({ failures: [], locked: false, sealed: true }, props);
   const keys = (): AutoBackupCardLabelKeys => ({ ...AUTO_BACKUP_CARD_KEYS, ...merged.labelKeys });
   const [typed, setTyped] = createSignal("");
   const [busy, setBusy] = createSignal(false);
@@ -68,6 +73,7 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
   const [keep, setKeep] = createSignal<string | null>(null);
   const set = (part: Partial<AutoBackupSettings>) => merged.onChange({ ...merged.value, ...part });
   const row = () => backupPasswordRow(merged.locked, typed(), busy());
+  const keyRow = () => backupKeyRow(merged.sealed, merged.text, merged.app);
 
   function lock(password: string) {
     setBusy(true);
@@ -134,17 +140,18 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
                 placeholder={merged.folderPlaceholder}
                 mono
                 spellcheck={false}
+                error={merged.folderError}
               />
             }
           >
             {(pick) => (
-              <PathField value={merged.value.folder} onChange={(folder) => set({ folder })} pick={pick()} placeholder={merged.folderPlaceholder} text={{ pick: merged.text.pick }} />
+              <PathField value={merged.value.folder} onChange={(folder) => set({ folder })} pick={pick()} placeholder={merged.folderPlaceholder} text={{ pick: merged.text.pick }} error={merged.folderError} />
             )}
           </Show>
         </FieldRow>
         <Show
           when={merged.onPassword}
-          fallback={<FieldRow label={merged.text.password} hint={withApp(merged.text.sealedHint, merged.app)} value={withApp(merged.text.sealed, merged.app)} />}
+          fallback={<FieldRow label={merged.text.password} hint={keyRow().hint} value={keyRow().value} tone={keyRow().tone} />}
         >
           <FieldRow label={merged.text.password} hint={merged.text.passwordHint}>
             <span class="glim-backup-password">

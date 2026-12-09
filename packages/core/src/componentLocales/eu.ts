@@ -76,6 +76,8 @@ export const eu: ComponentWords = {
     passwordRemove: "Kendu pasahitza",
     sealed: "{app}-k blokeatuta",
     sealedHint: "{app}-k babeskopia bakoitzeko pasahitzak bere gako batekin blokeatzen ditu, beraz hemen ez dago pasahitzik ezartzeko.",
+    unlocked: "Blokeatu gabe",
+    unlockedHint: "{app}-ek ez ditu babeskopiak blokeatzen, beraz karpeta ireki dezakeen edonork irakur ditzake haietako pasahitzak. Aukeratu zu bakarrik sar zaitezkeen karpeta bat.",
   },
   backupCard: {
     title: "Ezarpenen babeskopia",

@@ -71,6 +71,8 @@ export const da: ComponentWords = {
     passwordRemove: "Fjern adgangskode",
     sealed: "Låst af {app}",
     sealedHint: "{app} låser adgangskoderne i hver sikkerhedskopi med sin egen nøgle, så der er ingen adgangskode at angive her.",
+    unlocked: "Ikke låst",
+    unlockedHint: "{app} låser ikke sikkerhedskopierne, så alle, der kan åbne mappen, kan læse adgangskoderne i dem. Vælg en mappe, som kun du kan komme til.",
   },
   backupCard: {
     title: "Sikkerhedskopi af indstillingerne",

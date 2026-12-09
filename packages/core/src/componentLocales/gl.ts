@@ -81,6 +81,8 @@ export const gl: ComponentWords = {
     passwordRemove: "Quitar o contrasinal",
     sealed: "Bloqueado por {app}",
     sealedHint: "{app} bloquea os contrasinais de cada copia de seguridade cunha chave propia, así que aquí non hai contrasinal que poñer.",
+    unlocked: "Sen bloquear",
+    unlockedHint: "{app} non bloquea as copias de seguridade, así que calquera que poida abrir o cartafol pode ler os contrasinais que levan. Escolle un cartafol ao que só chegues ti.",
   },
   backupCard: {
     title: "Copia de seguridade dos axustes",

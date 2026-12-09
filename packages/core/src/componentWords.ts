@@ -116,6 +116,10 @@ export interface ComponentWords {
     sealed: string;
     /** "{app}". */
     sealedHint: string;
+    /** The password row of an app that leaves the copies unlocked. */
+    unlocked: string;
+    /** Why the folder matters while the copies are unlocked, with "{app}". */
+    unlockedHint: string;
   };
   backupCard: {
     title: string;

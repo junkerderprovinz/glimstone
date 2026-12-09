@@ -87,6 +87,8 @@ export const es: ComponentWords = {
     passwordRemove: "Quitar la contraseña",
     sealed: "Bloqueado por {app}",
     sealedHint: "{app} bloquea las contraseñas de cada copia de seguridad con una clave propia, así que aquí no hay contraseña que poner.",
+    unlocked: "Sin bloquear",
+    unlockedHint: "{app} no bloquea las copias de seguridad, así que cualquiera que pueda abrir la carpeta puede leer las contraseñas que contienen. Elige una carpeta a la que solo llegues tú.",
   },
   backupCard: {
     title: "Copia de seguridad de los ajustes",

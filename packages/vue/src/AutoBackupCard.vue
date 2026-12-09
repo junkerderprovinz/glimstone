@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import {
   backupCount,
+  backupKeyRow,
   backupPasswordRow,
   latestBackup,
   withApp,
@@ -30,8 +31,10 @@ const props = withDefaults(
   defineProps<{
     /** Whether a backup password is set. The password itself never comes back. */
     locked?: boolean;
-    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the app locks the copies with its own key and the row says so. */
+    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the row says how the app locks the copies (`sealed`). */
     onPassword?: (password: string) => Promise<unknown>;
+    /** Without onPassword: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
+    sealed?: boolean;
     /** When the newest copy was made, or nothing yet. */
     latest?: Date | null;
     /** The card's words, `componentText(lang).autoBackupCard` or the app's own. */
@@ -44,13 +47,15 @@ const props = withDefaults(
     pickFolder?: (current: string) => string | null | undefined | Promise<string | null | undefined>;
     /** The folder the copies go to while the field is empty. */
     folderPlaceholder?: string;
+    /** Why the folder cannot stand, in the app's words, as a line under the field until it is fixed. */
+    folderError?: string;
     /** Why the last backups went wrong, in the app's words, each a line under the card's rows. */
     failures?: readonly string[];
     /** The card's rainbow position. */
     hueIndex?: number;
     labelKeys?: Partial<AutoBackupCardLabelKeys>;
   }>(),
-  { latest: null, failures: () => [] },
+  { sealed: true, latest: null, failures: () => [] },
 );
 /** The schedule as the app stores it, replaced as a whole on each change. */
 const value = defineModel<AutoBackupSettings>({ required: true });
@@ -63,6 +68,7 @@ const refused = ref<string | undefined>();
 const days = ref<number | null | undefined>();
 const keep = ref<number | null | undefined>();
 const row = computed(() => backupPasswordRow(props.locked, typed.value, busy.value));
+const keyRow = computed(() => backupKeyRow(props.sealed, props.text, props.app));
 
 function set(part: Partial<AutoBackupSettings>) {
   value.value = { ...value.value, ...part };
@@ -123,9 +129,17 @@ function lock(password: string) {
           :pick="pickFolder"
           :placeholder="folderPlaceholder"
           :text="{ pick: text.pick }"
+          :error="folderError"
           @update:model-value="set({ folder: $event })"
         />
-        <TextField v-else :model-value="value.folder" :placeholder="folderPlaceholder" mono spellcheck="false" @update:model-value="set({ folder: $event })" />
+        <TextField
+          v-else
+          :model-value="value.folder"
+          :placeholder="folderPlaceholder"
+          mono
+          spellcheck="false"
+          :error="folderError"
+          @update:model-value="set({ folder: $event })" />
       </FieldRow>
       <FieldRow v-if="onPassword" :label="text.password" :hint="text.passwordHint">
         <span class="glim-backup-password">
@@ -146,7 +160,7 @@ function lock(password: string) {
           <Button v-if="locked" :label="text.passwordRemove" :label-key="keys.remove" :disabled="!row.canRemove" @click="lock('')" />
         </span>
       </FieldRow>
-      <FieldRow v-else :label="text.password" :hint="withApp(text.sealedHint, app)" :value="withApp(text.sealed, app)" />
+      <FieldRow v-else :label="text.password" :hint="keyRow.hint" :value="keyRow.value" :tone="keyRow.tone" />
     </template>
     <p v-for="line in failures" :key="line" class="glim-backup-said" role="alert">{{ line }}</p>
     <slot />

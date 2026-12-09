@@ -87,6 +87,8 @@ export const ro: ComponentWords = {
     passwordRemove: "Elimină parola",
     sealed: "Blocat de {app}",
     sealedHint: "{app} blochează parolele din fiecare copie de rezervă cu o cheie proprie, așa că aici nu e nicio parolă de setat.",
+    unlocked: "Neblocat",
+    unlockedHint: "{app} nu blochează copiile de rezervă, așa că oricine poate deschide dosarul poate citi parolele din ele. Alege un dosar la care ajungi doar tu.",
   },
   backupCard: {
     title: "Copie de rezervă a setărilor",

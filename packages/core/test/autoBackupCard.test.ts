@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AUTO_BACKUP_CARD_KEYS, AUTO_BACKUP_CARD_TEXT, AUTO_BACKUP_DEFAULTS, backupCount, backupPasswordRow, latestBackup } from '../src/autoBackupCard.ts';
+import { AUTO_BACKUP_CARD_KEYS, AUTO_BACKUP_CARD_TEXT, AUTO_BACKUP_DEFAULTS, backupCount, backupKeyRow, backupPasswordRow, latestBackup } from '../src/autoBackupCard.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 test('a typed password saves while none is set', () => {
@@ -56,4 +56,19 @@ test('a typed count counts once it is a whole number in range', () => {
 
 test('the buttons carry the keys an app resolves its glyphs by', () => {
   assert.deepEqual(AUTO_BACKUP_CARD_KEYS, { save: 'save', replace: 'save', remove: 'delete' });
+});
+
+test('an app with its own key says it locks the copies', () => {
+  assert.deepEqual(backupKeyRow(true, AUTO_BACKUP_CARD_TEXT, 'Vault'), {
+    value: 'Locked by Vault',
+    hint: 'Vault locks the passwords in every backup with a key of its own, so there is no password to set here.',
+    tone: undefined,
+  });
+});
+
+test('an app that leaves the copies unlocked says so and warns about the folder', () => {
+  const row = backupKeyRow(false, AUTO_BACKUP_CARD_TEXT, 'Vault');
+  assert.equal(row.value, 'Not locked');
+  assert.match(row.hint, /^Vault leaves the backups unlocked/);
+  assert.equal(row.tone, 'warn');
 });

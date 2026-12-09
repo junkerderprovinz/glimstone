@@ -71,6 +71,8 @@ export const ja: ComponentWords = {
     passwordRemove: "パスワードを削除",
     sealed: "{app} がロック",
     sealedHint: "{app} はすべてのバックアップのパスワードを独自のキーでロックするので、ここで設定するパスワードはありません。",
+    unlocked: "ロックなし",
+    unlockedHint: "{app} はバックアップをロックしないため、フォルダーを開ける人なら誰でも中のパスワードを読めます。ご自分だけが開けるフォルダーを選んでください。",
   },
   backupCard: {
     title: "設定のバックアップ",

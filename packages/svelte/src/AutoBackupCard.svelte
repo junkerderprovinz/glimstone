@@ -11,8 +11,10 @@
     onChange?: (next: AutoBackupSettings) => void;
     /** Whether a backup password is set. The password itself never comes back. */
     locked?: boolean;
-    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the app locks the copies with its own key and the row says so. */
+    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the row says how the app locks the copies (`sealed`). */
     onPassword?: (password: string) => Promise<unknown>;
+    /** Without onPassword: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
+    sealed?: boolean;
     /** When the newest copy was made, or nothing yet. */
     latest?: Date | null;
     /** The card's words, `componentText(lang).autoBackupCard` or the app's own. */
@@ -25,6 +27,8 @@
     pickFolder?: (current: string) => string | null | undefined | Promise<string | null | undefined>;
     /** The folder the copies go to while the field is empty. */
     folderPlaceholder?: string;
+    /** Why the folder cannot stand, in the app's words, as a line under the field until it is fixed. */
+    folderError?: string;
     /** Why the last backups went wrong, in the app's words, each a line under the card's rows. */
     failures?: readonly string[];
     /** The card's rainbow position. */
@@ -36,7 +40,7 @@
 </script>
 
 <script lang="ts">
-  import { backupCount, backupPasswordRow, latestBackup, withApp, AUTO_BACKUP_CARD_KEYS } from "@glimstone/core";
+  import { backupCount, backupKeyRow, backupPasswordRow, latestBackup, withApp, AUTO_BACKUP_CARD_KEYS } from "@glimstone/core";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import FieldRow from "./FieldRow.svelte";
@@ -57,12 +61,14 @@
     onChange,
     locked = false,
     onPassword,
+    sealed = true,
     latest = null,
     text,
     app,
     lang,
     pickFolder,
     folderPlaceholder,
+    folderError,
     failures = [],
     hueIndex,
     labelKeys,
@@ -77,6 +83,7 @@
   let days = $state<number | null | undefined>();
   let keep = $state<number | null | undefined>();
   const row = $derived(backupPasswordRow(locked, typed, busy));
+  const keyRow = $derived(backupKeyRow(sealed, text, app));
 
   function set(part: Partial<AutoBackupSettings>) {
     value = { ...value, ...part };
@@ -140,9 +147,9 @@
     </FieldRow>
     <FieldRow label={text.folder} hint={withApp(text.folderHint, app)}>
       {#if pickFolder}
-        <PathField value={value.folder} onChange={(folder) => set({ folder })} pick={pickFolder} placeholder={folderPlaceholder} text={{ pick: text.pick }} />
+        <PathField value={value.folder} onChange={(folder) => set({ folder })} pick={pickFolder} placeholder={folderPlaceholder} text={{ pick: text.pick }} error={folderError} />
       {:else}
-        <TextField value={value.folder} oninput={(e) => set({ folder: e.currentTarget.value })} placeholder={folderPlaceholder} mono spellcheck={false} />
+        <TextField value={value.folder} oninput={(e) => set({ folder: e.currentTarget.value })} placeholder={folderPlaceholder} mono spellcheck={false} error={folderError} />
       {/if}
     </FieldRow>
     {#if onPassword}
@@ -162,7 +169,7 @@
         </span>
       </FieldRow>
     {:else}
-      <FieldRow label={text.password} hint={withApp(text.sealedHint, app)} value={withApp(text.sealed, app)} />
+      <FieldRow label={text.password} hint={keyRow.hint} value={keyRow.value} tone={keyRow.tone} />
     {/if}
   {/if}
   {#each failures as line (line)}

@@ -81,6 +81,8 @@ export const id: ComponentWords = {
     passwordRemove: "Hapus kata sandi",
     sealed: "Dikunci oleh {app}",
     sealedHint: "{app} mengunci kata sandi di setiap cadangan dengan kuncinya sendiri, jadi tidak ada kata sandi yang perlu diatur di sini.",
+    unlocked: "Tidak dikunci",
+    unlockedHint: "{app} tidak mengunci cadangan, jadi siapa pun yang bisa membuka foldernya dapat membaca kata sandi di dalamnya. Pilih folder yang hanya bisa Anda jangkau.",
   },
   backupCard: {
     title: "Cadangan pengaturan",

@@ -87,6 +87,8 @@ export const it: ComponentWords = {
     passwordRemove: "Rimuovi la password",
     sealed: "Bloccato da {app}",
     sealedHint: "{app} blocca le password di ogni backup con una chiave propria, quindi qui non c'è nessuna password da impostare.",
+    unlocked: "Non bloccato",
+    unlockedHint: "{app} non blocca i backup, quindi chiunque possa aprire la cartella può leggerne le password. Scegli una cartella a cui arrivi solo tu.",
   },
   backupCard: {
     title: "Backup delle impostazioni",

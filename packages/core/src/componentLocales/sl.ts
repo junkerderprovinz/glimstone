@@ -83,6 +83,8 @@ export const sl: ComponentWords = {
     passwordRemove: "Odstrani geslo",
     sealed: "Zaklenil {app}",
     sealedHint: "{app} zaklene gesla v vsaki varnostni kopiji z lastnim ključem, zato tu ni gesla za nastavitev.",
+    unlocked: "Ni zaklenjeno",
+    unlockedHint: "{app} varnostnih kopij ne zaklepa, zato lahko vsak, ki odpre mapo, prebere gesla v njih. Izberi mapo, do katere prideš samo ti.",
   },
   backupCard: {
     title: "Varnostna kopija nastavitev",

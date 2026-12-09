@@ -23,6 +23,8 @@
     compact?: boolean;
     /** Attributes for the button, such as a data hook. */
     buttonAttrs?: Record<string, string>;
+    /** Why the path cannot stand, as a line under the field until it is fixed. */
+    error?: string;
     /** Classes for the wrapper, which carries the width. */
     class?: string;
     /** The <input>, bound with `bind:ref`. */
@@ -32,8 +34,9 @@
 
 <script lang="ts">
   import { tick } from "svelte";
-  import { fieldWidthClass, PATH_ROOM_PX } from "@glimstone/core";
+  import { fieldErrorView, fieldWidthClass, PATH_ROOM_PX } from "@glimstone/core";
   import Button from "./Button.svelte";
+  import FieldErrorLine from "./FieldErrorLine.svelte";
   import { useFieldName } from "./fieldName.js";
   import { IconFolderOpen } from "./glyphs.js";
 
@@ -52,14 +55,19 @@
     glyph,
     compact = false,
     buttonAttrs,
+    error,
     class: className,
     style,
     disabled,
+    id,
+    "aria-describedby": describedBy,
     ref = $bindable(null),
     ...rest
   }: PathFieldProps = $props();
 
   const name = useFieldName(() => label);
+  const own = $props.id();
+  const err = $derived(fieldErrorView(error, id ?? own, describedBy ?? undefined));
   let box: HTMLSpanElement;
   let tight = $state(false);
   // Measured once on mount as well, so the button's look is right before anything reads or paints it.
@@ -94,6 +102,9 @@
     aria-label={name()}
     {...rest}
     bind:this={ref}
+    {id}
+    aria-invalid={err.invalid}
+    aria-describedby={err.describedBy}
     type="text"
     {value}
     {disabled}
@@ -111,3 +122,4 @@
     onClick={ask}
   />
 </span>
+<FieldErrorLine id={err.errorId} {error} />

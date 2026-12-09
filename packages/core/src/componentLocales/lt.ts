@@ -87,6 +87,8 @@ export const lt: ComponentWords = {
     passwordRemove: "Pašalinti slaptažodį",
     sealed: "Užrakino {app}",
     sealedHint: "{app} kiekvienos atsarginės kopijos slaptažodžius užrakina savo raktu, todėl čia slaptažodžio nustatyti nereikia.",
+    unlocked: "Neužrakinta",
+    unlockedHint: "{app} neužrakina atsarginių kopijų, tad kiekvienas, galintis atidaryti aplanką, gali perskaityti jose esančius slaptažodžius. Rinkis aplanką, prie kurio prieini tik tu.",
   },
   backupCard: {
     title: "Nustatymų atsarginė kopija",

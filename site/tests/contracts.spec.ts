@@ -3846,6 +3846,23 @@ test.describe("PathField", () => {
     await expect(field(page)).toHaveAttribute("data-hook", "target");
     await expect(button(page)).toHaveAttribute("data-pick-for", "target");
   });
+
+  test("[path-error] the error line stands under the field and the button", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const folder = stage(page, "AutoBackupCardUnlocked").locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: /^Backup folder$/ }) });
+    const input = folder.locator(".glim-path input");
+    const line = folder.locator(".glim-field-error");
+    await expect(input).toHaveAttribute("aria-invalid", "true");
+    const id = await line.getAttribute("id");
+    expect(id).toBeTruthy();
+    expect((await input.getAttribute("aria-describedby"))!.split(" ")).toContain(id);
+    const path = (await folder.locator(".glim-path").boundingBox())!;
+    const under = (await line.boundingBox())!;
+    expect(under.y).toBeGreaterThanOrEqual(path.y + path.height - 1);
+    await input.fill("/mnt/user/backups");
+    await expect(input).not.toHaveAttribute("aria-invalid", "true");
+    await expect(folder.locator('.glim-field-error:not([data-closing])')).toHaveCount(0);
+  });
 });
 
 test.describe("Tree", () => {
@@ -6583,6 +6600,27 @@ test.describe("AutoBackupCard", () => {
     await expect(sealed.locator(".glim-field-row-label", { hasText: /^Time of day$/ })).toHaveCount(0);
     await expect(sealed.locator(".glim-field-row-label", { hasText: /^Days between backups$/ })).toHaveCount(1);
     await expect(row(page, "Time of day")).toHaveCount(1);
+  });
+
+  test("[backup-unlocked] an app that leaves the copies unlocked says so and warns", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const unlocked = stage(page, "AutoBackupCardUnlocked").locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: /^Backup password$/ }) });
+    await expect(unlocked.locator(".glim-pill")).toHaveText("Not locked");
+    await expect(unlocked.locator(".glim-pill")).toHaveClass(/glim-pill--warn/);
+    await expect(unlocked.locator("input")).toHaveCount(0);
+    await expect(unlocked.getByRole("button", { name: /password/ })).toHaveCount(0);
+    await expect(unlocked.locator(".glim-info-icon")).toHaveAttribute("aria-label", /^Bravo leaves the backups unlocked/);
+  });
+
+  test("[backup-folder-error] the app's folder error stands under the folder field", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const folder = stage(page, "AutoBackupCardUnlocked").locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: /^Backup folder$/ }) });
+    await expect(folder.locator(".glim-field-error")).toHaveText("Use a full path that starts with /.");
+    await folder.getByRole("button", { name: "Choose a folder" }).click();
+    await expect(folder.locator("input")).toHaveValue("/mnt/user/backups/bravo");
+    await expect(folder.locator('.glim-field-error:not([data-closing])')).toHaveCount(0);
+    await folder.locator("input").fill("bravo");
+    await expect(folder.locator(".glim-field-error")).toHaveText("Use a full path that starts with /.");
   });
 });
 

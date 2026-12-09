@@ -1,6 +1,7 @@
-import { createSignal, mergeProps, onCleanup, onMount, splitProps, type JSX } from "solid-js";
-import { fieldWidthClass, PATH_ROOM_PX, type FieldWidth } from "@glimstone/core";
+import { createSignal, createUniqueId, mergeProps, onCleanup, onMount, splitProps, type JSX } from "solid-js";
+import { fieldErrorView, fieldWidthClass, PATH_ROOM_PX, type FieldWidth } from "@glimstone/core";
 import { Button } from "./Button.tsx";
+import { FieldErrorLine } from "./fieldErrorLine.tsx";
 import { useFieldName } from "./fieldName.ts";
 import { IconFolderOpen } from "./glyphs.tsx";
 
@@ -28,6 +29,8 @@ export interface PathFieldProps extends Omit<JSX.InputHTMLAttributes<HTMLInputEl
   compact?: boolean;
   /** Attributes for the button, such as a data hook. */
   buttonAttrs?: Record<string, string>;
+  /** Why the path cannot stand, as a line under the field until it is fixed. */
+  error?: string;
   /** Classes for the wrapper, which carries the width. */
   class?: string;
   ref?: HTMLInputElement | ((el: HTMLInputElement) => void);
@@ -36,9 +39,11 @@ export interface PathFieldProps extends Omit<JSX.InputHTMLAttributes<HTMLInputEl
 export function PathField(props: PathFieldProps) {
   const merged = mergeProps({ text: { pick: "Choose" }, compact: false }, props);
   const [own, rest] = splitProps(merged, [
-    "value", "onChange", "pick", "onPicked", "label", "width", "text", "glyph", "compact", "buttonAttrs", "class", "style", "disabled", "ref",
+    "value", "onChange", "pick", "onPicked", "label", "width", "text", "glyph", "compact", "buttonAttrs", "error", "class", "style", "disabled", "id", "aria-describedby", "ref",
   ]);
   const name = useFieldName(() => own.label);
+  const fallback = createUniqueId();
+  const err = () => fieldErrorView(own.error, own.id ?? fallback, own["aria-describedby"]);
   const [tight, setTight] = createSignal(false);
   let input!: HTMLInputElement;
   let box!: HTMLSpanElement;
@@ -59,32 +64,38 @@ export function PathField(props: PathFieldProps) {
   }
 
   return (
-    <span data-glim="PathField" ref={box} class={["glim-path", fieldWidthClass(own.width), own.class].filter(Boolean).join(" ")} style={own.style}>
-      <input
-        spellcheck={false}
-        autocomplete="off"
-        aria-label={name()}
-        {...rest}
-        ref={(el) => {
-          input = el;
-          if (typeof own.ref === "function") own.ref(el);
-        }}
-        type="text"
-        value={own.value}
-        disabled={own.disabled}
-        onInput={(e) => own.onChange(e.currentTarget.value)}
-        class="glim-input glim-input--mono"
-      />
-      <Button
-        {...own.buttonAttrs}
-        variant="icon"
-        label={own.text.pick}
-        labelKey={null}
-        glyph={own.glyph ?? <IconFolderOpen />}
-        compact={own.compact || tight()}
-        disabled={own.disabled}
-        onClick={ask}
-      />
-    </span>
+    <>
+      <span data-glim="PathField" ref={box} class={["glim-path", fieldWidthClass(own.width), own.class].filter(Boolean).join(" ")} style={own.style}>
+        <input
+          spellcheck={false}
+          autocomplete="off"
+          aria-label={name()}
+          {...rest}
+          id={own.id}
+          aria-invalid={err().invalid}
+          aria-describedby={err().describedBy}
+          ref={(el) => {
+            input = el;
+            if (typeof own.ref === "function") own.ref(el);
+          }}
+          type="text"
+          value={own.value}
+          disabled={own.disabled}
+          onInput={(e) => own.onChange(e.currentTarget.value)}
+          class="glim-input glim-input--mono"
+        />
+        <Button
+          {...own.buttonAttrs}
+          variant="icon"
+          label={own.text.pick}
+          labelKey={null}
+          glyph={own.glyph ?? <IconFolderOpen />}
+          compact={own.compact || tight()}
+          disabled={own.disabled}
+          onClick={ask}
+        />
+      </span>
+      <FieldErrorLine id={err().errorId} error={own.error} />
+    </>
   );
 }

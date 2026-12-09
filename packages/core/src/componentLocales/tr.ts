@@ -71,6 +71,8 @@ export const tr: ComponentWords = {
     passwordRemove: "Parolayı kaldır",
     sealed: "{app} tarafından kilitli",
     sealedHint: "{app}, her yedekteki parolaları kendi anahtarıyla kilitler, bu yüzden burada ayarlanacak bir parola yok.",
+    unlocked: "Kilitli değil",
+    unlockedHint: "{app} yedekleri kilitlemiyor, bu yüzden klasörü açabilen herkes içlerindeki parolaları okuyabilir. Yalnızca senin erişebileceğin bir klasör seç.",
   },
   backupCard: {
     title: "Ayarların yedeği",

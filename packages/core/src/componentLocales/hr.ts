@@ -82,6 +82,8 @@ export const hr: ComponentWords = {
     passwordRemove: "Ukloni lozinku",
     sealed: "Zaključao {app}",
     sealedHint: "{app} zaključava lozinke u svakoj sigurnosnoj kopiji vlastitim ključem, pa ovdje nema lozinke za postaviti.",
+    unlocked: "Nije zaključano",
+    unlockedHint: "{app} ne zaključava sigurnosne kopije, pa svatko tko može otvoriti mapu može pročitati lozinke u njima. Odaberi mapu do koje dolaziš samo ti.",
   },
   backupCard: {
     title: "Sigurnosna kopija postavki",

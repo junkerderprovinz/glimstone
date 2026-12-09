@@ -71,6 +71,8 @@ export const fi: ComponentWords = {
     passwordRemove: "Poista salasana",
     sealed: "Lukinnut {app}",
     sealedHint: "{app} lukitsee jokaisen varmuuskopion salasanat omalla avaimellaan, joten tässä ei ole salasanaa asetettavana.",
+    unlocked: "Ei lukittu",
+    unlockedHint: "{app} ei lukitse varmuuskopioita, joten kuka tahansa, joka voi avata kansion, voi lukea niiden salasanat. Valitse kansio, johon pääset vain sinä.",
   },
   backupCard: {
     title: "Asetusten varmuuskopio",

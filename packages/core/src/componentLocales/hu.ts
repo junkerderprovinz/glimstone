@@ -76,6 +76,8 @@ export const hu: ComponentWords = {
     passwordRemove: "Jelszó eltávolítása",
     sealed: "Zárolta: {app}",
     sealedHint: "{app} a saját kulcsával zárolja a jelszavakat minden biztonsági mentésben, így itt nincs beállítandó jelszó.",
+    unlocked: "Nincs zárolva",
+    unlockedHint: "A(z) {app} nem zárolja a biztonsági mentéseket, így bárki, aki meg tudja nyitni a mappát, elolvashatja a bennük lévő jelszavakat. Olyan mappát válassz, amelyhez csak te férsz hozzá.",
   },
   backupCard: {
     title: "Beállítások biztonsági mentése",

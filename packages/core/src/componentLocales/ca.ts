@@ -82,6 +82,8 @@ export const ca: ComponentWords = {
     passwordRemove: "Elimina la contrasenya",
     sealed: "Bloquejat per {app}",
     sealedHint: "{app} bloqueja les contrasenyes de cada còpia de seguretat amb una clau pròpia, així que aquí no cal posar cap contrasenya.",
+    unlocked: "Sense bloquejar",
+    unlockedHint: "{app} no bloqueja les còpies de seguretat, així que qualsevol que pugui obrir la carpeta hi pot llegir les contrasenyes. Tria una carpeta a la qual només arribis tu.",
   },
   backupCard: {
     title: "Còpia de seguretat de la configuració",

@@ -1042,6 +1042,14 @@ import { componentText } from "@glimstone/core";
         <code>at</code> has no time row, for an app that backs up on its own clock every few days.
       </p>
       <Demo name="AutoBackupCardSealed" />
+      <H2>Copies without a lock</H2>
+      <p>
+        An app that leaves the copies unlocked sets <code>sealed={"{false}"}</code> and hands in no{" "}
+        <code>onPassword</code>. The row then reads Not locked in a warning pill, and its bubble says why the folder
+        matters. <code>folderError</code> is the app's reason a folder cannot stand, and it stays under the folder field
+        until the app takes it back.
+      </p>
+      <Demo name="AutoBackupCardUnlocked" />
       <H2>Rules</H2>
       <ul>
         <li>While the switch is off, the schedule, the folder and the password are gone and only the latest backup stays.</li>
@@ -2091,6 +2099,7 @@ export function PathFieldPage() {
         <li>The path is set in monospace, and the field takes the focus back once the picker has answered.</li>
         <li>The button is an ordinary icon button that follows the label mode. <code>glyph</code> swaps the open folder for a file.</li>
         <li>With less than 20rem of room, or with <code>compact</code>, the button shows its glyph alone and leaves the room to the path.</li>
+        <li><code>error</code> draws the same line a text field does, under the field and its button.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="PathField" />

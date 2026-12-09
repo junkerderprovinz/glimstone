@@ -71,6 +71,8 @@ export const et: ComponentWords = {
     passwordRemove: "Eemalda parool",
     sealed: "Lukustanud {app}",
     sealedHint: "{app} lukustab iga varukoopia paroolid oma võtmega, seega siin pole parooli vaja määrata.",
+    unlocked: "Lukustamata",
+    unlockedHint: "{app} ei lukusta varukoopiaid, nii et igaüks, kes kausta avada saab, loeb neist paroole. Vali kaust, kuhu pääsed ainult sina.",
   },
   backupCard: {
     title: "Seadete varundus",
