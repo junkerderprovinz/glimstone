@@ -11,6 +11,8 @@
 // it put it in, so an input this helper moved into a new span would take the
 // whole page down the first time the field is hidden while its row stays.
 
+import { svgNode } from "./svgNode.ts";
+
 /** Everything the field needs from its host, all optional. */
 export interface NumberFieldOptions {
   /**
@@ -90,7 +92,7 @@ export function attachNumberSteppers(
     b.type = "button"; // inside a form, a bare <button> submits it
     b.className = "glim-num-step" + (options.buttonClass ? ` ${options.buttonClass}` : "");
     b.tabIndex = -1;
-    b.innerHTML = glyph;
+    b.append(svgNode(glyph, doc));
     b.addEventListener("mousedown", (e) => e.preventDefault()); // keep focus in the field
     b.addEventListener("click", () => {
       if (input.disabled || input.readOnly) return;

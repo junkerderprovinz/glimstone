@@ -7,10 +7,12 @@
 // Needs `@zag-js/select` and `@zag-js/vanilla`, bundled or loaded as modules.
 
 import * as select from '@zag-js/select';
-import { normalizeProps, spreadProps, VanillaMachine } from '@zag-js/vanilla';
-import { markSvg, MARKS } from './marks.ts';
+import { normalizeProps, VanillaMachine } from '@zag-js/vanilla';
+import { MARKS } from './marks.ts';
 import { selectRootClass, type SelectWidth } from './selectModel.ts';
 import { enableWheelStep, stepIndex } from './selectScroll.ts';
+import { spreadProps } from './spreadProps.ts';
+import { markNode } from './svgNode.ts';
 
 export interface SelectOption {
   value: string;
@@ -31,9 +33,6 @@ export interface MountedSelect {
   destroy: () => void;
 }
 
-const EXPAND = markSvg(MARKS.expand);
-const CHECK = markSvg(MARKS.check);
-
 export function mountSelect(
   root: HTMLElement,
   opts: {
@@ -53,20 +52,27 @@ export function mountSelect(
   const all = groups.flatMap((g) => g.options);
   const width = opts.width ?? 'fill';
 
+  const make = <K extends keyof HTMLElementTagNameMap>(tag: K, className?: string) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    return el;
+  };
   root.className = selectRootClass(width);
-  root.innerHTML =
-    '<label class="glim-field-label"></label>' +
-    `<div><button type="button" class="glim-select-trigger"><span class="glim-select-value"></span><span class="glim-select-indicator">${EXPAND}</span></button></div>` +
-    '<select hidden></select>';
-  const label = root.querySelector('label')!;
-  const control = root.querySelector('div')!;
-  const trigger = root.querySelector('button')!;
-  const indicator = trigger.querySelector<HTMLElement>('.glim-select-indicator')!;
-  const hidden = root.querySelector('select')!;
+  const label = make('label', 'glim-field-label');
+  const control = make('div');
+  const trigger = make('button', 'glim-select-trigger');
+  trigger.type = 'button';
+  const valueBox = make('span', 'glim-select-value');
+  const indicator = make('span', 'glim-select-indicator');
+  indicator.append(markNode(MARKS.expand));
+  trigger.append(valueBox, indicator);
+  control.append(trigger);
+  const hidden = make('select');
+  hidden.hidden = true;
+  root.replaceChildren(label, control, hidden);
   label.textContent = opts.label;
 
   // One span per label in one grid cell for the steady widths, one for the rest.
-  const valueBox = trigger.querySelector('.glim-select-value')!;
   const stacked = width === 'steady' || width === 'squeeze';
   const texts = stacked ? [...new Set([opts.placeholder ?? '', ...all.map((o) => o.label)])] : [''];
   const spans = texts.map((t) => {
@@ -95,10 +101,12 @@ export function mountSelect(
       box.appendChild(heading);
     }
     for (const o of g.options) {
-      const item = document.createElement('div');
-      item.className = 'glim-select-item';
-      item.innerHTML = `<span class="glim-select-label"></span><span class="glim-select-check">${CHECK}</span>`;
-      item.firstElementChild!.textContent = o.label;
+      const item = make('div', 'glim-select-item');
+      const text = make('span', 'glim-select-label');
+      text.textContent = o.label;
+      const check = make('span', 'glim-select-check');
+      check.append(markNode(MARKS.check));
+      item.append(text, check);
       box.appendChild(item);
       items.push(item);
     }

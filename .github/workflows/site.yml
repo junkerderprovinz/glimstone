@@ -32,6 +32,7 @@ jobs:
       - run: npm run build:packages
       - run: bash scripts/check-hermes.sh
       - run: node scripts/size-budget.mjs
+      - run: node scripts/check-bundle-html.mjs
       - run: node scripts/gen-flutter.mjs --check
       - run: node scripts/build-tokens.mjs --check
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
