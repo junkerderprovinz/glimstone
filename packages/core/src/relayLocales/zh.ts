@@ -45,6 +45,7 @@ export const zh: RelayCardText = {
   yourNetwork: "你的网络",
   otherNetwork: "其他网络",
   relay: "中继",
+  selfHosted: "自托管",
   picRelay: "不同网络中的两台实例通过中继通信。密钥只在这两台实例上。",
   picInstance: "一个 {app} 自己充当中继，把消息转发给另一个网络中的实例。密钥只在这两台实例上。",
   picOff: "没有中继，你的实例只能在同一网络中互相连通。",

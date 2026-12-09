@@ -299,6 +299,7 @@ enum GlimMotion {
     tabTravel: 0,
     wiggleDur: Duration(milliseconds: 400),
     rowWiggleDur: Duration.zero,
+    sceneDur: Duration(milliseconds: 12000),
     sloshDur: Duration(milliseconds: 60000),
     sloshBubblePace: Duration(milliseconds: 6000),
     sloshSplashDur: Duration(milliseconds: 60000),
@@ -336,6 +337,7 @@ enum GlimMotion {
     tabTravel: 10,
     wiggleDur: Duration(milliseconds: 140),
     rowWiggleDur: Duration(milliseconds: 440),
+    sceneDur: Duration(milliseconds: 9000),
     sloshDur: Duration(milliseconds: 5000),
     sloshBubblePace: Duration(milliseconds: 500),
     sloshSplashDur: Duration(milliseconds: 1100),
@@ -373,6 +375,7 @@ enum GlimMotion {
     tabTravel: 18,
     wiggleDur: Duration(milliseconds: 120),
     rowWiggleDur: Duration(milliseconds: 320),
+    sceneDur: Duration(milliseconds: 6000),
     sloshDur: Duration(milliseconds: 3600),
     sloshBubblePace: Duration(milliseconds: 350),
     sloshSplashDur: Duration(milliseconds: 900),
@@ -410,6 +413,7 @@ enum GlimMotion {
     tabTravel: 34,
     wiggleDur: Duration(milliseconds: 100),
     rowWiggleDur: Duration(milliseconds: 260),
+    sceneDur: Duration(milliseconds: 4000),
     sloshDur: Duration(milliseconds: 2600),
     sloshBubblePace: Duration(milliseconds: 250),
     sloshSplashDur: Duration(milliseconds: 750),
@@ -448,6 +452,7 @@ enum GlimMotion {
     required this.tabTravel,
     required this.wiggleDur,
     required this.rowWiggleDur,
+    required this.sceneDur,
     required this.sloshDur,
     required this.sloshBubblePace,
     required this.sloshSplashDur,
@@ -485,6 +490,7 @@ enum GlimMotion {
   final double tabTravel;
   final Duration wiggleDur;
   final Duration rowWiggleDur;
+  final Duration sceneDur;
   final Duration sloshDur;
   final Duration sloshBubblePace;
   final Duration sloshSplashDur;

@@ -6746,7 +6746,7 @@ test.describe("RelayCard", () => {
     await open(page, "/components/relay-card");
     await expect(fact(page, "route")).toHaveText("The project runs ParleyPort at relay.example.org, free of charge.");
     await expect(fact(page, "limits")).toHaveText("It carries up to 5 MB/s and 2 GB a day for each group of paired instances.");
-    expect(await kinds(page)).toEqual(["route", "limits", "usage", "need", "e2e"]);
+    expect(await kinds(page)).toEqual(["route", "limits", "usage", "need", "e2e", "sees", "hidden"]);
   });
 
   test("[relay-usage] today's use shows for any relay that reports a daily limit", async ({ page }) => {
@@ -6811,19 +6811,24 @@ test.describe("RelayCard", () => {
     await expect(said(page)).toHaveText("Serving");
     await expect(serve).toHaveAttribute("aria-checked", "true");
     await expect(demo(page).locator(".glim-relay-said")).toHaveText("Connected right now: 2");
-    expect(await kinds(page)).toEqual(["route", "need", "cert", "e2e"]);
+    expect(await kinds(page)).toEqual(["route", "need", "cert", "e2e", "sees", "hidden"]);
   });
 
-  test("[relay-sees] a window lists what the relay sees, and without a relay there is none", async ({ page }) => {
+  test("[relay-sees] what the relay sees and what it does not end the facts, and without a relay they are gone", async ({ page }) => {
     await open(page, "/components/relay-card");
-    await demo(page).getByRole("button", { name: "What the relay sees" }).click();
-    const sees = page.getByRole("dialog", { name: "What the relay sees" });
-    await expect(sees.locator('[data-relay-fact="sees"]')).toContainText("The relay sees: Which instance a message is for");
-    await expect(sees.locator('[data-relay-fact="hidden"]')).toContainText("The relay does not see: What your instances send each other");
-    await page.keyboard.press("Escape");
-    await expect(sees).toBeHidden();
-    await pick(page, "No relay");
+    await expect(fact(page, "sees")).toContainText("The relay sees: Which instance a message is for");
+    await expect(fact(page, "hidden")).toContainText("The relay does not see: What your instances send each other");
     await expect(demo(page).getByRole("button", { name: "What the relay sees" })).toHaveCount(0);
+    await expect(demo(page).locator('[data-relay="sees"]')).toHaveCount(0);
+    await pick(page, "No relay");
+    await expect(fact(page, "sees")).toHaveCount(0);
+    await expect(fact(page, "hidden")).toHaveCount(0);
+  });
+
+  test("[relay-glyphs] every fact but today's use starts with its glyph", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    for (const kind of ["route", "limits", "need", "e2e", "sees", "hidden"]) await expect(fact(page, kind).locator(".glim-relay-fact-glyph svg"), kind).toHaveCount(1);
+    await expect(fact(page, "usage").locator(".glim-relay-fact-glyph svg")).toHaveCount(0);
   });
 
   test("[relay-picture] the picture draws the route and is described", async ({ page }) => {
@@ -6832,11 +6837,33 @@ test.describe("RelayCard", () => {
     await expect(picture).toHaveAttribute("role", "img");
     await expect(picture).toHaveAttribute("aria-label", /^Two instances in different networks talk through the relay/);
     await expect(picture.locator('[data-relay-node="relay"]')).toHaveCount(1);
+    await expect(picture.locator(".glim-relay-name")).toHaveText("ParleyPort");
+    await pick(page, "Own relay");
+    await expect(picture.locator(".glim-relay-pill-text")).toHaveText("Self-hosted");
     await pick(page, "Bravo instance");
     await expect(picture).toHaveAttribute("aria-label", /^One Bravo is the relay itself/);
     await expect(picture.locator('[data-relay-node="relay"]')).toHaveCount(0);
     await pick(page, "No relay");
     await expect(picture.locator('[data-relay-node="cross"]')).toHaveCount(1);
+  });
+
+  test("[relay-mark] the picture draws the app's own mark for both instances", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    for (const side of ["here", "there"]) {
+      const node = demo(page).locator(`.glim-relay-picture [data-relay-node="${side}"]`);
+      await expect(node.locator("image")).toHaveAttribute("href", /^data:image\/svg\+xml,/);
+      await expect(node.locator("circle")).toHaveCount(0);
+    }
+  });
+
+  test("[relay-still] without motion every letter rests in the picture, and with it they travel", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    await relook(page, { motion: "off" });
+    const picture = demo(page).locator(".glim-relay-picture");
+    await expect(picture.locator(".glim-relay-parked").first()).toBeVisible();
+    await relook(page, { motion: "wild" });
+    await expect(picture.locator(".glim-relay-parked").first()).toBeHidden();
+    expect(await picture.locator(".glim-relay-letter").first().evaluate((g) => getComputedStyle(g).animationName)).toBe("glim-relay-letter-in");
   });
 
   test("[relay-run-own] the own route shows how to start a relay, with the command to copy", async ({ page }) => {

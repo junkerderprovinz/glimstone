@@ -45,6 +45,7 @@ export const et: RelayCardText = {
   yourNetwork: "Sinu võrk",
   otherNetwork: "Teine võrk",
   relay: "Edastaja",
+  selfHosted: "Isemajutatud",
   picRelay: "Kaks eksemplari eri võrkudes räägivad edastaja kaudu. Võtmed on ainult kahel eksemplaril.",
   picInstance: "Üks {app} on ise edastaja ja annab sõnumid edasi teise võrgu eksemplarile. Võtmed on ainult kahel eksemplaril.",
   picOff: "Ilma edastajata jõuavad su eksemplarid üksteiseni ainult samas võrgus.",

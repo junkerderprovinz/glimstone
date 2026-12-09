@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   RELAY_FORMS,
   relayCheck,
+  relayFactGlyph,
   relayFacts,
   relayFormOf,
   relayHost,
@@ -26,7 +27,7 @@ test('the four routes stand in the picker order', () => {
 
 test('the project relay names its limits as a fact of their own', () => {
   const facts = relayFacts(input(), en, 'en');
-  assert.deepEqual(facts.map((f) => f.kind), ['route', 'limits', 'need', 'e2e']);
+  assert.deepEqual(facts.map((f) => f.kind), ['route', 'limits', 'need', 'e2e', 'sees', 'hidden']);
   assert.equal(facts[0]!.text, 'The project runs ParleyPort at relay.example.org, free of charge.');
   assert.equal(facts[1]!.text, 'It carries up to 5 MB/s and 2 GB a day for each group of paired instances.');
 });
@@ -40,10 +41,10 @@ test('the need of the project relay says to pair the instance', () => {
 
 test("today's use shows for any relay that reports a daily limit", () => {
   const usage = { used: 800_000_000, daily: 2_000_000_000 };
-  assert.deepEqual(kinds(input({ usage })), ['route', 'limits', 'usage', 'need', 'e2e']);
+  assert.deepEqual(kinds(input({ usage })), ['route', 'limits', 'usage', 'need', 'e2e', 'sees', 'hidden']);
   assert.equal(relayFacts(input({ usage }), en, 'en')[2]!.text, 'Today 0.8 GB of 2 GB');
   const own = { used: 299_990_000, daily: 300_000_000 };
-  assert.deepEqual(kinds(input({ form: 'own', usage: own })), ['route', 'usage', 'need', 'e2e']);
+  assert.deepEqual(kinds(input({ form: 'own', usage: own })), ['route', 'usage', 'need', 'e2e', 'sees', 'hidden']);
   assert.ok(kinds(input({ form: 'instance', usage: own })).includes('usage'));
   for (const form of ['own', 'instance'] as const) {
     assert.ok(!kinds(input({ form })).includes('usage'), form);
@@ -62,12 +63,30 @@ test("an own relay never carries the project relay's limits", () => {
 
 test('the instance route names the app and its certificate', () => {
   const facts = relayFacts(input({ form: 'instance' }), en, 'en');
-  assert.deepEqual(facts.map((f) => f.kind), ['route', 'need', 'cert', 'e2e']);
+  assert.deepEqual(facts.map((f) => f.kind), ['route', 'need', 'cert', 'e2e', 'sees', 'hidden']);
   assert.equal(facts.find((f) => f.kind === 'cert')!.tip, en.instanceCertTip);
 });
 
-test('without a relay there is nothing to encrypt on the way', () => {
+test('without a relay there is nothing to encrypt on the way and nothing a relay could see', () => {
   assert.deepEqual(kinds(input({ form: 'off' })), ['route', 'need']);
+});
+
+test('what the relay sees and what it does not stand in the facts with their leads', () => {
+  const facts = relayFacts(input({ form: 'own' }), en, 'en');
+  const sees = facts.find((f) => f.kind === 'sees')!;
+  const hidden = facts.find((f) => f.kind === 'hidden')!;
+  assert.equal(sees.lead, 'The relay sees:');
+  assert.equal(sees.text, en.sees);
+  assert.equal(hidden.lead, 'The relay does not see:');
+  assert.equal(hidden.text, en.notSees);
+});
+
+test("every fact but the day's use starts with a glyph of its own", () => {
+  const kinds = ['route', 'limits', 'need', 'cert', 'e2e', 'sees', 'hidden'] as const;
+  const drawn = kinds.map((k) => relayFactGlyph(k));
+  for (const [i, svg] of drawn.entries()) assert.match(svg, /^<svg [^>]*aria-hidden="true"/, kinds[i]);
+  assert.equal(new Set(drawn).size, kinds.length);
+  assert.equal(relayFactGlyph('usage'), '');
 });
 
 test("the use is named in the limit's unit unless it would round to nothing", () => {
@@ -128,4 +147,34 @@ test('the route picture is described and draws the relay only where there is one
   assert.doesNotMatch(relayRouteSvg('off', en), /data-relay-node="relay"/);
   assert.match(relayRouteSvg('off', en), /data-relay-node="cross"/);
   assert.match(relayRouteSvg('instance', { ...en, otherNetwork: 'A <b> & "c"' }), /A &lt;b&gt; &amp; &quot;c&quot;/);
+});
+
+test("the picture shows the app's mark for both instances, or the accent node without one", () => {
+  const mark = 'data:image/svg+xml,%3Csvg%3E"x"';
+  const withMark = relayRouteSvg('project', en, 'ArrowLoop', mark);
+  assert.equal(withMark.match(/<image href="data:image\/svg\+xml,%3Csvg%3E&quot;x&quot;"/g)?.length, 2);
+  assert.doesNotMatch(withMark, /class="glim-relay-node"/);
+  const plain = relayRouteSvg('project', en, 'ArrowLoop');
+  assert.doesNotMatch(plain, /<image /);
+  assert.match(plain, /<g data-relay-node="here"><circle class="glim-relay-node"/);
+  assert.match(plain, /<g data-relay-node="there"><circle class="glim-relay-node"/);
+});
+
+test('a relay route shows ParleyPort in the middle, the own route marked as self-hosted', () => {
+  for (const form of ['project', 'own'] as const) {
+    const svg = relayRouteSvg(form, en);
+    assert.match(svg, /<g class="glim-relay-hop" data-relay-node="relay"><svg /, form);
+    assert.match(svg, />ParleyPort<\/text>/, form);
+  }
+  assert.match(relayRouteSvg('own', en), />Self-hosted<\/text>/);
+  assert.doesNotMatch(relayRouteSvg('project', en), />Self-hosted</);
+  assert.doesNotMatch(relayRouteSvg('instance', en), /ParleyPort/);
+  assert.match(relayRouteSvg('instance', en), /glim-relay-home/);
+});
+
+test('the letters travel only while the picture moves and rest where it stands still', () => {
+  const svg = relayRouteSvg('project', en);
+  assert.equal(svg.match(/class="glim-relay-letter /g)?.length, 4);
+  assert.equal(svg.match(/class="glim-relay-parked"/g)?.length, 2);
+  assert.match(relayRouteSvg('off', en), /class="glim-relay-refused"/);
 });

@@ -45,6 +45,7 @@ export const it: RelayCardText = {
   yourNetwork: "La tua rete",
   otherNetwork: "Altra rete",
   relay: "Relay",
+  selfHosted: "Self-hosted",
   picRelay: "Due istanze in reti diverse parlano tramite il relay. Solo le due istanze hanno le chiavi.",
   picInstance: "Un {app} è esso stesso il relay e inoltra i messaggi all'istanza dell'altra rete. Solo le due istanze hanno le chiavi.",
   picOff: "Senza relay le tue istanze si raggiungono solo nella stessa rete.",

@@ -912,8 +912,11 @@ Which relay carries a group of paired instances between networks is one card, "R
 - **An address without TLS gets a warning**, since the relay key then crosses the network in plain text.
 - **The own route can carry the command that starts a relay.** An app that hands in `ownRelay` shows it under the address in a field with a Copy button, so nobody types a long `docker run` line from a README.
 - **What to check shows once the instance is paired** and its relay cannot be reached. It names the project's host on that route, and Check again asks the app to look again.
-- **The picture beside the facts is small and plain**: two networks, an instance in each, and the way across through the relay, through an instance that is the relay, or not at all. It takes the card's hue, and a screen reader hears it described.
-- **What the relay sees** opens a window listing what the relay sees and what it never does. Without a relay the button is gone.
+- **Every fact starts with its glyph**: the route's arrows, a gauge for the limits, a checklist for what it needs, a shield for the instance's certificate, a lock for the encryption, and an open and a crossed eye for what the relay sees. Today's use has none, since it hangs under the line above it.
+- **The facts end on what the relay sees and what it does not**, each with its bold lead, right where somebody weighs the route. A window for two lines would hide them behind a button and repeat the encryption line beside it. Without a relay both lines are gone.
+- **The picture beside the facts is the family's route picture**, the one BombVault, KnightLoader and ArrowLoop share: two networks, the app in each, and a sealed letter on its way through ParleyPort, through an instance that is the relay, or stopped at a cross without one. The own route tags ParleyPort as self-hosted. ParleyPort keeps its name and its mark in every language, since every app on the kit talks through the same relay.
+- **Each app shows its own logo in the picture.** It hands its mark in as `mark`, a URL or data URI, and both instances wear it. Without one they are dots in the card's hue.
+- **The letters travel only where the motion engine lets them.** Each pass sends one there and one back, the relay answers each with a ring and a small hop, and the dashes of the way stream along. With motion off or under reduced motion every letter rests at its place, so the still picture says the same. The pace comes from `--motion-scene-dur` and the hop from `--motion-scene-hop`, set per motion level. A screen reader hears the picture described.
 
 ## Dates and times
 

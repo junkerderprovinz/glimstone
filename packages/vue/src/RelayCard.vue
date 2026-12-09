@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, shallowRef } from "vue";
+import { computed } from "vue";
 import {
   fill,
   relayAddressExample,
   relayCheck,
+  relayFactGlyph,
   relayFacts,
   relayPlaintext,
   relayRouteSvg,
@@ -18,12 +19,11 @@ import Button from "./Button.vue";
 import Card from "./Card.vue";
 import CopyField from "./CopyField.vue";
 import FieldRow from "./FieldRow.vue";
-import { IconEye, IconResetArrow } from "./glyphs";
+import { IconResetArrow } from "./glyphs";
 import InfoBubble from "./InfoBubble.vue";
 import Selector from "./Selector.vue";
 import TextField from "./TextField.vue";
 import Toggle from "./Toggle.vue";
-import Window from "./Window.vue";
 
 // The settings card "Relay" ("The relay card" in the design language): which
 // relay carries a group of paired instances between networks. The app keeps
@@ -61,6 +61,8 @@ const props = withDefaults(
     onRefresh?: () => void;
     /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
     ownRelay?: string;
+    /** The app's own logo as a URL or data URI, drawn for both instances in the picture. Without one they are accent dots. */
+    mark?: string;
     /** The card's rainbow position. */
     hueIndex?: number;
   }>(),
@@ -68,7 +70,6 @@ const props = withDefaults(
 );
 const emit = defineEmits<{ "update:address": [address: string] }>();
 
-const seesOpen = shallowRef(false);
 const badge = computed(() => relayState(props, props.text));
 const check = computed(() => relayCheck(props, props.text));
 const facts = computed(() => relayFacts(props, props.text, props.lang));
@@ -89,7 +90,8 @@ const items = computed(() => RELAY_FORMS.map((f) => ({ id: f, label: f === "inst
           <div class="glim-relay-column">
             <ul class="glim-relay-facts">
               <li v-for="f in facts" :key="f.kind" class="glim-relay-fact" :data-relay-fact="f.kind">
-                <template v-if="f.lead"><strong class="glim-relay-lead">{{ f.lead }}</strong>{{ " " }}</template>{{ f.text }}<InfoBubble v-if="f.tip" :tip="f.tip" />
+                <span class="glim-relay-fact-glyph" v-html="relayFactGlyph(f.kind)" />
+                <span class="glim-relay-fact-text"><template v-if="f.lead"><strong class="glim-relay-lead">{{ f.lead }}</strong>{{ " " }}</template>{{ f.text }}<InfoBubble v-if="f.tip" :tip="f.tip" /></span>
               </li>
             </ul>
             <div v-if="form === 'instance' && canServe" class="glim-relay-control" data-relay="serve">
@@ -119,18 +121,9 @@ const items = computed(() => RELAY_FORMS.map((f) => ({ id: f, label: f === "inst
               </div>
             </section>
           </div>
-          <div class="glim-relay-pic" v-html="relayRouteSvg(form, text, app)" />
-        </div>
-        <div v-if="form !== 'off'" class="glim-relay-foot">
-          <Button :label="text.seesTitle" label-key="relay.seesTitle" :glyph="IconEye" data-relay="sees" @click="seesOpen = true" />
+          <div class="glim-relay-pic" v-html="relayRouteSvg(form, text, app, mark)" />
         </div>
       </div>
     </Card>
-    <Window v-if="seesOpen" :title="text.seesTitle" :text="{ cancel: text.close, close: text.close }" @close="seesOpen = false">
-      <ul class="glim-relay-facts">
-        <li class="glim-relay-fact" data-relay-fact="sees"><strong class="glim-relay-lead">{{ text.seesLabel }}</strong> {{ text.sees }}</li>
-        <li class="glim-relay-fact" data-relay-fact="hidden"><strong class="glim-relay-lead">{{ text.notSeesLabel }}</strong> {{ text.notSees }}</li>
-      </ul>
-    </Window>
   </div>
 </template>

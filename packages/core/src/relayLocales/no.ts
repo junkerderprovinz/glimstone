@@ -45,6 +45,7 @@ export const no: RelayCardText = {
   yourNetwork: "Nettverket ditt",
   otherNetwork: "Annet nettverk",
   relay: "Relay",
+  selfHosted: "Selvhostet",
   picRelay: "To instanser på ulike nettverk snakker sammen via relayet. Bare de to instansene har nøklene.",
   picInstance: "Én {app} er selv relayet og sender meldingene videre til instansen på det andre nettverket. Bare de to instansene har nøklene.",
   picOff: "Uten relay når instansene dine hverandre bare på samme nettverk.",

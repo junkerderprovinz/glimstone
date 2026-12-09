@@ -45,6 +45,7 @@ export const ko: RelayCardText = {
   yourNetwork: "내 네트워크",
   otherNetwork: "다른 네트워크",
   relay: "릴레이",
+  selfHosted: "자체 호스팅",
   picRelay: "서로 다른 네트워크의 두 인스턴스가 릴레이를 거쳐 통신합니다. 키는 두 인스턴스에만 있습니다.",
   picInstance: "{app} 한 대가 직접 릴레이가 되어 다른 네트워크의 인스턴스로 메시지를 전달합니다. 키는 두 인스턴스에만 있습니다.",
   picOff: "릴레이가 없으면 인스턴스끼리 같은 네트워크에서만 연결됩니다.",
