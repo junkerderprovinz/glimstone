@@ -32,6 +32,7 @@ GlimStone 5.1.1 adds a region setting with every country's flag, a notice that c
 ## 🐛 Fixed
 
 - **A disabled quiet button looks disabled in a sub-card, a connection row and a toast too.** The rule that steps it up off a filled ground outweighed the disabled wash.
+- **ParleyPort's white flag in the relay picture keeps a fine edge on a light card,** where it melted into the ground. In Italian the tag under it reads Auto-ospitato.
 
 ## 5.1.0 - 2026-12-09
 

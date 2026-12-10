@@ -4750,6 +4750,10 @@
     font-weight: 600;
     fill: var(--stone-text);
   }
+  /* ParleyPort's flag is near white and would melt into a light card. */
+  [data-relay-node='relay'] > svg {
+    filter: drop-shadow(0 0 0.6px light-dark(rgb(0 0 0 / 0.5), transparent));
+  }
   .glim-relay-pill {
     rx: var(--radius-pill);
     fill: var(--stone-surface3);
