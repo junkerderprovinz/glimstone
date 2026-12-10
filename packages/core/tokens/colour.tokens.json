@@ -459,6 +459,17 @@
         }
       }
     },
+    "status-ok-bg-soft": {
+      "$value": "color-mix(in srgb, {colour.status-ok-solid} 5%, transparent)",
+      "$description": "The quiet end of each state's wash, for a notice inside a card, which tells somebody something rather than marking a state.",
+      "$extensions": {
+        "org.glimstone": {
+          "dark": "color-mix(in srgb, {colour.status-ok-solid} 6%, transparent)",
+          "tailwind": "color-statusOkBgSoft",
+          "tailwindNote": "The quiet end, for a notice inside a card."
+        }
+      }
+    },
     "status-ok-solid": {
       "$value": "oklch(0.5 0.12 152)",
       "$type": "color",
@@ -503,6 +514,15 @@
         "org.glimstone": {
           "dark": "color-mix(in srgb, {colour.status-fail-solid} 14%, transparent)",
           "tailwind": "color-statusFailBg"
+        }
+      }
+    },
+    "status-fail-bg-soft": {
+      "$value": "color-mix(in srgb, {colour.status-fail-solid} 5%, transparent)",
+      "$extensions": {
+        "org.glimstone": {
+          "dark": "color-mix(in srgb, {colour.status-fail-solid} 6%, transparent)",
+          "tailwind": "color-statusFailBgSoft"
         }
       }
     },

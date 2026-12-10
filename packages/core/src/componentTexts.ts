@@ -38,6 +38,7 @@ import type { ToneChoiceText } from "./toneChoice.ts";
 import type { ColorPickerPanelText } from "./colorPicker.ts";
 import type { ColorChoiceText } from "./colorChoice.ts";
 import type { HueChoiceText } from "./hueChoice.ts";
+import type { NoticeText } from "./notice.ts";
 import { componentsCardText, versionCardText, type ComponentsCardText, type VersionCardText } from "./versionCards.ts";
 import { en } from "./componentLocales/en.ts";
 import { de } from "./componentLocales/de.ts";
@@ -115,6 +116,7 @@ export interface ComponentText {
   colorPicker: ColorPickerPanelText;
   hueChoice: HueChoiceText;
   accentChoice: AccentChoiceText;
+  notice: NoticeText;
   /** The words of the layout setting, for an app's Look page. */
   layout: ComponentWords["layout"];
   toneChoice: ToneChoiceText;
@@ -158,6 +160,7 @@ export function componentText(lang: string): ComponentText {
     colorPicker: w.colorPicker,
     hueChoice: { ...w.hueChoice, picker: w.colorPicker },
     accentChoice: { ...w.hueChoice, ...w.accentChoice, picker: w.colorPicker },
+    notice: w.notice,
     layout: w.layout,
     toneChoice: { ...w.hueChoice, ...w.toneChoice, picker: w.colorPicker },
     colorChoice: { ...w.colorChoice, picker: w.colorPicker },

@@ -157,6 +157,7 @@ export const ja: ComponentWords = {
   accentChoice: { system: "システムの色" },
   toneChoice: { follow: "アクセントと同じ" },
   colorChoice: { pick: "色を選びます", reset: "色をリセット" },
+  notice: { dismiss: "お知らせを非表示", restore: "非表示にしたお知らせを再表示" },
   layout: {
     label: "レイアウト",
     cards: "カードあり",

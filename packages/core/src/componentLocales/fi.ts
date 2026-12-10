@@ -157,6 +157,7 @@ export const fi: ComponentWords = {
   accentChoice: { system: "Järjestelmän väri" },
   toneChoice: { follow: "Kuten korostusväri" },
   colorChoice: { pick: "Valitse väri", reset: "Palauta väri" },
+  notice: { dismiss: "Piilota ilmoitus", restore: "Näytä piilotetut ilmoitukset uudelleen" },
   layout: {
     label: "Asettelu",
     cards: "Kortein",

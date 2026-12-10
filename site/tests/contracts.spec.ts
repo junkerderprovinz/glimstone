@@ -2630,6 +2630,141 @@ test.describe("EmptyState", () => {
   });
 });
 
+test.describe("Notice", () => {
+  const notices = (page: Page) => stage(page, "NoticeTones").locator(".glim-notice:not([data-leaving])");
+  const notice = (page: Page, tone: string) => stage(page, "NoticeTones").locator(`.glim-notice--${tone}:not([data-leaving])`);
+  const WASH: Record<string, string> = { warn: "--status-warn-bg-soft", neutral: "--status-neutral-bg", ok: "--status-ok-bg-soft", fail: "--status-fail-bg-soft" };
+
+  test("[notice-tone] each tone lies on its quiet wash, and the words keep 4.5:1 on it", async ({ page }) => {
+    await open(page, "/components/notice");
+    for (const theme of ["dark", "light"]) {
+      await relook(page, { theme });
+      for (const [tone, token] of Object.entries(WASH)) {
+        const [fill, wash] = await notice(page, tone).evaluate((n, token) => {
+          const probe = document.createElement("span");
+          probe.style.backgroundColor = `var(${token})`;
+          n.append(probe);
+          const value = getComputedStyle(probe).backgroundColor;
+          probe.remove();
+          return [getComputedStyle(n).backgroundColor, value];
+        }, token);
+        expect(fill, `${theme} ${tone}`).toBe(wash);
+        expect(await contrast(notice(page, tone).locator(".glim-notice-text")), `${theme} ${tone}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  test("[notice-cross] the cross ends the first line, at the start right to left, and the words wrap beside it", async ({ page }) => {
+    await open(page, "/components/notice");
+    await page.setViewportSize({ width: 390, height: 860 });
+    for (const dir of ["ltr", "rtl"]) {
+      await page.evaluate((d) => (document.documentElement.dir = d), dir);
+      const warn = notice(page, "warn");
+      const cross = warn.getByRole("button", { name: "Dismiss notice", exact: true });
+      await expect(cross).toBeVisible();
+      const at = await warn.evaluate((n) => {
+        const box = n.getBoundingClientRect();
+        const text = n.querySelector(".glim-notice-text")!.getBoundingClientRect();
+        const x = n.querySelector(".glim-notice-dismiss")!.getBoundingClientRect();
+        const line = parseFloat(getComputedStyle(n.querySelector(".glim-notice-text")!).lineHeight);
+        return {
+          firstLine: Math.abs(x.top + x.height / 2 - (text.top + line / 2)) <= 1,
+          wraps: text.height > line,
+          beside: getComputedStyle(n).direction === "rtl" ? x.right <= text.left : x.left >= text.right,
+          end: getComputedStyle(n).direction === "rtl" ? x.left - box.left < 20 : box.right - x.right < 20,
+        };
+      });
+      expect(at, dir).toEqual({ firstLine: true, wraps: true, beside: true, end: true });
+    }
+  });
+
+  test("[notice-no-cross] without onDismiss there is no cross and the words take the width", async ({ page }, info) => {
+    test.skip(info.project.metadata.fw !== "react", "The glossary draws its notices in React");
+    await open(page, "/guide/glossary");
+    const plain = page.locator('.glim-notice[data-glim="UnavailableNotice"]').first();
+    await expect(plain).toBeVisible();
+    await expect(plain.locator(".glim-notice-dismiss")).toHaveCount(0);
+    const [reason, box] = await plain.evaluate((n) => {
+      const style = getComputedStyle(n);
+      return [n.querySelector(".glim-notice-reason")!.getBoundingClientRect().width, n.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd)];
+    });
+    expect(reason).toBeCloseTo(box, 0);
+  });
+
+  test("[notice-keys] the button comes before the cross, and Enter or Space on the cross dismisses", async ({ page }) => {
+    await open(page, "/components/notice");
+    for (const [tone, key] of [["warn", "Enter"], ["fail", "Space"]] as const) {
+      const n = notice(page, tone);
+      await n.getByRole("button").first().focus();
+      expect(await focusedText(page)).not.toBe("");
+      await page.keyboard.press("Tab");
+      expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("Dismiss notice");
+      await page.keyboard.press(key);
+      await expect(n).toHaveCount(0);
+    }
+  });
+
+  test("[notice-leave] a dismissed notice folds and what stood under it moves up", async ({ page }) => {
+    await open(page, "/components/notice", { motion: "storm" });
+    const warn = notice(page, "warn");
+    const next = notice(page, "neutral");
+    const before = await next.evaluate((n) => n.getBoundingClientRect().top);
+    const top = await warn.evaluate((n) => n.getBoundingClientRect().top);
+    await warn.getByRole("button", { name: "Dismiss notice" }).click();
+    const copy = stage(page, "NoticeTones").locator(".glim-notice[data-leaving]");
+    await expect(copy).toHaveCount(1);
+    const midway = await copy.evaluate(async (c) => {
+      const [fold] = c.getAnimations();
+      fold!.pause();
+      fold!.currentTime = Number(fold!.effect!.getComputedTiming().duration) / 2;
+      const height = c.getBoundingClientRect().height;
+      const opacity = Number(getComputedStyle(c).opacity);
+      fold!.play();
+      return { name: (fold as CSSAnimation).animationName, height, opacity };
+    });
+    expect(midway.name).toBe("glim-leave-fold");
+    expect(midway.height).toBeGreaterThan(4);
+    expect(midway.opacity).toBeLessThan(1);
+    await expect(copy).toHaveCount(0);
+    expect(await next.evaluate((n) => n.getBoundingClientRect().top)).toBeCloseTo(top, 0);
+    expect(before).toBeGreaterThan(top);
+  });
+
+  test("[notice-leave-in-place] a notice that goes with its page leaves nothing behind", async ({ page }) => {
+    await open(page, "/components/notice", { motion: "storm" });
+    await expect(notices(page)).toHaveCount(4);
+    const turnedUp = page.evaluate(
+      () =>
+        new Promise<number>((done) => {
+          let seen = 0;
+          const watch = new MutationObserver((records) => {
+            for (const r of records) for (const n of r.addedNodes) if (n instanceof Element && n.matches(".glim-notice, :has(.glim-notice)")) seen++;
+          });
+          watch.observe(document.body, { childList: true, subtree: true });
+          setTimeout(() => {
+            watch.disconnect();
+            done(seen);
+          }, 800);
+        }),
+    );
+    await page.evaluate((fw) => (location.hash = `#/components/empty-state?fw=${fw}`), test.info().project.metadata.fw);
+    await page.locator("main h1", { hasText: "EmptyState" }).waitFor();
+    expect(await turnedUp).toBe(0);
+  });
+
+  test("[notice-kept] a dismissed notice stays away after a reload until it is brought back", async ({ page }) => {
+    await open(page, "/components/notice");
+    const kept = stage(page, "NoticeKept");
+    await kept.getByRole("button", { name: "Dismiss notice" }).click();
+    await expect(kept.locator(".glim-notice")).toHaveCount(0);
+    await page.reload();
+    await page.locator("main h1").first().waitFor();
+    await expect(kept.locator(".glim-notice")).toHaveCount(0);
+    await kept.getByRole("button", { name: "Show hidden notices again" }).click();
+    await expect(kept.locator(".glim-notice")).toHaveCount(1);
+  });
+});
+
 test.describe("SubCard", () => {
   const FLAT = { layout: "flat" };
   const retention = (page: Page) => stage(page, "SubCardBasic").getByRole("region", { name: "Retention", exact: true });

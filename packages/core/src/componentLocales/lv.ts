@@ -168,6 +168,7 @@ export const lv: ComponentWords = {
   accentChoice: { system: "Sistēmas krāsa" },
   toneChoice: { follow: "Kā akcents" },
   colorChoice: { pick: "Izvēlieties krāsu", reset: "Atiestatīt krāsu" },
+  notice: { dismiss: "Paslēpt paziņojumu", restore: "Atkal rādīt paslēptos paziņojumus" },
   layout: {
     label: "Izkārtojums",
     cards: "Ar kartītēm",

@@ -173,6 +173,7 @@ export const es: ComponentWords = {
   accentChoice: { system: "Color del sistema" },
   toneChoice: { follow: "Como el acento" },
   colorChoice: { pick: "Elige un color", reset: "Restablecer el color" },
+  notice: { dismiss: "Ocultar el aviso", restore: "Volver a mostrar los avisos ocultos" },
   layout: {
     label: "Diseño",
     cards: "Con tarjetas",

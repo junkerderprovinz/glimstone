@@ -162,6 +162,7 @@ export const vi: ComponentWords = {
   accentChoice: { system: "Màu hệ thống" },
   toneChoice: { follow: "Giống màu nhấn" },
   colorChoice: { pick: "Chọn một màu", reset: "Đặt lại màu" },
+  notice: { dismiss: "Ẩn thông báo", restore: "Hiện lại các thông báo đã ẩn" },
   layout: {
     label: "Bố cục",
     cards: "Có thẻ",

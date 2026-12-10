@@ -174,6 +174,7 @@ export const ru: ComponentWords = {
   accentChoice: { system: "Цвет системы" },
   toneChoice: { follow: "Как акцент" },
   colorChoice: { pick: "Выберите цвет", reset: "Сбросить цвет" },
+  notice: { dismiss: "Скрыть уведомление", restore: "Снова показать скрытые уведомления" },
   layout: {
     label: "Макет",
     cards: "С карточками",

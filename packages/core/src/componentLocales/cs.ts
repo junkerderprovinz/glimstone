@@ -164,6 +164,7 @@ export const cs: ComponentWords = {
   accentChoice: { system: "Barva systému" },
   toneChoice: { follow: "Jako zvýraznění" },
   colorChoice: { pick: "Vyber barvu", reset: "Obnovit barvu" },
+  notice: { dismiss: "Skrýt upozornění", restore: "Znovu zobrazit skrytá upozornění" },
   layout: {
     label: "Rozvržení",
     cards: "S kartami",

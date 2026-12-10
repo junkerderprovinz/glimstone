@@ -28,6 +28,7 @@ const COMPONENTS = {
   SidebarRow: "react/SidebarRow.tsx",
   SettingsNav: "react/SettingsNav.tsx",
   EmptyState: "react/EmptyState.tsx",
+  Notice: "react/Notice.tsx",
   SubCard: "react/SubCard.tsx",
   Window: "react/Window.tsx",
   ContextMenu: "react/ContextMenu.tsx",

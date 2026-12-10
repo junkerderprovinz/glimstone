@@ -157,6 +157,7 @@ export const tr: ComponentWords = {
   accentChoice: { system: "Sistem rengi" },
   toneChoice: { follow: "Vurgu rengi gibi" },
   colorChoice: { pick: "Bir renk seçin", reset: "Rengi sıfırla" },
+  notice: { dismiss: "Bildirimi gizle", restore: "Gizlenen bildirimleri yeniden göster" },
   layout: {
     label: "Düzen",
     cards: "Kartlarla",

@@ -157,6 +157,7 @@ export const fa: ComponentWords = {
   accentChoice: { system: "رنگ سیستم" },
   toneChoice: { follow: "مانند رنگ تأکیدی" },
   colorChoice: { pick: "یک رنگ انتخاب کنید", reset: "بازنشانی رنگ" },
+  notice: { dismiss: "پنهان کردن پیام", restore: "نمایش دوبارهٔ پیام‌های پنهان" },
   layout: {
     label: "چیدمان",
     cards: "با کارت‌ها",

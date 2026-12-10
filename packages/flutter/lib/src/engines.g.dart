@@ -87,11 +87,15 @@ extension GlimTokens on GlimTheme {
   bool get isLight => ramp == GlimRamp.light;
 
   Color get statusOkBg => statusOkSolid.withValues(alpha: isLight ? 0.11 : 0.13);
+  /// The quiet end of each state's wash, for a notice inside a card, which
+  /// tells somebody something rather than marking a state.
+  Color get statusOkBgSoft => statusOkSolid.withValues(alpha: isLight ? 0.05 : 0.06);
   /// The fill of a state button: a soft wash of the hue under the hue's own
   /// text, a little deeper under the pointer.
   Color get statusOkWash => statusOkSolid.withValues(alpha: 0.17);
   Color get statusOkWashHover => statusOkSolid.withValues(alpha: 0.26);
   Color get statusFailBg => statusFailSolid.withValues(alpha: isLight ? 0.08 : 0.14);
+  Color get statusFailBgSoft => statusFailSolid.withValues(alpha: isLight ? 0.05 : 0.06);
   Color get statusFailWash => statusFailSolid.withValues(alpha: 0.17);
   Color get statusFailWashHover => statusFailSolid.withValues(alpha: 0.26);
   Color get statusWarnBg => statusWarnSolid.withValues(alpha: isLight ? 0.08 : 0.12);

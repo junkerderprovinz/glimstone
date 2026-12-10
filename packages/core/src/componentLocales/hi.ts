@@ -157,6 +157,7 @@ export const hi: ComponentWords = {
   accentChoice: { system: "सिस्टम रंग" },
   toneChoice: { follow: "एक्सेंट जैसा" },
   colorChoice: { pick: "रंग चुनें", reset: "रंग रीसेट करें" },
+  notice: { dismiss: "सूचना छिपाएँ", restore: "छिपी सूचनाएँ फिर से दिखाएँ" },
   layout: {
     label: "लेआउट",
     cards: "कार्ड के साथ",

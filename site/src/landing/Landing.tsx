@@ -341,7 +341,7 @@ export function Landing() {
         <p className="la-statement la-reveal">
           Behaviour comes from <a href="#/guide/behaviour">Zag.js</a>. The tokens are written in DTCG and arrive as a
           Tailwind v4 theme. Density, dark and light are settings too. Between all of it stand{" "}
-          <a href="#/guide/rules">52 written design rules</a>.
+          <a href="#/guide/rules">57 written design rules</a>.
         </p>
       </section>
 

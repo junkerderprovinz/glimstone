@@ -163,6 +163,7 @@ export const he: ComponentWords = {
   accentChoice: { system: "צבע המערכת" },
   toneChoice: { follow: "כמו צבע ההדגשה" },
   colorChoice: { pick: "בחרו צבע", reset: "איפוס הצבע" },
+  notice: { dismiss: "הסתרת ההודעה", restore: "הצגה מחדש של ההודעות המוסתרות" },
   layout: {
     label: "פריסה",
     cards: "עם כרטיסים",

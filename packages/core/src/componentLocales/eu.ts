@@ -162,6 +162,7 @@ export const eu: ComponentWords = {
   accentChoice: { system: "Sistemaren kolorea" },
   toneChoice: { follow: "Azentuaren berdina" },
   colorChoice: { pick: "Aukeratu kolore bat", reset: "Berrezarri kolorea" },
+  notice: { dismiss: "Ezkutatu oharra", restore: "Erakutsi berriro ezkutatutako oharrak" },
   layout: {
     label: "Diseinua",
     cards: "Txartelekin",

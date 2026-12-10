@@ -211,6 +211,12 @@ export interface ComponentWords {
   hueChoice: HueChoiceText;
   /** The word for the device's own colour. The accent row takes the rest from hueChoice. */
   accentChoice: { system: string };
+  notice: {
+    /** The name of the cross that dismisses a notice. */
+    dismiss: string;
+    /** The button an app offers in its settings to bring every dismissed notice back. */
+    restore: string;
+  };
   /** The look setting that draws what lies on a card as surfaces of its own or not. */
   layout: { label: string; cards: string; flat: string; hint: string };
   /** The word for the first swatch of the ground tone row, which follows the accent. The row takes the rest from hueChoice. */

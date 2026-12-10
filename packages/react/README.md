@@ -66,6 +66,7 @@ needs none of them.
 | `SidebarRow` | One row of the rail: glyph, words by the label mode, the current page and a count |
 | `EmptyState` | What a list, table or panel shows when it holds nothing |
 | `SubCard` | A filled inset group inside a card, which replaces a fold-out |
+| `Notice` + `useDismissed` | A sentence in a card on the quiet wash of a state hue, with a cross that keeps it away on the device until `restoreNotices()` brings it back |
 | `UnavailableNotice` | What stands where a control would be, when the environment forbids the thing entirely |
 | `WindowBar` | A desktop app's own title bar on Windows and Linux |
 | `Window` | The general window: the title notch, a body for anything and a foot that adds Cancel or Close by itself; windows stack |

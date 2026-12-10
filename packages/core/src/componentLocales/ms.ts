@@ -167,6 +167,7 @@ export const ms: ComponentWords = {
   accentChoice: { system: "Warna sistem" },
   toneChoice: { follow: "Seperti aksen" },
   colorChoice: { pick: "Pilih warna", reset: "Set semula warna" },
+  notice: { dismiss: "Sembunyikan notis", restore: "Tunjukkan semula notis yang disembunyikan" },
   layout: {
     label: "Susun atur",
     cards: "Dengan kad",
