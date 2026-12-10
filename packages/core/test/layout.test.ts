@@ -99,7 +99,7 @@ test('without cards a sub-card keeps no surface of its own', () => {
 
 test('with cards what rests on surface2 in a sub-card steps up, and its fields and pills take the deeper steps', () => {
   const sub = `${CARDS} .glim-subcard`;
-  assert.equal(declared(`:is(${sub}, .glim-connection) .glim-btn--subtle`, 'background-color'), 'var(--stone-surface3)');
+  assert.equal(declared(`:is(${sub}, .glim-connection) .glim-btn--subtle:not(:disabled, [aria-disabled="true"])`, 'background-color'), 'var(--stone-surface3)');
   assert.equal(declared(`${sub} .glim-sel--chip .glim-sel-seg:not(.glim-active)`, 'background-color'), 'var(--stone-surface3)');
   assert.equal(declared(`:is(.glim-well, ${sub}) .glim-page`, 'background-color'), 'var(--stone-surface3)');
   assert.equal(declared(sub, '--pill-ground'), 'var(--stone-surface3)');

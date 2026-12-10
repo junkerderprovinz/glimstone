@@ -4,6 +4,16 @@ import { readFileSync } from 'node:fs';
 import { accentHovers, accentInks, accentRaised, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, raisedCss } from '../src/contrast.ts';
 import { ACCENTS, hueVars, RAINBOW } from '../src/appearance.ts';
 import { srgbOf, type Oklab } from '../src/oklab.ts';
+import { CAPTCHA_MARKS } from '../src/captchaMarks.ts';
+import { DOWNLOAD_MARKS } from '../src/downloadMarks.ts';
+import { IDENTITY_MARKS } from '../src/identityMarks.ts';
+import { MCP_MARKS } from '../src/mcpMarks.ts';
+import { OFFICE_MARKS } from '../src/officeMarks.ts';
+import { REGISTRY_MARKS } from '../src/registryMarks.ts';
+import { SERVICE_MARKS } from '../src/serviceMarks.ts';
+import { STORAGE_MARKS } from '../src/storageMarks.ts';
+import { TRANSFER_MARKS } from '../src/transferMarks.ts';
+import { VPN_MARKS } from '../src/vpnMarks.ts';
 
 // What tokens.css promises, read from tokens.css itself, so a changed value is
 // measured rather than trusted.
@@ -274,6 +284,19 @@ const GROUND_PAIRS: [string, string][] = [
   ]),
 ];
 
+// A state's pill and its button lay a translucent wash under the state's words,
+// so they read only as well as the ground beneath: the page, a card, a well or
+// what floats over the page, and without cards a well a step lower on the light
+// ramp. The button's wash deepens under the pointer.
+const WASH_GROUNDS = ['--stone-ground', '--stone-surface', '--stone-surface2', '--surface-overlay'];
+const STATE_WASHES: [string, string][] = [
+  ...['info', 'ok', 'fail', 'warn', 'neutral'].map((s) => [`--status-${s}-text`, `--status-${s}-bg`] as [string, string]),
+  ...['ok', 'fail', 'warn'].flatMap((s) => [
+    [`--status-${s}-text`, `--status-${s}-wash`] as [string, string],
+    [`--status-${s}-text`, `--status-${s}-wash-hover`] as [string, string],
+  ]),
+];
+
 test('the stylesheet sets text on its own fill in more than a dozen ways', () => {
   assert.ok(RULE_PAIRS.length > 12, RULE_PAIRS.join(' '));
 });
@@ -341,6 +364,29 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
       assert.deepEqual([...new Set(misses)], []);
     });
   }
+
+  test(`a state's words read at 4.5:1 on its pill and its button, resting and lit, over the page, a card, a well and a window for every accent and tone on ${themeName}`, () => {
+    const flatWell = (/OLED/.test(themeName) ? flatOledCard : flatCard)['--stone-surface2']!;
+    const scopes = [
+      ...[...ACCENTS.map((a) => a.hex), ...SWEEP].map((accent) => [accent, withAccent(theme, accent)] as const),
+      ...Object.entries(STRENGTHS).flatMap(([strength, override]) =>
+        ACCENTS.flatMap(({ hex: accent }) =>
+          ACCENTS.map(({ name: tone, hex }) => [`${accent} on ${tone} at ${strength}`, { ...withAccent(theme, accent), ...override, '--tone': hex }] as const),
+        ),
+      ),
+    ];
+    const misses = scopes.flatMap(([what, scope]) => {
+      const grounds = [...WASH_GROUNDS.map((g) => [g, resolve(`var(${g})`, scope)] as const), ['a well without cards', resolve(flatWell, scope)] as const];
+      return STATE_WASHES.flatMap(([ink, fill]) =>
+        grounds.flatMap(([g, ground]) => {
+          const wash = parse(over(resolve(`var(${fill})`, scope), ground));
+          const r = contrastRatio(over(resolve(`var(${ink})`, scope), wash), hex(wash));
+          return r < MIN_TEXT_CONTRAST ? [`${what}: ${ink} on ${fill} over ${g} ${r.toFixed(3)}:1`] : [];
+        }),
+      );
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
 
   if (themeName.endsWith('more contrast')) {
     for (const { name: accentName, hex: accent } of ACCENTS) {
@@ -551,9 +597,9 @@ const HOVERABLE: [string, string, string | undefined, string][] = [
   ['a neutral button', '.glim-btn-neutral:not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface3)', '--stone-surface'],
   ['a quiet button', ':is(.glim-btn-neutral, .glim-btn-subtle):not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface2)', '--stone-surface'],
   ['a quiet button in a connection row or a sub-card with cards', ':is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface3)', '--stone-surface2'],
-  ['an ok button', '.glim-btn--ok:not(:disabled):hover', 'var(--status-ok-wash)', '--stone-surface'],
-  ['a danger button', '.glim-btn--danger:not(:disabled):hover', 'var(--status-fail-wash)', '--stone-surface'],
-  ['a warn button', '.glim-btn--warn:not(:disabled):hover', 'var(--status-warn-wash)', '--stone-surface'],
+  ...[['an ok button', 'ok', 'ok'], ['a danger button', 'danger', 'fail'], ['a warn button', 'warn', 'warn']].flatMap(([what, tone, state]) =>
+    WASH_GROUNDS.map((g) => [`${what} over ${g}`, `.glim-btn--${tone}:not(:disabled):hover`, `var(--status-${state}-wash)`, g] as [string, string, string | undefined, string]),
+  ),
   ['a segment in the groove', '.glim-sel--well .glim-sel-seg:not(.glim-active):not(:disabled):hover', undefined, '--stone-surface3'],
   ['a segment of a bare strip', '.glim-sel--chip .glim-sel-seg:not(.glim-active):not(:disabled):hover', 'var(--stone-surface2)', '--stone-surface'],
   ['a segment of a sliding strip', '.glim-sel--chip:has(> .glim-sel-thumb) .glim-sel-seg:not(.glim-active):not(:disabled):hover', undefined, '--stone-surface3'],
@@ -605,22 +651,147 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
 // step and joins them only where a row lights up.
 const OVERLAY = ':is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel)';
 const FLOATING = ':is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel)';
+const ENABLED = ':not(:disabled, [aria-disabled="true"])';
+
+// Where a quiet button steps up off a filled ground, the rule outweighs
+// .glim-btn:disabled, so it has to leave a disabled button to the shared wash.
+test('a quiet button that steps up off its ground leaves a disabled one on the disabled wash', () => {
+  const lifts = [...bare.matchAll(/([^{};]+)\{([^{}]*)\}/g)]
+    .filter(([, , body]) => /background(?:-color)?\s*:/.test(body!))
+    .flatMap(([, list]) => members(list!))
+    .filter((m) => / \.glim-btn--subtle(?::not\([^()]*\))?$/.test(m));
+  assert.ok(lifts.length >= 2, lifts.join(' '));
+  assert.deepEqual(lifts.filter((m) => !m.endsWith(ENABLED)), []);
+});
+
+// What rests on a quiet fill of its own over the page, the selector that fills
+// it and the one that lights it.
+const BARE_STRIP = '.glim-sel--chip:not(:has(> .glim-sel-thumb))';
+const QUIET_OVER_PAGE: [string, string, string][] = [
+  ['a quiet button', `${OVERLAY} .glim-btn--subtle${ENABLED}`, `${OVERLAY} .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)`],
+  ["a bare strip's segment", `${OVERLAY} ${BARE_STRIP} .glim-sel-seg:not(.glim-active)`, `${OVERLAY} ${BARE_STRIP} .glim-sel-seg:not(.glim-active):not(:disabled):hover`],
+];
 
 for (const [themeName, theme] of Object.entries(THEMES)) {
-  test(`a quiet button stands a visible step off a toast or a popover and lights one more on ${themeName}`, () => {
-    const rest = fillOf(`${OVERLAY} .glim-btn--subtle`);
-    const lit = fillOf(`${OVERLAY} .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)`);
+  test(`a quiet button and a bare strip's segment stand a visible step off a toast or a popover and light one more on ${themeName}`, () => {
+    const fills = QUIET_OVER_PAGE.map(([what, rest, lit]) => [what, fillOf(rest), fillOf(lit)] as const);
     const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
       const scope = withAccent(theme, accent);
       const ground = resolve('var(--surface-overlay)', scope);
       const at = (fill: string) => over(resolve(fill, scope), ground);
+      return fills.flatMap(([what, rest, lit]) => {
+        const steps: [string, string, string][] = [
+          [`${what} at rest`, hex(ground), at(rest)],
+          [`${what} under the pointer`, at(rest), at(lit)],
+        ];
+        return steps.flatMap(([step, a, b]) => {
+          const r = contrastRatio(a, b);
+          return r < MIN_HOVER_STEP ? [`${accent} ${step}: ${r.toFixed(3)}:1`] : [];
+        });
+      });
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}
+
+// A well over the page takes a fill of its own, and what rests or lights up in
+// it keeps the steps it has in a well on a card.
+const IN_A_WELL = HOVERABLE.filter(([what]) => what.includes('in a well'));
+
+for (const [themeName, theme] of Object.entries(THEMES)) {
+  test(`a well stands a visible step off a toast or a popover, and what it holds keeps a visible step on ${themeName}`, () => {
+    const well = fillOf(`${OVERLAY} .glim-well`);
+    const lit = IN_A_WELL.map(([what, selector, rest]) => [what, fillOf(selector), rest] as const);
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(theme, accent);
+      const overlay = resolve('var(--surface-overlay)', scope);
+      const ground = parse(over(resolve(well, scope), overlay));
+      const at = (fill: string | undefined) => (fill === undefined ? hex(ground) : over(resolve(fill, scope), ground));
       const steps: [string, string, string][] = [
-        ['at rest', hex(ground), at(rest)],
-        ['under the pointer', at(rest), at(lit)],
+        ['the well', hex(overlay), hex(ground)],
+        ...lit.flatMap(([what, hovered, rest]): [string, string, string][] => [
+          ...(rest === undefined ? [] : [[`${what} at rest`, hex(ground), at(rest)] as [string, string, string]]),
+          [`${what} under the pointer`, at(rest), at(hovered)],
+        ]),
       ];
       return steps.flatMap(([what, a, b]) => {
         const r = contrastRatio(a, b);
         return r < MIN_HOVER_STEP ? [`${accent} ${what}: ${r.toFixed(3)}:1`] : [];
+      });
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}
+
+// What rests on surface2 on a card and takes a fill of its own over the page:
+// the selector that fills it, the ink it carries with the contrast that ink
+// needs, and the selector that lights it where it answers the pointer.
+const OVER_PAGE = ':where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel)';
+const FILLS_OVER_PAGE: [string, string, string, number, string?][] = [
+  ['a README tile', `${OVER_PAGE} .glim-readme-btn`, 'var(--stone-text)', MIN_TEXT_CONTRAST],
+  ['a page button', `${OVER_PAGE} .glim-page`, 'var(--stone-text)', MIN_TEXT_CONTRAST, `${OVER_PAGE} .glim-page:hover`],
+  ['a neutral badge', `${OVER_PAGE} .glim-badge--neutral`, 'var(--stone-text-sub)', MIN_TEXT_CONTRAST],
+  ['the giving well', `${OVER_PAGE} .glim-give-well`, 'var(--status-warn-text)', MIN_TEXT_CONTRAST],
+  ['a coin', `${OVER_PAGE} .glim-give-coin`, 'var(--stone-text-sub)', MIN_TEXT_CONTRAST, '.glim-give-coin:not(.glim-active, .glim-brand-tile):hover'],
+  ['a phrase word', `${OVER_PAGE} .glim-phrase-words li`, 'var(--stone-text-muted)', MIN_TEXT_CONTRAST],
+  ["a quiet meter's track", `${OVER_PAGE} .glim-meter-track--quiet`, 'var(--stone-text-muted)', MIN_GRAPHIC_CONTRAST],
+  ["a hover card's picture", `${OVER_PAGE} .glim-hovercard-media`, 'var(--stone-text-sub)', MIN_GRAPHIC_CONTRAST],
+  ['the recovery codes', `${OVER_PAGE} .glim-signin-tile-codes`, 'var(--stone-text)', MIN_TEXT_CONTRAST],
+  ["a finished step's disc", `${OVER_PAGE} .glim-steps-indicator[data-complete]`, 'var(--accent-ink)', MIN_GRAPHIC_CONTRAST],
+  ['a skeleton block', `${OVER_PAGE} .glim-skeleton-block`, 'var(--stone-text)', MIN_TEXT_CONTRAST],
+  ['a signature pad', `${OVER_PAGE} .glim-signature-pad`, 'var(--stone-text)', MIN_GRAPHIC_CONTRAST],
+];
+
+for (const [themeName, theme] of Object.entries(THEMES)) {
+  test(`what rests on surface2 on a card stands a visible step off a toast or a popover, keeps its ink and lights a visible step on ${themeName}`, () => {
+    const fills: [string, string, string, number, string | undefined][] = [
+      ...FILLS_OVER_PAGE.map(([what, rest, ink, need, lit]) => [what, fillOf(rest), ink, need, lit && fillOf(lit)] as [string, string, string, number, string | undefined]),
+      ['a pill', block(OVER_PAGE, '--pill-ground')['--pill-ground']!, 'var(--stone-text-sub)', MIN_TEXT_CONTRAST, undefined],
+    ];
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(theme, accent);
+      const overlay = resolve('var(--surface-overlay)', scope);
+      return fills.flatMap(([what, rest, ink, need, lit]) => {
+        const ground = over(resolve(rest, scope), overlay);
+        const out: string[] = [];
+        const off = contrastRatio(hex(overlay), ground);
+        if (off < MIN_HOVER_STEP) out.push(`${accent} ${what} off the overlay: ${off.toFixed(3)}:1`);
+        const read = contrastRatio(ground, over(resolve(ink, scope), parse(ground)));
+        if (read < need) out.push(`${accent} ${what}'s ink: ${read.toFixed(2)}:1`);
+        if (lit) {
+          const step = contrastRatio(ground, over(resolve(lit, scope), overlay));
+          if (step < MIN_HOVER_STEP) out.push(`${accent} ${what} under the pointer: ${step.toFixed(3)}:1`);
+        }
+        return out;
+      });
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}
+
+// The colours a brand mark's resting drawing paints with on the dark ramp,
+// leaving out what a mask or a clip path only uses to say which parts show.
+const darkPaints = (svg: string) =>
+  [
+    ...svg
+      .replace(/<(mask|clipPath)\b.*?<\/\1>/gs, '')
+      .replace(/light-dark\(([^,()]+), ([^,()]+)\)/g, '$2')
+      .matchAll(/(?:fill|stroke|stop-color)(?:="|:)(?:var\(--mark-(?:ink|cut), )?(#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|white|black)/g),
+  ].map(([, c]) => ({ white: '#ffffff', black: '#000000' })[c!] ?? (c!.length === 4 ? '#' + [...c!.slice(1)].map((x) => x + x).join('') : c!));
+
+const MARKS_AT_REST = [CAPTCHA_MARKS, DOWNLOAD_MARKS, IDENTITY_MARKS, MCP_MARKS, OFFICE_MARKS, REGISTRY_MARKS, SERVICE_MARKS, STORAGE_MARKS, TRANSFER_MARKS, VPN_MARKS].flatMap((set) =>
+  Object.entries(set).map(([id, mark]) => [id, darkPaints(mark.svg)] as const),
+);
+
+for (const themeName of ['dark', 'OLED']) {
+  test(`every brand mark keeps 3:1 on a resting README tile over the page on ${themeName}`, () => {
+    const tile = fillOf(`${OVER_PAGE} .glim-readme-btn`);
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(THEMES[themeName]!, accent);
+      const ground = over(resolve(tile, scope), resolve('var(--surface-overlay)', scope));
+      return MARKS_AT_REST.flatMap(([id, paints]) => {
+        const best = Math.max(...paints.map((c) => contrastRatio(c, ground)));
+        return paints.length && best < MIN_GRAPHIC_CONTRAST ? [`${accent} ${id}: ${best.toFixed(2)}:1`] : [];
       });
     });
     assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
@@ -632,7 +803,7 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
 const LIT_ROW = '.glim-list-row:is(:hover, :focus-within)';
 const MORE_IN_WINDOW: Record<string, [string, string]> = {
   'at rest in a window': ['.glim-modal-card .glim-list-row-more', '.glim-btn--subtle'],
-  'at rest over the page': [`${OVERLAY} .glim-list-row-more`, `${OVERLAY} .glim-btn--subtle`],
+  'at rest over the page': [`${OVERLAY} .glim-list-row-more`, `${OVERLAY} .glim-btn--subtle${ENABLED}`],
   'on the lit row': [`${FLOATING} ${LIT_ROW} .glim-list-row-more`, `${LIT_ROW} > .glim-list-row-end > .glim-btn-subtle:not(:disabled, :hover, :focus-visible)`],
   'under the pointer': [
     `${FLOATING} ${LIT_ROW} .glim-list-row-more:is(:hover, :focus-visible)`,

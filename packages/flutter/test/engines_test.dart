@@ -122,7 +122,7 @@ void main() {
   test('a state wash is its solid at a fixed share, deeper under the pointer', () {
     final g = GlimTheme.dark;
     expect(g.statusFailWash, g.statusFailSolid.withValues(alpha: 0.17));
-    expect(g.statusFailWashHover, g.statusFailSolid.withValues(alpha: 0.26));
+    expect(g.statusFailWashHover, g.statusFailSolid.withValues(alpha: 0.22));
     expect(g.statusOkWash, g.statusOkSolid.withValues(alpha: 0.17));
   });
 
