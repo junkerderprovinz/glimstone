@@ -22,11 +22,11 @@ The ground, the surfaces and the text are **stone**: OKLCH lightness steps that 
 | Text, muted | 0.67 | 0.52 |
 | **Accent (default)** | `#FCC419` | `#FCC419` |
 | **Accent as ink** | `#FCC419` | `#7C5F07` (derived) |
-| Settled | `oklch(0.8 0.13 152)` | `oklch(0.46 0.11 152)` |
-| Fault | `oklch(0.78 0.12 22)` | `oklch(0.48 0.17 25)` |
-| Warning | `oklch(0.78 0.14 55)` | `oklch(0.48 0.12 52)` |
+| Settled | `oklch(0.8 0.13 152)` | `oklch(0.435 0.11 152)` |
+| Fault | `oklch(0.78 0.12 22)` | `oklch(0.46 0.17 25)` |
+| Warning | `oklch(0.79 0.14 55)` | `oklch(0.46 0.12 52)` |
 
-**The state hues are soft.** A state button is a wash of its hue under the hue's own text, never a solid fill, so a red Delete stays quieter than the one accent fill on the page. Each hue's text stands a step further from the ground than its solid, which is what keeps it at 4.5:1 on its own wash.
+**The state hues are soft.** A state button is a wash of its hue under the hue's own text, never a solid fill, so a red Delete stays quieter than the one accent fill on the page. Each hue's text stands a step further from the ground than its solid, which is what keeps it at 4.5:1 on its own wash. That holds over the page, a card, a well and a floating surface, for every accent and tone, and under the pointer too: the wash deepens there to 24% of the hue on the light ramp and 22% on the dark ones, a visible step and no more.
 
 **Nothing draws a frame.** No card, field, list or menu carries a line round its edge. Surfaces stand apart by their step, the light engine's edge and the shadow of their elevation (rule 47). Only the contrast step (rule 49) and a Windows contrast theme (rule 46) ring them.
 

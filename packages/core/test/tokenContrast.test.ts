@@ -274,6 +274,19 @@ const GROUND_PAIRS: [string, string][] = [
   ]),
 ];
 
+// A state's pill and its button lay a translucent wash under the state's words,
+// so they read only as well as the ground beneath: the page, a card, a well or
+// what floats over the page, and without cards a well a step lower on the light
+// ramp. The button's wash deepens under the pointer.
+const WASH_GROUNDS = ['--stone-ground', '--stone-surface', '--stone-surface2', '--surface-overlay'];
+const STATE_WASHES: [string, string][] = [
+  ...['info', 'ok', 'fail', 'warn', 'neutral'].map((s) => [`--status-${s}-text`, `--status-${s}-bg`] as [string, string]),
+  ...['ok', 'fail', 'warn'].flatMap((s) => [
+    [`--status-${s}-text`, `--status-${s}-wash`] as [string, string],
+    [`--status-${s}-text`, `--status-${s}-wash-hover`] as [string, string],
+  ]),
+];
+
 test('the stylesheet sets text on its own fill in more than a dozen ways', () => {
   assert.ok(RULE_PAIRS.length > 12, RULE_PAIRS.join(' '));
 });
@@ -341,6 +354,29 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
       assert.deepEqual([...new Set(misses)], []);
     });
   }
+
+  test(`a state's words read at 4.5:1 on its pill and its button, resting and lit, over the page, a card, a well and a window for every accent and tone on ${themeName}`, () => {
+    const flatWell = (/OLED/.test(themeName) ? flatOledCard : flatCard)['--stone-surface2']!;
+    const scopes = [
+      ...[...ACCENTS.map((a) => a.hex), ...SWEEP].map((accent) => [accent, withAccent(theme, accent)] as const),
+      ...Object.entries(STRENGTHS).flatMap(([strength, override]) =>
+        ACCENTS.flatMap(({ hex: accent }) =>
+          ACCENTS.map(({ name: tone, hex }) => [`${accent} on ${tone} at ${strength}`, { ...withAccent(theme, accent), ...override, '--tone': hex }] as const),
+        ),
+      ),
+    ];
+    const misses = scopes.flatMap(([what, scope]) => {
+      const grounds = [...WASH_GROUNDS.map((g) => [g, resolve(`var(${g})`, scope)] as const), ['a well without cards', resolve(flatWell, scope)] as const];
+      return STATE_WASHES.flatMap(([ink, fill]) =>
+        grounds.flatMap(([g, ground]) => {
+          const wash = parse(over(resolve(`var(${fill})`, scope), ground));
+          const r = contrastRatio(over(resolve(`var(${ink})`, scope), wash), hex(wash));
+          return r < MIN_TEXT_CONTRAST ? [`${what}: ${ink} on ${fill} over ${g} ${r.toFixed(3)}:1`] : [];
+        }),
+      );
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
 
   if (themeName.endsWith('more contrast')) {
     for (const { name: accentName, hex: accent } of ACCENTS) {
@@ -551,9 +587,9 @@ const HOVERABLE: [string, string, string | undefined, string][] = [
   ['a neutral button', '.glim-btn-neutral:not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface3)', '--stone-surface'],
   ['a quiet button', ':is(.glim-btn-neutral, .glim-btn-subtle):not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface2)', '--stone-surface'],
   ['a quiet button in a connection row or a sub-card with cards', ':is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)', 'var(--stone-surface3)', '--stone-surface2'],
-  ['an ok button', '.glim-btn--ok:not(:disabled):hover', 'var(--status-ok-wash)', '--stone-surface'],
-  ['a danger button', '.glim-btn--danger:not(:disabled):hover', 'var(--status-fail-wash)', '--stone-surface'],
-  ['a warn button', '.glim-btn--warn:not(:disabled):hover', 'var(--status-warn-wash)', '--stone-surface'],
+  ...[['an ok button', 'ok', 'ok'], ['a danger button', 'danger', 'fail'], ['a warn button', 'warn', 'warn']].flatMap(([what, tone, state]) =>
+    WASH_GROUNDS.map((g) => [`${what} over ${g}`, `.glim-btn--${tone}:not(:disabled):hover`, `var(--status-${state}-wash)`, g] as [string, string, string | undefined, string]),
+  ),
   ['a segment in the groove', '.glim-sel--well .glim-sel-seg:not(.glim-active):not(:disabled):hover', undefined, '--stone-surface3'],
   ['a segment of a bare strip', '.glim-sel--chip .glim-sel-seg:not(.glim-active):not(:disabled):hover', 'var(--stone-surface2)', '--stone-surface'],
   ['a segment of a sliding strip', '.glim-sel--chip:has(> .glim-sel-thumb) .glim-sel-seg:not(.glim-active):not(:disabled):hover', undefined, '--stone-surface3'],
