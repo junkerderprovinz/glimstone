@@ -6354,14 +6354,25 @@
     background-color: var(--stone-surface3);
   }
   /* On the dark ramps what floats over the page stands within a hair of
-     surface2, so a quiet button there steps up one surface as it does in a
-     sub-card. On the light ramp it is as white as a card and keeps surface2. */
-  :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-btn--subtle:not(:disabled, [aria-disabled="true"]) {
+     surface2, so a quiet button and a bare strip's segment there step up one
+     surface as they do in a sub-card. On the light ramp it is as white as a
+     card and they keep surface2. */
+  :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-btn--subtle:not(:disabled, [aria-disabled="true"]),
+  :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-sel--chip:not(:has(> .glim-sel-thumb)) .glim-sel-seg:not(.glim-active) {
     background-color: light-dark(var(--stone-surface2), var(--stone-surface3));
+  }
+  /* A well there sinks to the card's stone instead. On surface3 it would take
+     in the page buttons and pills that rest on surface3 inside it, and a row
+     lit in it would barely change. */
+  :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-well {
+    background-color: light-dark(var(--stone-surface2), var(--stone-surface));
   }
   :where(:root:not([data-layout="flat"])) .glim-subcard .glim-sel--chip .glim-sel-seg:not(.glim-active):not(:disabled):hover,
   :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-well) .glim-sel-tile:not(.glim-active):hover {
     background-color: var(--hover-raised);
+  }
+  :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-sel--chip:not(:has(> .glim-sel-thumb)) .glim-sel-seg:not(.glim-active):not(:disabled):hover {
+    background-color: light-dark(var(--hover), var(--hover-raised));
   }
 
   /* The general window (Window): the confirm surface's frame, grown to hold a
@@ -10222,6 +10233,34 @@
   }
   .glim-hovercard-fact > dt { color: var(--stone-text-muted); }
   .glim-hovercard-fact > dd { margin: 0; }
+  /* What else rests on surface2 on a card would vanish over the page on the
+     dark ramps too (rule 21). What is pressed or labels something steps up to
+     surface3 like the quiet button. What holds content or a brand's mark sinks
+     to the card's stone like the well: a mark's resting colours hold 3:1 on a
+     tile no lighter than surface2, and a phrase word's muted number 4.5:1. The
+     overlay adds no weight, so a chosen, lit or nested state still wins. */
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) {
+    --pill-ground: light-dark(var(--stone-surface2), var(--stone-surface3));
+  }
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-page,
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-badge--neutral,
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-steps-indicator[data-complete],
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-skeleton-block,
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-signature-pad {
+    background-color: light-dark(var(--stone-surface2), var(--stone-surface3));
+  }
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-page:hover {
+    background-color: light-dark(var(--hover), var(--hover-raised));
+  }
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-readme-btn,
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-give-well,
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-give-coin,
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-phrase-words li,
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-meter-track--quiet,
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-hovercard-media,
+  :where(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-signin-tile-codes {
+    background-color: light-dark(var(--stone-surface2), var(--stone-surface));
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .glim-hovercard[data-state="open"] { animation: glim-fade-in var(--motion-fade-dur, 0s) ease-out; }
