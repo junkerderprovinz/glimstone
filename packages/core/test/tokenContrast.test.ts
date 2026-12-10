@@ -641,10 +641,22 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
 // step and joins them only where a row lights up.
 const OVERLAY = ':is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel)';
 const FLOATING = ':is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel)';
+const ENABLED = ':not(:disabled, [aria-disabled="true"])';
+
+// Where a quiet button steps up off a filled ground, the rule outweighs
+// .glim-btn:disabled, so it has to leave a disabled button to the shared wash.
+test('a quiet button that steps up off its ground leaves a disabled one on the disabled wash', () => {
+  const lifts = [...bare.matchAll(/([^{};]+)\{([^{}]*)\}/g)]
+    .filter(([, , body]) => /background(?:-color)?\s*:/.test(body!))
+    .flatMap(([, list]) => members(list!))
+    .filter((m) => / \.glim-btn--subtle(?::not\([^()]*\))?$/.test(m));
+  assert.ok(lifts.length >= 2, lifts.join(' '));
+  assert.deepEqual(lifts.filter((m) => !m.endsWith(ENABLED)), []);
+});
 
 for (const [themeName, theme] of Object.entries(THEMES)) {
   test(`a quiet button stands a visible step off a toast or a popover and lights one more on ${themeName}`, () => {
-    const rest = fillOf(`${OVERLAY} .glim-btn--subtle`);
+    const rest = fillOf(`${OVERLAY} .glim-btn--subtle${ENABLED}`);
     const lit = fillOf(`${OVERLAY} .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)`);
     const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
       const scope = withAccent(theme, accent);
@@ -668,7 +680,7 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
 const LIT_ROW = '.glim-list-row:is(:hover, :focus-within)';
 const MORE_IN_WINDOW: Record<string, [string, string]> = {
   'at rest in a window': ['.glim-modal-card .glim-list-row-more', '.glim-btn--subtle'],
-  'at rest over the page': [`${OVERLAY} .glim-list-row-more`, `${OVERLAY} .glim-btn--subtle`],
+  'at rest over the page': [`${OVERLAY} .glim-list-row-more`, `${OVERLAY} .glim-btn--subtle${ENABLED}`],
   'on the lit row': [`${FLOATING} ${LIT_ROW} .glim-list-row-more`, `${LIT_ROW} > .glim-list-row-end > .glim-btn-subtle:not(:disabled, :hover, :focus-visible)`],
   'under the pointer': [
     `${FLOATING} ${LIT_ROW} .glim-list-row-more:is(:hover, :focus-visible)`,

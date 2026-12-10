@@ -6347,15 +6347,16 @@
   /* What carries surface2 at rest would vanish into the filled group, so quiet
      buttons and bare selector segments step up one surface and hover one more
      (rule 21), and so do resting tiles in it and in a well. A connection row is
-     a well, so a quiet button there does the same. */
-  :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn--subtle,
+     a well, so a quiet button there does the same. A disabled one keeps the
+     wash every disabled button shares. */
+  :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn--subtle:not(:disabled, [aria-disabled="true"]),
   :where(:root:not([data-layout="flat"])) .glim-subcard .glim-sel--chip .glim-sel-seg:not(.glim-active) {
     background-color: var(--stone-surface3);
   }
   /* On the dark ramps what floats over the page stands within a hair of
      surface2, so a quiet button there steps up one surface as it does in a
      sub-card. On the light ramp it is as white as a card and keeps surface2. */
-  :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-btn--subtle {
+  :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-btn--subtle:not(:disabled, [aria-disabled="true"]) {
     background-color: light-dark(var(--stone-surface2), var(--stone-surface3));
   }
   :where(:root:not([data-layout="flat"])) .glim-subcard .glim-sel--chip .glim-sel-seg:not(.glim-active):not(:disabled):hover,
