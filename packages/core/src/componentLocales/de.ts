@@ -157,6 +157,7 @@ export const de: ComponentWords = {
   accentChoice: { system: "Systemfarbe" },
   toneChoice: { follow: "Wie der Akzent" },
   colorChoice: { pick: "Farbe wählen", reset: "Farbe zurücksetzen" },
+  notice: { dismiss: "Hinweis ausblenden", restore: "Ausgeblendete Hinweise wieder zeigen" },
   layout: {
     label: "Layout",
     cards: "Mit Karten",

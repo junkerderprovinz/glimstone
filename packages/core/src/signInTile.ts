@@ -952,6 +952,11 @@ export function passkeysAllowedAt(at: { protocol: string; hostname: string }): b
   return at.protocol === "https:" && !/^[\d.]+$/.test(host) && !host.includes(":");
 }
 
+/** The key the passkeys card's notice is dismissed under, one for each address, so another address that refuses passkeys says so again. */
+export function passkeyNoticeKey(at: { host: string }): string {
+  return `passkeys-unavailable-${at.host}`;
+}
+
 /** The sign-in service the account came in through, by its name. */
 function serviceOfMe(s: SignInTileState): string {
   const id = s.me?.service;

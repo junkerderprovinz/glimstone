@@ -35,8 +35,11 @@ test('only a failure interrupts, every other toast is read out politely', () => 
 const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const space = Object.fromEntries([...css.matchAll(/--(space-\d+):\s*([\d.]+)rem;/g)].map((m) => [m[1]!, Number(m[2]) * 16]));
 
+/** A selector list split at its top-level commas, leaving those inside :where() alone. */
+const selectors = (list: string) => list.split(/,(?![^(]*\))/).map((s) => s.trim());
+
 function declared(selector: string, property: string): string {
-  const body = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, s]) => s!.trim() === selector)?.[2] ?? '';
+  const body = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, s]) => selectors(s!).includes(selector))?.[2] ?? '';
   return body.match(new RegExp(`(?<![\\w-])${property}\\s*:\\s*([^;]+);`))?.[1]!.trim() ?? '';
 }
 

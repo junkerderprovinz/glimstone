@@ -157,6 +157,7 @@ export const th: ComponentWords = {
   accentChoice: { system: "สีของระบบ" },
   toneChoice: { follow: "เหมือนสีเน้น" },
   colorChoice: { pick: "เลือกสี", reset: "รีเซ็ตสี" },
+  notice: { dismiss: "ซ่อนการแจ้งเตือน", restore: "แสดงการแจ้งเตือนที่ซ่อนไว้อีกครั้ง" },
   layout: {
     label: "เลย์เอาต์",
     cards: "มีการ์ด",

@@ -34,6 +34,7 @@ import {
   Meter,
   Chart,
   Sparkline,
+  Notice,
   NumberField,
   PasswordField,
   PathField,
@@ -1602,6 +1603,23 @@ function BubbleDemo() {
 
 function NoticeDemo() {
   const t = useT();
+  const lang = useContext(LangContext);
+  const [shown, setShown] = useState(true);
+  return (
+    <div style={{ ...column, maxWidth: 440 }}>
+      {shown ? (
+        <Notice tone="warn" onDismiss={() => setShown(false)} text={componentText(lang).notice}>
+          {t("No sign-in password is set, so anyone on your network can open this page.", "Es ist kein Anmeldepasswort gesetzt, also kann jeder in deinem Netz diese Seite öffnen.")}
+        </Notice>
+      ) : (
+        <Button label={componentText(lang).notice.restore} labelKey={null} tone="subtle" onClick={() => setShown(true)} />
+      )}
+    </div>
+  );
+}
+
+function UnavailableNoticeDemo() {
+  const t = useT();
   return (
     <div style={{ width: "100%", maxWidth: 440 }}>
       <UnavailableNotice
@@ -1821,6 +1839,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "info-bubble": InfoBubbleDemo,
   bubble: BubbleDemo,
   notice: NoticeDemo,
+  "unavailable-notice": UnavailableNoticeDemo,
   "live-dot": LiveDotDemo,
   "busy-ring": BusyRingDemo,
   "skeleton-row": SkeletonRowDemo,

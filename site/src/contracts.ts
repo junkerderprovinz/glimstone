@@ -296,6 +296,17 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "empty-quiet", when: "Always", then: "The glyph stands bare, with no tile behind it, and the glyph and the title take the muted text colour of the hint." },
     ],
   },
+  Notice: {
+    rows: [
+      { id: "notice-tone", when: "It has a tone", then: "It lies on the quiet wash of that state hue, and its words keep 4.5:1 on it in the text colour." },
+      { id: "notice-cross", when: "It has onDismiss", then: "A cross named \"Dismiss notice\" stands at the end of its first line, at the start under right to left, and the words wrap beside it." },
+      { id: "notice-no-cross", when: "It has no onDismiss", then: "It draws no cross, and its words take the whole width." },
+      { id: "notice-keys", keys: ["Tab", "Enter", "Space"], when: "Somebody tabs through it", then: "The button comes first and the cross after it, and Enter or Space on the cross dismisses it." },
+      { id: "notice-leave", when: "It is dismissed", then: "It folds: it fades while its height and the gap after it close, and what stood under it moves up." },
+      { id: "notice-leave-in-place", when: "It goes with its card or its page", then: "It goes at once, and nothing of it turns up on the next page." },
+      { id: "notice-kept", when: "useDismissed keeps it dismissed and the page reloads", then: "It stays away until restoreNotices() brings it back." },
+    ],
+  },
   Card: {
     rows: [
       { id: "card-title", when: "It has a title", then: "The heading's words are the title, with nothing after it." },
@@ -821,6 +832,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "signin-tile-empty", when: "Two-factor is off", then: "Its card reads like the passkeys card without a passkey: the glyph and a short title in the compact empty state of every empty card, Set up under it, and no status row." },
       { id: "signin-tile-passkey-row", when: "A passkey stands in the list", then: "Its row says when it was added, and a second quiet line when it was last used, where it works and whether it is synced." },
       { id: "signin-tile-passkeys-here", when: "The address allows passkeys and the account has none yet", then: "The passkeys card offers Add a passkey, and only an IP address or plain http keeps it out with the reason." },
+      { id: "signin-tile-passkeys-dismiss", when: "The notice that this address refuses passkeys is dismissed", then: "It stays away on this address, and another address that refuses passkeys says so again." },
       { id: "signin-tile-elsewhere", when: "The account signs in through a sign-in service and has no password here", then: "The password card says which service it signs in through and offers no password. Two-factor and passkeys say in the title of an empty state with their glyph that they belong to that service, and API tokens work." },
       { id: "signin-tile-names", when: "A sign-in service has no name of its own", then: "Its button and row take the catalog's name and mark for its kind, or the app's word for a sign-in service with the app's glyph, and never the protocol's name." },
       { id: "signin-tile-config", when: "A sign-in service comes from the app's configuration file", then: "Its row says so in its quiet line and has no Test sign-in, Edit, Remove or switch. After a reset paused it, Turn on again in the row turns it on." },
@@ -840,6 +852,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "notify-secret", when: "A channel with a stored secret is edited", then: "The secret's field is empty and says the secret is kept while it stays so. A changed address asks for it again." },
       { id: "notify-events", when: "The app passes its event kinds", then: "The form lists them as boxes, all ticked for a channel that takes every kind. The last ticked box stays ticked." },
       { id: "notify-idle", when: "A kind sends nothing where the app runs", then: "Its row wears Sends nothing here while it is on, and its form says why." },
+      { id: "notify-idle-dismiss", when: "The form's notice that a kind sends nothing here is dismissed", then: "It stays away for that kind on this device, after a reload too, and the row keeps its badge." },
       { id: "notify-remove", when: "Remove is pressed", then: "A question names the channel first, and the channel goes only on its confirmation." },
       { id: "notify-phone", when: "The window is a phone's, 390px wide", then: "The card and a channel's form fit without a sideways scroll." },
     ],

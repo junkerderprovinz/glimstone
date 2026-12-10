@@ -162,6 +162,7 @@ export const bg: ComponentWords = {
   accentChoice: { system: "Системен цвят" },
   toneChoice: { follow: "Като акцента" },
   colorChoice: { pick: "Избери цвят", reset: "Нулиране на цвета" },
+  notice: { dismiss: "Скриване на известието", restore: "Показване отново на скритите известия" },
   layout: {
     label: "Оформление",
     cards: "С карти",

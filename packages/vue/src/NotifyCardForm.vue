@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { NOTIFY_REDACTED, type NotifyCardFlow, type NotifyCardLabelKeys, type NotifyCardState, type NotifyCardText, type NotifyForm } from "@glimstone/core";
+import { componentText, notifyNoticeKey, NOTIFY_REDACTED, type NotifyCardFlow, type NotifyCardLabelKeys, type NotifyCardState, type NotifyCardText, type NotifyForm } from "@glimstone/core";
 import Button from "./Button.vue";
 import Checkbox from "./Checkbox.vue";
 import FieldRow from "./FieldRow.vue";
@@ -13,6 +13,7 @@ import Selector from "./Selector.vue";
 import TextArea from "./TextArea.vue";
 import TextField from "./TextField.vue";
 import UnavailableNotice from "./UnavailableNotice.vue";
+import { useDismissed } from "./dismissed";
 
 // The form of one channel, the same in the picker and in the Edit window.
 const props = defineProps<{
@@ -20,18 +21,21 @@ const props = defineProps<{
   state: NotifyCardState;
   flow: NotifyCardFlow;
   text: NotifyCardText;
+  lang: string;
   keys: NotifyCardLabelKeys;
 }>();
 
 const eye = computed(() => ({ show: props.text.show, hide: props.text.hide }));
 const items = (options: { value: string; label: string }[] | undefined) => (options ?? []).map((o) => ({ id: o.value, label: o.label }));
 const port = (v: string) => (v === "" ? null : Number(v));
+const hidden = useDismissed(() => notifyNoticeKey(props.form.kind));
+const noticeText = computed(() => componentText(props.lang).notice);
 </script>
 
 <template>
   <div class="glim-notify-form" :data-notify-form="form.kind">
     <p v-if="form.hint" class="glim-notify-text">{{ form.hint }}</p>
-    <UnavailableNotice v-if="form.unavailable" :title="text.idle">{{ form.unavailable }}</UnavailableNotice>
+    <UnavailableNotice v-if="form.unavailable && !hidden" :title="text.idle" :text="noticeText" @dismiss="hidden = true">{{ form.unavailable }}</UnavailableNotice>
     <p v-for="(line, i) in form.loose" :key="i" class="glim-notify-problem" role="alert">{{ line }}</p>
     <FieldRowGroup>
       <FieldRow v-for="f in form.fields" :key="f.path" :label="f.label" :hint="f.hint">

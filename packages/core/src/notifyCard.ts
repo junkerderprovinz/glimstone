@@ -1015,6 +1015,11 @@ export interface NotifyRowView {
   enabled: boolean;
 }
 
+/** The key a form's notice that its kind sends nothing here is dismissed under, one for each kind. */
+export function notifyNoticeKey(kind: NotifyKind): string {
+  return `notify-unavailable-${kind}`;
+}
+
 /** Every row as the card draws it. */
 export function notifyRows(s: NotifyCardState, o: Pick<NotifyCardOptions, "text" | "providers" | "unavailable">): NotifyRowView[] {
   return s.channels.map((c) => ({

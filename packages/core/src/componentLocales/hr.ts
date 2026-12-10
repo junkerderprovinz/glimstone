@@ -168,6 +168,7 @@ export const hr: ComponentWords = {
   accentChoice: { system: "Boja sustava" },
   toneChoice: { follow: "Kao naglasak" },
   colorChoice: { pick: "Odaberi boju", reset: "Vrati boju" },
+  notice: { dismiss: "Sakrij obavijest", restore: "Ponovno prikaži skrivene obavijesti" },
   layout: {
     label: "Raspored",
     cards: "S karticama",

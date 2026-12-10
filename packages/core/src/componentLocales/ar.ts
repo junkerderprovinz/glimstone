@@ -192,6 +192,7 @@ export const ar: ComponentWords = {
   accentChoice: { system: "لون النظام" },
   toneChoice: { follow: "مثل لون التمييز" },
   colorChoice: { pick: "اختر لونًا", reset: "إعادة ضبط اللون" },
+  notice: { dismiss: "إخفاء التنبيه", restore: "إظهار التنبيهات المخفية مجددًا" },
   layout: {
     label: "التخطيط",
     cards: "مع البطاقات",

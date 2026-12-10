@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
+  componentText,
   connectionTestFace,
   createNotifyCardFlow,
   fill,
   notifyChannelName,
   notifyForm,
   notifyGlyphKey,
+  notifyNoticeKey,
   notifyPicker,
   notifyRemoval,
   notifyRows,
@@ -44,6 +46,7 @@ import { TextArea, TextField } from "./TextField.tsx";
 import { Toggle } from "./Toggle.tsx";
 import { UnavailableNotice } from "./UnavailableNotice.tsx";
 import { useConfirm } from "./useConfirm.tsx";
+import { useDismissed } from "./useDismissed.ts";
 import { Window, type WindowAction } from "./Window.tsx";
 
 export type { NotifyCardLabelKeys, NotifyCardText } from "@glimstone/core";
@@ -244,7 +247,7 @@ function NotifyCardWindow({ s, flow, text, app, lang, providers, kinds, events, 
       },
     },
   ];
-  const body = <NotifyForm form={form} s={s} flow={flow} text={text} keys={keys} />;
+  const body = <NotifyForm form={form} s={s} flow={flow} text={text} lang={lang} keys={keys} />;
   if (w.adding) {
     return (
       <PickerWindow title={text.add} items={items} groups={groups} text={pickerText} selected={form.kind} actions={actions} onPick={flow.choose} onBack={flow.pick} onClose={flow.close}>
@@ -259,8 +262,9 @@ function NotifyCardWindow({ s, flow, text, app, lang, providers, kinds, events, 
   );
 }
 
-function NotifyForm({ form, s, flow, text, keys }: { form: NonNullable<ReturnType<typeof notifyForm>>; s: NotifyCardState; flow: NotifyCardFlow; text: NotifyCardText; keys: NotifyCardLabelKeys }) {
+function NotifyForm({ form, s, flow, text, lang, keys }: { form: NonNullable<ReturnType<typeof notifyForm>>; s: NotifyCardState; flow: NotifyCardFlow; text: NotifyCardText; lang: string; keys: NotifyCardLabelKeys }) {
   const eye = { show: text.show, hide: text.hide };
+  const [hidden, setHidden] = useDismissed(notifyNoticeKey(form.kind));
   const problem = (f: NotifyField) =>
     f.error && (
       <p className="glim-notify-problem" role="alert">
@@ -327,7 +331,9 @@ function NotifyForm({ form, s, flow, text, keys }: { form: NonNullable<ReturnTyp
   return (
     <div className="glim-notify-form" data-notify-form={form.kind}>
       {form.hint && <p className="glim-notify-text">{form.hint}</p>}
-      {form.unavailable && <UnavailableNotice title={text.idle} reason={form.unavailable} />}
+      {form.unavailable && !hidden && (
+        <UnavailableNotice title={text.idle} reason={form.unavailable} onDismiss={() => setHidden(true)} text={componentText(lang).notice} />
+      )}
       {form.loose.map((line, i) => (
         <p key={i} className="glim-notify-problem" role="alert">
           {line}

@@ -157,6 +157,7 @@ export const da: ComponentWords = {
   accentChoice: { system: "Systemfarve" },
   toneChoice: { follow: "Som accenten" },
   colorChoice: { pick: "Vælg en farve", reset: "Nulstil farven" },
+  notice: { dismiss: "Skjul meddelelsen", restore: "Vis skjulte meddelelser igen" },
   layout: {
     label: "Layout",
     cards: "Med kort",

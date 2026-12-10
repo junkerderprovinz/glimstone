@@ -162,6 +162,7 @@ export const no: ComponentWords = {
   accentChoice: { system: "Systemfarge" },
   toneChoice: { follow: "Som aksenten" },
   colorChoice: { pick: "Velg en farge", reset: "Tilbakestill fargen" },
+  notice: { dismiss: "Skjul meldingen", restore: "Vis skjulte meldinger igjen" },
   layout: {
     label: "Oppsett",
     cards: "Med kort",

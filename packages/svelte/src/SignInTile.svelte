@@ -34,9 +34,11 @@
   import { onDestroy, onMount, untrack } from "svelte";
   import {
     accountFacts,
+    componentText,
     createSignInTileFlow,
     fill,
     passkeyFacts,
+    passkeyNoticeKey,
     plural,
     removalQuestion,
     sessionFacts,
@@ -72,6 +74,7 @@
   import Toggle from "./Toggle.svelte";
   import UnavailableNotice from "./UnavailableNotice.svelte";
   import { useConfirm } from "./confirm.svelte.js";
+  import { useDismissed } from "./dismissed.svelte.js";
   import { glyphFor, IconCancel } from "./glyphs.js";
 
   // The settings tile "Sign-in" ("The sign-in tile" in the design language):
@@ -127,6 +130,7 @@
   const shown = $derived(signInTileCards(s, cards));
   const notice = (card: Exclude<SignInTileCard, "password">) => signInCardNotice(text, s, card);
   const elsewhere = $derived(signInPasswordElsewhere(text, s));
+  const passkeysNotice = useDismissed(passkeyNoticeKey(location));
   const had = $derived(!!s.me?.password);
   const asks = $derived(signInPasswordAsks(s, cards) && !s.editing);
   const glyph = (key: string) => glyphFor(key)!;
@@ -275,7 +279,9 @@
           {@render cardNotice("passkeys")}
         {:else}
           <div class="glim-signin-tile-body">
-            {#if !here}<UnavailableNotice title={t.unavailableTitle} reason={t.unavailable} />{/if}
+            {#if !here && !passkeysNotice.current}
+              <UnavailableNotice title={t.unavailableTitle} reason={t.unavailable} onDismiss={() => (passkeysNotice.current = true)} text={componentText(lang).notice} />
+            {/if}
             {#if s.passkeys.length > 0}
               <div class="glim-signin-tile-rows">
                 {#each s.passkeys as p (p.id)}

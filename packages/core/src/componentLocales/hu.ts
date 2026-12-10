@@ -162,6 +162,7 @@ export const hu: ComponentWords = {
   accentChoice: { system: "Rendszerszín" },
   toneChoice: { follow: "Mint a kiemelés" },
   colorChoice: { pick: "Válassz színt", reset: "Szín visszaállítása" },
+  notice: { dismiss: "Értesítés elrejtése", restore: "Elrejtett értesítések megjelenítése újra" },
   layout: {
     label: "Elrendezés",
     cards: "Kártyákkal",

@@ -157,6 +157,7 @@ export const zh: ComponentWords = {
   accentChoice: { system: "系统颜色" },
   toneChoice: { follow: "跟随强调色" },
   colorChoice: { pick: "选择颜色", reset: "重置颜色" },
+  notice: { dismiss: "隐藏提示", restore: "重新显示已隐藏的提示" },
   layout: {
     label: "布局",
     cards: "使用卡片",

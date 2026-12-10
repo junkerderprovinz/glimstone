@@ -173,6 +173,7 @@ export const ro: ComponentWords = {
   accentChoice: { system: "Culoarea sistemului" },
   toneChoice: { follow: "Ca accentul" },
   colorChoice: { pick: "Alege o culoare", reset: "Resetează culoarea" },
+  notice: { dismiss: "Ascunde mesajul", restore: "Afișează din nou mesajele ascunse" },
   layout: {
     label: "Aspect",
     cards: "Cu carduri",

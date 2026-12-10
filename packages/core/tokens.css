@@ -407,6 +407,10 @@
   --status-info-solid: light-dark(#A87D00, #FCC419);
   --status-ok-text: light-dark(oklch(0.435 0.11 152), oklch(0.8 0.13 152));
   --status-ok-bg: light-dark(color-mix(in srgb, var(--status-ok-solid) 11%, transparent), color-mix(in srgb, var(--status-ok-solid) 13%, transparent));
+
+  /* The quiet end of each state's wash, for a notice inside a card, which tells
+     somebody something rather than marking a state. */
+  --status-ok-bg-soft: light-dark(color-mix(in srgb, var(--status-ok-solid) 5%, transparent), color-mix(in srgb, var(--status-ok-solid) 6%, transparent));
   --status-ok-solid: light-dark(oklch(0.5 0.12 152), oklch(0.8 0.13 152));
 
   /* The fill of a state button: a soft wash of the hue under the hue's own
@@ -419,6 +423,7 @@
   --status-ok-wash-hover: light-dark(color-mix(in srgb, var(--status-ok-solid) 24%, transparent), color-mix(in srgb, var(--status-ok-solid) 22%, transparent));
   --status-fail-text: light-dark(oklch(0.46 0.17 25), oklch(0.78 0.12 22));
   --status-fail-bg: light-dark(color-mix(in srgb, var(--status-fail-solid) 8%, transparent), color-mix(in srgb, var(--status-fail-solid) 14%, transparent));
+  --status-fail-bg-soft: light-dark(color-mix(in srgb, var(--status-fail-solid) 5%, transparent), color-mix(in srgb, var(--status-fail-solid) 6%, transparent));
   --status-fail-solid: light-dark(oklch(0.53 0.18 25), oklch(0.74 0.14 22));
   --status-fail-wash: color-mix(in srgb, var(--status-fail-solid) 17%, transparent);
   --status-fail-wash-hover: light-dark(color-mix(in srgb, var(--status-fail-solid) 24%, transparent), color-mix(in srgb, var(--status-fail-solid) 22%, transparent));
@@ -3412,16 +3417,34 @@
 
 /* Leaving takes two thirds of the time coming took, on a curve that speeds
    up: a window fades and sinks 4px without scaling, a toast slides back out
-   toward its edge. leaveBehind keeps an inert copy on the page while it runs. */
+   toward its edge. A notice never came in on its own, so it folds away in the
+   time content takes to change: it fades while the room it took and the gap
+   after it close, and what stood under it moves up instead of jumping.
+   leaveBehind keeps an inert copy on the page while it runs, with the height
+   and the gap the fold starts from. */
 @layer components {
   @keyframes glim-leave-fade { to { opacity: 0; } }
   @keyframes glim-leave-drop { to { opacity: 0; transform: translateY(4px); } }
   @keyframes glim-leave-aside { to { opacity: 0; transform: translateX(var(--glim-toast-slide, 12px)); } }
+  @keyframes glim-leave-fold {
+    from { block-size: var(--glim-leave-height, auto); }
+    to {
+      opacity: 0;
+      block-size: 0;
+      padding-block: 0;
+      margin-block: 0 calc(-1 * var(--glim-leave-gap, 0px));
+    }
+  }
   .glim-toast-card[data-leaving] { pointer-events: none; }
+  .glim-notice[data-leaving] {
+    box-sizing: border-box;
+    overflow: hidden;
+  }
   @media (prefers-reduced-motion: no-preference) {
     .glim-modal-backdrop[data-leaving] { animation: glim-leave-fade calc(var(--motion-modal-dur) * 2 / 3) cubic-bezier(0.4, 0, 1, 1) both; }
     .glim-modal-backdrop[data-leaving] .glim-modal-card { animation: glim-leave-drop calc(var(--motion-modal-dur) * 2 / 3) cubic-bezier(0.4, 0, 1, 1) both; }
     .glim-toast-card[data-leaving] { animation: glim-leave-aside calc(var(--motion-toast-dur) * 2 / 3) cubic-bezier(0.4, 0, 1, 1) both; }
+    .glim-notice[data-leaving] { animation: glim-leave-fold var(--motion-content-dur) cubic-bezier(0.4, 0, 1, 1) both; }
   }
 }
 
@@ -3878,7 +3901,7 @@
   :where([class*="glim-"]) :where(*, ::before, ::after) {
     box-sizing: border-box;
   }
-  :where(.glim-btn, .glim-badge, .glim-readme-btn, .glim-toggle-track, .glim-toast-dismiss, .glim-window-button, .glim-give-network, .glim-give-coin, .glim-give-amount, .glim-sel-seg, .glim-num-field, .glim-menu-item, .glim-menu-head-edit, .glim-menubar-item, .glim-checkbox, .glim-input, .glim-secret-eye, .glim-icon-btn, .glim-glyph-field-input, .glim-nav-row-main, button.glim-nav-row) {
+  :where(.glim-btn, .glim-badge, .glim-readme-btn, .glim-toggle-track, .glim-toast-dismiss, .glim-notice-dismiss, .glim-window-button, .glim-give-network, .glim-give-coin, .glim-give-amount, .glim-sel-seg, .glim-num-field, .glim-menu-item, .glim-menu-head-edit, .glim-menubar-item, .glim-checkbox, .glim-input, .glim-secret-eye, .glim-icon-btn, .glim-glyph-field-input, .glim-nav-row-main, button.glim-nav-row) {
     margin: 0;
     padding: 0;
     border: 0 solid;
@@ -4878,19 +4901,40 @@
     }
   }
 
-  /* What stands in place of a control the environment forbids
-     (UnavailableNotice). A paragraph, because there is no control to hang an
-     info bubble off. */
+  /* A notice: a sentence inside a card on the soft wash of a state hue, one
+     button under it at most and the cross that dismisses it at the end of its
+     first line (Notice). UnavailableNotice is the same frame on the warn wash,
+     in place of a control the environment forbids: a paragraph, because there
+     is no control to hang an info bubble off. Everything but the cross keeps to
+     the first column, so the cross never pushes the words aside or down. Under
+     the contrast step the frame draws its edge. */
   .glim-notice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-items: start;
     padding: var(--space-6) var(--space-8);
     border-radius: var(--radius-card);
     background-color: var(--status-warn-bg-soft);
+    box-shadow: var(--hairline);
   }
+  .glim-notice > * { grid-column: 1; }
+  .glim-notice > .glim-notice-dismiss { grid-area: 1 / 2; }
+  .glim-notice--ok { background-color: var(--status-ok-bg-soft); }
+  .glim-notice--neutral { background-color: var(--status-neutral-bg); }
+  .glim-notice--warn { background-color: var(--status-warn-bg-soft); }
+  .glim-notice--fail { background-color: var(--status-fail-bg-soft); }
+  .glim-notice-text,
   .glim-notice-title,
   .glim-notice-reason {
     margin: 0;
     font-size: var(--text-body);
     line-height: 1.25rem;
+  }
+  .glim-notice-text {
+    color: var(--stone-text);
+    text-wrap: pretty;
+    overflow-wrap: break-word;
   }
   .glim-notice-title {
     font-weight: 500;
@@ -5247,8 +5291,9 @@
   }
   /* The cross is centred in its box rather than set on a line of text, whose
      height an app's own font and line height would decide. The 22px box sits
-     centred on the message's first 20px line. */
-  .glim-toast-dismiss {
+     centred on the first 20px line of a toast's message or a notice. */
+  .glim-toast-dismiss,
+  .glim-notice-dismiss {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -5260,9 +5305,16 @@
     color: var(--stone-text-muted);
     opacity: 0.8;
   }
-  .glim-toast-dismiss:focus-visible { opacity: 1; }
+  /* A notice's cross stands in a card among other targets, so its box is the
+     full 24px, centred on the same 20px line. */
+  .glim-notice-dismiss {
+    min-inline-size: 1.5rem;
+    min-block-size: 1.5rem;
+    margin-block: calc(-1 * var(--space-1));
+  }
+  :is(.glim-toast-dismiss, .glim-notice-dismiss):focus-visible { opacity: 1; }
   @media (hover: hover) {
-    .glim-toast-dismiss:hover { opacity: 1; }
+    :is(.glim-toast-dismiss, .glim-notice-dismiss):hover { opacity: 1; }
   }
 
   /* The busy spinner in place of a button's glyph. */

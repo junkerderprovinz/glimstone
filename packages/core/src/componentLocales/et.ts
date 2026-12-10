@@ -157,6 +157,7 @@ export const et: ComponentWords = {
   accentChoice: { system: "Süsteemi värv" },
   toneChoice: { follow: "Nagu rõhuvärv" },
   colorChoice: { pick: "Vali värv", reset: "Lähtesta värv" },
+  notice: { dismiss: "Peida teade", restore: "Näita peidetud teateid uuesti" },
   layout: {
     label: "Paigutus",
     cards: "Kaartidega",

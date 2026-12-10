@@ -157,6 +157,7 @@ export const is: ComponentWords = {
   accentChoice: { system: "Litur kerfisins" },
   toneChoice: { follow: "Eins og áherslan" },
   colorChoice: { pick: "Veldu lit", reset: "Endurstilla lit" },
+  notice: { dismiss: "Fela tilkynningu", restore: "Sýna faldar tilkynningar aftur" },
   layout: {
     label: "Uppsetning",
     cards: "Með spjöldum",
