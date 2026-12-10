@@ -97,9 +97,9 @@ const actions = computed<WindowAction[]>(() => {
     @back="flow.pick()"
     @close="flow.close()"
   >
-    <NotifyCardForm :form="form" :state="state" :flow="flow" :text="text" :keys="keys" />
+    <NotifyCardForm :form="form" :state="state" :flow="flow" :text="text" :lang="lang" :keys="keys" />
   </PickerWindow>
   <Window v-else-if="w?.kind === 'form' && form" :title="title" :text="{ cancel: text.cancel, close: text.close }" :close-on-backdrop="false" :actions="actions" @close="flow.close()">
-    <NotifyCardForm :form="form" :state="state" :flow="flow" :text="text" :keys="keys" />
+    <NotifyCardForm :form="form" :state="state" :flow="flow" :text="text" :lang="lang" :keys="keys" />
   </Window>
 </template>

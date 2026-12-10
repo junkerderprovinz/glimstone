@@ -1,10 +1,12 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import {
+    componentText,
     connectionTestFace,
     fill,
     notifyChannelName,
     notifyForm,
+    notifyNoticeKey,
     notifyPicker,
     NOTIFY_REDACTED,
     type Catalog,
@@ -30,6 +32,7 @@
   import UnavailableNotice from "./UnavailableNotice.svelte";
   import Window, { type WindowAction } from "./Window.svelte";
   import { IconCheck, IconClose, IconTrash } from "./glyphs.js";
+  import { useDismissed } from "./dismissed.svelte.js";
 
   // The notification card's window: the picker, and the form of the channel
   // being added or edited.
@@ -65,6 +68,7 @@
   const picker = $derived(notifyPicker(providers, text, lang, kinds, glyph));
   const pickerText = $derived({ search: text.search, none: text.noMatch, clear: text.clear, close: text.close, cancel: text.cancel, back: text.back });
   const form = $derived(w.kind === "form" ? notifyForm(s, { text, app, events, checks, unavailable }) : null);
+  const formNotice = useDismissed(() => (form ? notifyNoticeKey(form.kind) : ""));
   const eye = $derived({ show: text.show, hide: text.hide });
   const title = $derived(s.draft ? fill(text.editTitle, { name: notifyChannelName(text, s.draft) }) : "");
   const actions = $derived.by<WindowAction[]>(() => {
@@ -113,8 +117,8 @@
       {#if form.hint}
         <p class="glim-notify-text">{form.hint}</p>
       {/if}
-      {#if form.unavailable}
-        <UnavailableNotice title={text.idle} reason={form.unavailable} />
+      {#if form.unavailable && !formNotice.current}
+        <UnavailableNotice title={text.idle} reason={form.unavailable} onDismiss={() => (formNotice.current = true)} text={componentText(lang).notice} />
       {/if}
       {#each form.loose as line, i (i)}
         <p class="glim-notify-problem" role="alert">{line}</p>

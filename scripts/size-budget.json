@@ -25,7 +25,7 @@
   },
   "@glimstone/vue": {
     "gzip": 72192,
-    "brotli": 56832
+    "brotli": 58368
   },
   "plugin glimstone.js": {
     "gzip": 352256,
