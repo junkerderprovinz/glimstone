@@ -1,3 +1,8 @@
+## 5.1.1
+
+- `regionLocale` moves the app's locale to a picked country, or to the first device language that names one, as it does in the core. `GlimGlyphs.desktop` joins the glyphs.
+- The state words on the light ramp are a shade darker and keep 4.5:1 on their washes, the washes gain a quiet `BgSoft` end for notices, and a state button's hover wash deepens a little less.
+
 ## 5.1.0
 
 - The motion levels carry `sceneDur`, the pace of the relay picture. The relay card, the backup card, the crypto window and the group head changes are in the web packages.
