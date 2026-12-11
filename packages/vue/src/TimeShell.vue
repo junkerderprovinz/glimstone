@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { TIME_PICKER_TEXT, dialSegment, faceOf, stepSegment, timeKey, timeWheel, wheelSegments, type TimePickerText, type TimeSegmentValue } from "@glimstone/core";
 import { useFieldName } from "./fieldName";
 import TimeDial from "./TimeDial.vue";
@@ -24,6 +24,18 @@ const root = ref<HTMLDivElement | null>(null);
 // The segment the clock face edits while it is open.
 const dial = ref<number | null>(null);
 let typed = "";
+// Wheel notches come faster than the parent hands the values back, so each
+// counts on from the values handed out last.
+let now = props.values;
+watch(
+  () => props.values,
+  (values) => (now = values),
+  { flush: "sync" },
+);
+function hand(values: TimeSegmentValue[]) {
+  now = values;
+  emit("values", values);
+}
 
 const segments = () => [...root.value!.querySelectorAll<HTMLElement>(".glim-time-seg")];
 
@@ -62,7 +74,7 @@ function onFocusOut(e: FocusEvent) {
 }
 
 function setSegment(at: number, value: number) {
-  if (props.values[at] !== value) emit("values", props.values.map((v, i) => (i === at ? value : v)));
+  if (now[at] !== value) hand(now.map((v, i) => (i === at ? value : v)));
 }
 
 function onPoint(value: number, done: boolean) {
@@ -75,14 +87,14 @@ function onPoint(value: number, done: boolean) {
 
 function onTurn(delta: 1 | -1) {
   const at = dial.value!;
-  setSegment(at, stepSegment(props.values[at] ?? null, at, delta, at % 2 === 1 ? (props.minuteStep ?? 1) : 1));
+  setSegment(at, stepSegment(now[at] ?? null, at, delta, at % 2 === 1 ? (props.minuteStep ?? 1) : 1));
 }
 
 let unwheel: (() => void) | undefined;
 onMounted(() => {
   unwheel = wheelSegments(root.value!, (at, deltaY) => {
-    const next = props.disabled ? null : timeWheel(props.values, at, deltaY, props.minuteStep ?? 1);
-    if (next) emit("values", next);
+    const next = props.disabled ? null : timeWheel(now, at, deltaY, props.minuteStep ?? 1);
+    if (next) hand(next);
     return next !== null;
   });
 });

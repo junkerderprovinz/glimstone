@@ -103,6 +103,16 @@ test.describe("TimePicker", () => {
     await expect(said(page, "start")).toHaveText("Runs daily at 02:15");
   });
 
+  test("[time-wheel] two notches in one frame count the segment twice", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    const minutes = segment(start(page), "Minutes");
+    await minutes.focus();
+    await minutes.evaluate((el) => {
+      for (let i = 0; i < 2; i++) el.dispatchEvent(new WheelEvent("wheel", { deltaY: 100, bubbles: true, cancelable: true }));
+    });
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:00");
+  });
+
   const face = (page: Page) => page.locator(".glim-time-dial");
   const mark = (page: Page, value: number) => face(page).locator(`.glim-time-dial-mark[data-value="${value}"]`);
   const chosen = (page: Page) => face(page).locator(".glim-time-dial-mark[data-chosen]");
@@ -194,6 +204,15 @@ test.describe("TimePicker", () => {
     await expect(said(page, "start")).toHaveText("Runs daily at 02:15");
     await expect(face(page)).toBeVisible();
     expect(await page.evaluate(() => scrollY)).toBe(top);
+  });
+
+  test("[time-dial-wheel] two notches in one frame turn the hand two steps", async ({ page }) => {
+    await open(page, "/components/time-picker");
+    await segment(start(page), "Minutes").click();
+    await face(page).locator("svg").evaluate((el) => {
+      for (let i = 0; i < 2; i++) el.dispatchEvent(new WheelEvent("wheel", { deltaY: 100, bubbles: true, cancelable: true }));
+    });
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:00");
   });
 
   test("[time-dial-keys] typing in the segments works on and moves the hand", async ({ page }) => {

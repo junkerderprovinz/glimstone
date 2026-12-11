@@ -137,11 +137,20 @@ function TimeShell({
   const range = values.length > 2;
   // The segment the clock face edits while it is open.
   const [dial, setDial] = useState<number | null>(null);
+  // Wheel notches come faster than React draws, so each counts on from the values handed out last.
+  const now = useRef(values);
+  useLayoutEffect(() => {
+    now.current = values;
+  }, [values]);
+  function hand(next: TimeSegmentValue[]) {
+    now.current = next;
+    onValues(next);
+  }
   const wheel = useRef<(at: number, deltaY: number) => boolean>(() => false);
   useLayoutEffect(() => {
     wheel.current = (at, deltaY) => {
-      const next = disabled ? null : timeWheel(values, at, deltaY, minuteStep);
-      if (next) onValues(next);
+      const next = disabled ? null : timeWheel(now.current, at, deltaY, minuteStep);
+      if (next) hand(next);
       return next !== null;
     };
   });
@@ -178,7 +187,7 @@ function TimeShell({
   }
 
   function setSegment(at: number, value: number) {
-    if (values[at] !== value) onValues(values.map((v, i) => (i === at ? value : v)));
+    if (now.current[at] !== value) hand(now.current.map((v, i) => (i === at ? value : v)));
   }
 
   const segment = (at: number) => (
@@ -256,7 +265,7 @@ function TimeShell({
             if (dial % 2 === 0) focus(dial + 1);
             else setDial(null);
           }}
-          onTurn={(delta) => setSegment(dial, stepSegment(values[dial] ?? null, dial, delta, dial % 2 === 1 ? minuteStep : 1))}
+          onTurn={(delta) => setSegment(dial, stepSegment(now.current[dial] ?? null, dial, delta, dial % 2 === 1 ? minuteStep : 1))}
           onClose={() => setDial(null)}
         />
       )}
