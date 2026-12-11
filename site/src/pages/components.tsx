@@ -2408,6 +2408,39 @@ import { applyTone } from "@glimstone/core";
   );
 }
 
+export function LanguagePickerPage() {
+  return (
+    <>
+      <p className="lead">The language of the Look page, first on the tab: every language the app speaks, each by its own name and with its flag.</p>
+      <Head file="react/LanguagePicker.tsx" />
+      <Demo name="LanguagePickerBasic" />
+      <Usage code={`import { LANGUAGES } from "@glimstone/core";
+import { LanguagePicker } from "@glimstone/react";
+import "@glimstone/core/flags.css";
+
+// An app with fewer dictionaries than GlimStone passes the ones it has.
+const languages = LANGUAGES.filter((language) => language.value in dictionaries);
+<FieldRow label={t("language")}>
+  <LanguagePicker languages={languages} value={lang} onChange={setLang} width="hug" />
+</FieldRow>
+<FieldRow label={text.label} hint={text.hint}>
+  <RegionPicker lang={locale} text={text} value={look.region} onChange={setRegion} width="hug" />
+</FieldRow>`} />
+      <H2>Rules</H2>
+      <ul>
+        <li>The list has no Automatic entry. The app resolves the browser's language to the nearest one it speaks before its first screen and passes that, so the field always names the language on screen.</li>
+        <li>Each language is named in its own words, so somebody who cannot read the screen still finds theirs. Catalan, Galician and Basque carry the flags of their regions instead of Spain's.</li>
+        <li>Language and region stand one under the other and take the same width: both as wide as what they show with <code>width="hug"</code>, or both the select field's width.</li>
+        <li>The flags are flag-icons' drawings through <code>@glimstone/core/flags.css</code>, one file a flag, the same sheet as the region's. Without it each flag stays its emoji, which Windows draws as two letters.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="LanguagePicker" />
+      <H2>API</H2>
+      <PropsTable of="LanguagePicker" />
+    </>
+  );
+}
+
 export function RegionPickerPage() {
   return (
     <>

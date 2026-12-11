@@ -512,6 +512,17 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "language-picker",
+        en: "Language",
+        de: "Sprache",
+        code: ["LanguagePicker", "LANGUAGES", "LanguageOption"],
+        components: ["LanguagePicker"],
+        text: {
+          en: "The language the app speaks, first on the Look page. Each language stands by its own name with its flag, and the field shows the one on screen, never an Automatic entry.",
+          de: "Die Sprache der App, zuerst auf der Aussehen-Seite. Jede Sprache steht mit ihrem eigenen Namen und ihrer Flagge da, und das Feld zeigt die Sprache, die gerade läuft, nie einen Eintrag „Automatisch“.",
+        },
+      },
+      {
         id: "region-picker",
         en: "Region",
         de: "Region",

@@ -2,6 +2,17 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🧩 Adopting apps
+
+- **The language field is `LanguagePicker`.** It lists `LANGUAGES`, the 42 languages GlimStone speaks, each by its own name with its flag. Catalan, Galician and Basque carry the flags of their regions, which `@glimstone/core/flags.css` now draws. Pass `languages` with the ones the app has.
+- **`RegionPicker` takes `width`.** Give it and `LanguagePicker` the same width, such as `width="hug"`, so the two rows on the Look page match.
+
+## 🐛 Fixed
+
+- **A select with `width="hug"` in a `FieldRow` keeps the width of its value** and stands at the row's end. The row stretched it to a field's width.
+
 ## 5.1.1 - 2026-12-10
 
 GlimStone 5.1.1 adds a region setting with every country's flag, a notice that can be dismissed and `IconDesktop`, lets the backup cards seal exports and show unlocked copies, and gives React Native the tokens as plain values. State words keep 4.5:1 on their washes wherever they sit, and a page's first card lines up with the rail.

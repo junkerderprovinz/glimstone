@@ -17,11 +17,11 @@
   },
   "@glimstone/solid": {
     "gzip": 73728,
-    "brotli": 57856
+    "brotli": 58496
   },
   "@glimstone/svelte": {
     "gzip": 83968,
-    "brotli": 64000
+    "brotli": 64640
   },
   "@glimstone/vue": {
     "gzip": 72192,

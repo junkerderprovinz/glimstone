@@ -1,6 +1,7 @@
 import { useMemo } from "react";
-import { REGION_TEXT, regionFlag, regionOptions, type RegionText } from "@glimstone/core";
-import { Select, type SelectOption } from "./Select.tsx";
+import { REGION_TEXT, regionOptions, type RegionText } from "@glimstone/core";
+import { flagGlyph } from "./flagGlyph.tsx";
+import { Select, type SelectOption, type SelectWidth } from "./Select.tsx";
 
 export type { RegionText } from "@glimstone/core";
 
@@ -18,6 +19,8 @@ export interface RegionPickerProps {
   /** The field's name outside a FieldRow, such as `text.label`. Inside one the row gives it. */
   label?: string;
   hideLabel?: boolean;
+  /** `hug` keeps the trigger as wide as the country it shows, to match a LanguagePicker beside it. */
+  width?: SelectWidth;
   text?: RegionText;
   /** The browser's language tags in place of navigator.languages, for a preview or a test. */
   wanted?: readonly string[];
@@ -31,11 +34,7 @@ export function RegionPicker({ value, onChange, lang, text = REGION_TEXT, wanted
   const tags = wanted?.join(",");
   const options = useMemo<SelectOption[]>(
     () =>
-      regionOptions(lang, text.auto, wanted).map(({ flag, ...option }) => {
-        if (!flag) return option;
-        const { flag: code, text: emoji } = regionFlag(flag);
-        return { ...option, glyph: <span className="glim-flag" data-flag={code} aria-hidden="true">{emoji}</span> };
-      }),
+      regionOptions(lang, text.auto, wanted).map(({ flag, ...option }) => (flag ? { ...option, glyph: flagGlyph(flag) } : option)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [lang, text.auto, tags],
   );

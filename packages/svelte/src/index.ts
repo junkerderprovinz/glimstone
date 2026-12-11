@@ -28,6 +28,7 @@ export { default as GlyphTile, type GlyphTileProps } from "./GlyphTile.svelte";
 export { default as HueChoice, type HueChoiceProps } from "./HueChoice.svelte";
 export { default as AccentChoice, type AccentChoiceProps } from "./AccentChoice.svelte";
 export { default as ToneChoice, type ToneChoiceProps } from "./ToneChoice.svelte";
+export { default as LanguagePicker, type LanguagePickerProps, type LanguageOption } from "./LanguagePicker.svelte";
 export { default as RegionPicker, type RegionPickerProps, type RegionText } from "./RegionPicker.svelte";
 export { default as ColorChoice, type ColorChoiceProps } from "./ColorChoice.svelte";
 export { default as IconButton, type IconButtonProps } from "./IconButton.svelte";

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, h } from "vue";
-import { REGION_TEXT, regionFlag, regionOptions, type RegionText } from "@glimstone/core";
+import { computed } from "vue";
+import { REGION_TEXT, regionOptions, type RegionText, type SelectWidth } from "@glimstone/core";
 import Select from "./Select.vue";
+import { flagGlyph } from "./flagGlyph";
 import type { SelectOption } from "./selectParts";
 
 // The region row of an app's Look page: the country whose dates and numbers
@@ -16,6 +17,8 @@ const props = withDefaults(
     /** The field's name outside a FieldRow, such as `text.label`. Inside one the row gives it. */
     label?: string;
     hideLabel?: boolean;
+    /** `hug` keeps the trigger as wide as the country it shows, to match a LanguagePicker beside it. */
+    width?: SelectWidth;
     text?: RegionText;
     /** The browser's language tags in place of navigator.languages, for a preview or a test. */
     wanted?: readonly string[];
@@ -28,14 +31,10 @@ const props = withDefaults(
 const model = defineModel<string>({ default: "" });
 
 const options = computed<SelectOption[]>(() =>
-  regionOptions(props.lang, props.text.auto, props.wanted).map(({ flag, ...option }) => {
-    if (!flag) return option;
-    const { flag: code, text: emoji } = regionFlag(flag);
-    return { ...option, glyph: () => h("span", { class: "glim-flag", "data-flag": code, "aria-hidden": "true" }, emoji) };
-  }),
+  regionOptions(props.lang, props.text.auto, props.wanted).map(({ flag, ...option }) => (flag ? { ...option, glyph: flagGlyph(flag) } : option)),
 );
 </script>
 
 <template>
-  <Select v-model="model" data-glim="RegionPicker" :options="options" :label="label" :hide-label="hideLabel" :id="id" :list-id="listId" :disabled="disabled" />
+  <Select v-model="model" data-glim="RegionPicker" :options="options" :label="label" :hide-label="hideLabel" :width="width" :id="id" :list-id="listId" :disabled="disabled" />
 </template>

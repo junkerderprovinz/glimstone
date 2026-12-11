@@ -1,4 +1,4 @@
-/* The flags of RegionPicker, from flag-icons (MIT, LICENSE-flag-icons.txt).
+/* The flags of RegionPicker and LanguagePicker, from flag-icons (MIT, LICENSE-flag-icons.txt).
    Written by scripts/gen-flags.mjs. Without this sheet a flag stays its emoji. */
 .glim-flag[data-flag] {
   width: calc(4em / 3);
@@ -258,3 +258,6 @@
 .glim-flag[data-flag="za"] { background-image: url("./flags/za.svg"); }
 .glim-flag[data-flag="zm"] { background-image: url("./flags/zm.svg"); }
 .glim-flag[data-flag="zw"] { background-image: url("./flags/zw.svg"); }
+.glim-flag[data-flag="es-ct"] { background-image: url("./flags/es-ct.svg"); }
+.glim-flag[data-flag="es-ga"] { background-image: url("./flags/es-ga.svg"); }
+.glim-flag[data-flag="es-pv"] { background-image: url("./flags/es-pv.svg"); }

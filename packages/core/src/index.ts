@@ -45,6 +45,7 @@ export * from "./fortressTexts.ts";
 export * from "./infoTile.ts";
 export * from "./versionCards.ts";
 export * from "./inputModality.ts";
+export * from "./language.ts";
 export * from "./listGroup.ts";
 export * from "./listModel.ts";
 export * from "./listRow.ts";

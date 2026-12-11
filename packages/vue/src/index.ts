@@ -28,6 +28,7 @@ export { default as GlyphTile } from "./GlyphTile.vue";
 export { default as HueChoice } from "./HueChoice.vue";
 export { default as AccentChoice } from "./AccentChoice.vue";
 export { default as ToneChoice } from "./ToneChoice.vue";
+export { default as LanguagePicker } from "./LanguagePicker.vue";
 export { default as RegionPicker } from "./RegionPicker.vue";
 export { default as ColorChoice } from "./ColorChoice.vue";
 export { default as IconButton } from "./IconButton.vue";
@@ -107,7 +108,7 @@ export type { ChangeAnswer, FortressAnswer, FortressApp, FortressInstance, Fortr
 export type { BadgeSize, BadgeTone, ButtonTone, ButtonVariant, CryptoCoin, CryptoNetwork, FortressLabelKeys, InstanceFigure, MenuBarHandle, NotchInset, ReadmeBrand, ReadmePart } from "@glimstone/core";
 export type { SelectMode, SelectSize, SelectWidth, SelectorActivation, SelectorOrientation, SelectorSize, SelectorVariant, SidebarCount, SignInLabelKeys, ToastViewportEntry, UpdateCheck, VersionRow } from "@glimstone/core";
 export type { ComponentRow, ComponentsCardText, UpdateRoute, UpdateState, VersionCardText } from "@glimstone/core";
-export type { RegionText } from "@glimstone/core";
+export type { LanguageOption, RegionText } from "@glimstone/core";
 export type { BadgeForm, BusyRingSize, ButtonSize, ColorName, ColorPickerPanelText, FieldWidth, ListColumn, ListTableText, MeterSize, PillTone, SelectRows, TableColumn, TimePickerText, ToastAction, WindowSize } from "@glimstone/core";
 export { selectorTabId } from "@glimstone/core";
 export { useTipBubble, type TipBubble, type TipBubbleOptions } from "./tipBubble";

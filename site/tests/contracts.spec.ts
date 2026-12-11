@@ -4900,6 +4900,79 @@ test.describe("RegionPicker", () => {
   });
 });
 
+test.describe("LanguagePicker", () => {
+  const demo = (page: Page) => stage(page, "LanguagePickerBasic");
+  const language = (page: Page) => demo(page).locator('[data-glim="LanguagePicker"] .glim-select-trigger');
+  const region = (page: Page) => demo(page).locator('[data-glim="RegionPicker"] .glim-select-trigger');
+  const list = (page: Page) => page.getByRole("listbox", { name: "Language", exact: true });
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+  const width = (el: Locator) => el.evaluate((node) => node.getBoundingClientRect().width);
+
+  async function pick(page: Page, name: string) {
+    await language(page).click();
+    await list(page).getByRole("option", { name, exact: true }).click();
+    await expect(list(page)).toBeHidden();
+  }
+
+  test("[language-shown] the language in force by its own name and flag, with no Automatic entry", async ({ page }) => {
+    await open(page, "/components/language-picker");
+    await expect(language(page)).toContainText("English");
+    await expect(language(page).locator('.glim-select-glyph .glim-flag[data-flag="gb"]')).toHaveCount(1);
+    await language(page).click();
+    await expect(list(page).getByRole("option", { name: /automatic/i })).toHaveCount(0);
+  });
+
+  test("[language-list] every language by its own name with its flag, the languages of Spain with their regions' flags", async ({ page }) => {
+    await open(page, "/components/language-picker");
+    await language(page).click();
+    const options = list(page).getByRole("option");
+    await expect(options).toHaveCount(42);
+    await expect(options.locator(".glim-flag")).toHaveCount(42);
+    await expect(list(page).getByRole("option", { name: "日本語", exact: true })).toHaveCount(1);
+    for (const [name, flag] of [["Català", "es-ct"], ["Galego", "es-ga"], ["Euskara", "es-pv"]]) {
+      const drawn = list(page).getByRole("option", { name, exact: true }).locator(".glim-flag");
+      await expect(drawn).toHaveAttribute("data-flag", flag);
+      await expect.poll(() => drawn.evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(new RegExp(`/${flag}[-.][^/]*svg|^url\\("data:image\\/svg`));
+    }
+  });
+
+  test("[language-pick] a language hands back its code and the trigger shows it", async ({ page }) => {
+    await open(page, "/components/language-picker");
+    await pick(page, "Deutsch");
+    await expect(said(page)).toHaveText("de");
+    await expect(language(page)).toContainText("Deutsch");
+    await expect(language(page).locator('.glim-select-glyph .glim-flag[data-flag="de"]')).toHaveCount(1);
+  });
+
+  test("[language-hug] as wide as the language it shows, with the arrow every select has", async ({ page }) => {
+    await open(page, "/components/language-picker");
+    await pick(page, "Suomi");
+    const short = await width(language(page));
+    await pick(page, "Bahasa Indonesia");
+    const long = await width(language(page));
+    expect(long - short).toBeGreaterThan(20);
+    expect(long).toBeLessThan((await width(demo(page))) / 2);
+    await expect(language(page).locator(".glim-select-indicator")).toHaveCount(1);
+    await expect(region(page).locator(".glim-select-indicator")).toHaveCount(1);
+  });
+
+  test("[region-hug] a RegionPicker beside it is as wide as the country it shows", async ({ page }) => {
+    await open(page, "/components/language-picker");
+    const regions = page.getByRole("listbox", { name: "Region", exact: true });
+    const choose = async (name: string) => {
+      await region(page).click();
+      await regions.getByRole("option", { name, exact: true }).click();
+      await expect(regions).toBeHidden();
+    };
+    await choose("Chad");
+    const short = await width(region(page));
+    await choose("United Kingdom");
+    const long = await width(region(page));
+    expect(long - short).toBeGreaterThan(20);
+    expect(long).toBeLessThan((await width(demo(page))) / 2);
+  });
+});
+
 test.describe("ColorChoice", () => {
   const demo = (page: Page) => stage(page, "ColorChoiceBasic");
   const swatch = (page: Page) => demo(page).locator(".glim-color-choice-swatch");

@@ -714,6 +714,16 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "region-pick", when: "A country is picked", then: "It hands back the country code, and the trigger shows the country with its flag. Dates and numbers formatted with regionLocale() follow it." },
       { id: "region-back", when: "Automatic is picked again", then: "It hands back an empty code, so the region follows the browser again." },
       { id: "region-row", when: "It stands in a FieldRow", then: "The row names it, and it takes the select field's width there, the flag's slot as wide as the flag." },
+      { id: "region-hug", when: "It has width hug", then: "The trigger is as wide as the country it shows, so it matches a LanguagePicker beside it." },
+    ],
+  },
+  LanguagePicker: {
+    pattern: { name: "Select-only combobox", url: `${APG}combobox/examples/combobox-select-only/` },
+    rows: [
+      { id: "language-shown", when: "It shows the language in force", then: "The trigger names that language in its own words with its flag, and the list has no Automatic entry." },
+      { id: "language-list", when: "It opens", then: "Every language the app speaks stands by its own name with its flag before it. Catalan, Galician and Basque carry the flags of their regions." },
+      { id: "language-pick", when: "A language is picked", then: "It hands back the language code, and the trigger shows the language with its flag." },
+      { id: "language-hug", when: "It has width hug", then: "The trigger is as wide as the language it shows and follows the pick, its arrow at its end as on every select." },
     ],
   },
   ColorChoice: {

@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import type { RegionText } from "@glimstone/core";
+  import type { RegionText, SelectWidth } from "@glimstone/core";
 
   export type { RegionText } from "@glimstone/core";
 
@@ -12,6 +12,8 @@
     /** The field's name outside a FieldRow, such as `text.label`. Inside one the row gives it. */
     label?: string;
     hideLabel?: boolean;
+    /** `hug` keeps the trigger as wide as the country it shows, to match a LanguagePicker beside it. */
+    width?: SelectWidth;
     text?: RegionText;
     /** The browser's language tags in place of navigator.languages, for a preview or a test. */
     wanted?: readonly string[];
@@ -23,9 +25,9 @@
 </script>
 
 <script lang="ts">
-  import { createRawSnippet } from "svelte";
-  import { REGION_TEXT, regionFlag, regionOptions } from "@glimstone/core";
+  import { REGION_TEXT, regionOptions } from "@glimstone/core";
   import Select from "./Select.svelte";
+  import { flagGlyph } from "./flagGlyph.js";
   import type { SelectOption } from "./selectParts.svelte.js";
 
   // The region row of an app's Look page: the country whose dates and numbers
@@ -35,11 +37,7 @@
   let { value = $bindable(), onChange, lang, text = REGION_TEXT, wanted, class: className, ...rest }: RegionPickerProps = $props();
 
   const options = $derived<SelectOption[]>(
-    regionOptions(lang, text.auto, wanted).map(({ flag, ...option }) => {
-      if (!flag) return option;
-      const { flag: code, text: emoji } = regionFlag(flag);
-      return { ...option, glyph: createRawSnippet(() => ({ render: () => `<span class="glim-flag" data-flag="${code}" aria-hidden="true">${emoji}</span>` })) };
-    }),
+    regionOptions(lang, text.auto, wanted).map(({ flag, ...option }) => (flag ? { ...option, glyph: flagGlyph(flag) } : option)),
   );
 </script>
 
