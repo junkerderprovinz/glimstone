@@ -2,7 +2,9 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## Unreleased
+## 5.1.2 - 2026-12-11
+
+GlimStone 5.1.2 adds `LanguagePicker`, a language field that shows each language by its own name and flag, and lets `RegionPicker` keep the width of the country it shows, so the two line up on a Look page. In React and Vue a time field counts every wheel notch when two land in one frame.
 
 ## 🧩 Adopting apps
 

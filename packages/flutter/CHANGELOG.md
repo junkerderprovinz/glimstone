@@ -1,3 +1,7 @@
+## 5.1.2
+
+- No changes for Flutter. The language picker, the region picker's width, the hug select in a row and the time field's wheel are in the web packages.
+
 ## 5.1.1
 
 - `regionLocale` moves the app's locale to a picked country, or to the first device language that names one, as it does in the core. `GlimGlyphs.desktop` joins the glyphs.

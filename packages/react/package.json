@@ -1,6 +1,6 @@
 {
   "name": "@glimstone/react",
-  "version": "5.1.1",
+  "version": "5.1.2",
   "description": "GlimStone's components for React",
   "license": "AGPL-3.0-only",
   "repository": { "type": "git", "url": "git+https://github.com/junkerderprovinz/glimstone.git", "directory": "packages/react" },
@@ -16,7 +16,7 @@
     "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@glimstone/core": "5.1.1"
+    "@glimstone/core": "5.1.2"
   },
   "peerDependencies": {
     "@internationalized/date": "^3.12.4",
