@@ -1267,7 +1267,7 @@ const form = computed(() => relayFormOf(relay));
       />
       <H2>Rules</H2>
       <ul>
-        <li>Four routes in one picker: the project's relay, an own relay, an instance of the app, or no relay.</li>
+        <li>Three routes in one picker: the project's relay, an own relay, or an instance of the app. The hint says files go straight between the instances and the picked relay carries them only when that fails.</li>
         <li>
           Each route says what it is and what it needs. Only the project relay has limits, and they stand as a fact of their
           own. An own relay is never called limited.

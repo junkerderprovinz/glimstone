@@ -9,11 +9,13 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **The instance route of `RelayCard` means this instance serves the relay.** Picking it stores `serve` together with the mode `relayModeOf` gives, which is `"project"`, so the instance stays where the others still find it. `relayFormOf` shows the instance route only while the instance serves.
 - **On the instance route the address is this instance's own, as reached from outside.** Pass it as `address` there and keep the own relay's address for the own route. The kit tells the group where that relay is, and the others follow it without an address of their own.
 - **`onServe` is gone,** and so are the texts `serve` and `serveHint`. An app with texts of its own adds `serveAddress`, the label of that field.
+- **`RelayMode` no longer has `"off"`,** and `RELAY_FORMS` holds three routes. An app maps a stored `"off"` to `"project"`. The texts `off`, `offSentence`, `offNeed` and `picOff` are gone, and `hint` says how files travel.
 
 ## 🎨 Design
 
 - **One address field and no switch for an instance that serves the relay.** An instance nobody else reaches does not offer the route.
 - **The relay card calls the project's free relay ParleyPort** in all 42 languages, where it read "Project relay". It is the relay the project runs for every group.
+- **The relay card has no route without a relay.** Its hint says that files go straight between the instances and the picked relay carries them only when that fails, so the picker shows three relays and the picture no longer draws a stopped letter.
 
 ## 5.1.2 - 2026-12-11
 

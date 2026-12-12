@@ -8,13 +8,13 @@ import { fill } from "./fortressText.ts";
 import { PARLEYPORT_SVG } from "./relayMarks.ts";
 
 /** The routes in the order the picker shows them. */
-export const RELAY_FORMS = ["project", "own", "instance", "off"] as const;
+export const RELAY_FORMS = ["project", "own", "instance"] as const;
 
-/** The project's relay, one of the owner's own, this instance serving the relay for its group, or none. */
+/** The project's relay, one of the owner's own, or this instance serving the relay for its group. */
 export type RelayForm = (typeof RELAY_FORMS)[number];
 
 /** The relay this instance dials itself. An instance that serves the relay dials the project relay as well, where the others still find it. */
-export type RelayMode = "project" | "own" | "off";
+export type RelayMode = "project" | "own";
 
 /** What the relay carried for the group today against what it carries a day, as the kit's usage frame reports it. */
 export interface RelayUsage {
@@ -29,18 +29,15 @@ export interface RelayCardText {
   own: string;
   /** The route of an instance that serves the relay, with `{app}`. */
   instance: string;
-  off: string;
   /** With `{host}`. */
   projectSentence: string;
   projectLimits: string;
   ownSentence: string;
   instanceSentence: string;
-  offSentence: string;
   needLabel: string;
   projectNeed: string;
   ownNeed: string;
   instanceNeed: string;
-  offNeed: string;
   /** The address field on the own route. */
   address: string;
   /** The address field on the instance route, where this instance tells the others where to reach it. */
@@ -78,7 +75,6 @@ export interface RelayCardText {
   picRelay: string;
   /** With `{app}`. */
   picInstance: string;
-  picOff: string;
   /** Above the command that starts an own relay. */
   runOwn: string;
   copy: string;
@@ -108,14 +104,12 @@ const SENTENCE: Record<RelayForm, keyof RelayCardText> = {
   project: "projectSentence",
   own: "ownSentence",
   instance: "instanceSentence",
-  off: "offSentence",
 };
 
 const NEED: Record<RelayForm, keyof RelayCardText> = {
   project: "projectNeed",
   own: "ownNeed",
   instance: "instanceNeed",
-  off: "offNeed",
 };
 
 // The relay's limits are set in steps of 1000, so 2 GB reads as 2 and not 1.9.
@@ -150,20 +144,17 @@ export function relayFacts(input: RelayCardInput, text: RelayCardText, lang: str
   const { form } = input;
   const facts: RelayFact[] = [{ kind: "route", text: fill(text[SENTENCE[form]], { host: input.projectHost, app: input.app }) }];
   if (form === "project") facts.push({ kind: "limits", text: text.projectLimits });
-  if (form !== "off" && input.usage && input.usage.daily > 0) facts.push({ kind: "usage", text: relayUsageLine(input.usage, text, lang) });
+  if (input.usage && input.usage.daily > 0) facts.push({ kind: "usage", text: relayUsageLine(input.usage, text, lang) });
   facts.push({ kind: "need", lead: text.needLabel, text: text[NEED[form]] });
   if (form === "instance") facts.push({ kind: "cert", text: text.instanceCert, tip: text.instanceCertTip });
-  if (form !== "off") {
-    facts.push({ kind: "e2e", text: text.e2e, tip: text.e2eTip });
-    facts.push({ kind: "sees", lead: text.seesLabel, text: text.sees });
-    facts.push({ kind: "hidden", lead: text.notSeesLabel, text: text.notSees });
-  }
+  facts.push({ kind: "e2e", text: text.e2e, tip: text.e2eTip });
+  facts.push({ kind: "sees", lead: text.seesLabel, text: text.sees });
+  facts.push({ kind: "hidden", lead: text.notSeesLabel, text: text.notSees });
   return facts;
 }
 
 /** The badge beside the picker. The relay key comes from the group's words, so without a group nothing is dialled. */
 export function relayState(s: { form: RelayForm; grouped: boolean; connected: boolean }, text: RelayCardText): { tone: "neutral" | "ok" | "warn"; word: string } {
-  if (s.form === "off") return { tone: "neutral", word: text.off };
   if (!s.grouped) return { tone: "neutral", word: text.noGroup };
   return s.connected ? { tone: "ok", word: text.connected } : { tone: "warn", word: text.notConnected };
 }
@@ -173,7 +164,7 @@ export function relayCheck(
   s: { form: RelayForm; paired: boolean; connected: boolean; projectHost: string },
   text: RelayCardText,
 ): { title: string; lead: string; items: string[]; again: string } | null {
-  if (!s.paired || s.connected || s.form === "off") return null;
+  if (!s.paired || s.connected) return null;
   const first = s.form === "project" ? fill(text.checkProject, { host: s.projectHost }) : text.checkOwn;
   return { title: text.checkTitle, lead: text.checkLead, items: [first, text.checkFilter], again: text.checkAgain };
 }
@@ -247,7 +238,7 @@ export function relayFactGlyph(kind: RelayFact["kind"]): string {
   return paths && `${GLYPH}${paths}</svg>`;
 }
 
-const PIC: Record<RelayForm, keyof RelayCardText> = { project: "picRelay", own: "picRelay", instance: "picInstance", off: "picOff" };
+const PIC: Record<RelayForm, keyof RelayCardText> = { project: "picRelay", own: "picRelay", instance: "picInstance" };
 
 const at = (x: number, y: number, inner: string, cls?: string) => `<g transform="translate(${x} ${y})"${cls ? ` class="${cls}"` : ""}>${inner}</g>`;
 
@@ -272,20 +263,19 @@ const pill = (x: number, y: number, label: string) => {
 };
 
 // An instance by its top left corner: the app's mark where it hands one in, the accent node where not.
-const instance = (x: number, y: number, side: "here" | "there", mark?: string, faded = false) => {
+const instance = (x: number, y: number, side: "here" | "there", mark?: string) => {
   const drawn = mark ? `<image href="${esc(mark)}" x="${x}" y="${y}" width="56" height="56"/>` : `<circle class="glim-relay-node" cx="${x + 28}" cy="${y + 28}" r="20"/>`;
-  return `<g data-relay-node="${side}"${faded ? ' opacity="0.45"' : ""}>${drawn}</g>`;
+  return `<g data-relay-node="${side}">${drawn}</g>`;
 };
 
 const PARLEYPORT = PARLEYPORT_SVG.replace(/^<svg xmlns="[^"]*"/, '<svg x="148" y="38" width="64" height="62"');
 
 /**
  * The picture beside the facts: two networks, an instance in each, and how a
- * message gets across. A relay passes sealed letters on, an instance that is
- * the relay takes them itself, and without one they stop at the cross. It
- * draws with the theme's tokens through its classes, takes the hue of the card
- * it sits in, and moves only where the motion engine lets it. `mark` is the
- * app's own logo as a URL or data URI.
+ * message gets across. A relay passes sealed letters on, and an instance that
+ * is the relay takes them itself. It draws with the theme's tokens through its
+ * classes, takes the hue of the card it sits in, and moves only where the
+ * motion engine lets it. `mark` is the app's own logo as a URL or data URI.
  */
 export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", mark?: string): string {
   const areas = area(8, text.yourNetwork) + area(248, text.otherNetwork);
@@ -301,15 +291,6 @@ export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", ma
       travel("M90 70 Q180 46 270 70", "arc") +
       travel("M270 70 Q180 46 90 70", "arc", true) +
       parked(180, 58);
-  } else if (form === "off") {
-    body =
-      areas +
-      '<path class="glim-relay-path glim-relay-path--blocked" d="M92 70 H268"/>' +
-      '<path class="glim-relay-cross" data-relay-node="cross" d="M175 64l10 12M185 64l-10 12"/>' +
-      instance(32, 42, "here", mark) +
-      instance(272, 42, "there", mark, true) +
-      at(158, 70, `<g class="glim-relay-refused">${LETTER}</g>`) +
-      at(180, 70, '<circle class="glim-relay-refusal" r="6"/>');
   } else {
     body =
       areas +

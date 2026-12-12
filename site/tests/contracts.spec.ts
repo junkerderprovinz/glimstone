@@ -7193,15 +7193,14 @@ test.describe("RelayCard", () => {
   const state = (page: Page) => demo(page).locator('[data-relay="state"]');
   const pick = (page: Page, name: string) => demo(page).getByRole("radio", { name, exact: true }).click();
 
-  test("[relay-routes] four routes in one picker, with the state beside it", async ({ page }) => {
+  test("[relay-routes] three routes in one picker, with the state beside it", async ({ page }) => {
     await open(page, "/components/relay-card");
-    for (const name of ["ParleyPort", "Own relay", "Bravo instance", "No relay"]) await expect(demo(page).getByRole("radio", { name, exact: true })).toBeVisible();
+    for (const name of ["ParleyPort", "Own relay", "Bravo instance"]) await expect(demo(page).getByRole("radio", { name, exact: true })).toBeVisible();
+    await expect(demo(page).getByRole("radio")).toHaveCount(3);
     await expect(state(page)).toHaveText("Connected");
     await pick(page, "Own relay");
     await expect(said(page)).toHaveText("Route: own");
     await expect(state(page)).toHaveText("Relay not reachable");
-    await pick(page, "No relay");
-    await expect(state(page)).toHaveText("No relay");
   });
 
   test("[relay-limits] the project relay names its host, and its limits are an item of their own", async ({ page }) => {
@@ -7216,10 +7215,8 @@ test.describe("RelayCard", () => {
     await expect(fact(page, "usage")).toHaveText("Today 0.8 GB of 2 GB");
     await pick(page, "Own relay");
     await expect(fact(page, "usage")).toHaveText("Today 240 MB of 300 MB");
-    for (const name of ["Bravo instance", "No relay"]) {
-      await pick(page, name);
-      await expect(fact(page, "usage")).toHaveCount(0);
-    }
+    await pick(page, "Bravo instance");
+    await expect(fact(page, "usage")).toHaveCount(0);
   });
 
   test("[relay-own-unlimited] an own relay is never called limited", async ({ page }) => {
@@ -7272,15 +7269,12 @@ test.describe("RelayCard", () => {
     expect(await kinds(page)).toEqual(["route", "need", "cert", "e2e", "sees", "hidden"]);
   });
 
-  test("[relay-sees] what the relay sees and what it does not end the facts, and without a relay they are gone", async ({ page }) => {
+  test("[relay-sees] what the relay sees and what it does not end the facts", async ({ page }) => {
     await open(page, "/components/relay-card");
     await expect(fact(page, "sees")).toContainText("The relay sees: Which instance a message is for");
     await expect(fact(page, "hidden")).toContainText("The relay does not see: What your instances send each other");
     await expect(demo(page).getByRole("button", { name: "What the relay sees" })).toHaveCount(0);
     await expect(demo(page).locator('[data-relay="sees"]')).toHaveCount(0);
-    await pick(page, "No relay");
-    await expect(fact(page, "sees")).toHaveCount(0);
-    await expect(fact(page, "hidden")).toHaveCount(0);
   });
 
   test("[relay-glyphs] every fact but today's use starts with its glyph", async ({ page }) => {
@@ -7301,8 +7295,6 @@ test.describe("RelayCard", () => {
     await pick(page, "Bravo instance");
     await expect(picture).toHaveAttribute("aria-label", /^One Bravo is the relay itself/);
     await expect(picture.locator('[data-relay-node="relay"]')).toHaveCount(0);
-    await pick(page, "No relay");
-    await expect(picture.locator('[data-relay-node="cross"]')).toHaveCount(1);
   });
 
   test("[relay-mark] the picture draws the app's own mark for both instances", async ({ page }) => {

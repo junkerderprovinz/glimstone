@@ -23,8 +23,13 @@ import { de } from '../src/relayLocales/de.ts';
 const input = (more: Partial<RelayCardInput> = {}): RelayCardInput => ({ form: 'project', app: 'ArrowLoop', projectHost: 'relay.example.org', ...more });
 const kinds = (i: RelayCardInput) => relayFacts(i, en, 'en').map((f) => f.kind);
 
-test('the four routes stand in the picker order', () => {
-  assert.deepEqual(RELAY_FORMS, ['project', 'own', 'instance', 'off']);
+test('the three routes stand in the picker order', () => {
+  assert.deepEqual(RELAY_FORMS, ['project', 'own', 'instance']);
+});
+
+test('the hint says files go directly and the picked relay carries them only when that fails', () => {
+  assert.equal(en.hint, 'Your instances find each other through ParleyPort. Files go straight from instance to instance. Only when that fails does the relay you pick here carry them.');
+  assert.equal(de.hint, 'Deine Instanzen finden sich über ParleyPort. Dateien gehen direkt von Instanz zu Instanz. Nur wenn das nicht klappt, trägt sie das Relay, das du hier wählst.');
 });
 
 test('the project relay names its limits as a fact of their own', () => {
@@ -52,7 +57,6 @@ test("today's use shows for any relay that reports a daily limit", () => {
     assert.ok(!kinds(input({ form })).includes('usage'), form);
     assert.ok(!kinds(input({ form, usage: { used: 5, daily: 0 } })).includes('usage'), form);
   }
-  assert.ok(!kinds(input({ form: 'off', usage })).includes('usage'));
 });
 
 test("an own relay never carries the project relay's limits", () => {
@@ -67,10 +71,6 @@ test('the instance route names the app and its certificate', () => {
   const facts = relayFacts(input({ form: 'instance' }), en, 'en');
   assert.deepEqual(facts.map((f) => f.kind), ['route', 'need', 'cert', 'e2e', 'sees', 'hidden']);
   assert.equal(facts.find((f) => f.kind === 'cert')!.tip, en.instanceCertTip);
-});
-
-test('without a relay there is nothing to encrypt on the way and nothing a relay could see', () => {
-  assert.deepEqual(kinds(input({ form: 'off' })), ['route', 'need']);
 });
 
 test('what the relay sees and what it does not stand in the facts with their leads', () => {
@@ -98,8 +98,7 @@ test("the use is named in the limit's unit unless it would round to nothing", ()
   assert.equal(relayUsageLine({ used: 1_500_000_000, daily: 2_000_000_000 }, de, 'de'), 'Heute 1,5 GB von 2 GB');
 });
 
-test('the state says connected, not reachable, no group or no relay', () => {
-  assert.deepEqual(relayState({ form: 'off', grouped: true, connected: true }, en), { tone: 'neutral', word: 'No relay' });
+test('the state says connected, not reachable or no group', () => {
   assert.deepEqual(relayState({ form: 'project', grouped: false, connected: false }, en), { tone: 'neutral', word: 'No group yet' });
   assert.deepEqual(relayState({ form: 'own', grouped: true, connected: true }, en), { tone: 'ok', word: 'Connected' });
   assert.deepEqual(relayState({ form: 'own', grouped: true, connected: false }, en), { tone: 'warn', word: 'Relay not reachable' });
@@ -108,7 +107,6 @@ test('the state says connected, not reachable, no group or no relay', () => {
 test('what to check shows once paired and not connected, and names the project host', () => {
   assert.equal(relayCheck({ form: 'project', paired: false, connected: false, projectHost: 'r.example.org' }, en), null);
   assert.equal(relayCheck({ form: 'project', paired: true, connected: true, projectHost: 'r.example.org' }, en), null);
-  assert.equal(relayCheck({ form: 'off', paired: true, connected: false, projectHost: 'r.example.org' }, en), null);
   const project = relayCheck({ form: 'project', paired: true, connected: false, projectHost: 'r.example.org' }, en)!;
   assert.deepEqual(project.items, ['Can it reach the internet? It needs outgoing HTTPS on port 443 to r.example.org.', en.checkFilter]);
   assert.equal(relayCheck({ form: 'own', paired: true, connected: false, projectHost: 'r.example.org' }, en)!.items[0], en.checkOwn);
@@ -131,7 +129,6 @@ test('the address field asks for the relay on the own route and for this instanc
   assert.deepEqual(relayAddressField('own', en, 'ArrowLoop'), { label: en.address, example: 'wss://relay.example.org' });
   assert.deepEqual(relayAddressField('instance', en, 'ArrowLoop'), { label: en.serveAddress, example: 'https://arrowloop.example.org' });
   assert.equal(relayAddressField('project', en, 'ArrowLoop'), null);
-  assert.equal(relayAddressField('off', en, 'ArrowLoop'), null);
 });
 
 test('the host of an address, or the address when it is none', () => {
@@ -149,12 +146,11 @@ test('the instance route is this instance serving the relay', () => {
 test('an instance that serves keeps the project relay as the place the others find it', () => {
   assert.equal(relayModeOf('instance'), 'project');
   assert.equal(relayModeOf('own'), 'own');
-  assert.equal(relayModeOf('off'), 'off');
 });
 
 test('only an instance the others can reach offers to serve', () => {
-  assert.deepEqual(relayFormsFor(true), ['project', 'own', 'instance', 'off']);
-  assert.deepEqual(relayFormsFor(false), ['project', 'own', 'off']);
+  assert.deepEqual(relayFormsFor(true), ['project', 'own', 'instance']);
+  assert.deepEqual(relayFormsFor(false), ['project', 'own']);
 });
 
 test('the route picture is described and draws the relay only where there is one', () => {
@@ -162,8 +158,7 @@ test('the route picture is described and draws the relay only where there is one
   assert.match(project, /role="img"/);
   assert.match(project, /aria-label="Two instances in different networks talk through the relay/);
   assert.match(project, /data-relay-node="relay"/);
-  assert.doesNotMatch(relayRouteSvg('off', en), /data-relay-node="relay"/);
-  assert.match(relayRouteSvg('off', en), /data-relay-node="cross"/);
+  assert.doesNotMatch(relayRouteSvg('instance', en), /data-relay-node="relay"/);
   assert.match(relayRouteSvg('instance', { ...en, otherNetwork: 'A <b> & "c"' }), /A &lt;b&gt; &amp; &quot;c&quot;/);
 });
 
@@ -194,5 +189,4 @@ test('the letters travel only while the picture moves and rest where it stands s
   const svg = relayRouteSvg('project', en);
   assert.equal(svg.match(/class="glim-relay-letter /g)?.length, 4);
   assert.equal(svg.match(/class="glim-relay-parked"/g)?.length, 2);
-  assert.match(relayRouteSvg('off', en), /class="glim-relay-refused"/);
 });

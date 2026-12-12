@@ -903,7 +903,7 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   RelayCard: {
     rows: [
-      { id: "relay-routes", when: "Always", then: "One picker offers the project relay, an own relay, an instance of the app and no relay. Beside it the state says Connected, Relay not reachable, No group yet or No relay." },
+      { id: "relay-routes", when: "Always", then: "One picker offers the project relay, an own relay and an instance of the app. Beside it the state says Connected, Relay not reachable or No group yet." },
       { id: "relay-limits", when: "The project relay is picked", then: "Its sentence names the host, and its limits follow as a list item of their own." },
       { id: "relay-usage", when: "The relay reports a daily limit", then: "Today's use stands among the facts, under the limits on the project relay and also on an own relay started with a daily limit. A relay that reports no limit shows none." },
       { id: "relay-own-unlimited", when: "An own relay or an instance is picked", then: "Nothing on the card calls it limited, and no use is shown." },
@@ -911,7 +911,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "relay-plaintext", when: "An own relay's address starts with ws:// or http://", then: "A warning says that the relay key then crosses the network in plain text." },
       { id: "relay-check", when: "The instance is paired and its relay cannot be reached", then: "The card says what to check, and Check again asks the app to look again." },
       { id: "relay-serve", when: "The instance route is picked", then: "This instance serves the relay. Its address field asks where the others reach it from outside, and a line counts the instances connected to it. An instance the others cannot reach does not offer the route." },
-      { id: "relay-sees", when: "A relay is picked", then: "The facts end on what the relay sees and what it does not, each with its bold lead. There is no button or window for it, and without a relay both lines are gone." },
+      { id: "relay-sees", when: "A relay is picked", then: "The facts end on what the relay sees and what it does not, each with its bold lead. There is no button or window for it." },
       { id: "relay-glyphs", when: "A route is picked", then: "Every fact starts with a glyph of its own, the route's arrows, the gauge, the checklist, the shield, the lock and the open and crossed eye. Today's use has none, since it hangs under the line above." },
       { id: "relay-picture", when: "A route is picked", then: "The picture shows two networks and how a message gets across: through ParleyPort, marked Self-hosted on the own route, through an instance that is the relay, or not at all. A screen reader hears it described." },
       { id: "relay-mark", when: "The app hands in its mark", then: "Both instances in the picture wear the app's own logo. Without one they are dots in the accent." },
