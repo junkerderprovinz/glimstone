@@ -2368,6 +2368,22 @@
   .glim-art-stroke-ok { stroke: var(--art-ok); }
   .glim-art-fill-ok-shade { fill: var(--art-ok-shade); }
   .glim-art-stroke-ok-shade { stroke: var(--art-ok-shade); }
+  .glim-art-stop-accent { stop-color: var(--art-accent); }
+  .glim-art-stop-accent-shade { stop-color: var(--art-accent-shade); }
+  .glim-art-stop-stone { stop-color: var(--art-stone); }
+  .glim-art-stop-stone-shade { stop-color: var(--art-stone-shade); }
+  .glim-art-stop-deep { stop-color: var(--art-deep); }
+  .glim-art-stop-detail { stop-color: var(--art-detail); }
+  .glim-art-stop-cut { stop-color: var(--art-cut); }
+  .glim-art-stop-ok { stop-color: var(--art-ok); }
+  .glim-art-stop-ok-shade { stop-color: var(--art-ok-shade); }
+  /* An edge caught by light from the top left. It sits on a part beside its
+     fill class, so it strokes the outline and leaves the fill alone. */
+  .glim-art-rim {
+    stroke: var(--art-cut);
+    stroke-opacity: 0.18;
+    stroke-width: 0.6;
+  }
   .glim-travel-parcel { opacity: 0; }
   .glim-travel-ring {
     opacity: 0;

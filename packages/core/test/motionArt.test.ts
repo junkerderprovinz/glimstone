@@ -174,3 +174,15 @@ test("a picture's stone shade sinks toward the ground, never toward black", () =
   assert.match(body, /--art-stone-shade: color-mix\(in oklab, var\(--art-stone\) 55%, var\(--art-deep\)\);/);
   assert.doesNotMatch(body.match(/--art-stone-shade:[^;]+;/)![0], /black/);
 });
+
+test('every picture colour role can colour a gradient stop', () => {
+  for (const role of ['accent', 'accent-shade', 'stone', 'stone-shade', 'deep', 'detail', 'cut', 'ok', 'ok-shade']) {
+    assert.match(rule(`.glim-art-stop-${role}`).body, new RegExp(`stop-color: var\\(--art-${role}\\);`), role);
+  }
+});
+
+test('a rim lights an edge faintly in the brightest picture colour', () => {
+  const { body } = rule('.glim-art-rim');
+  assert.match(body, /stroke: var\(--art-cut\);/);
+  assert.match(body, /stroke-opacity: 0\.18;/);
+});
