@@ -246,14 +246,17 @@ const at = (x: number, y: number, inner: string, cls?: string) => `<g transform=
 
 // A message with the small lock of what is sealed end to end.
 const LETTER =
-  '<rect class="glim-relay-seal" x="-9" y="-6.5" width="18" height="13" rx="2.5"/>' +
-  '<path class="glim-relay-cut-line" d="M-6.8 -4.2 0 .8 6.8 -4.2" stroke-linejoin="round"/>' +
-  '<g transform="translate(7.5 5)"><circle class="glim-relay-ground" r="4.6"/><rect class="glim-relay-seal" x="-2.1" y="-.7" width="4.2" height="3.4" rx=".8"/><path class="glim-relay-shackle" d="M-1.3 -.7v-1a1.3 1.3 0 0 1 2.6 0v1"/></g>';
+  '<rect class="glim-relay-seal" x="-11" y="-8" width="22" height="16" rx="3"/>' +
+  '<path class="glim-relay-cut-line" d="M-8.4 -5.2 0 1 8.4 -5.2" stroke-linejoin="round"/>' +
+  '<g transform="translate(9 6)"><circle class="glim-relay-ground" r="5.4"/><rect class="glim-relay-seal" x="-2.5" y="-.8" width="5" height="4" rx="1"/><path class="glim-relay-shackle" d="M-1.6 -.8v-1.2a1.6 1.6 0 0 1 3.2 0v1.2"/></g>';
 
 const travel = (path: string, leg: "arc" | "in" | "out", back = false) =>
   `<g class="glim-relay-letter glim-relay-letter--${leg}${back ? " glim-relay-letter--back" : ""}" style="offset-path: path('${path}')"><g class="glim-relay-letter-size">${LETTER}</g></g>`;
 
 const parked = (x: number, y: number) => at(x, y, LETTER, "glim-relay-parked");
+
+// Each thing in the picture stands on a soft shadow, so the plates read as ground and not as boxes.
+const shadow = (cx: number, rx: number) => `<ellipse class="glim-relay-shadow" cx="${cx}" cy="99" rx="${rx}" ry="3.5"/>`;
 
 const area = (x: number, label: string) =>
   `<rect class="glim-relay-area" x="${x}" y="20" width="104" height="98" rx="18"/><text class="glim-relay-caption" x="${x + 52}" y="138" font-size="12" text-anchor="middle">${esc(label)}</text>`;
@@ -266,11 +269,14 @@ const pill = (x: number, y: number, label: string) => {
 
 // An instance by its top left corner: the app's mark where it hands one in, the accent node where not.
 const instance = (x: number, y: number, side: "here" | "there", mark?: string, faded = false) => {
-  const drawn = mark ? `<image href="${esc(mark)}" x="${x}" y="${y}" width="56" height="56"/>` : `<circle class="glim-relay-node" cx="${x + 28}" cy="${y + 28}" r="20"/>`;
-  return `<g data-relay-node="${side}"${faded ? ' opacity="0.45"' : ""}>${drawn}</g>`;
+  const drawn = mark ? `<image href="${esc(mark)}" x="${x - 4}" y="${y - 6}" width="64" height="64"/>` : `<circle class="glim-relay-node" cx="${x + 28}" cy="${y + 26}" r="22"/>`;
+  return `<g data-relay-node="${side}"${faded ? ' opacity="0.45"' : ""}>${shadow(x + 28, 22)}${drawn}</g>`;
 };
 
-const PARLEYPORT = PARLEYPORT_SVG.replace(/^<svg xmlns="[^"]*"/, '<svg x="148" y="38" width="64" height="62"');
+const PARLEYPORT = PARLEYPORT_SVG.replace(/^<svg xmlns="[^"]*"/, '<svg x="150" y="40" width="60" height="58"');
+
+// The way drawn twice: a soft track for its whole length and the moving dashes on it.
+const way = (d: string, cls = "glim-relay-path") => `<path class="glim-relay-track" d="${d}"/><path class="${cls}" d="${d}"/>`;
 
 // A piece of the picture at its depth, the networks at the back and the letters nearest.
 const part = (name: string, layer: number, inner: string) => `<g data-part="${name}"${layer ? ` class="glim-art-l${layer}"` : ""}>${inner}</g>`;
@@ -290,7 +296,7 @@ export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", ma
   if (form === "instance") {
     body =
       areas +
-      part("way", 1, '<path class="glim-relay-path" d="M90 70 Q180 46 270 70"/>' + at(60, 70, '<circle class="glim-relay-ring glim-relay-home" r="34"/>')) +
+      part("way", 1, way("M90 70 Q180 46 270 70") + at(60, 70, '<circle class="glim-relay-ring glim-relay-home" r="34"/>')) +
       part("here", 3, `<g class="glim-relay-hop glim-relay-home">${instance(32, 42, "here", mark)}</g>` + pill(60, 114, text.relay)) +
       part("there", 2, instance(272, 42, "there", mark)) +
       part("letters", 4, travel("M90 70 Q180 46 270 70", "arc") + travel("M270 70 Q180 46 90 70", "arc", true) + parked(180, 58));
@@ -300,7 +306,7 @@ export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", ma
       part(
         "way",
         1,
-        '<path class="glim-relay-path glim-relay-path--blocked" d="M92 70 H268"/>' +
+        way("M92 70 H268", "glim-relay-path glim-relay-path--blocked") +
           '<path class="glim-relay-cross" data-relay-node="cross" d="M175 64l10 12M185 64l-10 12"/>',
       ) +
       part("here", 2, instance(32, 42, "here", mark)) +
@@ -309,13 +315,15 @@ export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", ma
   } else {
     body =
       areas +
-      part("way", 1, '<path class="glim-relay-path" d="M90 70 Q120 58 148 70 M212 70 Q240 82 270 70"/>' + at(180, 70, '<circle class="glim-relay-ring" r="30"/>')) +
+      part("way", 1, way("M96 70 Q122 59 146 70 M214 70 Q238 81 264 70") + at(180, 70, '<circle class="glim-relay-ring" r="40"/>')) +
       part("here", 2, instance(32, 42, "here", mark)) +
       part("there", 2, instance(272, 42, "there", mark)) +
       part(
         "relay",
         3,
-        `<g class="glim-relay-hop" data-relay-node="relay">${PARLEYPORT}</g>` +
+        '<circle class="glim-relay-hub" cx="180" cy="70" r="34"/>' +
+          shadow(180, 20) +
+          `<g class="glim-relay-hop" data-relay-node="relay">${PARLEYPORT}</g>` +
           '<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">ParleyPort</text>' +
           (form === "own" ? pill(180, 155, text.selfHosted) : ""),
       ) +
@@ -326,8 +334,8 @@ export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", ma
           travel("M180 70 L210 70 Q240 82 270 70", "out") +
           travel("M270 70 Q240 82 210 70 L180 70", "in", true) +
           travel("M180 70 L150 70 Q120 58 90 70", "out", true) +
-          parked(120, 64) +
-          parked(240, 76),
+          parked(129, 65) +
+          parked(231, 75),
       );
   }
   const label = esc(fill(text[PIC[form]], { app }));

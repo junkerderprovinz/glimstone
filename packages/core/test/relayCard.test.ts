@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   RELAY_FORMS,
   relayCheck,
@@ -156,8 +157,8 @@ test("the picture shows the app's mark for both instances, or the accent node wi
   assert.doesNotMatch(withMark, /class="glim-relay-node"/);
   const plain = relayRouteSvg('project', en, 'ArrowLoop');
   assert.doesNotMatch(plain, /<image /);
-  assert.match(plain, /<g data-relay-node="here"><circle class="glim-relay-node"/);
-  assert.match(plain, /<g data-relay-node="there"><circle class="glim-relay-node"/);
+  assert.match(plain, /<g data-relay-node="here"><ellipse class="glim-relay-shadow"[^>]*\/><circle class="glim-relay-node"/);
+  assert.match(plain, /<g data-relay-node="there"><ellipse class="glim-relay-shadow"[^>]*\/><circle class="glim-relay-node"/);
 });
 
 test('a relay route shows ParleyPort in the middle, the own route marked as self-hosted', () => {
@@ -187,5 +188,20 @@ test('the route picture comes together like every picture, the networks at the b
     assert.match(svg, /<g data-part="way" class="glim-art-l1">/, form);
     assert.match(svg, /<g data-part="letters" class="glim-art-l4">/, form);
   }
-  assert.match(relayRouteSvg('project', en), /<g data-part="relay" class="glim-art-l3"><g class="glim-relay-hop"/);
+  assert.match(relayRouteSvg('project', en), /<g data-part="relay" class="glim-art-l3">.*<g class="glim-relay-hop"/);
+});
+
+test('the networks stand as plates without a dashed edge, each instance on its own shadow', () => {
+  const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
+  const area = css.slice(css.indexOf('.glim-relay-area {'), css.indexOf('}', css.indexOf('.glim-relay-area {')));
+  assert.doesNotMatch(area, /stroke-dasharray/);
+  for (const form of ['project', 'own', 'instance', 'off'] as const) {
+    assert.equal(relayRouteSvg(form, en).match(/class="glim-relay-shadow"/g)?.length, form === 'project' || form === 'own' ? 3 : 2, form);
+  }
+});
+
+test('a relay sits on a hub and every way runs on a track under its dashes', () => {
+  assert.match(relayRouteSvg('project', en), /<g data-part="relay" class="glim-art-l3"><circle class="glim-relay-hub" cx="180" cy="70" r="34"\/>/);
+  assert.doesNotMatch(relayRouteSvg('instance', en), /glim-relay-hub/);
+  for (const form of ['project', 'instance'] as const) assert.match(relayRouteSvg(form, en), /<g data-part="way" class="glim-art-l1"><path class="glim-relay-track"/, form);
 });
