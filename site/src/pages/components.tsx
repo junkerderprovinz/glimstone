@@ -1269,23 +1269,28 @@ const form = computed(() => relayFormOf(relay));
       <ul>
         <li>Three routes in one picker: the project's relay, an own relay, or an instance of the app. The hint says files go straight between the instances and the picked relay carries them only when that fails.</li>
         <li>
-          Each route says what it is and, for an own relay or an instance, what it needs. The facts stop at the encryption
-          line, and what the relay sees opens in a window behind a button of its own.
+          Each route says what it is, and the facts stop at the encryption line. What an own relay or an instance needs
+          sits in a Setup window, and what the relay sees in a window of its own that first says what the relay is.
         </li>
         <li>
-          Today's use stands right of the picker: a short meter against a daily limit, with the project relay's limits in
-          its info bubble, or only the amount for an own relay without a limit (<code>daily: 0</code>). An own relay is
-          never called limited. On a narrow card the use takes the line under the picker.
+          The buttons stand side by side in one row under the facts: Setup where the route needs it and What the relay
+          sees, both subtle, and Check again while the check shows.
+        </li>
+        <li>
+          Today's use stands right beside the state at the end of the row: a short meter against a daily limit, with the
+          project relay's limits in its info bubble, or only the amount for an own relay without a limit
+          (<code>daily: 0</code>). An own relay is never called limited. On a narrow card the use takes the line under
+          the picker.
         </li>
         <li>An address without TLS gets a warning, since the relay key then travels in the clear.</li>
         <li>
           The instance route means this instance serves the relay. The others follow it by themselves, so only this
-          instance takes an address: where it is reached from outside. Beside the picker it counts who is connected. An
+          instance takes an address: where it is reached from outside. Beside the state it counts who is connected. An
           instance nobody else reaches does not offer it.
         </li>
         <li>
-          With <code>ownRelay</code>, the own route shows the command that starts a relay under the address, in a field
-          with a Copy button.
+          With <code>ownRelay</code>, the own route's Setup window shows the command that starts a relay, in a field with
+          a Copy button.
         </li>
         <li>Once the instance is paired and its relay cannot be reached, the card says what to check.</li>
         <li>The picture shows two networks, an instance in each and how a message gets across.</li>

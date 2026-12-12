@@ -11,14 +11,20 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **`onServe` is gone,** and so are the texts `serve` and `serveHint`. An app with texts of its own adds `serveAddress`, the label of that field.
 - **`RelayMode` no longer has `"off"`,** and `RELAY_FORMS` holds three routes. An app maps a stored `"off"` to `"project"`. The texts `off`, `offSentence`, `offNeed` and `picOff` are gone, and `hint` says how files travel.
 - **`RelayCardText` gains `usedTodayOpen`** ("Today {used}"), the use of an own relay without a limit, and loses `projectNeed`. An app with texts of its own adds the one and drops the other. `usage` with `daily: 0` now means a relay without a limit and shows its traffic.
-- **`relayFacts` takes no language any more** and returns only the route, need, cert and e2e facts. Today's use comes from the new `relayReadout`, and `RelayCardInput` takes `serving` and `serveClients` for it.
+- **`relayFacts` takes no language any more** and returns only the route and e2e facts. What an own relay or an instance needs comes from the new `relaySetup`, null on the project relay. Today's use comes from the new `relayReadout`, and `RelayCardInput` takes `serving` and `serveClients` for it.
+- **`RelayCardText` gains `seesLead` and `setupTitle`**, the first sentence of the window on what the relay sees and the name of the Setup button and window. An app with texts of its own adds both, and its `runOwn` now points to the relay card, not to a field above it.
+- **An app with its own copy of `tokens.css` takes it again** for the relay card's row of buttons and the head row.
 
 ## 🎨 Design
 
 - **One address field and no switch for an instance that serves the relay.** An instance nobody else reaches does not offer the route.
 - **The relay card calls the project's free relay ParleyPort** in all 42 languages, where it read "Project relay". It is the relay the project runs for every group.
 - **The relay card has no route without a relay.** Its hint says that files go straight between the instances and the picked relay carries them only when that fails, so the picker shows three relays and the picture no longer draws a stopped letter.
-- **The relay card carries fewer words.** Today's use stands right of the picker as a short meter with the project relay's limits in an info bubble, or as a plain amount for an own relay without a limit, and the count of connected instances takes that spot while this instance serves. The body keeps the route, what it needs and the encryption line, and what the relay sees opens in a small window behind a button.
+- **The relay card carries fewer words.** Today's use stands right of the picker as a short meter with the project relay's limits in an info bubble, or as a plain amount for an own relay without a limit, and the count of connected instances takes that spot while this instance serves. The body keeps the route and the encryption line, and what the relay sees opens in a window behind a button.
+- **Today's use stands right beside the relay card's state**, both at the end of the head row.
+- **The relay card's setup steps open in a Setup window.** On an own relay or an instance a subtle Setup button opens what the route needs, the certificate line and the command that starts an own relay.
+- **The relay card's buttons stand side by side in one row**: Setup, What the relay sees, and Check again while the check shows.
+- **The window on what the relay sees is wider and first says what the relay is**, in all 42 languages.
 
 ## 5.1.2 - 2026-12-11
 

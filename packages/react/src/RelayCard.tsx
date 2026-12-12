@@ -8,8 +8,10 @@ import {
   relayPlaintext,
   relayReadout,
   relayRouteSvg,
+  relaySetup,
   relayState,
   type RelayCardText,
+  type RelayFact,
   type RelayForm,
   type RelayUsage,
 } from "@glimstone/core";
@@ -64,7 +66,7 @@ export interface RelayCardProps {
   onPick: (form: RelayForm) => void;
   onAddress: (address: string) => void;
   onRefresh?: () => void;
-  /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
+  /** The command that starts an own relay, such as a `docker run` line, offered to copy in the setup window of the own route. */
   ownRelay?: string;
   /** The app's own logo as a URL or data URI, drawn for both instances in the picture. Without one they are accent dots. */
   mark?: string;
@@ -97,9 +99,12 @@ export function RelayCard({
   const badge = relayState({ form, grouped, connected }, text);
   const check = relayCheck({ form, paired, connected, projectHost }, text);
   const facts = relayFacts({ form, app, projectHost }, text);
+  const setup = relaySetup({ form, app, projectHost }, text);
   const readout = relayReadout({ form, app, projectHost, usage, serving, serveClients }, text, lang);
   const field = relayAddressField(form, text, app);
   const [seesOpen, setSeesOpen] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(false);
+  const closeAction = [{ label: text.close, labelKey: "common.close", glyph: <IconClose />, wayOut: true }];
   return (
     <div data-glim="RelayCard">
       <Card title={text.title} hint={text.hint} hueIndex={hueIndex}>
@@ -121,22 +126,7 @@ export function RelayCard({
           </div>
           <div className="glim-relay-main">
             <div className="glim-relay-column">
-              <ul className="glim-relay-facts">
-                {facts.map((f) => (
-                  <li key={f.kind} className="glim-relay-fact" data-relay-fact={f.kind}>
-                    <span className="glim-relay-fact-glyph" dangerouslySetInnerHTML={{ __html: relayFactGlyph(f.kind) }} />
-                    <span className="glim-relay-fact-text">
-                      {f.lead && (
-                        <>
-                          <strong className="glim-relay-lead">{f.lead}</strong>{" "}
-                        </>
-                      )}
-                      {f.text}
-                      {f.tip && <InfoBubble tip={f.tip} />}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <Facts facts={facts} />
               {field && (
                 <div className="glim-relay-control" data-relay="address">
                   <FieldRow label={field.label}>
@@ -149,12 +139,6 @@ export function RelayCard({
                   )}
                 </div>
               )}
-              {form === "own" && ownRelay && (
-                <div className="glim-relay-control" data-relay="run-own">
-                  <p className="glim-relay-said">{text.runOwn}</p>
-                  <CopyField value={ownRelay} label={text.runOwn} text={{ copy: text.copy, copied: text.copied }} />
-                </div>
-              )}
               {check && (
                 <section className="glim-relay-check" data-relay="check">
                   <h3 className="glim-relay-check-title">{check.title}</h3>
@@ -164,22 +148,22 @@ export function RelayCard({
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                  {onRefresh && (
-                    <div className="glim-relay-again">
-                      <Button label={check.again} labelKey="relay.checkAgain" glyph={<IconResetArrow />} onClick={onRefresh} />
-                    </div>
-                  )}
                 </section>
               )}
-              <Button className="glim-relay-sees-open" tone="subtle" label={text.seesTitle} labelKey="relay.seesTitle" glyph={<IconEye />} onClick={() => setSeesOpen(true)} />
+              <div className="glim-relay-actions">
+                {setup && <Button className="glim-relay-setup-open" tone="subtle" label={text.setupTitle} labelKey="relay.setupTitle" glyph={<SetupGlyph />} onClick={() => setSetupOpen(true)} />}
+                <Button className="glim-relay-sees-open" tone="subtle" label={text.seesTitle} labelKey="relay.seesTitle" glyph={<IconEye />} onClick={() => setSeesOpen(true)} />
+                {check && onRefresh && <Button className="glim-relay-again" label={check.again} labelKey="relay.checkAgain" glyph={<IconResetArrow />} onClick={onRefresh} />}
+              </div>
             </div>
             <div className="glim-relay-pic" dangerouslySetInnerHTML={{ __html: relayRouteSvg(form, text, app, mark) }} />
           </div>
         </div>
       </Card>
       {seesOpen && (
-        <Window title={text.seesTitle} size="small" text={{ cancel: text.close, close: text.close }} actions={[{ label: text.close, labelKey: "common.close", glyph: <IconClose />, wayOut: true }]} onClose={() => setSeesOpen(false)}>
+        <Window title={text.seesTitle} size="normal" text={{ cancel: text.close, close: text.close }} actions={closeAction} onClose={() => setSeesOpen(false)}>
           <div className="glim-relay-sees" data-relay="sees">
+            <p>{text.seesLead}</p>
             <p>
               <strong className="glim-relay-lead">{text.seesLabel}</strong> {text.sees}
             </p>
@@ -189,6 +173,43 @@ export function RelayCard({
           </div>
         </Window>
       )}
+      {setupOpen && setup && (
+        <Window title={text.setupTitle} size="normal" text={{ cancel: text.close, close: text.close }} actions={closeAction} onClose={() => setSetupOpen(false)}>
+          <div className="glim-relay-setup" data-relay="setup">
+            <Facts facts={setup} />
+            {form === "own" && ownRelay && (
+              <div className="glim-relay-control" data-relay="run-own">
+                <p className="glim-relay-said">{text.runOwn}</p>
+                <CopyField value={ownRelay} label={text.runOwn} text={{ copy: text.copy, copied: text.copied }} />
+              </div>
+            )}
+          </div>
+        </Window>
+      )}
     </div>
   );
 }
+
+function Facts({ facts }: { facts: RelayFact[] }) {
+  return (
+    <ul className="glim-relay-facts">
+      {facts.map((f) => (
+        <li key={f.kind} className="glim-relay-fact" data-relay-fact={f.kind}>
+          <span className="glim-relay-fact-glyph" dangerouslySetInnerHTML={{ __html: relayFactGlyph(f.kind) }} />
+          <span className="glim-relay-fact-text">
+            {f.lead && (
+              <>
+                <strong className="glim-relay-lead">{f.lead}</strong>{" "}
+              </>
+            )}
+            {f.text}
+            {f.tip && <InfoBubble tip={f.tip} />}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// The setup steps read as a checklist, the glyph their need line carries.
+const SetupGlyph = () => <span className="glim-relay-glyph" dangerouslySetInnerHTML={{ __html: relayFactGlyph("need") }} />;

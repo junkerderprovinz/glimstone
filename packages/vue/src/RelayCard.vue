@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, h, ref, type FunctionalComponent } from "vue";
 import {
   fill,
   relayAddressField,
@@ -10,6 +10,7 @@ import {
   relayPlaintext,
   relayReadout,
   relayRouteSvg,
+  relaySetup,
   relayState,
   type RelayCardText,
   type RelayForm,
@@ -62,7 +63,7 @@ const props = withDefaults(
     /** A route was picked. Picking the instance route means this instance serves, and the app stores that with the address. */
     onPick: (form: RelayForm) => void;
     onRefresh?: () => void;
-    /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
+    /** The command that starts an own relay, such as a `docker run` line, offered to copy in the setup window of the own route. */
     ownRelay?: string;
     /** The app's own logo as a URL or data URI, drawn for both instances in the picture. Without one they are accent dots. */
     mark?: string;
@@ -77,7 +78,12 @@ const badge = computed(() => relayState(props, props.text));
 const check = computed(() => relayCheck(props, props.text));
 const facts = computed(() => relayFacts(props, props.text));
 const readout = computed(() => relayReadout(props, props.text, props.lang));
+const setup = computed(() => relaySetup(props, props.text));
 const seesOpen = ref(false);
+const setupOpen = ref(false);
+const closeAction = computed(() => [{ label: props.text.close, labelKey: "common.close", glyph: IconClose, wayOut: true }]);
+// The setup steps read as a checklist, the glyph their need line carries.
+const SetupGlyph: FunctionalComponent = () => h("span", { class: "glim-relay-glyph", innerHTML: relayFactGlyph("need") });
 const field = computed(() => relayAddressField(props.form, props.text, props.app));
 const items = computed(() => relayFormsFor(props.canServe).map((f) => ({ id: f, label: f === "instance" ? fill(props.text.instance, { app: props.app }) : props.text[f] })));
 </script>
@@ -111,30 +117,42 @@ const items = computed(() => relayFormsFor(props.canServe).map((f) => ({ id: f, 
               </FieldRow>
               <p v-if="form === 'own' && !addressError && relayPlaintext(address)" class="glim-relay-warning" role="status">{{ text.plaintextWarning }}</p>
             </div>
-            <div v-if="form === 'own' && ownRelay" class="glim-relay-control" data-relay="run-own">
-              <p class="glim-relay-said">{{ text.runOwn }}</p>
-              <CopyField :value="ownRelay" :label="text.runOwn" :text="{ copy: text.copy, copied: text.copied }" />
-            </div>
             <section v-if="check" class="glim-relay-check" data-relay="check">
               <h3 class="glim-relay-check-title">{{ check.title }}</h3>
               <p>{{ check.lead }}</p>
               <ul class="glim-relay-check-items">
                 <li v-for="item in check.items" :key="item">{{ item }}</li>
               </ul>
-              <div v-if="onRefresh" class="glim-relay-again">
-                <Button :label="check.again" label-key="relay.checkAgain" :glyph="IconResetArrow" @click="onRefresh?.()" />
-              </div>
             </section>
-            <Button class="glim-relay-sees-open" tone="subtle" :label="text.seesTitle" label-key="relay.seesTitle" :glyph="IconEye" @click="seesOpen = true" />
+            <div class="glim-relay-actions">
+              <Button v-if="setup" class="glim-relay-setup-open" tone="subtle" :label="text.setupTitle" label-key="relay.setupTitle" :glyph="SetupGlyph" @click="setupOpen = true" />
+              <Button class="glim-relay-sees-open" tone="subtle" :label="text.seesTitle" label-key="relay.seesTitle" :glyph="IconEye" @click="seesOpen = true" />
+              <Button v-if="check && onRefresh" class="glim-relay-again" :label="check.again" label-key="relay.checkAgain" :glyph="IconResetArrow" @click="onRefresh?.()" />
+            </div>
           </div>
           <div class="glim-relay-pic" v-html="relayRouteSvg(form, text, app, mark)" />
         </div>
       </div>
     </Card>
-    <Window v-if="seesOpen" :title="text.seesTitle" size="small" :text="{ cancel: text.close, close: text.close }" :actions="[{ label: text.close, labelKey: 'common.close', glyph: IconClose, wayOut: true }]" @close="seesOpen = false">
+    <Window v-if="seesOpen" :title="text.seesTitle" size="normal" :text="{ cancel: text.close, close: text.close }" :actions="closeAction" @close="seesOpen = false">
       <div class="glim-relay-sees" data-relay="sees">
+        <p>{{ text.seesLead }}</p>
         <p><strong class="glim-relay-lead">{{ text.seesLabel }}</strong> {{ text.sees }}</p>
         <p><strong class="glim-relay-lead">{{ text.notSeesLabel }}</strong> {{ text.notSees }}</p>
+      </div>
+    </Window>
+    <Window v-if="setupOpen && setup" :title="text.setupTitle" size="normal" :text="{ cancel: text.close, close: text.close }" :actions="closeAction" @close="setupOpen = false">
+      <div class="glim-relay-setup" data-relay="setup">
+        <ul class="glim-relay-facts">
+          <li v-for="f in setup" :key="f.kind" class="glim-relay-fact" :data-relay-fact="f.kind">
+            <span class="glim-relay-fact-glyph" v-html="relayFactGlyph(f.kind)" />
+            <span class="glim-relay-fact-text"><template v-if="f.lead"><strong class="glim-relay-lead">{{ f.lead }}</strong>{{ " " }}</template>{{ f.text }}<InfoBubble v-if="f.tip" :tip="f.tip" /></span>
+          </li>
+        </ul>
+        <div v-if="form === 'own' && ownRelay" class="glim-relay-control" data-relay="run-own">
+          <p class="glim-relay-said">{{ text.runOwn }}</p>
+          <CopyField :value="ownRelay" :label="text.runOwn" :text="{ copy: text.copy, copied: text.copied }" />
+        </div>
       </div>
     </Window>
   </div>

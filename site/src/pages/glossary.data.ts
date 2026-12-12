@@ -1154,7 +1154,7 @@ export const GLOSSARY: GlossarySection[] = [
         en: "Relay card",
         de: "Relay-Karte",
         proposal: true,
-        code: ["RelayCard", "relayFacts", "relayReadout", ".glim-relay-body"],
+        code: ["RelayCard", "relayFacts", "relaySetup", "relayReadout", ".glim-relay-body"],
         components: ["RelayCard"],
         text: {
           en: "The settings card that picks the relay a group of paired instances talks through: the route, what it needs, today's use and what to check.",

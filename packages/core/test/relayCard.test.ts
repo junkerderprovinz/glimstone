@@ -14,6 +14,7 @@ import {
   relayPlaintext,
   relayRouteSvg,
   relayReadout,
+  relaySetup,
   relayState,
   relayUsageLine,
   type RelayCardInput,
@@ -33,20 +34,30 @@ test('the hint says files go directly and the picked relay carries them only whe
   assert.equal(de.hint, 'Deine Instanzen finden sich über ParleyPort. Dateien gehen direkt von Instanz zu Instanz. Nur wenn das nicht klappt, trägt sie das Relay, das du hier wählst.');
 });
 
-test('the facts say the route, what it needs, and that everything is encrypted', () => {
-  assert.deepEqual(kinds(input()), ['route', 'e2e']);
-  assert.deepEqual(kinds(input({ form: 'own' })), ['route', 'need', 'e2e']);
-  assert.deepEqual(kinds(input({ form: 'instance' })), ['route', 'need', 'cert', 'e2e']);
+test('the card says the route and that everything is encrypted, whatever the route', () => {
+  for (const form of RELAY_FORMS) assert.deepEqual(kinds(input({ form })), ['route', 'e2e'], form);
   const facts = relayFacts(input(), en);
   assert.equal(facts[0]!.text, 'The project runs ParleyPort at relay.example.org, free of charge.');
   assert.equal(facts[1]!.tip, en.e2eTip);
 });
 
-test('the need line leads with its label', () => {
-  const need = relayFacts(input({ form: 'own' }), en).find((f) => f.kind === 'need')!;
-  assert.equal(need.lead, 'You need:');
-  assert.equal(need.text, en.ownNeed);
-  assert.equal(relayFacts(input({ form: 'instance' }), de).find((f) => f.kind === 'need')!.text, de.instanceNeed);
+test('the project relay needs no setup', () => {
+  assert.equal(relaySetup(input(), en), null);
+});
+
+test('the setup of an own relay says what it needs, led by its label', () => {
+  const steps = relaySetup(input({ form: 'own' }), en)!;
+  assert.deepEqual(steps.map((f) => f.kind), ['need']);
+  assert.equal(steps[0]!.lead, 'You need:');
+  assert.equal(steps[0]!.text, en.ownNeed);
+});
+
+test('the setup of an instance says what it needs and names its certificate with a tip', () => {
+  const steps = relaySetup(input({ form: 'instance' }), de)!;
+  assert.deepEqual(steps.map((f) => f.kind), ['need', 'cert']);
+  assert.equal(steps[0]!.text, de.instanceNeed);
+  assert.equal(steps[1]!.text, de.instanceCert);
+  assert.equal(steps[1]!.tip, de.instanceCertTip);
 });
 
 test("today's use stays out of the facts", () => {
@@ -56,10 +67,9 @@ test("today's use stays out of the facts", () => {
   }
 });
 
-test('the instance route names its certificate with a tip', () => {
-  const cert = relayFacts(input({ form: 'instance' }), en).find((f) => f.kind === 'cert')!;
-  assert.equal(cert.text, en.instanceCert);
-  assert.equal(cert.tip, en.instanceCertTip);
+test('the window on what the relay sees starts by saying what the relay is', () => {
+  assert.equal(en.seesLead, 'The relay passes messages between your instances when they cannot reach each other directly. They are end-to-end encrypted, so it only sees the envelope.');
+  assert.equal(de.setupTitle, 'Einrichtung');
 });
 
 test('every fact starts with a glyph of its own', () => {

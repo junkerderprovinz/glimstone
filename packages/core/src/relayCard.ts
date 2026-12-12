@@ -56,11 +56,15 @@ export interface RelayCardText {
   /** Today's use on a relay without a limit, with `{used}`. */
   usedTodayOpen: string;
   seesTitle: string;
+  /** The first line of the window on what the relay sees: what the relay is. */
+  seesLead: string;
   seesLabel: string;
   sees: string;
   notSeesLabel: string;
   notSees: string;
   close: string;
+  /** The button and the window with the steps that set up an own relay or this instance as the relay. */
+  setupTitle: string;
   checkTitle: string;
   checkLead: string;
   /** With `{host}`. */
@@ -137,20 +141,27 @@ export function relayUsageLine(usage: RelayUsage, text: RelayCardText, lang: str
 }
 
 /**
- * The facts beside the picture, in the order the card shows them: the route,
- * what a route of the owner's needs, and that the relay reads none of it.
- * Today's use stands beside the picker instead, see relayReadout.
+ * The facts beside the picture: the route and that the relay reads none of
+ * it. What a route of the owner's needs is in its setup, see relaySetup, and
+ * today's use stands beside the picker, see relayReadout.
  */
 export function relayFacts(input: RelayCardInput, text: RelayCardText): RelayFact[] {
-  const { form } = input;
-  const facts: RelayFact[] = [{ kind: "route", text: fill(text[SENTENCE[form]], { host: input.projectHost, app: input.app }) }];
-  if (form === "own") facts.push({ kind: "need", lead: text.needLabel, text: text.ownNeed });
-  if (form === "instance") {
-    facts.push({ kind: "need", lead: text.needLabel, text: text.instanceNeed });
-    facts.push({ kind: "cert", text: text.instanceCert, tip: text.instanceCertTip });
+  return [
+    { kind: "route", text: fill(text[SENTENCE[input.form]], { host: input.projectHost, app: input.app }) },
+    { kind: "e2e", text: text.e2e, tip: text.e2eTip },
+  ];
+}
+
+/** The steps of the setup window, or null for the project relay, which needs none. */
+export function relaySetup(input: RelayCardInput, text: RelayCardText): RelayFact[] | null {
+  if (input.form === "own") return [{ kind: "need", lead: text.needLabel, text: text.ownNeed }];
+  if (input.form === "instance") {
+    return [
+      { kind: "need", lead: text.needLabel, text: text.instanceNeed },
+      { kind: "cert", text: text.instanceCert, tip: text.instanceCertTip },
+    ];
   }
-  facts.push({ kind: "e2e", text: text.e2e, tip: text.e2eTip });
-  return facts;
+  return null;
 }
 
 /** What stands beside the picker. */
