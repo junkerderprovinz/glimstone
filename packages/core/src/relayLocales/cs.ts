@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const cs: RelayCardText = {
   title: "Přeposílač",
   hint: "Ve stejné síti spolu tvoje instance mluví přímo. Jinak se k sobě dostanou přes přeposílač, který zprávy předává a nemůže je číst.",
-  project: "Přeposílač projektu",
+  project: "ParleyPort",
   own: "Vlastní přeposílač",
   instance: "Instance {app}",
   off: "Bez přeposílače",

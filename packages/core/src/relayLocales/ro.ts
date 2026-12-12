@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const ro: RelayCardText = {
   title: "Relay",
   hint: "În aceeași rețea, instanțele tale comunică direct între ele. În rest, ajung una la alta printr-un relay, care transmite mesajele mai departe și nu le poate citi.",
-  project: "Relay-ul proiectului",
+  project: "ParleyPort",
   own: "Relay propriu",
   instance: "Instanță {app}",
   off: "Fără relay",

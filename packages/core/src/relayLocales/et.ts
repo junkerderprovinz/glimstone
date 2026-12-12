@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const et: RelayCardText = {
   title: "Edastaja",
   hint: "Samas võrgus suhtlevad su eksemplarid otse omavahel. Mujal jõuavad nad üksteiseni edastaja kaudu, mis annab sõnumid edasi ega saa neid lugeda.",
-  project: "Projekti edastaja",
+  project: "ParleyPort",
   own: "Oma edastaja",
   instance: "{app} eksemplar",
   off: "Edastajata",

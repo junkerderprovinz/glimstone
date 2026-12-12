@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const ja: RelayCardText = {
   title: "リレー",
   hint: "同じネットワークにあるインスタンス同士は直接やり取りします。それ以外の場合はリレーを通じてつながります。リレーはメッセージを中継するだけで、中身は読めません。",
-  project: "プロジェクトのリレー",
+  project: "ParleyPort",
   own: "自分のリレー",
   instance: "{app}インスタンス",
   off: "リレーなし",

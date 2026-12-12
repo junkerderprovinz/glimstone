@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const tr: RelayCardText = {
   title: "Röle",
   hint: "Aynı ağda örneklerin birbiriyle doğrudan konuşur. Diğer durumlarda birbirine bir röle üzerinden ulaşır. Röle mesajları iletir ve onları okuyamaz.",
-  project: "Proje rölesi",
+  project: "ParleyPort",
   own: "Kendi rölen",
   instance: "{app} örneği",
   off: "Röle yok",

@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const ms: RelayCardText = {
   title: "Relay",
   hint: "Dalam rangkaian yang sama, instans anda berhubung terus antara satu sama lain. Di tempat lain, instans anda saling berhubung melalui relay, yang menghantar mesej dan tidak dapat membacanya.",
-  project: "Relay projek",
+  project: "ParleyPort",
   own: "Relay sendiri",
   instance: "Instans {app}",
   off: "Tiada relay",

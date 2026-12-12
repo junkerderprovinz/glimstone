@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const fi: RelayCardText = {
   title: "Rele",
   hint: "Samassa verkossa instanssisi puhuvat suoraan keskenään. Muualla ne tavoittavat toisensa releen kautta, joka välittää viestit eikä pysty lukemaan niitä.",
-  project: "Projektin rele",
+  project: "ParleyPort",
   own: "Oma rele",
   instance: "{app}-instanssi",
   off: "Ei relettä",

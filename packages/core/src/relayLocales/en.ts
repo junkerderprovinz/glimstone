@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const en: RelayCardText = {
   title: "Relay",
   hint: "On the same network your instances talk to each other directly. Elsewhere they reach each other through a relay, which passes the messages on and cannot read them.",
-  project: "Project relay",
+  project: "ParleyPort",
   own: "Own relay",
   instance: "{app} instance",
   off: "No relay",

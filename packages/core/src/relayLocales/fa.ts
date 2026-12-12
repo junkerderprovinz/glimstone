@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const fa: RelayCardText = {
   title: "رله",
   hint: "وقتی نمونه‌هایت در یک شبکه باشند، مستقیم با هم حرف می‌زنند. در غیر این صورت از طریق یک رله به هم می‌رسند که پیام‌ها را منتقل می‌کند و نمی‌تواند آن‌ها را بخواند.",
-  project: "رلهٔ پروژه",
+  project: "ParleyPort",
   own: "رلهٔ شخصی",
   instance: "نمونهٔ {app}",
   off: "بدون رله",

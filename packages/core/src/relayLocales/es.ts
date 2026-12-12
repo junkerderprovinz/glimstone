@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const es: RelayCardText = {
   title: "Repetidor",
   hint: "En la misma red, tus instancias hablan directamente entre sí. En otros casos se comunican a través de un repetidor, que pasa los mensajes y no puede leerlos.",
-  project: "Repetidor del proyecto",
+  project: "ParleyPort",
   own: "Repetidor propio",
   instance: "Instancia de {app}",
   off: "Sin repetidor",

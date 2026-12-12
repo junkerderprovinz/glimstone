@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const hu: RelayCardText = {
   title: "Relay",
   hint: "Ugyanazon a hálózaton a példányaid közvetlenül beszélnek egymással. Máshol egy relayen keresztül érik el egymást, amely továbbadja az üzeneteket, és nem tudja elolvasni őket.",
-  project: "Projekt-relay",
+  project: "ParleyPort",
   own: "Saját relay",
   instance: "{app}-példány",
   off: "Nincs relay",

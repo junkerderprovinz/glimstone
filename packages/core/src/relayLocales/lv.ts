@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const lv: RelayCardText = {
   title: "Relay",
   hint: "Vienā tīklā tavas instances sazinās tieši cita ar citu. Citur tās sasniedz cita citu caur relay, kas nodod ziņojumus tālāk un nevar tos izlasīt.",
-  project: "Projekta relay",
+  project: "ParleyPort",
   own: "Savs relay",
   instance: "{app} instance",
   off: "Bez relay",

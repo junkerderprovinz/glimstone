@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const bg: RelayCardText = {
   title: "Препредавател",
   hint: "В една и съща мрежа инстанциите ти говорят директно една с друга. Иначе се свързват чрез препредавател, който предава съобщенията и не може да ги чете.",
-  project: "Препредавател на проекта",
+  project: "ParleyPort",
   own: "Собствен препредавател",
   instance: "{app} инстанция",
   off: "Без препредавател",

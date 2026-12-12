@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const uk: RelayCardText = {
   title: "Реле",
   hint: "В одній мережі твої екземпляри спілкуються між собою напряму. В інших випадках вони зв'язуються через реле, яке передає повідомлення далі й не може їх прочитати.",
-  project: "Реле проєкту",
+  project: "ParleyPort",
   own: "Власне реле",
   instance: "Екземпляр {app}",
   off: "Без реле",

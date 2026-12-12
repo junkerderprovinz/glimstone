@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const he: RelayCardText = {
   title: "ממסר",
   hint: "באותה רשת המופעים שלך מדברים זה עם זה ישירות. במקרים אחרים הם מגיעים זה לזה דרך ממסר, שמעביר את ההודעות ולא יכול לקרוא אותן.",
-  project: "ממסר הפרויקט",
+  project: "ParleyPort",
   own: "ממסר עצמי",
   instance: "מופע {app}",
   off: "בלי ממסר",

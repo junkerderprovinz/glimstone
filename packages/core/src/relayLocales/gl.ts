@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const gl: RelayCardText = {
   title: "Relé",
   hint: "Na mesma rede, as túas instancias falan directamente entre elas. Noutros casos comunícanse a través dun relé, que pasa as mensaxes e non pode lelas.",
-  project: "Relé do proxecto",
+  project: "ParleyPort",
   own: "Relé propio",
   instance: "Instancia de {app}",
   off: "Sen relé",

@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const sv: RelayCardText = {
   title: "Relä",
   hint: "I samma nätverk pratar dina instanser direkt med varandra. Annars når de varandra via ett relä, som skickar meddelandena vidare och inte kan läsa dem.",
-  project: "Projektrelä",
+  project: "ParleyPort",
   own: "Eget relä",
   instance: "{app}-instans",
   off: "Inget relä",

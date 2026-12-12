@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const is: RelayCardText = {
   title: "Relay",
   hint: "Á sama neti tala tilvikin þín beint saman. Annars ná þau hvert til annars um relay, sem ber skilaboðin áfram og getur ekki lesið þau.",
-  project: "Verkefnis-relay",
+  project: "ParleyPort",
   own: "Eigið relay",
   instance: "{app}-tilvik",
   off: "Ekkert relay",

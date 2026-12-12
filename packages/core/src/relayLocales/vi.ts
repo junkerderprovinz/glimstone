@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const vi: RelayCardText = {
   title: "Relay",
   hint: "Trong cùng một mạng, các phiên bản của bạn giao tiếp trực tiếp với nhau. Ở nơi khác, chúng kết nối với nhau qua một relay. Relay chuyển tiếp tin nhắn và không thể đọc chúng.",
-  project: "Relay của dự án",
+  project: "ParleyPort",
   own: "Relay riêng",
   instance: "Phiên bản {app}",
   off: "Không dùng relay",

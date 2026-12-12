@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const da: RelayCardText = {
   title: "Videresender",
   hint: "På samme netværk taler dine instanser direkte med hinanden. Ellers når de hinanden gennem en videresender, som sender beskederne videre og ikke kan læse dem.",
-  project: "Projektets videresender",
+  project: "ParleyPort",
   own: "Egen videresender",
   instance: "{app}-instans",
   off: "Ingen videresender",

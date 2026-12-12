@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const eu: RelayCardText = {
   title: "Bitartekaria",
   hint: "Sare berean, zure instantziek zuzenean hitz egiten dute elkarrekin. Bestela, bitartekari baten bidez iristen dira elkarrengana. Bitartekariak mezuak bidaltzen ditu, eta ezin ditu irakurri.",
-  project: "Proiektuaren bitartekaria",
+  project: "ParleyPort",
   own: "Norberaren bitartekaria",
   instance: "{app} instantzia",
   off: "Bitartekaririk ez",

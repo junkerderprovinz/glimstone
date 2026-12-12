@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const ko: RelayCardText = {
   title: "릴레이",
   hint: "같은 네트워크에서는 인스턴스끼리 직접 통신합니다. 그 밖의 경우에는 릴레이를 통해 서로 연결됩니다. 릴레이는 메시지를 전달할 뿐 읽을 수 없습니다.",
-  project: "프로젝트 릴레이",
+  project: "ParleyPort",
   own: "자체 릴레이",
   instance: "{app} 인스턴스",
   off: "릴레이 없음",

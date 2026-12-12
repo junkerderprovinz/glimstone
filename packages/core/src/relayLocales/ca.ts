@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const ca: RelayCardText = {
   title: "Repetidor",
   hint: "A la mateixa xarxa, les teves instàncies parlen directament entre elles. En altres casos es comuniquen a través d'un repetidor, que passa els missatges i no els pot llegir.",
-  project: "Repetidor del projecte",
+  project: "ParleyPort",
   own: "Repetidor propi",
   instance: "Instància de {app}",
   off: "Sense repetidor",

@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const th: RelayCardText = {
   title: "รีเลย์",
   hint: "ในเครือข่ายเดียวกัน อินสแตนซ์ของคุณจะคุยกันโดยตรง ส่วนในกรณีอื่นจะติดต่อกันผ่านรีเลย์ ซึ่งส่งต่อข้อความและอ่านข้อความไม่ได้",
-  project: "รีเลย์ของโครงการ",
+  project: "ParleyPort",
   own: "รีเลย์ของตัวเอง",
   instance: "อินสแตนซ์ {app}",
   off: "ไม่ใช้รีเลย์",

@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const hi: RelayCardText = {
   title: "रिले",
   hint: "एक ही नेटवर्क पर आपके इंस्टेंस सीधे एक-दूसरे से बात करते हैं। दूसरी जगहों पर वे एक रिले के ज़रिए एक-दूसरे तक पहुँचते हैं, जो संदेश आगे बढ़ाता है और उन्हें पढ़ नहीं सकता।",
-  project: "प्रोजेक्ट रिले",
+  project: "ParleyPort",
   own: "अपना रिले",
   instance: "{app} इंस्टेंस",
   off: "कोई रिले नहीं",

@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const zh: RelayCardText = {
   title: "中继",
   hint: "在同一网络中，你的实例会直接互相通信。在其他情况下，它们通过中继互相连接。中继只负责转发消息，无法读取它们。",
-  project: "项目中继",
+  project: "ParleyPort",
   own: "自建中继",
   instance: "{app} 实例",
   off: "不用中继",

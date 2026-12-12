@@ -3,7 +3,7 @@ import type { RelayCardText } from "../relayCard.ts";
 export const ar: RelayCardText = {
   title: "المُرحِّل",
   hint: "في الشبكة نفسها تتواصل مثيلاتك مع بعضها مباشرة. وفي غير ذلك تصل إلى بعضها عبر مُرحِّل ينقل الرسائل ولا يستطيع قراءتها.",
-  project: "مُرحِّل المشروع",
+  project: "ParleyPort",
   own: "مُرحِّل خاص",
   instance: "مثيل {app}",
   off: "بلا مُرحِّل",
