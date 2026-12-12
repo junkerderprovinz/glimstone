@@ -2334,16 +2334,19 @@
   }
   /* A picture's colours are the theme's: the accent and its shade, the stone
      for bodies, the ground for an opening, the muted text for small details,
-     the surface for what is cut out of a shape, and the settled green. Each
-     shade is its colour mixed toward black, which darkens it on either ramp. */
+     the text colour for its brightest marks, and the settled green. The accent
+     and green shades are their colour mixed toward black. The stone shade sinks
+     toward the ground, since black on the light ramp turns a stripe into a heavy
+     band, and the brightest marks take the text colour, since the surface
+     vanishes into the stone on the dark ramp. */
   .glim-art {
     --art-accent: color-mix(in oklab, var(--accent), var(--accent-ink));
     --art-accent-shade: color-mix(in oklab, var(--art-accent) 76%, black);
     --art-stone: var(--stone-surface3);
-    --art-stone-shade: color-mix(in oklab, var(--stone-surface3) 84%, black);
+    --art-stone-shade: color-mix(in oklab, var(--art-stone) 55%, var(--art-deep));
     --art-deep: var(--stone-ground);
     --art-detail: var(--stone-text-muted);
-    --art-cut: var(--stone-surface);
+    --art-cut: var(--stone-text);
     --art-ok: var(--status-ok-solid);
     --art-ok-shade: color-mix(in oklab, var(--status-ok-solid) 78%, black);
   }

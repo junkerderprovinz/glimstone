@@ -164,3 +164,13 @@ test('a parcel lands where its station answers', () => {
   const landed = leg.match(/(\d+)%\s*\{[^}]*transform: none;/)![1];
   assert.match(hop, new RegExp(`0%, ${landed}%\\s*\\{ transform: none; \\}`));
 });
+
+test("a picture's brightest part stands off the stone on every ramp", () => {
+  assert.match(rule('.glim-art').body, /--art-cut: var\(--stone-text\);/);
+});
+
+test("a picture's stone shade sinks toward the ground, never toward black", () => {
+  const body = rule('.glim-art').body;
+  assert.match(body, /--art-stone-shade: color-mix\(in oklab, var\(--art-stone\) 55%, var\(--art-deep\)\);/);
+  assert.doesNotMatch(body.match(/--art-stone-shade:[^;]+;/)![0], /black/);
+});
