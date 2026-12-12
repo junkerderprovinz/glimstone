@@ -285,6 +285,10 @@ enum GlimMotion {
     shakeDur: Duration.zero,
     pageTravel: 0,
     pageEase: Curves.linear,
+    arriveDur: Duration.zero,
+    arriveStep: Duration.zero,
+    arriveCap: Duration.zero,
+    arriveTravel: 0,
     toastEase: Curves.ease,
     toastSlide: 0,
     controlDur: Duration.zero,
@@ -301,6 +305,8 @@ enum GlimMotion {
     staggerDur: Duration.zero,
     wipeDur: Duration.zero,
     checkDur: Duration.zero,
+    artDur: Duration.zero,
+    artStep: Duration.zero,
     contentDur: Duration.zero,
     tabDur: Duration.zero,
     tabTravel: 0,
@@ -323,6 +329,10 @@ enum GlimMotion {
     shakeDur: Duration(milliseconds: 220),
     pageTravel: 8,
     pageEase: GlimLinearCurve([0, 0, 0.025, 0.06, 0.06, 0.22, 0.11, 0.45, 0.17, 0.67, 0.24, 0.83, 0.32, 0.93, 0.42, 0.985, 0.53, 1.006, 0.64, 1.008, 0.8, 1.002, 1, 1]),
+    arriveDur: Duration(milliseconds: 260),
+    arriveStep: Duration(milliseconds: 30),
+    arriveCap: Duration(milliseconds: 180),
+    arriveTravel: 10,
     toastEase: GlimLinearCurve([0, 0, 0.025, 0.06, 0.06, 0.22, 0.11, 0.45, 0.17, 0.67, 0.24, 0.83, 0.32, 0.93, 0.42, 0.985, 0.53, 1.006, 0.64, 1.008, 0.8, 1.002, 1, 1]),
     toastSlide: 12,
     controlDur: Duration(milliseconds: 80),
@@ -339,6 +349,8 @@ enum GlimMotion {
     staggerDur: Duration(milliseconds: 140),
     wipeDur: Duration(milliseconds: 160),
     checkDur: Duration(milliseconds: 200),
+    artDur: Duration(milliseconds: 520),
+    artStep: Duration(milliseconds: 60),
     contentDur: Duration(milliseconds: 120),
     tabDur: Duration(milliseconds: 130),
     tabTravel: 10,
@@ -361,6 +373,10 @@ enum GlimMotion {
     shakeDur: Duration(milliseconds: 360),
     pageTravel: 18,
     pageEase: GlimLinearCurve([0, 0, 0.02, 0.08, 0.06, 0.31, 0.12, 0.65, 0.18, 0.95, 0.24, 1.08, 0.28, 1.1, 0.34, 1.07, 0.44, 1.01, 0.52, 0.99, 0.7, 1.003, 1, 1]),
+    arriveDur: Duration(milliseconds: 480),
+    arriveStep: Duration(milliseconds: 50),
+    arriveCap: Duration(milliseconds: 300),
+    arriveTravel: 24,
     toastEase: Cubic(0.2, 0.6, 0.2, 1),
     toastSlide: 24,
     controlDur: Duration(milliseconds: 150),
@@ -377,6 +393,8 @@ enum GlimMotion {
     staggerDur: Duration(milliseconds: 240),
     wipeDur: Duration(milliseconds: 320),
     checkDur: Duration(milliseconds: 360),
+    artDur: Duration(milliseconds: 760),
+    artStep: Duration(milliseconds: 90),
     contentDur: Duration(milliseconds: 220),
     tabDur: Duration(milliseconds: 220),
     tabTravel: 18,
@@ -399,6 +417,10 @@ enum GlimMotion {
     shakeDur: Duration(milliseconds: 520),
     pageTravel: 34,
     pageEase: Cubic(0.22, 1.94, 0.45, 1),
+    arriveDur: Duration(milliseconds: 800),
+    arriveStep: Duration(milliseconds: 80),
+    arriveCap: Duration(milliseconds: 480),
+    arriveTravel: 42,
     toastEase: Cubic(0.22, 1.94, 0.45, 1),
     toastSlide: 44,
     controlDur: Duration(milliseconds: 300),
@@ -415,6 +437,8 @@ enum GlimMotion {
     staggerDur: Duration(milliseconds: 420),
     wipeDur: Duration(milliseconds: 560),
     checkDur: Duration(milliseconds: 620),
+    artDur: Duration(milliseconds: 1100),
+    artStep: Duration(milliseconds: 130),
     contentDur: Duration(milliseconds: 380),
     tabDur: Duration(milliseconds: 380),
     tabTravel: 34,
@@ -438,6 +462,10 @@ enum GlimMotion {
     required this.shakeDur,
     required this.pageTravel,
     required this.pageEase,
+    required this.arriveDur,
+    required this.arriveStep,
+    required this.arriveCap,
+    required this.arriveTravel,
     required this.toastEase,
     required this.toastSlide,
     required this.controlDur,
@@ -454,6 +482,8 @@ enum GlimMotion {
     required this.staggerDur,
     required this.wipeDur,
     required this.checkDur,
+    required this.artDur,
+    required this.artStep,
     required this.contentDur,
     required this.tabDur,
     required this.tabTravel,
@@ -476,6 +506,10 @@ enum GlimMotion {
   final Duration shakeDur;
   final double pageTravel;
   final Curve pageEase;
+  final Duration arriveDur;
+  final Duration arriveStep;
+  final Duration arriveCap;
+  final double arriveTravel;
   final Curve toastEase;
   final double toastSlide;
   final Duration controlDur;
@@ -492,6 +526,8 @@ enum GlimMotion {
   final Duration staggerDur;
   final Duration wipeDur;
   final Duration checkDur;
+  final Duration artDur;
+  final Duration artStep;
   final Duration contentDur;
   final Duration tabDur;
   final double tabTravel;
