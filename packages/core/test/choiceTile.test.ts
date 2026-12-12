@@ -34,3 +34,19 @@ test('a disabled choice tile does not light', () => {
   assert.match(off, /background-color: light-dark\(rgb\(0 0 0 \/ 0\.05\), rgb\(255 255 255 \/ 0\.06\)\);/);
   assert.match(off, /cursor: not-allowed;/);
 });
+
+test("a choice tile's glyph rests in the accent's ink on a raised chip and fills with the accent when the tile lights", () => {
+  const rest = rule('.glim-choice-glyph');
+  assert.match(rest, /background-color: var\(--stone-surface\);/);
+  assert.match(rest, /color: var\(--accent-glyph\);/);
+  const lit = rule(`${LIT} .glim-choice-glyph`);
+  assert.match(lit, /background-color: var\(--accent\);/);
+  assert.match(lit, /color: var\(--accent-contrast\);/);
+});
+
+test('a choice tile ends in an arrow that steps forward when the tile lights', () => {
+  const arrow = rule('.glim-choice::after');
+  assert.match(arrow, /mask: /);
+  assert.match(arrow, /transition: transform var\(--motion-control-dur\) var\(--motion-ease\)/);
+  assert.match(rule(`${LIT}::after`), /transform: translateX\(/);
+});
