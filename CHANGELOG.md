@@ -4,8 +4,15 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## Unreleased
 
+## 🧩 Adopting apps
+
+- **The instance route of `RelayCard` means this instance serves the relay.** Picking it stores `serve` together with the mode `relayModeOf` gives, which is `"project"`, so the instance stays where the others still find it. `relayFormOf` shows the instance route only while the instance serves.
+- **On the instance route the address is this instance's own, as reached from outside.** Pass it as `address` there and keep the own relay's address for the own route. The kit tells the group where that relay is, and the others follow it without an address of their own.
+- **`onServe` is gone,** and so are the texts `serve` and `serveHint`. An app with texts of its own adds `serveAddress`, the label of that field.
+
 ## 🎨 Design
 
+- **One address field and no switch for an instance that serves the relay.** An instance nobody else reaches does not offer the route.
 - **The relay card calls the project's free relay ParleyPort** in all 42 languages, where it read "Project relay". It is the relay the project runs for every group.
 
 ## 5.1.2 - 2026-12-11

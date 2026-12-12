@@ -10,10 +10,10 @@ import { PARLEYPORT_SVG } from "./relayMarks.ts";
 /** The routes in the order the picker shows them. */
 export const RELAY_FORMS = ["project", "own", "instance", "off"] as const;
 
-/** The project's relay, one of the owner's own, an instance of the group that serves one, or none. */
+/** The project's relay, one of the owner's own, this instance serving the relay for its group, or none. */
 export type RelayForm = (typeof RELAY_FORMS)[number];
 
-/** The mode the kit stores: an instance that serves the relay is an own relay. */
+/** The relay this instance dials itself. An instance that serves the relay dials the project relay as well, where the others still find it. */
 export type RelayMode = "project" | "own" | "off";
 
 /** What the relay carried for the group today against what it carries a day, as the kit's usage frame reports it. */
@@ -41,10 +41,11 @@ export interface RelayCardText {
   ownNeed: string;
   instanceNeed: string;
   offNeed: string;
+  /** The address field on the own route. */
   address: string;
+  /** The address field on the instance route, where this instance tells the others where to reach it. */
+  serveAddress: string;
   plaintextWarning: string;
-  serve: string;
-  serveHint: string;
   /** With `{count}`. */
   serveClients: string;
   instanceCert: string;
@@ -186,8 +187,15 @@ export function relayPlaintext(address: string): boolean {
 /** What the address field shows before anything is typed. */
 export function relayAddressExample(form: RelayForm, app: string): string {
   if (form === "own") return "wss://relay.example.org";
-  if (form === "instance") return `https://${app.toLowerCase().replace(/[^a-z0-9]+/g, "")}.example.org${RELAY_SERVE_PATH}`;
+  if (form === "instance") return `https://${app.toLowerCase().replace(/[^a-z0-9]+/g, "")}.example.org`;
   return "";
+}
+
+/** The address field of a route, or null where the route needs none: the relay on the own route, this instance from outside on the instance route. */
+export function relayAddressField(form: RelayForm, text: RelayCardText, app: string): { label: string; example: string } | null {
+  if (form === "own") return { label: text.address, example: relayAddressExample(form, app) };
+  if (form === "instance") return { label: text.serveAddress, example: relayAddressExample(form, app) };
+  return null;
 }
 
 export function relayHost(url: string): string {
@@ -201,22 +209,21 @@ export function relayHost(url: string): string {
 /** Where an instance answers the others that use it as their relay. */
 export const RELAY_SERVE_PATH = "/relay/connect";
 
-function atServePath(url: string): boolean {
-  try {
-    return new URL(url.trim()).pathname.replace(/\/+$/, "") === RELAY_SERVE_PATH;
-  } catch {
-    return false;
-  }
+/** The route of a stored setting: an instance that serves the relay shows the instance route, whatever relay it dials itself. */
+export function relayFormOf(config: { mode: RelayMode; serve: boolean }): RelayForm {
+  return config.serve ? "instance" : config.mode;
 }
 
-/** The route of a stored setting: an instance serving the relay, or an address at the path one serves it under, is the instance route. */
-export function relayFormOf(config: { mode: RelayMode; relayUrl: string; serve: boolean }): RelayForm {
-  if (config.mode !== "own") return config.mode;
-  return config.serve || atServePath(config.relayUrl) ? "instance" : "own";
-}
-
+// The others follow a served relay by themselves and keep meeting on the
+// project relay, so an instance that serves stays there too and is found
+// again by anyone who missed the change.
 export function relayModeOf(form: RelayForm): RelayMode {
-  return form === "instance" ? "own" : form;
+  return form === "instance" ? "project" : form;
+}
+
+/** The routes an instance offers: serving the relay only where the others can reach it. */
+export function relayFormsFor(canServe: boolean): RelayForm[] {
+  return RELAY_FORMS.filter((f) => canServe || f !== "instance");
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

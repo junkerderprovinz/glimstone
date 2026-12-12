@@ -1243,14 +1243,16 @@ export function RelayCardPage() {
 import { relayFormOf, relayHost, relayModeOf } from "@glimstone/core";
 import { relayCardText } from "@glimstone/core/relayCardTexts";
 
+const form = computed(() => relayFormOf(relay));
+
 <RelayCard
   :text="relayCardText(lang)"
   app="ArrowLoop"
   :lang="lang"
-  :form="relayFormOf(relay)"
+  :form="form"
   :project-host="relayHost(relay.projectRelayUrl)"
-  :address="relay.relayUrl"
-  @update:address="(url) => saveLater({ relayUrl: url })"
+  :address="form === 'instance' ? relay.serveUrl : relay.relayUrl"
+  @update:address="(url) => saveLater(form === 'instance' ? { serveUrl: url } : { relayUrl: url })"
   :connected="relay.connected"
   :grouped="group.active"
   :paired="paired"
@@ -1258,8 +1260,7 @@ import { relayCardText } from "@glimstone/core/relayCardTexts";
   :can-serve="relay.canServe"
   :serving="relay.serve"
   :serve-clients="relay.serveClients"
-  :on-pick="(form) => save({ mode: relayModeOf(form) })"
-  :on-serve="(serve) => save({ serve })"
+  :on-pick="(picked) => save({ mode: relayModeOf(picked), serve: picked === 'instance' })"
   :on-refresh="reload"
   own-relay="docker run -d -p 8443:8443 example/relay"
 />`}
@@ -1273,6 +1274,10 @@ import { relayCardText } from "@glimstone/core/relayCardTexts";
         </li>
         <li>Today's use shows only for the project relay, and only when it reports a daily limit.</li>
         <li>An address without TLS gets a warning, since the relay key then travels in the clear.</li>
+        <li>
+          The instance route means this instance serves the relay. The others follow it by themselves, so only this
+          instance takes an address: where it is reached from outside. An instance nobody else reaches does not offer it.
+        </li>
         <li>
           With <code>ownRelay</code>, the own route shows the command that starts a relay under the address, in a field
           with a Copy button.

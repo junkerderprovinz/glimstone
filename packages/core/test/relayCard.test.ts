@@ -6,9 +6,11 @@ import {
   relayFactGlyph,
   relayFacts,
   relayFormOf,
+  relayFormsFor,
   relayHost,
   relayModeOf,
   relayAddressExample,
+  relayAddressField,
   relayPlaintext,
   relayRouteSvg,
   relayState,
@@ -121,8 +123,15 @@ test('an address without TLS is told apart', () => {
 
 test('the address field shows a relay, or an instance of the app reached from outside', () => {
   assert.equal(relayAddressExample('own', 'ArrowLoop'), 'wss://relay.example.org');
-  assert.equal(relayAddressExample('instance', 'Arrow Loop'), 'https://arrowloop.example.org/relay/connect');
+  assert.equal(relayAddressExample('instance', 'Arrow Loop'), 'https://arrowloop.example.org');
   assert.equal(relayAddressExample('project', 'ArrowLoop'), '');
+});
+
+test('the address field asks for the relay on the own route and for this instance on the instance route', () => {
+  assert.deepEqual(relayAddressField('own', en, 'ArrowLoop'), { label: en.address, example: 'wss://relay.example.org' });
+  assert.deepEqual(relayAddressField('instance', en, 'ArrowLoop'), { label: en.serveAddress, example: 'https://arrowloop.example.org' });
+  assert.equal(relayAddressField('project', en, 'ArrowLoop'), null);
+  assert.equal(relayAddressField('off', en, 'ArrowLoop'), null);
 });
 
 test('the host of an address, or the address when it is none', () => {
@@ -130,13 +139,22 @@ test('the host of an address, or the address when it is none', () => {
   assert.equal(relayHost('not a url'), 'not a url');
 });
 
-test('the instance route is an own relay that an instance serves', () => {
+test('the instance route is this instance serving the relay', () => {
   assert.equal(relayFormOf({ mode: 'project', relayUrl: '', serve: false }), 'project');
   assert.equal(relayFormOf({ mode: 'own', relayUrl: 'wss://relay.example.org', serve: false }), 'own');
-  assert.equal(relayFormOf({ mode: 'own', relayUrl: 'https://al.example.org/relay/connect/', serve: false }), 'instance');
-  assert.equal(relayFormOf({ mode: 'own', relayUrl: '', serve: true }), 'instance');
-  assert.equal(relayModeOf('instance'), 'own');
+  assert.equal(relayFormOf({ mode: 'project', relayUrl: '', serve: true }), 'instance');
+  assert.equal(relayFormOf({ mode: 'own', relayUrl: 'https://al.example.org/relay/connect', serve: false }), 'own');
+});
+
+test('an instance that serves keeps the project relay as the place the others find it', () => {
+  assert.equal(relayModeOf('instance'), 'project');
+  assert.equal(relayModeOf('own'), 'own');
   assert.equal(relayModeOf('off'), 'off');
+});
+
+test('only an instance the others can reach offers to serve', () => {
+  assert.deepEqual(relayFormsFor(true), ['project', 'own', 'instance', 'off']);
+  assert.deepEqual(relayFormsFor(false), ['project', 'own', 'off']);
 });
 
 test('the route picture is described and draws the relay only where there is one', () => {

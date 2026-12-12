@@ -1,13 +1,13 @@
 import {
   fill,
-  relayAddressExample,
+  relayAddressField,
   relayCheck,
   relayFactGlyph,
   relayFacts,
+  relayFormsFor,
   relayPlaintext,
   relayRouteSvg,
   relayState,
-  RELAY_FORMS,
   type RelayCardText,
   type RelayForm,
   type RelayUsage,
@@ -21,7 +21,6 @@ import { IconResetArrow } from "./glyphs.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
 import { Selector } from "./Selector.tsx";
 import { TextField } from "./TextField.tsx";
-import { Toggle } from "./Toggle.tsx";
 
 export type { RelayCardText, RelayForm, RelayUsage } from "@glimstone/core";
 
@@ -40,7 +39,7 @@ export interface RelayCardProps {
   form: RelayForm;
   /** The host of the project's relay, such as relay.example.org. */
   projectHost: string;
-  /** The address of an own relay, as typed. */
+  /** The address the route asks for, as typed: the own relay on the own route, this instance from outside on the instance route. */
   address: string;
   /** Why the address was refused. */
   addressError?: string;
@@ -51,14 +50,15 @@ export interface RelayCardProps {
   paired?: boolean;
   /** Today's use of the project relay, when it reports a daily limit. */
   usage?: RelayUsage;
-  /** Whether this instance can serve the relay for its group. */
+  /** Whether the others can reach this instance, which is what offers the instance route. */
   canServe?: boolean;
+  /** Whether this instance serves the relay at the moment. */
   serving?: boolean;
   /** How many instances use this one as their relay at the moment. */
   serveClients?: number;
+  /** A route was picked. Picking the instance route means this instance serves, and the app stores that with the address. */
   onPick: (form: RelayForm) => void;
   onAddress: (address: string) => void;
-  onServe?: (on: boolean) => void;
   onRefresh?: () => void;
   /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
   ownRelay?: string;
@@ -85,7 +85,6 @@ export function RelayCard({
   serveClients = 0,
   onPick,
   onAddress,
-  onServe,
   onRefresh,
   ownRelay,
   mark,
@@ -94,13 +93,13 @@ export function RelayCard({
   const badge = relayState({ form, grouped, connected }, text);
   const check = relayCheck({ form, paired, connected, projectHost }, text);
   const facts = relayFacts({ form, app, projectHost, usage }, text, lang);
-  const ownAddress = form === "own" || form === "instance";
+  const field = relayAddressField(form, text, app);
   return (
     <div data-glim="RelayCard">
       <Card title={text.title} hint={text.hint} hueIndex={hueIndex}>
         <div className="glim-relay-body" data-relay-form={form}>
           <div className="glim-relay-head">
-            <Selector inline activation="manual" label={text.title} value={form} items={RELAY_FORMS.map((f) => ({ id: f, label: f === "instance" ? fill(text.instance, { app }) : text[f] }))} onChange={onPick} />
+            <Selector inline activation="manual" label={text.title} value={form} items={relayFormsFor(canServe).map((f) => ({ id: f, label: f === "instance" ? fill(text.instance, { app }) : text[f] }))} onChange={onPick} />
             <span className="glim-relay-state" data-relay="state">
               <Badge tone={badge.tone} size="large">
                 {badge.word}
@@ -125,20 +124,13 @@ export function RelayCard({
                   </li>
                 ))}
               </ul>
-              {form === "instance" && canServe && (
-                <div className="glim-relay-control" data-relay="serve">
-                  <FieldRow label={text.serve} hint={text.serveHint}>
-                    <Toggle checked={serving} label={text.serve} hideLabel onChange={(on) => onServe?.(on)} />
-                  </FieldRow>
-                  {serving && <p className="glim-relay-said">{fill(text.serveClients, { count: serveClients })}</p>}
-                </div>
-              )}
-              {ownAddress && (
+              {field && (
                 <div className="glim-relay-control" data-relay="address">
-                  <FieldRow label={text.address}>
-                    <TextField mono dir="ltr" value={address} placeholder={relayAddressExample(form, app)} error={addressError} onChange={(e) => onAddress(e.target.value)} />
+                  <FieldRow label={field.label}>
+                    <TextField mono dir="ltr" value={address} placeholder={field.example} error={addressError} onChange={(e) => onAddress(e.target.value)} />
                   </FieldRow>
-                  {!addressError && relayPlaintext(address) && (
+                  {form === "instance" && serving && <p className="glim-relay-said">{fill(text.serveClients, { count: serveClients })}</p>}
+                  {form === "own" && !addressError && relayPlaintext(address) && (
                     <p className="glim-relay-warning" role="status">
                       {text.plaintextWarning}
                     </p>

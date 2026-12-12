@@ -14,7 +14,7 @@
     form: RelayForm;
     /** The host of the project's relay, such as relay.example.org. */
     projectHost: string;
-    /** The address of an own relay, as typed. */
+    /** The address the route asks for, as typed: the own relay on the own route, this instance from outside on the instance route. */
     address: string;
     /** Why the address was refused. */
     addressError?: string;
@@ -25,14 +25,15 @@
     paired?: boolean;
     /** Today's use of the project relay, when it reports a daily limit. */
     usage?: RelayUsage;
-    /** Whether this instance can serve the relay for its group. */
+    /** Whether the others can reach this instance, which is what offers the instance route. */
     canServe?: boolean;
+    /** Whether this instance serves the relay at the moment. */
     serving?: boolean;
     /** How many instances use this one as their relay at the moment. */
     serveClients?: number;
+    /** A route was picked. Picking the instance route means this instance serves, and the app stores that with the address. */
     onPick: (form: RelayForm) => void;
     onAddress: (address: string) => void;
-    onServe?: (on: boolean) => void;
     onRefresh?: () => void;
     /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
     ownRelay?: string;
@@ -44,7 +45,7 @@
 </script>
 
 <script lang="ts">
-  import { fill, relayAddressExample, relayCheck, relayFactGlyph, relayFacts, relayPlaintext, relayRouteSvg, relayState, RELAY_FORMS } from "@glimstone/core";
+  import { fill, relayAddressField, relayCheck, relayFactGlyph, relayFacts, relayFormsFor, relayPlaintext, relayRouteSvg, relayState } from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
@@ -53,7 +54,6 @@
   import InfoBubble from "./InfoBubble.svelte";
   import Selector from "./Selector.svelte";
   import TextField from "./TextField.svelte";
-  import Toggle from "./Toggle.svelte";
   import { IconResetArrow } from "./glyphs.js";
 
   // The settings card "Relay" ("The relay card" in the design language): which
@@ -76,7 +76,6 @@
     serveClients = 0,
     onPick,
     onAddress,
-    onServe,
     onRefresh,
     ownRelay,
     mark,
@@ -86,7 +85,8 @@
   const badge = $derived(relayState({ form, grouped, connected }, text));
   const check = $derived(relayCheck({ form, paired, connected, projectHost }, text));
   const facts = $derived(relayFacts({ form, app, projectHost, usage }, text, lang));
-  const items = $derived(RELAY_FORMS.map((f) => ({ id: f, label: f === "instance" ? fill(text.instance, { app }) : text[f] })));
+  const field = $derived(relayAddressField(form, text, app));
+  const items = $derived(relayFormsFor(canServe).map((f) => ({ id: f, label: f === "instance" ? fill(text.instance, { app }) : text[f] })));
 </script>
 
 <div data-glim="RelayCard">
@@ -108,20 +108,13 @@
               </li>
             {/each}
           </ul>
-          {#if form === "instance" && canServe}
-            <div class="glim-relay-control" data-relay="serve">
-              <FieldRow label={text.serve} hint={text.serveHint}>
-                <Toggle checked={serving} label={text.serve} hideLabel onChange={(on) => onServe?.(on)} />
-              </FieldRow>
-              {#if serving}<p class="glim-relay-said">{fill(text.serveClients, { count: serveClients })}</p>{/if}
-            </div>
-          {/if}
-          {#if form === "own" || form === "instance"}
+          {#if field}
             <div class="glim-relay-control" data-relay="address">
-              <FieldRow label={text.address}>
-                <TextField mono dir="ltr" value={address} placeholder={relayAddressExample(form, app)} error={addressError} oninput={(e) => onAddress(e.currentTarget.value)} />
+              <FieldRow label={field.label}>
+                <TextField mono dir="ltr" value={address} placeholder={field.example} error={addressError} oninput={(e) => onAddress(e.currentTarget.value)} />
               </FieldRow>
-              {#if !addressError && relayPlaintext(address)}
+              {#if form === "instance" && serving}<p class="glim-relay-said">{fill(text.serveClients, { count: serveClients })}</p>{/if}
+              {#if form === "own" && !addressError && relayPlaintext(address)}
                 <p class="glim-relay-warning" role="status">{text.plaintextWarning}</p>
               {/if}
             </div>

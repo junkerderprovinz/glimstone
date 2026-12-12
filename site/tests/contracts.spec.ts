@@ -7195,7 +7195,7 @@ test.describe("RelayCard", () => {
 
   test("[relay-routes] four routes in one picker, with the state beside it", async ({ page }) => {
     await open(page, "/components/relay-card");
-    for (const name of ["Project relay", "Own relay", "Bravo instance", "No relay"]) await expect(demo(page).getByRole("radio", { name, exact: true })).toBeVisible();
+    for (const name of ["ParleyPort", "Own relay", "Bravo instance", "No relay"]) await expect(demo(page).getByRole("radio", { name, exact: true })).toBeVisible();
     await expect(state(page)).toHaveText("Connected");
     await pick(page, "Own relay");
     await expect(said(page)).toHaveText("Route: own");
@@ -7265,13 +7265,9 @@ test.describe("RelayCard", () => {
   test("[relay-serve] the instance route serves the relay from here and counts who uses it", async ({ page }) => {
     await open(page, "/components/relay-card");
     await pick(page, "Bravo instance");
-    const serve = demo(page).getByRole("switch", { name: "Serve as relay" });
-    await expect(serve).toHaveAttribute("aria-checked", "false");
-    await expect(demo(page).getByLabel("Address of your relay")).toHaveAttribute("placeholder", "https://bravo.example.org/relay/connect");
-    await serve.focus();
-    await page.keyboard.press("Space");
-    await expect(said(page)).toHaveText("Serving");
-    await expect(serve).toHaveAttribute("aria-checked", "true");
+    await expect(said(page)).toHaveText("Route: instance");
+    await expect(demo(page).getByRole("switch")).toHaveCount(0);
+    await expect(demo(page).getByLabel("Address of this instance from outside")).toHaveAttribute("placeholder", "https://bravo.example.org");
     await expect(demo(page).locator(".glim-relay-said")).toHaveText("Connected right now: 2");
     expect(await kinds(page)).toEqual(["route", "need", "cert", "e2e", "sees", "hidden"]);
   });

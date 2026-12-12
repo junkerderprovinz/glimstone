@@ -2,14 +2,14 @@
 import { computed } from "vue";
 import {
   fill,
-  relayAddressExample,
+  relayAddressField,
   relayCheck,
   relayFactGlyph,
   relayFacts,
+  relayFormsFor,
   relayPlaintext,
   relayRouteSvg,
   relayState,
-  RELAY_FORMS,
   type RelayCardText,
   type RelayForm,
   type RelayUsage,
@@ -23,7 +23,6 @@ import { IconResetArrow } from "./glyphs";
 import InfoBubble from "./InfoBubble.vue";
 import Selector from "./Selector.vue";
 import TextField from "./TextField.vue";
-import Toggle from "./Toggle.vue";
 
 // The settings card "Relay" ("The relay card" in the design language): which
 // relay carries a group of paired instances between networks. The app keeps
@@ -40,7 +39,7 @@ const props = withDefaults(
     form: RelayForm;
     /** The host of the project's relay, such as relay.example.org. */
     projectHost: string;
-    /** The address of an own relay, as typed. */
+    /** The address the route asks for, as typed: the own relay on the own route, this instance from outside on the instance route. */
     address: string;
     /** Why the address was refused. */
     addressError?: string;
@@ -51,13 +50,14 @@ const props = withDefaults(
     paired?: boolean;
     /** Today's use of the project relay, when it reports a daily limit. */
     usage?: RelayUsage;
-    /** Whether this instance can serve the relay for its group. */
+    /** Whether the others can reach this instance, which is what offers the instance route. */
     canServe?: boolean;
+    /** Whether this instance serves the relay at the moment. */
     serving?: boolean;
     /** How many instances use this one as their relay at the moment. */
     serveClients?: number;
+    /** A route was picked. Picking the instance route means this instance serves, and the app stores that with the address. */
     onPick: (form: RelayForm) => void;
-    onServe?: (on: boolean) => void;
     onRefresh?: () => void;
     /** The command that starts an own relay, such as a `docker run` line, offered to copy under the address while the own route is picked. */
     ownRelay?: string;
@@ -73,7 +73,8 @@ const emit = defineEmits<{ "update:address": [address: string] }>();
 const badge = computed(() => relayState(props, props.text));
 const check = computed(() => relayCheck(props, props.text));
 const facts = computed(() => relayFacts(props, props.text, props.lang));
-const items = computed(() => RELAY_FORMS.map((f) => ({ id: f, label: f === "instance" ? fill(props.text.instance, { app: props.app }) : props.text[f] })));
+const field = computed(() => relayAddressField(props.form, props.text, props.app));
+const items = computed(() => relayFormsFor(props.canServe).map((f) => ({ id: f, label: f === "instance" ? fill(props.text.instance, { app: props.app }) : props.text[f] })));
 </script>
 
 <template>
@@ -94,17 +95,12 @@ const items = computed(() => RELAY_FORMS.map((f) => ({ id: f, label: f === "inst
                 <span class="glim-relay-fact-text"><template v-if="f.lead"><strong class="glim-relay-lead">{{ f.lead }}</strong>{{ " " }}</template>{{ f.text }}<InfoBubble v-if="f.tip" :tip="f.tip" /></span>
               </li>
             </ul>
-            <div v-if="form === 'instance' && canServe" class="glim-relay-control" data-relay="serve">
-              <FieldRow :label="text.serve" :hint="text.serveHint">
-                <Toggle :model-value="serving" :label="text.serve" hide-label @update:model-value="onServe?.($event)" />
+            <div v-if="field" class="glim-relay-control" data-relay="address">
+              <FieldRow :label="field.label">
+                <TextField mono dir="ltr" :model-value="address" :placeholder="field.example" :error="addressError" @update:model-value="emit('update:address', $event)" />
               </FieldRow>
-              <p v-if="serving" class="glim-relay-said">{{ fill(text.serveClients, { count: serveClients }) }}</p>
-            </div>
-            <div v-if="form === 'own' || form === 'instance'" class="glim-relay-control" data-relay="address">
-              <FieldRow :label="text.address">
-                <TextField mono dir="ltr" :model-value="address" :placeholder="relayAddressExample(form, app)" :error="addressError" @update:model-value="emit('update:address', $event)" />
-              </FieldRow>
-              <p v-if="!addressError && relayPlaintext(address)" class="glim-relay-warning" role="status">{{ text.plaintextWarning }}</p>
+              <p v-if="form === 'instance' && serving" class="glim-relay-said">{{ fill(text.serveClients, { count: serveClients }) }}</p>
+              <p v-if="form === 'own' && !addressError && relayPlaintext(address)" class="glim-relay-warning" role="status">{{ text.plaintextWarning }}</p>
             </div>
             <div v-if="form === 'own' && ownRelay" class="glim-relay-control" data-relay="run-own">
               <p class="glim-relay-said">{{ text.runOwn }}</p>
