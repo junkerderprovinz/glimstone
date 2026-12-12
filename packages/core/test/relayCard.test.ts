@@ -178,3 +178,14 @@ test('the letters travel only while the picture moves and rest where it stands s
   assert.equal(svg.match(/class="glim-relay-parked"/g)?.length, 2);
   assert.match(relayRouteSvg('off', en), /class="glim-relay-refused"/);
 });
+
+test('the route picture comes together like every picture, the networks at the back and the letters nearest', () => {
+  for (const form of ['project', 'own', 'instance'] as const) {
+    const svg = relayRouteSvg(form, en);
+    assert.match(svg, /^<svg class="glim-relay-picture glim-art glim-art-scene"/, form);
+    assert.match(svg, /<g data-part="networks"><rect class="glim-relay-area"/, form);
+    assert.match(svg, /<g data-part="way" class="glim-art-l1">/, form);
+    assert.match(svg, /<g data-part="letters" class="glim-art-l4">/, form);
+  }
+  assert.match(relayRouteSvg('project', en), /<g data-part="relay" class="glim-art-l3"><g class="glim-relay-hop"/);
+});

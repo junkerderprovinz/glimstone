@@ -272,54 +272,64 @@ const instance = (x: number, y: number, side: "here" | "there", mark?: string, f
 
 const PARLEYPORT = PARLEYPORT_SVG.replace(/^<svg xmlns="[^"]*"/, '<svg x="148" y="38" width="64" height="62"');
 
+// A piece of the picture at its depth, the networks at the back and the letters nearest.
+const part = (name: string, layer: number, inner: string) => `<g data-part="${name}"${layer ? ` class="glim-art-l${layer}"` : ""}>${inner}</g>`;
+
 /**
  * The picture beside the facts: two networks, an instance in each, and how a
  * message gets across. A relay passes sealed letters on, an instance that is
  * the relay takes them itself, and without one they stop at the cross. It
  * draws with the theme's tokens through its classes, takes the hue of the card
- * it sits in, and moves only where the motion engine lets it. `mark` is the
- * app's own logo as a URL or data URI.
+ * it sits in, comes together from its depths like every picture and moves only
+ * where the motion engine lets it. `mark` is the app's own logo as a URL or
+ * data URI.
  */
 export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", mark?: string): string {
-  const areas = area(8, text.yourNetwork) + area(248, text.otherNetwork);
+  const areas = part("networks", 0, area(8, text.yourNetwork) + area(248, text.otherNetwork));
   let body: string;
   if (form === "instance") {
     body =
       areas +
-      '<path class="glim-relay-path" d="M90 70 Q180 46 270 70"/>' +
-      at(60, 70, '<circle class="glim-relay-ring glim-relay-home" r="34"/>') +
-      `<g class="glim-relay-hop glim-relay-home">${instance(32, 42, "here", mark)}</g>` +
-      pill(60, 114, text.relay) +
-      instance(272, 42, "there", mark) +
-      travel("M90 70 Q180 46 270 70", "arc") +
-      travel("M270 70 Q180 46 90 70", "arc", true) +
-      parked(180, 58);
+      part("way", 1, '<path class="glim-relay-path" d="M90 70 Q180 46 270 70"/>' + at(60, 70, '<circle class="glim-relay-ring glim-relay-home" r="34"/>')) +
+      part("here", 3, `<g class="glim-relay-hop glim-relay-home">${instance(32, 42, "here", mark)}</g>` + pill(60, 114, text.relay)) +
+      part("there", 2, instance(272, 42, "there", mark)) +
+      part("letters", 4, travel("M90 70 Q180 46 270 70", "arc") + travel("M270 70 Q180 46 90 70", "arc", true) + parked(180, 58));
   } else if (form === "off") {
     body =
       areas +
-      '<path class="glim-relay-path glim-relay-path--blocked" d="M92 70 H268"/>' +
-      '<path class="glim-relay-cross" data-relay-node="cross" d="M175 64l10 12M185 64l-10 12"/>' +
-      instance(32, 42, "here", mark) +
-      instance(272, 42, "there", mark, true) +
-      at(158, 70, `<g class="glim-relay-refused">${LETTER}</g>`) +
-      at(180, 70, '<circle class="glim-relay-refusal" r="6"/>');
+      part(
+        "way",
+        1,
+        '<path class="glim-relay-path glim-relay-path--blocked" d="M92 70 H268"/>' +
+          '<path class="glim-relay-cross" data-relay-node="cross" d="M175 64l10 12M185 64l-10 12"/>',
+      ) +
+      part("here", 2, instance(32, 42, "here", mark)) +
+      part("there", 2, instance(272, 42, "there", mark, true)) +
+      part("letters", 4, at(158, 70, `<g class="glim-relay-refused">${LETTER}</g>`) + at(180, 70, '<circle class="glim-relay-refusal" r="6"/>'));
   } else {
     body =
       areas +
-      '<path class="glim-relay-path" d="M90 70 Q120 58 148 70 M212 70 Q240 82 270 70"/>' +
-      at(180, 70, '<circle class="glim-relay-ring" r="30"/>') +
-      `<g class="glim-relay-hop" data-relay-node="relay">${PARLEYPORT}</g>` +
-      '<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">ParleyPort</text>' +
-      (form === "own" ? pill(180, 155, text.selfHosted) : "") +
-      instance(32, 42, "here", mark) +
-      instance(272, 42, "there", mark) +
-      travel("M90 70 Q120 58 150 70 L180 70", "in") +
-      travel("M180 70 L210 70 Q240 82 270 70", "out") +
-      travel("M270 70 Q240 82 210 70 L180 70", "in", true) +
-      travel("M180 70 L150 70 Q120 58 90 70", "out", true) +
-      parked(120, 64) +
-      parked(240, 76);
+      part("way", 1, '<path class="glim-relay-path" d="M90 70 Q120 58 148 70 M212 70 Q240 82 270 70"/>' + at(180, 70, '<circle class="glim-relay-ring" r="30"/>')) +
+      part("here", 2, instance(32, 42, "here", mark)) +
+      part("there", 2, instance(272, 42, "there", mark)) +
+      part(
+        "relay",
+        3,
+        `<g class="glim-relay-hop" data-relay-node="relay">${PARLEYPORT}</g>` +
+          '<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">ParleyPort</text>' +
+          (form === "own" ? pill(180, 155, text.selfHosted) : ""),
+      ) +
+      part(
+        "letters",
+        4,
+        travel("M90 70 Q120 58 150 70 L180 70", "in") +
+          travel("M180 70 L210 70 Q240 82 270 70", "out") +
+          travel("M270 70 Q240 82 210 70 L180 70", "in", true) +
+          travel("M180 70 L150 70 Q120 58 90 70", "out", true) +
+          parked(120, 64) +
+          parked(240, 76),
+      );
   }
   const label = esc(fill(text[PIC[form]], { app }));
-  return `<svg class="glim-relay-picture" viewBox="0 0 360 166" role="img" aria-label="${label}">${body}</svg>`;
+  return `<svg class="glim-relay-picture glim-art glim-art-scene" viewBox="0 0 360 166" role="img" aria-label="${label}">${body}</svg>`;
 }

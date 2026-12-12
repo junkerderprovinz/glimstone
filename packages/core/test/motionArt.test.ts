@@ -52,9 +52,10 @@ test('a picture rests whole outside the gate, its burst hidden', () => {
 });
 
 test('every part of a picture comes together from its own depth inside the gate', () => {
-  assert.equal(mediaAt(rule('.glim-art [data-part]').at), '');
-  assert.match(rule('.glim-art [data-part]').body, /transform-box: view-box;/);
-  const { body, at } = rule('.glim-art [data-part]', rule('.glim-art [data-part]').at + 1);
+  const parts = '.glim-art [data-part],\n  .glim-empty-glyph svg > *';
+  assert.equal(mediaAt(rule(parts).at), '');
+  assert.match(rule(parts).body, /transform-box: view-box;/);
+  const { body, at } = rule('.glim-art [data-part],\n    .glim-empty-glyph svg > *');
   assert.equal(mediaAt(at), NO_PREFERENCE);
   assert.match(body, /glim-art-depth calc\(var\(--motion-art-dur\) \* 2\) [^;]* backwards/);
   const depth = keyframes('glim-art-depth');
@@ -63,10 +64,16 @@ test('every part of a picture comes together from its own depth inside the gate'
 });
 
 test('a scene tilts back flat while its parts come together', () => {
-  const { body, at } = rule('.glim-art-scene');
+  const { body, at } = rule('.glim-art-scene,\n    .glim-empty-glyph svg');
   assert.equal(mediaAt(at), NO_PREFERENCE);
   assert.match(body, /glim-art-tilt calc\(var\(--motion-art-dur\) \* 2\.4\) [^;]* backwards/);
   assert.match(keyframes('glim-art-tilt'), /rotateX\(var\(--motion-art-tilt, 0deg\)\)/);
+});
+
+test("an empty state's glyph comes together from its depths and nothing in it pops or draws", () => {
+  assert.match(rule('.glim-empty-glyph svg > :nth-child(2)').body, /--layer: 1;/);
+  assert.match(rule('.glim-empty-glyph svg > :nth-child(n + 4)').body, /--layer: 3;/);
+  assert.doesNotMatch(CSS, /\.glim-empty[^{]*\.glim-art-(pop|turn|draw|burst)/);
 });
 
 test('the payoff of each part comes once the picture has come together, in its turn', () => {
