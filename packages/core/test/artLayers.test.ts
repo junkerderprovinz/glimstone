@@ -47,8 +47,8 @@ test('ids stay unique when two pictures stand on one page', () => {
 
 test('each part takes its motion and its turn', () => {
   const svg = themeArt(SOURCE, { prefix: 'seal', parts: PARTS });
-  assert.match(svg, /data-part="disc" class="glim-art-pop"/);
-  assert.match(svg, /data-part="check" class="glim-art-draw glim-art-l1"/);
+  assert.match(svg, /<g id="seal-disc" data-part="disc"><g class="glim-art-pop">/);
+  assert.match(svg, /<g id="seal-check" data-part="check" class="glim-art-l1"><g class="glim-art-draw">/);
 });
 
 test('a line that draws itself is measured as one whole length', () => {
@@ -58,13 +58,18 @@ test('a line that draws itself is measured as one whole length', () => {
 
 test('a part placed by a transform keeps its place while it moves', () => {
   const svg = themeArt(SOURCE, { prefix: 'seal', parts: PARTS });
-  assert.match(svg, /<g id="seal-spark" data-part="spark" transform="translate\(50, 10\)"><g class="glim-art-burst glim-art-l2">/);
+  assert.match(svg, /<g id="seal-spark" data-part="spark" transform="translate\(50, 10\)" class="glim-art-l2"><g class="glim-art-burst">/);
 });
 
 test('a single shape can be a part of its own, such as the line a mask draws', () => {
   const source = SOURCE.replace('<rect x="0" y="0" width="10" height="10" />', '<circle id="edge" cx="5" cy="5" r="4" stroke="white" />');
   const svg = themeArt(source, { prefix: 'seal', parts: { ...PARTS, edge: { motion: 'draw', layer: 3 } } });
   assert.match(svg, /<circle id="seal-edge" data-part="edge" cx="5" cy="5" r="4" stroke="white" pathLength="1" class="glim-art-draw glim-art-l3" \/>/);
+});
+
+test('a part that only comes together carries no motion of its own', () => {
+  const svg = themeArt(SOURCE, { prefix: 'seal', parts: { ...PARTS, disc: { motion: 'rise', layer: 2 } } });
+  assert.match(svg, /<g id="seal-disc" data-part="disc" class="glim-art-l2"><circle/);
 });
 
 test('a picture keeps the kind it names on its root', () => {

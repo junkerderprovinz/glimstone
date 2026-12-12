@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="120 120 704 704" width="704" height="704" class="glim-art-scene">
+  <defs>
+    <clipPath id="wall-lit-clip" clipPathUnits="userSpaceOnUse">
+      <polygon points="0,0 1024,0 0,1024" />
+    </clipPath>
+    <clipPath id="wheel-lit-clip" clipPathUnits="userSpaceOnUse">
+      <polygon points="0,0 1024,0 0,1024" />
+    </clipPath>
+  </defs>
+
+  <g id="wall">
+    <rect x="232" y="232" width="560" height="560" rx="72" ry="72" fill="#3A3A3A" />
+    <rect x="232" y="232" width="560" height="560" rx="72" ry="72" fill="#4A4A4A" clip-path="url(#wall-lit-clip)" />
+  </g>
+
+  <g id="frame">
+    <circle cx="512" cy="512" r="228" fill="#3A3A3A" />
+    <circle cx="512" cy="512" r="208" fill="#2A2A2A" />
+  </g>
+
+  <g id="door">
+    <circle cx="512" cy="512" r="196" fill="#3A3A3A" />
+    <path d="M 373.41,650.59 A 196,196 0 0,1 650.59,373.41 Z" fill="#4A4A4A" />
+  </g>
+
+  <g id="bolts">
+    <g id="bolt-1"><circle cx="512" cy="348" r="11" fill="#8A8A8A" /></g>
+    <g id="bolt-2"><circle cx="628" cy="396" r="11" fill="#8A8A8A" /></g>
+    <g id="bolt-3"><circle cx="676" cy="512" r="11" fill="#8A8A8A" /></g>
+    <g id="bolt-4"><circle cx="628" cy="628" r="11" fill="#8A8A8A" /></g>
+    <g id="bolt-5"><circle cx="512" cy="676" r="11" fill="#8A8A8A" /></g>
+    <g id="bolt-6"><circle cx="396" cy="628" r="11" fill="#8A8A8A" /></g>
+    <g id="bolt-7"><circle cx="348" cy="512" r="11" fill="#8A8A8A" /></g>
+    <g id="bolt-8"><circle cx="396" cy="396" r="11" fill="#8A8A8A" /></g>
+  </g>
+
+  <g id="wheel">
+    <g fill="#C99A0E" stroke="#C99A0E">
+      <circle cx="512" cy="512" r="91" fill="none" stroke-width="26" />
+      <rect x="501" y="422" width="22" height="180" rx="11" ry="11" />
+      <rect x="422" y="501" width="180" height="22" rx="11" ry="11" />
+    </g>
+    <g fill="#FCC419" stroke="#FCC419" clip-path="url(#wheel-lit-clip)">
+      <circle cx="512" cy="512" r="91" fill="none" stroke-width="26" />
+      <rect x="501" y="422" width="22" height="180" rx="11" ry="11" />
+      <rect x="422" y="501" width="180" height="22" rx="11" ry="11" />
+    </g>
+  </g>
+
+  <g id="hub">
+    <circle cx="512" cy="512" r="38" fill="#C99A0E" />
+    <path d="M 485.13,538.87 A 38,38 0 0,1 538.87,485.13 Z" fill="#FCC419" />
+  </g>
+
+  <g id="seal">
+    <g id="seal-disc">
+      <circle cx="668" cy="668" r="84" fill="#2F9E44" />
+      <path d="M 608.60,727.40 A 84,84 0 0,1 727.40,608.60 Z" fill="#40C057" />
+    </g>
+    <g id="seal-check">
+      <path d="M 632,670 L 658,696 L 706,642" fill="none" stroke="#F2F2F2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  <g id="glints">
+    <g id="glint-1">
+      <path d="M 186,182 Q 186,206 210,206 Q 186,206 186,230 Q 186,206 162,206 Q 186,206 186,182 Z" fill="#FCC419" />
+    </g>
+    <g id="glint-2">
+      <path d="M 242,146 Q 242,162 258,162 Q 242,162 242,178 Q 242,162 226,162 Q 242,162 242,146 Z" fill="#FCC419" />
+    </g>
+    <g id="glint-3">
+      <path d="M 154,253 Q 154,266 167,266 Q 154,266 154,279 Q 154,266 141,266 Q 154,266 154,253 Z" fill="#FCC419" />
+    </g>
+    <g id="glint-4">
+      <path d="M 298,166 Q 298,178 310,178 Q 298,178 298,190 Q 298,178 286,178 Q 298,178 298,166 Z" fill="#FCC419" />
+    </g>
+  </g>
+</svg>

@@ -1,1 +1,1 @@
-{ "halo": { "motion": "pop", "layer": 0 }, "disc": { "motion": "pop", "layer": 1 }, "ring-path": { "motion": "draw", "layer": 2 }, "check": { "motion": "draw", "layer": 3 }, "sparks": { "motion": "burst", "layer": 4 } }
+{ "halo": { "motion": "rise", "layer": 0 }, "disc": { "motion": "rise", "layer": 1 }, "ring-path": { "motion": "draw", "layer": 2 }, "check": { "motion": "draw", "layer": 3 }, "sparks": { "motion": "burst", "layer": 4 } }

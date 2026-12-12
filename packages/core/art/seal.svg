@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="glim-art" aria-hidden="true">
-  <g id="seal-halo" data-part="halo" class="glim-art-pop">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="glim-art glim-art-scene" aria-hidden="true">
+  <g id="seal-halo" data-part="halo">
     <circle cx="512" cy="512" r="340" opacity="0.14" class="glim-art-fill-stone" />
   </g>
   <defs>
@@ -11,14 +11,14 @@
     <path d="M 345.83 678.17 A 235 235 0 0 1 678.17 345.83 L 664.03 359.97 A 215 215 0 0 0 359.97 664.03 Z" class="glim-art-fill-accent" />
     <path d="M 678.17 345.83 A 235 235 0 0 1 345.83 678.17 L 359.97 664.03 A 215 215 0 0 0 664.03 359.97 Z" class="glim-art-fill-accent-shade" />
   </g>
-  <g id="seal-disc" data-part="disc" class="glim-art-pop glim-art-l1">
+  <g id="seal-disc" data-part="disc" class="glim-art-l1">
     <path d="M 381.19 642.81 A 185 185 0 0 1 642.81 381.19 Z" class="glim-art-fill-ok" />
     <path d="M 642.81 381.19 A 185 185 0 0 1 381.19 642.81 Z" class="glim-art-fill-ok-shade" />
   </g>
-  <g id="seal-check" data-part="check" class="glim-art-draw glim-art-l3">
+  <g id="seal-check" data-part="check" class="glim-art-l3"><g class="glim-art-draw">
     <path d="M 424 516 L 486 578 L 604 448" pathLength="1" fill="none" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" class="glim-art-stroke-cut" />
-  </g>
-  <g id="seal-sparks" data-part="sparks" class="glim-art-burst glim-art-l4">
+  </g></g>
+  <g id="seal-sparks" data-part="sparks" class="glim-art-l4"><g class="glim-art-burst">
     <g id="seal-spark-1" transform="translate(512, 226)">
       <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" class="glim-art-fill-accent" />
       <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" class="glim-art-fill-accent-shade" />
@@ -51,5 +51,5 @@
       <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" class="glim-art-fill-accent" />
       <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" class="glim-art-fill-accent-shade" />
     </g>
-  </g>
+  </g></g>
 </svg>

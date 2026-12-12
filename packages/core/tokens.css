@@ -1483,8 +1483,9 @@
        long each layer takes, how long the next waits, how far a layer rises and
        how far a burst flies, as a share of its own distance. */
     --motion-art-dur: 520ms;
-    --motion-art-step: 60ms;
-    --motion-art-rise: 4px;
+    --motion-art-step: 110ms;
+    --motion-art-tilt: 8deg;
+    --motion-art-depth: .018;
     --motion-art-burst: .6;
     --motion-content-dur: 120ms;
     --motion-tab-dur: 130ms;
@@ -1589,8 +1590,9 @@
     --motion-wipe-dur: 320ms;
     --motion-check-dur: 360ms;
     --motion-art-dur: 760ms;
-    --motion-art-step: 90ms;
-    --motion-art-rise: 10px;
+    --motion-art-step: 160ms;
+    --motion-art-tilt: 16deg;
+    --motion-art-depth: .032;
     --motion-art-burst: 1;
     --motion-content-dur: 220ms;
     --motion-tab-dur: 220ms;
@@ -1674,7 +1676,8 @@
     --motion-check-dur: 0s;
     --motion-art-dur: 0s;
     --motion-art-step: 0s;
-    --motion-art-rise: 0px;
+    --motion-art-tilt: 0deg;
+    --motion-art-depth: 0;
     --motion-art-burst: 0;
     --motion-content-dur: 0s;
     --motion-tab-dur: 0s;
@@ -1769,8 +1772,9 @@
   --motion-wipe-dur: 560ms;
   --motion-check-dur: 620ms;
   --motion-art-dur: 1100ms;
-  --motion-art-step: 130ms;
-  --motion-art-rise: 18px;
+  --motion-art-step: 230ms;
+  --motion-art-tilt: 26deg;
+  --motion-art-depth: .05;
   --motion-art-burst: 1.6;
   --motion-content-dur: 380ms;
   --motion-tab-dur: 380ms;
@@ -1833,10 +1837,12 @@
     0%, 100% { opacity: 1; }
     50%      { opacity: .5; }
   }
-  /* A card of a page arriving after the one before it. A card holds controls
-     with transitions of their own, so it only translates. */
+  /* A card of a page arriving after the one before it, from its own depth:
+     the later the card, the further it travels, up to twice the first. A card
+     holds controls and pictures that animate on their own, so it only
+     translates. */
   @keyframes glim-arrive {
-    from { transform: translateY(var(--motion-arrive-travel, 0px)); }
+    from { transform: translateY(calc(var(--motion-arrive-travel, 0px) * (1 + min(var(--arrive-i, 0), 4) * .25))); }
     to   { transform: none; }
   }
   /* A live status dot, the accent dot of a running row, stays fully opaque and
@@ -2065,11 +2071,25 @@
     35% { scale: calc(1 + var(--motion-confirm-scale, 1) * .05); }
   }
 
-  /* The layers of a picture (.glim-art). A layer rises into place, a round
-     part pops from its middle, a line draws itself, and a burst flies outward
-     from the middle of the picture and fades on the way. */
-  @keyframes glim-art-rise {
-    from { transform: translateY(var(--motion-art-rise, 0px)); }
+  /* The layers of a picture (.glim-art). Each part comes in from its own
+     depth, the nearer the further, so the picture assembles with parallax
+     while a scene tilts back flat. Then a round part pops from its middle, a
+     wheel turns home, a line draws itself, and a burst flies outward from the
+     middle of the picture and fades on the way. */
+  @keyframes glim-art-depth {
+    from {
+      opacity: 0;
+      translate: calc(var(--layer, 0) * var(--motion-art-depth, 0) * -100%) calc(var(--layer, 0) * var(--motion-art-depth, 0) * 70%);
+    }
+    40%  { opacity: 1; }
+    to   { translate: none; }
+  }
+  @keyframes glim-art-tilt {
+    from { transform: perspective(60em) rotateX(var(--motion-art-tilt, 0deg)) rotateY(calc(var(--motion-art-tilt, 0deg) * -1.25)) scale(calc(1 - var(--motion-art-depth, 0) * 3)); }
+    to   { transform: none; }
+  }
+  @keyframes glim-art-turn {
+    from { transform: rotate(calc(var(--motion-art-burst, 0) * -150deg)); }
     to   { transform: none; }
   }
   @keyframes glim-art-pop {
@@ -2300,7 +2320,8 @@
      burst about the picture's. The layer classes give the order the parts
      arrive in, as classes rather than inline styles so a strict
      Content-Security-Policy keeps them. */
-  .glim-art :is(.glim-art-rise, .glim-art-pop) {
+  .glim-art [data-part] { transform-box: view-box; }
+  .glim-art :is(.glim-art-pop, .glim-art-turn) {
     transform-box: fill-box;
     transform-origin: center;
   }
@@ -2507,28 +2528,32 @@
         glim-confirm-pop var(--motion-confirm-dur) var(--motion-spring);
     }
 
-    /* A picture's layers arrive in the order its --layer numbers give them.
-       What moves rides the spring, its fade does not, and a burst holds no
-       end frame, so it goes back to hidden when it is over. */
-    .glim-art .glim-art-rise {
-      animation:
-        glim-art-rise var(--motion-art-dur) var(--motion-spring) backwards,
-        glim-fade-in calc(var(--motion-art-dur) / 2) ease-out backwards;
-      animation-delay: calc(var(--layer, 0) * var(--motion-art-step));
+    /* A part's own motion waits until the picture has mostly landed, then
+       follows its --layer order. Its fade never rides the spring, and a burst
+       holds no end frame, so it goes back to hidden when it is over. */
+    .glim-art-scene {
+      animation: glim-art-tilt calc(var(--motion-art-dur) * 2.4) cubic-bezier(.16, 1, .3, 1) backwards;
+    }
+    .glim-art [data-part] {
+      animation: glim-art-depth calc(var(--motion-art-dur) * 2) cubic-bezier(.16, 1, .3, 1) backwards;
     }
     .glim-art .glim-art-pop {
       animation:
         glim-art-pop var(--motion-art-dur) var(--motion-spring) backwards,
         glim-fade-in calc(var(--motion-art-dur) / 3) ease-out backwards;
-      animation-delay: calc(var(--layer, 0) * var(--motion-art-step));
+      animation-delay: calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step));
+    }
+    .glim-art .glim-art-turn {
+      animation: glim-art-turn var(--motion-art-dur) var(--motion-spring) backwards;
+      animation-delay: calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step));
     }
     .glim-art .glim-art-draw {
       animation: glim-art-draw var(--motion-art-dur) var(--motion-ease) backwards;
-      animation-delay: calc(var(--layer, 0) * var(--motion-art-step));
+      animation-delay: calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step));
     }
     .glim-art .glim-art-burst {
       animation: glim-art-burst var(--motion-art-dur) ease-out;
-      animation-delay: calc(var(--layer, 0) * var(--motion-art-step));
+      animation-delay: calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step));
     }
 
     /* A travel picture loops while it is shown, as an explainer may, and

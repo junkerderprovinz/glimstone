@@ -508,26 +508,38 @@
       }
     },
     "motion-art-step": {
-      "$value": "60ms",
+      "$value": "110ms",
       "$type": "duration",
       "$extensions": {
         "org.glimstone": {
           "modes": {
-            "wild": "90ms",
+            "wild": "160ms",
             "off": "0s",
-            "storm": "130ms"
+            "storm": "230ms"
           }
         }
       }
     },
-    "motion-art-rise": {
-      "$value": "4px",
+    "motion-art-tilt": {
+      "$value": "8deg",
       "$extensions": {
         "org.glimstone": {
           "modes": {
-            "wild": "10px",
-            "off": "0px",
-            "storm": "18px"
+            "wild": "16deg",
+            "off": "0deg",
+            "storm": "26deg"
+          }
+        }
+      }
+    },
+    "motion-art-depth": {
+      "$value": ".018",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": ".032",
+            "off": "0",
+            "storm": ".05"
           }
         }
       }

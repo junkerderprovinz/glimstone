@@ -51,26 +51,44 @@ test('a picture rests whole outside the gate, its burst hidden', () => {
   assert.match(rule('.glim-art-draw').body, /stroke-dashoffset: 0;/);
 });
 
-test('each layer of a picture arrives in its turn inside the gate', () => {
-  for (const part of ['rise', 'pop', 'draw', 'burst']) {
+test('every part of a picture comes together from its own depth inside the gate', () => {
+  assert.equal(mediaAt(rule('.glim-art [data-part]').at), '');
+  assert.match(rule('.glim-art [data-part]').body, /transform-box: view-box;/);
+  const { body, at } = rule('.glim-art [data-part]', rule('.glim-art [data-part]').at + 1);
+  assert.equal(mediaAt(at), NO_PREFERENCE);
+  assert.match(body, /glim-art-depth calc\(var\(--motion-art-dur\) \* 2\) [^;]* backwards/);
+  const depth = keyframes('glim-art-depth');
+  assert.match(depth, /translate: calc\(var\(--layer, 0\) \* var\(--motion-art-depth, 0\) \* -100%\)/);
+  assert.match(depth, /to\s*\{[^}]*translate: none;/);
+});
+
+test('a scene tilts back flat while its parts come together', () => {
+  const { body, at } = rule('.glim-art-scene');
+  assert.equal(mediaAt(at), NO_PREFERENCE);
+  assert.match(body, /glim-art-tilt calc\(var\(--motion-art-dur\) \* 2\.4\) [^;]* backwards/);
+  assert.match(keyframes('glim-art-tilt'), /rotateX\(var\(--motion-art-tilt, 0deg\)\)/);
+});
+
+test('the payoff of each part comes once the picture has come together, in its turn', () => {
+  for (const part of ['pop', 'turn', 'draw', 'burst']) {
     const { body, at } = rule(`.glim-art .glim-art-${part}`);
     assert.equal(mediaAt(at), NO_PREFERENCE, part);
     assert.match(body, new RegExp(`glim-art-${part} `), part);
-    assert.match(body, /animation-delay: calc\(var\(--layer, 0\) \* var\(--motion-art-step\)\)/, part);
+    assert.match(body, /animation-delay: calc\(var\(--motion-art-dur\) \* \.6 \+ var\(--layer, 0\) \* var\(--motion-art-step\)\)/, part);
   }
 });
 
 test('what moves in a picture springs and its fade does not', () => {
-  for (const part of ['rise', 'pop']) {
+  for (const part of ['pop', 'turn']) {
     const { body } = rule(`.glim-art .glim-art-${part}`);
     assert.match(body, new RegExp(`glim-art-${part} var\\(--motion-art-dur\\) var\\(--motion-spring\\)`), part);
-    assert.match(body, /glim-fade-in [^,;]* ease-out/, part);
     assert.doesNotMatch(keyframes(`glim-art-${part}`), /opacity/, part);
   }
+  assert.match(rule('.glim-art .glim-art-pop').body, /glim-fade-in [^,;]* ease-out/);
 });
 
 test('a picture part comes to rest at transform none', () => {
-  for (const name of ['glim-art-rise', 'glim-art-pop']) {
+  for (const name of ['glim-art-pop', 'glim-art-turn', 'glim-art-tilt']) {
     assert.match(keyframes(name), /to\s*\{[^}]*transform: none;/, name);
   }
 });
@@ -86,7 +104,8 @@ test('cards arrive one after another on the page', () => {
   assert.match(body, /glim-arrive var\(--motion-arrive-dur\) var\(--motion-page-ease\) backwards/);
   assert.match(body, /glim-fade-in var\(--motion-arrive-dur\) ease-out backwards/);
   assert.match(body, /animation-delay: min\(calc\(var\(--arrive-i, 0\) \* var\(--motion-arrive-step\)\), var\(--motion-arrive-cap\)\)/);
-  assert.match(keyframes('glim-arrive'), /from\s*\{\s*transform: translateY\(var\(--motion-arrive-travel, 0px\)\);\s*\}/);
+  assert.match(keyframes('glim-arrive'), /from\s*\{\s*transform: translateY\(calc\(var\(--motion-arrive-travel, 0px\) \* \(1 \+ min\(var\(--arrive-i, 0\), 4\) \* \.25\)\)\);\s*\}/);
+  assert.doesNotMatch(keyframes('glim-arrive'), /rotate|scale|perspective/);
   assert.match(keyframes('glim-arrive'), /to\s*\{\s*transform: none;\s*\}/);
 });
 
@@ -115,7 +134,7 @@ test('a live status dot sends out a ring and stays opaque', () => {
 
 test('the new dials stand still at off and grow with the level', () => {
   const levels = [":root[data-motion='off']", ':root', ":root[data-motion='wild']", ":root[data-motion='storm']"];
-  for (const name of ['--motion-arrive-travel', '--motion-art-rise', '--motion-live-reach']) {
+  for (const name of ['--motion-arrive-travel', '--motion-art-tilt', '--motion-art-depth', '--motion-live-reach']) {
     const values = levels.map((level) => parseFloat(dial(level, name) ?? 'NaN'));
     assert.equal(values[0], 0, name);
     for (let i = 1; i < values.length; i++) assert.ok(values[i]! > values[i - 1]!, `${name}: ${values.join(' ')}`);

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 120 704 704" class="glim-art glim-art-scene" aria-hidden="true">
+  <defs>
+    <clipPath id="safe-wall-lit-clip" clipPathUnits="userSpaceOnUse">
+      <polygon points="0,0 1024,0 0,1024" />
+    </clipPath>
+    <clipPath id="safe-wheel-lit-clip" clipPathUnits="userSpaceOnUse">
+      <polygon points="0,0 1024,0 0,1024" />
+    </clipPath>
+  </defs>
+  <g id="safe-wall" data-part="wall">
+    <rect x="232" y="232" width="560" height="560" rx="72" ry="72" class="glim-art-fill-stone-shade" />
+    <rect x="232" y="232" width="560" height="560" rx="72" ry="72" clip-path="url(#safe-wall-lit-clip)" class="glim-art-fill-stone" />
+  </g>
+  <g id="safe-frame" data-part="frame" class="glim-art-l1">
+    <circle cx="512" cy="512" r="228" class="glim-art-fill-stone-shade" />
+    <circle cx="512" cy="512" r="208" class="glim-art-fill-deep" />
+  </g>
+  <g id="safe-door" data-part="door" class="glim-art-l2">
+    <circle cx="512" cy="512" r="196" class="glim-art-fill-stone-shade" />
+    <path d="M 373.41,650.59 A 196,196 0 0,1 650.59,373.41 Z" class="glim-art-fill-stone" />
+  </g>
+  <g id="safe-bolts" data-part="bolts" class="glim-art-l3"><g class="glim-art-pop">
+    <g id="safe-bolt-1"><circle cx="512" cy="348" r="11" class="glim-art-fill-detail" /></g>
+    <g id="safe-bolt-2"><circle cx="628" cy="396" r="11" class="glim-art-fill-detail" /></g>
+    <g id="safe-bolt-3"><circle cx="676" cy="512" r="11" class="glim-art-fill-detail" /></g>
+    <g id="safe-bolt-4"><circle cx="628" cy="628" r="11" class="glim-art-fill-detail" /></g>
+    <g id="safe-bolt-5"><circle cx="512" cy="676" r="11" class="glim-art-fill-detail" /></g>
+    <g id="safe-bolt-6"><circle cx="396" cy="628" r="11" class="glim-art-fill-detail" /></g>
+    <g id="safe-bolt-7"><circle cx="348" cy="512" r="11" class="glim-art-fill-detail" /></g>
+    <g id="safe-bolt-8"><circle cx="396" cy="396" r="11" class="glim-art-fill-detail" /></g>
+  </g></g>
+  <g id="safe-wheel" data-part="wheel" class="glim-art-l4"><g class="glim-art-turn">
+    <g class="glim-art-fill-accent-shade glim-art-stroke-accent-shade">
+      <circle cx="512" cy="512" r="91" fill="none" stroke-width="26" />
+      <rect x="501" y="422" width="22" height="180" rx="11" ry="11" />
+      <rect x="422" y="501" width="180" height="22" rx="11" ry="11" />
+    </g>
+    <g clip-path="url(#safe-wheel-lit-clip)" class="glim-art-fill-accent glim-art-stroke-accent">
+      <circle cx="512" cy="512" r="91" fill="none" stroke-width="26" />
+      <rect x="501" y="422" width="22" height="180" rx="11" ry="11" />
+      <rect x="422" y="501" width="180" height="22" rx="11" ry="11" />
+    </g>
+  </g></g>
+  <g id="safe-hub" data-part="hub" class="glim-art-l5"><g class="glim-art-pop">
+    <circle cx="512" cy="512" r="38" class="glim-art-fill-accent-shade" />
+    <path d="M 485.13,538.87 A 38,38 0 0,1 538.87,485.13 Z" class="glim-art-fill-accent" />
+  </g></g>
+  <g id="safe-seal">
+    <g id="safe-seal-disc" data-part="seal-disc" class="glim-art-l6"><g class="glim-art-pop">
+      <circle cx="668" cy="668" r="84" class="glim-art-fill-ok-shade" />
+      <path d="M 608.60,727.40 A 84,84 0 0,1 727.40,608.60 Z" class="glim-art-fill-ok" />
+    </g></g>
+    <g id="safe-seal-check" data-part="seal-check" class="glim-art-l7"><g class="glim-art-draw">
+      <path d="M 632,670 L 658,696 L 706,642" pathLength="1" fill="none" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" class="glim-art-stroke-cut" />
+    </g></g>
+  </g>
+  <g id="safe-glints">
+    <g id="safe-glint-1" data-part="glint-1" class="glim-art-l7"><g class="glim-art-pop">
+      <path d="M 186,182 Q 186,206 210,206 Q 186,206 186,230 Q 186,206 162,206 Q 186,206 186,182 Z" class="glim-art-fill-accent" />
+    </g></g>
+    <g id="safe-glint-2" data-part="glint-2" class="glim-art-l7"><g class="glim-art-pop">
+      <path d="M 242,146 Q 242,162 258,162 Q 242,162 242,178 Q 242,162 226,162 Q 242,162 242,146 Z" class="glim-art-fill-accent" />
+    </g></g>
+    <g id="safe-glint-3" data-part="glint-3" class="glim-art-l7"><g class="glim-art-pop">
+      <path d="M 154,253 Q 154,266 167,266 Q 154,266 154,279 Q 154,266 141,266 Q 154,266 154,253 Z" class="glim-art-fill-accent" />
+    </g></g>
+    <g id="safe-glint-4" data-part="glint-4" class="glim-art-l7"><g class="glim-art-pop">
+      <path d="M 298,166 Q 298,178 310,178 Q 298,178 298,190 Q 298,178 286,178 Q 298,178 298,166 Z" class="glim-art-fill-accent" />
+    </g></g>
+  </g>
+</svg>

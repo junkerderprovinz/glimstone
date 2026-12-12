@@ -5,7 +5,7 @@
 // that ignores the theme.
 //
 // node scripts/art-layers.mjs <in.svg> <out.svg> <prefix> <parts.json>
-// parts.json maps a group's id to { "motion": "rise" | "pop" | "draw" | "burst", "layer": n }.
+// parts.json maps a group's id to { "motion": "rise" | "pop" | "turn" | "draw" | "burst", "layer": n }.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -35,10 +35,6 @@ function attr(attrs, name) {
 
 function without(attrs, name) {
   return attrs.replace(new RegExp(`\\s+${name}="[^"]*"`), "");
-}
-
-function motionClass(part) {
-  return [`glim-art-${part.motion}`, ...(part.layer ? [`glim-art-l${part.layer}`] : [])].join(" ");
 }
 
 export function themeArt(source, { prefix, parts }) {
@@ -86,11 +82,15 @@ export function themeArt(source, { prefix, parts }) {
     let head = id ? ` id="${prefix}-${id}"` : "";
     if (part) {
       head += ` data-part="${id}"`;
-      // A CSS transform would replace the part's own transform attribute.
-      if (part.motion !== "draw" && attr(attrs, "transform") !== undefined) {
-        if (name !== "g") throw new Error(`${id} moves and has a transform, so it has to be a group`);
-        wrapper = `<g class="${motionClass(part)}">`;
-      } else classes.push(motionClass(part));
+      if (part.layer) classes.push(`glim-art-l${part.layer}`);
+      // The part itself travels in from its depth, so its own motion goes on a
+      // group inside it, where neither replaces the other or the part's own
+      // transform attribute. A single shape keeps its motion and stays at its depth.
+      if (part.motion !== "rise") {
+        if (name === "g") wrapper = `<g class="glim-art-${part.motion}">`;
+        else if (part.motion !== "draw" && attr(attrs, "transform") !== undefined) throw new Error(`${id} moves and has a transform, so it has to be a group`);
+        else classes.unshift(`glim-art-${part.motion}`);
+      }
     }
     const existing = attr(attrs, "class");
     if (existing !== undefined) {
