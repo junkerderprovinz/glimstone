@@ -1369,8 +1369,8 @@ The web interface at phone width, beside "The bottom bar" that replaces the rail
 
 A first start that asks one question offers its answers as choice tiles: a `button.glim-choice` for each, with a `.glim-choice-glyph` on the accent, a `.glim-choice-title` and a `.glim-choice-sub`, such as BombVault's "Only this computer" and "Connect to my server".
 
-- **The way about to be taken lights in the accent.** Under the pointer and under keyboard focus the tile takes an edge in `--accent-ink` and a wash of 10% accent over its second surface, so the choice is plain before the click on every ramp and under every accent. The edge is an inset shadow that is there at rest, transparent, so lighting it moves nothing, and keyboard focus adds the focus ring outside it.
-- **It lights on the control's time.** Background and edge transition over `--motion-control-dur` on `--motion-ease`, a step at `off` and under reduced motion. Nothing on it moves, since a tile is a surface and a hover transform would make it the containing block of anything fixed inside it.
+- **The way about to be taken lights in the accent.** Under the pointer and under keyboard focus the tile's second surface takes a wash of 14% accent, so the choice is plain before the click on every ramp and under every accent. It has no edge line, and keyboard focus adds the focus ring outside it.
+- **It lights on the control's time.** The background transitions over `--motion-control-dur` on `--motion-ease`, a step at `off` and under reduced motion. Nothing on it moves, since a tile is a surface and a hover transform would make it the containing block of anything fixed inside it.
 - **A tile that cannot be chosen yet is disabled like a button**, the faint wash and the words at 38%, and it does not light.
 
 ## The Info tile and the About card

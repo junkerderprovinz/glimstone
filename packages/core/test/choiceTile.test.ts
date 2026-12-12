@@ -15,19 +15,18 @@ const LIT = '.glim-choice:is(:hover, :focus-visible):not(:disabled)';
 test('a choice tile takes the accent under the pointer and the keyboard alike', () => {
   const lit = rule(LIT);
   assert.match(lit, /background-color: color-mix\(in oklab, var\(--accent\) var\(--choice-wash\), var\(--stone-surface2\)\);/);
-  assert.match(lit, /box-shadow: inset 0 0 0 var\(--choice-edge\) var\(--accent-ink\);/);
+  assert.doesNotMatch(lit, /box-shadow|border|outline/);
 });
 
-test('a choice tile rests with an edge already in place, so nothing shifts when it lights', () => {
+test('a choice tile lights by its surface alone, without an edge line', () => {
   const rest = rule('.glim-choice');
   assert.match(rest, /background-color: var\(--stone-surface2\);/);
-  assert.match(rest, /box-shadow: inset 0 0 0 var\(--choice-edge\) transparent;/);
-  assert.doesNotMatch(rest, /\bborder:/);
+  assert.doesNotMatch(rest, /box-shadow|\bborder:/);
 });
 
 test('a choice tile lights on the control time, so the motion level reaches it', () => {
   const rest = rule('.glim-choice');
-  assert.match(rest, /transition:\s*background-color var\(--motion-control-dur\) var\(--motion-ease\),\s*box-shadow var\(--motion-control-dur\) var\(--motion-ease\);/);
+  assert.match(rest, /transition: background-color var\(--motion-control-dur\) var\(--motion-ease\);/);
 });
 
 test('a disabled choice tile does not light', () => {

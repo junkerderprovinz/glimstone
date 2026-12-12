@@ -6494,13 +6494,10 @@
 
   /* A choice tile: one of a few large ways forward, such as a first start's
      "this computer alone" and "connect to my server". Under the pointer or the
-     keyboard it takes the accent, an edge in the accent's ink and a light wash
-     of the accent, so the way about to be taken is plain before the click. The
-     edge is an inset shadow that is there at rest in transparent, so lighting
-     it moves nothing. */
+     keyboard its surface takes a wash of the accent, so the way about to be
+     taken is plain before the click. */
   .glim-choice {
-    --choice-edge: 1.5px;
-    --choice-wash: 10%;
+    --choice-wash: 14%;
     display: grid;
     grid-template-columns: 2.75rem minmax(0, 1fr);
     align-items: center;
@@ -6509,17 +6506,13 @@
     padding: var(--space-8);
     border-radius: var(--radius-control);
     background-color: var(--stone-surface2);
-    box-shadow: inset 0 0 0 var(--choice-edge) transparent;
     color: var(--stone-text);
     text-align: start;
     cursor: pointer;
-    transition:
-      background-color var(--motion-control-dur) var(--motion-ease),
-      box-shadow var(--motion-control-dur) var(--motion-ease);
+    transition: background-color var(--motion-control-dur) var(--motion-ease);
   }
   .glim-choice:is(:hover, :focus-visible):not(:disabled) {
     background-color: color-mix(in oklab, var(--accent) var(--choice-wash), var(--stone-surface2));
-    box-shadow: inset 0 0 0 var(--choice-edge) var(--accent-ink);
   }
   .glim-choice:disabled {
     background-color: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.06));
