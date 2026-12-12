@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 250 1300 400" class="glim-art glim-travel" aria-hidden="true">
+  <defs>
+    <clipPath id="flow-clip-computer-bezel">
+      <rect x="180" y="290" width="280" height="210" rx="18" />
+    </clipPath>
+    <clipPath id="flow-clip-computer-neck">
+      <rect x="296" y="496" width="48" height="78" />
+    </clipPath>
+    <clipPath id="flow-clip-computer-base">
+      <rect x="240" y="570" width="160" height="40" rx="12" />
+    </clipPath>
+    <clipPath id="flow-clip-file-1">
+      <rect x="246" y="352" width="60" height="82" rx="8" />
+    </clipPath>
+    <clipPath id="flow-clip-file-2">
+      <rect x="334" y="352" width="60" height="82" rx="8" />
+    </clipPath>
+    <clipPath id="flow-clip-vault-box">
+      <rect x="660" y="290" width="280" height="296" rx="22" />
+    </clipPath>
+    <clipPath id="flow-clip-vault-foot-l">
+      <rect x="688" y="576" width="44" height="34" rx="10" />
+    </clipPath>
+    <clipPath id="flow-clip-vault-foot-r">
+      <rect x="868" y="576" width="44" height="34" rx="10" />
+    </clipPath>
+    <clipPath id="flow-clip-vault-door">
+      <rect x="698" y="328" width="204" height="220" rx="10" />
+    </clipPath>
+    <clipPath id="flow-clip-vault-dial">
+      <circle cx="792" cy="438" r="46" />
+    </clipPath>
+    <clipPath id="flow-clip-vault-bolt-1">
+      <rect x="884" y="374" width="28" height="22" rx="6" />
+    </clipPath>
+    <clipPath id="flow-clip-vault-bolt-2">
+      <rect x="884" y="480" width="28" height="22" rx="6" />
+    </clipPath>
+    <clipPath id="flow-clip-server-box">
+      <rect x="1170" y="290" width="220" height="304" rx="20" />
+    </clipPath>
+    <clipPath id="flow-clip-server-foot-l">
+      <rect x="1194" y="584" width="40" height="26" rx="8" />
+    </clipPath>
+    <clipPath id="flow-clip-server-foot-r">
+      <rect x="1326" y="584" width="40" height="26" rx="8" />
+    </clipPath>
+    <clipPath id="flow-clip-server-light-1">
+      <circle cx="1336" cy="349" r="10" />
+    </clipPath>
+    <clipPath id="flow-clip-server-light-2">
+      <circle cx="1336" cy="419" r="10" />
+    </clipPath>
+    <clipPath id="flow-clip-server-light-3">
+      <circle cx="1336" cy="489" r="10" />
+    </clipPath>
+  </defs>
+  <g id="flow-computer" data-part="computer" class="glim-art-rise">
+    <g id="flow-computer-body">
+      <g clip-path="url(#flow-clip-computer-neck)">
+        <rect x="296" y="496" width="48" height="78" class="glim-art-fill-stone-shade" />
+        <polygon points="296,496 344,496 296,574" class="glim-art-fill-stone" />
+      </g>
+      <g clip-path="url(#flow-clip-computer-base)">
+        <rect x="240" y="570" width="160" height="40" rx="12" class="glim-art-fill-stone-shade" />
+        <polygon points="240,570 400,570 240,610" class="glim-art-fill-stone" />
+      </g>
+      <g clip-path="url(#flow-clip-computer-bezel)">
+        <rect x="180" y="290" width="280" height="210" rx="18" class="glim-art-fill-stone-shade" />
+        <polygon points="180,290 460,290 180,500" class="glim-art-fill-stone" />
+      </g>
+      <circle cx="320" cy="489" r="4" class="glim-art-fill-detail" />
+    </g>
+    <g id="flow-computer-screen">
+      <rect x="202" y="312" width="236" height="166" rx="10" class="glim-art-fill-deep" />
+    </g>
+    <g id="flow-computer-files">
+      <g clip-path="url(#flow-clip-file-1)">
+        <rect x="246" y="352" width="60" height="82" rx="8" class="glim-art-fill-accent-shade" />
+        <polygon points="246,352 306,352 246,434" class="glim-art-fill-accent" />
+      </g>
+      <rect x="258" y="370" width="28" height="6" rx="3" class="glim-art-fill-cut" />
+      <rect x="258" y="384" width="36" height="6" rx="3" class="glim-art-fill-cut" />
+      <rect x="258" y="398" width="22" height="6" rx="3" class="glim-art-fill-cut" />
+      <g clip-path="url(#flow-clip-file-2)">
+        <rect x="334" y="352" width="60" height="82" rx="8" class="glim-art-fill-accent-shade" />
+        <polygon points="334,352 394,352 334,434" class="glim-art-fill-accent" />
+      </g>
+      <rect x="346" y="370" width="28" height="6" rx="3" class="glim-art-fill-cut" />
+      <rect x="346" y="384" width="36" height="6" rx="3" class="glim-art-fill-cut" />
+      <rect x="346" y="398" width="22" height="6" rx="3" class="glim-art-fill-cut" />
+    </g>
+  </g>
+  <g class="glim-travel-station"><g id="flow-vault" data-part="vault" class="glim-art-rise glim-art-l1">
+    <g id="flow-vault-body">
+      <g clip-path="url(#flow-clip-vault-foot-l)">
+        <rect x="688" y="576" width="44" height="34" rx="10" class="glim-art-fill-stone-shade" />
+        <polygon points="688,576 732,576 688,610" class="glim-art-fill-stone" />
+      </g>
+      <g clip-path="url(#flow-clip-vault-foot-r)">
+        <rect x="868" y="576" width="44" height="34" rx="10" class="glim-art-fill-stone-shade" />
+        <polygon points="868,576 912,576 868,610" class="glim-art-fill-stone" />
+      </g>
+      <g clip-path="url(#flow-clip-vault-box)">
+        <rect x="660" y="290" width="280" height="296" rx="22" class="glim-art-fill-stone-shade" />
+        <polygon points="660,290 940,290 660,586" class="glim-art-fill-stone" />
+      </g>
+      <rect x="690" y="320" width="220" height="236" rx="14" class="glim-art-fill-deep" />
+    </g>
+    <g id="flow-vault-door">
+      <g clip-path="url(#flow-clip-vault-door)">
+        <rect x="698" y="328" width="204" height="220" rx="10" class="glim-art-fill-stone-shade" />
+        <polygon points="698,328 902,328 698,548" class="glim-art-fill-stone" />
+      </g>
+      <rect x="686" y="366" width="16" height="34" rx="5" class="glim-art-fill-detail" />
+      <rect x="686" y="476" width="16" height="34" rx="5" class="glim-art-fill-detail" />
+    </g>
+    <g id="flow-vault-dial">
+      <g clip-path="url(#flow-clip-vault-dial)">
+        <circle cx="792" cy="438" r="46" class="glim-art-fill-accent-shade" />
+        <polygon points="746,392 838,392 746,484" class="glim-art-fill-accent" />
+      </g>
+      <circle cx="792" cy="438" r="16" class="glim-art-fill-detail" />
+      <rect x="789" y="400" width="6" height="14" rx="3" class="glim-art-fill-cut" />
+    </g>
+    <g id="flow-vault-bolts">
+      <g clip-path="url(#flow-clip-vault-bolt-1)">
+        <rect x="884" y="374" width="28" height="22" rx="6" class="glim-art-fill-accent-shade" />
+        <polygon points="884,374 912,374 884,396" class="glim-art-fill-accent" />
+      </g>
+      <g clip-path="url(#flow-clip-vault-bolt-2)">
+        <rect x="884" y="480" width="28" height="22" rx="6" class="glim-art-fill-accent-shade" />
+        <polygon points="884,480 912,480 884,502" class="glim-art-fill-accent" />
+      </g>
+    </g>
+  </g></g>
+  <g class="glim-travel-station glim-travel-leg1"><g id="flow-server" data-part="server" class="glim-art-rise glim-art-l2">
+    <g id="flow-server-body">
+      <g clip-path="url(#flow-clip-server-foot-l)">
+        <rect x="1194" y="584" width="40" height="26" rx="8" class="glim-art-fill-stone-shade" />
+        <polygon points="1194,584 1234,584 1194,610" class="glim-art-fill-stone" />
+      </g>
+      <g clip-path="url(#flow-clip-server-foot-r)">
+        <rect x="1326" y="584" width="40" height="26" rx="8" class="glim-art-fill-stone-shade" />
+        <polygon points="1326,584 1366,584 1326,610" class="glim-art-fill-stone" />
+      </g>
+      <g clip-path="url(#flow-clip-server-box)">
+        <rect x="1170" y="290" width="220" height="304" rx="20" class="glim-art-fill-stone-shade" />
+        <polygon points="1170,290 1390,290 1170,594" class="glim-art-fill-stone" />
+      </g>
+      <rect x="1202" y="544" width="156" height="14" rx="7" class="glim-art-fill-detail" />
+    </g>
+    <g id="flow-server-slots">
+      <rect x="1198" y="324" width="164" height="50" rx="10" class="glim-art-fill-deep" />
+      <rect x="1214" y="344" width="76" height="10" rx="5" class="glim-art-fill-detail" />
+      <rect x="1198" y="394" width="164" height="50" rx="10" class="glim-art-fill-deep" />
+      <rect x="1214" y="414" width="76" height="10" rx="5" class="glim-art-fill-detail" />
+      <rect x="1198" y="464" width="164" height="50" rx="10" class="glim-art-fill-deep" />
+      <rect x="1214" y="484" width="76" height="10" rx="5" class="glim-art-fill-detail" />
+    </g>
+    <g id="flow-server-lights">
+      <g clip-path="url(#flow-clip-server-light-1)">
+        <circle cx="1336" cy="349" r="10" class="glim-art-fill-ok-shade" />
+        <polygon points="1326,339 1346,339 1326,359" class="glim-art-fill-ok" />
+      </g>
+      <circle cx="1332" cy="345" r="2.5" class="glim-art-fill-cut" />
+      <g clip-path="url(#flow-clip-server-light-2)">
+        <circle cx="1336" cy="419" r="10" class="glim-art-fill-ok-shade" />
+        <polygon points="1326,409 1346,409 1326,429" class="glim-art-fill-ok" />
+      </g>
+      <circle cx="1332" cy="415" r="2.5" class="glim-art-fill-cut" />
+      <g clip-path="url(#flow-clip-server-light-3)">
+        <circle cx="1336" cy="489" r="10" class="glim-art-fill-ok-shade" />
+        <polygon points="1326,479 1346,479 1326,499" class="glim-art-fill-ok" />
+      </g>
+      <circle cx="1332" cy="485" r="2.5" class="glim-art-fill-cut" />
+    </g>
+  </g></g>
+  <g id="flow-lines" data-part="lines" class="glim-art-pop glim-art-l3">
+    <line x1="480" y1="440" x2="650" y2="440" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 26" class="glim-travel-line glim-art-stroke-detail" />
+    <line x1="955" y1="440" x2="1155" y2="440" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 26" class="glim-travel-line glim-art-stroke-detail" />
+  </g>
+  <g id="flow-rings">
+    <circle cx="792" cy="438" r="62" stroke-width="8" class="glim-travel-ring" />
+    <circle cx="1280" cy="420" r="62" stroke-width="8" class="glim-travel-ring glim-travel-leg1" />
+  </g>
+  <g id="flow-parcels">
+    <g class="glim-travel-parcel">
+      <rect x="612" y="416" width="36" height="48" rx="6" class="glim-art-fill-accent-shade" />
+      <polygon points="618,416 642,416 612,456 612,422" class="glim-art-fill-accent" />
+      <rect x="620" y="428" width="16" height="4" rx="2" class="glim-art-fill-cut" />
+      <rect x="620" y="438" width="20" height="4" rx="2" class="glim-art-fill-cut" />
+    </g>
+    <g class="glim-travel-parcel glim-travel-leg1">
+      <rect x="1117" y="416" width="36" height="48" rx="6" class="glim-art-fill-accent-shade" />
+      <polygon points="1123,416 1147,416 1117,456 1117,422" class="glim-art-fill-accent" />
+      <rect x="1125" y="428" width="16" height="4" rx="2" class="glim-art-fill-cut" />
+      <rect x="1125" y="438" width="20" height="4" rx="2" class="glim-art-fill-cut" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <g id="halo">
+    <circle cx="512" cy="512" r="340" fill="#4A4A4A" opacity="0.14" />
+  </g>
+  <defs>
+    <mask id="ring-drawn">
+      <circle id="ring-path" cx="512" cy="512" r="225" fill="none" stroke="white" stroke-width="40" transform="rotate(-90 512 512)" />
+    </mask>
+  </defs>
+  <g id="ring" mask="url(#ring-drawn)">
+    <path d="M 345.83 678.17 A 235 235 0 0 1 678.17 345.83 L 664.03 359.97 A 215 215 0 0 0 359.97 664.03 Z" fill="#FCC419" />
+    <path d="M 678.17 345.83 A 235 235 0 0 1 345.83 678.17 L 359.97 664.03 A 215 215 0 0 0 664.03 359.97 Z" fill="#C99A0E" />
+  </g>
+  <g id="disc">
+    <path d="M 381.19 642.81 A 185 185 0 0 1 642.81 381.19 Z" fill="#40C057" />
+    <path d="M 642.81 381.19 A 185 185 0 0 1 381.19 642.81 Z" fill="#2F9E44" />
+  </g>
+  <g id="check">
+    <path d="M 424 516 L 486 578 L 604 448" fill="none" stroke="#F2F2F2" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="sparks">
+    <g id="spark-1" transform="translate(512, 226)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" fill="#FCC419" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" fill="#C99A0E" />
+    </g>
+    <g id="spark-2" transform="translate(714.23, 309.77)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" fill="#FCC419" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" fill="#C99A0E" />
+    </g>
+    <g id="spark-3" transform="translate(798, 512)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" fill="#FCC419" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" fill="#C99A0E" />
+    </g>
+    <g id="spark-4" transform="translate(714.23, 714.23)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" fill="#FCC419" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" fill="#C99A0E" />
+    </g>
+    <g id="spark-5" transform="translate(512, 798)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" fill="#FCC419" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" fill="#C99A0E" />
+    </g>
+    <g id="spark-6" transform="translate(309.77, 714.23)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" fill="#FCC419" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" fill="#C99A0E" />
+    </g>
+    <g id="spark-7" transform="translate(226, 512)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" fill="#FCC419" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" fill="#C99A0E" />
+    </g>
+    <g id="spark-8" transform="translate(309.77, 309.77)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" fill="#FCC419" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" fill="#C99A0E" />
+    </g>
+  </g>
+</svg>

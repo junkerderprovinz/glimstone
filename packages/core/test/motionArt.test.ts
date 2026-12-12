@@ -1,0 +1,140 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const CSS = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+
+/** The body of the first rule whose selector list is exactly `selector`, after `from`. */
+function rule(selector: string, from = 0): { body: string; at: number } {
+  const at = CSS.indexOf(`${selector} {`, from);
+  assert.ok(at >= 0, `no rule ${selector}`);
+  return { body: CSS.slice(at + selector.length + 2, CSS.indexOf('}', at)), at };
+}
+
+/** The media query the position stands in, or '' outside any. */
+function mediaAt(at: number): string {
+  let depth = 0;
+  for (let i = at; i >= 0; i--) {
+    if (CSS[i] === '}') depth++;
+    if (CSS[i] !== '{') continue;
+    if (depth > 0) { depth--; continue; }
+    const head = CSS.slice(CSS.lastIndexOf('\n', i) + 1, i).trim();
+    if (head.startsWith('@media')) return head;
+  }
+  return '';
+}
+
+function keyframes(name: string): string {
+  const at = CSS.indexOf(`@keyframes ${name} {`);
+  assert.ok(at >= 0, `no keyframes ${name}`);
+  let depth = 0;
+  for (let i = CSS.indexOf('{', at); i < CSS.length; i++) {
+    if (CSS[i] === '{') depth++;
+    if (CSS[i] === '}' && --depth === 0) return CSS.slice(at, i + 1);
+  }
+  return '';
+}
+
+function dial(selector: string, name: string): string | undefined {
+  for (let at = CSS.indexOf(`${selector} {`); at >= 0; at = CSS.indexOf(`${selector} {`, at + 1)) {
+    const m = CSS.slice(at, CSS.indexOf('}', at)).match(new RegExp(`${name}:\\s*([^;]+);`));
+    if (m) return m[1]!.trim();
+  }
+  return undefined;
+}
+
+const NO_PREFERENCE = '@media (prefers-reduced-motion: no-preference)';
+
+test('a picture rests whole outside the gate, its burst hidden', () => {
+  assert.equal(mediaAt(rule('.glim-art-burst').at), '');
+  assert.match(rule('.glim-art-burst').body, /opacity: 0;/);
+  assert.match(rule('.glim-art-draw').body, /stroke-dashoffset: 0;/);
+});
+
+test('each layer of a picture arrives in its turn inside the gate', () => {
+  for (const part of ['rise', 'pop', 'draw', 'burst']) {
+    const { body, at } = rule(`.glim-art .glim-art-${part}`);
+    assert.equal(mediaAt(at), NO_PREFERENCE, part);
+    assert.match(body, new RegExp(`glim-art-${part} `), part);
+    assert.match(body, /animation-delay: calc\(var\(--layer, 0\) \* var\(--motion-art-step\)\)/, part);
+  }
+});
+
+test('what moves in a picture springs and its fade does not', () => {
+  for (const part of ['rise', 'pop']) {
+    const { body } = rule(`.glim-art .glim-art-${part}`);
+    assert.match(body, new RegExp(`glim-art-${part} var\\(--motion-art-dur\\) var\\(--motion-spring\\)`), part);
+    assert.match(body, /glim-fade-in [^,;]* ease-out/, part);
+    assert.doesNotMatch(keyframes(`glim-art-${part}`), /opacity/, part);
+  }
+});
+
+test('a picture part comes to rest at transform none', () => {
+  for (const name of ['glim-art-rise', 'glim-art-pop']) {
+    assert.match(keyframes(name), /to\s*\{[^}]*transform: none;/, name);
+  }
+});
+
+test('a burst leaves no transform behind once it is over', () => {
+  const { body } = rule('.glim-art .glim-art-burst');
+  assert.doesNotMatch(body, /\b(both|forwards)\b/);
+});
+
+test('cards arrive one after another on the page', () => {
+  const { body, at } = rule('.glim-arrive');
+  assert.equal(mediaAt(at), NO_PREFERENCE);
+  assert.match(body, /glim-arrive var\(--motion-arrive-dur\) var\(--motion-page-ease\) backwards/);
+  assert.match(body, /glim-fade-in var\(--motion-arrive-dur\) ease-out backwards/);
+  assert.match(body, /animation-delay: min\(calc\(var\(--arrive-i, 0\) \* var\(--motion-arrive-step\)\), var\(--motion-arrive-cap\)\)/);
+  assert.match(keyframes('glim-arrive'), /from\s*\{\s*transform: translateY\(var\(--motion-arrive-travel, 0px\)\);\s*\}/);
+  assert.match(keyframes('glim-arrive'), /to\s*\{\s*transform: none;\s*\}/);
+});
+
+test('an arriving card only fades under reduced motion, and storm keeps its flight', () => {
+  const reduce = CSS.slice(CSS.indexOf('@media (prefers-reduced-motion: reduce)', CSS.indexOf('.glim-page-enter {')));
+  assert.match(reduce, /:root:not\(\[data-motion='storm'\]\) \.glim-arrive \{ animation: glim-fade-in 180ms ease both; \}/);
+  assert.match(reduce, /:root\[data-motion='storm'\] \.glim-arrive \{/);
+});
+
+test('a success blooms a ring outward and pops on the spring', () => {
+  const { body } = rule('.glim-confirm');
+  assert.match(body, /glim-confirm var\(--motion-confirm-dur\) ease-out/);
+  assert.match(body, /glim-confirm-pop var\(--motion-confirm-dur\) var\(--motion-spring\)/);
+  const ring = keyframes('glim-confirm');
+  assert.match(ring, /to\s*\{[^}]*box-shadow: 0 0 0 calc\(var\(--motion-confirm-scale, 1\) \* 12px\) transparent;/);
+  assert.doesNotMatch(ring, /scale:/);
+});
+
+test('a live status dot sends out a ring and stays opaque', () => {
+  const { body, at } = rule('.glim-status-dot.glim-live');
+  assert.equal(mediaAt(at), NO_PREFERENCE);
+  assert.match(body, /glim-live-ring var\(--motion-pulse-dur\) ease-out infinite/);
+  assert.match(body, /opacity: 1;/);
+  assert.match(keyframes('glim-live-ring'), /var\(--motion-live-reach, 0px\)/);
+});
+
+test('the new dials stand still at off and grow with the level', () => {
+  const levels = [":root[data-motion='off']", ':root', ":root[data-motion='wild']", ":root[data-motion='storm']"];
+  for (const name of ['--motion-arrive-travel', '--motion-art-rise', '--motion-live-reach']) {
+    const values = levels.map((level) => parseFloat(dial(level, name) ?? 'NaN'));
+    assert.equal(values[0], 0, name);
+    for (let i = 1; i < values.length; i++) assert.ok(values[i]! > values[i - 1]!, `${name}: ${values.join(' ')}`);
+  }
+});
+
+test('a travel picture rests with its parcels gone and moves only where motion is on', () => {
+  assert.equal(mediaAt(rule('.glim-travel-parcel').at), '');
+  assert.match(rule('.glim-travel-parcel').body, /opacity: 0;/);
+  for (const part of ['line', 'parcel', 'station', 'ring']) {
+    const { body, at } = rule(`:root:not([data-motion='off']) .glim-travel-${part}`);
+    assert.equal(mediaAt(at), NO_PREFERENCE, part);
+    assert.match(body, /var\(--motion-scene-dur\)/, part);
+  }
+});
+
+test('a parcel lands where its station answers', () => {
+  const leg = keyframes('glim-travel-leg');
+  const hop = keyframes('glim-travel-hop');
+  const landed = leg.match(/(\d+)%\s*\{[^}]*transform: none;/)![1];
+  assert.match(hop, new RegExp(`0%, ${landed}%\\s*\\{ transform: none; \\}`));
+});

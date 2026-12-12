@@ -1,0 +1,1 @@
+{ "computer": { "motion": "rise", "layer": 0 }, "vault": { "motion": "rise", "layer": 1 }, "server": { "motion": "rise", "layer": 2 }, "lines": { "motion": "pop", "layer": 3 } }

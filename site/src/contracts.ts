@@ -400,7 +400,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "list-row-ellipsis", when: "The name is too long", then: "It ends in an ellipsis and the row keeps its height." },
       { id: "list-row-steady", when: "The row has a quiet line and steady", then: "The line stands under the name, and the buttons drop under the name on a narrow screen." },
       { id: "list-row-narrow", when: "The window is narrower than 600px", then: "The badges and the status move to a line of their own under the name, with their words, and the name keeps the room." },
-      { id: "list-row-states", when: "A row runs or rests", then: "A running row shows a dot in the accent that pulses, and stops pulsing when motion is off. A resting row shows a quiet dot. An (i) beside the words says why." },
+      { id: "list-row-states", when: "A row runs or rests", then: "A running row shows a dot in the accent that sends out rings, and stands still when motion is off. A resting row shows a quiet dot. An (i) beside the words says why." },
       { id: "list-row-action-tip", when: "The action has a tip", then: "Its bubble says what it does under the pointer, and a greyed action shows its reason the same way." },
       { id: "list-row-remove", when: "The row has remove", then: "Delete stands in view as a glyph between the More button and the action, with Delete as its name and tooltip, at rest and on a touch screen." },
       { id: "list-row-remove-quiet", when: "The row has remove", then: "Delete wears the action's quiet fill and never the fault colour, and steps up with the action on the lit row." },

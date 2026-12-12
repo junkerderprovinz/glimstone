@@ -106,6 +106,19 @@
         }
       }
     },
+    "motion-live-reach": {
+      "$value": "3px",
+      "$description": "How far the ring a live status dot sends out reaches past the dot, once per pulse.",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "5px",
+            "off": "0px",
+            "storm": "8px"
+          }
+        }
+      }
+    },
     "motion-fade-dur": {
       "$value": "70ms",
       "$type": "duration",
@@ -157,6 +170,58 @@
           },
           "modeNotes": {
             "storm": "Further past 1 than wild's curve and slower to settle. It carries the level with distance and curve, never a scale."
+          }
+        }
+      }
+    },
+    "motion-arrive-dur": {
+      "$value": "260ms",
+      "$type": "duration",
+      "$description": "A page's cards arriving one after another: how long each takes, how long the next waits, the most any card waits, and how far each rises. The cap keeps a long page from arriving for seconds.",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "480ms",
+            "off": "0s",
+            "storm": "800ms"
+          }
+        }
+      }
+    },
+    "motion-arrive-step": {
+      "$value": "30ms",
+      "$type": "duration",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "50ms",
+            "off": "0s",
+            "storm": "80ms"
+          }
+        }
+      }
+    },
+    "motion-arrive-cap": {
+      "$value": "180ms",
+      "$type": "duration",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "300ms",
+            "off": "0s",
+            "storm": "480ms"
+          }
+        }
+      }
+    },
+    "motion-arrive-travel": {
+      "$value": "10px",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "24px",
+            "off": "0px",
+            "storm": "42px"
           }
         }
       }
@@ -424,6 +489,57 @@
             "wild": "360ms",
             "off": "0s",
             "storm": "620ms"
+          }
+        }
+      }
+    },
+    "motion-art-dur": {
+      "$value": "520ms",
+      "$type": "duration",
+      "$description": "A picture made of layers, such as a success seal or an empty state: how long each layer takes, how long the next waits, how far a layer rises and how far a burst flies, as a share of its own distance.",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "760ms",
+            "off": "0s",
+            "storm": "1100ms"
+          }
+        }
+      }
+    },
+    "motion-art-step": {
+      "$value": "60ms",
+      "$type": "duration",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "90ms",
+            "off": "0s",
+            "storm": "130ms"
+          }
+        }
+      }
+    },
+    "motion-art-rise": {
+      "$value": "4px",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "10px",
+            "off": "0px",
+            "storm": "18px"
+          }
+        }
+      }
+    },
+    "motion-art-burst": {
+      "$value": ".6",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "1",
+            "off": "0",
+            "storm": "1.6"
           }
         }
       }

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="150 250 1300 400" width="1300" height="400" class="glim-travel">
+  <defs>
+    
+    <clipPath id="clip-computer-bezel">
+      <rect x="180" y="290" width="280" height="210" rx="18" />
+    </clipPath>
+    <clipPath id="clip-computer-neck">
+      <rect x="296" y="496" width="48" height="78" />
+    </clipPath>
+    <clipPath id="clip-computer-base">
+      <rect x="240" y="570" width="160" height="40" rx="12" />
+    </clipPath>
+    <clipPath id="clip-file-1">
+      <rect x="246" y="352" width="60" height="82" rx="8" />
+    </clipPath>
+    <clipPath id="clip-file-2">
+      <rect x="334" y="352" width="60" height="82" rx="8" />
+    </clipPath>
+
+    
+    <clipPath id="clip-vault-box">
+      <rect x="660" y="290" width="280" height="296" rx="22" />
+    </clipPath>
+    <clipPath id="clip-vault-foot-l">
+      <rect x="688" y="576" width="44" height="34" rx="10" />
+    </clipPath>
+    <clipPath id="clip-vault-foot-r">
+      <rect x="868" y="576" width="44" height="34" rx="10" />
+    </clipPath>
+    <clipPath id="clip-vault-door">
+      <rect x="698" y="328" width="204" height="220" rx="10" />
+    </clipPath>
+    <clipPath id="clip-vault-dial">
+      <circle cx="792" cy="438" r="46" />
+    </clipPath>
+    <clipPath id="clip-vault-bolt-1">
+      <rect x="884" y="374" width="28" height="22" rx="6" />
+    </clipPath>
+    <clipPath id="clip-vault-bolt-2">
+      <rect x="884" y="480" width="28" height="22" rx="6" />
+    </clipPath>
+
+    
+    <clipPath id="clip-server-box">
+      <rect x="1170" y="290" width="220" height="304" rx="20" />
+    </clipPath>
+    <clipPath id="clip-server-foot-l">
+      <rect x="1194" y="584" width="40" height="26" rx="8" />
+    </clipPath>
+    <clipPath id="clip-server-foot-r">
+      <rect x="1326" y="584" width="40" height="26" rx="8" />
+    </clipPath>
+    <clipPath id="clip-server-light-1">
+      <circle cx="1336" cy="349" r="10" />
+    </clipPath>
+    <clipPath id="clip-server-light-2">
+      <circle cx="1336" cy="419" r="10" />
+    </clipPath>
+    <clipPath id="clip-server-light-3">
+      <circle cx="1336" cy="489" r="10" />
+    </clipPath>
+  </defs>
+
+  
+  <g id="computer">
+    <g id="computer-body">
+      
+      <g clip-path="url(#clip-computer-neck)">
+        <rect x="296" y="496" width="48" height="78" fill="#3A3A3A" />
+        <polygon points="296,496 344,496 296,574" fill="#4A4A4A" />
+      </g>
+      
+      <g clip-path="url(#clip-computer-base)">
+        <rect x="240" y="570" width="160" height="40" rx="12" fill="#3A3A3A" />
+        <polygon points="240,570 400,570 240,610" fill="#4A4A4A" />
+      </g>
+      
+      <g clip-path="url(#clip-computer-bezel)">
+        <rect x="180" y="290" width="280" height="210" rx="18" fill="#3A3A3A" />
+        <polygon points="180,290 460,290 180,500" fill="#4A4A4A" />
+      </g>
+      
+      <circle cx="320" cy="489" r="4" fill="#8A8A8A" />
+    </g>
+
+    <g id="computer-screen">
+      <rect x="202" y="312" width="236" height="166" rx="10" fill="#2A2A2A" />
+    </g>
+
+    <g id="computer-files">
+      
+      <g clip-path="url(#clip-file-1)">
+        <rect x="246" y="352" width="60" height="82" rx="8" fill="#C99A0E" />
+        <polygon points="246,352 306,352 246,434" fill="#FCC419" />
+      </g>
+      <rect x="258" y="370" width="28" height="6" rx="3" fill="#F2F2F2" />
+      <rect x="258" y="384" width="36" height="6" rx="3" fill="#F2F2F2" />
+      <rect x="258" y="398" width="22" height="6" rx="3" fill="#F2F2F2" />
+
+      
+      <g clip-path="url(#clip-file-2)">
+        <rect x="334" y="352" width="60" height="82" rx="8" fill="#C99A0E" />
+        <polygon points="334,352 394,352 334,434" fill="#FCC419" />
+      </g>
+      <rect x="346" y="370" width="28" height="6" rx="3" fill="#F2F2F2" />
+      <rect x="346" y="384" width="36" height="6" rx="3" fill="#F2F2F2" />
+      <rect x="346" y="398" width="22" height="6" rx="3" fill="#F2F2F2" />
+    </g>
+  </g>
+
+  
+  <g class="glim-travel-station"><g id="vault">
+    <g id="vault-body">
+      
+      <g clip-path="url(#clip-vault-foot-l)">
+        <rect x="688" y="576" width="44" height="34" rx="10" fill="#3A3A3A" />
+        <polygon points="688,576 732,576 688,610" fill="#4A4A4A" />
+      </g>
+      <g clip-path="url(#clip-vault-foot-r)">
+        <rect x="868" y="576" width="44" height="34" rx="10" fill="#3A3A3A" />
+        <polygon points="868,576 912,576 868,610" fill="#4A4A4A" />
+      </g>
+      
+      <g clip-path="url(#clip-vault-box)">
+        <rect x="660" y="290" width="280" height="296" rx="22" fill="#3A3A3A" />
+        <polygon points="660,290 940,290 660,586" fill="#4A4A4A" />
+      </g>
+      
+      <rect x="690" y="320" width="220" height="236" rx="14" fill="#2A2A2A" />
+    </g>
+
+    <g id="vault-door">
+      <g clip-path="url(#clip-vault-door)">
+        <rect x="698" y="328" width="204" height="220" rx="10" fill="#3A3A3A" />
+        <polygon points="698,328 902,328 698,548" fill="#4A4A4A" />
+      </g>
+      
+      <rect x="686" y="366" width="16" height="34" rx="5" fill="#8A8A8A" />
+      <rect x="686" y="476" width="16" height="34" rx="5" fill="#8A8A8A" />
+    </g>
+
+    <g id="vault-dial">
+      <g clip-path="url(#clip-vault-dial)">
+        <circle cx="792" cy="438" r="46" fill="#C99A0E" />
+        <polygon points="746,392 838,392 746,484" fill="#FCC419" />
+      </g>
+      <circle cx="792" cy="438" r="16" fill="#8A8A8A" />
+      <rect x="789" y="400" width="6" height="14" rx="3" fill="#F2F2F2" />
+    </g>
+
+    <g id="vault-bolts">
+      <g clip-path="url(#clip-vault-bolt-1)">
+        <rect x="884" y="374" width="28" height="22" rx="6" fill="#C99A0E" />
+        <polygon points="884,374 912,374 884,396" fill="#FCC419" />
+      </g>
+      <g clip-path="url(#clip-vault-bolt-2)">
+        <rect x="884" y="480" width="28" height="22" rx="6" fill="#C99A0E" />
+        <polygon points="884,480 912,480 884,502" fill="#FCC419" />
+      </g>
+    </g>
+  </g></g>
+
+  
+  <g class="glim-travel-station glim-travel-leg1"><g id="server">
+    <g id="server-body">
+      
+      <g clip-path="url(#clip-server-foot-l)">
+        <rect x="1194" y="584" width="40" height="26" rx="8" fill="#3A3A3A" />
+        <polygon points="1194,584 1234,584 1194,610" fill="#4A4A4A" />
+      </g>
+      <g clip-path="url(#clip-server-foot-r)">
+        <rect x="1326" y="584" width="40" height="26" rx="8" fill="#3A3A3A" />
+        <polygon points="1326,584 1366,584 1326,610" fill="#4A4A4A" />
+      </g>
+      
+      <g clip-path="url(#clip-server-box)">
+        <rect x="1170" y="290" width="220" height="304" rx="20" fill="#3A3A3A" />
+        <polygon points="1170,290 1390,290 1170,594" fill="#4A4A4A" />
+      </g>
+      
+      <rect x="1202" y="544" width="156" height="14" rx="7" fill="#8A8A8A" />
+    </g>
+
+    <g id="server-slots">
+      <rect x="1198" y="324" width="164" height="50" rx="10" fill="#2A2A2A" />
+      <rect x="1214" y="344" width="76" height="10" rx="5" fill="#8A8A8A" />
+
+      <rect x="1198" y="394" width="164" height="50" rx="10" fill="#2A2A2A" />
+      <rect x="1214" y="414" width="76" height="10" rx="5" fill="#8A8A8A" />
+
+      <rect x="1198" y="464" width="164" height="50" rx="10" fill="#2A2A2A" />
+      <rect x="1214" y="484" width="76" height="10" rx="5" fill="#8A8A8A" />
+    </g>
+
+    <g id="server-lights">
+      <g clip-path="url(#clip-server-light-1)">
+        <circle cx="1336" cy="349" r="10" fill="#2F9E44" />
+        <polygon points="1326,339 1346,339 1326,359" fill="#40C057" />
+      </g>
+      <circle cx="1332" cy="345" r="2.5" fill="#F2F2F2" />
+
+      <g clip-path="url(#clip-server-light-2)">
+        <circle cx="1336" cy="419" r="10" fill="#2F9E44" />
+        <polygon points="1326,409 1346,409 1326,429" fill="#40C057" />
+      </g>
+      <circle cx="1332" cy="415" r="2.5" fill="#F2F2F2" />
+
+      <g clip-path="url(#clip-server-light-3)">
+        <circle cx="1336" cy="489" r="10" fill="#2F9E44" />
+        <polygon points="1326,479 1346,479 1326,499" fill="#40C057" />
+      </g>
+      <circle cx="1332" cy="485" r="2.5" fill="#F2F2F2" />
+    </g>
+  </g></g>
+  <g id="lines">
+    <line class="glim-travel-line" x1="480" y1="440" x2="650" y2="440" stroke="#8A8A8A" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 26" />
+    <line class="glim-travel-line" x1="955" y1="440" x2="1155" y2="440" stroke="#8A8A8A" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 26" />
+  </g>
+  <g id="rings">
+    <circle class="glim-travel-ring" cx="792" cy="438" r="62" stroke-width="8" />
+    <circle class="glim-travel-ring glim-travel-leg1" cx="1280" cy="420" r="62" stroke-width="8" />
+  </g>
+  <g id="parcels">
+    <g class="glim-travel-parcel">
+      <rect x="612" y="416" width="36" height="48" rx="6" fill="#C99A0E" />
+      <polygon points="618,416 642,416 612,456 612,422" fill="#FCC419" />
+      <rect x="620" y="428" width="16" height="4" rx="2" fill="#F2F2F2" />
+      <rect x="620" y="438" width="20" height="4" rx="2" fill="#F2F2F2" />
+    </g>
+    <g class="glim-travel-parcel glim-travel-leg1">
+      <rect x="1117" y="416" width="36" height="48" rx="6" fill="#C99A0E" />
+      <polygon points="1123,416 1147,416 1117,456 1117,422" fill="#FCC419" />
+      <rect x="1125" y="428" width="16" height="4" rx="2" fill="#F2F2F2" />
+      <rect x="1125" y="438" width="20" height="4" rx="2" fill="#F2F2F2" />
+    </g>
+  </g>
+</svg>

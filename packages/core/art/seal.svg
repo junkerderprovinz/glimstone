@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="glim-art" aria-hidden="true">
+  <g id="seal-halo" data-part="halo" class="glim-art-pop">
+    <circle cx="512" cy="512" r="340" opacity="0.14" class="glim-art-fill-stone" />
+  </g>
+  <defs>
+    <mask id="seal-ring-drawn">
+      <circle id="seal-ring-path" data-part="ring-path" cx="512" cy="512" r="225" fill="none" stroke="white" stroke-width="40" transform="rotate(-90 512 512)" pathLength="1" class="glim-art-draw glim-art-l2" />
+    </mask>
+  </defs>
+  <g id="seal-ring" mask="url(#seal-ring-drawn)">
+    <path d="M 345.83 678.17 A 235 235 0 0 1 678.17 345.83 L 664.03 359.97 A 215 215 0 0 0 359.97 664.03 Z" class="glim-art-fill-accent" />
+    <path d="M 678.17 345.83 A 235 235 0 0 1 345.83 678.17 L 359.97 664.03 A 215 215 0 0 0 664.03 359.97 Z" class="glim-art-fill-accent-shade" />
+  </g>
+  <g id="seal-disc" data-part="disc" class="glim-art-pop glim-art-l1">
+    <path d="M 381.19 642.81 A 185 185 0 0 1 642.81 381.19 Z" class="glim-art-fill-ok" />
+    <path d="M 642.81 381.19 A 185 185 0 0 1 381.19 642.81 Z" class="glim-art-fill-ok-shade" />
+  </g>
+  <g id="seal-check" data-part="check" class="glim-art-draw glim-art-l3">
+    <path d="M 424 516 L 486 578 L 604 448" pathLength="1" fill="none" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" class="glim-art-stroke-cut" />
+  </g>
+  <g id="seal-sparks" data-part="sparks" class="glim-art-burst glim-art-l4">
+    <g id="seal-spark-1" transform="translate(512, 226)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" class="glim-art-fill-accent" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" class="glim-art-fill-accent-shade" />
+    </g>
+    <g id="seal-spark-2" transform="translate(714.23, 309.77)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" class="glim-art-fill-accent" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" class="glim-art-fill-accent-shade" />
+    </g>
+    <g id="seal-spark-3" transform="translate(798, 512)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" class="glim-art-fill-accent" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" class="glim-art-fill-accent-shade" />
+    </g>
+    <g id="seal-spark-4" transform="translate(714.23, 714.23)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" class="glim-art-fill-accent" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" class="glim-art-fill-accent-shade" />
+    </g>
+    <g id="seal-spark-5" transform="translate(512, 798)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" class="glim-art-fill-accent" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" class="glim-art-fill-accent-shade" />
+    </g>
+    <g id="seal-spark-6" transform="translate(309.77, 714.23)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" class="glim-art-fill-accent" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" class="glim-art-fill-accent-shade" />
+    </g>
+    <g id="seal-spark-7" transform="translate(226, 512)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" class="glim-art-fill-accent" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" class="glim-art-fill-accent-shade" />
+    </g>
+    <g id="seal-spark-8" transform="translate(309.77, 309.77)">
+      <path d="M -9 9 L -15.5 2.5 Q -18 0 -15.5 -2.5 L -2.5 -15.5 Q 0 -18 2.5 -15.5 L 9 -9 Z" class="glim-art-fill-accent" />
+      <path d="M 9 -9 L 15.5 -2.5 Q 18 0 15.5 2.5 L 2.5 15.5 Q 0 18 -2.5 15.5 L -9 9 Z" class="glim-art-fill-accent-shade" />
+    </g>
+  </g>
+</svg>

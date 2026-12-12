@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="glim-art" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z" class="glim-art-rise" />
+  <path d="M12 9.5v4" pathLength="1" class="glim-art-draw glim-art-l2" />
+  <circle cx="12" cy="17" r=".6" fill="currentColor" class="glim-art-pop glim-art-l3" />
+</svg>

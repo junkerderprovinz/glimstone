@@ -1,0 +1,1 @@
+{ "shadow": { "motion": "pop", "layer": 0 }, "box-back": { "motion": "rise", "layer": 1 }, "box-inside": { "motion": "rise", "layer": 1 }, "box-front": { "motion": "rise", "layer": 1 }, "lid": { "motion": "rise", "layer": 2 }, "mote-1": { "motion": "pop", "layer": 3 }, "mote-2": { "motion": "pop", "layer": 4 }, "mote-3": { "motion": "pop", "layer": 5 } }

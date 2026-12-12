@@ -4362,13 +4362,14 @@ test.describe("ListRow", () => {
     await expect(narrow.locator(".glim-list-row-status")).toContainText("Away");
   });
 
-  test("[list-row-states] a running row's dot pulses in the accent, a resting row's dot is quiet and says why", async ({ page }) => {
+  test("[list-row-states] a running row's dot sends out rings in the accent, a resting row's dot is quiet and says why", async ({ page }) => {
     await open(page, "/components/list-row");
     const states = stage(page, "ListRowStates");
     const running = states.getByRole("group", { name: "photos-sync", exact: true }).locator(".glim-status-dot");
     const resting = states.getByRole("group", { name: "camera-roll", exact: true });
     const accent = await states.getByRole("group", { name: "photos-sync", exact: true }).evaluate((e) => getComputedStyle(e).getPropertyValue("--accent").trim());
-    expect(await running.evaluate((e) => getComputedStyle(e).animationName)).toBe("glim-pulse");
+    expect(await running.evaluate((e) => getComputedStyle(e).animationName)).toBe("glim-live-ring");
+    expect(await running.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
     const swatch = (color: string) => page.evaluate((c) => { const d = document.createElement("i"); d.style.color = c; document.body.append(d); const v = getComputedStyle(d).color; d.remove(); return v; }, color);
     expect(await running.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await swatch(accent));
     const muted = await resting.evaluate((e) => getComputedStyle(e).getPropertyValue("--stone-text-muted").trim());
