@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import {
   fill,
   relayAddressField,
@@ -8,6 +8,7 @@ import {
   relayFacts,
   relayFormsFor,
   relayPlaintext,
+  relayReadout,
   relayRouteSvg,
   relayState,
   type RelayCardText,
@@ -19,10 +20,12 @@ import Button from "./Button.vue";
 import Card from "./Card.vue";
 import CopyField from "./CopyField.vue";
 import FieldRow from "./FieldRow.vue";
-import { IconResetArrow } from "./glyphs";
+import { IconClose, IconEye, IconResetArrow } from "./glyphs";
 import InfoBubble from "./InfoBubble.vue";
+import Meter from "./Meter.vue";
 import Selector from "./Selector.vue";
 import TextField from "./TextField.vue";
+import Window from "./Window.vue";
 
 // The settings card "Relay" ("The relay card" in the design language): which
 // relay carries a group of paired instances between networks. The app keeps
@@ -48,7 +51,7 @@ const props = withDefaults(
     grouped: boolean;
     /** Whether this instance is paired, which brings up what to check while the relay cannot be reached. */
     paired?: boolean;
-    /** Today's use of the project relay, when it reports a daily limit. */
+    /** Today's use, when the relay reports it. A `daily` of 0 is a relay without a limit. */
     usage?: RelayUsage;
     /** Whether the others can reach this instance, which is what offers the instance route. */
     canServe?: boolean;
@@ -72,7 +75,9 @@ const emit = defineEmits<{ "update:address": [address: string] }>();
 
 const badge = computed(() => relayState(props, props.text));
 const check = computed(() => relayCheck(props, props.text));
-const facts = computed(() => relayFacts(props, props.text, props.lang));
+const facts = computed(() => relayFacts(props, props.text));
+const readout = computed(() => relayReadout(props, props.text, props.lang));
+const seesOpen = ref(false);
 const field = computed(() => relayAddressField(props.form, props.text, props.app));
 const items = computed(() => relayFormsFor(props.canServe).map((f) => ({ id: f, label: f === "instance" ? fill(props.text.instance, { app: props.app }) : props.text[f] })));
 </script>
@@ -83,6 +88,11 @@ const items = computed(() => relayFormsFor(props.canServe).map((f) => ({ id: f, 
       <div class="glim-relay-body" :data-relay-form="form">
         <div class="glim-relay-head">
           <Selector inline activation="manual" :label="text.title" :model-value="form" :items="items" @update:model-value="onPick($event as RelayForm)" />
+          <div v-if="readout" class="glim-relay-readout" data-relay="readout" :data-relay-readout="readout.kind">
+            <Meter v-if="readout.kind === 'meter'" size="small" :value="readout.value" :label="readout.text" :value-text="readout.text" />
+            <span class="glim-num">{{ readout.text }}</span>
+            <InfoBubble v-if="readout.kind === 'meter' && readout.tip" :tip="readout.tip" />
+          </div>
           <span class="glim-relay-state" data-relay="state">
             <Badge :tone="badge.tone" size="large">{{ badge.word }}</Badge>
           </span>
@@ -99,7 +109,6 @@ const items = computed(() => relayFormsFor(props.canServe).map((f) => ({ id: f, 
               <FieldRow :label="field.label">
                 <TextField mono dir="ltr" :model-value="address" :placeholder="field.example" :error="addressError" @update:model-value="emit('update:address', $event)" />
               </FieldRow>
-              <p v-if="form === 'instance' && serving" class="glim-relay-said">{{ fill(text.serveClients, { count: serveClients }) }}</p>
               <p v-if="form === 'own' && !addressError && relayPlaintext(address)" class="glim-relay-warning" role="status">{{ text.plaintextWarning }}</p>
             </div>
             <div v-if="form === 'own' && ownRelay" class="glim-relay-control" data-relay="run-own">
@@ -116,10 +125,17 @@ const items = computed(() => relayFormsFor(props.canServe).map((f) => ({ id: f, 
                 <Button :label="check.again" label-key="relay.checkAgain" :glyph="IconResetArrow" @click="onRefresh?.()" />
               </div>
             </section>
+            <Button class="glim-relay-sees-open" tone="subtle" :label="text.seesTitle" label-key="relay.seesTitle" :glyph="IconEye" @click="seesOpen = true" />
           </div>
           <div class="glim-relay-pic" v-html="relayRouteSvg(form, text, app, mark)" />
         </div>
       </div>
     </Card>
+    <Window v-if="seesOpen" :title="text.seesTitle" size="small" :text="{ cancel: text.close, close: text.close }" :actions="[{ label: text.close, labelKey: 'common.close', glyph: IconClose, wayOut: true }]" @close="seesOpen = false">
+      <div class="glim-relay-sees" data-relay="sees">
+        <p><strong class="glim-relay-lead">{{ text.seesLabel }}</strong> {{ text.sees }}</p>
+        <p><strong class="glim-relay-lead">{{ text.notSeesLabel }}</strong> {{ text.notSees }}</p>
+      </div>
+    </Window>
   </div>
 </template>

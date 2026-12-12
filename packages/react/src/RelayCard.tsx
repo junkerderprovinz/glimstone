@@ -6,21 +6,25 @@ import {
   relayFacts,
   relayFormsFor,
   relayPlaintext,
+  relayReadout,
   relayRouteSvg,
   relayState,
   type RelayCardText,
   type RelayForm,
   type RelayUsage,
 } from "@glimstone/core";
+import { useState } from "react";
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { CopyField } from "./CopyField.tsx";
 import { FieldRow } from "./FieldRow.tsx";
-import { IconResetArrow } from "./glyphs.tsx";
+import { IconClose, IconEye, IconResetArrow } from "./glyphs.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
+import { Meter } from "./Meter.tsx";
 import { Selector } from "./Selector.tsx";
 import { TextField } from "./TextField.tsx";
+import { Window } from "./Window.tsx";
 
 export type { RelayCardText, RelayForm, RelayUsage } from "@glimstone/core";
 
@@ -48,7 +52,7 @@ export interface RelayCardProps {
   grouped: boolean;
   /** Whether this instance is paired, which brings up what to check while the relay cannot be reached. */
   paired?: boolean;
-  /** Today's use of the project relay, when it reports a daily limit. */
+  /** Today's use, when the relay reports it. A `daily` of 0 is a relay without a limit. */
   usage?: RelayUsage;
   /** Whether the others can reach this instance, which is what offers the instance route. */
   canServe?: boolean;
@@ -92,14 +96,23 @@ export function RelayCard({
 }: RelayCardProps) {
   const badge = relayState({ form, grouped, connected }, text);
   const check = relayCheck({ form, paired, connected, projectHost }, text);
-  const facts = relayFacts({ form, app, projectHost, usage }, text, lang);
+  const facts = relayFacts({ form, app, projectHost }, text);
+  const readout = relayReadout({ form, app, projectHost, usage, serving, serveClients }, text, lang);
   const field = relayAddressField(form, text, app);
+  const [seesOpen, setSeesOpen] = useState(false);
   return (
     <div data-glim="RelayCard">
       <Card title={text.title} hint={text.hint} hueIndex={hueIndex}>
         <div className="glim-relay-body" data-relay-form={form}>
           <div className="glim-relay-head">
             <Selector inline activation="manual" label={text.title} value={form} items={relayFormsFor(canServe).map((f) => ({ id: f, label: f === "instance" ? fill(text.instance, { app }) : text[f] }))} onChange={onPick} />
+            {readout && (
+              <div className="glim-relay-readout" data-relay="readout" data-relay-readout={readout.kind}>
+                {readout.kind === "meter" && <Meter size="small" value={readout.value} label={readout.text} valueText={readout.text} />}
+                <span className="glim-num">{readout.text}</span>
+                {readout.kind === "meter" && readout.tip && <InfoBubble tip={readout.tip} />}
+              </div>
+            )}
             <span className="glim-relay-state" data-relay="state">
               <Badge tone={badge.tone} size="large">
                 {badge.word}
@@ -129,7 +142,6 @@ export function RelayCard({
                   <FieldRow label={field.label}>
                     <TextField mono dir="ltr" value={address} placeholder={field.example} error={addressError} onChange={(e) => onAddress(e.target.value)} />
                   </FieldRow>
-                  {form === "instance" && serving && <p className="glim-relay-said">{fill(text.serveClients, { count: serveClients })}</p>}
                   {form === "own" && !addressError && relayPlaintext(address) && (
                     <p className="glim-relay-warning" role="status">
                       {text.plaintextWarning}
@@ -159,11 +171,24 @@ export function RelayCard({
                   )}
                 </section>
               )}
+              <Button className="glim-relay-sees-open" tone="subtle" label={text.seesTitle} labelKey="relay.seesTitle" glyph={<IconEye />} onClick={() => setSeesOpen(true)} />
             </div>
             <div className="glim-relay-pic" dangerouslySetInnerHTML={{ __html: relayRouteSvg(form, text, app, mark) }} />
           </div>
         </div>
       </Card>
+      {seesOpen && (
+        <Window title={text.seesTitle} size="small" text={{ cancel: text.close, close: text.close }} actions={[{ label: text.close, labelKey: "common.close", glyph: <IconClose />, wayOut: true }]} onClose={() => setSeesOpen(false)}>
+          <div className="glim-relay-sees" data-relay="sees">
+            <p>
+              <strong className="glim-relay-lead">{text.seesLabel}</strong> {text.sees}
+            </p>
+            <p>
+              <strong className="glim-relay-lead">{text.notSeesLabel}</strong> {text.notSees}
+            </p>
+          </div>
+        </Window>
+      )}
     </div>
   );
 }

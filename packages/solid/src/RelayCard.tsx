@@ -1,4 +1,4 @@
-import { createMemo, For, mergeProps, Show } from "solid-js";
+import { createMemo, createSignal, For, mergeProps, Show } from "solid-js";
 import {
   fill,
   relayAddressField,
@@ -7,6 +7,7 @@ import {
   relayFacts,
   relayFormsFor,
   relayPlaintext,
+  relayReadout,
   relayRouteSvg,
   relayState,
   type RelayCardText,
@@ -18,10 +19,12 @@ import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { CopyField } from "./CopyField.tsx";
 import { FieldRow } from "./FieldRow.tsx";
-import { IconResetArrow } from "./glyphs.tsx";
+import { IconClose, IconEye, IconResetArrow } from "./glyphs.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
+import { Meter } from "./Meter.tsx";
 import { Selector } from "./Selector.tsx";
 import { TextField } from "./TextField.tsx";
+import { Window } from "./Window.tsx";
 
 export type { RelayCardText, RelayForm, RelayUsage } from "@glimstone/core";
 
@@ -49,7 +52,7 @@ export interface RelayCardProps {
   grouped: boolean;
   /** Whether this instance is paired, which brings up what to check while the relay cannot be reached. */
   paired?: boolean;
-  /** Today's use of the project relay, when it reports a daily limit. */
+  /** Today's use, when the relay reports it. A `daily` of 0 is a relay without a limit. */
   usage?: RelayUsage;
   /** Whether the others can reach this instance, which is what offers the instance route. */
   canServe?: boolean;
@@ -73,7 +76,15 @@ export function RelayCard(props: RelayCardProps) {
   const p = mergeProps({ paired: false, canServe: false, serving: false, serveClients: 0 }, props);
   const badge = createMemo(() => relayState({ form: p.form, grouped: p.grouped, connected: p.connected }, p.text));
   const check = createMemo(() => relayCheck({ form: p.form, paired: p.paired, connected: p.connected, projectHost: p.projectHost }, p.text));
-  const facts = createMemo(() => relayFacts({ form: p.form, app: p.app, projectHost: p.projectHost, usage: p.usage }, p.text, p.lang));
+  const facts = createMemo(() => relayFacts({ form: p.form, app: p.app, projectHost: p.projectHost }, p.text));
+  const readout = createMemo(() =>
+    relayReadout({ form: p.form, app: p.app, projectHost: p.projectHost, usage: p.usage, serving: p.serving, serveClients: p.serveClients }, p.text, p.lang),
+  );
+  const meter = () => {
+    const r = readout();
+    return r?.kind === "meter" ? r : null;
+  };
+  const [seesOpen, setSeesOpen] = createSignal(false);
   const field = createMemo(() => relayAddressField(p.form, p.text, p.app));
   return (
     <div data-glim="RelayCard">
@@ -88,6 +99,15 @@ export function RelayCard(props: RelayCardProps) {
               items={relayFormsFor(p.canServe).map((f) => ({ id: f, label: f === "instance" ? fill(p.text.instance, { app: p.app }) : p.text[f] }))}
               onChange={(f) => p.onPick(f)}
             />
+            <Show when={readout()}>
+              {(r) => (
+                <div class="glim-relay-readout" data-relay="readout" data-relay-readout={r().kind}>
+                  <Show when={meter()}>{(m) => <Meter size="small" value={m().value} label={m().text} valueText={m().text} />}</Show>
+                  <span class="glim-num">{r().text}</span>
+                  <Show when={meter()?.tip}>{(tip) => <InfoBubble tip={tip()} />}</Show>
+                </div>
+              )}
+            </Show>
             <span class="glim-relay-state" data-relay="state">
               <Badge tone={badge().tone} size="large">
                 {badge().word}
@@ -118,9 +138,6 @@ export function RelayCard(props: RelayCardProps) {
                     <FieldRow label={f().label}>
                       <TextField mono dir="ltr" value={p.address} placeholder={f().example} error={p.addressError} onInput={(e) => p.onAddress(e.currentTarget.value)} />
                     </FieldRow>
-                    <Show when={p.form === "instance" && p.serving}>
-                      <p class="glim-relay-said">{fill(p.text.serveClients, { count: p.serveClients })}</p>
-                    </Show>
                     <Show when={p.form === "own" && !p.addressError && relayPlaintext(p.address)}>
                       <p class="glim-relay-warning" role="status">
                         {p.text.plaintextWarning}
@@ -153,11 +170,24 @@ export function RelayCard(props: RelayCardProps) {
                   </section>
                 )}
               </Show>
+              <Button class="glim-relay-sees-open" tone="subtle" label={p.text.seesTitle} labelKey="relay.seesTitle" glyph={<IconEye />} onClick={() => setSeesOpen(true)} />
             </div>
             <div class="glim-relay-pic" innerHTML={relayRouteSvg(p.form, p.text, p.app, p.mark)} />
           </div>
         </div>
       </Card>
+      <Show when={seesOpen()}>
+        <Window title={p.text.seesTitle} size="small" text={{ cancel: p.text.close, close: p.text.close }} actions={[{ label: p.text.close, labelKey: "common.close", glyph: <IconClose />, wayOut: true }]} onClose={() => setSeesOpen(false)}>
+          <div class="glim-relay-sees" data-relay="sees">
+            <p>
+              <strong class="glim-relay-lead">{p.text.seesLabel}</strong> {p.text.sees}
+            </p>
+            <p>
+              <strong class="glim-relay-lead">{p.text.notSeesLabel}</strong> {p.text.notSees}
+            </p>
+          </div>
+        </Window>
+      </Show>
     </div>
   );
 }

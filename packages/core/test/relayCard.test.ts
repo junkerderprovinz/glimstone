@@ -13,6 +13,7 @@ import {
   relayAddressField,
   relayPlaintext,
   relayRouteSvg,
+  relayReadout,
   relayState,
   relayUsageLine,
   type RelayCardInput,
@@ -21,7 +22,7 @@ import { en } from '../src/relayLocales/en.ts';
 import { de } from '../src/relayLocales/de.ts';
 
 const input = (more: Partial<RelayCardInput> = {}): RelayCardInput => ({ form: 'project', app: 'ArrowLoop', projectHost: 'relay.example.org', ...more });
-const kinds = (i: RelayCardInput) => relayFacts(i, en, 'en').map((f) => f.kind);
+const kinds = (i: RelayCardInput) => relayFacts(i, en).map((f) => f.kind);
 
 test('the three routes stand in the picker order', () => {
   assert.deepEqual(RELAY_FORMS, ['project', 'own', 'instance']);
@@ -32,63 +33,40 @@ test('the hint says files go directly and the picked relay carries them only whe
   assert.equal(de.hint, 'Deine Instanzen finden sich über ParleyPort. Dateien gehen direkt von Instanz zu Instanz. Nur wenn das nicht klappt, trägt sie das Relay, das du hier wählst.');
 });
 
-test('the project relay names its limits as a fact of their own', () => {
-  const facts = relayFacts(input(), en, 'en');
-  assert.deepEqual(facts.map((f) => f.kind), ['route', 'limits', 'need', 'e2e', 'sees', 'hidden']);
+test('the facts say the route, what it needs, and that everything is encrypted', () => {
+  assert.deepEqual(kinds(input()), ['route', 'e2e']);
+  assert.deepEqual(kinds(input({ form: 'own' })), ['route', 'need', 'e2e']);
+  assert.deepEqual(kinds(input({ form: 'instance' })), ['route', 'need', 'cert', 'e2e']);
+  const facts = relayFacts(input(), en);
   assert.equal(facts[0]!.text, 'The project runs ParleyPort at relay.example.org, free of charge.');
-  assert.equal(facts[1]!.text, 'It carries up to 5 MB/s and 2 GB a day for each group of paired instances.');
+  assert.equal(facts[1]!.tip, en.e2eTip);
 });
 
-test('the need of the project relay says to pair the instance', () => {
-  const need = relayFacts(input(), en, 'en').find((f) => f.kind === 'need')!;
+test('the need line leads with its label', () => {
+  const need = relayFacts(input({ form: 'own' }), en).find((f) => f.kind === 'need')!;
   assert.equal(need.lead, 'You need:');
-  assert.equal(need.text, 'Nothing. It works without setup. Just pair your instance.');
-  assert.equal(relayFacts(input(), de, 'de').find((f) => f.kind === 'need')!.text, 'Nichts. Es läuft ohne Einrichtung. Kopple einfach deine Instanz.');
+  assert.equal(need.text, en.ownNeed);
+  assert.equal(relayFacts(input({ form: 'instance' }), de).find((f) => f.kind === 'need')!.text, de.instanceNeed);
 });
 
-test("today's use shows for any relay that reports a daily limit", () => {
-  const usage = { used: 800_000_000, daily: 2_000_000_000 };
-  assert.deepEqual(kinds(input({ usage })), ['route', 'limits', 'usage', 'need', 'e2e', 'sees', 'hidden']);
-  assert.equal(relayFacts(input({ usage }), en, 'en')[2]!.text, 'Today 0.8 GB of 2 GB');
-  const own = { used: 299_990_000, daily: 300_000_000 };
-  assert.deepEqual(kinds(input({ form: 'own', usage: own })), ['route', 'usage', 'need', 'e2e', 'sees', 'hidden']);
-  assert.ok(kinds(input({ form: 'instance', usage: own })).includes('usage'));
-  for (const form of ['own', 'instance'] as const) {
-    assert.ok(!kinds(input({ form })).includes('usage'), form);
-    assert.ok(!kinds(input({ form, usage: { used: 5, daily: 0 } })).includes('usage'), form);
+test("today's use stays out of the facts", () => {
+  for (const form of RELAY_FORMS) {
+    const facts = relayFacts(input({ form, usage: { used: 800_000_000, daily: 2_000_000_000 } }), en);
+    assert.doesNotMatch(facts.map((f) => f.text).join(' '), /Today|MB\/s/, form);
   }
 });
 
-test("an own relay never carries the project relay's limits", () => {
-  for (const form of ['own', 'instance'] as const) {
-    const all = relayFacts(input({ form, usage: { used: 1, daily: 2 } }), en, 'en').map((f) => f.text).join(' ');
-    assert.doesNotMatch(all, /MB\/s|limit/i, form);
-    assert.ok(!kinds(input({ form })).includes('limits'), form);
-  }
+test('the instance route names its certificate with a tip', () => {
+  const cert = relayFacts(input({ form: 'instance' }), en).find((f) => f.kind === 'cert')!;
+  assert.equal(cert.text, en.instanceCert);
+  assert.equal(cert.tip, en.instanceCertTip);
 });
 
-test('the instance route names the app and its certificate', () => {
-  const facts = relayFacts(input({ form: 'instance' }), en, 'en');
-  assert.deepEqual(facts.map((f) => f.kind), ['route', 'need', 'cert', 'e2e', 'sees', 'hidden']);
-  assert.equal(facts.find((f) => f.kind === 'cert')!.tip, en.instanceCertTip);
-});
-
-test('what the relay sees and what it does not stand in the facts with their leads', () => {
-  const facts = relayFacts(input({ form: 'own' }), en, 'en');
-  const sees = facts.find((f) => f.kind === 'sees')!;
-  const hidden = facts.find((f) => f.kind === 'hidden')!;
-  assert.equal(sees.lead, 'The relay sees:');
-  assert.equal(sees.text, en.sees);
-  assert.equal(hidden.lead, 'The relay does not see:');
-  assert.equal(hidden.text, en.notSees);
-});
-
-test("every fact but the day's use starts with a glyph of its own", () => {
-  const kinds = ['route', 'limits', 'need', 'cert', 'e2e', 'sees', 'hidden'] as const;
+test('every fact starts with a glyph of its own', () => {
+  const kinds = ['route', 'need', 'cert', 'e2e'] as const;
   const drawn = kinds.map((k) => relayFactGlyph(k));
   for (const [i, svg] of drawn.entries()) assert.match(svg, /^<svg [^>]*aria-hidden="true"/, kinds[i]);
   assert.equal(new Set(drawn).size, kinds.length);
-  assert.equal(relayFactGlyph('usage'), '');
 });
 
 test("the use is named in the limit's unit unless it would round to nothing", () => {
@@ -96,6 +74,34 @@ test("the use is named in the limit's unit unless it would round to nothing", ()
   assert.equal(relayUsageLine({ used: 12_000_000, daily: 2_000_000_000 }, en, 'en'), 'Today 12 MB of 2 GB');
   assert.equal(relayUsageLine({ used: 0, daily: 2_000_000_000 }, en, 'en'), 'Today 0 GB of 2 GB');
   assert.equal(relayUsageLine({ used: 1_500_000_000, daily: 2_000_000_000 }, de, 'de'), 'Heute 1,5 GB von 2 GB');
+});
+
+test('a relay without a daily limit names only the use', () => {
+  assert.equal(relayUsageLine({ used: 1_234_000_000, daily: 0 }, en, 'en'), 'Today 1.2 GB');
+  assert.equal(relayUsageLine({ used: 45_000_000, daily: 0 }, de, 'de'), 'Heute 45 MB');
+  assert.equal(relayUsageLine({ used: 0, daily: 0 }, en, 'en'), 'Today 0 B');
+});
+
+test('a daily limit shows as a meter, with the project limits as its tip on ParleyPort', () => {
+  const usage = { used: 800_000_000, daily: 2_000_000_000 };
+  assert.deepEqual(relayReadout(input({ usage }), en, 'en'), { kind: 'meter', value: 0.4, text: 'Today 0.8 GB of 2 GB', tip: en.projectLimits });
+  assert.deepEqual(relayReadout(input({ form: 'own', usage }), en, 'en'), { kind: 'meter', value: 0.4, text: 'Today 0.8 GB of 2 GB' });
+  assert.equal((relayReadout(input({ usage: { used: 3, daily: 2 } }), en, 'en') as { value: number }).value, 1);
+});
+
+test('an own relay without a limit shows the use as a line', () => {
+  assert.deepEqual(relayReadout(input({ form: 'own', usage: { used: 1_234_000_000, daily: 0 } }), en, 'en'), { kind: 'used', text: 'Today 1.2 GB' });
+});
+
+test('an instance that serves shows who is connected in place of the use', () => {
+  const usage = { used: 800_000_000, daily: 2_000_000_000 };
+  assert.deepEqual(relayReadout(input({ form: 'instance', usage, serving: true, serveClients: 2 }), en, 'en'), { kind: 'clients', text: 'Connected right now: 2' });
+  assert.deepEqual(relayReadout(input({ form: 'instance', serving: true }), en, 'en'), { kind: 'clients', text: 'Connected right now: 0' });
+  assert.equal(relayReadout(input({ form: 'instance', usage }), en, 'en')!.kind, 'meter');
+});
+
+test('nothing shows next to the picker while the use is unknown', () => {
+  for (const form of RELAY_FORMS) assert.equal(relayReadout(input({ form }), en, 'en'), null, form);
 });
 
 test('the state says connected, not reachable or no group', () => {

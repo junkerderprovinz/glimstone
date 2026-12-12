@@ -23,7 +23,7 @@
     grouped: boolean;
     /** Whether this instance is paired, which brings up what to check while the relay cannot be reached. */
     paired?: boolean;
-    /** Today's use of the project relay, when it reports a daily limit. */
+    /** Today's use, when the relay reports it. A `daily` of 0 is a relay without a limit. */
     usage?: RelayUsage;
     /** Whether the others can reach this instance, which is what offers the instance route. */
     canServe?: boolean;
@@ -45,16 +45,18 @@
 </script>
 
 <script lang="ts">
-  import { fill, relayAddressField, relayCheck, relayFactGlyph, relayFacts, relayFormsFor, relayPlaintext, relayRouteSvg, relayState } from "@glimstone/core";
+  import { fill, relayAddressField, relayCheck, relayFactGlyph, relayFacts, relayFormsFor, relayPlaintext, relayReadout, relayRouteSvg, relayState } from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import CopyField from "./CopyField.svelte";
   import FieldRow from "./FieldRow.svelte";
   import InfoBubble from "./InfoBubble.svelte";
+  import Meter from "./Meter.svelte";
   import Selector from "./Selector.svelte";
   import TextField from "./TextField.svelte";
-  import { IconResetArrow } from "./glyphs.js";
+  import Window from "./Window.svelte";
+  import { IconClose, IconEye, IconResetArrow } from "./glyphs.js";
 
   // The settings card "Relay" ("The relay card" in the design language): which
   // relay carries a group of paired instances between networks. The app keeps
@@ -84,7 +86,9 @@
 
   const badge = $derived(relayState({ form, grouped, connected }, text));
   const check = $derived(relayCheck({ form, paired, connected, projectHost }, text));
-  const facts = $derived(relayFacts({ form, app, projectHost, usage }, text, lang));
+  const facts = $derived(relayFacts({ form, app, projectHost }, text));
+  const readout = $derived(relayReadout({ form, app, projectHost, usage, serving, serveClients }, text, lang));
+  let seesOpen = $state(false);
   const field = $derived(relayAddressField(form, text, app));
   const items = $derived(relayFormsFor(canServe).map((f) => ({ id: f, label: f === "instance" ? fill(text.instance, { app }) : text[f] })));
 </script>
@@ -94,6 +98,13 @@
     <div class="glim-relay-body" data-relay-form={form}>
       <div class="glim-relay-head">
         <Selector inline activation="manual" label={text.title} value={form} {items} onChange={(f) => onPick(f)} />
+        {#if readout}
+          <div class="glim-relay-readout" data-relay="readout" data-relay-readout={readout.kind}>
+            {#if readout.kind === "meter"}<Meter size="small" value={readout.value} label={readout.text} valueText={readout.text} />{/if}
+            <span class="glim-num">{readout.text}</span>
+            {#if readout.kind === "meter" && readout.tip}<InfoBubble tip={readout.tip} />{/if}
+          </div>
+        {/if}
         <span class="glim-relay-state" data-relay="state">
           <Badge tone={badge.tone} size="large">{badge.word}</Badge>
         </span>
@@ -113,7 +124,6 @@
               <FieldRow label={field.label}>
                 <TextField mono dir="ltr" value={address} placeholder={field.example} error={addressError} oninput={(e) => onAddress(e.currentTarget.value)} />
               </FieldRow>
-              {#if form === "instance" && serving}<p class="glim-relay-said">{fill(text.serveClients, { count: serveClients })}</p>{/if}
               {#if form === "own" && !addressError && relayPlaintext(address)}
                 <p class="glim-relay-warning" role="status">{text.plaintextWarning}</p>
               {/if}
@@ -139,9 +149,18 @@
               {/if}
             </section>
           {/if}
+          <Button class="glim-relay-sees-open" tone="subtle" label={text.seesTitle} labelKey="relay.seesTitle" glyph={IconEye} onClick={() => (seesOpen = true)} />
         </div>
         <div class="glim-relay-pic">{@html relayRouteSvg(form, text, app, mark)}</div>
       </div>
     </div>
   </Card>
+  {#if seesOpen}
+    <Window title={text.seesTitle} size="small" text={{ cancel: text.close, close: text.close }} actions={[{ label: text.close, labelKey: "common.close", glyph: IconClose, wayOut: true }]} onClose={() => (seesOpen = false)}>
+      <div class="glim-relay-sees" data-relay="sees">
+        <p><strong class="glim-relay-lead">{text.seesLabel}</strong> {text.sees}</p>
+        <p><strong class="glim-relay-lead">{text.notSeesLabel}</strong> {text.notSees}</p>
+      </div>
+    </Window>
+  {/if}
 </div>

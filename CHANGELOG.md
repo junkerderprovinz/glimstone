@@ -10,12 +10,15 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **On the instance route the address is this instance's own, as reached from outside.** Pass it as `address` there and keep the own relay's address for the own route. The kit tells the group where that relay is, and the others follow it without an address of their own.
 - **`onServe` is gone,** and so are the texts `serve` and `serveHint`. An app with texts of its own adds `serveAddress`, the label of that field.
 - **`RelayMode` no longer has `"off"`,** and `RELAY_FORMS` holds three routes. An app maps a stored `"off"` to `"project"`. The texts `off`, `offSentence`, `offNeed` and `picOff` are gone, and `hint` says how files travel.
+- **`RelayCardText` gains `usedTodayOpen`** ("Today {used}"), the use of an own relay without a limit, and loses `projectNeed`. An app with texts of its own adds the one and drops the other. `usage` with `daily: 0` now means a relay without a limit and shows its traffic.
+- **`relayFacts` takes no language any more** and returns only the route, need, cert and e2e facts. Today's use comes from the new `relayReadout`, and `RelayCardInput` takes `serving` and `serveClients` for it.
 
 ## 🎨 Design
 
 - **One address field and no switch for an instance that serves the relay.** An instance nobody else reaches does not offer the route.
 - **The relay card calls the project's free relay ParleyPort** in all 42 languages, where it read "Project relay". It is the relay the project runs for every group.
 - **The relay card has no route without a relay.** Its hint says that files go straight between the instances and the picked relay carries them only when that fails, so the picker shows three relays and the picture no longer draws a stopped letter.
+- **The relay card carries fewer words.** Today's use stands right of the picker as a short meter with the project relay's limits in an info bubble, or as a plain amount for an own relay without a limit, and the count of connected instances takes that spot while this instance serves. The body keeps the route, what it needs and the encryption line, and what the relay sees opens in a small window behind a button.
 
 ## 5.1.2 - 2026-12-11
 

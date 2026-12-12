@@ -1,8 +1,8 @@
 // The settings card "Relay" ("The relay card" in the design language): which
 // relay carries a group of paired instances between networks, what each route
-// needs, today's use of the project relay and what to check when it cannot be
-// reached. The app keeps the setting and passes values in, so the card names
-// no route of the app's and works for every app built on the ParleyPort kit.
+// needs, today's use and what to check when it cannot be reached. The app keeps
+// the setting and passes values in, so the card names no route of the app's
+// and works for every app built on the ParleyPort kit.
 
 import { fill } from "./fortressText.ts";
 import { PARLEYPORT_SVG } from "./relayMarks.ts";
@@ -16,7 +16,7 @@ export type RelayForm = (typeof RELAY_FORMS)[number];
 /** The relay this instance dials itself. An instance that serves the relay dials the project relay as well, where the others still find it. */
 export type RelayMode = "project" | "own";
 
-/** What the relay carried for the group today against what it carries a day, as the kit's usage frame reports it. */
+/** What the relay carried for the group today against what it carries a day, as the kit's usage frame reports it. A `daily` of 0 is a relay without a limit. */
 export interface RelayUsage {
   used: number;
   daily: number;
@@ -35,7 +35,6 @@ export interface RelayCardText {
   ownSentence: string;
   instanceSentence: string;
   needLabel: string;
-  projectNeed: string;
   ownNeed: string;
   instanceNeed: string;
   /** The address field on the own route. */
@@ -54,6 +53,8 @@ export interface RelayCardText {
   noGroup: string;
   /** With `{used}` and `{daily}`. */
   usedToday: string;
+  /** Today's use on a relay without a limit, with `{used}`. */
+  usedTodayOpen: string;
   seesTitle: string;
   seesLabel: string;
   sees: string;
@@ -87,12 +88,16 @@ export interface RelayCardInput {
   app: string;
   /** The host of the project's relay, such as relay.example.org. */
   projectHost: string;
-  /** Today's use, when the relay reports a daily limit. */
+  /** Today's use, when the relay reports it. */
   usage?: RelayUsage;
+  /** This instance serves the relay, on the instance route. */
+  serving?: boolean;
+  /** The instances connected to the relay this instance serves. */
+  serveClients?: number;
 }
 
 export interface RelayFact {
-  kind: "route" | "limits" | "usage" | "need" | "cert" | "e2e" | "sees" | "hidden";
+  kind: "route" | "need" | "cert" | "e2e";
   text: string;
   /** The bold words before the text, such as "You need:". */
   lead?: string;
@@ -106,11 +111,6 @@ const SENTENCE: Record<RelayForm, keyof RelayCardText> = {
   instance: "instanceSentence",
 };
 
-const NEED: Record<RelayForm, keyof RelayCardText> = {
-  project: "projectNeed",
-  own: "ownNeed",
-  instance: "instanceNeed",
-};
 
 // The relay's limits are set in steps of 1000, so 2 GB reads as 2 and not 1.9.
 const STEP = 1000;
@@ -128,29 +128,46 @@ function size(n: number, unit: number, lang: string): string {
   return `${shown} ${UNITS[unit]}`;
 }
 
-/** The line on the day's allowance, such as "Today 0.8 GB of 2 GB", in the limit's unit unless the use would round to nothing there. */
+/** The line on the day's use, such as "Today 0.8 GB of 2 GB", in the limit's unit unless the use would round to nothing there. */
 export function relayUsageLine(usage: RelayUsage, text: RelayCardText, lang: string): string {
+  if (usage.daily <= 0) return fill(text.usedTodayOpen, { used: size(usage.used, unitOf(usage.used), lang) });
   const unit = unitOf(usage.daily);
   const usedUnit = usage.used === 0 || usage.used >= STEP ** unit / 10 ? unit : unitOf(usage.used);
   return fill(text.usedToday, { used: size(usage.used, usedUnit, lang), daily: size(usage.daily, unit, lang) });
 }
 
 /**
- * The facts beside the picture, in the order the card shows them. Only the
- * project relay has fixed limits, today's use shows for any relay that reports
- * a daily limit, and every relay ends on what it sees and what it does not.
+ * The facts beside the picture, in the order the card shows them: the route,
+ * what a route of the owner's needs, and that the relay reads none of it.
+ * Today's use stands beside the picker instead, see relayReadout.
  */
-export function relayFacts(input: RelayCardInput, text: RelayCardText, lang: string): RelayFact[] {
+export function relayFacts(input: RelayCardInput, text: RelayCardText): RelayFact[] {
   const { form } = input;
   const facts: RelayFact[] = [{ kind: "route", text: fill(text[SENTENCE[form]], { host: input.projectHost, app: input.app }) }];
-  if (form === "project") facts.push({ kind: "limits", text: text.projectLimits });
-  if (input.usage && input.usage.daily > 0) facts.push({ kind: "usage", text: relayUsageLine(input.usage, text, lang) });
-  facts.push({ kind: "need", lead: text.needLabel, text: text[NEED[form]] });
-  if (form === "instance") facts.push({ kind: "cert", text: text.instanceCert, tip: text.instanceCertTip });
+  if (form === "own") facts.push({ kind: "need", lead: text.needLabel, text: text.ownNeed });
+  if (form === "instance") {
+    facts.push({ kind: "need", lead: text.needLabel, text: text.instanceNeed });
+    facts.push({ kind: "cert", text: text.instanceCert, tip: text.instanceCertTip });
+  }
   facts.push({ kind: "e2e", text: text.e2e, tip: text.e2eTip });
-  facts.push({ kind: "sees", lead: text.seesLabel, text: text.sees });
-  facts.push({ kind: "hidden", lead: text.notSeesLabel, text: text.notSees });
   return facts;
+}
+
+/** What stands beside the picker. */
+export type RelayReadout =
+  | { kind: "meter"; value: number; text: string; tip?: string }
+  | { kind: "used"; text: string }
+  | { kind: "clients"; text: string };
+
+/** A meter against a daily limit, the use of a relay without one, or who is connected to the relay this instance serves. Nothing while the use is unknown. */
+export function relayReadout(input: RelayCardInput, text: RelayCardText, lang: string): RelayReadout | null {
+  if (input.form === "instance" && input.serving) return { kind: "clients", text: fill(text.serveClients, { count: input.serveClients ?? 0 }) };
+  const { usage } = input;
+  if (!usage) return null;
+  const line = relayUsageLine(usage, text, lang);
+  if (usage.daily <= 0) return { kind: "used", text: line };
+  const meter = { kind: "meter" as const, value: Math.min(1, usage.used / usage.daily), text: line };
+  return input.form === "project" ? { ...meter, tip: text.projectLimits } : meter;
 }
 
 /** The badge beside the picker. The relay key comes from the group's words, so without a group nothing is dialled. */
@@ -220,22 +237,16 @@ export function relayFormsFor(canServe: boolean): RelayForm[] {
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const GLYPH = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-const EYE = '<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2.1"/>';
 const FACT_GLYPHS: Record<RelayFact["kind"], string> = {
   route: '<path d="M2.8 5.6h9.6M10 3.2l2.4 2.4L10 8M13.2 10.4H3.6M6 8l-2.4 2.4L6 12.8"/>',
-  limits: '<path d="M2.2 11.8a5.8 5.8 0 1 1 11.6 0"/><path d="M8 11.8l2.7-3.4"/><circle cx="8" cy="11.8" r="1" fill="currentColor" stroke="none"/>',
-  usage: "",
   need: '<path d="M5 2.5h6M5 2.5a1 1 0 0 0-1 1V14h8V3.5a1 1 0 0 0-1-1"/><path d="M6.2 7.3l1.3 1.3 2.4-2.6M6.2 11h3.6"/>',
   cert: '<path d="M8 1.6 13.2 3.7v4c0 3.1-2.2 5.4-5.2 6.7-3-1.3-5.2-3.6-5.2-6.7v-4z"/><path d="M5.8 8.1 7.4 9.7 10.4 6.4"/>',
   e2e: '<rect x="3" y="7" width="10" height="7" rx="1.6" fill="currentColor" stroke="none"/><path d="M5.2 7V5.1a2.8 2.8 0 0 1 5.6 0V7"/>',
-  sees: EYE,
-  hidden: `${EYE}<path d="M2.6 2.6l10.8 10.8"/>`,
 };
 
-/** The glyph at the start of a fact line. Today's use has none, since it reads as a footnote to the line above it. */
+/** The glyph at the start of a fact line. */
 export function relayFactGlyph(kind: RelayFact["kind"]): string {
-  const paths = FACT_GLYPHS[kind];
-  return paths && `${GLYPH}${paths}</svg>`;
+  return `${GLYPH}${FACT_GLYPHS[kind]}</svg>`;
 }
 
 const PIC: Record<RelayForm, keyof RelayCardText> = { project: "picRelay", own: "picRelay", instance: "picInstance" };
