@@ -1233,8 +1233,8 @@ export function RelayCardPage() {
     <>
       <p className="lead">
         The settings card "Relay" of an app on the ParleyPort kit: which relay carries a group of paired instances between
-        networks, what each route needs, today's use of the project relay and what to check when the relay cannot be
-        reached. The app keeps the setting and passes it in.
+        networks, what each route needs, today's use and what to check when the relay cannot be reached. The app keeps
+        the setting and passes it in.
       </p>
       <Head file="react/RelayCard.tsx" />
       <Demo name="RelayCardBasic" />
@@ -1243,14 +1243,16 @@ export function RelayCardPage() {
 import { relayFormOf, relayHost, relayModeOf } from "@glimstone/core";
 import { relayCardText } from "@glimstone/core/relayCardTexts";
 
+const form = computed(() => relayFormOf(relay));
+
 <RelayCard
   :text="relayCardText(lang)"
   app="ArrowLoop"
   :lang="lang"
-  :form="relayFormOf(relay)"
+  :form="form"
   :project-host="relayHost(relay.projectRelayUrl)"
-  :address="relay.relayUrl"
-  @update:address="(url) => saveLater({ relayUrl: url })"
+  :address="form === 'instance' ? relay.serveUrl : relay.relayUrl"
+  @update:address="(url) => saveLater(form === 'instance' ? { serveUrl: url } : { relayUrl: url })"
   :connected="relay.connected"
   :grouped="group.active"
   :paired="paired"
@@ -1258,24 +1260,37 @@ import { relayCardText } from "@glimstone/core/relayCardTexts";
   :can-serve="relay.canServe"
   :serving="relay.serve"
   :serve-clients="relay.serveClients"
-  :on-pick="(form) => save({ mode: relayModeOf(form) })"
-  :on-serve="(serve) => save({ serve })"
+  :on-pick="(picked) => save({ mode: relayModeOf(picked), serve: picked === 'instance' })"
   :on-refresh="reload"
   own-relay="docker run -d -p 8443:8443 example/relay"
 />`}
       />
       <H2>Rules</H2>
       <ul>
-        <li>Four routes in one picker: the project's relay, an own relay, an instance of the app, or no relay.</li>
+        <li>Three routes in one picker: the project's relay, an own relay, or an instance of the app. The hint says files go straight between the instances and the picked relay carries them only when that fails.</li>
         <li>
-          Each route says what it is and what it needs. Only the project relay has limits, and they stand as a fact of their
-          own. An own relay is never called limited.
+          Each route says what it is, and the facts stop at the encryption line. What an own relay or an instance needs
+          sits in a Setup window, and what the relay sees in a window of its own that first says what the relay is.
         </li>
-        <li>Today's use shows only for the project relay, and only when it reports a daily limit.</li>
+        <li>
+          The buttons stand side by side in one row under the facts: Setup where the route needs it and What the relay
+          sees, both subtle, and Check again while the check shows.
+        </li>
+        <li>
+          Today's use stands right beside the state at the end of the row: a short meter against a daily limit, with the
+          project relay's limits in its info bubble, or only the amount for an own relay without a limit
+          (<code>daily: 0</code>). An own relay is never called limited. On a narrow card the use takes the line under
+          the picker.
+        </li>
         <li>An address without TLS gets a warning, since the relay key then travels in the clear.</li>
         <li>
-          With <code>ownRelay</code>, the own route shows the command that starts a relay under the address, in a field
-          with a Copy button.
+          The instance route means this instance serves the relay. The others follow it by themselves, so only this
+          instance takes an address: where it is reached from outside. Beside the state it counts who is connected. An
+          instance nobody else reaches does not offer it.
+        </li>
+        <li>
+          With <code>ownRelay</code>, the own route's Setup window shows the command that starts a relay, in a field with
+          a Copy button.
         </li>
         <li>Once the instance is paired and its relay cannot be reached, the card says what to check.</li>
         <li>The picture shows two networks, an instance in each and how a message gets across.</li>

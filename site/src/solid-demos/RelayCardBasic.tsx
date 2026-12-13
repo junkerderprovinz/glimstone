@@ -7,7 +7,6 @@ import { RELAY_APP, RELAY_HOST, RELAY_MARK, RELAY_RUN, RELAY_TEXT, relayConnecte
 export default function RelayCardBasic() {
   const [form, setForm] = createSignal<RelayForm>("project");
   const [address, setAddress] = createSignal("");
-  const [serving, setServing] = createSignal(false);
   const [said, setSaid] = createSignal("Nothing yet");
   return (
     <div class="relay-card-demo">
@@ -23,7 +22,7 @@ export default function RelayCardBasic() {
         paired
         usage={relayUsage(form())}
         canServe
-        serving={serving()}
+        serving={form() === "instance"}
         serveClients={2}
         onPick={(f) => {
           setForm(f);
@@ -32,10 +31,6 @@ export default function RelayCardBasic() {
         onAddress={(a) => {
           setAddress(a);
           setSaid(`Address: ${a}`);
-        }}
-        onServe={(on) => {
-          setServing(on);
-          setSaid(on ? "Serving" : "Not serving");
         }}
         onRefresh={() => setSaid("Checked again")}
         ownRelay={RELAY_RUN}

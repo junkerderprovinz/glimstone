@@ -6,7 +6,6 @@
   // stands unreachable, so it shows what to check.
   let form = $state<RelayForm>("project");
   let address = $state("");
-  let serving = $state(false);
   let said = $state("Nothing yet");
 </script>
 
@@ -23,7 +22,7 @@
     paired
     usage={relayUsage(form)}
     canServe
-    {serving}
+    serving={form === "instance"}
     serveClients={2}
     onPick={(f) => {
       form = f;
@@ -32,10 +31,6 @@
     onAddress={(a) => {
       address = a;
       said = `Address: ${a}`;
-    }}
-    onServe={(on) => {
-      serving = on;
-      said = on ? "Serving" : "Not serving";
     }}
     onRefresh={() => (said = "Checked again")}
     ownRelay={RELAY_RUN}

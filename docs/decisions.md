@@ -612,6 +612,14 @@ An app's settings first gave each connected VPN a sub-card with a notch badge, i
 
 The relay well first spanned a fixed share of the row at the taller page-level height, and it broke into two rows of two beside a lot of empty card. It was then pinned to one width at the button height, kept to one row.
 
+## The relay card: no route without a relay
+
+The card offered "No relay" beside the three relays. Files between paired instances go straight from one to the other whenever a direct link comes about, on the same network or across the internet, and the relay carries them only when both sides sit behind a strict router. With that, "No relay" only meant instances that lose each other outside the home network, which nobody pairing them wants, and it made the choice look like one between traffic through the relay and traffic without it. The route went, and the hint says how files travel instead.
+
+## The relay card: setup in a window, buttons in a row
+
+Today's use stood right of the picker and the state at the far end, so two readings of the same relay sat apart. The card body also carried what an own relay or an instance needs and the command that starts a relay, words read once while setting the route up, and the buttons What the relay sees and Check again stood on separate lines. Today's use moved beside the state, the setup steps moved into a Setup window, and the buttons stand in one row. The window on what the relay sees had been small and started with what it sees, so it never said what a relay is. It grew to normal width and opens with that sentence.
+
 ## The fortress: where the phrase is changed and shown
 
 The Change phrase button once floated over the cards and read as part of the card it covered, which is why changing the phrase and leaving moved into the pairing settings.

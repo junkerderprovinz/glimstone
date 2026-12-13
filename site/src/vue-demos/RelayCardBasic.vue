@@ -7,7 +7,6 @@ import { RELAY_APP, RELAY_HOST, RELAY_MARK, RELAY_RUN, RELAY_TEXT, relayConnecte
 // stands unreachable, so it shows what to check.
 const form = ref<RelayForm>("project");
 const address = ref("");
-const serving = ref(false);
 const said = ref("Nothing yet");
 
 function pick(f: RelayForm) {
@@ -17,10 +16,6 @@ function pick(f: RelayForm) {
 function type(a: string) {
   address.value = a;
   said.value = `Address: ${a}`;
-}
-function serve(on: boolean) {
-  serving.value = on;
-  said.value = on ? "Serving" : "Not serving";
 }
 </script>
 
@@ -39,10 +34,9 @@ function serve(on: boolean) {
       paired
       :usage="relayUsage(form)"
       can-serve
-      :serving="serving"
+      :serving="form === 'instance'"
       :serve-clients="2"
       :on-pick="pick"
-      :on-serve="serve"
       :on-refresh="() => (said = 'Checked again')"
       :own-relay="RELAY_RUN"
       :mark="RELAY_MARK"
