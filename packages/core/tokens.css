@@ -2117,6 +2117,13 @@
     75%  { transform: translateX(calc(var(--art-idle-x, 8px) * var(--motion-art-idle, 0) * -1)); animation-timing-function: cubic-bezier(.32, 0, .67, 0); }
     to   { transform: translateX(0); }
   }
+  @keyframes glim-art-orbit {
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes glim-art-orbit-keep {
+    from { transform: rotate(1deg); }
+    to   { transform: rotate(-359deg); }
+  }
   @keyframes glim-art-burst {
     from { opacity: 0; transform: none; rotate: 1deg; }
     20%  { opacity: 1; }
@@ -2340,6 +2347,10 @@
   .glim-art [data-part],
   .glim-empty-glyph svg > * { transform-box: view-box; }
   .glim-art :is(.glim-art-pop, .glim-art-turn) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .glim-art :is(.glim-art-orbit, .glim-art-orbit-keep) {
     transform-box: fill-box;
     transform-origin: center;
   }
@@ -2610,6 +2621,21 @@
         calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
         var(--art-idle-from),
         var(--art-idle-from);
+    }
+    /* An orbiting part circles a point just below it at an even speed, so a
+       small round spark never slows to a crawl, and the group inside turns
+       back as far, so its light stays where it was drawn and the pair keeps
+       the degree of lean that stops Firefox snapping it. */
+    :root:not([data-motion='off']) .glim-art .glim-art-orbit {
+      --art-orbit-round: calc(var(--motion-art-dur) * (4.5 + var(--layer, 0) * .75));
+      --art-orbit-from: calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step));
+      transform-origin: 50% calc(50% + var(--art-orbit-r, 12px) * var(--motion-art-idle, 0));
+      animation: glim-art-orbit var(--art-orbit-round) linear infinite;
+      animation-delay: var(--art-orbit-from);
+    }
+    :root:not([data-motion='off']) .glim-art .glim-art-orbit-keep {
+      animation: glim-art-orbit-keep var(--art-orbit-round) linear infinite;
+      animation-delay: var(--art-orbit-from);
     }
     .glim-art .glim-art-turn {
       animation: glim-art-turn var(--motion-art-dur) var(--motion-spring) backwards;

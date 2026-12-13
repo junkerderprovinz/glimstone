@@ -1,1 +1,1 @@
-{"plinth": {"motion": "rise", "layer": 0}, "cabinet": {"motion": "rise", "layer": 1}, "drawer": {"motion": "rise", "layer": 2}, "mote-1": {"motion": "pop", "layer": 4, "idle": true}, "mote-2": {"motion": "pop", "layer": 6, "idle": true}}
+{"plinth": {"motion": "rise", "layer": 0}, "cabinet": {"motion": "rise", "layer": 1}, "drawer": {"motion": "rise", "layer": 2}, "mote-1": {"motion": "pop", "layer": 4, "idle": "orbit"}, "mote-2": {"motion": "pop", "layer": 6, "idle": "orbit"}}

@@ -67,6 +67,11 @@ test('a single shape can be a part of its own, such as the line a mask draws', (
   assert.match(svg, /<circle id="seal-edge" data-part="edge" cx="5" cy="5" r="4" stroke="white" pathLength="1" class="glim-art-draw glim-art-l3" \/>/);
 });
 
+test('an orbiting part circles inside its pop and turns back inside its orbit, closing every group it opened', () => {
+  const svg = themeArt(SOURCE, { prefix: 'seal', parts: { ...PARTS, disc: { motion: 'pop', layer: 3, idle: 'orbit' } } });
+  assert.match(svg, /<g id="seal-disc" data-part="disc" class="glim-art-l3"><g class="glim-art-pop"><g class="glim-art-orbit"><g class="glim-art-orbit-keep"><circle[^>]*\/><\/g><\/g><\/g><\/g>/);
+});
+
 test('a part that only comes together carries no motion of its own', () => {
   const svg = themeArt(SOURCE, { prefix: 'seal', parts: { ...PARTS, disc: { motion: 'rise', layer: 2 } } });
   assert.match(svg, /<g id="seal-disc" data-part="disc" class="glim-art-l2"><circle/);

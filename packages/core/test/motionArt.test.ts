@@ -213,12 +213,30 @@ test('a moving part leans a degree off square so Firefox does not snap it to who
   assert.match(body, /rotate: 1deg;/);
 });
 
+test('an orbiting part circles a point below it at an even speed inside the gate while its light stays where it was', () => {
+  const { body, at } = rule(":root:not([data-motion='off']) .glim-art .glim-art-orbit");
+  assert.equal(mediaAt(at), NO_PREFERENCE);
+  assert.match(body, /--art-orbit-round: calc\(var\(--motion-art-dur\) \* \(4\.5 \+ var\(--layer, 0\) \* \.75\)\);/);
+  assert.match(body, /transform-origin: 50% calc\(50% \+ var\(--art-orbit-r, 12px\) \* var\(--motion-art-idle, 0\)\);/);
+  assert.match(body, /animation: glim-art-orbit var\(--art-orbit-round\) linear infinite;/);
+  const keep = rule(":root:not([data-motion='off']) .glim-art .glim-art-orbit-keep");
+  assert.equal(mediaAt(keep.at), NO_PREFERENCE);
+  assert.match(keep.body, /animation: glim-art-orbit-keep var\(--art-orbit-round\) linear infinite;/);
+  assert.match(keyframes('glim-art-orbit'), /to\s*\{ transform: rotate\(360deg\); \}/);
+  assert.match(keyframes('glim-art-orbit-keep'), /from\s*\{ transform: rotate\(1deg\); \}\s*to\s*\{ transform: rotate\(-359deg\); \}/);
+  assert.match(rule('.glim-art :is(.glim-art-orbit, .glim-art-orbit-keep)').body, /transform-box: fill-box;/);
+});
+
 test('the empty pictures and the choice pictures keep their accent drifting once landed', () => {
   const art = (name: string) => readFileSync(new URL(`../art/${name}.svg`, import.meta.url), 'utf8');
-  assert.equal(art('empty').match(/glim-art-pop glim-art-idle/g)?.length, 3);
+  for (const [name, sparks] of [['empty', 3], ['empty-connections', 2], ['empty-backups', 2]] as const) {
+    assert.equal(art(name).match(/<g class="glim-art-orbit">/g)?.length, sparks, name);
+  }
+  for (const name of ['empty-server', 'choice-alone', 'choice-server']) {
+    assert.match(art(name), /class="glim-art-pop glim-art-idle/, name);
+  }
   for (const name of ['empty-connections', 'empty-backups', 'empty-server', 'choice-alone', 'choice-server']) {
     assert.match(art(name), /class="glim-art glim-art-scene"/, name);
-    assert.match(art(name), /class="glim-art-pop glim-art-idle/, name);
   }
   assert.match(art('choice-server'), /glim-art-idle glim-art-idle-x/);
 });

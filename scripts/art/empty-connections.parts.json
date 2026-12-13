@@ -1,1 +1,1 @@
-{"plinth": {"motion": "rise", "layer": 0}, "plug": {"motion": "rise", "layer": 1}, "socket": {"motion": "rise", "layer": 2}, "mote-1": {"motion": "pop", "layer": 3, "idle": true}, "mote-2": {"motion": "pop", "layer": 5, "idle": true}}
+{"plinth": {"motion": "rise", "layer": 0}, "plug": {"motion": "rise", "layer": 1}, "socket": {"motion": "rise", "layer": 2}, "mote-1": {"motion": "pop", "layer": 3, "idle": "orbit"}, "mote-2": {"motion": "pop", "layer": 5, "idle": "orbit"}}

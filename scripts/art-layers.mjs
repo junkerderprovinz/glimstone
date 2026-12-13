@@ -6,7 +6,8 @@
 //
 // node scripts/art-layers.mjs <in.svg> <out.svg> <prefix> <parts.json>
 // parts.json maps a group's id to { "motion": "rise" | "pop" | "turn" | "draw" | "burst", "layer": n },
-// and "idle": true keeps a popped part drifting up and down once it has landed, "idle": "x" to and fro.
+// and "idle": true keeps a popped part drifting up and down once it has landed, "idle": "x" to and fro,
+// "idle": "orbit" circling a point below it at an even speed, for a round spark.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -41,8 +42,8 @@ function without(attrs, name) {
 export function themeArt(source, { prefix, parts }) {
   const tokens = source.replace(/<\?xml[^>]*\?>/, "").replace(/<!--[\s\S]*?-->/g, "").match(/<[^>]+>|[^<]+/g) ?? [];
   const out = [];
-  // One entry per open element: whether its close needs a second </g> for a
-  // wrapper, and whether a line inside it draws itself.
+  // One entry per open element: how many wrapper groups its close has to shut,
+  // and whether a line inside it draws itself.
   const open = [];
   for (const token of tokens) {
     if (!token.startsWith("<")) {
@@ -51,7 +52,7 @@ export function themeArt(source, { prefix, parts }) {
     }
     if (token.startsWith("</")) {
       const el = open.pop();
-      out.push(el?.wrapped ? "</g>" + token : token);
+      out.push("</g>".repeat(el?.wrapped ?? 0) + token);
       continue;
     }
     const [, name, raw, self] = token.match(/^<([\w:-]+)([^>]*?)\s*(\/?)>$/);
@@ -88,7 +89,8 @@ export function themeArt(source, { prefix, parts }) {
       // group inside it, where neither replaces the other or the part's own
       // transform attribute. A single shape keeps its motion and stays at its depth.
       if (part.motion !== "rise") {
-        if (name === "g") wrapper = `<g class="glim-art-${part.motion}${part.idle ? ` glim-art-idle${part.idle === "x" ? " glim-art-idle-x" : ""}` : ""}">`;
+        if (name === "g" && part.idle === "orbit") wrapper = `<g class="glim-art-${part.motion}"><g class="glim-art-orbit"><g class="glim-art-orbit-keep">`;
+        else if (name === "g") wrapper = `<g class="glim-art-${part.motion}${part.idle ? ` glim-art-idle${part.idle === "x" ? " glim-art-idle-x" : ""}` : ""}">`;
         else if (part.motion !== "draw" && attr(attrs, "transform") !== undefined) throw new Error(`${id} moves and has a transform, so it has to be a group`);
         else classes.unshift(`glim-art-${part.motion}`);
       }
@@ -100,7 +102,7 @@ export function themeArt(source, { prefix, parts }) {
     }
     const tail = classes.length ? ` class="${classes.join(" ")}"` : "";
     out.push(`<${name}${head}${attrs.trimEnd()}${tail}${self ? " /" : ""}>${wrapper}`);
-    if (!self) open.push({ wrapped: Boolean(wrapper), draws: part?.motion === "draw" });
+    if (!self) open.push({ wrapped: wrapper.split("<g").length - 1, draws: part?.motion === "draw" });
   }
   return out.join("").replace(/\n\s*\n+/g, "\n").trim() + "\n";
 }
