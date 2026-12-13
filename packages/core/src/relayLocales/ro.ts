@@ -43,7 +43,7 @@ export const ro: RelayCardText = {
   yourNetwork: "Rețeaua ta",
   otherNetwork: "Altă rețea",
   relay: "Relay",
-  selfHosted: "Găzduit de tine",
+  yourRelay: "Relay-ul tău",
   picRelay: "Două instanțe din rețele diferite vorbesc prin relay. Cheile le au doar cele două instanțe.",
   picInstance: "Un {app} este el însuși relay-ul și trece mesajele mai departe instanței din cealaltă rețea. Cheile le au doar cele două instanțe.",
   runOwn: "Ca să pornești unul, rulează asta pe o mașină accesibilă din exterior, apoi scrie adresa ei în cardul relay-ului.",

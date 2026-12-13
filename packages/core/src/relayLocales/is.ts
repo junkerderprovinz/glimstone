@@ -43,7 +43,7 @@ export const is: RelayCardText = {
   yourNetwork: "Þitt net",
   otherNetwork: "Annað net",
   relay: "Relay",
-  selfHosted: "Eigin hýsing",
+  yourRelay: "Þitt relay",
   picRelay: "Tvö tilvik á ólíkum netum tala saman í gegnum relayið. Aðeins tilvikin tvö hafa lyklana.",
   picInstance: "Eitt {app} er sjálft relayið og sendir skilaboðin áfram til tilviksins á hinu netinu. Aðeins tilvikin tvö hafa lyklana.",
   runOwn: "Til að ræsa eigið skaltu keyra þetta á vél sem hægt er að ná í utan frá og slá svo inn vistfang hennar á relay-spjaldinu.",

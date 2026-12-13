@@ -43,7 +43,7 @@ export const hu: RelayCardText = {
   yourNetwork: "A hálózatod",
   otherNetwork: "Másik hálózat",
   relay: "Relay",
-  selfHosted: "Saját üzemeltetés",
+  yourRelay: "A relayed",
   picRelay: "Két példány különböző hálózatokban a relay-n át beszél egymással. A kulcsok csak a két példánynál vannak.",
   picInstance: "Az egyik {app} maga a relay, és továbbítja az üzeneteket a másik hálózat példányának. A kulcsok csak a két példánynál vannak.",
   runOwn: "Saját indításához futtasd ezt egy kívülről elérhető gépen, majd írd be a címét a relay-kártyán.",

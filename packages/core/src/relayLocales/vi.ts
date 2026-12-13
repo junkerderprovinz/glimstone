@@ -43,7 +43,7 @@ export const vi: RelayCardText = {
   yourNetwork: "Mạng của bạn",
   otherNetwork: "Mạng khác",
   relay: "Relay",
-  selfHosted: "Tự lưu trữ",
+  yourRelay: "Relay của bạn",
   picRelay: "Hai phiên bản ở các mạng khác nhau nói chuyện qua relay. Chỉ hai phiên bản đó giữ khóa.",
   picInstance: "Một {app} tự làm relay và chuyển tiếp tin nhắn đến phiên bản ở mạng kia. Chỉ hai phiên bản đó giữ khóa.",
   runOwn: "Để tự chạy một cái, hãy chạy lệnh này trên một máy truy cập được từ bên ngoài, rồi nhập địa chỉ của nó trên thẻ relay.",

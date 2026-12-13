@@ -43,7 +43,7 @@ export const sk: RelayCardText = {
   yourNetwork: "Tvoja sieť",
   otherNetwork: "Iná sieť",
   relay: "Relay",
-  selfHosted: "Vlastný hosting",
+  yourRelay: "Tvoj relay",
   picRelay: "Dve inštancie v rôznych sieťach spolu komunikujú cez relay. Kľúče majú len obe inštancie.",
   picInstance: "Jeden {app} je sám relayom a odovzdáva správy inštancii v druhej sieti. Kľúče majú len obe inštancie.",
   runOwn: "Ak chceš spustiť vlastný, spusti toto na stroji dostupnom zvonku a potom zadaj jeho adresu v karte relaya.",

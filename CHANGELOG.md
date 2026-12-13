@@ -13,7 +13,8 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **`RelayCardText` gains `usedTodayOpen`** ("Today {used}"), the use of an own relay without a limit, and loses `projectNeed`. An app with texts of its own adds the one and drops the other. `usage` with `daily: 0` now means a relay without a limit and shows its traffic.
 - **`relayFacts` takes no language any more** and returns only the route and e2e facts. What an own relay or an instance needs comes from the new `relaySetup`, null on the project relay. Today's use comes from the new `relayReadout`, and `RelayCardInput` takes `serving` and `serveClients` for it.
 - **`RelayCardText` gains `seesLead` and `setupTitle`**, the first sentence of the window on what the relay sees and the name of the Setup button and window. An app with texts of its own adds both, and its `runOwn` now points to the relay card, not to a field above it.
-- **An app with its own copy of `tokens.css` takes it again** for the relay card's row of buttons and the head row.
+- **`RelayCardText` swaps `selfHosted` for `yourRelay`**, the name under the own relay in the picture. An app with texts of its own renames the key and words it as "Your relay". `relayRouteSvg` takes the own relay's address as a fifth argument, and the four `RelayCard` components pass it on by themselves.
+- **An app with its own copy of `tokens.css` takes it again** for the relay card's row of buttons, the head row and the own relay's picture.
 
 ## 🎨 Design
 
@@ -25,6 +26,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **The relay card's setup steps open in a Setup window.** On an own relay or an instance a subtle Setup button opens what the route needs, the certificate line and the command that starts an own relay.
 - **The relay card's buttons stand side by side in one row**: Setup, What the relay sees, and Check again while the check shows.
 - **The window on what the relay sees is wider and first says what the relay is**, in all 42 languages.
+- **The own route shows a relay of its own in the middle of the picture,** a small sending box in the card's hue, lit from the top left like the plates, named "Your relay" with the host it is reached at. It used to carry ParleyPort's flag with a self-hosted tag.
 
 ## 5.1.2 - 2026-12-11
 

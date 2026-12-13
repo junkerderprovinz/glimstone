@@ -43,7 +43,7 @@ export const tr: RelayCardText = {
   yourNetwork: "Senin ağın",
   otherNetwork: "Başka ağ",
   relay: "Röle",
-  selfHosted: "Kendi sunucun",
+  yourRelay: "Senin rölen",
   picRelay: "Farklı ağlardaki iki örnek röle üzerinden konuşur. Anahtarlar yalnızca iki örnekte bulunur.",
   picInstance: "Bir {app} kendisi röle olur ve mesajları diğer ağdaki örneğe iletir. Anahtarlar yalnızca iki örnekte bulunur.",
   runOwn: "Kendin çalıştırmak için bunu dışarıdan erişilebilen bir makinede çalıştır, sonra adresini röle kartına gir.",

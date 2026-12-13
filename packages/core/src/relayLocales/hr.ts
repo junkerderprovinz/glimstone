@@ -43,7 +43,7 @@ export const hr: RelayCardText = {
   yourNetwork: "Tvoja mreža",
   otherNetwork: "Druga mreža",
   relay: "Relej",
-  selfHosted: "Vlastiti hosting",
+  yourRelay: "Tvoj relej",
   picRelay: "Dvije instance u različitim mrežama razgovaraju preko releja. Ključeve imaju samo te dvije instance.",
   picInstance: "Jedan {app} je sam relej i prosljeđuje poruke instanci u drugoj mreži. Ključeve imaju samo te dvije instance.",
   runOwn: "Da pokreneš svoj, pokreni ovo na stroju dostupnom izvana, a zatim upiši njegovu adresu na kartici releja.",

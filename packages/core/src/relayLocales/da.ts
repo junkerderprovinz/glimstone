@@ -43,7 +43,7 @@ export const da: RelayCardText = {
   yourNetwork: "Dit netværk",
   otherNetwork: "Andet netværk",
   relay: "Videresender",
-  selfHosted: "Selvhostet",
+  yourRelay: "Din videresender",
   picRelay: "To instanser på forskellige netværk taler sammen via videresenderen. Kun de to instanser har nøglerne.",
   picInstance: "Én {app} er selv videresenderen og sender beskederne videre til instansen på det andet netværk. Kun de to instanser har nøglerne.",
   runOwn: "For at starte et, kør dette på en maskine, der kan nås udefra, og skriv derefter dens adresse på videresenderkortet.",

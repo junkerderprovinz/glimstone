@@ -130,7 +130,7 @@ const items = computed(() => relayFormsFor(props.canServe).map((f) => ({ id: f, 
               <Button v-if="check && onRefresh" :label="check.again" label-key="relay.checkAgain" :glyph="IconResetArrow" @click="onRefresh?.()" />
             </div>
           </div>
-          <div class="glim-relay-pic" v-html="relayRouteSvg(form, text, app, mark)" />
+          <div class="glim-relay-pic" v-html="relayRouteSvg(form, text, app, mark, address)" />
         </div>
       </div>
     </Card>

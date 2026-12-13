@@ -43,7 +43,7 @@ export const it: RelayCardText = {
   yourNetwork: "La tua rete",
   otherNetwork: "Altra rete",
   relay: "Relay",
-  selfHosted: "Auto-ospitato",
+  yourRelay: "Il tuo relay",
   picRelay: "Due istanze in reti diverse parlano tramite il relay. Solo le due istanze hanno le chiavi.",
   picInstance: "Un {app} è esso stesso il relay e inoltra i messaggi all'istanza dell'altra rete. Solo le due istanze hanno le chiavi.",
   runOwn: "Per avviarne uno, esegui questo su una macchina raggiungibile dall'esterno, poi inserisci il suo indirizzo nella scheda del relay.",

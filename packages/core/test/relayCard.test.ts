@@ -190,16 +190,34 @@ test("the picture shows the app's mark for both instances, or the accent node wi
   assert.match(plain, /<g data-relay-node="there"><circle class="glim-relay-node"/);
 });
 
-test('a relay route shows ParleyPort in the middle, the own route marked as self-hosted', () => {
-  for (const form of ['project', 'own'] as const) {
-    const svg = relayRouteSvg(form, en);
-    assert.match(svg, /<g class="glim-relay-hop" data-relay-node="relay"><svg /, form);
-    assert.match(svg, />ParleyPort<\/text>/, form);
-  }
-  assert.match(relayRouteSvg('own', en), />Self-hosted<\/text>/);
-  assert.doesNotMatch(relayRouteSvg('project', en), />Self-hosted</);
+test('the project route shows ParleyPort in the middle', () => {
+  const svg = relayRouteSvg('project', en);
+  assert.match(svg, /<g class="glim-relay-hop" data-relay-node="relay"><svg /);
+  assert.match(svg, />ParleyPort<\/text>/);
+  assert.doesNotMatch(svg, /Your relay/);
   assert.doesNotMatch(relayRouteSvg('instance', en), /ParleyPort/);
   assert.match(relayRouteSvg('instance', en), /glim-relay-home/);
+});
+
+test('the own route shows a relay of its own in the middle, named with the host it is reached at', () => {
+  const svg = relayRouteSvg('own', en, 'ArrowLoop', undefined, 'wss://relay.home.lan:8443/connect');
+  assert.doesNotMatch(svg, /ParleyPort|<svg x=/);
+  assert.match(svg, /<g class="glim-relay-hop" data-relay-node="relay"><g class="glim-relay-box">/);
+  assert.match(svg, /<polygon class="glim-relay-box-lit"/);
+  assert.match(svg, />Your relay<\/text>/);
+  assert.match(svg, />relay\.home\.lan:8443<\/text>/);
+  assert.match(relayRouteSvg('own', de), />Dein Relay<\/text>/);
+  const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
+  assert.match(css, /\.glim-relay-box-body \{[^}]*fill: var\(--pic\)/);
+  assert.match(css, /\.glim-relay-box-lit \{[^}]*clip-path: inset\(0 round 10px\)/);
+  assert.match(css, /\.glim-relay-box-wave \{[^}]*stroke: var\(--pic\)/);
+});
+
+test('the own relay shows the example host until an address is typed, and a long one shortened', () => {
+  assert.match(relayRouteSvg('own', en), />relay\.example\.org<\/text>/);
+  assert.match(relayRouteSvg('own', en, '', undefined, '  '), />relay\.example\.org<\/text>/);
+  const long = relayRouteSvg('own', en, '', undefined, 'wss://relay.a-rather-long-home-domain.example.org');
+  assert.match(long, />relay\.a-rather-long-home-dom\u2026<\/text>/);
 });
 
 test('the letters travel only while the picture moves and rest where it stands still', () => {

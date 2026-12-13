@@ -75,8 +75,8 @@ export interface RelayCardText {
   yourNetwork: string;
   otherNetwork: string;
   relay: string;
-  /** The tag under ParleyPort in the picture of the own route. */
-  selfHosted: string;
+  /** The name under the own relay in the picture of the own route. */
+  yourRelay: string;
   picRelay: string;
   /** With `{app}`. */
   picInstance: string;
@@ -293,6 +293,24 @@ const instance = (x: number, y: number, side: "here" | "there", mark?: string) =
 
 const PARLEYPORT = PARLEYPORT_SVG.replace(/^<svg xmlns="[^"]*"/, '<svg x="150" y="40" width="60" height="58"');
 
+// An own relay as a small box sending, lit from the top left like the plates.
+const OWN_RELAY =
+  '<g class="glim-relay-box">' +
+  '<path class="glim-relay-box-wave" d="M172 40a11 11 0 0 1 16 0M166.5 34.5a19 19 0 0 1 27 0"/>' +
+  '<rect class="glim-relay-box-body" x="157" y="47" width="46" height="46" rx="10"/>' +
+  '<polygon class="glim-relay-box-lit" points="157,47 203,47 157,93"/>' +
+  '<rect class="glim-relay-box-slot" x="165" y="58" width="22" height="5" rx="2.5"/>' +
+  '<rect class="glim-relay-box-slot" x="165" y="77" width="22" height="5" rx="2.5"/>' +
+  '<circle class="glim-relay-box-led" cx="194" cy="60.5" r="2.5"/>' +
+  '<circle class="glim-relay-box-led" cx="194" cy="79.5" r="2.5"/>' +
+  "</g>";
+
+// The host the own relay is reached at, short enough for its pill.
+function ownHost(address: string): string {
+  const host = relayHost(address.trim() || relayAddressExample("own", ""));
+  return host.length > 30 ? `${host.slice(0, 28)}…` : host;
+}
+
 // The way drawn twice: a soft track for its whole length and the moving dashes on it.
 const way = (d: string, cls = "glim-relay-path") => `<path class="glim-relay-track" d="${d}"/><path class="${cls}" d="${d}"/>`;
 
@@ -305,9 +323,9 @@ const part = (name: string, layer: number, inner: string) => `<g data-part="${na
  * is the relay takes them itself. It draws with the theme's tokens through its
  * classes, takes the hue of the card it sits in, comes together from its depths
  * like every picture and moves only where the motion engine lets it. `mark` is
- * the app's own logo as a URL or data URI.
+ * the app's own logo as a URL or data URI, `address` the own relay as typed.
  */
-export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", mark?: string): string {
+export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", mark?: string, address = ""): string {
   const areas = part("networks", 0, area(8, text.yourNetwork) + area(248, text.otherNetwork));
   let body: string;
   if (form === "instance") {
@@ -326,9 +344,12 @@ export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", ma
       part(
         "relay",
         3,
-        `<g class="glim-relay-hop" data-relay-node="relay">${PARLEYPORT}</g>` +
-          '<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">ParleyPort</text>' +
-          (form === "own" ? pill(180, 155, text.selfHosted) : ""),
+        form === "own"
+          ? `<g class="glim-relay-hop" data-relay-node="relay">${OWN_RELAY}</g>` +
+              `<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">${esc(text.yourRelay)}</text>` +
+              pill(180, 155, ownHost(address))
+          : `<g class="glim-relay-hop" data-relay-node="relay">${PARLEYPORT}</g>` +
+              '<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">ParleyPort</text>',
       ) +
       part(
         "letters",

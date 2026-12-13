@@ -43,7 +43,7 @@ export const eu: RelayCardText = {
   yourNetwork: "Zure sarea",
   otherNetwork: "Beste sarea",
   relay: "Bitartekaria",
-  selfHosted: "Zuk ostatatua",
+  yourRelay: "Zure bitartekaria",
   picRelay: "Sare desberdinetako bi instantziak bitartekariaren bidez hitz egiten dute. Gakoak bi instantziek soilik dituzte.",
   picInstance: "{app} bat bera da bitartekaria eta mezuak beste sareko instantziara igarotzen ditu. Gakoak bi instantziek soilik dituzte.",
   runOwn: "Bat abiarazteko, exekutatu hau kanpotik iris daitekeen makina batean, eta idatzi gero haren helbidea bitartekariaren txartelean.",

@@ -157,7 +157,7 @@ export function RelayCard(props: RelayCardProps) {
                 </Show>
               </div>
             </div>
-            <div class="glim-relay-pic" innerHTML={relayRouteSvg(p.form, p.text, p.app, p.mark)} />
+            <div class="glim-relay-pic" innerHTML={relayRouteSvg(p.form, p.text, p.app, p.mark, p.address)} />
           </div>
         </div>
       </Card>

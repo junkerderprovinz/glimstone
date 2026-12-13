@@ -147,7 +147,7 @@
             {/if}
           </div>
         </div>
-        <div class="glim-relay-pic">{@html relayRouteSvg(form, text, app, mark)}</div>
+        <div class="glim-relay-pic">{@html relayRouteSvg(form, text, app, mark, address)}</div>
       </div>
     </div>
   </Card>

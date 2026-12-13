@@ -5179,6 +5179,20 @@
   [data-relay-node='relay'] > svg {
     filter: drop-shadow(0 0 0.6px light-dark(rgb(0 0 0 / 0.5), transparent));
   }
+  /* The own relay draws in the card's hue, its lit half rounded with the box. */
+  .glim-relay-box-body { fill: var(--pic); }
+  .glim-relay-box-lit {
+    fill: color-mix(in oklab, var(--pic), white 22%);
+    clip-path: inset(0 round 10px);
+  }
+  .glim-relay-box-slot { fill: color-mix(in oklab, var(--pic) 70%, black); }
+  .glim-relay-box-led { fill: var(--stone-surface); }
+  .glim-relay-box-wave {
+    fill: none;
+    stroke: var(--pic);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
   .glim-relay-pill {
     rx: var(--radius-pill);
     fill: var(--stone-surface3);

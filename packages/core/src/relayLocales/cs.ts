@@ -43,7 +43,7 @@ export const cs: RelayCardText = {
   yourNetwork: "Tvoje síť",
   otherNetwork: "Jiná síť",
   relay: "Přeposílač",
-  selfHosted: "Vlastní hosting",
+  yourRelay: "Tvůj přeposílač",
   picRelay: "Dvě instance v různých sítích spolu komunikují přes přeposílač. Klíče mají jen obě instance.",
   picInstance: "Jeden {app} je sám přeposílačem a předává zprávy instanci v druhé síti. Klíče mají jen obě instance.",
   runOwn: "Pro spuštění vlastního spusť tohle na stroji dostupném zvenčí a pak zadej jeho adresu na kartě přeposílače.",

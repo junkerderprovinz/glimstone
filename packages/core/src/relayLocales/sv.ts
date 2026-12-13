@@ -43,7 +43,7 @@ export const sv: RelayCardText = {
   yourNetwork: "Ditt nätverk",
   otherNetwork: "Annat nätverk",
   relay: "Relä",
-  selfHosted: "Egen server",
+  yourRelay: "Ditt relä",
   picRelay: "Två instanser i olika nätverk pratar via reläet. Bara de två instanserna har nycklarna.",
   picInstance: "En {app} är själv reläet och skickar meddelandena vidare till instansen i det andra nätverket. Bara de två instanserna har nycklarna.",
   runOwn: "För att starta ett eget, kör detta på en maskin som går att nå utifrån och skriv sedan in dess adress i relä-kortet.",

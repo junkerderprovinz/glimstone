@@ -43,7 +43,7 @@ export const fi: RelayCardText = {
   yourNetwork: "Oma verkko",
   otherNetwork: "Toinen verkko",
   relay: "Rele",
-  selfHosted: "Oma palvelin",
+  yourRelay: "Oma rele",
   picRelay: "Kaksi instanssia eri verkoissa puhuu releen kautta. Avaimet ovat vain näillä kahdella instanssilla.",
   picInstance: "Yksi {app} toimii itse releenä ja välittää viestit toisen verkon instanssille. Avaimet ovat vain näillä kahdella instanssilla.",
   runOwn: "Käynnistä oma ajamalla tämä koneella, joka on tavoitettavissa ulkoa, ja kirjoita sitten sen osoite rele-kortille.",

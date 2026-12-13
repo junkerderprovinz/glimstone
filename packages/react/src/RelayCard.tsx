@@ -156,7 +156,7 @@ export function RelayCard({
                 {check && onRefresh && <Button label={check.again} labelKey="relay.checkAgain" glyph={<IconResetArrow />} onClick={onRefresh} />}
               </div>
             </div>
-            <div className="glim-relay-pic" dangerouslySetInnerHTML={{ __html: relayRouteSvg(form, text, app, mark) }} />
+            <div className="glim-relay-pic" dangerouslySetInnerHTML={{ __html: relayRouteSvg(form, text, app, mark, address) }} />
           </div>
         </div>
       </Card>
