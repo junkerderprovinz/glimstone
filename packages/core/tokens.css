@@ -5042,10 +5042,7 @@
     rx: var(--radius-card);
     fill: color-mix(in oklab, var(--stone-text) 5%, var(--stone-surface2));
   }
-  .glim-relay-shadow {
-    fill: light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5));
-    filter: blur(2px);
-  }
+  .glim-relay-plinth { fill: color-mix(in oklab, var(--stone-text) 12%, var(--stone-surface2)); }
   /* ParleyPort's ground: a disc a shade off the card, with the accent's ring
      faint around it, so the relay reads as the place the ways meet. */
   .glim-relay-hub {
@@ -5073,9 +5070,6 @@
   }
   .glim-relay-node { fill: var(--pic); }
   .glim-relay-seal { fill: var(--pic); }
-  :is(.glim-relay-letter-size, .glim-relay-parked, .glim-relay-refused) {
-    filter: drop-shadow(0 1.5px 1.5px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.45)));
-  }
   .glim-relay-cut-line {
     fill: none;
     stroke: var(--stone-surface);
@@ -6590,9 +6584,10 @@
     color: color-mix(in oklab, var(--stone-text) 38%, transparent);
     cursor: not-allowed;
   }
-  /* The glyph rests on a raised chip in the accent's ink and fills with the
-     accent as the tile lights, and the arrow at the end steps forward, so the
-     tile under the pointer is the one about to be taken. */
+  /* The glyph rests in the accent's ink on a chip with a flat ledge, as the
+     house pictures stand on their plinths. As the tile lights the chip fills
+     with the accent and the arrow at the end steps forward, so the tile under
+     the pointer is the one about to be taken. */
   .glim-choice-glyph {
     display: grid;
     place-items: center;
@@ -6600,7 +6595,7 @@
     height: 3rem;
     border-radius: var(--radius-control);
     background-color: var(--stone-surface);
-    box-shadow: var(--elevation-control);
+    box-shadow: 0 2px 0 light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.4));
     color: var(--accent-glyph);
     transition: background-color var(--motion-control-dur) var(--motion-ease), color var(--motion-control-dur) var(--motion-ease);
   }

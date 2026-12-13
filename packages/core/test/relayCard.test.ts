@@ -157,8 +157,8 @@ test("the picture shows the app's mark for both instances, or the accent node wi
   assert.doesNotMatch(withMark, /class="glim-relay-node"/);
   const plain = relayRouteSvg('project', en, 'ArrowLoop');
   assert.doesNotMatch(plain, /<image /);
-  assert.match(plain, /<g data-relay-node="here"><ellipse class="glim-relay-shadow"[^>]*\/><circle class="glim-relay-node"/);
-  assert.match(plain, /<g data-relay-node="there"><ellipse class="glim-relay-shadow"[^>]*\/><circle class="glim-relay-node"/);
+  assert.match(plain, /<g data-relay-node="here"><rect class="glim-relay-plinth"[^>]*\/><circle class="glim-relay-node"/);
+  assert.match(plain, /<g data-relay-node="there"><rect class="glim-relay-plinth"[^>]*\/><circle class="glim-relay-node"/);
 });
 
 test('a relay route shows ParleyPort in the middle, the own route marked as self-hosted', () => {
@@ -191,12 +191,13 @@ test('the route picture comes together like every picture, the networks at the b
   assert.match(relayRouteSvg('project', en), /<g data-part="relay" class="glim-art-l3">.*<g class="glim-relay-hop"/);
 });
 
-test('the networks stand as plates without a dashed edge, each instance on its own shadow', () => {
+test('the networks stand as plates without a dashed edge, each instance on an offset plinth and nothing blurred', () => {
   const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
-  const area = css.slice(css.indexOf('.glim-relay-area {'), css.indexOf('}', css.indexOf('.glim-relay-area {')));
-  assert.doesNotMatch(area, /stroke-dasharray/);
+  const relay = css.slice(css.indexOf('.glim-relay-pic {'), css.indexOf('@keyframes glim-relay-stream'));
+  assert.doesNotMatch(relay.slice(relay.indexOf('.glim-relay-area {'), relay.indexOf('}', relay.indexOf('.glim-relay-area {'))), /stroke-dasharray/);
+  assert.doesNotMatch(relay, /blur\(|drop-shadow\(\S+ [1-9]/);
   for (const form of ['project', 'own', 'instance', 'off'] as const) {
-    assert.equal(relayRouteSvg(form, en).match(/class="glim-relay-shadow"/g)?.length, form === 'project' || form === 'own' ? 3 : 2, form);
+    assert.equal(relayRouteSvg(form, en).match(/class="glim-relay-plinth"/g)?.length, 2, form);
   }
 });
 
