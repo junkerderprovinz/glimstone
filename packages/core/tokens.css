@@ -1487,6 +1487,7 @@
     --motion-art-tilt: 8deg;
     --motion-art-depth: .018;
     --motion-art-burst: .6;
+    --motion-art-idle: .6;
     --motion-content-dur: 120ms;
     --motion-tab-dur: 130ms;
     --motion-tab-travel: 10px;
@@ -1594,6 +1595,7 @@
     --motion-art-tilt: 16deg;
     --motion-art-depth: .032;
     --motion-art-burst: 1;
+    --motion-art-idle: 1;
     --motion-content-dur: 220ms;
     --motion-tab-dur: 220ms;
     --motion-tab-travel: 18px;
@@ -1679,6 +1681,7 @@
     --motion-art-tilt: 0deg;
     --motion-art-depth: 0;
     --motion-art-burst: 0;
+    --motion-art-idle: 0;
     --motion-content-dur: 0s;
     --motion-tab-dur: 0s;
     --motion-tab-travel: 0px;
@@ -1776,6 +1779,7 @@
   --motion-art-tilt: 26deg;
   --motion-art-depth: .05;
   --motion-art-burst: 1.6;
+  --motion-art-idle: 1.5;
   --motion-content-dur: 380ms;
   --motion-tab-dur: 380ms;
   --motion-tab-travel: 34px;
@@ -2101,12 +2105,12 @@
     to   { stroke-dashoffset: 0; }
   }
   @keyframes glim-art-idle-y {
-    50% { translate: 0 var(--art-idle-y, -6px); }
+    50% { translate: 0 calc(var(--art-idle-y, -10px) * var(--motion-art-idle, 0)); }
   }
   @keyframes glim-art-idle-x {
     from { transform: translateX(0); animation-timing-function: cubic-bezier(.33, 1, .68, 1); }
-    25%  { transform: translateX(var(--art-idle-x, 5px)); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
-    75%  { transform: translateX(calc(var(--art-idle-x, 5px) * -1)); animation-timing-function: cubic-bezier(.32, 0, .67, 0); }
+    25%  { transform: translateX(calc(var(--art-idle-x, 8px) * var(--motion-art-idle, 0))); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+    75%  { transform: translateX(calc(var(--art-idle-x, 8px) * var(--motion-art-idle, 0) * -1)); animation-timing-function: cubic-bezier(.32, 0, .67, 0); }
     to   { transform: translateX(0); }
   }
   @keyframes glim-art-burst {
@@ -2410,7 +2414,7 @@
   .glim-travel-leg1 { --leg: 1; }
   .glim-travel-leg2 { --leg: 2; }
   .glim-art-idle-x {
-    --art-idle-x: 9px;
+    --art-idle-x: 15px;
     --art-idle-y: 0px;
   }
   .glim-art-l1 { --layer: 1; }
@@ -2586,7 +2590,8 @@
     /* An idling part drifts on from the moment its pop ends and circles a
        small ellipse, its sideways swing a quarter turn ahead of its rise, so
        it never comes to a stop. Each layer takes its own round, so parts never
-       bob in step. The reach is in the picture's own units. */
+       bob in step. The reach is in the picture's own units, scaled by the
+       level's --motion-art-idle. */
     :root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-idle {
       --art-idle-round: calc(var(--motion-art-dur) * (8 + var(--layer, 0) * 1.5));
       --art-idle-from: calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step));

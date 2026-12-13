@@ -556,6 +556,18 @@
         }
       }
     },
+    "motion-art-idle": {
+      "$value": ".6",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "1",
+            "off": "0",
+            "storm": "1.5"
+          }
+        }
+      }
+    },
     "motion-content-dur": {
       "$value": "120ms",
       "$type": "duration",

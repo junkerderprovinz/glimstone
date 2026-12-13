@@ -195,11 +195,11 @@ test('an idling part circles an ellipse from the end of its pop inside the gate,
   assert.match(body, /glim-art-idle-x var\(--art-idle-round\) linear infinite/);
   assert.match(body, /--art-idle-round: calc\(var\(--motion-art-dur\) \* \(8 \+ var\(--layer, 0\) \* 1\.5\)\);/);
   assert.match(body, /--art-idle-from: calc\(var\(--motion-art-dur\) \* 1\.6 \+ var\(--layer, 0\) \* var\(--motion-art-step\)\);/);
-  assert.match(keyframes('glim-art-idle-y'), /50% \{ translate: 0 var\(--art-idle-y, -6px\); \}/);
+  assert.match(keyframes('glim-art-idle-y'), /50% \{ translate: 0 calc\(var\(--art-idle-y, -10px\) \* var\(--motion-art-idle, 0\)\); \}/);
   const x = keyframes('glim-art-idle-x');
-  assert.match(x, /25%\s+\{ transform: translateX\(var\(--art-idle-x, 5px\)\)/);
-  assert.match(x, /75%\s+\{ transform: translateX\(calc\(var\(--art-idle-x, 5px\) \* -1\)\)/);
-  assert.match(rule('.glim-art-idle-x').body, /--art-idle-x: 9px;\s*--art-idle-y: 0px;/);
+  assert.match(x, /25%\s+\{ transform: translateX\(calc\(var\(--art-idle-x, 8px\) \* var\(--motion-art-idle, 0\)\)\)/);
+  assert.match(x, /75%\s+\{ transform: translateX\(calc\(var\(--art-idle-x, 8px\) \* var\(--motion-art-idle, 0\) \* -1\)\)/);
+  assert.match(rule('.glim-art-idle-x').body, /--art-idle-x: 15px;\s*--art-idle-y: 0px;/);
 });
 
 test('the empty pictures and the choice pictures keep their accent drifting once landed', () => {
