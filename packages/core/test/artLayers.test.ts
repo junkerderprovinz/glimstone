@@ -73,6 +73,11 @@ test('an orbiting part circles inside its pop, closing every group it opened', (
   assert.doesNotMatch(svg, /glim-art-orbit-keep/);
 });
 
+test('a twinkling part sparkles inside its pop', () => {
+  const svg = themeArt(SOURCE, { prefix: 'seal', parts: { ...PARTS, disc: { motion: 'pop', layer: 3, idle: 'twinkle' } } });
+  assert.match(svg, /<g id="seal-disc" data-part="disc" class="glim-art-l3"><g class="glim-art-pop glim-art-twinkle"><circle/);
+});
+
 test('a part that only comes together carries no motion of its own', () => {
   const svg = themeArt(SOURCE, { prefix: 'seal', parts: { ...PARTS, disc: { motion: 'rise', layer: 2 } } });
   assert.match(svg, /<g id="seal-disc" data-part="disc" class="glim-art-l2"><circle/);

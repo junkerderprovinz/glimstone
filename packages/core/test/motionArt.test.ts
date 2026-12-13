@@ -224,6 +224,25 @@ test('an orbiting part circles a point below it at an even speed inside the gate
   assert.doesNotMatch(CSS, /glim-art-orbit-keep/);
 });
 
+test('a picture in a choice tile idles quicker and further than one standing alone', () => {
+  const { body, at } = rule(":root:not([data-motion='off']) .glim-choice-art .glim-art .glim-art-pop.glim-art-idle");
+  assert.equal(mediaAt(at), NO_PREFERENCE);
+  assert.match(body, /--art-idle-round: calc\(var\(--motion-art-dur\) \* 4\.5\);/);
+  assert.match(body, /--art-idle-x: 14px;/);
+  assert.match(body, /--art-idle-y: -12px;/);
+  assert.match(rule(":root:not([data-motion='off']) .glim-choice-art .glim-art .glim-art-pop.glim-art-idle-x").body, /--art-idle-y: 0px;/);
+});
+
+test('a twinkling part keeps sparkling once landed, each glint of a picture on its own beat, and stands still at off', () => {
+  const { body, at } = rule(":root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-twinkle");
+  assert.equal(mediaAt(at), NO_PREFERENCE);
+  assert.match(body, /glim-art-twinkle calc\(var\(--motion-art-dur\) \* 4\) ease-in-out infinite/);
+  assert.match(keyframes('glim-art-twinkle'), /scale: calc\(1 \+ \.6 \* var\(--motion-art-idle, 0\)\);/);
+  for (const n of [2, 3, 4]) assert.ok(CSS.includes(`.glim-art [data-part]:nth-child(${n}) > .glim-art-twinkle`), `glint ${n}`);
+  const safe = readFileSync(new URL('../art/safe.svg', import.meta.url), 'utf8');
+  assert.equal(safe.match(/class="glim-art-pop glim-art-twinkle"/g)?.length, 4);
+});
+
 test('the empty pictures and the choice pictures keep their accent drifting once landed', () => {
   const art = (name: string) => readFileSync(new URL(`../art/${name}.svg`, import.meta.url), 'utf8');
   for (const [name, sparks] of [['empty', 3], ['empty-connections', 2], ['empty-backups', 2]] as const) {

@@ -55,16 +55,16 @@
     </g></g>
   </g>
   <g id="safe-glints">
-    <g id="safe-glint-1" data-part="glint-1" class="glim-art-l7"><g class="glim-art-pop">
+    <g id="safe-glint-1" data-part="glint-1" class="glim-art-l7"><g class="glim-art-pop glim-art-twinkle">
       <path d="M 186,182 Q 186,206 210,206 Q 186,206 186,230 Q 186,206 162,206 Q 186,206 186,182 Z" class="glim-art-fill-accent" />
     </g></g>
-    <g id="safe-glint-2" data-part="glint-2" class="glim-art-l7"><g class="glim-art-pop">
+    <g id="safe-glint-2" data-part="glint-2" class="glim-art-l7"><g class="glim-art-pop glim-art-twinkle">
       <path d="M 242,146 Q 242,162 258,162 Q 242,162 242,178 Q 242,162 226,162 Q 242,162 242,146 Z" class="glim-art-fill-accent" />
     </g></g>
-    <g id="safe-glint-3" data-part="glint-3" class="glim-art-l7"><g class="glim-art-pop">
+    <g id="safe-glint-3" data-part="glint-3" class="glim-art-l7"><g class="glim-art-pop glim-art-twinkle">
       <path d="M 154,253 Q 154,266 167,266 Q 154,266 154,279 Q 154,266 141,266 Q 154,266 154,253 Z" class="glim-art-fill-accent" />
     </g></g>
-    <g id="safe-glint-4" data-part="glint-4" class="glim-art-l7"><g class="glim-art-pop">
+    <g id="safe-glint-4" data-part="glint-4" class="glim-art-l7"><g class="glim-art-pop glim-art-twinkle">
       <path d="M 298,166 Q 298,178 310,178 Q 298,178 298,190 Q 298,178 286,178 Q 298,178 298,166 Z" class="glim-art-fill-accent" />
     </g></g>
   </g>
