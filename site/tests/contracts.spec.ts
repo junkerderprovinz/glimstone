@@ -7325,7 +7325,9 @@ test.describe("RelayCard", () => {
     await expect(picture.locator('[data-relay-node="relay"]')).toHaveCount(1);
     await expect(picture.locator(".glim-relay-name")).toHaveText("ParleyPort");
     await pick(page, "Own relay");
-    await expect(picture.locator(".glim-relay-pill-text")).toHaveText("Self-hosted");
+    await expect(picture.locator(".glim-relay-name")).toHaveText("Your relay");
+    await expect(picture.locator('[data-relay-node="relay"] .glim-relay-box')).toHaveCount(1);
+    await expect(picture.locator(".glim-relay-pill-text")).toHaveText("relay.example.org");
     await pick(page, "Bravo instance");
     await expect(picture).toHaveAttribute("aria-label", /^One Bravo is the relay itself/);
     await expect(picture.locator('[data-relay-node="relay"]')).toHaveCount(0);
