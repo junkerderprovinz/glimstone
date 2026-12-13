@@ -717,6 +717,20 @@
         }
       }
     },
+    "motion-travel-tilt": {
+      "$value": "1deg",
+      "$type": "dimension",
+      "$description": "How far a travelling parcel and the station it reaches lean off square, so Firefox draws their slow slide between whole pixels.",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "1deg",
+            "off": "0deg",
+            "storm": "1deg"
+          }
+        }
+      }
+    },
     "motion-scene-hop": {
       "$value": "8px",
       "$type": "dimension",

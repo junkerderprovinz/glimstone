@@ -175,6 +175,10 @@
      since a tinted one under the stone reads as a colour cast. */
   --elevation-raised: var(--light-edge), 0 0 0 1px light-dark(rgb(0 0 0 / 0.045), rgb(0 0 0 / 0.35)), 0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.4)), 0 6px 20px -8px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.7));
 
+  /* The raised step's shadow alone, for a card that holds a picture: no edge
+     and no contact ring draw a line round it. */
+  --elevation-bare: 0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.4)), 0 6px 20px -8px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.7));
+
   /* A lit control: the quiet button takes the edge and a short shadow of its
      own. */
   --elevation-control: inset 0 1px 0 0 light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.1)), 0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.3));
@@ -205,6 +209,7 @@
 :root[data-light="off"] [data-theme] {
   --light-edge: inset 0 0 0 0 transparent;
   --elevation-raised: 0 1px 2px light-dark(rgba(0, 0, 0, .06), rgba(0, 0, 0, .40)), 0 18px 40px -24px light-dark(rgba(0, 0, 0, .35), rgba(0, 0, 0, .85));
+  --elevation-bare: 0 1px 2px light-dark(rgba(0, 0, 0, .06), rgba(0, 0, 0, .40)), 0 18px 40px -24px light-dark(rgba(0, 0, 0, .35), rgba(0, 0, 0, .85));
   --elevation-control: 0 0 0 0 transparent;
   --elevation-tile: 0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25));
 }
@@ -843,6 +848,10 @@
     border-radius: var(--radius-card);
     box-shadow: var(--elevation-raised), var(--hairline);
   }
+
+  /* A card that holds an empty state's picture lies on its shadow alone, so
+     no line frames the picture. */
+  .glim-card:has(.glim-empty-art) { box-shadow: var(--elevation-bare); }
 
   /* The navigation rail ("The sidebar"): a card's shape on a stone of its own.
      It takes the light engine's edge like every surface but none of the raised
@@ -1510,6 +1519,10 @@
     /* The relay picture: one pass of its letters there and back, and how far the
        relay hops when a letter reaches it. */
     --motion-scene-dur: 9s;
+
+    /* How far a travelling parcel and the station it reaches lean off square, so
+       Firefox draws their slow slide between whole pixels. */
+    --motion-travel-tilt: 1deg;
     --motion-scene-hop: 8px;
 
     /* A fill level's slosh: one swing to each wall and back, how far the liquid
@@ -1607,6 +1620,7 @@
     --motion-row-wiggle-tilt: .16deg;
     --motion-row-wiggle-lift: 1px;
     --motion-scene-dur: 6s;
+    --motion-travel-tilt: 1deg;
     --motion-scene-hop: 21px;
     --motion-slosh-dur: 3.6s;
     --motion-slosh-tilt: 5deg;
@@ -1698,6 +1712,7 @@
     --motion-row-wiggle-tilt: 0deg;
     --motion-row-wiggle-lift: 0px;
     --motion-scene-dur: 12s;
+    --motion-travel-tilt: 0deg;
     --motion-scene-hop: 0px;
 
     /* Long rather than 0, and stopped outright after the slosh's rules. */
@@ -1791,6 +1806,7 @@
   --motion-row-wiggle-tilt: .26deg;
   --motion-row-wiggle-lift: 1.5px;
   --motion-scene-dur: 4s;
+  --motion-travel-tilt: 1deg;
   --motion-scene-hop: 32px;
   --motion-slosh-dur: 2.6s;
   --motion-slosh-tilt: 7.5deg;
@@ -2626,14 +2642,15 @@
         var(--art-idle-from),
         var(--art-idle-from);
     }
-    /* A picture in a choice tile is drawn at half size, so its accent idles
-       quicker and further to be seen at all. */
-    :root:not([data-motion='off']) .glim-choice-art .glim-art .glim-art-pop.glim-art-idle {
+    /* A picture in a choice tile or an empty state is drawn small, so its
+       accent idles quicker and further: slower, it would be hard to see, and
+       Firefox would leave its drift standing between whole pixels. */
+    :root:not([data-motion='off']) :is(.glim-choice-art, .glim-empty-art) .glim-art .glim-art-pop.glim-art-idle {
       --art-idle-round: calc(var(--motion-art-dur) * 4.5);
       --art-idle-x: 14px;
       --art-idle-y: -12px;
     }
-    :root:not([data-motion='off']) .glim-choice-art .glim-art .glim-art-pop.glim-art-idle-x {
+    :root:not([data-motion='off']) :is(.glim-choice-art, .glim-empty-art) .glim-art .glim-art-pop.glim-art-idle-x {
       --art-idle-x: 15px;
       --art-idle-y: 0px;
     }
@@ -2679,10 +2696,12 @@
       animation: glim-travel-stream calc(var(--motion-scene-dur) / 6) linear infinite;
     }
     :root:not([data-motion='off']) .glim-travel-parcel {
+      rotate: var(--motion-travel-tilt, 0deg);
       animation: glim-travel-leg var(--motion-scene-dur) linear infinite;
       animation-delay: calc(var(--motion-scene-dur) * var(--leg, 0) * .4);
     }
     :root:not([data-motion='off']) .glim-travel-station {
+      rotate: var(--motion-travel-tilt, 0deg);
       animation: glim-travel-hop var(--motion-scene-dur) linear infinite;
       animation-delay: calc(var(--motion-scene-dur) * var(--leg, 0) * .4);
     }

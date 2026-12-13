@@ -39,3 +39,12 @@ test('the higher steps build on the theme\'s raised shadow', () => {
   assert.match(value('--elevation-modal'), /var\(--elevation-raised\)$/);
   assert.equal(value('--elevation'), 'var(--elevation-raised)');
 });
+
+test('a card holding an empty picture lies on its shadow alone, without the edge, the contact ring or the hairline', () => {
+  const bare = value('--elevation-bare');
+  assert.doesNotMatch(bare, /inset|0 0 0 1px|--light-edge|--hairline/);
+  assert.match(bare, /0 6px 20px -8px/);
+  const card = css.match(/\.glim-card:has\(\.glim-empty-art\) \{([^}]*)\}/);
+  assert.ok(card, 'no rule for a card holding an empty picture');
+  assert.match(card[1]!, /box-shadow: var\(--elevation-bare\);/);
+});

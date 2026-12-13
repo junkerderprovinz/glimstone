@@ -27,6 +27,9 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **The relay card's buttons stand side by side in one row**: Setup, What the relay sees, and Check again while the check shows.
 - **The window on what the relay sees is wider and first says what the relay is**, in all 42 languages.
 - **The own route shows a relay of its own in the middle of the picture,** a small sending box in the card's hue, lit from the top left like the plates, named "Your relay" with the host it is reached at. It used to carry ParleyPort's flag with a self-hosted tag.
+- **A card that holds an empty state's picture draws no line round it.** It keeps the raised shadow and drops the light edge, the contact ring and the hairline, through the new `--elevation-bare`.
+- **The yellow parts of an empty state's picture drift quicker and further**, like those in a choice tile, so Firefox draws the drift smoothly instead of letting it stand still and hop.
+- **A travelling parcel and its station lean a degree while they move**, through the new dial `--motion-travel-tilt` (0deg at off), so Firefox no longer snaps their slide to whole pixels.
 
 ## 5.1.2 - 2026-12-11
 

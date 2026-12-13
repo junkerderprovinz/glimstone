@@ -73,7 +73,7 @@ test('a scene tilts back flat while its parts come together', () => {
 test("an empty state's glyph comes together from its depths and nothing in it pops or draws", () => {
   assert.match(rule('.glim-empty-glyph svg > :nth-child(2)').body, /--layer: 1;/);
   assert.match(rule('.glim-empty-glyph svg > :nth-child(n + 4)').body, /--layer: 3;/);
-  assert.doesNotMatch(CSS, /\.glim-empty[^{]*\.glim-art-(pop|turn|draw|burst)/);
+  assert.doesNotMatch(CSS, /\.glim-empty(?!-art)[^{]*\.glim-art-(pop|turn|draw|burst)/);
 });
 
 test('the payoff of each part comes once the picture has come together, in its turn', () => {
@@ -224,13 +224,26 @@ test('an orbiting part circles a point below it at an even speed inside the gate
   assert.doesNotMatch(CSS, /glim-art-orbit-keep/);
 });
 
-test('a picture in a choice tile idles quicker and further than one standing alone', () => {
-  const { body, at } = rule(":root:not([data-motion='off']) .glim-choice-art .glim-art .glim-art-pop.glim-art-idle");
+test('a picture in a choice tile or an empty state idles quicker and further than one standing alone', () => {
+  const { body, at } = rule(":root:not([data-motion='off']) :is(.glim-choice-art, .glim-empty-art) .glim-art .glim-art-pop.glim-art-idle");
   assert.equal(mediaAt(at), NO_PREFERENCE);
   assert.match(body, /--art-idle-round: calc\(var\(--motion-art-dur\) \* 4\.5\);/);
   assert.match(body, /--art-idle-x: 14px;/);
   assert.match(body, /--art-idle-y: -12px;/);
-  assert.match(rule(":root:not([data-motion='off']) .glim-choice-art .glim-art .glim-art-pop.glim-art-idle-x").body, /--art-idle-y: 0px;/);
+  assert.match(rule(":root:not([data-motion='off']) :is(.glim-choice-art, .glim-empty-art) .glim-art .glim-art-pop.glim-art-idle-x").body, /--art-idle-y: 0px;/);
+});
+
+test('a travelling parcel and the station it reaches lean by the travel tilt, which is square at off', () => {
+  assert.equal(dial(":root[data-motion='off']", '--motion-travel-tilt'), '0deg');
+  for (const level of [':root', ":root[data-motion='wild']", ":root[data-motion='storm']"]) {
+    assert.equal(dial(level, '--motion-travel-tilt'), '1deg', level);
+  }
+  for (const part of ['parcel', 'station']) {
+    const { body, at } = rule(`:root:not([data-motion='off']) .glim-travel-${part}`);
+    assert.equal(mediaAt(at), NO_PREFERENCE, part);
+    assert.match(body, /rotate: var\(--motion-travel-tilt, 0deg\);/, part);
+  }
+  for (const name of ['glim-travel-leg', 'glim-travel-hop']) assert.match(keyframes(name), /to\s*\{[^}]*transform: none;/, name);
 });
 
 test('a twinkling part keeps sparkling once landed, each glint of a picture on its own beat, and stands still at off', () => {
