@@ -153,6 +153,13 @@ test('the host of an address, or the address when it is none', () => {
   assert.equal(relayHost('not a url'), 'not a url');
 });
 
+test('an address typed without a scheme still gives its host', () => {
+  assert.equal(relayHost('relay.heim.lan:8443'), 'relay.heim.lan:8443');
+  assert.equal(relayHost('relay.beispiel.de:8760/connect'), 'relay.beispiel.de:8760');
+  assert.equal(relayHost('192.168.1.5:8760'), '192.168.1.5:8760');
+  assert.match(relayRouteSvg('own', en, '', undefined, 'relay.heim.lan:8443'), />relay\.heim\.lan:8443<\/text>/);
+});
+
 test('the instance route is this instance serving the relay', () => {
   assert.equal(relayFormOf({ mode: 'project', relayUrl: '', serve: false }), 'project');
   assert.equal(relayFormOf({ mode: 'own', relayUrl: 'wss://relay.example.org', serve: false }), 'own');

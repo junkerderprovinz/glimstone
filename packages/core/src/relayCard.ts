@@ -217,9 +217,12 @@ export function relayAddressField(form: RelayForm, text: RelayCardText, app: str
   return null;
 }
 
+// Without a scheme, URL would take "relay.lan:8443" for scheme and path, so
+// such an address is read as if it started with wss://.
 export function relayHost(url: string): string {
+  const typed = url.trim();
   try {
-    return new URL(url).host;
+    return new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(typed) ? typed : `wss://${typed}`).host;
   } catch {
     return url;
   }
