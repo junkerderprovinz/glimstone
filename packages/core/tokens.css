@@ -2100,6 +2100,9 @@
     from { stroke-dashoffset: 1; }
     to   { stroke-dashoffset: 0; }
   }
+  @keyframes glim-art-idle {
+    50% { translate: 0 -40%; }
+  }
   @keyframes glim-art-burst {
     from { opacity: 0; transform: none; }
     20%  { opacity: 1; }
@@ -2569,6 +2572,18 @@
         glim-art-pop var(--motion-art-dur) var(--motion-spring) backwards,
         glim-fade-in calc(var(--motion-art-dur) / 3) ease-out backwards;
       animation-delay: calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step));
+    }
+    /* An idling part keeps drifting once it has popped, a beat behind the one
+       before it, and stands still at off. */
+    :root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-idle {
+      animation:
+        glim-art-pop var(--motion-art-dur) var(--motion-spring) backwards,
+        glim-fade-in calc(var(--motion-art-dur) / 3) ease-out backwards,
+        glim-art-idle calc(var(--motion-art-dur) * 6) ease-in-out infinite;
+      animation-delay:
+        calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
+        calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
+        calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step) * 3);
     }
     .glim-art .glim-art-turn {
       animation: glim-art-turn var(--motion-art-dur) var(--motion-spring) backwards;
@@ -5038,19 +5053,17 @@
     overflow: visible;
     direction: ltr;
   }
+  /* A network's plate is lit from the top left like the house pictures: its
+     light half spans the plate and takes the plate's corners. */
   .glim-relay-area {
     rx: var(--radius-card);
-    fill: color-mix(in oklab, var(--stone-text) 5%, var(--stone-surface2));
+    fill: color-mix(in oklab, var(--stone-text) 3%, var(--stone-surface2));
+  }
+  .glim-relay-area-lit {
+    fill: color-mix(in oklab, var(--stone-text) 11%, var(--stone-surface2));
+    clip-path: inset(0 round var(--radius-card));
   }
   .glim-relay-plinth { fill: color-mix(in oklab, var(--stone-text) 12%, var(--stone-surface2)); }
-  /* ParleyPort's ground: a disc a shade off the card, with the accent's ring
-     faint around it, so the relay reads as the place the ways meet. */
-  .glim-relay-hub {
-    fill: color-mix(in oklab, var(--pic) 7%, var(--stone-surface2));
-    stroke: var(--pic);
-    stroke-opacity: 0.28;
-    stroke-width: 1.5;
-  }
   .glim-relay-caption { fill: var(--stone-text-sub); }
   .glim-relay-name {
     font-weight: 600;
@@ -5070,6 +5083,7 @@
   }
   .glim-relay-node { fill: var(--pic); }
   .glim-relay-seal { fill: var(--pic); }
+  .glim-relay-seal-shade { fill: color-mix(in oklab, var(--pic) 76%, black); }
   .glim-relay-cut-line {
     fill: none;
     stroke: var(--stone-surface);
@@ -5082,11 +5096,11 @@
     stroke: var(--pic);
     stroke-width: 1;
   }
+  /* The way is a solid lead the colour of the plinths, the dashes running on it. */
   .glim-relay-track {
     fill: none;
-    stroke: var(--pic);
-    stroke-opacity: 0.14;
-    stroke-width: 7;
+    stroke: color-mix(in oklab, var(--stone-text) 12%, var(--stone-surface2));
+    stroke-width: 8;
     stroke-linecap: round;
   }
   .glim-relay-path {
@@ -6498,6 +6512,14 @@
     width: var(--glyph-l);
     height: var(--glyph-l);
   }
+  /* A picture (.glim-empty-art) stands in the glyph's place where a page has
+     room for it, in its own colours. */
+  .glim-empty-art { display: inline-flex; }
+  .glim-empty-art > svg {
+    width: 6rem;
+    height: auto;
+    overflow: visible;
+  }
   .glim-empty-title {
     margin: 0;
     font-size: var(--text-body);
@@ -6564,7 +6586,7 @@
   .glim-choice {
     --choice-wash: 14%;
     display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr) 1.25rem;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: var(--space-7);
     width: 100%;
@@ -6585,9 +6607,10 @@
     cursor: not-allowed;
   }
   /* The glyph rests in the accent's ink on a chip with a flat ledge, as the
-     house pictures stand on their plinths. As the tile lights the chip fills
-     with the accent and the arrow at the end steps forward, so the tile under
-     the pointer is the one about to be taken. */
+     house pictures stand on their plinths, and fills with the accent as the
+     tile lights. A picture (.glim-choice-art) takes the chip's place and rises
+     a little instead, so the tile under the pointer is the one about to be
+     taken. */
   .glim-choice-glyph {
     display: grid;
     place-items: center;
@@ -6607,20 +6630,18 @@
     background-color: var(--accent);
     color: var(--accent-contrast);
   }
-  .glim-choice::after {
-    content: "";
-    width: 1.25rem;
-    height: 1.25rem;
-    background-color: var(--stone-text-muted);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h11M11 5.5 15.5 10 11 14.5'/%3E%3C/svg%3E") center / contain no-repeat;
-    transition: transform var(--motion-control-dur) var(--motion-ease), background-color var(--motion-control-dur) var(--motion-ease);
+  .glim-choice-art {
+    display: flex;
+    width: 4.5rem;
+    transition: translate var(--motion-control-dur) var(--motion-ease);
   }
-  .glim-choice:is(:hover, :focus-visible):not(:disabled)::after {
-    transform: translateX(3px);
-    background-color: var(--accent-glyph);
+  .glim-choice-art > svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
   }
-  .glim-choice:dir(rtl)::after { scale: -1 1; }
-  .glim-choice:disabled::after { opacity: 0.4; }
+  .glim-choice:is(:hover, :focus-visible):not(:disabled) .glim-choice-art { translate: 0 -2px; }
+  .glim-choice:disabled .glim-choice-art { opacity: 0.45; }
   .glim-choice:disabled .glim-choice-glyph {
     background-color: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.06));
     color: inherit;

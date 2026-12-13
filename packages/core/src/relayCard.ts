@@ -247,6 +247,7 @@ const at = (x: number, y: number, inner: string, cls?: string) => `<g transform=
 // A message with the small lock of what is sealed end to end.
 const LETTER =
   '<rect class="glim-relay-seal" x="-11" y="-8" width="22" height="16" rx="3"/>' +
+  '<path class="glim-relay-seal-shade" d="M11 -5V5A3 3 0 0 1 8 8H-8z"/>' +
   '<path class="glim-relay-cut-line" d="M-8.4 -5.2 0 1 8.4 -5.2" stroke-linejoin="round"/>' +
   '<g transform="translate(9 6)"><circle class="glim-relay-ground" r="5.4"/><rect class="glim-relay-seal" x="-2.5" y="-.8" width="5" height="4" rx="1"/><path class="glim-relay-shackle" d="M-1.6 -.8v-1.2a1.6 1.6 0 0 1 3.2 0v1.2"/></g>';
 
@@ -259,7 +260,7 @@ const parked = (x: number, y: number) => at(x, y, LETTER, "glim-relay-parked");
 const plinth = (cx: number, half: number) => `<rect class="glim-relay-plinth" x="${cx - half + 3}" y="96" width="${half * 2}" height="6" rx="3"/>`;
 
 const area = (x: number, label: string) =>
-  `<rect class="glim-relay-area" x="${x}" y="20" width="104" height="98" rx="18"/><text class="glim-relay-caption" x="${x + 52}" y="138" font-size="12" text-anchor="middle">${esc(label)}</text>`;
+  `<rect class="glim-relay-area" x="${x}" y="20" width="104" height="98" rx="18"/><polygon class="glim-relay-area-lit" points="${x},20 ${x + 104},20 ${x},118"/><text class="glim-relay-caption" x="${x + 52}" y="138" font-size="12" text-anchor="middle">${esc(label)}</text>`;
 
 // Wide enough for the label at the picture's 9.5 units, so a long translation keeps its ground.
 const pill = (x: number, y: number, label: string) => {
@@ -315,14 +316,13 @@ export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", ma
   } else {
     body =
       areas +
-      part("way", 1, way("M96 70 Q122 59 146 70 M214 70 Q238 81 264 70") + at(180, 70, '<circle class="glim-relay-ring" r="40"/>')) +
+      part("way", 1, way("M96 70 Q122 59 146 70 M214 70 Q238 81 264 70")) +
       part("here", 2, instance(32, 42, "here", mark)) +
       part("there", 2, instance(272, 42, "there", mark)) +
       part(
         "relay",
         3,
-        '<circle class="glim-relay-hub" cx="180" cy="70" r="34"/>' +
-          `<g class="glim-relay-hop" data-relay-node="relay">${PARLEYPORT}</g>` +
+        `<g class="glim-relay-hop" data-relay-node="relay">${plinth(180, 20)}${PARLEYPORT}</g>` +
           '<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">ParleyPort</text>' +
           (form === "own" ? pill(180, 155, text.selfHosted) : ""),
       ) +

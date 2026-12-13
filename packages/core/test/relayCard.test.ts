@@ -164,7 +164,7 @@ test("the picture shows the app's mark for both instances, or the accent node wi
 test('a relay route shows ParleyPort in the middle, the own route marked as self-hosted', () => {
   for (const form of ['project', 'own'] as const) {
     const svg = relayRouteSvg(form, en);
-    assert.match(svg, /<g class="glim-relay-hop" data-relay-node="relay"><svg /, form);
+    assert.match(svg, /<g class="glim-relay-hop" data-relay-node="relay"><rect class="glim-relay-plinth"[^>]*\/><svg /, form);
     assert.match(svg, />ParleyPort<\/text>/, form);
   }
   assert.match(relayRouteSvg('own', en), />Self-hosted<\/text>/);
@@ -197,12 +197,15 @@ test('the networks stand as plates without a dashed edge, each instance on an of
   assert.doesNotMatch(relay.slice(relay.indexOf('.glim-relay-area {'), relay.indexOf('}', relay.indexOf('.glim-relay-area {'))), /stroke-dasharray/);
   assert.doesNotMatch(relay, /blur\(|drop-shadow\(\S+ [1-9]/);
   for (const form of ['project', 'own', 'instance', 'off'] as const) {
-    assert.equal(relayRouteSvg(form, en).match(/class="glim-relay-plinth"/g)?.length, 2, form);
+    const stands = form === 'project' || form === 'own' ? 3 : 2;
+    assert.equal(relayRouteSvg(form, en).match(/class="glim-relay-plinth"/g)?.length, stands, form);
+    assert.equal(relayRouteSvg(form, en).match(/<polygon class="glim-relay-area-lit"/g)?.length, 2, form);
   }
+  assert.match(relay, /\.glim-relay-area-lit \{[^}]*clip-path: inset\(0 round var\(--radius-card\)\)/);
 });
 
-test('a relay sits on a hub and every way runs on a track under its dashes', () => {
-  assert.match(relayRouteSvg('project', en), /<g data-part="relay" class="glim-art-l3"><circle class="glim-relay-hub" cx="180" cy="70" r="34"\/>/);
-  assert.doesNotMatch(relayRouteSvg('instance', en), /glim-relay-hub/);
+test('ParleyPort stands on its plinth with nothing round behind it, and every way runs on a track under its dashes', () => {
+  for (const form of ['project', 'own'] as const) assert.doesNotMatch(relayRouteSvg(form, en), /glim-relay-hub|<circle class="glim-relay-ring"/, form);
+  assert.match(relayRouteSvg('project', en), /class="glim-relay-seal-shade"/);
   for (const form of ['project', 'instance'] as const) assert.match(relayRouteSvg(form, en), /<g data-part="way" class="glim-art-l1"><path class="glim-relay-track"/, form);
 });

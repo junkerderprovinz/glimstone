@@ -46,9 +46,8 @@ test("a choice tile's glyph rests in the accent's ink on a chip with a flat ledg
   assert.match(lit, /color: var\(--accent-contrast\);/);
 });
 
-test('a choice tile ends in an arrow that steps forward when the tile lights', () => {
-  const arrow = rule('.glim-choice::after');
-  assert.match(arrow, /mask: /);
-  assert.match(arrow, /transition: transform var\(--motion-control-dur\) var\(--motion-ease\)/);
-  assert.match(rule(`${LIT}::after`), /transform: translateX\(/);
+test('a choice tile has no arrow, and its picture rises a little when the tile lights', () => {
+  assert.doesNotMatch(CSS, /\.glim-choice[^{,]*::after/);
+  assert.match(rule('.glim-choice-art'), /transition: translate var\(--motion-control-dur\) var\(--motion-ease\)/);
+  assert.match(rule(`${LIT} .glim-choice-art`), /translate: 0 -2px/);
 });

@@ -186,3 +186,20 @@ test('a rim lights an edge faintly in the brightest picture colour', () => {
   assert.match(body, /stroke: var\(--art-cut\);/);
   assert.match(body, /stroke-opacity: 0\.18;/);
 });
+
+test('an idling part keeps drifting after its pop inside the gate and stands still at off', () => {
+  const { body, at } = rule(":root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-idle");
+  assert.equal(mediaAt(at), NO_PREFERENCE);
+  assert.match(body, /glim-art-pop var\(--motion-art-dur\) var\(--motion-spring\) backwards/);
+  assert.match(body, /glim-art-idle calc\(var\(--motion-art-dur\) \* 6\) ease-in-out infinite/);
+  assert.match(keyframes('glim-art-idle'), /translate: 0 -40%/);
+});
+
+test('the empty picture lets its sparks idle and the small pictures of empty cards and choice tiles stay still once landed', () => {
+  const art = (name: string) => readFileSync(new URL(`../art/${name}.svg`, import.meta.url), 'utf8');
+  assert.equal(art('empty').match(/glim-art-pop glim-art-idle/g)?.length, 3);
+  for (const name of ['empty-connections', 'empty-backups', 'empty-server', 'choice-alone', 'choice-server']) {
+    assert.match(art(name), /class="glim-art glim-art-scene"/, name);
+    assert.doesNotMatch(art(name), /glim-art-idle/, name);
+  }
+});

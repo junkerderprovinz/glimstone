@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" class="glim-art-scene">
+  <defs>
+    <clipPath id="clip-bezel"><rect x="12" y="8" width="90" height="62" rx="10" /></clipPath>
+    <clipPath id="clip-base"><rect x="34" y="78" width="46" height="10" rx="5" /></clipPath>
+    <clipPath id="clip-folder"><rect x="44" y="33" width="28" height="20" rx="3" /></clipPath>
+  </defs>
+  <g id="plinth"><rect x="30" y="88" width="70" height="8" rx="4" fill="#3A3A3A" /></g>
+  <g id="computer"><g clip-path="url(#clip-bezel)"><rect x="12" y="8" width="90" height="62" rx="10" fill="#3A3A3A" /><polygon points="12,8 102,8 34,70 12,70" fill="#4A4A4A" /></g><rect x="20" y="16" width="74" height="46" rx="5" fill="#2A2A2A" /><rect x="50" y="70" width="14" height="10" rx="0" fill="#3A3A3A" /><g clip-path="url(#clip-base)"><rect x="34" y="78" width="46" height="10" rx="5" fill="#3A3A3A" /><polygon points="34,78 80,78 69,88 34,88" fill="#4A4A4A" /></g></g>
+  <g id="folder"><rect x="44" y="30" width="12" height="6" rx="2" fill="#C99A0E" /><g clip-path="url(#clip-folder)"><rect x="44" y="33" width="28" height="20" rx="3" fill="#C99A0E" /><polygon points="44,33 72,33 50,53 44,53" fill="#FCC419" /></g></g>
+</svg>
