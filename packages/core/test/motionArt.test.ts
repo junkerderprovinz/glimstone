@@ -213,18 +213,15 @@ test('a moving part leans a degree off square so Firefox does not snap it to who
   assert.match(body, /rotate: 1deg;/);
 });
 
-test('an orbiting part circles a point below it at an even speed inside the gate while its light stays where it was', () => {
+test('an orbiting part circles a point below it at an even speed inside the gate, with no group turning inside it', () => {
   const { body, at } = rule(":root:not([data-motion='off']) .glim-art .glim-art-orbit");
   assert.equal(mediaAt(at), NO_PREFERENCE);
   assert.match(body, /--art-orbit-round: calc\(var\(--motion-art-dur\) \* \(4\.5 \+ var\(--layer, 0\) \* \.75\)\);/);
   assert.match(body, /transform-origin: 50% calc\(50% \+ var\(--art-orbit-r, 12px\) \* var\(--motion-art-idle, 0\)\);/);
   assert.match(body, /animation: glim-art-orbit var\(--art-orbit-round\) linear infinite;/);
-  const keep = rule(":root:not([data-motion='off']) .glim-art .glim-art-orbit-keep");
-  assert.equal(mediaAt(keep.at), NO_PREFERENCE);
-  assert.match(keep.body, /animation: glim-art-orbit-keep var\(--art-orbit-round\) linear infinite;/);
   assert.match(keyframes('glim-art-orbit'), /to\s*\{ transform: rotate\(360deg\); \}/);
-  assert.match(keyframes('glim-art-orbit-keep'), /from\s*\{ transform: rotate\(1deg\); \}\s*to\s*\{ transform: rotate\(-359deg\); \}/);
-  assert.match(rule('.glim-art :is(.glim-art-orbit, .glim-art-orbit-keep)').body, /transform-box: fill-box;/);
+  assert.match(rule('.glim-art .glim-art-orbit').body, /transform-box: fill-box;/);
+  assert.doesNotMatch(CSS, /glim-art-orbit-keep/);
 });
 
 test('the empty pictures and the choice pictures keep their accent drifting once landed', () => {

@@ -89,7 +89,7 @@ export function themeArt(source, { prefix, parts }) {
       // group inside it, where neither replaces the other or the part's own
       // transform attribute. A single shape keeps its motion and stays at its depth.
       if (part.motion !== "rise") {
-        if (name === "g" && part.idle === "orbit") wrapper = `<g class="glim-art-${part.motion}"><g class="glim-art-orbit"><g class="glim-art-orbit-keep">`;
+        if (name === "g" && part.idle === "orbit") wrapper = `<g class="glim-art-${part.motion}"><g class="glim-art-orbit">`;
         else if (name === "g") wrapper = `<g class="glim-art-${part.motion}${part.idle ? ` glim-art-idle${part.idle === "x" ? " glim-art-idle-x" : ""}` : ""}">`;
         else if (part.motion !== "draw" && attr(attrs, "transform") !== undefined) throw new Error(`${id} moves and has a transform, so it has to be a group`);
         else classes.unshift(`glim-art-${part.motion}`);

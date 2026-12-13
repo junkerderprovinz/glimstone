@@ -38,17 +38,17 @@
     <rect x="232" y="294" width="48" height="10" rx="5" class="glim-art-fill-detail" />
   </g>
   <g id="empty-motes">
-    <g id="empty-mote-1" data-part="mote-1" class="glim-art-l3"><g class="glim-art-pop"><g class="glim-art-orbit"><g class="glim-art-orbit-keep">
+    <g id="empty-mote-1" data-part="mote-1" class="glim-art-l3"><g class="glim-art-pop"><g class="glim-art-orbit">
       <circle cx="218" cy="168" r="6" class="glim-art-fill-accent" />
       <path d="M 222.24 163.76 A 6 6 0 0 1 213.76 172.24 Z" class="glim-art-fill-accent-shade" />
-    </g></g></g></g>
-    <g id="empty-mote-2" data-part="mote-2" class="glim-art-l4"><g class="glim-art-pop"><g class="glim-art-orbit"><g class="glim-art-orbit-keep">
+    </g></g></g>
+    <g id="empty-mote-2" data-part="mote-2" class="glim-art-l4"><g class="glim-art-pop"><g class="glim-art-orbit">
       <circle cx="264" cy="132" r="7.5" class="glim-art-fill-accent" />
       <path d="M 269.30 126.70 A 7.5 7.5 0 0 1 258.70 137.30 Z" class="glim-art-fill-accent-shade" />
-    </g></g></g></g>
-    <g id="empty-mote-3" data-part="mote-3" class="glim-art-l5"><g class="glim-art-pop"><g class="glim-art-orbit"><g class="glim-art-orbit-keep">
+    </g></g></g>
+    <g id="empty-mote-3" data-part="mote-3" class="glim-art-l5"><g class="glim-art-pop"><g class="glim-art-orbit">
       <circle cx="298" cy="160" r="5" class="glim-art-fill-accent" />
       <path d="M 301.54 156.46 A 5 5 0 0 1 294.46 163.54 Z" class="glim-art-fill-accent-shade" />
-    </g></g></g></g>
+    </g></g></g>
   </g>
 </svg>
