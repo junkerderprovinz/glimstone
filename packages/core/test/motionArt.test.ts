@@ -202,15 +202,15 @@ test('an idling part circles an ellipse from the end of its pop inside the gate,
   assert.match(rule('.glim-art-idle-x').body, /--art-idle-x: 15px;\s*--art-idle-y: 0px;/);
 });
 
-test('a moving part leans a hair off square so Firefox does not snap it to whole pixels, and rests square', () => {
+test('a moving part leans a degree off square so Firefox does not snap it to whole pixels, and rests square', () => {
   for (const name of ['glim-art-depth', 'glim-art-pop', 'glim-art-burst']) {
     const k = keyframes(name);
-    assert.match(k, /from\s*\{[^}]*rotate: \.02deg;/, name);
+    assert.match(k, /from\s*\{[^}]*rotate: 1deg;/, name);
     assert.match(k, /to\s*\{[^}]*rotate: none;/, name);
   }
   const { body, at } = rule(":root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-idle");
   assert.equal(mediaAt(at), NO_PREFERENCE);
-  assert.match(body, /rotate: \.02deg;/);
+  assert.match(body, /rotate: 1deg;/);
 });
 
 test('the empty pictures and the choice pictures keep their accent drifting once landed', () => {
