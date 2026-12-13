@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { themeArt } from '../../../scripts/art-layers.mjs';
 
 const CSS = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
@@ -86,4 +86,20 @@ test('a part that only comes together carries no motion of its own', () => {
 test('a picture keeps the kind it names on its root', () => {
   const svg = themeArt(SOURCE.replace('height="100">', 'height="100" class="glim-flow">'), { prefix: 'flow', parts: PARTS });
   assert.match(svg, /^<svg [^>]*class="glim-art glim-flow"/);
+});
+
+const ART = new URL('../art/', import.meta.url);
+const PICTURES = readdirSync(ART).filter((name) => name.endsWith('.svg')).map((name) => [name, readFileSync(new URL(name, ART), 'utf8')] as const);
+
+test('no house picture stands on a plinth or a shadow band', () => {
+  for (const [name, svg] of PICTURES) {
+    assert.doesNotMatch(svg, /data-part="(plinth|shadow|ground)"/, name);
+  }
+});
+
+test('a picture draws a stone line only as the way something travels', () => {
+  for (const [name, svg] of PICTURES) {
+    if (/data-part="parcel"/.test(svg)) continue;
+    assert.doesNotMatch(svg, /glim-art-stroke-stone(-shade)?"/, name);
+  }
 });

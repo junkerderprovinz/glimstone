@@ -181,10 +181,8 @@ test('every picture colour role can colour a gradient stop', () => {
   }
 });
 
-test('a rim lights an edge faintly in the brightest picture colour', () => {
-  const { body } = rule('.glim-art-rim');
-  assert.match(body, /stroke: var\(--art-cut\);/);
-  assert.match(body, /stroke-opacity: 0\.18;/);
+test('no picture rule strokes the outline of a part', () => {
+  assert.doesNotMatch(CSS, /\.glim-art-rim\b/);
 });
 
 test('an idling part circles an ellipse from the end of its pop inside the gate, never stopping, and stands still at off', () => {

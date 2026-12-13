@@ -10,9 +10,6 @@
       <rect x="172" y="264" width="168" height="100" rx="12" />
     </clipPath>
   </defs>
-  <g id="empty-shadow" data-part="shadow">
-    <ellipse cx="256" cy="368" rx="88" ry="10" class="glim-art-fill-stone-shade" />
-  </g>
   <g id="empty-lid" data-part="lid" transform="rotate(-11 256 226)" class="glim-art-l2">
     <g clip-path="url(#empty-clip-lid)">
       <rect x="165" y="192" width="182" height="32" rx="10" class="glim-art-fill-stone" />

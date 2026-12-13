@@ -3,9 +3,8 @@
     <clipPath id="clip-plug"><rect x="40" y="58" width="46" height="48" rx="11" /></clipPath>
     <clipPath id="clip-socket"><rect x="116" y="54" width="52" height="56" rx="12" /></clipPath>
   </defs>
-  <g id="plinth"><rect x="34" y="118" width="140" height="8" rx="4" fill="#3A3A3A" /></g>
-  <g id="plug"><path d="M8 82 H44" stroke="#3A3A3A" stroke-width="10" stroke-linecap="round" fill="none" /><g clip-path="url(#clip-plug)"><rect x="40" y="58" width="46" height="48" rx="11" fill="#3A3A3A" /><polygon points="40,58 86,58 35,106 40,106" fill="#4A4A4A" /></g><rect x="86" y="68" width="16" height="7" rx="3.5" fill="#8A8A8A" /><rect x="86" y="88" width="16" height="7" rx="3.5" fill="#8A8A8A" /></g>
-  <g id="socket"><path d="M164 82 H194" stroke="#3A3A3A" stroke-width="10" stroke-linecap="round" fill="none" /><g clip-path="url(#clip-socket)"><rect x="116" y="54" width="52" height="56" rx="12" fill="#3A3A3A" /><polygon points="116,54 168,54 111,110 116,110" fill="#4A4A4A" /></g><rect x="122" y="70" width="14" height="8" rx="4" fill="#2A2A2A" /><rect x="122" y="88" width="14" height="8" rx="4" fill="#2A2A2A" /></g>
+  <g id="plug"><g clip-path="url(#clip-plug)"><rect x="40" y="58" width="46" height="48" rx="11" fill="#3A3A3A" /><polygon points="40,58 86,58 35,106 40,106" fill="#4A4A4A" /></g><rect x="86" y="68" width="16" height="7" rx="3.5" fill="#8A8A8A" /><rect x="86" y="88" width="16" height="7" rx="3.5" fill="#8A8A8A" /></g>
+  <g id="socket"><g clip-path="url(#clip-socket)"><rect x="116" y="54" width="52" height="56" rx="12" fill="#3A3A3A" /><polygon points="116,54 168,54 111,110 116,110" fill="#4A4A4A" /></g><rect x="122" y="70" width="14" height="8" rx="4" fill="#2A2A2A" /><rect x="122" y="88" width="14" height="8" rx="4" fill="#2A2A2A" /></g>
   <g id="mote-1"><circle cx="108" cy="40" r="6" fill="#FCC419" /><path d="M 112.24 35.76 A 6 6 0 0 1 103.76 44.24 Z" fill="#C99A0E" /></g>
   <g id="mote-2"><circle cx="94" cy="24" r="4" fill="#FCC419" /><path d="M 96.83 21.17 A 4 4 0 0 1 91.17 26.83 Z" fill="#C99A0E" /></g>
 </svg>

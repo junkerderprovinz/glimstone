@@ -2425,13 +2425,6 @@
   .glim-art-stop-cut { stop-color: var(--art-cut); }
   .glim-art-stop-ok { stop-color: var(--art-ok); }
   .glim-art-stop-ok-shade { stop-color: var(--art-ok-shade); }
-  /* An edge caught by light from the top left. It sits on a part beside its
-     fill class, so it strokes the outline and leaves the fill alone. */
-  .glim-art-rim {
-    stroke: var(--art-cut);
-    stroke-opacity: 0.18;
-    stroke-width: 0.6;
-  }
   .glim-travel-parcel { opacity: 0; }
   .glim-travel-ring {
     opacity: 0;
@@ -5235,7 +5228,7 @@
     stroke: var(--pic);
     stroke-width: 1;
   }
-  /* The way is a solid lead the colour of the plinths, the dashes running on it. */
+  /* The way is a solid lead, the dashes running on it. */
   .glim-relay-track {
     fill: none;
     stroke: color-mix(in oklab, var(--stone-text) 12%, var(--stone-surface2));
@@ -6713,8 +6706,7 @@
     color: color-mix(in oklab, var(--stone-text) 38%, transparent);
     cursor: not-allowed;
   }
-  /* The glyph rests in the accent's ink on a chip with a flat ledge, as the
-     house pictures stand on their plinths, and fills with the accent as the
+  /* The glyph rests in the accent's ink on a chip and fills with the accent as the
      tile lights. A picture (.glim-choice-art) takes the chip's place and rises
      a little instead, so the tile under the pointer is the one about to be
      taken. */
