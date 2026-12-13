@@ -2101,7 +2101,7 @@
     to   { stroke-dashoffset: 0; }
   }
   @keyframes glim-art-idle {
-    50% { translate: 0 -40%; }
+    50% { translate: var(--art-idle-x, 0px) var(--art-idle-y, -8px); }
   }
   @keyframes glim-art-burst {
     from { opacity: 0; transform: none; }
@@ -2403,6 +2403,10 @@
   }
   .glim-travel-leg1 { --leg: 1; }
   .glim-travel-leg2 { --leg: 2; }
+  .glim-art-idle-x {
+    --art-idle-x: 10px;
+    --art-idle-y: 0px;
+  }
   .glim-art-l1 { --layer: 1; }
   .glim-art-l2 { --layer: 2; }
   .glim-art-l3 { --layer: 3; }
@@ -2573,17 +2577,18 @@
         glim-fade-in calc(var(--motion-art-dur) / 3) ease-out backwards;
       animation-delay: calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step));
     }
-    /* An idling part keeps drifting once it has popped, a beat behind the one
-       before it, and stands still at off. */
+    /* An idling part drifts on from the moment its pop ends, a beat behind
+       the one before it, and stands still at off. The reach is in the
+       picture's own units, so a small part travels as far as a large one. */
     :root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-idle {
       animation:
         glim-art-pop var(--motion-art-dur) var(--motion-spring) backwards,
         glim-fade-in calc(var(--motion-art-dur) / 3) ease-out backwards,
-        glim-art-idle calc(var(--motion-art-dur) * 6) ease-in-out infinite;
+        glim-art-idle calc(var(--motion-art-dur) * 7) ease-in-out infinite;
       animation-delay:
         calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
         calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
-        calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step) * 3);
+        calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step));
     }
     .glim-art .glim-art-turn {
       animation: glim-art-turn var(--motion-art-dur) var(--motion-spring) backwards;
@@ -5063,7 +5068,6 @@
     fill: color-mix(in oklab, var(--stone-text) 11%, var(--stone-surface2));
     clip-path: inset(0 round var(--radius-card));
   }
-  .glim-relay-plinth { fill: color-mix(in oklab, var(--stone-text) 12%, var(--stone-surface2)); }
   .glim-relay-caption { fill: var(--stone-text-sub); }
   .glim-relay-name {
     font-weight: 600;

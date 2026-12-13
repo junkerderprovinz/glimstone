@@ -6,7 +6,7 @@
 //
 // node scripts/art-layers.mjs <in.svg> <out.svg> <prefix> <parts.json>
 // parts.json maps a group's id to { "motion": "rise" | "pop" | "turn" | "draw" | "burst", "layer": n },
-// and "idle": true keeps a popped part drifting once it has landed.
+// and "idle": true keeps a popped part drifting up and down once it has landed, "idle": "x" to and fro.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -88,7 +88,7 @@ export function themeArt(source, { prefix, parts }) {
       // group inside it, where neither replaces the other or the part's own
       // transform attribute. A single shape keeps its motion and stays at its depth.
       if (part.motion !== "rise") {
-        if (name === "g") wrapper = `<g class="glim-art-${part.motion}${part.idle ? " glim-art-idle" : ""}">`;
+        if (name === "g") wrapper = `<g class="glim-art-${part.motion}${part.idle ? ` glim-art-idle${part.idle === "x" ? " glim-art-idle-x" : ""}` : ""}">`;
         else if (part.motion !== "draw" && attr(attrs, "transform") !== undefined) throw new Error(`${id} moves and has a transform, so it has to be a group`);
         else classes.unshift(`glim-art-${part.motion}`);
       }

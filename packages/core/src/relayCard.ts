@@ -256,9 +256,6 @@ const travel = (path: string, leg: "arc" | "in" | "out", back = false) =>
 
 const parked = (x: number, y: number) => at(x, y, LETTER, "glim-relay-parked");
 
-// An instance stands on a flat plinth set a little to the right, as the house pictures do.
-const plinth = (cx: number, half: number) => `<rect class="glim-relay-plinth" x="${cx - half + 3}" y="96" width="${half * 2}" height="6" rx="3"/>`;
-
 const area = (x: number, label: string) =>
   `<rect class="glim-relay-area" x="${x}" y="20" width="104" height="98" rx="18"/><polygon class="glim-relay-area-lit" points="${x},20 ${x + 104},20 ${x},118"/><text class="glim-relay-caption" x="${x + 52}" y="138" font-size="12" text-anchor="middle">${esc(label)}</text>`;
 
@@ -271,7 +268,7 @@ const pill = (x: number, y: number, label: string) => {
 // An instance by its top left corner: the app's mark where it hands one in, the accent node where not.
 const instance = (x: number, y: number, side: "here" | "there", mark?: string, faded = false) => {
   const drawn = mark ? `<image href="${esc(mark)}" x="${x - 4}" y="${y - 6}" width="64" height="64"/>` : `<circle class="glim-relay-node" cx="${x + 28}" cy="${y + 26}" r="22"/>`;
-  return `<g data-relay-node="${side}"${faded ? ' opacity="0.45"' : ""}>${plinth(x + 28, 22)}${drawn}</g>`;
+  return `<g data-relay-node="${side}"${faded ? ' opacity="0.45"' : ""}>${drawn}</g>`;
 };
 
 const PARLEYPORT = PARLEYPORT_SVG.replace(/^<svg xmlns="[^"]*"/, '<svg x="150" y="40" width="60" height="58"');
@@ -322,7 +319,7 @@ export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", ma
       part(
         "relay",
         3,
-        `<g class="glim-relay-hop" data-relay-node="relay">${plinth(180, 20)}${PARLEYPORT}</g>` +
+        `<g class="glim-relay-hop" data-relay-node="relay">${PARLEYPORT}</g>` +
           '<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">ParleyPort</text>' +
           (form === "own" ? pill(180, 155, text.selfHosted) : ""),
       ) +

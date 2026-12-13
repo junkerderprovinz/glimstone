@@ -191,15 +191,18 @@ test('an idling part keeps drifting after its pop inside the gate and stands sti
   const { body, at } = rule(":root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-idle");
   assert.equal(mediaAt(at), NO_PREFERENCE);
   assert.match(body, /glim-art-pop var\(--motion-art-dur\) var\(--motion-spring\) backwards/);
-  assert.match(body, /glim-art-idle calc\(var\(--motion-art-dur\) \* 6\) ease-in-out infinite/);
-  assert.match(keyframes('glim-art-idle'), /translate: 0 -40%/);
+  assert.match(body, /glim-art-idle calc\(var\(--motion-art-dur\) \* 7\) ease-in-out infinite/);
+  assert.match(body, /calc\(var\(--motion-art-dur\) \* 1\.6 \+ var\(--layer, 0\) \* var\(--motion-art-step\)\);/);
+  assert.match(keyframes('glim-art-idle'), /translate: var\(--art-idle-x, 0px\) var\(--art-idle-y, -8px\)/);
+  assert.match(rule('.glim-art-idle-x').body, /--art-idle-x: 10px;\s*--art-idle-y: 0px;/);
 });
 
-test('the empty picture lets its sparks idle and the small pictures of empty cards and choice tiles stay still once landed', () => {
+test('the empty pictures and the choice pictures keep their accent drifting once landed', () => {
   const art = (name: string) => readFileSync(new URL(`../art/${name}.svg`, import.meta.url), 'utf8');
   assert.equal(art('empty').match(/glim-art-pop glim-art-idle/g)?.length, 3);
   for (const name of ['empty-connections', 'empty-backups', 'empty-server', 'choice-alone', 'choice-server']) {
     assert.match(art(name), /class="glim-art glim-art-scene"/, name);
-    assert.doesNotMatch(art(name), /glim-art-idle/, name);
+    assert.match(art(name), /class="glim-art-pop glim-art-idle/, name);
   }
+  assert.match(art('choice-server'), /glim-art-idle glim-art-idle-x/);
 });
