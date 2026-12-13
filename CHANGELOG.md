@@ -32,6 +32,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **A travelling parcel and its station lean a degree while they move**, through the new dial `--motion-travel-tilt` (0deg at off), so Firefox no longer snaps their slide to whole pixels.
 - **The house pictures stand on nothing.** The plinths under the empty and choice pictures, the shadow under the empty box and the cables beside the plug and socket are gone, and so is `.glim-art-rim`. A line in a picture is only the way something travels.
 - **No card, panel or tile draws a line round itself.** `--elevation-raised` and `--elevation-tile` lose their 1px contact ring in every light mode, so a surface stands on its fill and its shadow. The contrast step still rings it in the border colour.
+- **A choice tile's glyph chip lies flat,** without the hard ledge under it.
 
 ## 5.1.2 - 2026-12-11
 

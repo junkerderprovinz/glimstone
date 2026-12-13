@@ -35,11 +35,10 @@ test('a disabled choice tile does not light', () => {
   assert.match(off, /cursor: not-allowed;/);
 });
 
-test("a choice tile's glyph rests in the accent's ink on a chip with a flat ledge and fills with the accent when the tile lights", () => {
+test("a choice tile's glyph rests in the accent's ink on a flat chip and fills with the accent when the tile lights", () => {
   const rest = rule('.glim-choice-glyph');
   assert.match(rest, /background-color: var\(--stone-surface\);/);
-  assert.match(rest, /box-shadow: 0 2px 0 /);
-  assert.doesNotMatch(rest, /var\(--elevation/);
+  assert.doesNotMatch(rest, /box-shadow/);
   assert.match(rest, /color: var\(--accent-glyph\);/);
   const lit = rule(`${LIT} .glim-choice-glyph`);
   assert.match(lit, /background-color: var\(--accent\);/);
