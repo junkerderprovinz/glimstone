@@ -48,3 +48,11 @@ test('a card holding an empty picture lies on its shadow alone, without the edge
   assert.ok(card, 'no rule for a card holding an empty picture');
   assert.match(card[1]!, /box-shadow: var\(--elevation-bare\);/);
 });
+
+test('no raised surface or resting tile draws a ring round itself, in any light mode', () => {
+  for (const name of ['--elevation-raised', '--elevation-tile']) {
+    const values = [...css.matchAll(new RegExp(`${name}:\\s*([^;]+);`, 'g'))].map((m) => m[1]!);
+    assert.ok(values.length >= 2, name);
+    for (const v of values) assert.doesNotMatch(v, /(^|,)\s*0 0 0 1px/, name);
+  }
+});

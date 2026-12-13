@@ -31,8 +31,8 @@
       }
     },
     "elevation-raised": {
-      "$value": "{light.light-edge}, 0 0 0 1px light-dark(rgb(0 0 0 / 0.045), rgb(0 0 0 / 0.35)), 0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.4)), 0 6px 20px -8px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.7))",
-      "$description": "The raised step: the edge, a faint contact line that keeps a white card off a white page, and a short shadow under it. The shadow is neutral black, since a tinted one under the stone reads as a colour cast.",
+      "$value": "{light.light-edge}, 0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.4)), 0 6px 20px -8px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.7))",
+      "$description": "The raised step: the edge and a short shadow under it, with no line round the surface. The shadow is neutral black, since a tinted one under the stone reads as a colour cast.",
       "$extensions": {
         "org.glimstone": {
           "modes": {
@@ -43,7 +43,7 @@
     },
     "elevation-bare": {
       "$value": "0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.4)), 0 6px 20px -8px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.7))",
-      "$description": "The raised step's shadow alone, for a card that holds a picture: no edge and no contact ring draw a line round it.",
+      "$description": "The raised step's shadow alone, for a card that holds a picture: no light edge draws over it.",
       "$extensions": {
         "org.glimstone": {
           "modes": {
@@ -65,12 +65,12 @@
       }
     },
     "elevation-tile": {
-      "$value": "inset 0 1px 0 0 light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.06)), 0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25))",
-      "$description": "A tile at rest: the edge and a faint contact line round its wash.",
+      "$value": "inset 0 1px 0 0 light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.06))",
+      "$description": "A tile at rest: the edge over its wash, with no line round it.",
       "$extensions": {
         "org.glimstone": {
           "modes": {
-            "off": "0 0 0 1px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25))"
+            "off": "0 0 0 0 transparent"
           }
         }
       }
