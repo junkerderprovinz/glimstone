@@ -2100,8 +2100,14 @@
     from { stroke-dashoffset: 1; }
     to   { stroke-dashoffset: 0; }
   }
-  @keyframes glim-art-idle {
-    50% { translate: var(--art-idle-x, 0px) var(--art-idle-y, -8px); }
+  @keyframes glim-art-idle-y {
+    50% { translate: 0 var(--art-idle-y, -6px); }
+  }
+  @keyframes glim-art-idle-x {
+    from { transform: translateX(0); animation-timing-function: cubic-bezier(.33, 1, .68, 1); }
+    25%  { transform: translateX(var(--art-idle-x, 5px)); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+    75%  { transform: translateX(calc(var(--art-idle-x, 5px) * -1)); animation-timing-function: cubic-bezier(.32, 0, .67, 0); }
+    to   { transform: translateX(0); }
   }
   @keyframes glim-art-burst {
     from { opacity: 0; transform: none; }
@@ -2404,7 +2410,7 @@
   .glim-travel-leg1 { --leg: 1; }
   .glim-travel-leg2 { --leg: 2; }
   .glim-art-idle-x {
-    --art-idle-x: 10px;
+    --art-idle-x: 9px;
     --art-idle-y: 0px;
   }
   .glim-art-l1 { --layer: 1; }
@@ -2577,18 +2583,23 @@
         glim-fade-in calc(var(--motion-art-dur) / 3) ease-out backwards;
       animation-delay: calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step));
     }
-    /* An idling part drifts on from the moment its pop ends, a beat behind
-       the one before it, and stands still at off. The reach is in the
-       picture's own units, so a small part travels as far as a large one. */
+    /* An idling part drifts on from the moment its pop ends and circles a
+       small ellipse, its sideways swing a quarter turn ahead of its rise, so
+       it never comes to a stop. Each layer takes its own round, so parts never
+       bob in step. The reach is in the picture's own units. */
     :root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-idle {
+      --art-idle-round: calc(var(--motion-art-dur) * (8 + var(--layer, 0) * 1.5));
+      --art-idle-from: calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step));
       animation:
         glim-art-pop var(--motion-art-dur) var(--motion-spring) backwards,
         glim-fade-in calc(var(--motion-art-dur) / 3) ease-out backwards,
-        glim-art-idle calc(var(--motion-art-dur) * 7) ease-in-out infinite;
+        glim-art-idle-y var(--art-idle-round) cubic-bezier(.37, 0, .63, 1) infinite,
+        glim-art-idle-x var(--art-idle-round) linear infinite;
       animation-delay:
         calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
         calc(var(--motion-art-dur) * .6 + var(--layer, 0) * var(--motion-art-step)),
-        calc(var(--motion-art-dur) * 1.6 + var(--layer, 0) * var(--motion-art-step));
+        var(--art-idle-from),
+        var(--art-idle-from);
     }
     .glim-art .glim-art-turn {
       animation: glim-art-turn var(--motion-art-dur) var(--motion-spring) backwards;

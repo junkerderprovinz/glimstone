@@ -187,14 +187,19 @@ test('a rim lights an edge faintly in the brightest picture colour', () => {
   assert.match(body, /stroke-opacity: 0\.18;/);
 });
 
-test('an idling part keeps drifting after its pop inside the gate and stands still at off', () => {
+test('an idling part circles an ellipse from the end of its pop inside the gate, never stopping, and stands still at off', () => {
   const { body, at } = rule(":root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-idle");
   assert.equal(mediaAt(at), NO_PREFERENCE);
   assert.match(body, /glim-art-pop var\(--motion-art-dur\) var\(--motion-spring\) backwards/);
-  assert.match(body, /glim-art-idle calc\(var\(--motion-art-dur\) \* 7\) ease-in-out infinite/);
-  assert.match(body, /calc\(var\(--motion-art-dur\) \* 1\.6 \+ var\(--layer, 0\) \* var\(--motion-art-step\)\);/);
-  assert.match(keyframes('glim-art-idle'), /translate: var\(--art-idle-x, 0px\) var\(--art-idle-y, -8px\)/);
-  assert.match(rule('.glim-art-idle-x').body, /--art-idle-x: 10px;\s*--art-idle-y: 0px;/);
+  assert.match(body, /glim-art-idle-y var\(--art-idle-round\) cubic-bezier\(\.37, 0, \.63, 1\) infinite/);
+  assert.match(body, /glim-art-idle-x var\(--art-idle-round\) linear infinite/);
+  assert.match(body, /--art-idle-round: calc\(var\(--motion-art-dur\) \* \(8 \+ var\(--layer, 0\) \* 1\.5\)\);/);
+  assert.match(body, /--art-idle-from: calc\(var\(--motion-art-dur\) \* 1\.6 \+ var\(--layer, 0\) \* var\(--motion-art-step\)\);/);
+  assert.match(keyframes('glim-art-idle-y'), /50% \{ translate: 0 var\(--art-idle-y, -6px\); \}/);
+  const x = keyframes('glim-art-idle-x');
+  assert.match(x, /25%\s+\{ transform: translateX\(var\(--art-idle-x, 5px\)\)/);
+  assert.match(x, /75%\s+\{ transform: translateX\(calc\(var\(--art-idle-x, 5px\) \* -1\)\)/);
+  assert.match(rule('.glim-art-idle-x').body, /--art-idle-x: 9px;\s*--art-idle-y: 0px;/);
 });
 
 test('the empty pictures and the choice pictures keep their accent drifting once landed', () => {
