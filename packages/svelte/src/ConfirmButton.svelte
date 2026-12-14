@@ -73,14 +73,14 @@
     label={armed ? asked : label}
     {labelKey}
     {glyph}
-    tone="danger"
+    tone="accent"
     {variant}
     {size}
     {disabled}
     {busy}
     compact={compact && !armed}
     keepLabel={armed}
-    stage={groupStage([label, asked])}
+    stage={compact ? undefined : groupStage([label, asked])}
     onClick={press}
     class={["glim-confirm-button", armed && "glim-confirm-button--armed", className].filter(Boolean).join(" ")}
   />

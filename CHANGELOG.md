@@ -18,7 +18,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## ✨ Added
 
-- **`ConfirmButton`** in React, Vue, Solid and Svelte, in all 42 languages. The first press turns its words into the question, such as "Really delete?", in the solid danger hue, and the second press does it. It falls back after four seconds, on Escape and when focus or a press goes elsewhere. `delete`, `remove`, `overwrite` and `wipe` bring their questions, and `question` takes an app's own. It replaces every confirmation by a typed name (rule 58).
+- **`ConfirmButton`** in React, Vue, Solid and Svelte, in all 42 languages. It rests in the accent like every button. The first press turns its words into the question, such as "Really delete?", in the solid danger hue, and the second press does it. A glyph-only button grows to ask. It falls back after four seconds, on Escape and when focus or a press goes elsewhere. `delete`, `remove`, `overwrite` and `wipe` bring their questions, and `question` takes an app's own. It replaces every confirmation by a typed name (rule 58).
 
 ## 🎨 Design
 

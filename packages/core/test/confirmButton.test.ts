@@ -138,3 +138,13 @@ test('the draining fill of an armed button moves away from its words in either l
   assert.match(drain[1], /^light-dark\(color-mix\(in oklab, var\(--status-fail-solid\), black \d+%\), color-mix\(in oklab, var\(--status-fail-solid\), white \d+%\)\)$/);
   assert.match(css, /linear-gradient\(var\(--confirm-button-drain\), var\(--confirm-button-drain\)\)/);
 });
+
+test('a confirm button rests in the accent like every button and turns red only when it asks', () => {
+  for (const file of ['react/src/ConfirmButton.tsx', 'solid/src/ConfirmButton.tsx', 'vue/src/ConfirmButton.vue', 'svelte/src/ConfirmButton.svelte']) {
+    const source = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+    assert.match(source, /tone="accent"/, file);
+    assert.doesNotMatch(source, /tone="danger"/, file);
+  }
+  const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
+  assert.match(css, /\.glim-confirm-button--armed,\s*\.glim-confirm-button--armed:not\(:disabled\):hover\s*\{\s*background-color: var\(--status-fail-solid\);/);
+});

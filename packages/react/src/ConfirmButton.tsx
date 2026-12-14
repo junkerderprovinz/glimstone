@@ -2,10 +2,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, groupStage, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
-// A button for an action that cannot be undone. The first press arms it and
-// its words turn into the question, the second press does it. It falls back
-// by itself after a few seconds, on Escape, and when focus or a press goes
-// elsewhere, so a stray click never deletes anything.
+// A button for an action that cannot be undone. It rests in the accent like
+// every button, and the first press turns its words into the question in the
+// danger hue, the second press does it. It falls back by itself after a few
+// seconds, on Escape, and when focus or a press goes elsewhere, so a stray
+// click never deletes anything. With words it keeps one width for both; shown
+// as its glyph alone it grows to ask.
 
 export interface ConfirmButtonProps {
   /** The verb at rest, such as "Delete". */
@@ -54,14 +56,14 @@ export function ConfirmButton({ label, labelKey, verb = "delete", question, text
         label={armed ? asked : label}
         labelKey={labelKey}
         glyph={glyph}
-        tone="danger"
+        tone="accent"
         variant={variant}
         size={size}
         disabled={disabled}
         busy={busy}
         compact={compact && !armed}
         keepLabel={armed}
-        stage={groupStage([label, asked])}
+        stage={compact ? undefined : groupStage([label, asked])}
         onClick={press}
         className={["glim-confirm-button", armed && "glim-confirm-button--armed", className].filter(Boolean).join(" ")}
       />

@@ -5572,9 +5572,20 @@ test.describe("ConfirmButton", () => {
     expect((await nth(page, 2).boundingBox())!.width).toBe(before);
   });
 
-  test("[confirm-glyph] a glyph-only button asks in words", async ({ page }) => {
-    await arm(page, 1);
+  test("[confirm-rest] at rest it wears the accent like every other button", async ({ page }) => {
+    await open(page, "/components/confirm-button");
+    for (const i of [0, 1, 2]) {
+      await expect(nth(page, i)).toHaveClass(/glim-btn--accent/);
+      await expect(nth(page, i)).not.toHaveClass(/glim-btn--danger/);
+    }
+  });
+
+  test("[confirm-glyph] a glyph-only button rests narrow and grows to ask in words", async ({ page }) => {
+    await open(page, "/components/confirm-button");
+    const rest = (await nth(page, 1).boundingBox())!.width;
+    await nth(page, 1).click();
     await expect(nth(page, 1).getByText("Really delete?")).toBeVisible();
+    expect((await nth(page, 1).boundingBox())!.width).toBeGreaterThan(rest + 40);
   });
 
   test("[confirm-back] it rests again after four seconds", async ({ page }) => {

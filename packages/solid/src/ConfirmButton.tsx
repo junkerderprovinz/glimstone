@@ -55,14 +55,14 @@ export function ConfirmButton(props: ConfirmButtonProps) {
         label={armed() ? asked() : merged.label}
         labelKey={merged.labelKey}
         glyph={merged.glyph}
-        tone="danger"
+        tone="accent"
         variant={merged.variant}
         size={merged.size}
         disabled={merged.disabled}
         busy={merged.busy}
         compact={merged.compact && !armed()}
         keepLabel={armed()}
-        stage={groupStage([merged.label, asked()])}
+        stage={merged.compact ? undefined : groupStage([merged.label, asked()])}
         onClick={press}
         class={["glim-confirm-button", armed() && "glim-confirm-button--armed", merged.class].filter(Boolean).join(" ")}
       />

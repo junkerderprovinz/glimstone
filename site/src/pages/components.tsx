@@ -2767,8 +2767,8 @@ import { ConfirmButton } from "@glimstone/react";
       <H2>Rules</H2>
       <ul>
         <li>
-          Nobody types a name to confirm. The first press turns the words into the question, &quot;Really delete?&quot;, and
-          the second press does it.
+          Nobody types a name to confirm. At rest the button wears the accent like any other. The first press turns the words
+          into the question, &quot;Really delete?&quot;, in the danger hue, and the second press does it.
         </li>
         <li>
           Only an action that cannot be undone asks: deleting, removing what holds data, overwriting, wiping a disk. What
