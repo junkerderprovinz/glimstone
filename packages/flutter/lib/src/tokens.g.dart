@@ -29,6 +29,7 @@ class GlimTheme extends ThemeExtension<GlimTheme> {
     required this.brandUnraidTo,
     required this.brandMos,
     required this.brandUmbrel,
+    required this.brandTruenas,
     required this.brandWindows,
     required this.brandFlatpak,
     required this.brandGithub,
@@ -108,6 +109,7 @@ class GlimTheme extends ThemeExtension<GlimTheme> {
   final Color brandUnraidTo;
   final Color brandMos;
   final Color brandUmbrel;
+  final Color brandTruenas;
   final Color brandWindows;
   final Color brandFlatpak;
   final Color brandGithub;
@@ -192,6 +194,7 @@ class GlimTheme extends ThemeExtension<GlimTheme> {
     brandUnraidTo: Color(0xFFFF8D30),
     brandMos: Color(0xFF26A269),
     brandUmbrel: Color(0xFF7D7BF6),
+    brandTruenas: Color(0xFF0095D5),
     brandWindows: Color(0xFF2B88D8),
     brandFlatpak: Color(0xFF4A90D9),
     brandGithub: Color(0xFFFFFFFF),
@@ -272,6 +275,7 @@ class GlimTheme extends ThemeExtension<GlimTheme> {
     brandUnraidTo: Color(0xFFFF8D30),
     brandMos: Color(0xFF26A269),
     brandUmbrel: Color(0xFF7D7BF6),
+    brandTruenas: Color(0xFF0095D5),
     brandWindows: Color(0xFF2B88D8),
     brandFlatpak: Color(0xFF4A90D9),
     brandGithub: Color(0xFFFFFFFF),
@@ -351,6 +355,7 @@ class GlimTheme extends ThemeExtension<GlimTheme> {
     brandUnraidTo: Color(0xFFFF8D30),
     brandMos: Color(0xFF26A269),
     brandUmbrel: Color(0xFF5351F3),
+    brandTruenas: Color(0xFF0095D5),
     brandWindows: Color(0xFF0078D4),
     brandFlatpak: Color(0xFF4A90D9),
     brandGithub: Color(0xFF181717),
@@ -431,6 +436,7 @@ class GlimTheme extends ThemeExtension<GlimTheme> {
     Color? brandUnraidTo,
     Color? brandMos,
     Color? brandUmbrel,
+    Color? brandTruenas,
     Color? brandWindows,
     Color? brandFlatpak,
     Color? brandGithub,
@@ -510,6 +516,7 @@ class GlimTheme extends ThemeExtension<GlimTheme> {
         brandUnraidTo: brandUnraidTo ?? this.brandUnraidTo,
         brandMos: brandMos ?? this.brandMos,
         brandUmbrel: brandUmbrel ?? this.brandUmbrel,
+        brandTruenas: brandTruenas ?? this.brandTruenas,
         brandWindows: brandWindows ?? this.brandWindows,
         brandFlatpak: brandFlatpak ?? this.brandFlatpak,
         brandGithub: brandGithub ?? this.brandGithub,
@@ -593,6 +600,7 @@ class GlimTheme extends ThemeExtension<GlimTheme> {
       brandUnraidTo: Color.lerp(brandUnraidTo, other.brandUnraidTo, t)!,
       brandMos: Color.lerp(brandMos, other.brandMos, t)!,
       brandUmbrel: Color.lerp(brandUmbrel, other.brandUmbrel, t)!,
+      brandTruenas: Color.lerp(brandTruenas, other.brandTruenas, t)!,
       brandWindows: Color.lerp(brandWindows, other.brandWindows, t)!,
       brandFlatpak: Color.lerp(brandFlatpak, other.brandFlatpak, t)!,
       brandGithub: Color.lerp(brandGithub, other.brandGithub, t)!,

@@ -18,10 +18,13 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **Some `RelayCardText` keys keep their name and change their words.** `project` reads ParleyPort, `own` Self-hosted, `instance` This instance without `{app}`, `address` Address of your ParleyPort, `notConnected` No connection, `usedToday` "Transferred today: {used} of {daily}", `checkTitle` What you can check, and `selfHosted` is the lower-case tag under ParleyPort in the picture.
 - **An app with its own copy of `tokens.css` takes it again** for the relay card's layout, its picture panel and its window.
 - **An app with its own copy of `tokens.css` takes it again** for the crypto window's chosen network, which wears its coin's colour through the new `.glim-give-network--own`.
+- **TrueNAS:** give the button `brand="truenas"`, `mark={<BrandMark svg={TRUENAS_SVG} />}` and `markClass="glim-truenas-mark"`. An app that keeps its own copy of the tokens takes `--brand-truenas`, its line in the lit tile's block, `.glim-truenas-mark` and `.glim-tile-truenas` from `tokens.css`, and can drop a tile of its own for TrueNAS.
+- **Flutter:** `GlimTheme` gains `brandTruenas`. A `GlimTheme` you build with its constructor passes it as well.
 
 ## ✨ Added
 
 - **`ConfirmButton`** in React, Vue, Solid and Svelte, in all 42 languages. It rests in the accent like every button. The first press turns its words into the question, such as "Really delete?", in the solid danger hue, and the second press does it. A glyph-only button grows to ask. It falls back after four seconds, on Escape and when focus or a press goes elsewhere. `delete`, `remove`, `overwrite` and `wipe` bring their questions, and `question` takes an app's own. It replaces every confirmation by a typed name (rule 58).
+- **`TRUENAS_SVG`** in `appMarks.ts`, Simple Icons' path of the TrueNAS mark (CC0), with `--brand-truenas`, `.glim-truenas-mark`, `.glim-tile-truenas` and `"truenas"` among the `ReadmeBrand`s.
 
 ## 🎨 Design
 
@@ -40,6 +43,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **No card, panel or tile draws a line round itself.** `--elevation-raised` and `--elevation-tile` lose their 1px contact ring in every light mode, so a surface stands on its fill and its shadow. The contrast step still rings it in the border colour.
 - **A choice tile's glyph chip lies flat,** without the hard ledge under it.
 - **The chosen network in the crypto window wears its coin's colour,** with the same fill, ink and sheen as the chosen coin tile above it, in every colour mode. A coin without a colour of its own lends its network the accent or its rainbow hue, and in a contrast theme both take the system's selection colours.
+- **TrueNAS's tile** is the blue of its mark, `#0095d5`, with white ink at 3.3:1. At rest its mark keeps that blue on both themes: it reads 3.2:1 on the dark theme's lightest README tile, so unlike Umbrel's violet it needs no lift.
 
 ## 5.1.2 - 2026-12-11
 

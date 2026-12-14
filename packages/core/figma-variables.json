@@ -621,6 +621,13 @@
   },
   {
    "action": "CREATE",
+   "id": "variable:colour.brand-truenas",
+   "name": "colour/brand-truenas",
+   "variableCollectionId": "collection:Colour",
+   "resolvedType": "COLOR"
+  },
+  {
+   "action": "CREATE",
    "id": "variable:colour.brand-windows",
    "name": "colour/brand-windows",
    "variableCollectionId": "collection:Colour",
@@ -2020,6 +2027,36 @@
     "r": 0.49019607843137253,
     "g": 0.4823529411764706,
     "b": 0.9647058823529412,
+    "a": 1
+   }
+  },
+  {
+   "variableId": "variable:colour.brand-truenas",
+   "modeId": "mode:Colour:Light",
+   "value": {
+    "r": 0,
+    "g": 0.5843137254901961,
+    "b": 0.8352941176470589,
+    "a": 1
+   }
+  },
+  {
+   "variableId": "variable:colour.brand-truenas",
+   "modeId": "mode:Colour:Dark",
+   "value": {
+    "r": 0,
+    "g": 0.5843137254901961,
+    "b": 0.8352941176470589,
+    "a": 1
+   }
+  },
+  {
+   "variableId": "variable:colour.brand-truenas",
+   "modeId": "mode:Colour:OLED",
+   "value": {
+    "r": 0,
+    "g": 0.5843137254901961,
+    "b": 0.8352941176470589,
     "a": 1
    }
   },

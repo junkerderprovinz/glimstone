@@ -24,6 +24,10 @@ test('MOS, ZimaOS and Umbrel units light up in their own tiles', () => {
   assert.match(readmeUnitClass('umbrel', 1, false, false), /\bglim-tile-umbrel\b/);
 });
 
+test('a TrueNAS unit lights up in the TrueNAS tile', () => {
+  assert.match(readmeUnitClass('truenas', 1, false, false), /\bglim-tile-truenas\b/);
+});
+
 test('a unit is still to come until its first part goes somewhere', () => {
   assert.equal(readmeSoon([{ name: 'Windows' }]), true);
   assert.equal(readmeSoon([{ name: 'Windows', href: '#' }]), false);
