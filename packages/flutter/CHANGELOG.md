@@ -1,4 +1,4 @@
-## Unreleased
+## 5.2.0
 
 - `GlimTheme` gains `brandTruenas`, the TrueNAS mark's colour, written from the tokens.
 - A `GlimTheme` you build with its constructor passes `brandTruenas` as well.

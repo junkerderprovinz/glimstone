@@ -2,7 +2,9 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## Unreleased
+## 5.2.0 - 2026-12-14
+
+GlimStone 5.2.0 gives empty cards and choice tiles house pictures that move with the motion setting, rebuilds the relay card around its picture and adds a ConfirmButton that asks with a second press instead of a typed name. It also brings a region and a language setting with every flag, a notice that can be dismissed, backup cards that seal their copies and the tokens for React Native.
 
 ## 🧩 Adopting apps
 
@@ -20,11 +22,26 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **An app with its own copy of `tokens.css` takes it again** for the crypto window's chosen network, which wears its coin's colour through the new `.glim-give-network--own`.
 - **TrueNAS:** give the button `brand="truenas"`, `mark={<BrandMark svg={TRUENAS_SVG} />}` and `markClass="glim-truenas-mark"`. An app that keeps its own copy of the tokens takes `--brand-truenas`, its line in the lit tile's block, `.glim-truenas-mark` and `.glim-tile-truenas` from `tokens.css`, and can drop a tile of its own for TrueNAS.
 - **Flutter:** `GlimTheme` gains `brandTruenas`. A `GlimTheme` you build with its constructor passes it as well.
+- **The language field is `LanguagePicker`.** It lists `LANGUAGES`, the 42 languages GlimStone speaks, each by its own name with its flag. Catalan, Galician and Basque carry the flags of their regions, which `@glimstone/core/flags.css` now draws. Pass `languages` with the ones the app has.
+- **`RegionPicker` takes `width`.** Give it and `LanguagePicker` the same width, such as `width="hug"`, so the two rows on the Look page match.
+- **An app with its own copy of `tokens.css` takes it again** for a hug select in a row.
+- **The region setting is `RegionPicker` with `regionLocale`.** `regionLocale` moves the app's own locale to a picked country, or to the first browser language in the app's language that names one. The flags come from `@glimstone/core/flags.css`, one file per flag.
+- **Move a hint box of the app's own inside a card to `Notice`, and give Settings the way back.** Keep each dismissal with `useDismissed(key)`, and add a button with `componentText(lang).notice.restore` that calls `restoreNotices()`.
+- **`AutoBackupCard` takes `sealed={false}`** for an app that leaves its copies unlocked, and `folderError` for a folder the app turns down. `PathField` takes `error` in every framework, drawn like a text field's.
+- **`BackupCard` takes `sealable`** to offer a seal with the app's key. When `locked` answers, it asks for another instance's key in the app's words. It also shows the app's check of a picked file before `onImport` runs, so zip and sealed files reach the app whole.
+- **A menu row takes `detail`,** a quiet word or two at its end such as the current choice of a submenu, and submenus nest as deep as the rows go.
+- **A React Native or Expo app imports the tokens from `@glimstone/core/tokens`.** `colours.light`, `colours.dark`, `colours.oled`, `space`, `radius`, `shapes` and `fontSize` are plain values a `StyleSheet` takes as they are. Line heights and elevation are not part of it, because the source has no tokens for the one and React Native draws a single shadow for the other.
+- **A browser extension can ship `glimstone.js` from the plugin zip as it is,** because the bundle builds its elements without writing HTML, which Mozilla's add-on linter flags.
+- **An app with its own copy of `tokens.css` takes it again** for the notice, the state washes, the lifts over toasts and popovers, disabled quiet buttons, menu details and the settings column.
 
 ## ✨ Added
 
 - **`ConfirmButton`** in React, Vue, Solid and Svelte, in all 42 languages. It rests in the accent like every button. The first press turns its words into the question, such as "Really delete?", in the solid danger hue, and the second press does it. A glyph-only button grows to ask. It falls back after four seconds, on Escape and when focus or a press goes elsewhere. `delete`, `remove`, `overwrite` and `wipe` bring their questions, and `question` takes an app's own. It replaces every confirmation by a typed name (rule 58).
 - **`TRUENAS_SVG`** in `appMarks.ts`, Simple Icons' path of the TrueNAS mark (CC0), with `--brand-truenas`, `.glim-truenas-mark`, `.glim-tile-truenas` and `"truenas"` among the `ReadmeBrand`s.
+- **`LanguagePicker`** in React, Vue, Solid and Svelte, a `Select` that shows each language by its own name beside its flag, like `RegionPicker` does with countries.
+- **`RegionPicker`** in React, Vue, Solid and Svelte, in all 42 languages. It lists Automatic, named after the country it found, and every ISO 3166 country with its flag, drawn from flag-icons under the MIT licence. Flutter gets `regionLocale` to match.
+- **`Notice`** in React, Vue, Solid and Svelte. It is a sentence on the quiet wash of a state hue with one button at most, and with `onDismiss` a cross, named in all 42 languages, folds it away. `SignInTile` and `NotifyCard` let their notices be dismissed out of the box.
+- **`IconDesktop`,** a screen beside its tower, in the filled and the line set and in Flutter as `GlimGlyphs.desktop`.
 
 ## 🎨 Design
 
@@ -44,61 +61,17 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **A choice tile's glyph chip lies flat,** without the hard ledge under it.
 - **The chosen network in the crypto window wears its coin's colour,** with the same fill, ink and sheen as the chosen coin tile above it, in every colour mode. A coin without a colour of its own lends its network the accent or its rainbow hue, and in a contrast theme both take the system's selection colours.
 - **TrueNAS's tile** is the blue of its mark, `#0095d5`, with white ink at 3.3:1. At rest its mark keeps that blue on both themes: it reads 3.2:1 on the dark theme's lightest README tile, so unlike Umbrel's violet it needs no lift.
-
-## 🐛 Fixed
-
-- **An inline `Selector` in a box sized by its content shows its segments by their labels,** such as in an `inline-flex` wrapper in a toolbar row. The strip folded to nothing there, since its labels do not size the track and an empty box gave it no room to lay them out in. A hidden box still waits until it shows.
-
-## 5.1.2 - 2026-12-11
-
-GlimStone 5.1.2 adds `LanguagePicker`, a language field that shows each language by its own name and flag, and lets `RegionPicker` keep the width of the country it shows, so the two line up on a Look page. In React and Vue a time field counts every wheel notch when two land in one frame.
-
-## 🧩 Adopting apps
-
-- **The language field is `LanguagePicker`.** It lists `LANGUAGES`, the 42 languages GlimStone speaks, each by its own name with its flag. Catalan, Galician and Basque carry the flags of their regions, which `@glimstone/core/flags.css` now draws. Pass `languages` with the ones the app has.
-- **`RegionPicker` takes `width`.** Give it and `LanguagePicker` the same width, such as `width="hug"`, so the two rows on the Look page match.
-- **An app with its own copy of `tokens.css` takes it again** for a hug select in a row.
-
-## ✨ Added
-
-- **`LanguagePicker`** in React, Vue, Solid and Svelte, a `Select` that shows each language by its own name beside its flag, like `RegionPicker` does with countries.
-
-## 🐛 Fixed
-
-- **A select with `width="hug"` in a `FieldRow` keeps the width of its value** and stands at the row's end. The row stretched it to a field's width.
-- **Two wheel notches in one frame move a `TimePicker` segment or its clock hand two steps** in React and Vue. The second notch counted from the same time as the first.
-
-## 5.1.1 - 2026-12-10
-
-GlimStone 5.1.1 adds a region setting with every country's flag, a notice that can be dismissed and `IconDesktop`, lets the backup cards seal exports and show unlocked copies, and gives React Native the tokens as plain values. State words keep 4.5:1 on their washes wherever they sit, and a page's first card lines up with the rail.
-
-## 🧩 Adopting apps
-
-- **The region setting is `RegionPicker` with `regionLocale`.** `regionLocale` moves the app's own locale to a picked country, or to the first browser language in the app's language that names one. The flags come from `@glimstone/core/flags.css`, one file per flag.
-- **Move a hint box of the app's own inside a card to `Notice`, and give Settings the way back.** Keep each dismissal with `useDismissed(key)`, and add a button with `componentText(lang).notice.restore` that calls `restoreNotices()`.
-- **`AutoBackupCard` takes `sealed={false}`** for an app that leaves its copies unlocked, and `folderError` for a folder the app turns down. `PathField` takes `error` in every framework, drawn like a text field's.
-- **`BackupCard` takes `sealable`** to offer a seal with the app's key. When `locked` answers, it asks for another instance's key in the app's words. It also shows the app's check of a picked file before `onImport` runs, so zip and sealed files reach the app whole.
-- **A menu row takes `detail`,** a quiet word or two at its end such as the current choice of a submenu, and submenus nest as deep as the rows go.
-- **A React Native or Expo app imports the tokens from `@glimstone/core/tokens`.** `colours.light`, `colours.dark`, `colours.oled`, `space`, `radius`, `shapes` and `fontSize` are plain values a `StyleSheet` takes as they are. Line heights and elevation are not part of it, because the source has no tokens for the one and React Native draws a single shadow for the other.
-- **A browser extension can ship `glimstone.js` from the plugin zip as it is,** because the bundle builds its elements without writing HTML, which Mozilla's add-on linter flags.
-- **An app with its own copy of `tokens.css` takes it again** for the notice, the state washes, the lifts over toasts and popovers, disabled quiet buttons, menu details and the settings column.
-
-## ✨ Added
-
-- **`RegionPicker`** in React, Vue, Solid and Svelte, in all 42 languages. It lists Automatic, named after the country it found, and every ISO 3166 country with its flag, drawn from flag-icons under the MIT licence. Flutter gets `regionLocale` to match.
-- **`Notice`** in React, Vue, Solid and Svelte. It is a sentence on the quiet wash of a state hue with one button at most, and with `onDismiss` a cross, named in all 42 languages, folds it away. `SignInTile` and `NotifyCard` let their notices be dismissed out of the box.
-- **`IconDesktop`,** a screen beside its tower, in the filled and the line set and in Flutter as `GlimGlyphs.desktop`.
-
-## 🎨 Design
-
 - **State words keep 4.5:1 on their pills and buttons wherever they sit,** on the page, a card, a well and a window. On the light ramp the words are a shade darker and the info pill a little fainter, and under the pointer a state button's wash deepens a little less.
 - **On the dark ramps, page buttons, badges, pills and wells stand off a toast, a popover and a floating panel,** where they used to sit a hair off its ground.
 - **A page's first card lines up with the rail by its edge,** its badge rising into the gutter and the back link 16px above it. The content stands 2rem from the rail on every page, and the settings list keeps to its column's top line.
 
 ## 🐛 Fixed
 
+- **An inline `Selector` in a box sized by its content shows its segments by their labels,** such as in an `inline-flex` wrapper in a toolbar row. The strip folded to nothing there, since its labels do not size the track and an empty box gave it no room to lay them out in. A hidden box still waits until it shows.
+- **A select with `width="hug"` in a `FieldRow` keeps the width of its value** and stands at the row's end. The row stretched it to a field's width.
+- **Two wheel notches in one frame move a `TimePicker` segment or its clock hand two steps** in React and Vue. The second notch counted from the same time as the first.
 - **A disabled quiet button looks disabled in a sub-card, a connection row and a toast too.** The rule that steps it up off a filled ground outweighed the disabled wash.
-- **ParleyPort's white flag in the relay picture keeps a fine edge on a light card,** where it melted into the ground. In Italian the tag under it reads Auto-ospitato.
+- **ParleyPort's white flag in the relay picture keeps a fine edge on a light card,** where it melted into the ground. In Italian the tag under it reads auto-ospitato.
 
 ## 5.1.0 - 2026-12-09
 
