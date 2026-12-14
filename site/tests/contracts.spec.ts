@@ -8639,4 +8639,52 @@ test.describe("CryptoDonateDialog", () => {
     const fill = (name: string) => card(page).getByRole("option", { name }).evaluate((e) => getComputedStyle(e).backgroundColor);
     expect(await fill("BTC, Bitcoin")).not.toBe(await fill("ETH, Ether"));
   });
+
+  // Scoped to the chain row, since a coin's name such as "BTC, Bitcoin" holds a chain's.
+  const network = (page: Page, name: string) => card(page).locator(".glim-give-networks").getByRole("option", { name });
+
+  test("[crypto-network-own] the chosen network wears its coin's colour in every look", async ({ page }) => {
+    const looks: Record<string, unknown>[] = [
+      { rainbow: "on" },
+      { rainbow: "reactive" },
+      { rainbow: "off", accent: "#22c55e" },
+      { rainbow: "off", theme: "light" },
+      { rainbow: "off", theme: "dark", oled: true },
+    ];
+    await open(page, "/components/crypto-donate-dialog");
+    for (const look of looks) {
+      await relook(page, look);
+      const at = JSON.stringify(look);
+      await expect(network(page, "Bitcoin"), at).toHaveCSS("background-color", hexToRgb("#f7931a"));
+      await expect(network(page, "Bitcoin"), at).toHaveCSS("color", hexToRgb("#1a1a1a"));
+      await card(page).getByRole("option", { name: "USDT, Tether" }).click();
+      await network(page, "Tron").click();
+      await page.mouse.move(0, 0);
+      await expect(network(page, "Tron"), at).toHaveCSS("background-color", hexToRgb("#26a17b"));
+      await expect(network(page, "Tron"), at).toHaveCSS("color", hexToRgb("#ffffff"));
+      await expect(network(page, "Ethereum"), at).not.toHaveCSS("background-color", hexToRgb("#26a17b"));
+    }
+  });
+
+  test("[crypto-network-own] the chosen network takes its coin's hue, so it matches a coin that fills with the engine's colour", async ({ page }) => {
+    const accent = (el: Locator) => el.evaluate((e) => getComputedStyle(e).getPropertyValue("--accent"));
+    await open(page, "/components/crypto-donate-dialog");
+    for (const rainbow of ["on", "reactive"]) {
+      await relook(page, { rainbow });
+      const usdt = card(page).getByRole("option", { name: "USDT, Tether" });
+      await usdt.click();
+      await network(page, "Tron").click();
+      await page.mouse.move(0, 0);
+      expect(await accent(network(page, "Tron")), rainbow).toBe(await accent(usdt));
+    }
+  });
+
+  test("[crypto-network-own] in a contrast theme the chosen network takes the selection colours of its coin", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await open(page, "/components/crypto-donate-dialog");
+    const fill = (el: Locator) => el.evaluate((e) => getComputedStyle(e).backgroundColor);
+    const coin = await fill(card(page).getByRole("option", { name: "BTC, Bitcoin" }));
+    expect(await fill(network(page, "Bitcoin"))).toBe(coin);
+    expect(await fill(network(page, "Lightning"))).not.toBe(coin);
+  });
 });

@@ -63,7 +63,9 @@ defineExpose({ card });
 
 const MARKS: Record<string, TileMark | undefined> = CRYPTO_MARKS;
 const code = computed(() => qrCode(props.network.address));
+const coinIndex = computed(() => props.coins.findIndex((c) => c.id === props.coin.id));
 
+// A coin's rainbow position and its own colour, which its tile and its chosen chain both wear.
 function coinStyle(c: CryptoCoin, i: number): StyleValue {
   return { ...hueVars(i), ...(c.tile ? { "--tile": c.tile.color, "--tile-ink": c.tile.ink } : {}) };
 }
@@ -71,6 +73,10 @@ function coinClass(c: CryptoCoin) {
   const picked = c.id === props.coin.id;
   const state = picked ? (c.tile ? "glim-active glim-give-coin--own" : "glim-active") : c.tile ? "glim-brand-tile" : "";
   return `glim-give-coin ${showTicker.value ? "glim-hue glim-hue-icon" : "glim-hue"} ${state}`;
+}
+function networkClass(n: CryptoNetwork) {
+  if (n.id !== props.network.id) return "glim-give-network glim-hue";
+  return props.coin.tile ? "glim-give-network glim-hue glim-active glim-give-network--own" : "glim-give-network glim-hue glim-active";
 }
 </script>
 
@@ -113,16 +119,18 @@ function coinClass(c: CryptoCoin) {
           <!-- The chain row sits directly under the address it changes, and
                shows even for a coin with one chain because it also says which
                network the address belongs to. Chain names stay words in every
-               label mode; each chain owns a rainbow position. -->
+               label mode. The chosen chain wears its coin's colour, or its
+               coin's rainbow position, since another hue would name another
+               coin. -->
           <div class="glim-give-networks" role="listbox" :aria-label="text.networks">
             <button
-              v-for="(n, i) in coin.networks"
+              v-for="n in coin.networks"
               :key="n.id"
               type="button"
               role="option"
               :aria-selected="n.id === network.id"
-              :style="hueVars(i)"
-              :class="n.id === network.id ? 'glim-give-network glim-hue glim-active' : 'glim-give-network glim-hue'"
+              :style="coinStyle(coin, coinIndex)"
+              :class="networkClass(n)"
               @click="emit('pick', coin, n)"
             >
               {{ n.name }}
@@ -135,7 +143,7 @@ function coinClass(c: CryptoCoin) {
             :label="text.copyLabel"
             label-key="common.copy"
             tone="accent"
-            :hue-index="coins.findIndex((c) => c.id === coin.id)"
+            :hue-index="coinIndex"
             @click="emit('copy', coin, network)"
           />
         </div>

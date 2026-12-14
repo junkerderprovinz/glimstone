@@ -67,6 +67,12 @@
   const showTicker = $derived(mode.current !== "glyph");
   const MARKS: Record<string, TileMark | undefined> = CRYPTO_MARKS;
   const code = $derived(qrCode(network.address));
+  const coinIndex = $derived(coins.findIndex((c) => c.id === coin.id));
+
+  // A coin's rainbow position and its own colour, which its tile and its chosen chain both wear.
+  function coinColour(c: CryptoCoin, index: number) {
+    return css({ ...hueVars(index), ...(c.tile && { "--tile": c.tile.color, "--tile-ink": c.tile.ink }) });
+  }
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -113,17 +119,20 @@
         <p dir="ltr" class="glim-give-address">{network.address}</p>
         <!-- The chain row sits directly under the address it changes, and shows
              even for a coin with one chain because it also says which network
-             the address belongs to. Chain names stay words in every label mode;
-             each chain owns a rainbow position. -->
+             the address belongs to. Chain names stay words in every label mode.
+             The chosen chain wears its coin's colour, or its coin's rainbow
+             position, since another hue would name another coin. -->
         <div class="glim-give-networks" role="listbox" aria-label={text.networks}>
-          {#each coin.networks as n, i (n.id)}
+          {#each coin.networks as n (n.id)}
             <button
               type="button"
               role="option"
               aria-selected={n.id === network.id}
               onclick={() => onPick(coin, n)}
-              style={css(hueVars(i))}
-              class={`glim-give-network glim-hue${n.id === network.id ? " glim-active" : ""}`}
+              style={coinColour(coin, coinIndex)}
+              class={`glim-give-network glim-hue${
+                n.id === network.id ? (coin.tile ? " glim-active glim-give-network--own" : " glim-active") : ""
+              }`}
             >
               {n.name}
             </button>
@@ -136,7 +145,7 @@
           label={text.copyLabel}
           labelKey="common.copy"
           tone="accent"
-          hueIndex={coins.findIndex((c) => c.id === coin.id)}
+          hueIndex={coinIndex}
           onClick={() => onCopy(coin, network)}
         />
       </div>
@@ -154,7 +163,7 @@
             aria-label={`${c.symbol}, ${c.name}`}
             title={c.name}
             onclick={() => onPick(c, c.networks[0]!)}
-            style={css({ ...hueVars(i), ...(c.tile && { "--tile": c.tile.color, "--tile-ink": c.tile.ink }) })}
+            style={coinColour(c, i)}
             class={`glim-give-coin ${showTicker ? "glim-hue glim-hue-icon" : "glim-hue"} ${
               picked ? (c.tile ? "glim-active glim-give-coin--own" : "glim-active") : c.tile ? "glim-brand-tile" : ""
             }`}

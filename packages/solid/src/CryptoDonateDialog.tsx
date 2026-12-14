@@ -75,12 +75,18 @@ function CoinMark(props: { coin: CryptoCoin; renderMark?: (coin: CryptoCoin) => 
   );
 }
 
+// A coin's rainbow position and its own colour, which its tile and its chosen chain both wear.
+function coinColour(coin: CryptoCoin, index: number) {
+  return css({ ...hueVars(index), ...(coin.tile && { "--tile": coin.tile.color, "--tile-ink": coin.tile.ink }) });
+}
+
 export function CryptoDonateDialog(props: CryptoDonateDialogProps) {
   // `reactive` shows both mark and ticker here: somebody searching a grid of
   // coins should not have to hover every tile to find USDT.
   const mode = useLabelMode("buttons");
   const showMark = () => mode() !== "text";
   const showTicker = () => mode() !== "glyph";
+  const coinIndex = () => props.coins.findIndex((c) => c.id === props.coin.id);
   return (
     <div
       class="glim-modal-backdrop"
@@ -125,17 +131,21 @@ export function CryptoDonateDialog(props: CryptoDonateDialogProps) {
             {/* The chain row sits directly under the address it changes, and
                 shows even for a coin with one chain because it also says which
                 network the address belongs to. Chain names stay words in every
-                label mode; each chain owns a rainbow position. */}
+                label mode. The chosen chain wears its coin's colour, or its
+                coin's rainbow position, since another hue would name another
+                coin. */}
             <div class="glim-give-networks" role="listbox" aria-label={props.text.networks}>
               <For each={props.coin.networks}>
-                {(n, i) => (
+                {(n) => (
                   <button
                     type="button"
                     role="option"
                     aria-selected={n.id === props.network.id}
                     onClick={() => props.onPick(props.coin, n)}
-                    style={css(hueVars(i()))}
-                    class={`glim-give-network glim-hue${n.id === props.network.id ? " glim-active" : ""}`}
+                    style={coinColour(props.coin, coinIndex())}
+                    class={`glim-give-network glim-hue${
+                      n.id === props.network.id ? (props.coin.tile ? " glim-active glim-give-network--own" : " glim-active") : ""
+                    }`}
                   >
                     {n.name}
                   </button>
@@ -151,7 +161,7 @@ export function CryptoDonateDialog(props: CryptoDonateDialogProps) {
               label={props.text.copyLabel}
               labelKey="common.copy"
               tone="accent"
-              hueIndex={props.coins.findIndex((c) => c.id === props.coin.id)}
+              hueIndex={coinIndex()}
               onClick={() => props.onCopy(props.coin, props.network)}
             />
           </div>
@@ -171,7 +181,7 @@ export function CryptoDonateDialog(props: CryptoDonateDialogProps) {
                     aria-label={`${c.symbol}, ${c.name}`}
                     title={c.name}
                     onClick={() => props.onPick(c, c.networks[0]!)}
-                    style={css({ ...hueVars(i()), ...(c.tile && { "--tile": c.tile.color, "--tile-ink": c.tile.ink }) })}
+                    style={coinColour(c, i())}
                     class={`glim-give-coin ${showTicker() ? "glim-hue glim-hue-icon" : "glim-hue"} ${
                       picked() ? (c.tile ? "glim-active glim-give-coin--own" : "glim-active") : c.tile ? "glim-brand-tile" : ""
                     }`}
