@@ -38,6 +38,10 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **No card, panel or tile draws a line round itself.** `--elevation-raised` and `--elevation-tile` lose their 1px contact ring in every light mode, so a surface stands on its fill and its shadow. The contrast step still rings it in the border colour.
 - **A choice tile's glyph chip lies flat,** without the hard ledge under it.
 
+## 🐛 Fixed
+
+- **An inline `Selector` in a box sized by its content shows its segments by their labels,** such as in an `inline-flex` wrapper in a toolbar row. The strip folded to nothing there, since its labels do not size the track and an empty box gave it no room to lay them out in. A hidden box still waits until it shows.
+
 ## 5.1.2 - 2026-12-11
 
 GlimStone 5.1.2 adds `LanguagePicker`, a language field that shows each language by its own name and flag, and lets `RegionPicker` keep the width of the country it shows, so the two line up on a Look page. In React and Vue a time field counts every wheel notch when two land in one frame.

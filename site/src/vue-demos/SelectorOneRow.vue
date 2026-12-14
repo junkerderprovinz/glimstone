@@ -20,6 +20,12 @@ const THEMES = [
   { id: "dark", label: "Always the dark theme" },
 ];
 
+const RANGES = [
+  { id: "day", label: "Day" },
+  { id: "week", label: "Week" },
+  { id: "month", label: "Month" },
+];
+
 const JOBS = [
   { id: "running", label: "Running" },
   { id: "queued", label: "Waiting in the queue" },
@@ -30,6 +36,7 @@ const shown = ref("open");
 const look = ref("light");
 const a = ref("system");
 const b = ref("system");
+const range = ref("week");
 const jobs = ref(["running"]);
 </script>
 
@@ -46,6 +53,11 @@ const jobs = ref(["running"]);
     </div>
     <div data-row="list-inline">
       <Selector v-model="b" label="Theme, inline" :items="THEMES" activation="manual" size="sm" inline button-height />
+    </div>
+    <div data-row="wrapped">
+      <div style="display: inline-flex">
+        <Selector v-model="range" label="Range" :items="RANGES" activation="manual" size="sm" inline />
+      </div>
     </div>
     <div data-row="cut">
       <Selector v-model="jobs" label="Jobs" select="many" :items="JOBS" />

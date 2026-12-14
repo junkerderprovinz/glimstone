@@ -19,6 +19,12 @@ const THEMES = [
   { id: "dark", label: "Always the dark theme" },
 ];
 
+const RANGES = [
+  { id: "day", label: "Day" },
+  { id: "week", label: "Week" },
+  { id: "month", label: "Month" },
+];
+
 const JOBS = [
   { id: "running", label: "Running" },
   { id: "queued", label: "Waiting in the queue" },
@@ -30,6 +36,7 @@ export default function SelectorOneRow() {
   const [look, setLook] = useState("light");
   const [a, setA] = useState("system");
   const [b, setB] = useState("system");
+  const [range, setRange] = useState("week");
   const [jobs, setJobs] = useState<string[]>(["running"]);
   return (
     <div style={{ display: "grid", gap: 16, width: "100%", maxWidth: 560 }}>
@@ -44,6 +51,11 @@ export default function SelectorOneRow() {
       </div>
       <div data-row="list-inline">
         <Selector label="Theme, inline" items={THEMES} value={b} onChange={setB} activation="manual" size="sm" inline buttonHeight />
+      </div>
+      <div data-row="wrapped">
+        <div style={{ display: "inline-flex" }}>
+          <Selector label="Range" items={RANGES} value={range} onChange={setRange} activation="manual" size="sm" inline />
+        </div>
       </div>
       <div data-row="cut">
         <Selector label="Jobs" select="many" items={JOBS} value={jobs} onChange={setJobs} />
