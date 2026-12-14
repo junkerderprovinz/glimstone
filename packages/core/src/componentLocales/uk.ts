@@ -175,6 +175,7 @@ export const uk: ComponentWords = {
   toneChoice: { follow: "Як акцент" },
   colorChoice: { pick: "Виберіть колір", reset: "Скинути колір" },
   notice: { dismiss: "Сховати сповіщення", restore: "Знову показати приховані сповіщення" },
+  confirmButton: { delete: "Справді видалити?", remove: "Справді прибрати?", overwrite: "Справді перезаписати?", wipe: "Справді стерти все?", armed: "Натисни ще раз, щоб підтвердити." },
   layout: {
     label: "Макет",
     cards: "З картками",

@@ -158,6 +158,7 @@ export const sv: ComponentWords = {
   toneChoice: { follow: "Som accenten" },
   colorChoice: { pick: "Välj en färg", reset: "Återställ färgen" },
   notice: { dismiss: "Dölj meddelandet", restore: "Visa dolda meddelanden igen" },
+  confirmButton: { delete: "Radera på riktigt?", remove: "Ta bort på riktigt?", overwrite: "Skriva över på riktigt?", wipe: "Radera allt på riktigt?", armed: "Tryck igen för att bekräfta." },
   layout: {
     label: "Layout",
     cards: "Med kort",

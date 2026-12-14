@@ -174,6 +174,7 @@ export const ro: ComponentWords = {
   toneChoice: { follow: "Ca accentul" },
   colorChoice: { pick: "Alege o culoare", reset: "Resetează culoarea" },
   notice: { dismiss: "Ascunde mesajul", restore: "Afișează din nou mesajele ascunse" },
+  confirmButton: { delete: "Sigur ștergi?", remove: "Sigur elimini?", overwrite: "Sigur suprascrii?", wipe: "Sigur ștergi tot?", armed: "Apasă din nou ca să confirmi." },
   layout: {
     label: "Aspect",
     cards: "Cu carduri",

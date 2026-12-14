@@ -1000,6 +1000,19 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "confirm-button",
+        en: "Confirm button",
+        de: "Nachfrageknopf",
+        proposal: true,
+        code: ["ConfirmButton", ".glim-confirm-button"],
+        components: ["ConfirmButton"],
+        rules: [58],
+        text: {
+          en: "Asks by itself before something that cannot be undone: the first press turns its words into the question, such as Really delete?, and the second press does it. Nobody types a name to confirm.",
+          de: "Fragt selbst nach, bevor etwas geschieht, das sich nicht rückgängig machen lässt: Der erste Druck macht aus seinen Worten die Frage, etwa Wirklich löschen?, der zweite führt es aus. Niemand tippt einen Namen zur Bestätigung.",
+        },
+      },
+      {
         id: "popover",
         en: "Popover",
         de: "Popover",

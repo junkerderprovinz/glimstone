@@ -158,6 +158,7 @@ export const is: ComponentWords = {
   toneChoice: { follow: "Eins og áherslan" },
   colorChoice: { pick: "Veldu lit", reset: "Endurstilla lit" },
   notice: { dismiss: "Fela tilkynningu", restore: "Sýna faldar tilkynningar aftur" },
+  confirmButton: { delete: "Eyða í alvöru?", remove: "Fjarlægja í alvöru?", overwrite: "Skrifa yfir í alvöru?", wipe: "Þurrka allt út í alvöru?", armed: "Ýttu aftur til að staðfesta." },
   layout: {
     label: "Uppsetning",
     cards: "Með spjöldum",

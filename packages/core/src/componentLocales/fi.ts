@@ -158,6 +158,7 @@ export const fi: ComponentWords = {
   toneChoice: { follow: "Kuten korostusväri" },
   colorChoice: { pick: "Valitse väri", reset: "Palauta väri" },
   notice: { dismiss: "Piilota ilmoitus", restore: "Näytä piilotetut ilmoitukset uudelleen" },
+  confirmButton: { delete: "Poistetaanko varmasti?", remove: "Otetaanko varmasti pois?", overwrite: "Korvataanko varmasti?", wipe: "Tyhjennetäänkö kaikki varmasti?", armed: "Vahvista painamalla uudelleen." },
   layout: {
     label: "Asettelu",
     cards: "Kortein",

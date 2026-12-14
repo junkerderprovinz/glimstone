@@ -158,6 +158,7 @@ export const en: ComponentWords = {
   toneChoice: { follow: "Like the accent" },
   colorChoice: { pick: "Choose a colour", reset: "Reset colour" },
   notice: { dismiss: "Dismiss notice", restore: "Show hidden notices again" },
+  confirmButton: { delete: "Really delete?", remove: "Really remove?", overwrite: "Really overwrite?", wipe: "Really wipe it all?", armed: "Press again to confirm." },
   layout: {
     label: "Layout",
     cards: "With cards",

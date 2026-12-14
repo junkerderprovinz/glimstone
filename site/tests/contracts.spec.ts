@@ -5540,6 +5540,63 @@ test.describe("PasswordField", () => {
   });
 });
 
+test.describe("ConfirmButton", () => {
+  const demo = (page: Page) => stage(page, "ConfirmButtonBasic");
+  const nth = (page: Page, i: number) => demo(page).locator('[data-glim="ConfirmButton"]').nth(i).getByRole("button");
+  const arm = async (page: Page, i = 0) => {
+    await open(page, "/components/confirm-button");
+    await nth(page, i).click();
+  };
+
+  test("[confirm-arm] the first press asks, in words, in the danger hue and to a screen reader", async ({ page }) => {
+    await open(page, "/components/confirm-button");
+    await expect(nth(page, 0)).toHaveAccessibleName("Remove location");
+    await nth(page, 0).focus();
+    await page.keyboard.press("Enter");
+    await expect(nth(page, 0)).toHaveAccessibleName("Really remove the location?");
+    await expect(nth(page, 0)).toHaveClass(/glim-confirm-button--armed/);
+    await expect(demo(page).getByRole("status").filter({ hasText: "Really" })).toHaveText("Really remove the location? Press again to confirm.");
+  });
+
+  test("[confirm-fire] the second press does it", async ({ page }) => {
+    await arm(page);
+    await nth(page, 0).click();
+    await expect(demo(page).getByRole("note")).toHaveText("The location is removed.");
+  });
+
+  test("[confirm-width] the question keeps the button's width", async ({ page }) => {
+    await open(page, "/components/confirm-button");
+    const before = (await nth(page, 2).boundingBox())!.width;
+    await nth(page, 2).click();
+    await expect(nth(page, 2)).toHaveAccessibleName("Really wipe it all?");
+    expect((await nth(page, 2).boundingBox())!.width).toBe(before);
+  });
+
+  test("[confirm-glyph] a glyph-only button asks in words", async ({ page }) => {
+    await arm(page, 1);
+    await expect(nth(page, 1).getByText("Really delete?")).toBeVisible();
+  });
+
+  test("[confirm-back] it rests again after four seconds", async ({ page }) => {
+    await arm(page);
+    await expect(nth(page, 0)).toHaveAccessibleName("Really remove the location?");
+    await expect(nth(page, 0)).toHaveAccessibleName("Remove location", { timeout: 6000 });
+    await expect(nth(page, 0)).not.toHaveClass(/glim-confirm-button--armed/);
+  });
+
+  test("[confirm-escape] Escape lets it rest", async ({ page }) => {
+    await arm(page);
+    await page.keyboard.press("Escape");
+    await expect(nth(page, 0)).toHaveAccessibleName("Remove location");
+  });
+
+  test("[confirm-away] a press elsewhere lets it rest", async ({ page }) => {
+    await arm(page);
+    await page.locator("main h1").first().click();
+    await expect(nth(page, 0)).toHaveAccessibleName("Remove location");
+  });
+});
+
 test.describe("CopyField", () => {
   const value = (page: Page) => stage(page, "CopyFieldBasic").getByRole("textbox", { name: "Share address" });
   const button = (page: Page) => stage(page, "CopyFieldBasic").getByRole("button");

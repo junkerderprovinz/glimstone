@@ -164,6 +164,7 @@ export const he: ComponentWords = {
   toneChoice: { follow: "כמו צבע ההדגשה" },
   colorChoice: { pick: "בחרו צבע", reset: "איפוס הצבע" },
   notice: { dismiss: "הסתרת ההודעה", restore: "הצגה מחדש של ההודעות המוסתרות" },
+  confirmButton: { delete: "באמת למחוק?", remove: "באמת להסיר?", overwrite: "באמת לשכתב?", wipe: "באמת למחוק הכול?", armed: "יש ללחוץ שוב כדי לאשר." },
   layout: {
     label: "פריסה",
     cards: "עם כרטיסים",

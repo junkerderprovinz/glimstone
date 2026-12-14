@@ -158,6 +158,7 @@ export const zh: ComponentWords = {
   toneChoice: { follow: "跟随强调色" },
   colorChoice: { pick: "选择颜色", reset: "重置颜色" },
   notice: { dismiss: "隐藏提示", restore: "重新显示已隐藏的提示" },
+  confirmButton: { delete: "确定删除？", remove: "确定移除？", overwrite: "确定覆盖？", wipe: "确定全部清除？", armed: "再按一次即可确认。" },
   layout: {
     label: "布局",
     cards: "使用卡片",

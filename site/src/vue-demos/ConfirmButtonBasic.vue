@@ -1,0 +1,38 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import { Button, ConfirmButton } from "@glimstone/vue";
+
+const gone = ref<string[]>([]);
+const done = (what: string) => (gone.value = [...gone.value, what]);
+const back = (what: string) => (gone.value = gone.value.filter((x) => x !== what));
+const row = "display: flex; align-items: center; justify-content: space-between; gap: 16px";
+</script>
+
+<template>
+  <div style="display: grid; gap: 16px; width: 460px">
+    <div v-if="gone.includes('location')" :style="row">
+      <span role="note">The location is removed.</span>
+      <Button label="Bring it back" :label-key="null" variant="icon" @click="back('location')" />
+    </div>
+    <div v-else :style="row">
+      <span>Hetzner storage box</span>
+      <ConfirmButton label="Remove location" label-key="delete" verb="remove" question="Really remove the location?" @confirm="done('location')" />
+    </div>
+    <div v-if="gone.includes('container')" :style="row">
+      <span role="note">The container is deleted.</span>
+      <Button label="Bring it back" :label-key="null" variant="icon" @click="back('container')" />
+    </div>
+    <div v-else :style="row">
+      <span>Container nginx-proxy</span>
+      <ConfirmButton label="Delete container" label-key="delete" variant="icon" compact @confirm="done('container')" />
+    </div>
+    <div v-if="gone.includes('disk')" :style="row">
+      <span role="note">The disk is wiped.</span>
+      <Button label="Bring it back" :label-key="null" variant="icon" @click="back('disk')" />
+    </div>
+    <div v-else :style="row">
+      <span>Disk /dev/sdb, 2 TB</span>
+      <ConfirmButton label="Wipe disk" label-key="delete" verb="wipe" @confirm="done('disk')" />
+    </div>
+  </div>
+</template>

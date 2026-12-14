@@ -16,6 +16,10 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **`RelayCardText` swaps `selfHosted` for `yourRelay`**, the name under the own relay in the picture. An app with texts of its own renames the key and words it as "Your relay". `relayRouteSvg` takes the own relay's address as a fifth argument, and the four `RelayCard` components pass it on by themselves.
 - **An app with its own copy of `tokens.css` takes it again** for the relay card's row of buttons, the head row and the own relay's picture.
 
+## ✨ Added
+
+- **`ConfirmButton`** in React, Vue, Solid and Svelte, in all 42 languages. The first press turns its words into the question, such as "Really delete?", in the solid danger hue, and the second press does it. It falls back after four seconds, on Escape and when focus or a press goes elsewhere. `delete`, `remove`, `overwrite` and `wipe` bring their questions, and `question` takes an app's own. It replaces every confirmation by a typed name (rule 58).
+
 ## 🎨 Design
 
 - **One address field and no switch for an instance that serves the relay.** An instance nobody else reaches does not offer the route.

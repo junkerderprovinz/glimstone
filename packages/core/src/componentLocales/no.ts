@@ -163,6 +163,7 @@ export const no: ComponentWords = {
   toneChoice: { follow: "Som aksenten" },
   colorChoice: { pick: "Velg en farge", reset: "Tilbakestill fargen" },
   notice: { dismiss: "Skjul meldingen", restore: "Vis skjulte meldinger igjen" },
+  confirmButton: { delete: "Vil du virkelig slette?", remove: "Vil du virkelig fjerne?", overwrite: "Vil du virkelig overskrive?", wipe: "Vil du virkelig slette alt?", armed: "Trykk igjen for å bekrefte." },
   layout: {
     label: "Oppsett",
     cards: "Med kort",

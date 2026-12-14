@@ -158,6 +158,7 @@ export const hi: ComponentWords = {
   toneChoice: { follow: "एक्सेंट जैसा" },
   colorChoice: { pick: "रंग चुनें", reset: "रंग रीसेट करें" },
   notice: { dismiss: "सूचना छिपाएँ", restore: "छिपी सूचनाएँ फिर से दिखाएँ" },
+  confirmButton: { delete: "सच में हटाएँ?", remove: "सच में निकालें?", overwrite: "सच में बदल दें?", wipe: "सच में सब मिटा दें?", armed: "पुष्टि के लिए फिर से दबाएँ।" },
   layout: {
     label: "लेआउट",
     cards: "कार्ड के साथ",

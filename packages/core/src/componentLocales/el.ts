@@ -168,6 +168,7 @@ export const el: ComponentWords = {
   toneChoice: { follow: "Όπως η έμφαση" },
   colorChoice: { pick: "Διάλεξε χρώμα", reset: "Επαναφορά χρώματος" },
   notice: { dismiss: "Απόκρυψη ειδοποίησης", restore: "Εμφάνιση ξανά των κρυφών ειδοποιήσεων" },
+  confirmButton: { delete: "Σίγουρα διαγραφή;", remove: "Σίγουρα αφαίρεση;", overwrite: "Σίγουρα αντικατάσταση;", wipe: "Σίγουρα διαγραφή όλων;", armed: "Πάτησε ξανά για επιβεβαίωση." },
   layout: {
     label: "Διάταξη",
     cards: "Με κάρτες",

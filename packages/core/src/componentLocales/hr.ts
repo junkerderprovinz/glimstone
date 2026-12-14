@@ -169,6 +169,7 @@ export const hr: ComponentWords = {
   toneChoice: { follow: "Kao naglasak" },
   colorChoice: { pick: "Odaberi boju", reset: "Vrati boju" },
   notice: { dismiss: "Sakrij obavijest", restore: "Ponovno prikaži skrivene obavijesti" },
+  confirmButton: { delete: "Stvarno izbrisati?", remove: "Stvarno ukloniti?", overwrite: "Stvarno prebrisati?", wipe: "Stvarno sve izbrisati?", armed: "Pritisni ponovno za potvrdu." },
   layout: {
     label: "Raspored",
     cards: "S karticama",

@@ -168,6 +168,7 @@ export const ms: ComponentWords = {
   toneChoice: { follow: "Seperti aksen" },
   colorChoice: { pick: "Pilih warna", reset: "Set semula warna" },
   notice: { dismiss: "Sembunyikan notis", restore: "Tunjukkan semula notis yang disembunyikan" },
+  confirmButton: { delete: "Betul mahu padam?", remove: "Betul mahu alih keluar?", overwrite: "Betul mahu tulis ganti?", wipe: "Betul mahu padam semua?", armed: "Tekan sekali lagi untuk mengesahkan." },
   layout: {
     label: "Susun atur",
     cards: "Dengan kad",

@@ -163,6 +163,7 @@ export const nl: ComponentWords = {
   toneChoice: { follow: "Zoals het accent" },
   colorChoice: { pick: "Kies een kleur", reset: "Kleur herstellen" },
   notice: { dismiss: "Melding verbergen", restore: "Verborgen meldingen weer tonen" },
+  confirmButton: { delete: "Echt verwijderen?", remove: "Echt weghalen?", overwrite: "Echt overschrijven?", wipe: "Echt alles wissen?", armed: "Druk nog een keer om te bevestigen." },
   layout: {
     label: "Indeling",
     cards: "Met kaarten",

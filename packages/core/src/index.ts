@@ -13,6 +13,7 @@ export * from "./button.ts";
 export * from "./busy.ts";
 export * from "./carousel.ts";
 export * from "./clipboard.ts";
+export * from "./confirmButton.ts";
 export * from "./componentTexts.ts";
 export * from "./componentWords.ts";
 export * from "./connectionRow.ts";

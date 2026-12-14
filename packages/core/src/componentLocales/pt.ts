@@ -174,6 +174,7 @@ export const pt: ComponentWords = {
   toneChoice: { follow: "Como o destaque" },
   colorChoice: { pick: "Escolha uma cor", reset: "Repor a cor" },
   notice: { dismiss: "Ocultar o aviso", restore: "Mostrar de novo os avisos ocultos" },
+  confirmButton: { delete: "Apagar mesmo?", remove: "Remover mesmo?", overwrite: "Substituir mesmo?", wipe: "Apagar mesmo tudo?", armed: "Prime outra vez para confirmar." },
   layout: {
     label: "Disposição",
     cards: "Com cartões",

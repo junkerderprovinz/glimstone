@@ -174,6 +174,7 @@ export const it: ComponentWords = {
   toneChoice: { follow: "Come l'accento" },
   colorChoice: { pick: "Scegli un colore", reset: "Ripristina il colore" },
   notice: { dismiss: "Nascondi l'avviso", restore: "Mostra di nuovo gli avvisi nascosti" },
+  confirmButton: { delete: "Eliminare davvero?", remove: "Rimuovere davvero?", overwrite: "Sovrascrivere davvero?", wipe: "Cancellare davvero tutto?", armed: "Premi di nuovo per confermare." },
   layout: {
     label: "Layout",
     cards: "Con schede",

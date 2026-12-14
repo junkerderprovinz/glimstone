@@ -175,6 +175,7 @@ export const ru: ComponentWords = {
   toneChoice: { follow: "Как акцент" },
   colorChoice: { pick: "Выберите цвет", reset: "Сбросить цвет" },
   notice: { dismiss: "Скрыть уведомление", restore: "Снова показать скрытые уведомления" },
+  confirmButton: { delete: "Точно удалить?", remove: "Точно убрать?", overwrite: "Точно перезаписать?", wipe: "Точно стереть всё?", armed: "Нажми ещё раз, чтобы подтвердить." },
   layout: {
     label: "Макет",
     cards: "С карточками",

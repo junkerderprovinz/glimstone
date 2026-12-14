@@ -1,0 +1,75 @@
+<script setup lang="ts">
+import { computed, ref, shallowRef, watch, watchEffect, type Component } from "vue";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, groupStage, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
+import Button from "./Button.vue";
+
+// A button for an action that cannot be undone. The first press arms it and
+// its words turn into the question, the second press does it. It falls back
+// by itself after a few seconds, on Escape, and when focus or a press goes
+// elsewhere, so a stray click never deletes anything.
+const props = withDefaults(
+  defineProps<{
+    /** The verb at rest, such as "Delete". */
+    label: string;
+    /** The translation key behind `label`, which picks the glyph; see Button. */
+    labelKey: string | null;
+    /** Which question the armed button asks. */
+    verb?: ConfirmVerb;
+    /** A question of the caller's own, such as "Really remove the location?", in place of the verb's. */
+    question?: string;
+    /** The questions and the screen reader line, in the app's language; componentText(lang).confirmButton. */
+    text?: ConfirmButtonText;
+    glyph?: Component;
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+    disabled?: boolean;
+    busy?: boolean;
+    compact?: boolean;
+  }>(),
+  { verb: "delete", text: () => CONFIRM_BUTTON_TEXT, disabled: false, busy: false, compact: false },
+);
+/** `confirm` on the second press. */
+const emit = defineEmits<{ confirm: [] }>();
+
+const armed = ref(false);
+const root = shallowRef<HTMLSpanElement | null>(null);
+const asked = computed(() => confirmLabel(props.text, props.verb, props.question));
+
+watchEffect((onCleanup) => {
+  if (!armed.value || !root.value) return;
+  onCleanup(watchArmed(root.value, () => (armed.value = false)));
+});
+watch(
+  () => props.disabled,
+  (off) => {
+    if (off) armed.value = false;
+  },
+);
+
+function press() {
+  const next = confirmPress(armed.value);
+  armed.value = next.armed;
+  if (next.fire) emit("confirm");
+}
+</script>
+
+<template>
+  <span ref="root" data-glim="ConfirmButton" class="glim-confirm-button-wrap">
+    <Button
+      :label="armed ? asked : label"
+      :label-key="labelKey"
+      :glyph="glyph"
+      tone="danger"
+      :variant="variant"
+      :size="size"
+      :disabled="disabled"
+      :busy="busy"
+      :compact="compact && !armed"
+      :keep-label="armed"
+      :stage="groupStage([label, asked])"
+      :class="['glim-confirm-button', armed && 'glim-confirm-button--armed']"
+      @click="press"
+    />
+    <span role="status" class="glim-sr-only">{{ armed ? `${asked} ${text.armed}` : "" }}</span>
+  </span>
+</template>

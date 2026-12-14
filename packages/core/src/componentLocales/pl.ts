@@ -170,6 +170,7 @@ export const pl: ComponentWords = {
   toneChoice: { follow: "Jak akcent" },
   colorChoice: { pick: "Wybierz kolor", reset: "Przywróć kolor" },
   notice: { dismiss: "Ukryj komunikat", restore: "Pokaż ponownie ukryte komunikaty" },
+  confirmButton: { delete: "Na pewno usunąć?", remove: "Na pewno odłączyć?", overwrite: "Na pewno nadpisać?", wipe: "Na pewno wymazać wszystko?", armed: "Naciśnij ponownie, aby potwierdzić." },
   layout: {
     label: "Układ",
     cards: "Z kartami",

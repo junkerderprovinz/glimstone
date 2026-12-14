@@ -625,6 +625,18 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "pw-confirm-hide", when: "The first field is emptied", then: "The second field goes, and comes back empty with the next character." },
     ],
   },
+  ConfirmButton: {
+    pattern: { name: "Button", url: `${APG}button/` },
+    rows: [
+      { id: "confirm-arm", keys: ["Enter", "Space"], when: "It is pressed once", then: "Its words turn into the question, such as \"Really delete?\", it takes the solid danger hue, and a status line reads the question and \"Press again to confirm.\"" },
+      { id: "confirm-fire", when: "It is pressed again while it asks", then: "The action happens, and the button rests again." },
+      { id: "confirm-width", when: "Its words turn into the question", then: "It keeps its width, since both its words and the question set it." },
+      { id: "confirm-glyph", when: "It shows its glyph alone", then: "It shows the question in words while it asks." },
+      { id: "confirm-back", when: "Four seconds pass without a second press", then: "It rests again. A darker fill drains over that time, and stands still at off and under reduced motion." },
+      { id: "confirm-escape", keys: ["Escape"], when: "It asks and has focus", then: "It rests again, and the Escape goes no further, so a window around it stays open." },
+      { id: "confirm-away", when: "Focus or a press goes elsewhere while it asks", then: "It rests again." },
+    ],
+  },
   CopyField: {
     pattern: { name: "Button", url: `${APG}button/` },
     rows: [

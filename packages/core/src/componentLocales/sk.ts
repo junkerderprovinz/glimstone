@@ -170,6 +170,7 @@ export const sk: ComponentWords = {
   toneChoice: { follow: "Ako zvýraznenie" },
   colorChoice: { pick: "Vyber farbu", reset: "Obnoviť farbu" },
   notice: { dismiss: "Skryť upozornenie", restore: "Znova zobraziť skryté upozornenia" },
+  confirmButton: { delete: "Naozaj vymazať?", remove: "Naozaj odobrať?", overwrite: "Naozaj prepísať?", wipe: "Naozaj všetko vymazať?", armed: "Potvrď ďalším stlačením." },
   layout: {
     label: "Rozloženie",
     cards: "S kartami",

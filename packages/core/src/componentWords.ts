@@ -4,6 +4,7 @@
 // its own. A sentence that names a value carries it as a placeholder, and one
 // that counts carries the plural forms of its language.
 
+import type { ConfirmButtonText } from "./confirmButton.ts";
 import type { Plural } from "./fortressText.ts";
 import type { DateView } from "./datePicker.ts";
 import type { FileRefusal } from "./fileUpload.ts";
@@ -217,6 +218,8 @@ export interface ComponentWords {
     /** The button an app offers in its settings to bring every dismissed notice back. */
     restore: string;
   };
+  /** The questions an armed confirm button asks, and what a screen reader hears after one. */
+  confirmButton: ConfirmButtonText;
   /** The look setting that draws what lies on a card as surfaces of its own or not. */
   layout: { label: string; cards: string; flat: string; hint: string };
   /** The word for the first swatch of the ground tone row, which follows the accent. The row takes the rest from hueChoice. */

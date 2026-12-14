@@ -169,6 +169,7 @@ export const ca: ComponentWords = {
   toneChoice: { follow: "Com l'accent" },
   colorChoice: { pick: "Tria un color", reset: "Restableix el color" },
   notice: { dismiss: "Amaga l'avís", restore: "Torna a mostrar els avisos amagats" },
+  confirmButton: { delete: "Segur que vols suprimir?", remove: "Segur que vols treure-ho?", overwrite: "Segur que vols sobreescriure?", wipe: "Segur que vols esborrar-ho tot?", armed: "Torna a prémer per confirmar." },
   layout: {
     label: "Disposició",
     cards: "Amb targetes",

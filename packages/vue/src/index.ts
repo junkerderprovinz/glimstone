@@ -8,6 +8,7 @@ export { default as Card } from "./Card.vue";
 export { default as Checkbox } from "./Checkbox.vue";
 export { default as CoffeeDialog } from "./CoffeeDialog.vue";
 export { default as ColorPicker } from "./ColorPicker.vue";
+export { default as ConfirmButton } from "./ConfirmButton.vue";
 export { default as ConfirmDialog } from "./ConfirmDialog.vue";
 export { default as ConnectionRow } from "./ConnectionRow.vue";
 export { default as ContextMenu } from "./ContextMenu.vue";

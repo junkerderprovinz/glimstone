@@ -8229,6 +8229,35 @@
   }
   .glim-copy > .glim-input { flex: 1; }
 
+  /* A confirm button (ConfirmButton) armed by its first press takes the solid
+     danger hue, so the next press plainly does it, and a deeper fill drains
+     over the time it waits before it falls back. The deeper fill moves away
+     from the words, darker under light ones and lighter under dark ones, so
+     they keep their contrast on it. Its wrapper draws no box. */
+  .glim-confirm-button-wrap { display: contents; }
+  .glim-confirm-button {
+    --confirm-button-armed: 4000ms;
+    --confirm-button-drain: light-dark(color-mix(in oklab, var(--status-fail-solid), black 22%), color-mix(in oklab, var(--status-fail-solid), white 30%));
+  }
+  .glim-confirm-button--armed,
+  .glim-confirm-button--armed:not(:disabled):hover {
+    background-color: var(--status-fail-solid);
+    color: var(--stone-surface);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='off']) .glim-confirm-button--armed {
+      background-image: linear-gradient(var(--confirm-button-drain), var(--confirm-button-drain));
+      background-repeat: no-repeat;
+      background-position: left center;
+      animation: glim-confirm-button-drain var(--confirm-button-armed) linear forwards;
+    }
+    :root:not([data-motion='off']) [dir='rtl'] .glim-confirm-button--armed { background-position: right center; }
+  }
+  @keyframes glim-confirm-button-drain {
+    from { background-size: 100% 100%; }
+    to { background-size: 0% 100%; }
+  }
+
   /* A field's width (FieldWidth), on the input or on the wrapper that holds it.
      After the wrappers, whose own width it replaces. */
   .glim-field--short {

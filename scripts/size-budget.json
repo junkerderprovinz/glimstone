@@ -8,28 +8,28 @@
     "brotli": 1489
   },
   "@glimstone/core": {
-    "gzip": 328192,
-    "brotli": 260096
+    "gzip": 333824,
+    "brotli": 264192
   },
   "@glimstone/react": {
     "gzip": 56320,
     "brotli": 47104
   },
   "@glimstone/solid": {
-    "gzip": 73728,
-    "brotli": 58496
+    "gzip": 74752,
+    "brotli": 59648
   },
   "@glimstone/svelte": {
-    "gzip": 83968,
-    "brotli": 64640
+    "gzip": 84992,
+    "brotli": 65792
   },
   "@glimstone/vue": {
     "gzip": 72192,
     "brotli": 58368
   },
   "plugin glimstone.js": {
-    "gzip": 352256,
-    "brotli": 281600
+    "gzip": 357376,
+    "brotli": 285696
   },
   "plugin fortress-card.js": {
     "gzip": 65024,

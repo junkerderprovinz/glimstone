@@ -37,6 +37,7 @@ const COMPONENTS = {
   Kbd: "react/Kbd.tsx",
   Pill: "react/Pill.tsx",
   PasswordField: "react/PasswordField.tsx",
+  ConfirmButton: "react/ConfirmButton.tsx",
   CopyField: "react/CopyField.tsx",
   Meter: "react/Meter.tsx",
   ProgressBar: "react/ProgressBar.tsx",

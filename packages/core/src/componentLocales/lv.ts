@@ -169,6 +169,7 @@ export const lv: ComponentWords = {
   toneChoice: { follow: "Kā akcents" },
   colorChoice: { pick: "Izvēlieties krāsu", reset: "Atiestatīt krāsu" },
   notice: { dismiss: "Paslēpt paziņojumu", restore: "Atkal rādīt paslēptos paziņojumus" },
+  confirmButton: { delete: "Tiešām dzēst?", remove: "Tiešām noņemt?", overwrite: "Tiešām pārrakstīt?", wipe: "Tiešām dzēst visu?", armed: "Nospied vēlreiz, lai apstiprinātu." },
   layout: {
     label: "Izkārtojums",
     cards: "Ar kartītēm",

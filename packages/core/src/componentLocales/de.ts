@@ -158,6 +158,7 @@ export const de: ComponentWords = {
   toneChoice: { follow: "Wie der Akzent" },
   colorChoice: { pick: "Farbe wählen", reset: "Farbe zurücksetzen" },
   notice: { dismiss: "Hinweis ausblenden", restore: "Ausgeblendete Hinweise wieder zeigen" },
+  confirmButton: { delete: "Wirklich löschen?", remove: "Wirklich entfernen?", overwrite: "Wirklich überschreiben?", wipe: "Wirklich alles löschen?", armed: "Zum Bestätigen noch einmal drücken." },
   layout: {
     label: "Layout",
     cards: "Mit Karten",

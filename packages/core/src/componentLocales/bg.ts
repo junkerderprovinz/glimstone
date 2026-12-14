@@ -163,6 +163,7 @@ export const bg: ComponentWords = {
   toneChoice: { follow: "Като акцента" },
   colorChoice: { pick: "Избери цвят", reset: "Нулиране на цвета" },
   notice: { dismiss: "Скриване на известието", restore: "Показване отново на скритите известия" },
+  confirmButton: { delete: "Наистина ли да се изтрие?", remove: "Наистина ли да се премахне?", overwrite: "Наистина ли да се презапише?", wipe: "Наистина ли всичко да се изтрие?", armed: "Натисни отново за потвърждение." },
   layout: {
     label: "Оформление",
     cards: "С карти",

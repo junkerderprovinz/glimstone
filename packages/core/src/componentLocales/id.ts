@@ -168,6 +168,7 @@ export const id: ComponentWords = {
   toneChoice: { follow: "Seperti aksen" },
   colorChoice: { pick: "Pilih warna", reset: "Atur ulang warna" },
   notice: { dismiss: "Sembunyikan pemberitahuan", restore: "Tampilkan lagi pemberitahuan yang disembunyikan" },
+  confirmButton: { delete: "Yakin ingin menghapus?", remove: "Yakin ingin melepas?", overwrite: "Yakin ingin menimpa?", wipe: "Yakin ingin menghapus semuanya?", armed: "Tekan lagi untuk mengonfirmasi." },
   layout: {
     label: "Tata letak",
     cards: "Dengan kartu",

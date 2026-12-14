@@ -2752,6 +2752,46 @@ export function TablePage() {
   );
 }
 
+export function ConfirmButtonPage() {
+  return (
+    <>
+      <p className="lead">A button for an action that cannot be undone, which asks by itself on the first press.</p>
+      <Head file="react/ConfirmButton.tsx" />
+      <Demo name="ConfirmButtonBasic" />
+      <Usage
+        code={`import { componentText } from "@glimstone/core";
+import { ConfirmButton } from "@glimstone/react";
+
+<ConfirmButton label={t("delete")} labelKey="delete" text={componentText(lang).confirmButton} onConfirm={deleteBackup} />`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>
+          Nobody types a name to confirm. The first press turns the words into the question, &quot;Really delete?&quot;, and
+          the second press does it.
+        </li>
+        <li>
+          Only an action that cannot be undone asks: deleting, removing what holds data, overwriting, wiping a disk. What
+          can be undone happens on the first press.
+        </li>
+        <li>
+          The verb picks the question: <code>delete</code>, <code>remove</code>, <code>overwrite</code> or <code>wipe</code>,
+          in every language GlimStone carries. A question of the app&apos;s own goes in <code>question</code>.
+        </li>
+        <li>
+          It falls back by itself after four seconds, on Escape and when focus or a press goes elsewhere, so a stray click
+          later never fires it.
+        </li>
+        <li>It replaces a confirm window with a typed name, and a switch that asks the same thing a second time.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="ConfirmButton" />
+      <H2>API</H2>
+      <PropsTable of="ConfirmButton" />
+    </>
+  );
+}
+
 export function CopyFieldPage() {
   return (
     <>
