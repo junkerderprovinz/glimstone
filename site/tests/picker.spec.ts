@@ -320,6 +320,38 @@ test.describe("PickerWindow", () => {
   });
 });
 
+test.describe("PickerWindow without a search", () => {
+  const suites = (page: Page) => page.getByRole("dialog", { name: "Choose an office suite" });
+  const suiteTiles = (page: Page) => suites(page).locator(".glim-provider-pick button.glim-readme-btn");
+
+  async function showSuites(page: Page) {
+    await open(page, "/components/picker-window");
+    await stage(page, "PickerWindowOffice").getByRole("button", { name: "Choose a suite" }).click();
+    await expect(suites(page)).toBeVisible();
+  }
+
+  test("[picker-no-search] a small picker draws no search and opens with the focus on its first tile", async ({ page }) => {
+    await showSuites(page);
+    await expect(suites(page).locator(".glim-pick-search")).toHaveCount(0);
+    await expect(suites(page).getByRole("searchbox")).toHaveCount(0);
+    await expect(suiteTiles(page).first()).toBeFocused();
+  });
+
+  test("[picker-no-search-keys] a letter on a tile leaves every tile in view, and the arrows and Enter still pick", async ({ page }) => {
+    await showSuites(page);
+    await page.keyboard.press("u");
+    await expect(suiteTiles(page)).toHaveCount(3);
+    await expect(suiteTiles(page).first()).toBeFocused();
+    await page.keyboard.press("ArrowRight");
+    await expect(suites(page).getByRole("button", { name: "Euro Office", exact: true })).toBeFocused();
+    await page.keyboard.press("ArrowUp");
+    await expect(suites(page).getByRole("button", { name: "Euro Office", exact: true })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(suites(page)).toBeHidden();
+    await expect(stage(page, "PickerWindowOffice").locator("output")).toHaveText("Picked: Euro Office");
+  });
+});
+
 test.describe("PickerWindow states", () => {
   const places = (page: Page) => page.getByRole("dialog", { name: "Choose a place" });
   const focused = (page: Page) => page.evaluate(() => document.activeElement?.getAttribute("aria-label"));

@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## ✨ Added
+
+- **`PickerWindow` takes `search`** in React, Vue, Solid and Svelte, true when missing. A small picker, a handful of tiles that fit on one screen, passes `search={false}`: no search field is drawn, the first tile takes the focus as the window opens, and a letter typed on a tile narrows nothing. An app that hid `.glim-pick-search` and stopped the letter keys on the tiles can drop both.
+
 ## 5.2.0 - 2026-12-14
 
 GlimStone 5.2.0 gives empty cards and choice tiles house pictures that move with the motion setting, rebuilds the relay card around its picture and adds a ConfirmButton that asks with a second press instead of a typed name. It also brings a region and a language setting with every flag, a notice that can be dismissed, backup cards that seal their copies and the tokens for React Native.
