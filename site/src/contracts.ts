@@ -766,6 +766,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "crypto-window-short", when: "The space the crypto window opens in is shorter than the window", then: "The window shrinks to the space it has and its body scrolls, so the title and the foot stay inside." },
       { id: "crypto-fits", when: "The window is only 860 to 950px tall", then: "The QR code shrinks, still readable by a camera, and the window shows everything without scrolling inside." },
       { id: "crypto-coin-own", when: "A coin with a colour of its own is chosen, in any colour mode, light, dark or OLED", then: "Its tile fills with that colour, never the accent, and its mark and ticker take the ink that holds on it. In a contrast theme it takes the system's selection colours." },
+      { id: "crypto-network-own", when: "A network is chosen, in any colour mode, light, dark or OLED", then: "Its chip wears its coin's colour and ink, the fill of the chosen coin tile, and the networks not chosen stay neutral. A coin without a colour of its own lends its network the hue its tile takes, and in a contrast theme the network takes the system's selection colours like its coin." },
     ],
   },
   Fortress: {

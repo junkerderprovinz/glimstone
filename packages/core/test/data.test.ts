@@ -184,6 +184,15 @@ test("the coins and networks to give in are drawn as buttons, with the neutral b
   assert.equal(declared('.glim-give-network:not(.glim-active):hover', 'background-color'), 'var(--hover-raised)');
 });
 
+test("a chosen network of a coin with a colour of its own wears that colour, as the chosen coin does", () => {
+  const coin = '.glim-give-coin--own.glim-active';
+  const network = '.glim-give-network--own.glim-active';
+  assert.equal(declared(network, 'background-color'), 'var(--tile)');
+  for (const property of ['background-color', 'box-shadow', 'color']) {
+    assert.equal(declared(network, property), declared(coin, property), property);
+  }
+});
+
 test('a colour somebody mixed shows on its item with the rainbow look off and in reactive mode too', () => {
   const own = ':root :is(.glim-hue-own, .glim-hue-own .glim-hue)';
   assert.equal(declared(own, '--accent'), 'var(--item-hue)');

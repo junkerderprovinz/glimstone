@@ -17,6 +17,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **`RelayCardText` gains the words of the new card and its window:** `ownTitle`, `projectSub`, `ownSub`, `instanceSub`, `usedTodayOpen`, `addressExample`, `checking`, `addressMissing`, `okProject`, `okOwn`, `okInstance`, `failProject`, `failOwn`, `failInstance`, `unsetOwn`, `checkingSaid`, `more`, `moreProject`, `moreOwn`, `moreInstance`, `routesLead`, `routeLan`, `routeYggdrasil`, `routeRelay`, `setupTitle`, `setupProject`, `setupOwnInstall`, `setupOwnReach`, `setupOwnAddress`, `commandLabel`, `setupInstanceReach`, `setupInstancePath`, `setupInstanceDone`, `e2eTitle`, `seesLead`, `seesFor`, `seesSize`, `seesIp`, `notSeesTitle`, `notSeesContent`, `notSeesFiles`, `notSeesWords`, `checkInternet`, `checkProjectFilter`, `checkOwnRunning`, `checkOwnFilter`, `checkInstanceReach`, `checkInstanceProxy` and `checkInstanceFirewall`. An app with texts of its own adds them in its languages.
 - **Some `RelayCardText` keys keep their name and change their words.** `project` reads ParleyPort, `own` Self-hosted, `instance` This instance without `{app}`, `address` Address of your ParleyPort, `notConnected` No connection, `usedToday` "Transferred today: {used} of {daily}", `checkTitle` What you can check, and `selfHosted` is the lower-case tag under ParleyPort in the picture.
 - **An app with its own copy of `tokens.css` takes it again** for the relay card's layout, its picture panel and its window.
+- **An app with its own copy of `tokens.css` takes it again** for the crypto window's chosen network, which wears its coin's colour through the new `.glim-give-network--own`.
 
 ## ✨ Added
 
@@ -38,6 +39,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **The house pictures stand on nothing.** The plinths under the empty and choice pictures, the shadow under the empty box and the cables beside the plug and socket are gone, and so is `.glim-art-rim`. A line in a picture is only the way something travels.
 - **No card, panel or tile draws a line round itself.** `--elevation-raised` and `--elevation-tile` lose their 1px contact ring in every light mode, so a surface stands on its fill and its shadow. The contrast step still rings it in the border colour.
 - **A choice tile's glyph chip lies flat,** without the hard ledge under it.
+- **The chosen network in the crypto window wears its coin's colour,** with the same fill, ink and sheen as the chosen coin tile above it, in every colour mode. A coin without a colour of its own lends its network the accent or its rainbow hue, and in a contrast theme both take the system's selection colours.
 
 ## 5.1.2 - 2026-12-11
 
