@@ -384,7 +384,8 @@ export function watchSelectorFit(
   let last: SelectorLayout | null = null;
   const measure = () => {
     const segs = segmentsOf(track);
-    if (segs.length === 0) return;
+    // A hidden box measures nothing, so it is laid out once it shows.
+    if (segs.length === 0 || track.getClientRects().length === 0) return;
     const hidden = Array.from(track.querySelectorAll("[data-sel-label].glim-sr-only"));
     for (const l of hidden) l.classList.remove("glim-sr-only");
     const listed = track.classList.contains("glim-sel--listed");
@@ -401,11 +402,13 @@ export function watchSelectorFit(
     Object.assign(track.style, { width, minWidth });
     for (const l of hidden) l.classList.add("glim-sr-only");
     if (listed) track.classList.add("glim-sel--listed");
-    // A hidden box measures nothing; it is laid out once it shows.
-    if (room <= 0) return;
-    const pinned = pinWidth ? pinnedWidth(Math.max(...oneLine), segs.length, room, gap) : 0;
-    const even = pinned || (fit ? Math.floor((room - gap * (segs.length - 1)) / segs.length) : null);
-    const fits = segmentFit(room, even, oneLine, gap, canSqueeze, canList);
+    // A box sized by its content leaves the track no room, as the labels do
+    // not size the track. The row then takes all the room it asks for, and a
+    // hugging track hands that width to the box.
+    const open = room > 0 ? room : Infinity;
+    const pinned = pinWidth ? pinnedWidth(Math.max(...oneLine), segs.length, open, gap) : 0;
+    const even = pinned || (fit && room > 0 ? Math.floor((room - gap * (segs.length - 1)) / segs.length) : null);
+    const fits = segmentFit(open, even, oneLine, gap, canSqueeze, canList);
     const row = fits.fit === "even" ? (even ?? 0) * segs.length : fits.fit === "content" ? oneLine.reduce((sum, w) => sum + w, 0) : 0;
     // A pixel over, so rounding cannot leave the last segment short of room.
     const hug = row && row + gap * (segs.length - 1) + inset + 1;

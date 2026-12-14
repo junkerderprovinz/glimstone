@@ -45,6 +45,10 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **The chosen network in the crypto window wears its coin's colour,** with the same fill, ink and sheen as the chosen coin tile above it, in every colour mode. A coin without a colour of its own lends its network the accent or its rainbow hue, and in a contrast theme both take the system's selection colours.
 - **TrueNAS's tile** is the blue of its mark, `#0095d5`, with white ink at 3.3:1. At rest its mark keeps that blue on both themes: it reads 3.2:1 on the dark theme's lightest README tile, so unlike Umbrel's violet it needs no lift.
 
+## 🐛 Fixed
+
+- **An inline `Selector` in a box sized by its content shows its segments by their labels,** such as in an `inline-flex` wrapper in a toolbar row. The strip folded to nothing there, since its labels do not size the track and an empty box gave it no room to lay them out in. A hidden box still waits until it shows.
+
 ## 5.1.2 - 2026-12-11
 
 GlimStone 5.1.2 adds `LanguagePicker`, a language field that shows each language by its own name and flag, and lets `RegionPicker` keep the width of the country it shows, so the two line up on a Look page. In React and Vue a time field counts every wheel notch when two land in one frame.

@@ -1937,6 +1937,17 @@ test.describe("Selector", () => {
     await expect(page.getByRole("tooltip")).toHaveText("Finished in the last 30 days");
   });
 
+  test("[sel-hug] an inline strip in a box sized by its content shows every label whole", async ({ page }) => {
+    await open(page, "/components/selector");
+    const strip = row(page, "wrapped");
+    await expect.poll(() => strip.evaluate((s) => s.getBoundingClientRect().width)).toBeGreaterThan(100);
+    const look = await lay(strip);
+    expect(look.rows).toBe(1);
+    expect(look.inside).toBe(true);
+    expect(look.shown).toBe(3);
+    expect(look.cut).toEqual([false, false, false]);
+  });
+
   const box = (page: Page, demo: string) => stage(page, "SelectorOneRow").locator(`[data-row="${demo}"]`);
 
   // The class of the track over a run of frames, so a strip that flips
