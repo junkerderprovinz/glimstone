@@ -5020,99 +5020,113 @@
   }
   .glim-notify-header > .glim-btn { flex: none; }
 
-  /* The relay card (RelayCard): the route picker with today's use and the
-     state, and the route's facts, each behind its glyph, beside a picture of a
-     message on its way. A route that needs setting up keeps its steps in a
-     window. */
-  .glim-relay-body,
-  .glim-relay-column,
+  /* The relay card (RelayCard): the route picture with the state on it and
+     the sentence under it, and beside it the three ways, what the chosen one
+     is, today's traffic and the card's two buttons. Everything else waits in
+     its window. */
+  .glim-relay-body {
+    container: glim-relay / inline-size;
+    min-width: 0;
+  }
+  .glim-relay-layout,
+  .glim-relay-side,
   .glim-relay-control,
-  .glim-relay-check,
-  .glim-relay-setup {
+  .glim-relay-way {
     display: flex;
     flex-direction: column;
     min-width: 0;
   }
-  .glim-relay-body {
-    container: glim-relay / inline-size;
-    gap: var(--space-8);
-  }
-  .glim-relay-column { gap: var(--space-6); }
+  .glim-relay-layout,
+  .glim-relay-side { gap: var(--space-8); }
   .glim-relay-control { gap: var(--space-2); }
-  .glim-relay-check { gap: var(--space-3); }
-  .glim-relay-setup { gap: var(--space-6); }
-  .glim-relay-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
+  .glim-relay-control > label {
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
   }
-  /* Today's use and the state keep together at the end of the row, and where
-     they do not fit beside the picker they go under it at the end. */
+  /* In a wide card the picture keeps the left half and the choice sits beside
+     it, so the card does not stretch into one long strip. */
+  @container glim-relay (width >= 52rem) {
+    .glim-relay-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: var(--space-10);
+    }
+    .glim-relay-pic { justify-content: center; }
+    .glim-relay-pic .glim-relay-picture { max-width: 44rem; }
+    .glim-relay-side { justify-content: center; }
+    .glim-relay-foot { margin-top: auto; }
+  }
   .glim-relay-state {
-    display: flex;
-    margin-inline-start: auto;
+    position: absolute;
+    top: var(--space-6);
+    inset-inline-end: var(--space-6);
   }
-  .glim-relay-readout + .glim-relay-state { margin-inline-start: 0; }
-  .glim-relay-readout {
+  .glim-relay-said {
+    margin: var(--space-4) 0 0;
+    text-align: center;
+    font-size: var(--text-body);
+    font-weight: 500;
+    color: var(--stone-text);
+    text-wrap: balance;
+  }
+  .glim-relay-glyph { display: flex; }
+  /* The picture's markup comes in a wrapper of its own, which leaves the layout to the panel. */
+  .glim-relay-art { display: contents; }
+  /* On a phone the glyphs give the words their room, so no label is cut. */
+  @container glim-relay (width < 26rem) {
+    .glim-relay-ways { gap: var(--space-1); }
+    .glim-relay-ways > .glim-sel-seg {
+      padding-inline: var(--space-2);
+      font-size: var(--text-subline);
+    }
+    .glim-relay-ways .glim-relay-glyph { display: none; }
+  }
+  /* The chosen way, in the card and at the head of the window. */
+  .glim-relay-way {
+    gap: var(--space-3);
+    padding: var(--space-7) var(--space-8);
+    border-radius: var(--radius-control);
+    background-color: var(--stone-surface2);
+  }
+  .glim-relay-way p {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--stone-text-sub);
+  }
+  .glim-relay-way-head {
     display: flex;
-    margin-inline-start: auto;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0;
+    font-size: var(--text-title);
+    font-weight: var(--font-weight-strong);
+    color: var(--stone-text);
+  }
+  .glim-relay-way-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .glim-relay-way-mark--glyph {
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--radius-control);
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+  .glim-relay-count {
+    display: flex;
     align-items: center;
     gap: var(--space-3);
     min-width: 0;
     font-size: var(--text-subline);
     color: var(--stone-text-sub);
   }
-  .glim-relay-readout .glim-meter-track--small { width: 5rem; }
-  /* On a narrow card the picker keeps the state beside it, and today's use takes the line below. */
-  @container glim-relay (width < 42rem) {
-    .glim-relay-readout {
-      order: 1;
-      flex-basis: 100%;
-      margin-inline-start: 0;
-    }
-    .glim-relay-readout + .glim-relay-state { margin-inline-start: auto; }
-  }
-  .glim-relay-main {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    align-items: start;
-    gap: var(--space-8) var(--space-12);
-  }
-  .glim-relay-facts {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: var(--text-body);
-    color: var(--stone-text);
-  }
-  .glim-relay-facts [data-glim="InfoBubble"] { margin-inline-start: var(--space-2); }
-  .glim-relay-fact {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-4);
-  }
-  .glim-relay-fact-glyph {
-    display: flex;
-    flex: none;
-    width: 1rem;
-    margin-top: var(--space-1);
-    color: var(--stone-text-sub);
-  }
-  .glim-relay-fact-text { min-width: 0; }
-  .glim-relay-glyph { display: flex; }
-  .glim-relay-lead { font-weight: 600; }
-  .glim-relay-said,
-  .glim-relay-error {
-    margin: 0;
-    font-size: var(--text-subline);
-    color: var(--stone-text-sub);
-  }
-  .glim-relay-error { color: var(--status-fail-text); }
+  .glim-relay-count .glim-meter-track--small { width: 5rem; }
   .glim-relay-warning {
     margin: 0;
     padding: var(--space-4) var(--space-6);
@@ -5121,52 +5135,121 @@
     font-size: var(--text-body);
     color: var(--stone-text);
   }
-  .glim-relay-check {
-    font-size: var(--text-body);
-    color: var(--stone-text-sub);
-  }
-  .glim-relay-check-title {
-    margin: 0;
-    font-size: var(--text-section);
-    font-weight: 600;
-    color: var(--stone-text);
-  }
-  .glim-relay-check p { margin: 0; }
-  .glim-relay-check-items {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    margin: 0;
-    padding-inline-start: var(--space-9);
-    list-style: disc;
-  }
-  .glim-relay-actions {
+  .glim-relay-foot {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: var(--space-4);
   }
-  .glim-relay-sees {
+
+  /* The relay card's window: as wide as its two columns of boxes want and as
+     tall as the screen, so its body scrolls only where the content still does
+     not fit. */
+  .glim-modal-card.glim-relay-window {
+    width: min(52rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: min(calc(100dvh - 2rem), 100%);
+  }
+  .glim-relay-window p {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+  .glim-relay-routes,
+  .glim-relay-box {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+  }
+  .glim-relay-window .glim-relay-routes > p { font-size: var(--text-title); }
+  .glim-relay-box {
+    padding: var(--space-6);
+    border-radius: var(--radius-card);
+    background-color: var(--stone-surface2);
+  }
+  .glim-relay-box--e2e { background-color: color-mix(in oklab, var(--status-ok-solid) 10%, var(--stone-surface2)); }
+  .glim-relay-box-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
     margin: 0;
-    font-size: var(--text-body);
+    font-size: var(--text-title);
+    font-weight: var(--font-weight-strong);
     color: var(--stone-text);
   }
-  .glim-relay-sees p { margin: 0; }
+  .glim-relay-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6);
+  }
+  .glim-relay-steps,
+  .glim-relay-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .glim-relay-steps { gap: var(--space-4); }
+  .glim-relay-list {
+    gap: var(--space-3);
+    font-size: var(--text-body);
+  }
+  .glim-relay-steps > li,
+  .glim-relay-list > li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .glim-relay-steps > li { gap: var(--space-4); }
+  .glim-relay-step {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+  .glim-relay-step-num,
+  .glim-relay-dot {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--stone-surface3);
+  }
+  .glim-relay-step-num {
+    font-size: var(--text-subline);
+    font-variant-numeric: tabular-nums;
+  }
+  .glim-relay-dot { color: var(--stone-text-sub); }
+  .glim-relay-dot--ok {
+    background-color: var(--status-ok-wash);
+    color: var(--status-ok-text);
+  }
+  .glim-relay-copy .glim-input { font-size: var(--text-subline); text-overflow: ellipsis; }
+  .glim-relay-copy .glim-btn { flex: none; }
 
-  /* The route picture, the one BombVault, KnightLoader and ArrowLoop share:
-     who runs the relay, and that only sealed letters pass it. Without motion
+  /* The route picture on its panel, the one BombVault, KnightLoader and
+     ArrowLoop share: who runs the relay, and that only sealed letters pass
+     it. The state badge sits in the panel's corner. Without motion
      every letter rests at its place in the picture. Text is sized in the
      picture's own units by relayRouteSvg. */
   .glim-relay-pic {
     --pic: color-mix(in oklab, var(--accent), var(--accent-ink));
+    position: relative;
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    padding: var(--space-8) var(--space-6) var(--space-4);
+    border-radius: var(--radius-control);
+    background-color: var(--stone-surface2);
   }
   .glim-relay-picture {
     display: block;
     width: 100%;
-    max-width: 27.5rem;
+    max-width: 30rem;
     height: auto;
     margin-inline: auto;
     overflow: visible;
@@ -5176,7 +5259,7 @@
      light half spans the plate and takes the plate's corners. */
   .glim-relay-area {
     rx: var(--radius-card);
-    fill: color-mix(in oklab, var(--stone-text) 3%, var(--stone-surface2));
+    fill: var(--stone-surface);
   }
   .glim-relay-area-lit {
     fill: color-mix(in oklab, var(--stone-text) 11%, var(--stone-surface2));
@@ -5190,20 +5273,6 @@
   /* ParleyPort's flag is near white and would melt into a light card. */
   [data-relay-node='relay'] > svg {
     filter: drop-shadow(0 0 0.6px light-dark(rgb(0 0 0 / 0.5), transparent));
-  }
-  /* The own relay draws in the card's hue, its lit half rounded with the box. */
-  .glim-relay-box-body { fill: var(--pic); }
-  .glim-relay-box-lit {
-    fill: color-mix(in oklab, var(--pic), white 22%);
-    clip-path: inset(0 round 10px);
-  }
-  .glim-relay-box-slot { fill: color-mix(in oklab, var(--pic) 70%, black); }
-  .glim-relay-box-led { fill: var(--stone-surface); }
-  .glim-relay-box-wave {
-    fill: none;
-    stroke: var(--pic);
-    stroke-width: 3;
-    stroke-linecap: round;
   }
   .glim-relay-pill {
     rx: var(--radius-pill);

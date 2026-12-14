@@ -1,28 +1,34 @@
-import { createMemo, createSignal, For, mergeProps, Show } from "solid-js";
+import { createMemo, createSignal, createUniqueId, For, mergeProps, onCleanup, Show } from "solid-js";
 import {
-  fill,
-  relayAddressField,
-  relayCheck,
-  relayFactGlyph,
-  relayFacts,
+  COPIED_MS,
+  copyText,
+  relayChecks,
+  relayCounter,
   relayFormsFor,
+  relayGlyph,
+  relayHidden,
   relayPlaintext,
-  relayReadout,
   relayRouteSvg,
-  relaySetup,
+  relayRoutes,
+  relaySaid,
+  relaySees,
+  relaySetupSteps,
   relayState,
+  relayWayLines,
+  relayWayMark,
+  relayWayTitle,
+  relayWays,
+  relayWindowTitle,
+  RELAY_RUN_COMMAND,
   type RelayCardText,
-  type RelayFact,
   type RelayForm,
+  type RelayGlyphName,
   type RelayUsage,
 } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
-import { CopyField } from "./CopyField.tsx";
-import { FieldRow } from "./FieldRow.tsx";
-import { IconClose, IconEye, IconResetArrow } from "./glyphs.tsx";
-import { InfoBubble } from "./InfoBubble.tsx";
+import { IconCheck, IconCopy } from "./glyphs.tsx";
 import { Meter } from "./Meter.tsx";
 import { Selector } from "./Selector.tsx";
 import { TextField } from "./TextField.tsx";
@@ -37,36 +43,31 @@ export type { RelayCardText, RelayForm, RelayUsage } from "@glimstone/core";
 export interface RelayCardProps {
   /** The card's words, `relayCardText(lang)` or the app's own. */
   text: RelayCardText;
-  /** The app's name, for the instance route. */
+  /** The app's name, for the picture of the instance way. */
   app: string;
-  /** The interface language, which writes today's use. */
+  /** The interface language, which writes today's traffic. */
   lang: string;
-  /** The route shown, `relayFormOf(config)` unless one was just picked. */
+  /** The chosen way, `relayFormOf(config)` unless one was just picked. */
   form: RelayForm;
-  /** The host of the project's relay, such as relay.example.org. */
-  projectHost: string;
-  /** The address the route asks for, as typed: the own relay on the own route, this instance from outside on the instance route. */
+  /** The address of the own ParleyPort, as typed. */
   address: string;
   /** Why the address was refused. */
   addressError?: string;
   connected: boolean;
   /** Whether this instance is in a group. The relay key comes from the group's words, so without one nothing is dialled. */
-  grouped: boolean;
-  /** Whether this instance is paired, which brings up what to check while the relay cannot be reached. */
-  paired?: boolean;
-  /** Today's use, when the relay reports it. A `daily` of 0 is a relay without a limit. */
+  grouped?: boolean;
+  /** A check runs right now, started by onRefresh or by the app itself. */
+  checking?: boolean;
+  /** What went through the relay today, both directions, with the daily limit where there is one. */
   usage?: RelayUsage;
-  /** Whether the others can reach this instance, which is what offers the instance route. */
+  /** Whether the others can reach this instance, which is what offers the instance way. */
   canServe?: boolean;
-  /** Whether this instance serves the relay at the moment. */
-  serving?: boolean;
-  /** How many instances use this one as their relay at the moment. */
-  serveClients?: number;
-  /** A route was picked. Picking the instance route means this instance serves, and the app stores that with the address. */
+  /** A way was picked. Picking the instance way means this instance serves. */
   onPick: (form: RelayForm) => void;
   onAddress: (address: string) => void;
+  /** Check the relay again. Without it the card has no such button. */
   onRefresh?: () => void;
-  /** The command that starts an own relay, such as a `docker run` line, offered to copy in the setup window of the own route. */
+  /** The command that starts ParleyPort, offered to copy in the window of the own way. Without one it is `RELAY_RUN_COMMAND`. */
   ownRelay?: string;
   /** The app's own logo as a URL or data URI, drawn for both instances in the picture. Without one they are accent dots. */
   mark?: string;
@@ -75,140 +76,189 @@ export interface RelayCardProps {
 }
 
 export function RelayCard(props: RelayCardProps) {
-  const p = mergeProps({ paired: false, canServe: false, serving: false, serveClients: 0 }, props);
-  const badge = createMemo(() => relayState({ form: p.form, grouped: p.grouped, connected: p.connected }, p.text));
-  const check = createMemo(() => relayCheck({ form: p.form, paired: p.paired, connected: p.connected, projectHost: p.projectHost }, p.text));
-  const facts = createMemo(() => relayFacts({ form: p.form, app: p.app, projectHost: p.projectHost }, p.text));
-  const readout = createMemo(() =>
-    relayReadout({ form: p.form, app: p.app, projectHost: p.projectHost, usage: p.usage, serving: p.serving, serveClients: p.serveClients }, p.text, p.lang),
-  );
-  const meter = () => {
-    const r = readout();
-    return r?.kind === "meter" ? r : null;
-  };
-  const setup = createMemo(() => relaySetup({ form: p.form, app: p.app, projectHost: p.projectHost }, p.text));
-  const [seesOpen, setSeesOpen] = createSignal(false);
-  const [setupOpen, setSetupOpen] = createSignal(false);
-  const closeAction = () => [{ label: p.text.close, labelKey: "common.close", glyph: <IconClose />, wayOut: true }];
-  const field = createMemo(() => relayAddressField(p.form, p.text, p.app));
+  const p = mergeProps({ grouped: true, checking: false, canServe: false }, props);
+  const state = createMemo(() => relayState({ form: p.form, connected: p.connected, grouped: p.grouped, address: p.address, checking: p.checking }, p.text));
+  const said = createMemo(() => relaySaid(p.form, state().status, p.address, p.text));
+  const counter = createMemo(() => (p.usage ? relayCounter(p.usage, p.text, p.lang) : undefined));
+  const [open, setOpen] = createSignal(false);
+  const field = createUniqueId();
   return (
     <div data-glim="RelayCard">
-      <Card title={p.text.title} hint={p.text.hint} hueIndex={p.hueIndex}>
-        <div class="glim-relay-body" data-relay-form={p.form}>
-          <div class="glim-relay-head">
-            <Selector
-              inline
-              activation="manual"
-              label={p.text.title}
-              value={p.form}
-              items={relayFormsFor(p.canServe).map((f) => ({ id: f, label: f === "instance" ? fill(p.text.instance, { app: p.app }) : p.text[f] }))}
-              onChange={(f) => p.onPick(f)}
-            />
-            <Show when={readout()}>
-              {(r) => (
-                <div class="glim-relay-readout" data-relay="readout" data-relay-readout={r().kind}>
-                  <Show when={meter()}>{(m) => <Meter size="small" value={m().value} label={m().text} valueText={m().text} />}</Show>
-                  <span class="glim-num">{r().text}</span>
-                  <Show when={meter()?.tip}>{(tip) => <InfoBubble tip={tip()} />}</Show>
-                </div>
-              )}
-            </Show>
-            <span class="glim-relay-state" data-relay="state">
-              <Badge tone={badge().tone} size="large">
-                {badge().word}
-              </Badge>
-            </span>
-          </div>
-          <div class="glim-relay-main">
-            <div class="glim-relay-column">
-              <Facts facts={facts()} />
-              <Show when={field()}>
-                {(f) => (
-                  <div class="glim-relay-control" data-relay="address">
-                    <FieldRow label={f().label}>
-                      <TextField mono dir="ltr" value={p.address} placeholder={f().example} error={p.addressError} onInput={(e) => p.onAddress(e.currentTarget.value)} />
-                    </FieldRow>
-                    <Show when={p.form === "own" && !p.addressError && relayPlaintext(p.address)}>
-                      <p class="glim-relay-warning" role="status">
-                        {p.text.plaintextWarning}
-                      </p>
+      <Card title={p.text.title} hueIndex={p.hueIndex}>
+        <div class="glim-relay-body" data-relay-form={p.form} data-relay-status={state().status}>
+          <div class="glim-relay-layout">
+            <div class="glim-relay-pic" data-relay="picture">
+              <span class="glim-relay-art" innerHTML={relayRouteSvg(p.form, p.text, p.app, p.mark)} />
+              <span class="glim-relay-state" data-relay="state">
+                <Badge tone={state().tone} size="large">
+                  {state().word}
+                </Badge>
+              </span>
+              <Show when={said()}>
+                <p class="glim-relay-said" data-relay="said" role="status">
+                  {said()}
+                </p>
+              </Show>
+            </div>
+            <div class="glim-relay-side">
+              <Selector
+                class="glim-relay-ways"
+                activation="manual"
+                equalWidth
+                buttonHeight
+                label={p.text.title}
+                value={p.form}
+                items={relayWays(p.text, p.app, relayFormsFor(p.canServe)).map((w) => ({ id: w.form, label: w.label, glyph: () => <Glyph name={w.form} /> }))}
+                onChange={(f) => p.onPick(f)}
+              />
+              <div class="glim-relay-way" data-relay="way">
+                <For each={relayWayLines(p.form, p.text)}>{(line) => <p>{line}</p>}</For>
+              </div>
+              <Show when={counter()}>
+                {(c) => (
+                  <div class="glim-relay-count" data-relay="count">
+                    <Show when={c().value !== undefined}>
+                      <Meter size="small" value={c().value ?? 0} label={c().text} valueText={c().text} />
                     </Show>
+                    <span class="glim-num">{c().text}</span>
                   </div>
                 )}
               </Show>
-              <Show when={check()}>
-                {(c) => (
-                  <section class="glim-relay-check" data-relay="check">
-                    <h3 class="glim-relay-check-title">{c().title}</h3>
-                    <p>{c().lead}</p>
-                    <ul class="glim-relay-check-items">
-                      <For each={c().items}>{(item) => <li>{item}</li>}</For>
-                    </ul>
-                  </section>
-                )}
+              <Show when={p.form === "own"}>
+                <div class="glim-relay-control" data-relay="address">
+                  <label for={field}>{p.text.address}</label>
+                  <TextField
+                    id={field}
+                    mono
+                    dir="ltr"
+                    spellcheck={false}
+                    autocomplete="off"
+                    value={p.address}
+                    placeholder={p.text.addressExample}
+                    error={p.addressError}
+                    onInput={(e) => p.onAddress(e.currentTarget.value)}
+                  />
+                  <Show when={!p.addressError && relayPlaintext(p.address)}>
+                    <p class="glim-relay-warning" role="status">
+                      {p.text.plaintextWarning}
+                    </p>
+                  </Show>
+                </div>
               </Show>
-              <div class="glim-relay-actions">
-                <Show when={setup()}>
-                  <Button tone="subtle" label={p.text.setupTitle} labelKey="relay.setupTitle" glyph={<SetupGlyph />} onClick={() => setSetupOpen(true)} />
+              <div class="glim-relay-foot">
+                <Show when={p.onRefresh}>
+                  {(refresh) => <Button tone="subtle" label={p.text.checkAgain} labelKey="relay.checkAgain" glyph={<Glyph name="check" />} busy={p.checking} onClick={() => refresh()()} />}
                 </Show>
-                <Button tone="subtle" label={p.text.seesTitle} labelKey="relay.seesTitle" glyph={<IconEye />} onClick={() => setSeesOpen(true)} />
-                <Show when={p.onRefresh && check()}>
-                  {(c) => <Button label={c().again} labelKey="relay.checkAgain" glyph={<IconResetArrow />} onClick={() => p.onRefresh?.()} />}
-                </Show>
+                <Button tone="subtle" label={p.text.more} labelKey="relay.more" glyph={<Glyph name="info" />} onClick={() => setOpen(true)} />
               </div>
             </div>
-            <div class="glim-relay-pic" innerHTML={relayRouteSvg(p.form, p.text, p.app, p.mark, p.address)} />
           </div>
         </div>
       </Card>
-      <Show when={seesOpen()}>
-        <Window title={p.text.seesTitle} size="normal" text={{ cancel: p.text.close, close: p.text.close }} actions={closeAction()} onClose={() => setSeesOpen(false)}>
-          <div class="glim-relay-sees" data-relay="sees">
-            <p>{p.text.seesLead}</p>
-            <p>
-              <strong class="glim-relay-lead">{p.text.seesLabel}</strong> {p.text.sees}
-            </p>
-            <p>
-              <strong class="glim-relay-lead">{p.text.notSeesLabel}</strong> {p.text.notSees}
-            </p>
-          </div>
-        </Window>
-      </Show>
-      <Show when={setupOpen() && setup()}>
-        {(steps) => (
-          <Window title={p.text.setupTitle} size="normal" text={{ cancel: p.text.close, close: p.text.close }} actions={closeAction()} onClose={() => setSetupOpen(false)}>
-            <div class="glim-relay-setup" data-relay="setup">
-              <Facts facts={steps()} />
-              <Show when={p.form === "own" && p.ownRelay}>
-                {(command) => (
-                  <div class="glim-relay-control" data-relay="run-own">
-                    <p class="glim-relay-said">{p.text.runOwn}</p>
-                    <CopyField value={command()} label={p.text.runOwn} text={{ copy: p.text.copy, copied: p.text.copied }} />
-                  </div>
-                )}
-              </Show>
-            </div>
-          </Window>
-        )}
+      <Show when={open()}>
+        <RelayWindow text={p.text} form={p.form} command={p.ownRelay ?? RELAY_RUN_COMMAND} onClose={() => setOpen(false)} />
       </Show>
     </div>
   );
 }
 
-function Facts(props: { facts: RelayFact[] }) {
+function RelayWindow(props: { text: RelayCardText; form: RelayForm; command: string; onClose: () => void }) {
+  const close = () => [{ label: props.text.close, labelKey: "common.close", glyph: <IconCheck />, primary: true, wayOut: true }];
   return (
-    <ul class="glim-relay-facts">
-      <For each={props.facts}>
-        {(f) => (
-          <li class="glim-relay-fact" data-relay-fact={f.kind}>
-            <span class="glim-relay-fact-glyph" innerHTML={relayFactGlyph(f.kind)} />
-            <span class="glim-relay-fact-text">
-              <Show when={f.lead}>
-                <strong class="glim-relay-lead">{f.lead}</strong>{" "}
-              </Show>
-              {f.text}
-              <Show when={f.tip}>{(tip) => <InfoBubble tip={tip()} />}</Show>
-            </span>
+    <Window title={relayWindowTitle(props.form, props.text)} class="glim-relay-window" text={{ cancel: props.text.close, close: props.text.close }} actions={close()} onClose={props.onClose}>
+      <section class="glim-relay-routes" data-relay="routes">
+        <p>{props.text.routesLead}</p>
+        <Steps items={relayRoutes(props.text)} />
+      </section>
+      <section class="glim-relay-way" data-relay="way">
+        <h3 class="glim-relay-way-head">
+          <span class={props.form === "instance" ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} innerHTML={relayWayMark(props.form)} />
+          {relayWayTitle(props.form, props.text)}
+        </h3>
+        <For each={relayWayLines(props.form, props.text)}>{(line) => <p>{line}</p>}</For>
+      </section>
+      <section class="glim-relay-box" data-relay="setup">
+        <h3 class="glim-relay-box-head">
+          <Glyph name="settings" px={18} />
+          {props.text.setupTitle}
+        </h3>
+        <ol class="glim-relay-steps">
+          <For each={relaySetupSteps(props.form, props.text)}>
+            {(step, i) => (
+              <li>
+                <span class="glim-relay-step-num">{i() + 1}</span>
+                <div class="glim-relay-step">
+                  <p>{step.text}</p>
+                  <Show when={step.command}>
+                    <Command value={props.command} label={props.text.commandLabel} text={props.text} />
+                  </Show>
+                </div>
+              </li>
+            )}
+          </For>
+        </ol>
+      </section>
+      <section class="glim-relay-box glim-relay-box--e2e" data-relay="e2e">
+        <h3 class="glim-relay-box-head">
+          <Glyph name="lock" px={14} class="glim-relay-dot glim-relay-dot--ok" />
+          {props.text.e2eTitle}
+        </h3>
+        <p>{props.text.e2e}</p>
+      </section>
+      <div class="glim-relay-pair">
+        <section class="glim-relay-box" data-relay="sees">
+          <h3 class="glim-relay-box-head">
+            <Glyph name="eye" px={18} />
+            {props.text.seesTitle}
+          </h3>
+          <p>{props.text.seesLead}</p>
+          <List items={relaySees(props.text)} glyph="eye" />
+        </section>
+        <section class="glim-relay-box" data-relay="hidden">
+          <h3 class="glim-relay-box-head">
+            <Glyph name="eyeOff" px={18} />
+            {props.text.notSeesTitle}
+          </h3>
+          <List items={relayHidden(props.text)} glyph="lock" ok />
+        </section>
+      </div>
+      <section class="glim-relay-box" data-relay="check">
+        <h3 class="glim-relay-box-head">
+          <Glyph name="check" px={18} />
+          {props.text.checkTitle}
+        </h3>
+        <p>{props.text.checkLead}</p>
+        <List items={relayChecks(props.form, props.text)} glyph="tick" />
+      </section>
+    </Window>
+  );
+}
+
+function Steps(props: { items: string[] }) {
+  return (
+    <ol class="glim-relay-steps">
+      <For each={props.items}>
+        {(item, i) => (
+          <li>
+            <span class="glim-relay-step-num">{i() + 1}</span>
+            <div class="glim-relay-step">
+              <p>{item}</p>
+            </div>
+          </li>
+        )}
+      </For>
+    </ol>
+  );
+}
+
+function List(props: { items: string[]; glyph: RelayGlyphName; ok?: boolean }) {
+  return (
+    <ul class="glim-relay-list">
+      <For each={props.items}>
+        {(item) => (
+          <li>
+            <Glyph name={props.glyph} px={14} class={props.ok ? "glim-relay-dot glim-relay-dot--ok" : "glim-relay-dot"} />
+            {item}
           </li>
         )}
       </For>
@@ -216,5 +266,25 @@ function Facts(props: { facts: RelayFact[] }) {
   );
 }
 
-// The setup steps read as a checklist, the glyph their need line carries.
-const SetupGlyph = () => <span class="glim-relay-glyph" innerHTML={relayFactGlyph("need")} />;
+// The command in a read-only field with its copy button, which says Copied for a moment.
+function Command(props: { value: string; label: string; text: RelayCardText }) {
+  const [copied, setCopied] = createSignal(false);
+  let timer: number | undefined;
+  onCleanup(() => clearTimeout(timer));
+  async function copy() {
+    if (!(await copyText(props.value))) return;
+    setCopied(true);
+    clearTimeout(timer);
+    timer = window.setTimeout(() => setCopied(false), COPIED_MS);
+  }
+  return (
+    <span class="glim-copy glim-relay-copy" data-relay="command">
+      <TextField mono readOnly dir="ltr" value={props.value} label={props.label} />
+      <Button tone="subtle" label={copied() ? props.text.copied : props.text.copy} labelKey={copied() ? "copied" : "copy"} glyph={copied() ? <IconCheck /> : <IconCopy />} onClick={copy} />
+    </span>
+  );
+}
+
+function Glyph(props: { name: RelayGlyphName; px?: number; class?: string }) {
+  return <span class={props.class ?? "glim-relay-glyph"} innerHTML={relayGlyph(props.name, props.px)} />;
+}

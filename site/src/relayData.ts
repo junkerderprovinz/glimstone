@@ -1,15 +1,16 @@
-// A made-up app for the relay demos. Every route but the project's stands
-// unreachable, so the demo shows what to check. The project relay reports a day
-// that is two fifths used, and the own relay its traffic without a limit.
+// A made-up app for the relay demos. ParleyPort and this instance stand
+// connected and the own relay does not answer, so the demo shows every state.
+// ParleyPort reports a day against its limit, the other two their traffic alone.
 import { relayCardTextEn, type RelayForm, type RelayUsage } from "@glimstone/core";
 
 export const RELAY_TEXT = relayCardTextEn;
 
 export const RELAY_APP = "Bravo";
 
-export const RELAY_HOST = "relay.example.org";
+export const RELAY_ADDRESS = "relay.example.org:8760";
 
-export const RELAY_RUN = "docker run -d --name relay -p 8443:8443 example/relay";
+// How long the demo's check takes, long enough to see it run.
+export const RELAY_CHECK_MS = 1200;
 
 // Bravo's logo, a mark of its own colours as an app would hand in its file.
 const BRAVO_MARK =
@@ -17,11 +18,12 @@ const BRAVO_MARK =
 
 export const RELAY_MARK = `data:image/svg+xml,${encodeURIComponent(BRAVO_MARK)}`;
 
-const USAGE: Partial<Record<RelayForm, RelayUsage>> = {
-  project: { used: 800_000_000, daily: 2_000_000_000 },
-  own: { used: 1_234_000_000, daily: 0 },
+const USAGE: Record<RelayForm, RelayUsage> = {
+  project: { used: 340_000_000, daily: 2_000_000_000 },
+  own: { used: 1_200_000_000 },
+  instance: { used: 860_000_000 },
 };
 
 export const relayUsage = (form: RelayForm) => USAGE[form];
 
-export const relayConnected = (form: RelayForm) => form === "project";
+export const relayConnected = (form: RelayForm) => form !== "own";
