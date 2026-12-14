@@ -355,6 +355,7 @@
   --brand-unraid-to: #ff8d30;
   --brand-mos: #26a269;
   --brand-umbrel: light-dark(#5351f3, #7d7bf6);
+  --brand-truenas: #0095d5;
   --brand-windows: light-dark(#0078d4, #2b88d8);
   --brand-flatpak: #4a90d9;
   --brand-github: light-dark(#181717, #ffffff);
@@ -3166,6 +3167,7 @@
   .glim-flatpak-mark { color: var(--brand-flatpak); }
   .glim-mos-mark { color: var(--brand-mos); }
   .glim-umbrel-mark { color: var(--brand-umbrel); }
+  .glim-truenas-mark { color: var(--brand-truenas); }
   .glim-paypal-mark { color: var(--brand-paypal); }
   .glim-bitcoin-mark { color: var(--brand-bitcoin); }
   .glim-github-mark { color: var(--brand-github); }
@@ -3199,6 +3201,7 @@
       --brand-flatpak: var(--tile-ink);
       --brand-mos: var(--tile-ink);
       --brand-umbrel: var(--tile-ink);
+      --brand-truenas: var(--tile-ink);
       --brand-unraid-from: var(--tile-ink);
       --brand-unraid-to: var(--tile-ink);
     }
@@ -3234,6 +3237,7 @@
      ground, so the lit tile carries a ring. 16.5:1. */
   .glim-tile-zimaos  { --tile: #f4f4f4; --tile-ink: #161616; --tile-edge: #a8a8a8; }
   .glim-tile-umbrel  { --tile: #5351f3; --tile-ink: #ffffff; } /* 5.5:1 */
+  .glim-tile-truenas { --tile: #0095d5; --tile-ink: #ffffff; } /* 3.3:1 */
   .glim-tile-zip     { --tile: #4d5562; --tile-ink: #ffffff; } /* 7.5:1 */
   .glim-tile-github  { --tile: #181717; --tile-ink: #ffffff; } /* 17.9:1 */
   .glim-tile-discord { --tile: #5865f2; --tile-ink: #ffffff; } /* 4.6:1 */

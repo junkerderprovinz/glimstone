@@ -247,6 +247,10 @@
         }
       }
     },
+    "brand-truenas": {
+      "$value": "#0095d5",
+      "$type": "color"
+    },
     "brand-windows": {
       "$value": "#0078d4",
       "$type": "color",

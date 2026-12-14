@@ -1,3 +1,8 @@
+## Unreleased
+
+- `GlimTheme` gains `brandTruenas`, the TrueNAS mark's colour, written from the tokens.
+- A `GlimTheme` you build with its constructor passes `brandTruenas` as well.
+
 ## 5.1.2
 
 - No changes for Flutter. The language picker, the region picker's width, the hug select in a row and the time field's wheel are in the web packages.

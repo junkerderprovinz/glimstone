@@ -15,10 +15,13 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **`RelayCardText` gains `seesLead` and `setupTitle`**, the first sentence of the window on what the relay sees and the name of the Setup button and window. An app with texts of its own adds both, and its `runOwn` now points to the relay card, not to a field above it.
 - **`RelayCardText` swaps `selfHosted` for `yourRelay`**, the name under the own relay in the picture. An app with texts of its own renames the key and words it as "Your relay". `relayRouteSvg` takes the own relay's address as a fifth argument, and the four `RelayCard` components pass it on by themselves.
 - **An app with its own copy of `tokens.css` takes it again** for the relay card's row of buttons, the head row and the own relay's picture.
+- **TrueNAS:** give the button `brand="truenas"`, `mark={<BrandMark svg={TRUENAS_SVG} />}` and `markClass="glim-truenas-mark"`. An app that keeps its own copy of the tokens takes `--brand-truenas`, its line in the lit tile's block, `.glim-truenas-mark` and `.glim-tile-truenas` from `tokens.css`, and can drop a tile of its own for TrueNAS.
+- **Flutter:** `GlimTheme` gains `brandTruenas`. A `GlimTheme` you build with its constructor passes it as well.
 
 ## ✨ Added
 
 - **`ConfirmButton`** in React, Vue, Solid and Svelte, in all 42 languages. It rests in the accent like every button. The first press turns its words into the question, such as "Really delete?", in the solid danger hue, and the second press does it. A glyph-only button grows to ask. It falls back after four seconds, on Escape and when focus or a press goes elsewhere. `delete`, `remove`, `overwrite` and `wipe` bring their questions, and `question` takes an app's own. It replaces every confirmation by a typed name (rule 58).
+- **`TRUENAS_SVG`** in `appMarks.ts`, Simple Icons' path of the TrueNAS mark (CC0), with `--brand-truenas`, `.glim-truenas-mark`, `.glim-tile-truenas` and `"truenas"` among the `ReadmeBrand`s.
 
 ## 🎨 Design
 
@@ -37,6 +40,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **The house pictures stand on nothing.** The plinths under the empty and choice pictures, the shadow under the empty box and the cables beside the plug and socket are gone, and so is `.glim-art-rim`. A line in a picture is only the way something travels.
 - **No card, panel or tile draws a line round itself.** `--elevation-raised` and `--elevation-tile` lose their 1px contact ring in every light mode, so a surface stands on its fill and its shadow. The contrast step still rings it in the border colour.
 - **A choice tile's glyph chip lies flat,** without the hard ledge under it.
+- **TrueNAS's tile** is the blue of its mark, `#0095d5`, with white ink at 3.3:1. At rest its mark keeps that blue on both themes: it reads 3.2:1 on the dark theme's lightest README tile, so unlike Umbrel's violet it needs no lift.
 
 ## 5.1.2 - 2026-12-11
 
