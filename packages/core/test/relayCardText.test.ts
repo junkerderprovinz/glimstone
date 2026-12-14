@@ -53,3 +53,10 @@ test('a regional language takes its base table, and an unknown one English', () 
   assert.equal(relayCardText('de-AT').own, 'Selbstgehostet');
   assert.equal(relayCardText('xx').own, en.own);
 });
+
+test('Italian names the self-hosted way in Italian', () => {
+  const it = relayCardText('it');
+  for (const key of ['own', 'ownTitle', 'moreOwn', 'selfHosted'] as const) {
+    assert.match(it[key], /auto-ospitato/i, `it.${key}`);
+  }
+});
