@@ -6,15 +6,17 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🧩 Adopting apps
 
-- **The instance route of `RelayCard` means this instance serves the relay.** Picking it stores `serve` together with the mode `relayModeOf` gives, which is `"project"`, so the instance stays where the others still find it. `relayFormOf` shows the instance route only while the instance serves.
-- **On the instance route the address is this instance's own, as reached from outside.** Pass it as `address` there and keep the own relay's address for the own route. The kit tells the group where that relay is, and the others follow it without an address of their own.
-- **`onServe` is gone,** and so are the texts `serve` and `serveHint`. An app with texts of its own adds `serveAddress`, the label of that field.
-- **`RelayMode` no longer has `"off"`,** and `RELAY_FORMS` holds three routes. An app maps a stored `"off"` to `"project"`. The texts `off`, `offSentence`, `offNeed` and `picOff` are gone, and `hint` says how files travel.
-- **`RelayCardText` gains `usedTodayOpen`** ("Today {used}"), the use of an own relay without a limit, and loses `projectNeed`. An app with texts of its own adds the one and drops the other. `usage` with `daily: 0` now means a relay without a limit and shows its traffic.
-- **`relayFacts` takes no language any more** and returns only the route and e2e facts. What an own relay or an instance needs comes from the new `relaySetup`, null on the project relay. Today's use comes from the new `relayReadout`, and `RelayCardInput` takes `serving` and `serveClients` for it.
-- **`RelayCardText` gains `seesLead` and `setupTitle`**, the first sentence of the window on what the relay sees and the name of the Setup button and window. An app with texts of its own adds both, and its `runOwn` now points to the relay card, not to a field above it.
-- **`RelayCardText` swaps `selfHosted` for `yourRelay`**, the name under the own relay in the picture. An app with texts of its own renames the key and words it as "Your relay". `relayRouteSvg` takes the own relay's address as a fifth argument, and the four `RelayCard` components pass it on by themselves.
-- **An app with its own copy of `tokens.css` takes it again** for the relay card's row of buttons, the head row and the own relay's picture.
+- **The instance way of `RelayCard` means this instance serves the relay.** Picking it stores `serve` together with the mode `relayModeOf` gives, which is `"project"`, so the instance stays where the others still find it. `relayFormOf` takes `{ mode, serve }` and shows the instance way only while the instance serves.
+- **`RelayMode` no longer has `"off"`,** and `RELAY_FORMS` holds three ways. An app maps a stored `"off"` to `"project"`.
+- **`RelayCard` asks for an address only on the self-hosted way.** Pass the address of the own ParleyPort as `address`. The instance way takes none, since the others follow this instance by themselves.
+- **`RelayCard` drops `projectHost`, `paired`, `serving`, `serveClients` and `onServe`, and `grouped` turns optional,** true when missing. The new `checking` puts Checking on the badge and the busy ring on Check again while the app checks. `ownRelay` falls back to `RELAY_RUN_COMMAND`, the Docker command that starts ParleyPort.
+- **`RelayUsage.daily` is optional.** Missing or 0 is a relay without a limit, and the card then shows the amount alone.
+- **`relayState` takes `{ form, connected, grouped?, address?, checking? }` and returns a `status` beside `tone` and `word`.** The tone can be `"fail"`, and an empty address on the self-hosted way reads Address missing. `relaySaid` writes the sentence under the picture from that status.
+- **The core helpers follow the card.** `relayFacts`, `RelayFact`, `RelayCardInput`, `relayCheck`, `relayFactGlyph` and `relayAddressExample` are gone. In their place come `relayWays`, `relayWayTitle`, `relayWayLines`, `relayCounter`, `relayWindowTitle`, `relayRoutes`, `relaySetupSteps`, `relaySees`, `relayHidden`, `relayChecks`, `relayFormsFor`, `relayGlyph`, `relayWayMark` and `RELAY_RUN_COMMAND`.
+- **`RelayCardText` loses `hint`, `off`, `offSentence`, `offNeed`, `picOff`, `needLabel`, `projectNeed`, `ownNeed`, `instanceNeed`, `serve`, `serveHint`, `serveClients`, `instanceCert`, `instanceCertTip`, `e2eTip`, `seesLabel`, `sees`, `notSeesLabel`, `notSees`, `checkProject`, `checkOwn`, `checkFilter` and `runOwn`.** An app with texts of its own drops them.
+- **`RelayCardText` gains the words of the new card and its window:** `ownTitle`, `projectSub`, `ownSub`, `instanceSub`, `usedTodayOpen`, `addressExample`, `checking`, `addressMissing`, `okProject`, `okOwn`, `okInstance`, `failProject`, `failOwn`, `failInstance`, `unsetOwn`, `checkingSaid`, `more`, `moreProject`, `moreOwn`, `moreInstance`, `routesLead`, `routeLan`, `routeYggdrasil`, `routeRelay`, `setupTitle`, `setupProject`, `setupOwnInstall`, `setupOwnReach`, `setupOwnAddress`, `commandLabel`, `setupInstanceReach`, `setupInstancePath`, `setupInstanceDone`, `e2eTitle`, `seesLead`, `seesFor`, `seesSize`, `seesIp`, `notSeesTitle`, `notSeesContent`, `notSeesFiles`, `notSeesWords`, `checkInternet`, `checkProjectFilter`, `checkOwnRunning`, `checkOwnFilter`, `checkInstanceReach`, `checkInstanceProxy` and `checkInstanceFirewall`. An app with texts of its own adds them in its languages.
+- **Some `RelayCardText` keys keep their name and change their words.** `project` reads ParleyPort, `own` Self-hosted, `instance` This instance without `{app}`, `address` Address of your ParleyPort, `notConnected` No connection, `usedToday` "Transferred today: {used} of {daily}", `checkTitle` What you can check, and `selfHosted` is the lower-case tag under ParleyPort in the picture.
+- **An app with its own copy of `tokens.css` takes it again** for the relay card's layout, its picture panel and its window.
 
 ## ✨ Added
 
@@ -22,15 +24,14 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🎨 Design
 
-- **One address field and no switch for an instance that serves the relay.** An instance nobody else reaches does not offer the route.
 - **The relay card calls the project's free relay ParleyPort** in all 42 languages, where it read "Project relay". It is the relay the project runs for every group.
-- **The relay card has no route without a relay.** Its hint says that files go straight between the instances and the picked relay carries them only when that fails, so the picker shows three relays and the picture no longer draws a stopped letter.
-- **The relay card carries fewer words.** Today's use stands right of the picker as a short meter with the project relay's limits in an info bubble, or as a plain amount for an own relay without a limit, and the count of connected instances takes that spot while this instance serves. The body keeps the route and the encryption line, and what the relay sees opens in a window behind a button.
-- **Today's use stands right beside the relay card's state**, both at the end of the head row.
-- **The relay card's setup steps open in a Setup window.** On an own relay or an instance a subtle Setup button opens what the route needs, the certificate line and the command that starts an own relay.
-- **The relay card's buttons stand side by side in one row**: Setup, What the relay sees, and Check again while the check shows.
-- **The window on what the relay sees is wider and first says what the relay is**, in all 42 languages.
-- **The own route shows a relay of its own in the middle of the picture,** a small sending box in the card's hue, lit from the top left like the plates, named "Your relay" with the host it is reached at. It used to carry ParleyPort's flag with a self-hosted tag.
+- **The relay card shows its picture first, with the state on it.** A badge in the picture's corner says Connected, No connection, Checking, Address missing or No group yet, and a sentence under the picture says the same in words. On a wide card the controls stand beside the picture, on a narrow one under it.
+- **Three ways stand in one picker beside the picture: ParleyPort, Self-hosted and This instance.** There is no way without a relay, and This instance shows only where the others can reach it, with no switch of its own. Under the picker a line says what the picked way is, and only ParleyPort names its limits.
+- **Today's traffic stands under the picked way,** as a short meter with "Transferred today: 340 MB of 2 GB" against a daily limit, or as the amount alone for a relay without one.
+- **Only the self-hosted way asks for an address,** and an address without TLS gets a warning.
+- **Check again and Info & setup stand at the foot of the card.** Check again shows its busy ring while the check runs.
+- **Everything else waits in one window named after the way,** such as "All about your self-hosted relay", in all 42 languages. It shows how a message travels, the way itself, the setup steps for it, the end-to-end encryption, what the relay sees and does not see, and what to check. On the self-hosted way the first step carries the Docker command with a Copy button.
+- **A window passes a read-only field over when it takes the focus,** so a field that only shows a value, such as a command to copy, keeps showing its start.
 - **A card that holds an empty state's picture draws no line round it.** It keeps the raised shadow and drops the light edge, the contact ring and the hairline, through the new `--elevation-bare`.
 - **The yellow parts of an empty state's picture drift quicker and further**, like those in a choice tile, so Firefox draws the drift smoothly instead of letting it stand still and hop.
 - **A travelling parcel and its station lean a degree while they move**, through the new dial `--motion-travel-tilt` (0deg at off), so Firefox no longer snaps their slide to whole pixels.
