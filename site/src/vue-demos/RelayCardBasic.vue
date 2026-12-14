@@ -1,21 +1,27 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { RelayCard, type RelayForm } from "@glimstone/vue";
-import { RELAY_APP, RELAY_HOST, RELAY_MARK, RELAY_RUN, RELAY_TEXT, relayConnected, relayUsage } from "../relayData";
+import { RELAY_ADDRESS, RELAY_APP, RELAY_CHECK_MS, RELAY_MARK, RELAY_TEXT, relayConnected, relayUsage } from "../relayData";
 
-// A paired instance of a made-up app on the project's relay. Every other route
-// stands unreachable, so it shows what to check.
+// An instance of a made-up app on ParleyPort. Its own relay does not answer,
+// so that way shows what fails, and Check again runs for a moment.
 const form = ref<RelayForm>("project");
-const address = ref("");
+const address = ref(RELAY_ADDRESS);
+const checking = ref(false);
 const said = ref("Nothing yet");
 
 function pick(f: RelayForm) {
   form.value = f;
-  said.value = `Route: ${f}`;
+  said.value = `Way: ${f}`;
 }
 function type(a: string) {
   address.value = a;
   said.value = `Address: ${a}`;
+}
+function refresh() {
+  checking.value = true;
+  said.value = "Checked again";
+  setTimeout(() => (checking.value = false), RELAY_CHECK_MS);
 }
 </script>
 
@@ -26,19 +32,14 @@ function type(a: string) {
       :app="RELAY_APP"
       lang="en"
       :form="form"
-      :project-host="RELAY_HOST"
       :address="address"
       @update:address="type"
       :connected="relayConnected(form)"
-      grouped
-      paired
+      :checking="checking"
       :usage="relayUsage(form)"
       can-serve
-      :serving="form === 'instance'"
-      :serve-clients="2"
       :on-pick="pick"
-      :on-refresh="() => (said = 'Checked again')"
-      :own-relay="RELAY_RUN"
+      :on-refresh="refresh"
       :mark="RELAY_MARK"
     />
     <output data-hook="said">{{ said }}</output>

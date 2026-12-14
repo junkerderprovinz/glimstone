@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { RelayCard, type RelayForm } from "@glimstone/react";
-import { RELAY_APP, RELAY_HOST, RELAY_MARK, RELAY_RUN, RELAY_TEXT, relayConnected, relayUsage } from "../relayData";
+import { RELAY_ADDRESS, RELAY_APP, RELAY_CHECK_MS, RELAY_MARK, RELAY_TEXT, relayConnected, relayUsage } from "../relayData";
 
-// A paired instance of a made-up app on the project's relay. Every other route
-// stands unreachable, so it shows what to check.
+// An instance of a made-up app on ParleyPort. Its own relay does not answer,
+// so that way shows what fails, and Check again runs for a moment.
 export default function RelayCardBasic() {
   const [form, setForm] = useState<RelayForm>("project");
-  const [address, setAddress] = useState("");
+  const [address, setAddress] = useState(RELAY_ADDRESS);
+  const [checking, setChecking] = useState(false);
   const [said, setSaid] = useState("Nothing yet");
   return (
     <div className="relay-card-demo">
@@ -15,25 +16,24 @@ export default function RelayCardBasic() {
         app={RELAY_APP}
         lang="en"
         form={form}
-        projectHost={RELAY_HOST}
         address={address}
         connected={relayConnected(form)}
-        grouped
-        paired
+        checking={checking}
         usage={relayUsage(form)}
         canServe
-        serving={form === "instance"}
-        serveClients={2}
         onPick={(f) => {
           setForm(f);
-          setSaid(`Route: ${f}`);
+          setSaid(`Way: ${f}`);
         }}
         onAddress={(a) => {
           setAddress(a);
           setSaid(`Address: ${a}`);
         }}
-        onRefresh={() => setSaid("Checked again")}
-        ownRelay={RELAY_RUN}
+        onRefresh={() => {
+          setChecking(true);
+          setSaid("Checked again");
+          setTimeout(() => setChecking(false), RELAY_CHECK_MS);
+        }}
         mark={RELAY_MARK}
       />
       <output data-hook="said">{said}</output>

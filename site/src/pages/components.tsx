@@ -1233,14 +1233,14 @@ export function RelayCardPage() {
     <>
       <p className="lead">
         The settings card "Relay" of an app on the ParleyPort kit: which relay carries a group of paired instances between
-        networks, what each route needs, today's use and what to check when the relay cannot be reached. The app keeps
-        the setting and passes it in.
+        networks, whether it answers, and today's traffic. Everything else, from setup to what the relay sees, waits in
+        one window behind Info &amp; setup. The app keeps the setting and passes it in.
       </p>
       <Head file="react/RelayCard.tsx" />
       <Demo name="RelayCardBasic" />
       <Usage
         code={`import { RelayCard } from "@glimstone/vue";
-import { relayFormOf, relayHost, relayModeOf } from "@glimstone/core";
+import { relayFormOf, relayModeOf } from "@glimstone/core";
 import { relayCardText } from "@glimstone/core/relayCardTexts";
 
 const form = computed(() => relayFormOf(relay));
@@ -1250,50 +1250,46 @@ const form = computed(() => relayFormOf(relay));
   app="ArrowLoop"
   :lang="lang"
   :form="form"
-  :project-host="relayHost(relay.projectRelayUrl)"
-  :address="form === 'instance' ? relay.serveUrl : relay.relayUrl"
-  @update:address="(url) => saveLater(form === 'instance' ? { serveUrl: url } : { relayUrl: url })"
+  :address="relay.relayUrl"
+  @update:address="(url) => saveLater({ relayUrl: url })"
   :connected="relay.connected"
   :grouped="group.active"
-  :paired="paired"
+  :checking="relay.checking"
   :usage="relay.usage"
   :can-serve="relay.canServe"
-  :serving="relay.serve"
-  :serve-clients="relay.serveClients"
   :on-pick="(picked) => save({ mode: relayModeOf(picked), serve: picked === 'instance' })"
-  :on-refresh="reload"
-  own-relay="docker run -d -p 8443:8443 example/relay"
+  :on-refresh="recheck"
 />`}
       />
       <H2>Rules</H2>
       <ul>
-        <li>Three routes in one picker: the project's relay, an own relay, or an instance of the app. The hint says files go straight between the instances and the picked relay carries them only when that fails.</li>
         <li>
-          Each route says what it is, and the facts stop at the encryption line. What an own relay or an instance needs
-          sits in a Setup window, and what the relay sees in a window of its own that first says what the relay is.
+          The picture comes first. A badge in its corner says whether the relay answers, and a sentence under it says the
+          same in words, naming the host of an own ParleyPort.
         </li>
         <li>
-          The buttons stand side by side in one row under the facts: Setup where the route needs it and What the relay
-          sees, both subtle, and Check again while the check shows.
+          Three ways in one picker: ParleyPort, a self-hosted ParleyPort, or this instance. The last one stands there only
+          when the others can reach this instance. Under the picker the card says what the picked way is.
         </li>
         <li>
-          Today's use stands right beside the state at the end of the row: a short meter against a daily limit, with the
-          project relay's limits in its info bubble, or only the amount for an own relay without a limit
-          (<code>daily: 0</code>). An own relay is never called limited. On a narrow card the use takes the line under
-          the picker.
-        </li>
-        <li>An address without TLS gets a warning, since the relay key then travels in the clear.</li>
-        <li>
-          The instance route means this instance serves the relay. The others follow it by themselves, so only this
-          instance takes an address: where it is reached from outside. Beside the state it counts who is connected. An
-          instance nobody else reaches does not offer it.
+          Today's traffic stands under that: a short meter in front of it against a daily limit, or the amount alone for
+          a relay without one. Only ParleyPort names its limits.
         </li>
         <li>
-          With <code>ownRelay</code>, the own route's Setup window shows the command that starts a relay, in a field with
-          a Copy button.
+          Only the self-hosted way asks for an address. Left empty, the badge says Address missing, and an address
+          without TLS gets a warning, since the relay key then travels in the clear.
         </li>
-        <li>Once the instance is paired and its relay cannot be reached, the card says what to check.</li>
-        <li>The picture shows two networks, an instance in each and how a message gets across.</li>
+        <li>
+          Check again and Info &amp; setup stand side by side at the foot, both subtle. Check again shows its busy ring
+          while <code>checking</code> is set.
+        </li>
+        <li>
+          The window behind Info &amp; setup is named after the way. It lists how a message travels, the way itself, the
+          setup steps for it, the encryption, what the relay sees and does not see, and what to check. On the self-hosted
+          way the first step carries the Docker command with a Copy button, <code>ownRelay</code> if the app hands in its
+          own.
+        </li>
+        <li>On a wide card the picture and the controls stand side by side. On a narrow one the picture comes first.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="RelayCard" />

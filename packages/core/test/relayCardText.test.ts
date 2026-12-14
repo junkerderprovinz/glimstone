@@ -50,6 +50,6 @@ test('the tables keep to the glossary', () => {
 });
 
 test('a regional language takes its base table, and an unknown one English', () => {
-  assert.equal(relayCardText('de-AT').own, 'Eigenes Relay');
+  assert.equal(relayCardText('de-AT').own, 'Selbstgehostet');
   assert.equal(relayCardText('xx').own, en.own);
 });

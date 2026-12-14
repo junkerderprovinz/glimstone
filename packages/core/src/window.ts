@@ -100,11 +100,12 @@ export function windowIsOpen(): boolean {
   return stack.length > 0;
 }
 
-const FIELD = 'input:not([type="file"]):not([type="hidden"]):not([disabled]), textarea:not([disabled])';
+const FIELD = 'input:not([type="file"]):not([type="hidden"]):not([disabled]):not([readonly]), textarea:not([disabled]):not([readonly])';
 
 /**
- * Where focus goes as a window opens: its first field, so typing can start at
- * once, or else the last button of its foot, the forward action.
+ * Where focus goes as a window opens: its first field that takes typing, so
+ * typing can start at once, or else the last button of its foot, the forward
+ * action.
  */
 export function windowFocusTarget(card: HTMLElement): HTMLElement | null {
   const foot = card.querySelectorAll<HTMLElement>(".glim-modal-foot button:not([disabled])");

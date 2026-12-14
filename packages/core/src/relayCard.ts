@@ -1,220 +1,257 @@
 // The settings card "Relay" ("The relay card" in the design language): which
-// relay carries a group of paired instances between networks, what each route
-// needs, today's use and what to check when it cannot be reached. The app keeps
-// the setting and passes values in, so the card names no route of the app's
-// and works for every app built on the ParleyPort kit.
+// relay carries a group of paired instances between networks, how it is doing
+// and today's traffic, with everything else in its window. The app keeps the
+// setting and passes values in, so the card names no route of the app's and
+// works for every app built on the ParleyPort kit.
 
 import { fill } from "./fortressText.ts";
 import { PARLEYPORT_SVG } from "./relayMarks.ts";
 
-/** The routes in the order the picker shows them. */
+/** The ways in the order the picker shows them. */
 export const RELAY_FORMS = ["project", "own", "instance"] as const;
 
-/** The project's relay, one of the owner's own, or this instance serving the relay for its group. */
+/** The project's ParleyPort, one the owner hosts, or this instance serving the relay for its group. */
 export type RelayForm = (typeof RELAY_FORMS)[number];
 
 /** The relay this instance dials itself. An instance that serves the relay dials the project relay as well, where the others still find it. */
 export type RelayMode = "project" | "own";
 
-/** What the relay carried for the group today against what it carries a day, as the kit's usage frame reports it. A `daily` of 0 is a relay without a limit. */
+/** What went through the relay today in both directions, and the daily limit where the relay has one. */
 export interface RelayUsage {
   used: number;
-  daily: number;
+  /** Bytes a day. Missing or 0 is a relay without a limit. */
+  daily?: number;
 }
 
 export interface RelayCardText {
   title: string;
-  hint: string;
+  /** The picker's labels. */
   project: string;
   own: string;
-  /** The route of an instance that serves the relay, with `{app}`. */
   instance: string;
-  /** With `{host}`. */
+  /** The heading of the own way in the window, where the label alone would be too short. */
+  ownTitle: string;
+  /** The line under each way where a picker shows one, `instanceSub` with `{app}`. */
+  projectSub: string;
+  ownSub: string;
+  instanceSub: string;
   projectSentence: string;
   projectLimits: string;
   ownSentence: string;
   instanceSentence: string;
-  needLabel: string;
-  ownNeed: string;
-  instanceNeed: string;
-  /** The address field on the own route. */
-  address: string;
-  /** The address field on the instance route, where this instance tells the others where to reach it. */
-  serveAddress: string;
-  plaintextWarning: string;
-  /** With `{count}`. */
-  serveClients: string;
-  instanceCert: string;
-  instanceCertTip: string;
-  e2e: string;
-  e2eTip: string;
-  connected: string;
-  notConnected: string;
-  noGroup: string;
   /** With `{used}` and `{daily}`. */
   usedToday: string;
-  /** Today's use on a relay without a limit, with `{used}`. */
+  /** Today's traffic on a relay without a limit, with `{used}`. */
   usedTodayOpen: string;
-  seesTitle: string;
-  /** The first line of the window on what the relay sees: what the relay is. */
-  seesLead: string;
-  seesLabel: string;
-  sees: string;
-  notSeesLabel: string;
-  notSees: string;
-  close: string;
-  /** The button and the window with the steps that set up an own relay or this instance as the relay. */
+  address: string;
+  addressExample: string;
+  plaintextWarning: string;
+  connected: string;
+  notConnected: string;
+  checking: string;
+  addressMissing: string;
+  noGroup: string;
+  okProject: string;
+  /** With `{host}`. */
+  okOwn: string;
+  okInstance: string;
+  failProject: string;
+  /** With `{host}`. */
+  failOwn: string;
+  failInstance: string;
+  unsetOwn: string;
+  checkingSaid: string;
+  checkAgain: string;
+  /** The button that opens the window. */
+  more: string;
+  /** The window's title per way. */
+  moreProject: string;
+  moreOwn: string;
+  moreInstance: string;
+  routesLead: string;
+  routeLan: string;
+  routeYggdrasil: string;
+  routeRelay: string;
   setupTitle: string;
+  setupProject: string;
+  setupOwnInstall: string;
+  setupOwnReach: string;
+  /** With `{field}`, the address field's label. */
+  setupOwnAddress: string;
+  commandLabel: string;
+  copy: string;
+  copied: string;
+  setupInstanceReach: string;
+  setupInstancePath: string;
+  setupInstanceDone: string;
+  e2eTitle: string;
+  e2e: string;
+  seesTitle: string;
+  seesLead: string;
+  seesFor: string;
+  seesSize: string;
+  seesIp: string;
+  notSeesTitle: string;
+  notSeesContent: string;
+  notSeesFiles: string;
+  notSeesWords: string;
   checkTitle: string;
   checkLead: string;
-  /** With `{host}`. */
-  checkProject: string;
-  checkOwn: string;
-  checkFilter: string;
-  checkAgain: string;
+  checkInternet: string;
+  checkProjectFilter: string;
+  checkOwnRunning: string;
+  checkOwnFilter: string;
+  checkInstanceReach: string;
+  checkInstanceProxy: string;
+  checkInstanceFirewall: string;
+  close: string;
   yourNetwork: string;
   otherNetwork: string;
   relay: string;
-  /** The name under the own relay in the picture of the own route. */
-  yourRelay: string;
+  /** The tag under ParleyPort in the picture of the own way. */
+  selfHosted: string;
   picRelay: string;
   /** With `{app}`. */
   picInstance: string;
-  /** Above the command that starts an own relay. */
-  runOwn: string;
-  copy: string;
-  copied: string;
 }
 
-export interface RelayCardInput {
+/** How ParleyPort itself is started, for the own way's setup. */
+export const RELAY_RUN_COMMAND = "docker run -d --name parleyport -p 8760:8760 -p 8760:8760/udp junkerderprovinz/parleyport:latest";
+
+export interface RelayWay {
   form: RelayForm;
-  /** The app's name, for the instance route. */
-  app: string;
-  /** The host of the project's relay, such as relay.example.org. */
-  projectHost: string;
-  /** Today's use, when the relay reports it. */
-  usage?: RelayUsage;
-  /** This instance serves the relay, on the instance route. */
-  serving?: boolean;
-  /** The instances connected to the relay this instance serves. */
-  serveClients?: number;
+  /** The picker's short label. */
+  label: string;
+  /** The heading where the way stands on its own. */
+  title: string;
+  sub: string;
 }
 
-export interface RelayFact {
-  kind: "route" | "need" | "cert" | "e2e";
-  text: string;
-  /** The bold words before the text, such as "You need:". */
-  lead?: string;
-  /** The info bubble after the text. */
-  tip?: string;
+const LABEL: Record<RelayForm, keyof RelayCardText> = { project: "project", own: "own", instance: "instance" };
+const SUB: Record<RelayForm, keyof RelayCardText> = { project: "projectSub", own: "ownSub", instance: "instanceSub" };
+
+/** The heading of a way where it stands on its own, as at the head of the window's way box. */
+export function relayWayTitle(form: RelayForm, text: RelayCardText): string {
+  return form === "own" ? text.ownTitle : text[LABEL[form]];
 }
 
-const SENTENCE: Record<RelayForm, keyof RelayCardText> = {
-  project: "projectSentence",
-  own: "ownSentence",
-  instance: "instanceSentence",
-};
+/** The ways with their names and the line a picker with room shows under each. */
+export function relayWays(text: RelayCardText, app: string, forms: readonly RelayForm[] = RELAY_FORMS): RelayWay[] {
+  return forms.map((form) => ({ form, label: text[LABEL[form]], title: relayWayTitle(form, text), sub: fill(text[SUB[form]], { app }) }));
+}
 
+/** What the chosen way is, in the card's sub-card and the window's way box. */
+export function relayWayLines(form: RelayForm, text: RelayCardText): string[] {
+  if (form === "project") return [text.projectSentence, text.projectLimits];
+  return [form === "own" ? text.ownSentence : text.instanceSentence];
+}
+
+/** How the relay is doing, as the badge on the picture says. Without a group nothing is dialled. */
+export type RelayStatus = "ok" | "fail" | "unset" | "checking" | "ungrouped";
+
+export interface RelayStateInput {
+  form: RelayForm;
+  connected: boolean;
+  /** Whether this instance is in a group. Missing counts as grouped. */
+  grouped?: boolean;
+  /** The own relay's address as typed. Empty on the own way means it is missing. */
+  address?: string;
+  /** A check the app runs right now. */
+  checking?: boolean;
+}
+
+const TONE: Record<RelayStatus, "ok" | "fail" | "warn" | "neutral"> = { ok: "ok", fail: "fail", unset: "warn", checking: "neutral", ungrouped: "neutral" };
+const WORD: Record<RelayStatus, keyof RelayCardText> = { ok: "connected", fail: "notConnected", unset: "addressMissing", checking: "checking", ungrouped: "noGroup" };
+
+/** The status with the badge's tone and word. */
+export function relayState(s: RelayStateInput, text: RelayCardText): { status: RelayStatus; tone: "ok" | "fail" | "warn" | "neutral"; word: string } {
+  let status: RelayStatus;
+  if (s.grouped === false) status = "ungrouped";
+  else if (s.checking) status = "checking";
+  else if (s.form === "own" && s.address !== undefined && !s.address.trim()) status = "unset";
+  else status = s.connected ? "ok" : "fail";
+  return { status, tone: TONE[status], word: text[WORD[status]] };
+}
+
+const OK: Record<RelayForm, keyof RelayCardText> = { project: "okProject", own: "okOwn", instance: "okInstance" };
+const FAIL: Record<RelayForm, keyof RelayCardText> = { project: "failProject", own: "failOwn", instance: "failInstance" };
+
+/** The sentence under the picture: who carries the messages, or why nobody does. Empty without a group. */
+export function relaySaid(form: RelayForm, status: RelayStatus, address: string, text: RelayCardText): string {
+  if (status === "ungrouped") return "";
+  if (status === "checking") return text.checkingSaid;
+  if (status === "unset") return text.unsetOwn;
+  return fill(text[status === "ok" ? OK[form] : FAIL[form]], { host: relayHost(address) });
+}
 
 // The relay's limits are set in steps of 1000, so 2 GB reads as 2 and not 1.9.
 const STEP = 1000;
 const UNITS = ["B", "KB", "MB", "GB", "TB"] as const;
 
-function unitOf(n: number): number {
+function size(n: number, lang: string): string {
   let unit = 0;
   while (unit < UNITS.length - 1 && n >= STEP ** (unit + 1)) unit++;
-  return unit;
-}
-
-function size(n: number, unit: number, lang: string): string {
   const value = n / STEP ** unit;
   const shown = new Intl.NumberFormat(lang, { maximumFractionDigits: value < 10 ? 1 : 0 }).format(value);
   return `${shown} ${UNITS[unit]}`;
 }
 
-/** The line on the day's use, such as "Today 0.8 GB of 2 GB", in the limit's unit unless the use would round to nothing there. */
+/** Today's line, such as "Transferred today: 340 MB of 2 GB". */
 export function relayUsageLine(usage: RelayUsage, text: RelayCardText, lang: string): string {
-  if (usage.daily <= 0) return fill(text.usedTodayOpen, { used: size(usage.used, unitOf(usage.used), lang) });
-  const unit = unitOf(usage.daily);
-  const usedUnit = usage.used === 0 || usage.used >= STEP ** unit / 10 ? unit : unitOf(usage.used);
-  return fill(text.usedToday, { used: size(usage.used, usedUnit, lang), daily: size(usage.daily, unit, lang) });
+  const used = size(usage.used, lang);
+  return usage.daily ? fill(text.usedToday, { used, daily: size(usage.daily, lang) }) : fill(text.usedTodayOpen, { used });
 }
 
-/**
- * The facts beside the picture: the route and that the relay reads none of
- * it. What a route of the owner's needs is in its setup, see relaySetup, and
- * today's use stands beside the picker, see relayReadout.
- */
-export function relayFacts(input: RelayCardInput, text: RelayCardText): RelayFact[] {
-  return [
-    { kind: "route", text: fill(text[SENTENCE[input.form]], { host: input.projectHost, app: input.app }) },
-    { kind: "e2e", text: text.e2e, tip: text.e2eTip },
-  ];
-}
-
-/** The steps of the setup window, or null for the project relay, which needs none. */
-export function relaySetup(input: RelayCardInput, text: RelayCardText): RelayFact[] | null {
-  if (input.form === "own") return [{ kind: "need", lead: text.needLabel, text: text.ownNeed }];
-  if (input.form === "instance") {
-    return [
-      { kind: "need", lead: text.needLabel, text: text.instanceNeed },
-      { kind: "cert", text: text.instanceCert, tip: text.instanceCertTip },
-    ];
-  }
-  return null;
-}
-
-/** What stands beside the picker. */
-export type RelayReadout =
-  | { kind: "meter"; value: number; text: string; tip?: string }
-  | { kind: "used"; text: string }
-  | { kind: "clients"; text: string };
-
-/** A meter against a daily limit, the use of a relay without one, or who is connected to the relay this instance serves. Nothing while the use is unknown. */
-export function relayReadout(input: RelayCardInput, text: RelayCardText, lang: string): RelayReadout | null {
-  if (input.form === "instance" && input.serving) return { kind: "clients", text: fill(text.serveClients, { count: input.serveClients ?? 0 }) };
-  const { usage } = input;
-  if (!usage) return null;
+/** Today's count, with the share of the limit for its meter where the relay has a limit. */
+export function relayCounter(usage: RelayUsage, text: RelayCardText, lang: string): { text: string; value?: number } {
   const line = relayUsageLine(usage, text, lang);
-  if (usage.daily <= 0) return { kind: "used", text: line };
-  const meter = { kind: "meter" as const, value: Math.min(1, usage.used / usage.daily), text: line };
-  return input.form === "project" ? { ...meter, tip: text.projectLimits } : meter;
+  return usage.daily ? { text: line, value: Math.min(1, usage.used / usage.daily) } : { text: line };
 }
 
-/** The badge beside the picker. The relay key comes from the group's words, so without a group nothing is dialled. */
-export function relayState(s: { form: RelayForm; grouped: boolean; connected: boolean }, text: RelayCardText): { tone: "neutral" | "ok" | "warn"; word: string } {
-  if (!s.grouped) return { tone: "neutral", word: text.noGroup };
-  return s.connected ? { tone: "ok", word: text.connected } : { tone: "warn", word: text.notConnected };
+const TITLE: Record<RelayForm, keyof RelayCardText> = { project: "moreProject", own: "moreOwn", instance: "moreInstance" };
+
+export function relayWindowTitle(form: RelayForm, text: RelayCardText): string {
+  return text[TITLE[form]];
 }
 
-/** What to check once the instance is paired and its relay cannot be reached, or null while there is nothing to check. */
-export function relayCheck(
-  s: { form: RelayForm; paired: boolean; connected: boolean; projectHost: string },
-  text: RelayCardText,
-): { title: string; lead: string; items: string[]; again: string } | null {
-  if (!s.paired || s.connected) return null;
-  const first = s.form === "project" ? fill(text.checkProject, { host: s.projectHost }) : text.checkOwn;
-  return { title: text.checkTitle, lead: text.checkLead, items: [first, text.checkFilter], again: text.checkAgain };
+/** The ways a file takes, in the order an instance tries them: the network it is on, Yggdrasil, and the relay. */
+export function relayRoutes(text: RelayCardText): string[] {
+  return [text.routeLan, text.routeYggdrasil, text.routeRelay];
+}
+
+export interface RelaySetupStep {
+  text: string;
+  /** The step that offers the command to copy. */
+  command?: true;
+}
+
+export function relaySetupSteps(form: RelayForm, text: RelayCardText): RelaySetupStep[] {
+  if (form === "project") return [{ text: text.setupProject }];
+  if (form === "own") return [{ text: text.setupOwnInstall, command: true }, { text: text.setupOwnReach }, { text: fill(text.setupOwnAddress, { field: text.address }) }];
+  return [{ text: text.setupInstanceReach }, { text: text.setupInstancePath }, { text: text.setupInstanceDone }];
+}
+
+/** What the relay needs to see to deliver a message. */
+export function relaySees(text: RelayCardText): string[] {
+  return [text.seesFor, text.seesSize, text.seesIp];
+}
+
+/** What the end-to-end encryption keeps from the relay. */
+export function relayHidden(text: RelayCardText): string[] {
+  return [text.notSeesContent, text.notSeesFiles, text.notSeesWords];
+}
+
+/** What to check on this instance when the relay cannot be reached. */
+export function relayChecks(form: RelayForm, text: RelayCardText): string[] {
+  if (form === "project") return [text.checkInternet, text.checkProjectFilter];
+  if (form === "own") return [text.checkInternet, text.checkOwnRunning, text.checkOwnFilter];
+  return [text.checkInstanceReach, text.checkInstanceProxy, text.checkInstanceFirewall];
 }
 
 // An own relay without TLS still works on a LAN, but its relay key then
 // travels in the clear, so the card says so.
 export function relayPlaintext(address: string): boolean {
   return /^(ws|http):\/\//i.test(address.trim());
-}
-
-/** What the address field shows before anything is typed. */
-export function relayAddressExample(form: RelayForm, app: string): string {
-  if (form === "own") return "wss://relay.example.org";
-  if (form === "instance") return `https://${app.toLowerCase().replace(/[^a-z0-9]+/g, "")}.example.org`;
-  return "";
-}
-
-/** The address field of a route, or null where the route needs none: the relay on the own route, this instance from outside on the instance route. */
-export function relayAddressField(form: RelayForm, text: RelayCardText, app: string): { label: string; example: string } | null {
-  if (form === "own") return { label: text.address, example: relayAddressExample(form, app) };
-  if (form === "instance") return { label: text.serveAddress, example: relayAddressExample(form, app) };
-  return null;
 }
 
 // Without a scheme, URL would take "relay.lan:8443" for scheme and path, so
@@ -231,7 +268,7 @@ export function relayHost(url: string): string {
 /** Where an instance answers the others that use it as their relay. */
 export const RELAY_SERVE_PATH = "/relay/connect";
 
-/** The route of a stored setting: an instance that serves the relay shows the instance route, whatever relay it dials itself. */
+/** The way of a stored setting: an instance that serves the relay shows the instance way, whatever relay it dials itself. */
 export function relayFormOf(config: { mode: RelayMode; serve: boolean }): RelayForm {
   return config.serve ? "instance" : config.mode;
 }
@@ -243,24 +280,39 @@ export function relayModeOf(form: RelayForm): RelayMode {
   return form === "instance" ? "project" : form;
 }
 
-/** The routes an instance offers: serving the relay only where the others can reach it. */
+/** The ways an instance offers: serving the relay only where the others can reach it. */
 export function relayFormsFor(canServe: boolean): RelayForm[] {
   return RELAY_FORMS.filter((f) => canServe || f !== "instance");
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const GLYPH = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-const FACT_GLYPHS: Record<RelayFact["kind"], string> = {
-  route: '<path d="M2.8 5.6h9.6M10 3.2l2.4 2.4L10 8M13.2 10.4H3.6M6 8l-2.4 2.4L6 12.8"/>',
-  need: '<path d="M5 2.5h6M5 2.5a1 1 0 0 0-1 1V14h8V3.5a1 1 0 0 0-1-1"/><path d="M6.2 7.3l1.3 1.3 2.4-2.6M6.2 11h3.6"/>',
-  cert: '<path d="M8 1.6 13.2 3.7v4c0 3.1-2.2 5.4-5.2 6.7-3-1.3-5.2-3.6-5.2-6.7v-4z"/><path d="M5.8 8.1 7.4 9.7 10.4 6.4"/>',
-  e2e: '<rect x="3" y="7" width="10" height="7" rx="1.6" fill="currentColor" stroke="none"/><path d="M5.2 7V5.1a2.8 2.8 0 0 1 5.6 0V7"/>',
-};
+const EYE = '<path d="M1.6 8s2.4-4.4 6.4-4.4S14.4 8 14.4 8s-2.4 4.4-6.4 4.4S1.6 8 1.6 8z"/>';
+const GLYPHS = {
+  project: '<rect x="2.5" y="2.8" width="11" height="4.4" rx="1.2"/><rect x="2.5" y="8.8" width="11" height="4.4" rx="1.2"/><path d="M5.2 5h.01M5.2 11h.01"/>',
+  own: '<path d="M2.6 7.4 8 3l5.4 4.4v5.6a.8.8 0 0 1-.8.8H3.4a.8.8 0 0 1-.8-.8z"/><path d="M6.4 13.8V10.2h3.2v3.6"/>',
+  instance: '<circle cx="8" cy="8.4" r="2"/><circle cx="3.2" cy="3.4" r="1.3"/><circle cx="12.8" cy="3.4" r="1.3"/><circle cx="8" cy="14" r="1.1"/><path d="M6.6 7 4.2 4.4M9.4 7l2.4-2.6M8 10.4v2.4"/>',
+  lock: '<rect x="3" y="7" width="10" height="7" rx="1.6" fill="currentColor" stroke="none"/><path d="M5.2 7V5.1a2.8 2.8 0 0 1 5.6 0V7"/>',
+  eye: `${EYE}<circle cx="8" cy="8" r="1.9"/>`,
+  eyeOff: `${EYE}<path d="M2.6 13.4 13.4 2.6"/>`,
+  tick: '<path d="M3.5 8.5l3 3 6-7"/>',
+  settings: '<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6 5 5M11 11l1.4 1.4M3.6 12.4 5 11M11 5l1.4-1.4"/>',
+  info: '<circle cx="8" cy="8" r="6"/><path d="M8 7.2v3.6M8 5h.01"/>',
+  check: '<path d="M13 3v3.2H9.8"/><path d="M12.7 6.2A5 5 0 1 0 13 9.3"/>',
+} as const;
 
-/** The glyph at the start of a fact line. */
-export function relayFactGlyph(kind: RelayFact["kind"]): string {
-  return `${GLYPH}${FACT_GLYPHS[kind]}</svg>`;
+export type RelayGlyphName = keyof typeof GLYPHS;
+
+/** A line glyph of the card and its window: a way, the lock, the eyes, a tick, setup, info and the check. */
+export function relayGlyph(name: RelayGlyphName, px = 16): string {
+  return `<svg viewBox="0 0 16 16" width="${px}" height="${px}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPHS[name]}</svg>`;
+}
+
+const LOGO = PARLEYPORT_SVG.replace(/^<svg xmlns="[^"]*"/, '<svg width="30" height="29" aria-hidden="true"');
+
+/** The mark at the head of the window's way box: ParleyPort's logo on both its ways, the glyph for this instance. */
+export function relayWayMark(form: RelayForm): string {
+  return form === "instance" ? relayGlyph("instance") : LOGO;
 }
 
 const PIC: Record<RelayForm, keyof RelayCardText> = { project: "picRelay", own: "picRelay", instance: "picInstance" };
@@ -296,24 +348,6 @@ const instance = (x: number, y: number, side: "here" | "there", mark?: string) =
 
 const PARLEYPORT = PARLEYPORT_SVG.replace(/^<svg xmlns="[^"]*"/, '<svg x="150" y="40" width="60" height="58"');
 
-// An own relay as a small box sending, lit from the top left like the plates.
-const OWN_RELAY =
-  '<g class="glim-relay-box">' +
-  '<path class="glim-relay-box-wave" d="M172 40a11 11 0 0 1 16 0M166.5 34.5a19 19 0 0 1 27 0"/>' +
-  '<rect class="glim-relay-box-body" x="157" y="47" width="46" height="46" rx="10"/>' +
-  '<polygon class="glim-relay-box-lit" points="157,47 203,47 157,93"/>' +
-  '<rect class="glim-relay-box-slot" x="165" y="58" width="22" height="5" rx="2.5"/>' +
-  '<rect class="glim-relay-box-slot" x="165" y="77" width="22" height="5" rx="2.5"/>' +
-  '<circle class="glim-relay-box-led" cx="194" cy="60.5" r="2.5"/>' +
-  '<circle class="glim-relay-box-led" cx="194" cy="79.5" r="2.5"/>' +
-  "</g>";
-
-// The host the own relay is reached at, short enough for its pill.
-function ownHost(address: string): string {
-  const host = relayHost(address.trim() || relayAddressExample("own", ""));
-  return host.length > 30 ? `${host.slice(0, 28)}…` : host;
-}
-
 // The way drawn twice: a soft track for its whole length and the moving dashes on it.
 const way = (d: string, cls = "glim-relay-path") => `<path class="glim-relay-track" d="${d}"/><path class="${cls}" d="${d}"/>`;
 
@@ -321,14 +355,14 @@ const way = (d: string, cls = "glim-relay-path") => `<path class="glim-relay-tra
 const part = (name: string, layer: number, inner: string) => `<g data-part="${name}"${layer ? ` class="glim-art-l${layer}"` : ""}>${inner}</g>`;
 
 /**
- * The picture beside the facts: two networks, an instance in each, and how a
- * message gets across. A relay passes sealed letters on, and an instance that
- * is the relay takes them itself. It draws with the theme's tokens through its
- * classes, takes the hue of the card it sits in, comes together from its depths
- * like every picture and moves only where the motion engine lets it. `mark` is
- * the app's own logo as a URL or data URI, `address` the own relay as typed.
+ * The card's picture: two networks, an instance in each, and how a message
+ * gets across. ParleyPort passes sealed letters on, tagged self-hosted on the
+ * own way, and an instance that is the relay takes them itself. It draws with
+ * the theme's tokens through its classes, takes the hue of the card it sits
+ * in, comes together from its depths like every picture and moves only where
+ * the motion engine lets it. `mark` is the app's own logo as a URL or data URI.
  */
-export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", mark?: string, address = ""): string {
+export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", mark?: string): string {
   const areas = part("networks", 0, area(8, text.yourNetwork) + area(248, text.otherNetwork));
   let body: string;
   if (form === "instance") {
@@ -347,12 +381,9 @@ export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", ma
       part(
         "relay",
         3,
-        form === "own"
-          ? `<g class="glim-relay-hop" data-relay-node="relay">${OWN_RELAY}</g>` +
-              `<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">${esc(text.yourRelay)}</text>` +
-              pill(180, 155, ownHost(address))
-          : `<g class="glim-relay-hop" data-relay-node="relay">${PARLEYPORT}</g>` +
-              '<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">ParleyPort</text>',
+        `<g class="glim-relay-hop" data-relay-node="relay">${PARLEYPORT}</g>` +
+          '<text class="glim-relay-name" x="180" y="138" font-size="12" text-anchor="middle">ParleyPort</text>' +
+          (form === "own" ? pill(180, 155, text.selfHosted) : ""),
       ) +
       part(
         "letters",
