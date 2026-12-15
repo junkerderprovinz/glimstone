@@ -1,3 +1,7 @@
+## 5.2.1
+
+- No changes for Flutter. The picker without a search field, the centred buttons of an empty card on a phone and the bare picker form are in the web packages.
+
 ## 5.2.0
 
 - `GlimTheme` gains `brandTruenas`, the TrueNAS mark's colour, written from the tokens.
