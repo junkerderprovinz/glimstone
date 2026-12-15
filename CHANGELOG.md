@@ -11,6 +11,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 ## 🎨 Design
 
 - **On a phone the buttons of an empty card stand in the middle.** Under 40rem the glyph, the title and the `glim-empty-foot` row stack, and a button in the corner hung off to one side of the centred title. From 40rem on the row stays in the card's corner, and a foot under a list keeps its buttons at the end at every width.
+- **A picker window's form stands on the window itself.** After a tile is picked, the picked brand's mark and name stand in one line above the fields, with no `SubCard` and no well around them, as KnightLoader draws it. A house form window with one group of fields follows the same rule.
 
 ## 5.2.0 - 2026-12-14
 
