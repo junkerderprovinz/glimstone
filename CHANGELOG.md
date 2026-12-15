@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🎨 Design
+
+- **A picker window's form stands on the window itself.** After a tile is picked, the picked brand's mark and name stand in one line above the fields, with no `SubCard` and no well around them, as KnightLoader draws it. A house form window with one group of fields follows the same rule.
+
 ## 5.2.0 - 2026-12-14
 
 GlimStone 5.2.0 gives empty cards and choice tiles house pictures that move with the motion setting, rebuilds the relay card around its picture and adds a ConfirmButton that asks with a second press instead of a typed name. It also brings a region and a language setting with every flag, a notice that can be dismissed, backup cards that seal their copies and the tokens for React Native.
