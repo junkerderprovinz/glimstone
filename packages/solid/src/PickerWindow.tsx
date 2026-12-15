@@ -55,12 +55,14 @@ export interface PickerWindowProps {
   start?: JSX.Element;
   /** The id of the tile picked before, which stands marked and takes the focus when the tiles show. */
   selected?: string;
+  /** Whether the search stands above the tiles. A handful that fit on one screen go without, and the first tile takes the focus. */
+  search?: boolean;
   /** Called for every way out: the foot, Escape and, while the tiles show, a press beside the window. */
   onClose: () => void;
 }
 
 export function PickerWindow(props: PickerWindowProps) {
-  const merged = mergeProps({ groups: [], actions: [] }, props);
+  const merged = mergeProps({ groups: [], actions: [], search: true }, props);
   const [query, setQuery] = createSignal("");
   const hue = pickerHue();
   let card: HTMLDivElement | undefined;
@@ -71,7 +73,10 @@ export function PickerWindow(props: PickerWindowProps) {
   createEffect(
     on(form, () => {
       if (scroll?.isConnected) holdPickHeight(scroll);
-      if (card) pickFocusTarget(card, scroll?.isConnected ? scroll : null)?.focus();
+      // The Window puts the focus on its own first stop as it mounts, which runs after this effect.
+      queueMicrotask(() => {
+        if (card) pickFocusTarget(card, scroll?.isConnected ? scroll : null)?.focus();
+      });
     }),
   );
   // Back keeps the window open, so it returns false.
@@ -115,31 +120,33 @@ export function PickerWindow(props: PickerWindowProps) {
       onClose={props.onClose}
     >
       <Show when={!form()} fallback={resolved()}>
-        <GlyphField
-          ref={(el) => (search = el)}
-          class="glim-pick-search"
-          glyph={<IconSearch />}
-          type="search"
-          label={props.text.search}
-          placeholder={props.text.search}
-          spellcheck={false}
-          autocomplete="off"
-          value={query()}
-          onInput={(e) => setQuery(e.currentTarget.value)}
-          onKeyDown={(e) => used(e, pickSearchKey(e.key, query(), scroll ?? null, () => setQuery("")))}
-          after={
-            <Show when={query()}>
-              <IconButton
-                tip={props.text.clear}
-                glyph={<IconClose />}
-                onClick={() => {
-                  setQuery("");
-                  search?.focus();
-                }}
-              />
-            </Show>
-          }
-        />
+        <Show when={merged.search}>
+          <GlyphField
+            ref={(el) => (search = el)}
+            class="glim-pick-search"
+            glyph={<IconSearch />}
+            type="search"
+            label={props.text.search}
+            placeholder={props.text.search}
+            spellcheck={false}
+            autocomplete="off"
+            value={query()}
+            onInput={(e) => setQuery(e.currentTarget.value)}
+            onKeyDown={(e) => used(e, pickSearchKey(e.key, query(), scroll ?? null, () => setQuery("")))}
+            after={
+              <Show when={query()}>
+                <IconButton
+                  tip={props.text.clear}
+                  glyph={<IconClose />}
+                  onClick={() => {
+                    setQuery("");
+                    search?.focus();
+                  }}
+                />
+              </Show>
+            }
+          />
+        </Show>
         <div
           ref={scroll}
           class="glim-pick-scroll"

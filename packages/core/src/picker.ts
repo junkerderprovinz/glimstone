@@ -183,15 +183,20 @@ export function pickKey(key: string, from: number, boxes: readonly PickBox[], rt
 
 const TILE = ".glim-provider-pick button.glim-readme-btn";
 
-/** Where the focus goes when the tiles show: the tile picked before, or the window's first stop. */
+/**
+ * Where the focus goes when the tiles show: the tile picked before, the first
+ * tile of a picker without a search, or the window's first stop.
+ */
 export function pickFocusTarget(card: HTMLElement, list: HTMLElement | null): HTMLElement | null {
-  return list?.querySelector<HTMLElement>(`${TILE}[aria-current="true"]`) ?? windowFocusTarget(card);
+  const picked = list?.querySelector<HTMLElement>(`${TILE}[aria-current="true"]`);
+  const first = list && !card.querySelector(".glim-pick-search") ? list.querySelector<HTMLElement>(TILE) : null;
+  return picked ?? first ?? windowFocusTarget(card);
 }
 
 /**
  * Handles a key on a tile of the picker's `list`: moves the focus across the
- * grid, or up into `search`. Returns whether the key was used, so the
- * framework can stop the page from scrolling.
+ * grid, or up into `search` where there is one. Returns whether the key was
+ * used, so the framework can stop the page from scrolling.
  */
 export function pickTileKey(key: string, tile: Element, list: HTMLElement, search: HTMLElement | null): boolean {
   const tiles = [...list.querySelectorAll<HTMLElement>(TILE)];

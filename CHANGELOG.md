@@ -4,6 +4,10 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## Unreleased
 
+## ✨ Added
+
+- **`PickerWindow` takes `search`** in React, Vue, Solid and Svelte, true when missing. A small picker, a handful of tiles that fit on one screen, passes `search={false}`: no search field is drawn, the first tile takes the focus as the window opens, and a letter typed on a tile narrows nothing. An app that hid `.glim-pick-search` and stopped the letter keys on the tiles can drop both.
+
 ## 🎨 Design
 
 - **On a phone the buttons of an empty card stand in the middle.** Under 40rem the glyph, the title and the `glim-empty-foot` row stack, and a button in the corner hung off to one side of the centred title. From 40rem on the row stays in the card's corner, and a foot under a list keeps its buttons at the end at every width.

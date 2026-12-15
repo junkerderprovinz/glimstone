@@ -28,6 +28,8 @@
     start?: string | Snippet;
     /** The id of the tile picked before, which stands marked and takes the focus when the tiles show. */
     selected?: string;
+    /** Whether the search stands above the tiles. A handful that fit on one screen go without, and the first tile takes the focus. */
+    search?: boolean;
     /** Called for every way out: the foot, Escape and, while the tiles show, a press beside the window. */
     onClose: () => void;
   }
@@ -65,7 +67,21 @@
   // follows: it closes the window, or passes the picked tile's form as
   // children, which takes the tiles' place with Back and the form's actions in
   // the foot.
-  let { title, hint, items, groups = [], text, onPick, children, actions = [], onBack, start, selected, onClose }: PickerWindowProps = $props();
+  let {
+    title,
+    hint,
+    items,
+    groups = [],
+    text,
+    onPick,
+    children,
+    actions = [],
+    onBack,
+    start,
+    selected,
+    search: searchable = true,
+    onClose,
+  }: PickerWindowProps = $props();
 
   let query = $state("");
   const hue = pickerHue();
@@ -131,19 +147,21 @@
   {#if children}
     {@render children()}
   {:else}
-    <GlyphField
-      bind:ref={search}
-      bind:value={query}
-      class="glim-pick-search"
-      glyph={IconSearch}
-      type="search"
-      label={text.search}
-      placeholder={text.search}
-      spellcheck="false"
-      autocomplete="off"
-      onkeydown={(e) => used(e, pickSearchKey(e.key, query, scroll ?? null, () => (query = "")))}
-      after={query ? clearButton : undefined}
-    />
+    {#if searchable}
+      <GlyphField
+        bind:ref={search}
+        bind:value={query}
+        class="glim-pick-search"
+        glyph={IconSearch}
+        type="search"
+        label={text.search}
+        placeholder={text.search}
+        spellcheck="false"
+        autocomplete="off"
+        onkeydown={(e) => used(e, pickSearchKey(e.key, query, scroll ?? null, () => (query = "")))}
+        after={query ? clearButton : undefined}
+      />
+    {/if}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div bind:this={scroll} class="glim-pick-scroll" onkeydown={onTileKey}>
       {#if sections.length === 0}

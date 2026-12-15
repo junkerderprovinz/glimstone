@@ -512,6 +512,8 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "picker-status", when: "A tile has a status", then: "It stays in view, disabled, with the status as its second line, and neither a click, Enter nor the arrows pick it." },
       { id: "picker-selected", when: "The app names the tile picked before and Back leads from its form to the tiles", then: "That tile carries aria-current, a ring in its colour, and the focus." },
       { id: "picker-mark-hover", when: "A brand's mark brings a hover drawing or a class", then: "The class sits on the mark's box, and the lit tile shows the hover drawing instead of the mark." },
+      { id: "picker-no-search", when: "The app turns the search off for a small picker", then: "No search field is drawn, and the focus lands on the first tile." },
+      { id: "picker-no-search-keys", keys: ["ArrowRight", "Enter"], when: "A tile of a picker without a search has the focus", then: "A letter narrows nothing, the arrows move across the grid and Enter picks the tile." },
     ],
   },
   Window: {

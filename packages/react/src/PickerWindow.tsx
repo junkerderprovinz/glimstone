@@ -55,11 +55,27 @@ export interface PickerWindowProps {
   start?: ReactNode;
   /** The id of the tile picked before, which stands marked and takes the focus when the tiles show. */
   selected?: string;
+  /** Whether the search stands above the tiles. A handful that fit on one screen go without, and the first tile takes the focus. */
+  search?: boolean;
   /** Called for every way out: the foot, Escape and, while the tiles show, a press beside the window. */
   onClose: () => void;
 }
 
-export function PickerWindow({ title, hint, items, groups = [], text, onPick, children, actions = [], onBack, start, selected, onClose }: PickerWindowProps) {
+export function PickerWindow({
+  title,
+  hint,
+  items,
+  groups = [],
+  text,
+  onPick,
+  children,
+  actions = [],
+  onBack,
+  start,
+  selected,
+  search: searchable = true,
+  onClose,
+}: PickerWindowProps) {
   const [query, setQuery] = useState("");
   const [hue] = useState(pickerHue);
   const card = useRef<HTMLDivElement>(null);
@@ -114,31 +130,33 @@ export function PickerWindow({ title, hint, items, groups = [], text, onPick, ch
         children
       ) : (
         <>
-          <GlyphField
-            ref={search}
-            className="glim-pick-search"
-            glyph={<IconSearch />}
-            type="search"
-            label={text.search}
-            placeholder={text.search}
-            spellCheck={false}
-            autoComplete="off"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => used(e, pickSearchKey(e.key, query, scroll.current, () => setQuery("")))}
-            after={
-              query && (
-                <IconButton
-                  tip={text.clear}
-                  glyph={<IconClose />}
-                  onClick={() => {
-                    setQuery("");
-                    search.current?.focus();
-                  }}
-                />
-              )
-            }
-          />
+          {searchable && (
+            <GlyphField
+              ref={search}
+              className="glim-pick-search"
+              glyph={<IconSearch />}
+              type="search"
+              label={text.search}
+              placeholder={text.search}
+              spellCheck={false}
+              autoComplete="off"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => used(e, pickSearchKey(e.key, query, scroll.current, () => setQuery("")))}
+              after={
+                query && (
+                  <IconButton
+                    tip={text.clear}
+                    glyph={<IconClose />}
+                    onClick={() => {
+                      setQuery("");
+                      search.current?.focus();
+                    }}
+                  />
+                )
+              }
+            />
+          )}
           <div
             ref={scroll}
             className="glim-pick-scroll"

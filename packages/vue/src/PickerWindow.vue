@@ -49,8 +49,10 @@ const props = withDefaults(
     start?: string;
     /** The id of the tile picked before, which stands marked and takes the focus when the tiles show. */
     selected?: string;
+    /** Whether the search stands above the tiles. A handful that fit on one screen go without, and the first tile takes the focus. */
+    search?: boolean;
   }>(),
-  { groups: () => [], actions: () => [] },
+  { groups: () => [], actions: () => [], search: true },
 );
 const emit = defineEmits<{ pick: [id: string]; back: []; close: [] }>();
 const slots = useSlots();
@@ -58,7 +60,7 @@ const slots = useSlots();
 const query = ref("");
 const win = shallowRef<{ card: HTMLElement | null } | null>(null);
 const field = shallowRef<{ input: HTMLInputElement | null } | null>(null);
-const search = () => field.value?.input ?? null;
+const searchField = () => field.value?.input ?? null;
 const hue = pickerHue();
 const scroll = shallowRef<HTMLElement | null>(null);
 // Slots are not reactive, so the switch between the tiles and a form is
@@ -68,7 +70,7 @@ let showing = false;
 onMounted(() => {
   showing = form();
   if (scroll.value) holdPickHeight(scroll.value);
-  if (props.selected && win.value?.card) pickFocusTarget(win.value.card, scroll.value)?.focus();
+  if ((props.selected || !props.search) && win.value?.card) pickFocusTarget(win.value.card, scroll.value)?.focus();
 });
 onUpdated(() => {
   if (form() === showing) return;
@@ -97,11 +99,11 @@ const used = (e: KeyboardEvent, handled: boolean) => {
 };
 function clear() {
   query.value = "";
-  search()?.focus();
+  searchField()?.focus();
 }
 const onSearchKey = (e: KeyboardEvent) => used(e, pickSearchKey(e.key, query.value, scroll.value, () => (query.value = "")));
 const onTileKey = (e: KeyboardEvent) => {
-  if (e.target !== e.currentTarget) used(e, pickTileKey(e.key, e.target as Element, e.currentTarget as HTMLElement, search()));
+  if (e.target !== e.currentTarget) used(e, pickTileKey(e.key, e.target as Element, e.currentTarget as HTMLElement, searchField()));
 };
 </script>
 
@@ -123,6 +125,7 @@ const onTileKey = (e: KeyboardEvent) => {
     <slot v-if="form()" />
     <template v-else>
       <GlyphField
+        v-if="search"
         ref="field"
         v-model="query"
         class="glim-pick-search"

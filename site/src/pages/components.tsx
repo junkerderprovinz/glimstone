@@ -1662,6 +1662,13 @@ import { SERVICE_MARKS } from "@glimstone/core/serviceMarks";
         can bring a <code>hover</code> drawing for the lit tile and a <code>className</code> for its box.
       </p>
       <Demo name="PickerWindowStates" />
+      <H2>A small pick</H2>
+      <p>
+        A handful of tiles, about a dozen or fewer, that fit on one screen are taken in at a glance, so the window goes
+        without a search: pass <code>search={"{false}"}</code>. The window then opens with the focus on the first tile,
+        a letter typed on a tile narrows nothing, and the arrows and Enter work as before.
+      </p>
+      <Demo name="PickerWindowOffice" />
       <H2>The marks</H2>
       <p>
         <code>SERVICE_MARKS</code> holds the marks of the common notification services, each as markup with the colour
@@ -1770,7 +1777,7 @@ const { items, groups } = catalogPicker(STORAGE_PROVIDERS, {
       </ul>
       <H2>Keyboard</H2>
       <ul>
-        <li>The search has the focus when the window opens. ArrowDown goes to the first tile, and Enter picks the only tile a query leaves.</li>
+        <li>The search has the focus when the window opens. ArrowDown goes to the first tile, and Enter picks the only tile a query leaves. Without a search the first tile has the focus.</li>
         <li>The arrows move across the grid, up and down to the nearest tile in the next row, and up from the first row back to the search. Home and End go to the first and the last tile.</li>
         <li>Escape empties the search first, and closes the window once the search is empty.</li>
       </ul>
