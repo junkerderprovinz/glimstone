@@ -4,13 +4,13 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 5.2.1 - 2026-12-15
 
-GlimStone 5.2.1 lets a small picker go without its search field, centres the buttons of an empty card on a phone, and settles where a picker's form and the ground tone stand.
+GlimStone 5.2.1 lets a small picker go without its search field, centres the buttons of an empty card on a phone, and settles where a picker's form and the ground tone's strength stand.
 
 ## 🧩 Adopting apps
 
 - **A picker with a handful of tiles passes `search={false}` to `PickerWindow`.** An app that hid `.glim-pick-search` and stopped the letter keys on the tiles can drop both.
 - **A picker window's form drops its `SubCard` and its well.** The picked brand's mark and name stand in one line above the fields. A house form window with one group of fields does the same, with the brand's logo as its picture.
-- **The ground tone moves to the Look page's first card,** under Design and OLED: `ToneChoice` with a `Selector` of neutral, soft and strong beside it, out of the card with the accent.
+- **The ground tone's strength moves to the Look page's first card,** under Design and OLED, as a `Selector` of neutral, soft and strong. The `ToneChoice` row with the colours stays in the colours card, under the accent.
 - **An app with its own copy of `tokens.css` takes it again** for the centred buttons of an empty card on a phone.
 
 ## ✨ Added
@@ -21,7 +21,7 @@ GlimStone 5.2.1 lets a small picker go without its search field, centres the but
 
 - **On a phone the buttons of an empty card stand in the middle.** Under 40rem the glyph, the title and the `glim-empty-foot` row stack, and a button in the corner hung off to one side of the centred title. From 40rem on the row stays in the card's corner, and a foot under a list keeps its buttons at the end at every width.
 - **A picker window's form stands on the window itself.** After a tile is picked, the picked brand's mark and name stand in one line above the fields, with no `SubCard` and no well around them, as KnightLoader draws it. A house form window with one group of fields follows the same rule.
-- **The ground tone has its place in the Look page's first card.** It tints the design chosen there, so it stands under Design and OLED and no longer beside the accent.
+- **The ground tone's strength has its place in the Look page's first card.** It sets how far the design chosen there leans, so it stands under Design and OLED. The colours stay under the accent, since the row starts with the accent itself.
 
 ## 5.2.0 - 2026-12-14
 
