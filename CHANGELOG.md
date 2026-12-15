@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🎨 Design
+
+- **On a phone the buttons of an empty card stand in the middle.** Under 40rem the glyph, the title and the `glim-empty-foot` row stack, and a button in the corner hung off to one side of the centred title. From 40rem on the row stays in the card's corner, and a foot under a list keeps its buttons at the end at every width.
+
 ## 5.2.0 - 2026-12-14
 
 GlimStone 5.2.0 gives empty cards and choice tiles house pictures that move with the motion setting, rebuilds the relay card around its picture and adds a ConfirmButton that asks with a second press instead of a typed name. It also brings a region and a language setting with every flag, a notice that can be dismissed, backup cards that seal their copies and the tokens for React Native.
