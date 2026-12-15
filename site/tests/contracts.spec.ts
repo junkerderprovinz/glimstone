@@ -7685,7 +7685,7 @@ test.describe("SignInTile", () => {
     await expect(card.getByRole("button", { name: "Set up" })).toBeVisible();
   });
 
-  test("[signin-tile-empty-centre] an empty card's glyph and title stand in its middle, its button in the corner under them, and stack on a phone", async ({ page }) => {
+  test("[signin-tile-empty-centre] an empty card's glyph and title stand in its middle, its button in the corner under them, and on a phone all three stack in the middle", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const card = cardOf(page, "twoFactor");
     const box = async (l: Locator) => (await l.boundingBox())!;
@@ -7701,6 +7701,17 @@ test.describe("SignInTile", () => {
     expect(Math.round(narrowSay.height)).toBe(58);
     expect(narrowButton.y).toBeGreaterThanOrEqual(narrowSay.y + narrowSay.height);
     expect(say.height).toBeGreaterThan(narrowSay.height);
+    const narrowCard = await box(card);
+    expect(Math.abs(narrowButton.x + narrowButton.width / 2 - (narrowCard.x + narrowCard.width / 2))).toBeLessThan(2);
+  });
+
+  test("[signin-tile-foot-under-rows] on a phone the buttons under a list stay at the end, only an empty card's stand in the middle", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    await page.setViewportSize({ width: 390, height: 700 });
+    const card = cardOf(page, "passkeys");
+    await expect(card.getByRole("group", { name: "Firefox on Windows" })).toBeVisible();
+    const [whole, button] = [(await card.boundingBox())!, (await card.getByRole("button", { name: "Add a passkey" }).boundingBox())!];
+    expect(whole.x + whole.width - (button.x + button.width)).toBeLessThan(26);
   });
 
   test("[signin-tile-passkey-row] a passkey row says when it was added, and under it when it was last used and where it works", async ({ page }) => {
