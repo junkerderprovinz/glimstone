@@ -2,6 +2,18 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.2.2 - 2026-12-15
+
+GlimStone 5.2.2 puts rule 56 back in line with the apps: the ground tone's colours stay under the accent, and only its strength moves to the Look page's first card.
+
+## 🧩 Adopting apps
+
+- **The `ToneChoice` row stays in the colours card, under the accent.** Only the strength `Selector` of neutral, soft and strong stands in the Look page's first card, under Design and OLED. An app that moved the whole row for 5.2.1 moves the colours back.
+
+## 🎨 Design
+
+- **Rule 56 splits the ground tone across two cards.** The colours row starts with the accent itself, so it stands under the accent. The strength sets how far the design chosen in the first card leans, so it stands there, under OLED.
+
 ## 5.2.1 - 2026-12-15
 
 GlimStone 5.2.1 lets a small picker go without its search field, centres the buttons of an empty card on a phone, and settles where a picker's form and the ground tone's strength stand.

@@ -1,3 +1,7 @@
+## 5.2.2
+
+- No changes for Flutter. Rule 56 keeps the ground tone's colours under the accent and moves only its strength to the Look page's first card.
+
 ## 5.2.1
 
 - No changes for Flutter. The picker without a search field, the centred buttons of an empty card on a phone and the bare picker form are in the web packages.
