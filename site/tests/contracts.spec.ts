@@ -5599,6 +5599,19 @@ test.describe("ConfirmButton", () => {
     expect((await nth(page, 1).boundingBox())!.width).toBeGreaterThan(rest + 40);
   });
 
+  test("[confirm-fit] a button that fits rests as wide as its words and grows to ask", async ({ page }) => {
+    await open(page, "/components/confirm-button");
+    const fit = stage(page, "ConfirmButtonFit").locator('[data-glim="ConfirmButton"]').getByRole("button");
+    const rest = (await fit.boundingBox())!.width;
+    expect(rest).toBeLessThan(128);
+    await fit.click();
+    await expect(fit).toHaveAccessibleName("Really delete?");
+    expect((await fit.boundingBox())!.width).toBeGreaterThan(rest + 20);
+    await page.keyboard.press("Escape");
+    await expect(fit).toHaveAccessibleName("Delete");
+    expect((await fit.boundingBox())!.width).toBe(rest);
+  });
+
   test("[confirm-back] it rests again after four seconds", async ({ page }) => {
     await arm(page);
     await expect(nth(page, 0)).toHaveAccessibleName("Really remove the location?");
