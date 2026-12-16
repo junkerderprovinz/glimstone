@@ -20,7 +20,6 @@ function pick(id: string) {
       title="Choose an office suite"
       :items="OFFICE_ITEMS"
       :text="OFFICE_TEXT"
-      :search="false"
       @pick="pick"
       @close="open = false"
     />

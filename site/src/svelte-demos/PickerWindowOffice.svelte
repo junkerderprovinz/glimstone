@@ -14,7 +14,6 @@
       title="Choose an office suite"
       items={OFFICE_ITEMS}
       text={OFFICE_TEXT}
-      search={false}
       onPick={(id) => {
         open = false;
         picked = id;

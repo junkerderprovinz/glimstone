@@ -14,6 +14,7 @@
   <output>{identityLine(picked)}</output>
   {#if open}
     <PickerWindow
+      search
       title="Add single sign-on"
       hint="The service people sign in through, over OpenID Connect."
       {items}

@@ -36,6 +36,7 @@ const actions = [
     <Button label="Choose a place" label-key="add" @click="open = true" />
     <output>{{ saved }}</output>
     <PickerWindow
+      search
       v-if="open"
       :title="picked ? placeOf(picked) : 'Choose a place'"
       :items="ITEMS"

@@ -14,6 +14,7 @@
   <output>{vpnLine(picked)}</output>
   {#if open}
     <PickerWindow
+      search
       title="Add a VPN"
       hint="Where the traffic goes. Pick your provider, or a WireGuard server of your own."
       {items}

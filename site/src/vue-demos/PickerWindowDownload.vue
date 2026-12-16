@@ -19,6 +19,7 @@ function pick(id: string) {
     <Button label="Add an account" label-key="add" @click="open = true" />
     <output>{{ downloadLine(picked) }}</output>
     <PickerWindow
+      search
       v-if="open"
       title="Add an account"
       hint="Where the links are unlocked. Pick a debrid service or a hoster you have a login at."

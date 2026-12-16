@@ -26,8 +26,8 @@ import Window from "./Window.vue";
 import type { PickerItem, WindowAction } from "./windowParts";
 
 // A big picker ("Pickers and wizards" in design-language.md): the app's choices
-// as brand tiles in their groups, under a search that stands open at the top
-// end and narrows all of them at once. The arrows move across the grid, and a
+// as brand tiles in their groups, with an optional search at the top end that
+// narrows all of them at once. The arrows move across the grid, and a
 // click or Enter on a tile emits `pick` with its id. The caller decides what
 // follows: it closes the window, or fills the default slot with the picked
 // tile's form, which takes the tiles' place with Back and the form's actions
@@ -49,10 +49,10 @@ const props = withDefaults(
     start?: string;
     /** The id of the tile picked before, which stands marked and takes the focus when the tiles show. */
     selected?: string;
-    /** Whether the search stands above the tiles. A handful that fit on one screen go without, and the first tile takes the focus. */
+    /** Whether a search stands above the tiles. Without it, the default, the first tile takes the focus. */
     search?: boolean;
   }>(),
-  { groups: () => [], actions: () => [], search: true },
+  { groups: () => [], actions: () => [], search: false },
 );
 const emit = defineEmits<{ pick: [id: string]; back: []; close: [] }>();
 const slots = useSlots();

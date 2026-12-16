@@ -7,6 +7,7 @@ function TransferWindow(props: { onPick: (id: string) => void; onClose: () => vo
   const { items, groups } = transferPicker((name) => <Glyph name={name} />);
   return (
     <PickerWindow
+      search
       title="Add a transfer link"
       hint="The service that sent the file. Its link downloads without an account."
       items={items}

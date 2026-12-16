@@ -14,6 +14,7 @@
   <output>{captchaLine(picked)}</output>
   {#if open}
     <PickerWindow
+      search
       title="Add a captcha solver"
       hint="A paid service that solves captchas before anyone is asked. Its API key comes next."
       {items}

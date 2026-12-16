@@ -19,6 +19,7 @@ function pick(id: string) {
     <Button label="Add single sign-on" label-key="add" @click="open = true" />
     <output>{{ identityLine(picked) }}</output>
     <PickerWindow
+      search
       v-if="open"
       title="Add single sign-on"
       hint="The service people sign in through, over OpenID Connect."

@@ -15,6 +15,7 @@ export default function PickerWindowStates() {
       <output>{saved()}</output>
       <Show when={open()}>
         <PickerWindow
+          search
           title={picked() ? placeOf(picked()!) : "Choose a place"}
           items={storageItems((name) => <Glyph name={name} />)}
           groups={STORAGE_GROUPS}

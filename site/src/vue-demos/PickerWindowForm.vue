@@ -55,6 +55,7 @@ const actions = computed(() => [
       <output>{{ saved }}</output>
     </div>
     <PickerWindow
+      search
       v-if="open"
       :title="picked ? labelOf(picked) : 'Connect a service'"
       :items="items"

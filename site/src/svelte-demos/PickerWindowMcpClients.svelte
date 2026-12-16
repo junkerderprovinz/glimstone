@@ -14,6 +14,7 @@
   <output>{mcpLine(picked)}</output>
   {#if open}
     <PickerWindow
+      search
       title="Connect a client"
       hint="The AI app that connects to this server, so the steps that follow fit it."
       {items}

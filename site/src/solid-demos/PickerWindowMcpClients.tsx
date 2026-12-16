@@ -7,6 +7,7 @@ function McpClientsWindow(props: { onPick: (id: string) => void; onClose: () => 
   const { items, groups } = mcpPicker((name) => <Glyph name={name} />);
   return (
     <PickerWindow
+      search
       title="Connect a client"
       hint="The AI app that connects to this server, so the steps that follow fit it."
       items={items}

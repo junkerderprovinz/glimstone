@@ -19,6 +19,7 @@ function pick(id: string) {
     <Button label="Add a transfer link" label-key="add" @click="open = true" />
     <output>{{ transferLine(picked) }}</output>
     <PickerWindow
+      search
       v-if="open"
       title="Add a transfer link"
       hint="The service that sent the file. Its link downloads without an account."

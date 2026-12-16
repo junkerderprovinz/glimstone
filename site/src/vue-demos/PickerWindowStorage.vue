@@ -19,6 +19,7 @@ function pick(id: string) {
     <Button label="Add storage" label-key="add" @click="open = true" />
     <output>{{ storageLine(picked) }}</output>
     <PickerWindow
+      search
       v-if="open"
       title="Add storage"
       hint="Where the files go. Pick a cloud, a bucket store or a server."

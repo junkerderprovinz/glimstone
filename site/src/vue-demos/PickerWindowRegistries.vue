@@ -19,6 +19,7 @@ function pick(id: string) {
     <Button label="Add a registry" label-key="add" @click="open = true" />
     <output>{{ registryLine(picked) }}</output>
     <PickerWindow
+      search
       v-if="open"
       title="Add a registry"
       hint="Where private images come from. Pick the registry to sign in to."

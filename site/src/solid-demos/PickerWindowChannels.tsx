@@ -13,6 +13,7 @@ export default function PickerWindowChannels() {
       <output>{pickedLine(picked())}</output>
       <Show when={open()}>
         <PickerWindow
+          search
           title="Add a channel"
           hint="Where a message goes. Pick a service, then fill in its few fields."
           items={channels.items}

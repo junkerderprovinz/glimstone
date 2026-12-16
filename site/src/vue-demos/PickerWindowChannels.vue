@@ -19,6 +19,7 @@ function pick(id: string) {
     <Button label="Add a channel" label-key="add" @click="open = true" />
     <output>{{ pickedLine(picked) }}</output>
     <PickerWindow
+      search
       v-if="open"
       title="Add a channel"
       hint="Where a message goes. Pick a service, then fill in its few fields."

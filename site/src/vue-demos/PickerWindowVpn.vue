@@ -19,6 +19,7 @@ function pick(id: string) {
     <Button label="Add a VPN" label-key="add" @click="open = true" />
     <output>{{ vpnLine(picked) }}</output>
     <PickerWindow
+      search
       v-if="open"
       title="Add a VPN"
       hint="Where the traffic goes. Pick your provider, or a WireGuard server of your own."

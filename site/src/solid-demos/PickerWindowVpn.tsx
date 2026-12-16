@@ -7,6 +7,7 @@ function VpnWindow(props: { onPick: (id: string) => void; onClose: () => void })
   const { items, groups } = vpnPicker((name) => <Glyph name={name} />);
   return (
     <PickerWindow
+      search
       title="Add a VPN"
       hint="Where the traffic goes. Pick your provider, or a WireGuard server of your own."
       items={items}

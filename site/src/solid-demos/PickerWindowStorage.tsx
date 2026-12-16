@@ -7,6 +7,7 @@ function StorageWindow(props: { onPick: (id: string) => void; onClose: () => voi
   const { items, groups } = storagePicker((name) => <Glyph name={name} />);
   return (
     <PickerWindow
+      search
       title="Add storage"
       hint="Where the files go. Pick a cloud, a bucket store or a server."
       items={items}

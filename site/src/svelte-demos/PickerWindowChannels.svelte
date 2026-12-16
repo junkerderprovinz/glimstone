@@ -14,6 +14,7 @@
   <output>{pickedLine(picked)}</output>
   {#if open}
     <PickerWindow
+      search
       title="Add a channel"
       hint="Where a message goes. Pick a service, then fill in its few fields."
       {items}

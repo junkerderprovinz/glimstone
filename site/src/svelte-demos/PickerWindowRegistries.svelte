@@ -14,6 +14,7 @@
   <output>{registryLine(picked)}</output>
   {#if open}
     <PickerWindow
+      search
       title="Add a registry"
       hint="Where private images come from. Pick the registry to sign in to."
       {items}

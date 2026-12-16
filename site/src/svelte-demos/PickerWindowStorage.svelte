@@ -14,6 +14,7 @@
   <output>{storageLine(picked)}</output>
   {#if open}
     <PickerWindow
+      search
       title="Add storage"
       hint="Where the files go. Pick a cloud, a bucket store or a server."
       {items}

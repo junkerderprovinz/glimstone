@@ -23,6 +23,7 @@
   <output>{saved}</output>
   {#if open}
     <PickerWindow
+      search
       title={picked ? placeOf(picked) : "Choose a place"}
       items={ITEMS}
       groups={STORAGE_GROUPS}

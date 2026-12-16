@@ -7,6 +7,7 @@ function IdentityWindow(props: { onPick: (id: string) => void; onClose: () => vo
   const { items, groups } = identityPicker((name) => <Glyph name={name} />);
   return (
     <PickerWindow
+      search
       title="Add single sign-on"
       hint="The service people sign in through, over OpenID Connect."
       items={items}

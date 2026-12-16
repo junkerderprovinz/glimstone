@@ -19,6 +19,7 @@ function pick(id: string) {
     <Button label="Add a solver" label-key="add" @click="open = true" />
     <output>{{ captchaLine(picked) }}</output>
     <PickerWindow
+      search
       v-if="open"
       title="Add a captcha solver"
       hint="A paid service that solves captchas before anyone is asked. Its API key comes next."

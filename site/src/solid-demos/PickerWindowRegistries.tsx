@@ -7,6 +7,7 @@ function RegistriesWindow(props: { onPick: (id: string) => void; onClose: () => 
   const { items, groups } = registryPicker((name) => <Glyph name={name} />);
   return (
     <PickerWindow
+      search
       title="Add a registry"
       hint="Where private images come from. Pick the registry to sign in to."
       items={items}

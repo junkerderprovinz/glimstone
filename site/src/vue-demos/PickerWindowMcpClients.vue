@@ -19,6 +19,7 @@ function pick(id: string) {
     <Button label="Connect a client" label-key="add" @click="open = true" />
     <output>{{ mcpLine(picked) }}</output>
     <PickerWindow
+      search
       v-if="open"
       title="Connect a client"
       hint="The AI app that connects to this server, so the steps that follow fit it."

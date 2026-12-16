@@ -28,6 +28,7 @@ export default function PickerWindowForm() {
       </div>
       <Show when={open()}>
         <PickerWindow
+          search
           title={picked() ? labelOf(picked()!) : "Connect a service"}
           items={channels.items}
           groups={channels.groups}

@@ -35,6 +35,7 @@
   </div>
   {#if open}
     <PickerWindow
+      search
       title={picked ? labelOf(picked) : "Connect a service"}
       {items}
       {groups}

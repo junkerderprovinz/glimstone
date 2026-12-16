@@ -7,6 +7,7 @@ function CaptchaWindow(props: { onPick: (id: string) => void; onClose: () => voi
   const { items, groups } = captchaPicker((name) => <Glyph name={name} />);
   return (
     <PickerWindow
+      search
       title="Add a captcha solver"
       hint="A paid service that solves captchas before anyone is asked. Its API key comes next."
       items={items}

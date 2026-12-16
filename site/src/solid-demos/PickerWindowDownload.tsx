@@ -7,6 +7,7 @@ function DownloadWindow(props: { onPick: (id: string) => void; onClose: () => vo
   const { items, groups } = downloadPicker((name) => <Glyph name={name} />);
   return (
     <PickerWindow
+      search
       title="Add an account"
       hint="Where the links are unlocked. Pick a debrid service or a hoster you have a login at."
       items={items}
