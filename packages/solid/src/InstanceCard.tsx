@@ -1,5 +1,6 @@
 import { children, For, Show, splitProps, type JSX } from "solid-js";
-import { hueVars, type InstanceFigure } from "@glimstone/core";
+import { hueVars, type InstanceFigure, type InstanceKind } from "@glimstone/core";
+import { KindGlyph } from "./KindGlyph.tsx";
 import { css } from "./style.ts";
 
 export type { InstanceFigure } from "@glimstone/core";
@@ -12,6 +13,8 @@ export type { InstanceFigure } from "@glimstone/core";
 export interface InstanceCardProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "children" | "class" | "style"> {
   /** The app's mark, as an address or as an inline `<svg>`. */
   logo?: string | JSX.Element;
+  /** Where the instance runs. Without a logo its glyph stands in the logo's box. */
+  kind?: InstanceKind;
   /** The device's name for an instance of this app, the app's name for another app. */
   name: string;
   eyebrow?: string;
@@ -32,7 +35,7 @@ export interface InstanceCardProps extends Omit<JSX.HTMLAttributes<HTMLDivElemen
 }
 
 export function InstanceCard(props: InstanceCardProps) {
-  const [own, rest] = splitProps(props, ["logo", "name", "eyebrow", "badges", "facts", "figures", "children", "actions", "hueIndex", "class", "style"]);
+  const [own, rest] = splitProps(props, ["logo", "kind", "name", "eyebrow", "badges", "facts", "figures", "children", "actions", "hueIndex", "class", "style"]);
   const shown = () => own.facts?.filter(Boolean) ?? [];
   const logo = children(() => own.logo);
   const badges = children(() => own.badges);
@@ -52,7 +55,18 @@ export function InstanceCard(props: InstanceCardProps) {
         <Show
           when={typeof own.logo === "string"}
           fallback={
-            <Show when={logo()}>
+            <Show
+              when={logo()}
+              fallback={
+                <Show when={own.kind}>
+                  {(kind) => (
+                    <span class="glim-instance-mark glim-instance-mark--kind">
+                      <KindGlyph kind={kind()} />
+                    </span>
+                  )}
+                </Show>
+              }
+            >
               <span class="glim-instance-mark" aria-hidden="true">
                 {logo()}
               </span>

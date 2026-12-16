@@ -151,7 +151,7 @@ export function relayWayLines(form: RelayForm, text: RelayCardText): string[] {
   return [form === "own" ? text.ownSentence : text.instanceSentence];
 }
 
-/** How the relay is doing, as the badge on the picture says. Without a group nothing is dialled. */
+/** How the relay is doing, as the badge at the card's top right says. Without a group nothing is dialled. */
 export type RelayStatus = "ok" | "fail" | "unset" | "checking" | "ungrouped";
 
 export interface RelayStateInput {

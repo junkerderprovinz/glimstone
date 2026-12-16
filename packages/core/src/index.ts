@@ -44,6 +44,7 @@ export * from "./fortress.ts";
 export * from "./fortressText.ts";
 export * from "./fortressTexts.ts";
 export * from "./infoTile.ts";
+export * from "./kindGlyph.ts";
 export * from "./versionCards.ts";
 export * from "./inputModality.ts";
 export * from "./language.ts";

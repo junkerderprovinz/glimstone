@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { hueVars } from "@glimstone/core";
+import { hueVars, type InstanceKind } from "@glimstone/core";
+import KindGlyph from "./KindGlyph.vue";
 
 // One instance as a card in the Instances grid, or one app of the fortress
 // with a row for each place it runs ("The fortress" in the design language).
@@ -10,6 +11,8 @@ import { hueVars } from "@glimstone/core";
 const props = defineProps<{
   /** The address of the app's mark. */
   logo?: string;
+  /** Where the instance runs. Without a logo its glyph stands in the logo's box. */
+  kind?: InstanceKind;
   /** The device's name for an instance of this app, the app's name for another app. */
   name: string;
   eyebrow?: string;
@@ -30,6 +33,7 @@ const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIn
     <div class="glim-instance-top">
       <span v-if="$slots.logo" class="glim-instance-mark" aria-hidden="true"><slot name="logo" /></span>
       <img v-else-if="logo" class="glim-instance-mark" :src="logo" alt="" draggable="false" />
+      <span v-else-if="kind" class="glim-instance-mark glim-instance-mark--kind"><KindGlyph :kind="kind" /></span>
       <div class="glim-instance-main">
         <div class="glim-instance-name">
           <h3 class="glim-instance-title">{{ name }}</h3>

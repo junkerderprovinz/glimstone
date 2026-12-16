@@ -1,13 +1,15 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
-  import type { InstanceFigure } from "@glimstone/core";
+  import type { InstanceFigure, InstanceKind } from "@glimstone/core";
 
   export type { InstanceFigure } from "@glimstone/core";
 
   export interface InstanceCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "class"> {
     /** The app's mark, as an address or as an inline `<svg>`. */
     logo?: string | Snippet;
+    /** Where the instance runs. Without a logo its glyph stands in the logo's box. */
+    kind?: InstanceKind;
     /** The device's name for an instance of this app, the app's name for another app. */
     name: string;
     eyebrow?: string;
@@ -29,13 +31,14 @@
 
 <script lang="ts">
   import { hueVars } from "@glimstone/core";
+  import KindGlyph from "./KindGlyph.svelte";
   import { css } from "./style.js";
 
   // One instance as a card in the Instances grid, or one app of the fortress
   // with a row for each place it runs ("The fortress" in the design language).
   // The mark stands at the start, the name with its badges beside it, and the
   // actions at the end of the card's foot.
-  let { logo, name, eyebrow, badges, facts, figures, children, actions, hueIndex, class: className, style, ...rest }: InstanceCardProps = $props();
+  let { logo, kind, name, eyebrow, badges, facts, figures, children, actions, hueIndex, class: className, style, ...rest }: InstanceCardProps = $props();
 
   const shown = $derived(facts?.filter(Boolean) ?? []);
   const styleText = $derived(hueIndex !== undefined ? [css(hueVars(hueIndex)), style].filter(Boolean).join("; ") : style);
@@ -57,6 +60,8 @@
       <img class="glim-instance-mark" src={logo} alt="" draggable="false" />
     {:else if logo}
       <span class="glim-instance-mark" aria-hidden="true">{@render logo()}</span>
+    {:else if kind}
+      <span class="glim-instance-mark glim-instance-mark--kind"><KindGlyph {kind} /></span>
     {/if}
     <div class="glim-instance-main">
       <div class="glim-instance-name">

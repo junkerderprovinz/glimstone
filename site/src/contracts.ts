@@ -777,6 +777,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "fortress-others", keys: ["Space"], when: "The switch for the other apps is flipped", then: "Their cards and the permissions appear under it, and go again when it is flipped back. A reload on the same device keeps the choice." },
       { id: "fortress-others-line", when: "Always", then: "The switch names how many other apps run on how many devices, each app once however many places it runs in, and its (i) says what a fortress is." },
       { id: "fortress-app-card", when: "An app runs in several places", then: "Its card has a row per instance with the device, the form, the version and the state, Connected or Not reachable, and an instance that is away says when it was last seen." },
+      { id: "fortress-kind", when: "An instance card is handed a kind and no logo", then: "The kind's glyph stands in the box a logo takes: a container, a server, a desktop app, a phone or a browser extension." },
       { id: "fortress-open-none", when: "An instance has nothing to open", then: "Its card offers no Open and says nothing in its place." },
       { id: "fortress-open-row", when: "An app runs in several places and some of them open", then: "Every row that opens ends in a quiet Open with the open glyph, named by app and device, and a row that does not has none." },
       { id: "fortress-open-call", when: "Open is pressed, on the card or in a row", then: "The app's onOpen gets the app and that one instance, wherever it runs." },
@@ -921,7 +922,7 @@ export const CONTRACTS: Record<string, Contract> = {
   RelayCard: {
     rows: [
       { id: "relay-ways", when: "Always", then: "One picker offers ParleyPort, Self-hosted and This instance, each with its glyph. This instance stands there only when the others can reach it. Picking a way tells the app." },
-      { id: "relay-state", when: "A way is picked", then: "A badge in the corner of the picture says Connected, No connection, Checking, Address missing or No group yet, and a sentence under the picture says in words what holds, naming the host of an own ParleyPort." },
+      { id: "relay-state", when: "A way is picked", then: "A badge at the top right of the card, where a connection row has its badges, says Connected, No connection, Checking, Address missing or No group yet, and a sentence under the picture says in words what holds, naming the host of an own ParleyPort." },
       { id: "relay-way", when: "A way is picked", then: "Under the picker the card says what the way is. ParleyPort adds its limits there, and nothing calls the other two limited." },
       { id: "relay-usage", when: "The relay reports today's traffic", then: "A line says Transferred today. Against a daily limit a short meter stands in front of it, and a relay without a limit shows the line alone. A relay that reports nothing shows nothing there." },
       { id: "relay-address", when: "Self-hosted is picked", then: "A field asks for the address of the own ParleyPort, and only on that way. Left empty, the badge says Address missing." },

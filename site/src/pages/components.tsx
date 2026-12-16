@@ -976,6 +976,14 @@ import { openRefusalText } from "@glimstone/core";
         it does not, the window says so calmly.
       </p>
       <Demo name="FortressStatus" />
+      <H2>The kind of an instance</H2>
+      <p>
+        An instance card takes <code>kind</code>: container, server, desktop, phone or extension. Without a logo the
+        kind's glyph stands in the logo's box, lit on the card's hue, and <code>KindGlyph</code> draws the same glyph
+        anywhere else, such as on the tile of a pairing bar. <code>instanceKindOf(word)</code> turns the word an app
+        reports, android and mobile included, into a kind. The drawings themselves are in{" "}
+        <code>@glimstone/core/kindGlyph</code>, so a phone app draws the same five.
+      </p>
       <H2>Without a framework</H2>
       <p>
         A page without React or Vue, such as an Unraid plugin's settings, draws the fortress with{" "}
@@ -1018,6 +1026,8 @@ import { openRefusalText } from "@glimstone/core";
       <PropsTable of="FortressPairing" />
       <H2>InstanceCard</H2>
       <PropsTable of="InstanceCard" />
+      <H2>KindGlyph</H2>
+      <PropsTable of="KindGlyph" />
       <H2>FortressAppCard</H2>
       <PropsTable of="FortressAppCard" />
       <H2>FortressDoubtWindow</H2>
@@ -1268,8 +1278,9 @@ const form = computed(() => relayFormOf(relay));
       <H2>Rules</H2>
       <ul>
         <li>
-          The picture comes first. A badge in its corner says whether the relay answers, and a sentence under it says the
-          same in words, naming the host of an own ParleyPort.
+          A badge at the card's top right, where a connection row has its badges, says whether the relay answers. The
+          picture comes first in the card, and a sentence under it says the same in words, naming the host of an own
+          ParleyPort.
         </li>
         <li>
           Three ways in one picker: ParleyPort, a self-hosted ParleyPort, or this instance. The last one stands there only

@@ -1446,7 +1446,7 @@ function InstanceCardDemo() {
   return (
     <div style={{ width: "100%", maxWidth: 420 }}>
       <InstanceCard
-        logo={HOME.logo}
+        kind="container"
         name="Atlas"
         eyebrow={text.thisInstance}
         facts={["192.168.1.61:3443", "v10.5.3"]}

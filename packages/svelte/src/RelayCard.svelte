@@ -134,13 +134,15 @@
 
 <div data-glim="RelayCard">
   <Card title={text.title} {hueIndex}>
+    {#snippet action()}
+      <span class="glim-relay-state" data-relay="state">
+        <Badge tone={relay.tone} size="large">{relay.word}</Badge>
+      </span>
+    {/snippet}
     <div class="glim-relay-body" data-relay-form={form} data-relay-status={relay.status}>
       <div class="glim-relay-layout">
         <div class="glim-relay-pic" data-relay="picture">
           <span class="glim-relay-art">{@html relayRouteSvg(form, text, app, mark)}</span>
-          <span class="glim-relay-state" data-relay="state">
-            <Badge tone={relay.tone} size="large">{relay.word}</Badge>
-          </span>
           {#if said}<p class="glim-relay-said" data-relay="said" role="status">{said}</p>{/if}
         </div>
         <div class="glim-relay-side">

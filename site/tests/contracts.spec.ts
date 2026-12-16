@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import GLYPHS from "../../packages/core/glyphs.json" with { type: "json" };
 import jsQR from "jsqr";
+import { KIND_GLYPHS } from "../../packages/core/src/kindGlyph.ts";
 import { MARKS } from "../../packages/core/src/marks.ts";
 import { statusSummaryView } from "../../packages/core/src/statusSummary.ts";
 import { VPN_MARKS } from "../../packages/core/src/vpnMarks.ts";
@@ -7289,7 +7290,7 @@ test.describe("RelayCard", () => {
     await expect(demo(page).getByRole("radio", { name: "Self-hosted" })).toHaveAttribute("aria-checked", "true");
   });
 
-  test("[relay-state] the badge and the sentence under the picture say what holds", async ({ page }) => {
+  test("[relay-state] the badge at the card's top right and the sentence under the picture say what holds", async ({ page }) => {
     await open(page, "/components/relay-card");
     await expect(state(page)).toHaveText("Connected");
     await expect(sentence(page)).toHaveText("Your instances reach each other through ParleyPort.");
@@ -7299,10 +7300,13 @@ test.describe("RelayCard", () => {
     await pick(page, "This instance");
     await expect(state(page)).toHaveText("Connected");
     await expect(sentence(page)).toHaveText("Your instances reach each other through this instance.");
+    const card = (await demo(page).locator('[data-glim="Card"]').boundingBox())!;
     const pic = (await demo(page).locator('[data-relay="picture"]').boundingBox())!;
     const badge = (await state(page).boundingBox())!;
-    expect(badge.y).toBeLessThan(pic.y + 24);
-    expect(badge.x + badge.width).toBeGreaterThan(pic.x + pic.width - 24);
+    expect(Math.abs(badge.y + badge.height / 2 - card.y)).toBeLessThan(4);
+    expect(card.x + card.width - (badge.x + badge.width)).toBeLessThan(40);
+    expect(badge.y + badge.height).toBeLessThan(pic.y);
+    await expect(demo(page).locator('[data-relay="picture"] [data-relay="state"]')).toHaveCount(0);
   });
 
   test("[relay-way] the card says what the picked way is, and only ParleyPort names limits", async ({ page }) => {
@@ -7953,6 +7957,22 @@ test.describe("Fortress", () => {
     const path = (name: string) => GLYPHS.find((g) => g.name === name)!.svg.match(/ d="([^"]+)"/)![1];
     expect(await drawn("b1")).toBe(path("IconServer"));
     expect(await drawn("b3")).toBe(path("IconPhone"));
+  });
+
+  test("[fortress-kind] a card with a kind and no logo draws the kind's glyph in the logo's box", async ({ page }) => {
+    await open(page, "/components/fortress");
+    const mark = (id: string) => inside(page).locator(`[data-glim="InstanceCard"][data-instance="${id}"] .glim-instance-mark`);
+    const glyph = mark("pocket").locator('[data-glim="KindGlyph"]');
+    await expect(glyph).toHaveAttribute("data-kind", "phone");
+    expect(await glyph.locator("path").getAttribute("d")).toBe(KIND_GLYPHS.phone.svg.match(/ d="([^"]+)"/)![1]);
+    await expect(mark("pocket").locator("img")).toHaveCount(0);
+    await expect(mark("atlas")).toHaveJSProperty("tagName", "IMG");
+    const kind = (await mark("pocket").boundingBox())!;
+    const logo = (await mark("atlas").boundingBox())!;
+    expect(Math.round(kind.width)).toBe(Math.round(logo.width));
+    expect(Math.round(kind.height)).toBe(Math.round(logo.height));
+    const ink = (await glyph.locator("svg").boundingBox())!;
+    expect(ink.width).toBeGreaterThan(kind.width / 2);
   });
 
   test("[fortress-open-none] an instance with nothing to open offers nothing and says nothing", async ({ page }) => {

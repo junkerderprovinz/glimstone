@@ -42,6 +42,7 @@ export { default as InfoTile, type InfoTileProps } from "./InfoTile.svelte";
 export { default as InfoVersionCard, type InfoVersionCardProps, type UpdateCheck, type UpdateRoute, type UpdateState, type VersionCardText, type VersionRow } from "./InfoVersionCard.svelte";
 export { default as InstanceCard, type InstanceCardProps, type InstanceFigure } from "./InstanceCard.svelte";
 export { default as Kbd, type KbdProps } from "./Kbd.svelte";
+export { default as KindGlyph, type InstanceKind, type KindGlyphProps } from "./KindGlyph.svelte";
 export { default as ListGroupHead, type ListGroupHeadProps } from "./ListGroupHead.svelte";
 export { default as ListRow, type ListRowAction, type ListRowMenu, type ListRowProps } from "./ListRow.svelte";
 export type { HoverCardFact, ListRowStatus } from "@glimstone/core";

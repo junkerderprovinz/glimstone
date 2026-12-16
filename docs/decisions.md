@@ -889,3 +889,7 @@ The design language gave each keyframe one time, 280ms for a page, 220ms for a t
 ## Pairing: the paired instances as connection bars
 
 The apps listed the members of a group three ways on their pairing pages: BombVault as instance cards, KnightLoader as plain rows with Remove at the end, and ArrowLoop as rows with the route and kind as badges. The pairing page lists them as connection bars, the row the hosters and integrations use, so a group reads the same in every app, the logo stands on its tile and Remove sits at the end where it does in every other list of connections.
+
+## Instances: the kind glyph in the logo's place
+
+BombVault drew a phone on the card's accent where a logo would stand, KnightLoader put a glyph per kind beside the state, and the pairing bars carried the app's logo on every tile. The instance cards and the pairing bars show the kind glyph in the mark's place, KnightLoader's drawings kept in the core, since every instance on the page is the same app and the kind is what tells them apart. The relay card's state moved to the card's top right with them, where a connection row has its badges, so the picture holds only the route.

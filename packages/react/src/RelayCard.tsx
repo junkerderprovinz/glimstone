@@ -113,16 +113,21 @@ export function RelayCard({
   const proxyNote = fieldNoteView(text.proxyHint, proxyError, proxyField);
   return (
     <div data-glim="RelayCard">
-      <Card title={text.title} hueIndex={hueIndex}>
+      <Card
+        title={text.title}
+        hueIndex={hueIndex}
+        action={
+          <span className="glim-relay-state" data-relay="state">
+            <Badge tone={state.tone} size="large">
+              {state.word}
+            </Badge>
+          </span>
+        }
+      >
         <div className="glim-relay-body" data-relay-form={form} data-relay-status={state.status}>
           <div className="glim-relay-layout">
             <div className="glim-relay-pic" data-relay="picture">
               <Raw html={relayRouteSvg(form, text, app, mark)} className="glim-relay-art" />
-              <span className="glim-relay-state" data-relay="state">
-                <Badge tone={state.tone} size="large">
-                  {state.word}
-                </Badge>
-              </span>
               {said && (
                 <p className="glim-relay-said" data-relay="said" role="status">
                   {said}

@@ -1413,12 +1413,13 @@ export const GLOSSARY: GlossarySection[] = [
         en: "Instance card",
         de: "Instanzkarte",
         proposal: true,
-        code: ["InstanceCard", ".glim-instance"],
-        components: ["InstanceCard"],
+        code: ["InstanceCard", "KindGlyph", ".glim-instance"],
+        components: ["InstanceCard", "KindGlyph"],
         text: {
-          en: "The card of one instance: the logo, the device's name with its badges, the form as an eyebrow, a line of facts, a few figures and the buttons for this one instance.",
-          de: "Die Karte einer Instanz: Logo, der Name des Geräts mit seinen Plaketten, die Form als Eyebrow, eine Zeile Fakten, ein paar Kennzahlen und die Knöpfe für genau diese Instanz.",
+          en: "The card of one instance: the glyph of its kind or a logo, the device's name with its badges, the form as an eyebrow, a line of facts, a few figures and the buttons for this one instance.",
+          de: "Die Karte einer Instanz: die Glyphe ihrer Art oder ein Logo, der Name des Geräts mit seinen Plaketten, die Form als Eyebrow, eine Zeile Fakten, ein paar Kennzahlen und die Knöpfe für genau diese Instanz.",
         },
+        also: [{ en: "Kind glyph", de: "Artglyphe", code: "KindGlyph", proposal: true }],
       },
       {
         id: "fortress-app-card",

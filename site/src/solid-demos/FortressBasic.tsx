@@ -37,6 +37,7 @@ export default function FortressBasic() {
         {(remove) => (
           <>
             <InstanceCard
+              data-instance="atlas"
               logo={HOME.logo}
               name="Atlas"
               eyebrow={text.thisInstance}
@@ -50,7 +51,7 @@ export default function FortressBasic() {
             />
             <InstanceCard
               data-instance="pocket"
-              logo={HOME.logo}
+              kind="phone"
               name="Pocket"
               eyebrow={text.forms.android}
               badges={

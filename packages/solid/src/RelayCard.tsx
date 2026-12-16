@@ -93,16 +93,21 @@ export function RelayCard(props: RelayCardProps) {
   const proxyNote = createMemo(() => fieldNoteView(p.text.proxyHint, p.proxyError, proxyField));
   return (
     <div data-glim="RelayCard">
-      <Card title={p.text.title} hueIndex={p.hueIndex}>
+      <Card
+        title={p.text.title}
+        hueIndex={p.hueIndex}
+        action={
+          <span class="glim-relay-state" data-relay="state">
+            <Badge tone={state().tone} size="large">
+              {state().word}
+            </Badge>
+          </span>
+        }
+      >
         <div class="glim-relay-body" data-relay-form={p.form} data-relay-status={state().status}>
           <div class="glim-relay-layout">
             <div class="glim-relay-pic" data-relay="picture">
               <span class="glim-relay-art" innerHTML={relayRouteSvg(p.form, p.text, p.app, p.mark)} />
-              <span class="glim-relay-state" data-relay="state">
-                <Badge tone={state().tone} size="large">
-                  {state().word}
-                </Badge>
-              </span>
               <Show when={said()}>
                 <p class="glim-relay-said" data-relay="said" role="status">
                   {said()}

@@ -114,13 +114,15 @@ const InfoGlyph = glyph("info");
 <template>
   <div data-glim="RelayCard">
     <Card :title="text.title" :hue-index="hueIndex">
+      <template #action>
+        <span class="glim-relay-state" data-relay="state">
+          <Badge :tone="state.tone" size="large">{{ state.word }}</Badge>
+        </span>
+      </template>
       <div class="glim-relay-body" :data-relay-form="form" :data-relay-status="state.status">
         <div class="glim-relay-layout">
           <div class="glim-relay-pic" data-relay="picture">
             <span class="glim-relay-art" v-html="relayRouteSvg(form, text, app, mark)" />
-            <span class="glim-relay-state" data-relay="state">
-              <Badge :tone="state.tone" size="large">{{ state.word }}</Badge>
-            </span>
             <p v-if="said" class="glim-relay-said" data-relay="said" role="status">{{ said }}</p>
           </div>
           <div class="glim-relay-side">

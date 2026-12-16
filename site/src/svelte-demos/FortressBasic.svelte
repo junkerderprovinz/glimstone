@@ -41,6 +41,7 @@
   >
     {#snippet children(remove)}
       <InstanceCard
+        data-instance="atlas"
         logo={HOME.logo}
         name="Atlas"
         eyebrow={text.thisInstance}
@@ -53,7 +54,7 @@
       >
         {#snippet actions()}<Button label="Open" labelKey="open" />{/snippet}
       </InstanceCard>
-      <InstanceCard data-instance="pocket" logo={HOME.logo} name="Pocket" eyebrow={text.forms.android} facts={["v10.5.3"]} hueIndex={1}>
+      <InstanceCard data-instance="pocket" kind="phone" name="Pocket" eyebrow={text.forms.android} facts={["v10.5.3"]} hueIndex={1}>
         {#snippet badges()}<Badge>{text.viaRelay}</Badge><Badge tone="ok">{text.connected}</Badge>{/snippet}
         {#snippet actions()}<Button label={text.remove} labelKey="delete" onClick={() => remove("pocket", "Pocket")} />{/snippet}
       </InstanceCard>

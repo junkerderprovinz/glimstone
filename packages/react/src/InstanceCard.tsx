@@ -1,5 +1,6 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { hueVars, type InstanceFigure } from "@glimstone/core";
+import { hueVars, type InstanceFigure, type InstanceKind } from "@glimstone/core";
+import { KindGlyph } from "./KindGlyph.tsx";
 
 export type { InstanceFigure } from "@glimstone/core";
 
@@ -11,6 +12,8 @@ export type { InstanceFigure } from "@glimstone/core";
 export interface InstanceCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   /** The app's mark, as an address or as an inline `<svg>`. */
   logo?: string | ReactNode;
+  /** Where the instance runs. Without a logo its glyph stands in the logo's box. */
+  kind?: InstanceKind;
   /** The device's name for an instance of this app, the app's name for another app. */
   name: string;
   eyebrow?: string;
@@ -28,7 +31,7 @@ export interface InstanceCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   hueIndex?: number;
 }
 
-export function InstanceCard({ logo, name, eyebrow, badges, facts, figures, children, actions, hueIndex, className, style, ...rest }: InstanceCardProps) {
+export function InstanceCard({ logo, kind, name, eyebrow, badges, facts, figures, children, actions, hueIndex, className, style, ...rest }: InstanceCardProps) {
   const shown = facts?.filter(Boolean) ?? [];
   const acts = actions && <div className="glim-instance-acts">{actions}</div>;
   return (
@@ -42,10 +45,14 @@ export function InstanceCard({ logo, name, eyebrow, badges, facts, figures, chil
       <div className="glim-instance-top">
         {typeof logo === "string" ? (
           <img className="glim-instance-mark" src={logo} alt="" draggable={false} />
+        ) : logo ? (
+          <span className="glim-instance-mark" aria-hidden="true">
+            {logo}
+          </span>
         ) : (
-          logo && (
-            <span className="glim-instance-mark" aria-hidden="true">
-              {logo}
+          kind && (
+            <span className="glim-instance-mark glim-instance-mark--kind">
+              <KindGlyph kind={kind} />
             </span>
           )
         )}
