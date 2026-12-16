@@ -3,7 +3,6 @@ import { computed, h, onBeforeUnmount, ref, useId, type FunctionalComponent } fr
 import {
   COPIED_MS,
   copyText,
-  fieldNoteView,
   relayChecks,
   relayCounter,
   relayFormsFor,
@@ -22,6 +21,7 @@ import {
   relayWays,
   relayWindowTitle,
   RELAY_RUN_COMMAND,
+  relayAddressError,
   type RelayCardText,
   type RelayForm,
   type RelayGlyphName,
@@ -31,6 +31,7 @@ import Badge from "./Badge.vue";
 import Button from "./Button.vue";
 import Card from "./Card.vue";
 import { IconCheck, IconCopy } from "./glyphs";
+import InfoBubble from "./InfoBubble.vue";
 import Meter from "./Meter.vue";
 import Selector from "./Selector.vue";
 import TextField from "./TextField.vue";
@@ -90,7 +91,7 @@ const ways = computed(() => relayWays(props.text, props.app, relayFormsFor(props
 const command = computed(() => props.ownRelay ?? RELAY_RUN_COMMAND);
 const field = useId();
 const proxyField = useId();
-const proxyNote = computed(() => fieldNoteView(props.text.proxyHint, props.proxyError, proxyField));
+const addressNote = computed(() => relayAddressError(props.address, props.addressError, props.text));
 const open = ref(false);
 const close = computed(() => [{ label: props.text.close, labelKey: "common.close", glyph: IconCheck, primary: true, wayOut: true }]);
 
@@ -136,11 +137,14 @@ const InfoGlyph = glyph("info");
             </div>
             <div v-if="form === 'own'" class="glim-relay-control" data-relay="address">
               <label :for="field">{{ text.address }}</label>
-              <TextField :id="field" mono dir="ltr" spellcheck="false" autocomplete="off" :model-value="address" :placeholder="text.addressExample" :error="addressError" @update:model-value="emit('update:address', $event)" />
-              <p v-if="!addressError && relayPlaintext(address)" class="glim-relay-warning" role="status">{{ text.plaintextWarning }}</p>
+              <TextField :id="field" mono dir="ltr" spellcheck="false" autocomplete="off" :model-value="address" :placeholder="text.addressExample" :error="addressNote" @update:model-value="emit('update:address', $event)" />
+              <p v-if="!addressNote && relayPlaintext(address)" class="glim-relay-warning" role="status">{{ text.plaintextWarning }}</p>
             </div>
             <div v-if="form === 'own' && props['onUpdate:proxy']" class="glim-relay-control" data-relay="proxy">
-              <label :for="proxyField">{{ text.proxy }}</label>
+              <span class="glim-relay-label">
+                <label :for="proxyField">{{ text.proxy }}</label>
+                <InfoBubble :tip="text.proxyHint" />
+              </span>
               <TextField
                 :id="proxyField"
                 mono
@@ -150,10 +154,8 @@ const InfoGlyph = glyph("info");
                 :model-value="proxy"
                 :placeholder="text.proxyExample"
                 :error="proxyError"
-                :aria-describedby="proxyNote.describedBy"
                 @update:model-value="props['onUpdate:proxy']?.($event)"
               />
-              <span v-if="proxyNote.noteId" :id="proxyNote.noteId" class="glim-field-note">{{ text.proxyHint }}</span>
             </div>
             <div class="glim-relay-foot">
               <Button v-if="onRefresh" tone="subtle" :label="text.checkAgain" label-key="relay.checkAgain" :glyph="CheckGlyph" :busy="checking" @click="onRefresh?.()" />

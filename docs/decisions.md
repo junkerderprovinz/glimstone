@@ -893,3 +893,7 @@ The apps listed the members of a group three ways on their pairing pages: BombVa
 ## Instances: the kind glyph in the logo's place
 
 BombVault drew a phone on the card's accent where a logo would stand, KnightLoader put a glyph per kind beside the state, and the pairing bars carried the app's logo on every tile. The instance cards and the pairing bars show the kind glyph in the mark's place, KnightLoader's drawings kept in the core, since every instance on the page is the same app and the kind is what tells them apart. The relay card's state moved to the card's top right with them, where a connection row has its badges, so the picture holds only the route.
+
+## Relay card: a field's trouble stands at the field
+
+With the state badge at the card's top right, an empty address on the self-hosted way put Address missing in the spot where every other card names its connection. The badge names only the connection, and the address field says Address missing under itself, the way a refused value does. The proxy field's explanation moved into an (i) beside its label, as every other explanation in the design language does, instead of a grey line under the field.

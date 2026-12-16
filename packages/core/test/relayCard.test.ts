@@ -15,6 +15,7 @@ import {
   relayPlaintext,
   relayRouteSvg,
   relayRoutes,
+  relayAddressError,
   relaySaid,
   relaySees,
   relaySetupSteps,
@@ -56,9 +57,21 @@ test('the state is checking while a check runs, a missing address on the own way
   assert.deepEqual(relayState({ ...base, form: 'project', connected: true }, de), { status: 'ok', tone: 'ok', word: 'Verbunden' });
   assert.deepEqual(relayState({ ...base, form: 'project', connected: false }, de), { status: 'fail', tone: 'fail', word: 'Keine Verbindung' });
   assert.deepEqual(relayState({ ...base, form: 'own', connected: true, checking: true }, de), { status: 'checking', tone: 'neutral', word: 'Wird geprüft' });
-  assert.deepEqual(relayState({ ...base, form: 'own', connected: true, address: '  ' }, de), { status: 'unset', tone: 'warn', word: 'Adresse fehlt' });
+  assert.equal(relayState({ ...base, form: 'own', connected: true, address: '  ' }, de).status, 'unset');
   assert.equal(relayState({ ...base, form: 'project', connected: true, address: '' }, de).status, 'ok');
   assert.equal(relayState({ ...base, form: 'instance', connected: false, address: '' }, de).status, 'fail');
+});
+
+test('the badge of an own relay without an address says only that there is no connection', () => {
+  const state = relayState({ form: 'own', grouped: true, connected: true, address: '' }, de);
+  assert.deepEqual({ tone: state.tone, word: state.word }, { tone: 'fail', word: 'Keine Verbindung' });
+});
+
+test('the address field says why the app refused the address, or that there is none yet', () => {
+  assert.equal(relayAddressError('', undefined, de), 'Adresse fehlt');
+  assert.equal(relayAddressError('  ', undefined, de), 'Adresse fehlt');
+  assert.equal(relayAddressError('relay.beispiel.de:8760', undefined, de), undefined);
+  assert.equal(relayAddressError('relay', 'Kein Port', de), 'Kein Port');
 });
 
 test('without a group nothing is dialled, so the state says so', () => {

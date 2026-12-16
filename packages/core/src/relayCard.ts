@@ -165,8 +165,9 @@ export interface RelayStateInput {
   checking?: boolean;
 }
 
-const TONE: Record<RelayStatus, "ok" | "fail" | "warn" | "neutral"> = { ok: "ok", fail: "fail", unset: "warn", checking: "neutral", ungrouped: "neutral" };
-const WORD: Record<RelayStatus, keyof RelayCardText> = { ok: "connected", fail: "notConnected", unset: "addressMissing", checking: "checking", ungrouped: "noGroup" };
+// A missing address is the address field's to say, so the badge only says there is no connection.
+const TONE: Record<RelayStatus, "ok" | "fail" | "warn" | "neutral"> = { ok: "ok", fail: "fail", unset: "fail", checking: "neutral", ungrouped: "neutral" };
+const WORD: Record<RelayStatus, keyof RelayCardText> = { ok: "connected", fail: "notConnected", unset: "notConnected", checking: "checking", ungrouped: "noGroup" };
 
 /** The status with the badge's tone and word. */
 export function relayState(s: RelayStateInput, text: RelayCardText): { status: RelayStatus; tone: "ok" | "fail" | "warn" | "neutral"; word: string } {
@@ -176,6 +177,11 @@ export function relayState(s: RelayStateInput, text: RelayCardText): { status: R
   else if (s.form === "own" && s.address !== undefined && !s.address.trim()) status = "unset";
   else status = s.connected ? "ok" : "fail";
   return { status, tone: TONE[status], word: text[WORD[status]] };
+}
+
+/** The line under the address field: why the app refused the address, or that there is none yet. */
+export function relayAddressError(address: string, refused: string | undefined, text: RelayCardText): string | undefined {
+  return refused ?? (address.trim() ? undefined : text.addressMissing);
 }
 
 const OK: Record<RelayForm, keyof RelayCardText> = { project: "okProject", own: "okOwn", instance: "okInstance" };

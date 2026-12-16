@@ -1,7 +1,6 @@
 import {
   COPIED_MS,
   copyText,
-  fieldNoteView,
   relayChecks,
   relayCounter,
   relayFormsFor,
@@ -20,6 +19,7 @@ import {
   relayWays,
   relayWindowTitle,
   RELAY_RUN_COMMAND,
+  relayAddressError,
   type RelayCardText,
   type RelayForm,
   type RelayGlyphName,
@@ -30,6 +30,7 @@ import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { IconCheck, IconCopy } from "./glyphs.tsx";
+import { InfoBubble } from "./InfoBubble.tsx";
 import { Meter } from "./Meter.tsx";
 import { Selector } from "./Selector.tsx";
 import { TextField } from "./TextField.tsx";
@@ -110,7 +111,7 @@ export function RelayCard({
   const [open, setOpen] = useState(false);
   const field = useId();
   const proxyField = useId();
-  const proxyNote = fieldNoteView(text.proxyHint, proxyError, proxyField);
+  const addressNote = relayAddressError(address, addressError, text);
   return (
     <div data-glim="RelayCard">
       <Card
@@ -159,8 +160,8 @@ export function RelayCard({
               {form === "own" && (
                 <div className="glim-relay-control" data-relay="address">
                   <label htmlFor={field}>{text.address}</label>
-                  <TextField id={field} mono dir="ltr" spellCheck={false} autoComplete="off" value={address} placeholder={text.addressExample} error={addressError} onChange={(e) => onAddress(e.target.value)} />
-                  {!addressError && relayPlaintext(address) && (
+                  <TextField id={field} mono dir="ltr" spellCheck={false} autoComplete="off" value={address} placeholder={text.addressExample} error={addressNote} onChange={(e) => onAddress(e.target.value)} />
+                  {!addressNote && relayPlaintext(address) && (
                     <p className="glim-relay-warning" role="status">
                       {text.plaintextWarning}
                     </p>
@@ -169,7 +170,10 @@ export function RelayCard({
               )}
               {form === "own" && onProxy && (
                 <div className="glim-relay-control" data-relay="proxy">
-                  <label htmlFor={proxyField}>{text.proxy}</label>
+                  <span className="glim-relay-label">
+                    <label htmlFor={proxyField}>{text.proxy}</label>
+                    <InfoBubble tip={text.proxyHint} />
+                  </span>
                   <TextField
                     id={proxyField}
                     mono
@@ -179,14 +183,8 @@ export function RelayCard({
                     value={proxy}
                     placeholder={text.proxyExample}
                     error={proxyError}
-                    aria-describedby={proxyNote.describedBy}
                     onChange={(e) => onProxy(e.target.value)}
                   />
-                  {proxyNote.noteId && (
-                    <span id={proxyNote.noteId} className="glim-field-note">
-                      {text.proxyHint}
-                    </span>
-                  )}
                 </div>
               )}
               <div className="glim-relay-foot">

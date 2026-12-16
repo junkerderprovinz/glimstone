@@ -6,13 +6,18 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## ✨ Added
 
-- **`RelayCard` takes `proxy`, `proxyError` and `onProxy`** in React, Vue, Solid and Svelte (`v-model:proxy` in Vue). An app that passes `onProxy` gets an optional SOCKS5 proxy field under the address on the self-hosted way, so people can reach their own relay through Tor or another proxy. The card reports what is typed and the app keeps it. Without `onProxy` the card looks as before. `RelayCardText` gains `proxy`, `proxyExample` and `proxyHint` in all 42 languages, so an app with its own table adds the three.
+- **`RelayCard` takes `proxy`, `proxyError` and `onProxy`** in React, Vue, Solid and Svelte (`v-model:proxy` in Vue). An app that passes `onProxy` gets an optional SOCKS5 proxy field under the address on the self-hosted way, so people can reach their own relay through Tor or another proxy. What the field is for stands in an (i) beside its label. The card reports what is typed and the app keeps it. Without `onProxy` the card looks as before. `RelayCardText` gains `proxy`, `proxyExample` and `proxyHint` in all 42 languages, so an app with its own table adds the three.
 - **`KindGlyph` draws where an instance runs** in React, Vue, Solid and Svelte: a container, a server, a desktop app, a phone or a browser extension. The drawings are KnightLoader's, so the three apps show one picture per kind. Core adds `INSTANCE_KINDS`, `InstanceKind`, `KIND_GLYPHS` and `kindGlyphSvg`, and `instanceKindOf(word)` turns the word an app reports (android and mobile count as phone) into a kind. A phone app imports them from `@glimstone/core/kindGlyph`.
 - **`InstanceCard` takes `kind`.** A card without a logo draws the kind's glyph in the logo's box, on the card's accent. A logo still wins.
 
 ## 🎨 Design
 
 - **The relay card's state badge sits at the card's top right,** where a card keeps its one control, the same place the pairing bars use. It stays `data-relay="state"`.
+- **A missing address shows at the address field, not in the badge.** On the self-hosted way an empty address gets the line Address missing under its field, and the badge says No connection. `relayState` gives an empty own address the tone `"fail"` and the word No connection, and `relayAddressError(address, refused, text)` returns the line the field shows.
+
+## 🐛 Fixed
+
+- **The relay card's fields keep their height in a wide card.** A line under a field could take height from the field above it, which squeezed the proxy field to half its height in ArrowLoop.
 
 ## 5.2.2 - 2026-12-15
 

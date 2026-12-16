@@ -7340,9 +7340,13 @@ test.describe("RelayCard", () => {
     await pick(page, "Self-hosted");
     await expect(field).toHaveValue("relay.example.org:8760");
     await expect(field).toHaveAttribute("placeholder", "relay.example.org:8760");
+    await expect(field).not.toHaveAttribute("aria-invalid", "true");
     await field.fill("");
     await expect(said(page)).toHaveText("Address: ");
-    await expect(state(page)).toHaveText("Address missing");
+    await expect(field).toHaveAttribute("aria-invalid", "true");
+    await expect(field).toHaveAccessibleDescription("Address missing");
+    await expect(demo(page).locator('[data-relay="address"]')).toContainText("Address missing");
+    await expect(state(page)).toHaveText("No connection");
     await expect(sentence(page)).toHaveText("Enter the address of your ParleyPort.");
     await pick(page, "This instance");
     await expect(field).toHaveCount(0);
@@ -7367,7 +7371,13 @@ test.describe("RelayCard", () => {
     await expect(field).toHaveValue("");
     await expect(field).toHaveAttribute("placeholder", "socks5h://127.0.0.1:9050");
     await expect(field).toHaveAttribute("spellcheck", "false");
-    await expect(field).toHaveAccessibleDescription("For Tor or another SOCKS5 proxy. Leave it empty to connect directly.");
+    const hint = "For Tor or another SOCKS5 proxy. Leave it empty to connect directly.";
+    const control = demo(page).locator('[data-relay="proxy"]');
+    await expect(control.locator('[data-glim="InfoBubble"]')).toHaveAttribute("aria-label", hint);
+    await expect(control.locator(".glim-field-note")).toHaveCount(0);
+    const address = (await demo(page).getByLabel("Address of your ParleyPort").boundingBox())!;
+    const proxy = (await field.boundingBox())!;
+    expect(proxy.height).toBeCloseTo(address.height, 0);
     await field.fill("socks5h://127.0.0.1:9050");
     await expect(said(page)).toHaveText("Proxy: socks5h://127.0.0.1:9050");
     await expect(field).toHaveValue("socks5h://127.0.0.1:9050");
@@ -7376,6 +7386,19 @@ test.describe("RelayCard", () => {
     const direct = stage(page, "RelayCardDirect");
     await expect(direct.getByLabel("Address of your ParleyPort")).toBeVisible();
     await expect(direct.getByLabel("SOCKS5 proxy (optional)")).toHaveCount(0);
+  });
+
+  test("[relay-fields] in a wide card a line under a field never squeezes the fields", async ({ page }) => {
+    await page.setViewportSize({ width: 2029, height: 1100 });
+    await open(page, "/components/relay-card");
+    await pick(page, "Self-hosted");
+    await demo(page).getByLabel("Address of your ParleyPort").fill("");
+    await expect(demo(page).locator('[data-relay="address"]')).toContainText("Address missing");
+    const button = (await demo(page).getByRole("button", { name: "Check again" }).boundingBox())!;
+    for (const name of ["Address of your ParleyPort", "SOCKS5 proxy (optional)"]) {
+      const field = (await demo(page).getByLabel(name).boundingBox())!;
+      expect(field.height).toBeCloseTo(button.height, 0);
+    }
   });
 
   test("[relay-check-again] Check again tells the app and runs busy while the check lasts", async ({ page }) => {

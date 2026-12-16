@@ -50,7 +50,6 @@
   import {
     COPIED_MS,
     copyText,
-    fieldNoteView,
     relayChecks,
     relayCounter,
     relayFormsFor,
@@ -69,11 +68,13 @@
     relayWays,
     relayWindowTitle,
     RELAY_RUN_COMMAND,
+    relayAddressError,
     type RelayGlyphName,
   } from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
+  import InfoBubble from "./InfoBubble.svelte";
   import Meter from "./Meter.svelte";
   import Selector from "./Selector.svelte";
   import TextField from "./TextField.svelte";
@@ -117,7 +118,7 @@
   const command = $derived(ownRelay ?? RELAY_RUN_COMMAND);
   const field = $props.id();
   const proxyField = `${field}-proxy`;
-  const proxyNote = $derived(fieldNoteView(text.proxyHint, proxyError, proxyField));
+  const addressNote = $derived(relayAddressError(address, addressError, text));
   let open = $state(false);
   const close = $derived([{ label: text.close, labelKey: "common.close", glyph: IconCheck, primary: true, wayOut: true }]);
 
@@ -159,15 +160,18 @@
           {#if form === "own"}
             <div class="glim-relay-control" data-relay="address">
               <label for={field}>{text.address}</label>
-              <TextField id={field} mono dir="ltr" spellcheck="false" autocomplete="off" value={address} placeholder={text.addressExample} error={addressError} oninput={(e) => onAddress(e.currentTarget.value)} />
-              {#if !addressError && relayPlaintext(address)}
+              <TextField id={field} mono dir="ltr" spellcheck="false" autocomplete="off" value={address} placeholder={text.addressExample} error={addressNote} oninput={(e) => onAddress(e.currentTarget.value)} />
+              {#if !addressNote && relayPlaintext(address)}
                 <p class="glim-relay-warning" role="status">{text.plaintextWarning}</p>
               {/if}
             </div>
           {/if}
           {#if form === "own" && onProxy}
             <div class="glim-relay-control" data-relay="proxy">
-              <label for={proxyField}>{text.proxy}</label>
+              <span class="glim-relay-label">
+                <label for={proxyField}>{text.proxy}</label>
+                <InfoBubble tip={text.proxyHint} />
+              </span>
               <TextField
                 id={proxyField}
                 mono
@@ -177,10 +181,8 @@
                 value={proxy}
                 placeholder={text.proxyExample}
                 error={proxyError}
-                aria-describedby={proxyNote.describedBy}
                 oninput={(e) => onProxy?.(e.currentTarget.value)}
               />
-              {#if proxyNote.noteId}<span id={proxyNote.noteId} class="glim-field-note">{text.proxyHint}</span>{/if}
             </div>
           {/if}
           <div class="glim-relay-foot">

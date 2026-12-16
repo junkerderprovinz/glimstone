@@ -1291,13 +1291,13 @@ const form = computed(() => relayFormOf(relay));
           a relay without one. Only ParleyPort names its limits.
         </li>
         <li>
-          Only the self-hosted way asks for an address. Left empty, the badge says Address missing, and an address
-          without TLS gets a warning, since the relay key then travels in the clear.
+          Only the self-hosted way asks for an address. Left empty, the field says Address missing and the badge No
+          connection, and an address without TLS gets a warning, since the relay key then travels in the clear.
         </li>
         <li>
           An app that passes <code>onProxy</code> also offers a SOCKS5 proxy under the address, for reaching the own
-          relay through Tor or another proxy. The field may stay empty. The card reports what is typed, and the app
-          keeps it and dials through it.
+          relay through Tor or another proxy. An (i) beside its label says so and that it may stay empty. The card
+          reports what is typed, and the app keeps it and dials through it.
         </li>
         <li>
           Check again and Info &amp; setup stand side by side at the foot, both subtle. Check again shows its busy ring
