@@ -21,6 +21,7 @@ export default function PickerWindowStates() {
       <output>{saved}</output>
       {open && (
         <PickerWindow
+          search
           title={picked ? placeOf(picked) : "Choose a place"}
           items={ITEMS}
           groups={STORAGE_GROUPS}

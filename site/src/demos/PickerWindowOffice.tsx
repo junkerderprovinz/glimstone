@@ -14,7 +14,6 @@ export default function PickerWindowOffice() {
           title="Choose an office suite"
           items={OFFICE_ITEMS}
           text={OFFICE_TEXT}
-          search={false}
           onPick={(id) => {
             setOpen(false);
             setPicked(id);

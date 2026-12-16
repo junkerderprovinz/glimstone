@@ -14,6 +14,7 @@ export default function PickerWindowVpn() {
       <output>{vpnLine(picked)}</output>
       {open && (
         <PickerWindow
+          search
           title="Add a VPN"
           hint="Where the traffic goes. Pick your provider, or a WireGuard server of your own."
           items={items}

@@ -14,6 +14,7 @@ export default function PickerWindowIdentity() {
       <output>{identityLine(picked)}</output>
       {open && (
         <PickerWindow
+          search
           title="Add single sign-on"
           hint="The service people sign in through, over OpenID Connect."
           items={items}

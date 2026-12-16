@@ -14,6 +14,7 @@ export default function PickerWindowDownload() {
       <output>{downloadLine(picked)}</output>
       {open && (
         <PickerWindow
+          search
           title="Add an account"
           hint="Where the links are unlocked. Pick a debrid service or a hoster you have a login at."
           items={items}

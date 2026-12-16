@@ -14,6 +14,7 @@ export default function PickerWindowStorage() {
       <output>{storageLine(picked)}</output>
       {open && (
         <PickerWindow
+          search
           title="Add storage"
           hint="Where the files go. Pick a cloud, a bucket store or a server."
           items={items}

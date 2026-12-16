@@ -14,6 +14,7 @@ export default function PickerWindowCaptcha() {
       <output>{captchaLine(picked)}</output>
       {open && (
         <PickerWindow
+          search
           title="Add a captcha solver"
           hint="A paid service that solves captchas before anyone is asked. Its API key comes next."
           items={items}

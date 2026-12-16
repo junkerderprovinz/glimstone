@@ -24,8 +24,8 @@ import { BrandMark, ReadmeButton } from "./ReadmeButton.tsx";
 import { Window, type WindowAction } from "./Window.tsx";
 
 // A big picker ("Pickers and wizards" in design-language.md): the app's choices
-// as brand tiles in their groups, under a search that stands open at the top
-// end and narrows all of them at once. The arrows move across the grid, and a
+// as brand tiles in their groups, with an optional search at the top end that
+// narrows all of them at once. The arrows move across the grid, and a
 // click or Enter on a tile hands its id to onPick. The caller decides what
 // follows: it closes the window, or passes the picked tile's form as children,
 // which takes the tiles' place with Back and the form's actions in the foot.
@@ -55,7 +55,7 @@ export interface PickerWindowProps {
   start?: ReactNode;
   /** The id of the tile picked before, which stands marked and takes the focus when the tiles show. */
   selected?: string;
-  /** Whether the search stands above the tiles. A handful that fit on one screen go without, and the first tile takes the focus. */
+  /** Whether a search stands above the tiles. Without it, the default, the first tile takes the focus. */
   search?: boolean;
   /** Called for every way out: the foot, Escape and, while the tiles show, a press beside the window. */
   onClose: () => void;
@@ -73,7 +73,7 @@ export function PickerWindow({
   onBack,
   start,
   selected,
-  search: searchable = true,
+  search: searchable = false,
   onClose,
 }: PickerWindowProps) {
   const [query, setQuery] = useState("");

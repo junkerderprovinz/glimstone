@@ -14,6 +14,7 @@ export default function PickerWindowTransfer() {
       <output>{transferLine(picked)}</output>
       {open && (
         <PickerWindow
+          search
           title="Add a transfer link"
           hint="The service that sent the file. Its link downloads without an account."
           items={items}

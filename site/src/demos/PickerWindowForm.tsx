@@ -29,6 +29,7 @@ export default function PickerWindowForm() {
       </div>
       {open && (
         <PickerWindow
+          search
           title={picked ? labelOf(picked) : "Connect a service"}
           items={items}
           groups={groups}

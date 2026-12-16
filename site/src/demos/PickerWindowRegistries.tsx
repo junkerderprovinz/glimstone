@@ -14,6 +14,7 @@ export default function PickerWindowRegistries() {
       <output>{registryLine(picked)}</output>
       {open && (
         <PickerWindow
+          search
           title="Add a registry"
           hint="Where private images come from. Pick the registry to sign in to."
           items={items}
