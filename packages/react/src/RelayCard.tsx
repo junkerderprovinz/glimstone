@@ -1,6 +1,7 @@
 import {
   COPIED_MS,
   copyText,
+  fieldNoteView,
   relayChecks,
   relayCounter,
   relayFormsFor,
@@ -53,6 +54,10 @@ export interface RelayCardProps {
   address: string;
   /** Why the address was refused. */
   addressError?: string;
+  /** The SOCKS5 proxy the app dials its own relay through, as typed. Empty dials directly. */
+  proxy?: string;
+  /** Why the proxy was refused. */
+  proxyError?: string;
   connected: boolean;
   /** Whether this instance is in a group. The relay key comes from the group's words, so without one nothing is dialled. */
   grouped?: boolean;
@@ -65,6 +70,8 @@ export interface RelayCardProps {
   /** A way was picked. Picking the instance way means this instance serves. */
   onPick: (form: RelayForm) => void;
   onAddress: (address: string) => void;
+  /** Offers the proxy field on the self-hosted way. Without it the card asks for no proxy. */
+  onProxy?: (proxy: string) => void;
   /** Check the relay again. Without it the card has no such button. */
   onRefresh?: () => void;
   /** The command that starts ParleyPort, offered to copy in the window of the own way. Without one it is `RELAY_RUN_COMMAND`. */
@@ -82,6 +89,8 @@ export function RelayCard({
   form,
   address,
   addressError,
+  proxy = "",
+  proxyError,
   connected,
   grouped = true,
   checking = false,
@@ -89,6 +98,7 @@ export function RelayCard({
   canServe = false,
   onPick,
   onAddress,
+  onProxy,
   onRefresh,
   ownRelay,
   mark,
@@ -99,6 +109,8 @@ export function RelayCard({
   const counter = usage && relayCounter(usage, text, lang);
   const [open, setOpen] = useState(false);
   const field = useId();
+  const proxyField = useId();
+  const proxyNote = fieldNoteView(text.proxyHint, proxyError, proxyField);
   return (
     <div data-glim="RelayCard">
       <Card title={text.title} hueIndex={hueIndex}>
@@ -147,6 +159,28 @@ export function RelayCard({
                     <p className="glim-relay-warning" role="status">
                       {text.plaintextWarning}
                     </p>
+                  )}
+                </div>
+              )}
+              {form === "own" && onProxy && (
+                <div className="glim-relay-control" data-relay="proxy">
+                  <label htmlFor={proxyField}>{text.proxy}</label>
+                  <TextField
+                    id={proxyField}
+                    mono
+                    dir="ltr"
+                    spellCheck={false}
+                    autoComplete="off"
+                    value={proxy}
+                    placeholder={text.proxyExample}
+                    error={proxyError}
+                    aria-describedby={proxyNote.describedBy}
+                    onChange={(e) => onProxy(e.target.value)}
+                  />
+                  {proxyNote.noteId && (
+                    <span id={proxyNote.noteId} className="glim-field-note">
+                      {text.proxyHint}
+                    </span>
                   )}
                 </div>
               )}

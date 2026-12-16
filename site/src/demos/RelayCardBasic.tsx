@@ -7,6 +7,7 @@ import { RELAY_ADDRESS, RELAY_APP, RELAY_CHECK_MS, RELAY_MARK, RELAY_TEXT, relay
 export default function RelayCardBasic() {
   const [form, setForm] = useState<RelayForm>("project");
   const [address, setAddress] = useState(RELAY_ADDRESS);
+  const [proxy, setProxy] = useState("");
   const [checking, setChecking] = useState(false);
   const [said, setSaid] = useState("Nothing yet");
   return (
@@ -17,6 +18,7 @@ export default function RelayCardBasic() {
         lang="en"
         form={form}
         address={address}
+        proxy={proxy}
         connected={relayConnected(form)}
         checking={checking}
         usage={relayUsage(form)}
@@ -28,6 +30,10 @@ export default function RelayCardBasic() {
         onAddress={(a) => {
           setAddress(a);
           setSaid(`Address: ${a}`);
+        }}
+        onProxy={(p) => {
+          setProxy(p);
+          setSaid(`Proxy: ${p}`);
         }}
         onRefresh={() => {
           setChecking(true);

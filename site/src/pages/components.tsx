@@ -1254,6 +1254,8 @@ const form = computed(() => relayFormOf(relay));
   :form="form"
   :address="relay.relayUrl"
   @update:address="(url) => saveLater({ relayUrl: url })"
+  :proxy="relay.proxy"
+  @update:proxy="(proxy) => saveLater({ proxy })"
   :connected="relay.connected"
   :grouped="group.active"
   :checking="relay.checking"
@@ -1282,6 +1284,11 @@ const form = computed(() => relayFormOf(relay));
           without TLS gets a warning, since the relay key then travels in the clear.
         </li>
         <li>
+          An app that passes <code>onProxy</code> also offers a SOCKS5 proxy under the address, for reaching the own
+          relay through Tor or another proxy. The field may stay empty. The card reports what is typed, and the app
+          keeps it and dials through it.
+        </li>
+        <li>
           Check again and Info &amp; setup stand side by side at the foot, both subtle. Check again shows its busy ring
           while <code>checking</code> is set.
         </li>
@@ -1293,6 +1300,12 @@ const form = computed(() => relayFormOf(relay));
         </li>
         <li>On a wide card the picture and the controls stand side by side. On a narrow one the picture comes first.</li>
       </ul>
+      <H2>Without a proxy</H2>
+      <p>
+        An app that takes no proxy leaves out <code>onProxy</code>, and the self-hosted way asks for its address alone.
+        Here the others cannot reach the instance either, so the picker offers two ways.
+      </p>
+      <Demo name="RelayCardDirect" />
       <H2>Behaviour</H2>
       <ContractTable of="RelayCard" />
       <H2>API</H2>

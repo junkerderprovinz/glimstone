@@ -2,6 +2,7 @@ import { createMemo, createSignal, createUniqueId, For, mergeProps, onCleanup, S
 import {
   COPIED_MS,
   copyText,
+  fieldNoteView,
   relayChecks,
   relayCounter,
   relayFormsFor,
@@ -53,6 +54,10 @@ export interface RelayCardProps {
   address: string;
   /** Why the address was refused. */
   addressError?: string;
+  /** The SOCKS5 proxy the app dials its own relay through, as typed. Empty dials directly. */
+  proxy?: string;
+  /** Why the proxy was refused. */
+  proxyError?: string;
   connected: boolean;
   /** Whether this instance is in a group. The relay key comes from the group's words, so without one nothing is dialled. */
   grouped?: boolean;
@@ -65,6 +70,8 @@ export interface RelayCardProps {
   /** A way was picked. Picking the instance way means this instance serves. */
   onPick: (form: RelayForm) => void;
   onAddress: (address: string) => void;
+  /** Offers the proxy field on the self-hosted way. Without it the card asks for no proxy. */
+  onProxy?: (proxy: string) => void;
   /** Check the relay again. Without it the card has no such button. */
   onRefresh?: () => void;
   /** The command that starts ParleyPort, offered to copy in the window of the own way. Without one it is `RELAY_RUN_COMMAND`. */
@@ -76,12 +83,14 @@ export interface RelayCardProps {
 }
 
 export function RelayCard(props: RelayCardProps) {
-  const p = mergeProps({ grouped: true, checking: false, canServe: false }, props);
+  const p = mergeProps({ proxy: "", grouped: true, checking: false, canServe: false }, props);
   const state = createMemo(() => relayState({ form: p.form, connected: p.connected, grouped: p.grouped, address: p.address, checking: p.checking }, p.text));
   const said = createMemo(() => relaySaid(p.form, state().status, p.address, p.text));
   const counter = createMemo(() => (p.usage ? relayCounter(p.usage, p.text, p.lang) : undefined));
   const [open, setOpen] = createSignal(false);
   const field = createUniqueId();
+  const proxyField = createUniqueId();
+  const proxyNote = createMemo(() => fieldNoteView(p.text.proxyHint, p.proxyError, proxyField));
   return (
     <div data-glim="RelayCard">
       <Card title={p.text.title} hueIndex={p.hueIndex}>
@@ -144,6 +153,32 @@ export function RelayCard(props: RelayCardProps) {
                     </p>
                   </Show>
                 </div>
+              </Show>
+              <Show when={p.form === "own" && p.onProxy}>
+                {(onProxy) => (
+                  <div class="glim-relay-control" data-relay="proxy">
+                    <label for={proxyField}>{p.text.proxy}</label>
+                    <TextField
+                      id={proxyField}
+                      mono
+                      dir="ltr"
+                      spellcheck={false}
+                      autocomplete="off"
+                      value={p.proxy}
+                      placeholder={p.text.proxyExample}
+                      error={p.proxyError}
+                      aria-describedby={proxyNote().describedBy}
+                      onInput={(e) => onProxy()(e.currentTarget.value)}
+                    />
+                    <Show when={proxyNote().noteId}>
+                      {(id) => (
+                        <span id={id()} class="glim-field-note">
+                          {p.text.proxyHint}
+                        </span>
+                      )}
+                    </Show>
+                  </div>
+                )}
               </Show>
               <div class="glim-relay-foot">
                 <Show when={p.onRefresh}>

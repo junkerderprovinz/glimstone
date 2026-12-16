@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## ✨ Added
+
+- **`RelayCard` takes `proxy`, `proxyError` and `onProxy`** in React, Vue, Solid and Svelte (`v-model:proxy` in Vue). An app that passes `onProxy` gets an optional SOCKS5 proxy field under the address on the self-hosted way, so people can reach their own relay through Tor or another proxy. The card reports what is typed and the app keeps it. Without `onProxy` the card looks as before. `RelayCardText` gains `proxy`, `proxyExample` and `proxyHint` in all 42 languages, so an app with its own table adds the three.
+
 ## 5.2.2 - 2026-12-15
 
 GlimStone 5.2.2 puts rule 56 back in line with the apps: the ground tone's colours stay under the accent, and only its strength moves to the Look page's first card.

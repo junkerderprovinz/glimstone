@@ -7355,6 +7355,25 @@ test.describe("RelayCard", () => {
     await expect(demo(page).locator(".glim-relay-warning")).toHaveCount(0);
   });
 
+  test("[relay-proxy] the self-hosted way offers a SOCKS5 proxy where the app takes one", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    const field = demo(page).getByLabel("SOCKS5 proxy (optional)");
+    await expect(field).toHaveCount(0);
+    await pick(page, "Self-hosted");
+    await expect(field).toHaveValue("");
+    await expect(field).toHaveAttribute("placeholder", "socks5h://127.0.0.1:9050");
+    await expect(field).toHaveAttribute("spellcheck", "false");
+    await expect(field).toHaveAccessibleDescription("For Tor or another SOCKS5 proxy. Leave it empty to connect directly.");
+    await field.fill("socks5h://127.0.0.1:9050");
+    await expect(said(page)).toHaveText("Proxy: socks5h://127.0.0.1:9050");
+    await expect(field).toHaveValue("socks5h://127.0.0.1:9050");
+    await pick(page, "This instance");
+    await expect(field).toHaveCount(0);
+    const direct = stage(page, "RelayCardDirect");
+    await expect(direct.getByLabel("Address of your ParleyPort")).toBeVisible();
+    await expect(direct.getByLabel("SOCKS5 proxy (optional)")).toHaveCount(0);
+  });
+
   test("[relay-check-again] Check again tells the app and runs busy while the check lasts", async ({ page }) => {
     await open(page, "/components/relay-card");
     const again = demo(page).getByRole("button", { name: "Check again" });

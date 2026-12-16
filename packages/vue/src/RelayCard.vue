@@ -3,6 +3,7 @@ import { computed, h, onBeforeUnmount, ref, useId, type FunctionalComponent } fr
 import {
   COPIED_MS,
   copyText,
+  fieldNoteView,
   relayChecks,
   relayCounter,
   relayFormsFor,
@@ -52,6 +53,10 @@ const props = withDefaults(
     address: string;
     /** Why the address was refused. */
     addressError?: string;
+    /** The SOCKS5 proxy the app dials its own relay through, as typed. Empty dials directly. */
+    proxy?: string;
+    /** Why the proxy was refused. */
+    proxyError?: string;
     connected: boolean;
     /** Whether this instance is in a group. The relay key comes from the group's words, so without one nothing is dialled. */
     grouped?: boolean;
@@ -63,6 +68,8 @@ const props = withDefaults(
     canServe?: boolean;
     /** A way was picked. Picking the instance way means this instance serves. */
     onPick: (form: RelayForm) => void;
+    /** Offers the proxy field on the self-hosted way. Without a listener the card asks for no proxy. */
+    "onUpdate:proxy"?: (proxy: string) => void;
     /** Check the relay again. Without it the card has no such button. */
     onRefresh?: () => void;
     /** The command that starts ParleyPort, offered to copy in the window of the own way. Without one it is `RELAY_RUN_COMMAND`. */
@@ -72,7 +79,7 @@ const props = withDefaults(
     /** The card's rainbow position. */
     hueIndex?: number;
   }>(),
-  { grouped: true, checking: false, canServe: false },
+  { proxy: "", grouped: true, checking: false, canServe: false },
 );
 const emit = defineEmits<{ "update:address": [address: string] }>();
 
@@ -82,6 +89,8 @@ const counter = computed(() => props.usage && relayCounter(props.usage, props.te
 const ways = computed(() => relayWays(props.text, props.app, relayFormsFor(props.canServe)).map((w) => ({ id: w.form, label: w.label, glyph: glyph(w.form) })));
 const command = computed(() => props.ownRelay ?? RELAY_RUN_COMMAND);
 const field = useId();
+const proxyField = useId();
+const proxyNote = computed(() => fieldNoteView(props.text.proxyHint, props.proxyError, proxyField));
 const open = ref(false);
 const close = computed(() => [{ label: props.text.close, labelKey: "common.close", glyph: IconCheck, primary: true, wayOut: true }]);
 
@@ -127,6 +136,22 @@ const InfoGlyph = glyph("info");
               <label :for="field">{{ text.address }}</label>
               <TextField :id="field" mono dir="ltr" spellcheck="false" autocomplete="off" :model-value="address" :placeholder="text.addressExample" :error="addressError" @update:model-value="emit('update:address', $event)" />
               <p v-if="!addressError && relayPlaintext(address)" class="glim-relay-warning" role="status">{{ text.plaintextWarning }}</p>
+            </div>
+            <div v-if="form === 'own' && props['onUpdate:proxy']" class="glim-relay-control" data-relay="proxy">
+              <label :for="proxyField">{{ text.proxy }}</label>
+              <TextField
+                :id="proxyField"
+                mono
+                dir="ltr"
+                spellcheck="false"
+                autocomplete="off"
+                :model-value="proxy"
+                :placeholder="text.proxyExample"
+                :error="proxyError"
+                :aria-describedby="proxyNote.describedBy"
+                @update:model-value="props['onUpdate:proxy']?.($event)"
+              />
+              <span v-if="proxyNote.noteId" :id="proxyNote.noteId" class="glim-field-note">{{ text.proxyHint }}</span>
             </div>
             <div class="glim-relay-foot">
               <Button v-if="onRefresh" tone="subtle" :label="text.checkAgain" label-key="relay.checkAgain" :glyph="CheckGlyph" :busy="checking" @click="onRefresh?.()" />

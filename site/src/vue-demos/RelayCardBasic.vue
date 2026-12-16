@@ -7,6 +7,7 @@ import { RELAY_ADDRESS, RELAY_APP, RELAY_CHECK_MS, RELAY_MARK, RELAY_TEXT, relay
 // so that way shows what fails, and Check again runs for a moment.
 const form = ref<RelayForm>("project");
 const address = ref(RELAY_ADDRESS);
+const proxy = ref("");
 const checking = ref(false);
 const said = ref("Nothing yet");
 
@@ -17,6 +18,10 @@ function pick(f: RelayForm) {
 function type(a: string) {
   address.value = a;
   said.value = `Address: ${a}`;
+}
+function route(p: string) {
+  proxy.value = p;
+  said.value = `Proxy: ${p}`;
 }
 function refresh() {
   checking.value = true;
@@ -34,6 +39,8 @@ function refresh() {
       :form="form"
       :address="address"
       @update:address="type"
+      :proxy="proxy"
+      @update:proxy="route"
       :connected="relayConnected(form)"
       :checking="checking"
       :usage="relayUsage(form)"

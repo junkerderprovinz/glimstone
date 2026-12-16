@@ -6,6 +6,7 @@
   // so that way shows what fails, and Check again runs for a moment.
   let form = $state<RelayForm>("project");
   let address = $state(RELAY_ADDRESS);
+  let proxy = $state("");
   let checking = $state(false);
   let said = $state("Nothing yet");
 </script>
@@ -17,6 +18,7 @@
     lang="en"
     {form}
     {address}
+    {proxy}
     connected={relayConnected(form)}
     {checking}
     usage={relayUsage(form)}
@@ -28,6 +30,10 @@
     onAddress={(a) => {
       address = a;
       said = `Address: ${a}`;
+    }}
+    onProxy={(p) => {
+      proxy = p;
+      said = `Proxy: ${p}`;
     }}
     onRefresh={() => {
       checking = true;

@@ -16,6 +16,10 @@
     address: string;
     /** Why the address was refused. */
     addressError?: string;
+    /** The SOCKS5 proxy the app dials its own relay through, as typed. Empty dials directly. */
+    proxy?: string;
+    /** Why the proxy was refused. */
+    proxyError?: string;
     connected: boolean;
     /** Whether this instance is in a group. The relay key comes from the group's words, so without one nothing is dialled. */
     grouped?: boolean;
@@ -28,6 +32,8 @@
     /** A way was picked. Picking the instance way means this instance serves. */
     onPick: (form: RelayForm) => void;
     onAddress: (address: string) => void;
+    /** Offers the proxy field on the self-hosted way. Without it the card asks for no proxy. */
+    onProxy?: (proxy: string) => void;
     /** Check the relay again. Without it the card has no such button. */
     onRefresh?: () => void;
     /** The command that starts ParleyPort, offered to copy in the window of the own way. Without one it is `RELAY_RUN_COMMAND`. */
@@ -44,6 +50,7 @@
   import {
     COPIED_MS,
     copyText,
+    fieldNoteView,
     relayChecks,
     relayCounter,
     relayFormsFor,
@@ -83,6 +90,8 @@
     form,
     address,
     addressError,
+    proxy = "",
+    proxyError,
     connected,
     grouped = true,
     checking = false,
@@ -90,6 +99,7 @@
     canServe = false,
     onPick,
     onAddress,
+    onProxy,
     onRefresh,
     ownRelay,
     mark,
@@ -106,6 +116,8 @@
   const ways = $derived(relayWays(text, app, relayFormsFor(canServe)).map((w) => ({ id: w.form, label: w.label, glyph: glyph(w.form) })));
   const command = $derived(ownRelay ?? RELAY_RUN_COMMAND);
   const field = $props.id();
+  const proxyField = `${field}-proxy`;
+  const proxyNote = $derived(fieldNoteView(text.proxyHint, proxyError, proxyField));
   let open = $state(false);
   const close = $derived([{ label: text.close, labelKey: "common.close", glyph: IconCheck, primary: true, wayOut: true }]);
 
@@ -149,6 +161,24 @@
               {#if !addressError && relayPlaintext(address)}
                 <p class="glim-relay-warning" role="status">{text.plaintextWarning}</p>
               {/if}
+            </div>
+          {/if}
+          {#if form === "own" && onProxy}
+            <div class="glim-relay-control" data-relay="proxy">
+              <label for={proxyField}>{text.proxy}</label>
+              <TextField
+                id={proxyField}
+                mono
+                dir="ltr"
+                spellcheck="false"
+                autocomplete="off"
+                value={proxy}
+                placeholder={text.proxyExample}
+                error={proxyError}
+                aria-describedby={proxyNote.describedBy}
+                oninput={(e) => onProxy?.(e.currentTarget.value)}
+              />
+              {#if proxyNote.noteId}<span id={proxyNote.noteId} class="glim-field-note">{text.proxyHint}</span>{/if}
             </div>
           {/if}
           <div class="glim-relay-foot">

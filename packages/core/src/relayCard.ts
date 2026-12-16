@@ -46,6 +46,11 @@ export interface RelayCardText {
   address: string;
   addressExample: string;
   plaintextWarning: string;
+  /** The optional field under the address, for an app that dials its own relay through a SOCKS5 proxy. */
+  proxy: string;
+  /** Kept the same in every language. */
+  proxyExample: string;
+  proxyHint: string;
   connected: string;
   notConnected: string;
   checking: string;
