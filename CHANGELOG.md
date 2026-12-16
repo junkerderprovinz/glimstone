@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## ✨ Added
+
+- **`ConfirmButton` takes `fit`** in React, Vue, Solid and Svelte, false when missing. With `fit` a button with words rests as wide as its own glyph and words, grows to show the question while it asks, and shrinks back once it rests. Without it the button keeps holding the width of its question at rest, as before.
+
 ## 5.2.2 - 2026-12-15
 
 GlimStone 5.2.2 puts rule 56 back in line with the apps: the ground tone's colours stay under the accent, and only its strength moves to the Look page's first card.
