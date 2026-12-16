@@ -885,3 +885,7 @@ A disabled button or segment kept its look and lowered its opacity, and a dim se
 ## The motion engine: times written into the text
 
 The design language gave each keyframe one time, 280ms for a page, 220ms for a toast, 110ms for a fade and 360ms for a shake, which were the numbers of no single level once subtle became the default and began to spring. It gives both levels' numbers and names the tokens that hold them.
+
+## Pairing: the paired instances as connection bars
+
+The apps listed the members of a group three ways on their pairing pages: BombVault as instance cards, KnightLoader as plain rows with Remove at the end, and ArrowLoop as rows with the route and kind as badges. The pairing page lists them as connection bars, the row the hosters and integrations use, so a group reads the same in every app, the logo stands on its tile and Remove sits at the end where it does in every other list of connections.
