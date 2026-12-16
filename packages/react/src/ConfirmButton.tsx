@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, groupStage, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, confirmStage, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
 // A button for an action that cannot be undone. It rests in the accent like
@@ -7,7 +7,7 @@ import { Button } from "./Button.tsx";
 // danger hue, the second press does it. It falls back by itself after a few
 // seconds, on Escape, and when focus or a press goes elsewhere, so a stray
 // click never deletes anything. With words it keeps one width for both; shown
-// as its glyph alone it grows to ask.
+// as its glyph alone, or fitting its words, it grows to ask.
 
 export interface ConfirmButtonProps {
   /** The verb at rest, such as "Delete". */
@@ -28,10 +28,12 @@ export interface ConfirmButtonProps {
   disabled?: boolean;
   busy?: boolean;
   compact?: boolean;
+  /** Rests as wide as its own glyph and words instead of holding the width of its question, and grows to ask. */
+  fit?: boolean;
   className?: string;
 }
 
-export function ConfirmButton({ label, labelKey, verb = "delete", question, text = CONFIRM_BUTTON_TEXT, onConfirm, glyph, variant, size, disabled, busy, compact, className }: ConfirmButtonProps) {
+export function ConfirmButton({ label, labelKey, verb = "delete", question, text = CONFIRM_BUTTON_TEXT, onConfirm, glyph, variant, size, disabled, busy, compact, fit, className }: ConfirmButtonProps) {
   const [armed, setArmed] = useState(false);
   const root = useRef<HTMLSpanElement>(null);
   const asked = confirmLabel(text, verb, question);
@@ -63,9 +65,9 @@ export function ConfirmButton({ label, labelKey, verb = "delete", question, text
         busy={busy}
         compact={compact && !armed}
         keepLabel={armed}
-        stage={compact ? undefined : groupStage([label, asked])}
+        stage={confirmStage(label, asked, { compact, fit })}
         onClick={press}
-        className={["glim-confirm-button", armed && "glim-confirm-button--armed", className].filter(Boolean).join(" ")}
+        className={["glim-confirm-button", armed && "glim-confirm-button--armed", fit && "glim-confirm-button--fit", className].filter(Boolean).join(" ")}
       />
       <span role="status" className="glim-sr-only">
         {armed ? `${asked} ${text.armed}` : ""}

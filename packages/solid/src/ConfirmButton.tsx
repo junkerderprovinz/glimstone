@@ -1,5 +1,5 @@
 import { createEffect, createSignal, mergeProps, onCleanup, type JSX } from "solid-js";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, groupStage, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, confirmStage, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
 // A button for an action that cannot be undone. The first press arms it and
@@ -26,6 +26,8 @@ export interface ConfirmButtonProps {
   disabled?: boolean;
   busy?: boolean;
   compact?: boolean;
+  /** Rests as wide as its own glyph and words instead of holding the width of its question, and grows to ask. */
+  fit?: boolean;
   class?: string;
 }
 
@@ -62,9 +64,9 @@ export function ConfirmButton(props: ConfirmButtonProps) {
         busy={merged.busy}
         compact={merged.compact && !armed()}
         keepLabel={armed()}
-        stage={merged.compact ? undefined : groupStage([merged.label, asked()])}
+        stage={confirmStage(merged.label, asked(), { compact: merged.compact, fit: merged.fit })}
         onClick={press}
-        class={["glim-confirm-button", armed() && "glim-confirm-button--armed", merged.class].filter(Boolean).join(" ")}
+        class={["glim-confirm-button", armed() && "glim-confirm-button--armed", merged.fit && "glim-confirm-button--fit", merged.class].filter(Boolean).join(" ")}
       />
       <span role="status" class="glim-sr-only">
         {armed() ? `${asked()} ${merged.text.armed}` : ""}

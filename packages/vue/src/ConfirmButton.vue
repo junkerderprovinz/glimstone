@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch, watchEffect, type Component } from "vue";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, groupStage, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, confirmStage, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
 import Button from "./Button.vue";
 
 // A button for an action that cannot be undone. The first press arms it and
@@ -25,8 +25,10 @@ const props = withDefaults(
     disabled?: boolean;
     busy?: boolean;
     compact?: boolean;
+    /** Rests as wide as its own glyph and words instead of holding the width of its question, and grows to ask. */
+    fit?: boolean;
   }>(),
-  { verb: "delete", text: () => CONFIRM_BUTTON_TEXT, disabled: false, busy: false, compact: false },
+  { verb: "delete", text: () => CONFIRM_BUTTON_TEXT, disabled: false, busy: false, compact: false, fit: false },
 );
 /** `confirm` on the second press. */
 const emit = defineEmits<{ confirm: [] }>();
@@ -66,8 +68,8 @@ function press() {
       :busy="busy"
       :compact="compact && !armed"
       :keep-label="armed"
-      :stage="compact ? undefined : groupStage([label, asked])"
-      :class="['glim-confirm-button', armed && 'glim-confirm-button--armed']"
+      :stage="confirmStage(label, asked, { compact, fit })"
+      :class="['glim-confirm-button', armed && 'glim-confirm-button--armed', fit && 'glim-confirm-button--fit']"
       @click="press"
     />
     <span role="status" class="glim-sr-only">{{ armed ? `${asked} ${text.armed}` : "" }}</span>
