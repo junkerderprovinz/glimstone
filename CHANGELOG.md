@@ -13,6 +13,8 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **`relayLimitLine(form, routes, usage, text, lang)`** gives the line under the relay card's way: No data limit with the reason when every reached member goes directly (same network or Yggdrasil), whatever the way, and otherwise today's traffic against ParleyPort's limit with why the shared relay has one, or No data limit on an own relay, which ParleyPort without `usage` counts as too. `RelayCardText` gains `noLimitOwn`, `noLimitLan`, `noLimitYggdrasil`, `limitReason`, `routeYggdrasilOwn`, `routeYggdrasilInstance`, `groupInfo` and `groupSetup` in all 42 languages, so an app with its own table adds the eight. An app that follows a relay of its group can leave `projectLimits` empty, and `relayWayLines` leaves the line out.
 - **`RoleToggle`** in React, Vue, Solid and Svelte: a role one instance fills for another as a small toggle on its card, filled when on and outlined with Off when off. Pressing one that is off calls `onTurnOn` for the app's setup, and one that is on or waiting asks "Really switch off?" and calls `onTurnOff` on the second press. Several stand in a `glim-role-toggles` row. Core adds `rolePress`, `roleLine` and `RoleState`, and `componentText(lang).roleToggle` brings Off, the question and the screen reader line in all 42 languages.
 
+- **`EmptyState` takes `art`**, the name of a house picture from core's `EMPTY_ART`, in React, Vue, Solid and Svelte. It stands in the glyph's place at 6rem. `EMPTY_ART` holds every empty-state picture of `art/` as markup, so an app can show the same picture in a tile it builds itself, and `signInCardArt(card, state)` names the one a sign-in card shows.
+
 ## 🧩 Adopting apps
 
 - **`relayRoutes` takes the way first, `relayRoutes(form, text)`**, since the Yggdrasil step reads differently per way. An app that calls it with the text alone passes the picked way too.
@@ -20,6 +22,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 ## 🎨 Design
 
 - **The relay card's window shows everything at once in two groups**, Info and Setup, side by side and Info first on a phone, under the picked way across the full width, whose mark on This instance is the app's own logo (`relayWayMark(form, mark)`). Info has the routes, the encryption as a short paragraph and one box with what the relay sees and does not see. The window is up to 64rem wide.
+- **Every empty state in `SignInTile`, `Fortress`, `FortressPermissions` and `NotifyCard` shows a house picture** instead of a bare glyph, in the half-flat style of `safe` and `flow`. A sign-in card shows its own thing (a password field, a phone with a code, a key, a laptop and a phone, a token, a socket and plug, an account card) with a plus while its list is empty, a padlock while the app waits for a password, and sparks where the sign-in service looks after it.
 - **The relay card's badges stand inside the picture's top right corner**, within its padding, on a wide card and a phone alike.
 
 - **The cards in `glim-instance-grid` are at most 32rem wide.** The columns run from 24rem to 32rem, so a wide page holds more cards instead of stretching two across it.

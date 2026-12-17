@@ -150,7 +150,7 @@ export function Fortress(props: FortressProps) {
         {typeof children === "function" ? children(flow.openRemove) : children}
         {!joined && (
           <Card data-fortress="out" title={text.fortress} hint={fill(props.removedHere ? text.removedHereHint : text.outHint, { app: app.name })}>
-            <EmptyState nested glyph={glyphFor(keys.join)} title={props.removedHere ? text.removedHereTitle : text.outTitle} />
+            <EmptyState nested art="empty-fortress" title={props.removedHere ? text.removedHereTitle : text.outTitle} />
             {found && (
               <p className="glim-instance-found">
                 {found.logo && <img src={found.logo} alt="" />}

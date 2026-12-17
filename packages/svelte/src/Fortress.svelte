@@ -144,7 +144,7 @@
     {@render children?.(flow.openRemove)}
     {#if !joined}
       <Card data-fortress="out" title={text.fortress} hint={fill(removedHere ? text.removedHereHint : text.outHint, { app: app.name })}>
-        <EmptyState nested glyph={glyphFor(keys.join)} title={removedHere ? text.removedHereTitle : text.outTitle} />
+        <EmptyState nested art="empty-fortress" title={removedHere ? text.removedHereTitle : text.outTitle} />
         {#if found}
           <p class="glim-instance-found">
             {#if found.logo}<img src={found.logo} alt="" />{/if}

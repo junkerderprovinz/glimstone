@@ -6,6 +6,7 @@
 import type { Catalog, CatalogEntry } from "./catalog.ts";
 import { catalogPicker } from "./catalog.ts";
 import { copyText } from "./clipboard.ts";
+import type { EmptyArtName } from "./emptyArt.ts";
 import type { ConnectionAction, ConnectionTest } from "./connectionRow.ts";
 import { fill, listOf, plural, type Plural } from "./fortressText.ts";
 import type { PickGroup, PickItem, TileMark } from "./picker.ts";
@@ -975,8 +976,13 @@ export function signInCardNotice(
   s: SignInTileState,
   card: Exclude<SignInTileCard, "password">,
 ): { title: string } | null {
-  if (s.me?.via === "open") return card === "tokens" || card === "services" ? null : text.needsPassword;
-  if (!s.me?.password && (card === "twoFactor" || card === "passkeys")) return text.notLocal;
+  const why = noticeOf(s, card);
+  return why && text[why];
+}
+
+function noticeOf(s: SignInTileState, card: Exclude<SignInTileCard, "password">): "needsPassword" | "notLocal" | null {
+  if (s.me?.via === "open") return card === "tokens" || card === "services" ? null : "needsPassword";
+  if (!s.me?.password && (card === "twoFactor" || card === "passkeys")) return "notLocal";
   return null;
 }
 
@@ -1002,6 +1008,27 @@ export function signInCardWaiting(
  */
 export function signInCardGlyphKey(card: Exclude<SignInTileCard, "password">): keyof SignInTileLabelKeys {
   return ({ askPassword: "setPassword", twoFactor: "setUp", passkeys: "passkey", tokens: "token", services: "service", sessions: "laptop", accounts: "account" } as const)[card];
+}
+
+const ART: Record<SignInTileCard, string> = {
+  password: "password",
+  askPassword: "password",
+  twoFactor: "two-factor",
+  passkeys: "passkeys",
+  sessions: "sessions",
+  tokens: "tokens",
+  services: "services",
+  accounts: "accounts",
+};
+
+/**
+ * The house picture a card's empty list or notice shows: the card's own thing
+ * with a plus, a padlock while the app waits for a password, and sparks where
+ * the sign-in service looks after it.
+ */
+export function signInCardArt(card: SignInTileCard, s: SignInTileState): EmptyArtName {
+  const why = card === "password" ? null : noticeOf(s, card);
+  return `signin-${ART[card]}${why ? (why === "needsPassword" ? "-waiting" : "-elsewhere") : ""}` as EmptyArtName;
 }
 
 /** The password card's line for an account that signs in through a sign-in service and has no password here, or `null`. */

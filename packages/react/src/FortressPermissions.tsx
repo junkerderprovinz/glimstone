@@ -4,7 +4,7 @@ import { Card } from "./Card.tsx";
 import { EmptyState } from "./EmptyState.tsx";
 import { Selector } from "./Selector.tsx";
 import { Toggle } from "./Toggle.tsx";
-import { glyphFor, MarkSvg } from "./glyphs.tsx";
+import { MarkSvg } from "./glyphs.tsx";
 
 export type { FortressPermission } from "@glimstone/core";
 
@@ -50,7 +50,7 @@ export function FortressPermissions({ text, app, apps, permissions, onPermission
   return (
     <Card data-glim="FortressPermissions" title={text.permissions} hint={text.permissionsAbout} hueIndex={hueIndex}>
       {permissions.length === 0 ? (
-        <EmptyState nested glyph={glyphFor("link")} title={text.noPermissions} />
+        <EmptyState nested art="empty-permissions" title={text.noPermissions} />
       ) : (
         <>
           {narrows && (

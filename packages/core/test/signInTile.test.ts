@@ -20,6 +20,7 @@ import {
   signInRoleItems,
   passkeysAllowedAt,
   passkeyNoticeKey,
+  signInCardArt,
   signInCardGlyphKey,
   signInCardNotice,
   signInCardWaiting,
@@ -29,7 +30,9 @@ import {
   signInTileTextEn as text,
   SIGN_IN_TILE_CARDS,
   type SignInTileOptions,
+  type SignInTileState,
 } from '../src/signInTile.ts';
+import { EMPTY_ART } from '../src/emptyArt.ts';
 import { signInShortHint } from '../src/signIn.ts';
 
 const ok = <T>(value: T): SignInResult<T> => ({ ok: true, value });
@@ -648,4 +651,21 @@ test('every card that waits for a password wears the glyph its list wears', () =
     cards.map((c) => signInCardGlyphKey(c)),
     ['setPassword', 'setUp', 'passkey', 'token', 'service', 'laptop', 'account'],
   );
+});
+
+test('an empty card shows the house picture of its list, and a padlock while the app waits for a password', () => {
+  const as = (me: object) => ({ me }) as SignInTileState;
+  const ready = as({ via: 'password', password: true });
+  const open = as({ via: 'open' });
+  const service = as({ via: 'service', password: false });
+  assert.equal(signInCardArt('password', ready), 'signin-password');
+  assert.equal(signInCardArt('askPassword', open), 'signin-password-waiting');
+  assert.deepEqual(
+    (['twoFactor', 'passkeys', 'sessions', 'tokens', 'services', 'accounts'] as const).map((c) => signInCardArt(c, open)),
+    ['signin-two-factor-waiting', 'signin-passkeys-waiting', 'signin-sessions-waiting', 'signin-tokens', 'signin-services', 'signin-accounts-waiting'],
+  );
+  assert.equal(signInCardArt('twoFactor', service), 'signin-two-factor-elsewhere');
+  assert.equal(signInCardArt('passkeys', service), 'signin-passkeys-elsewhere');
+  assert.equal(signInCardArt('tokens', ready), 'signin-tokens');
+  for (const card of SIGN_IN_TILE_CARDS) for (const s of [ready, open, service]) assert.ok(EMPTY_ART[signInCardArt(card, s)], `${card} ${s.me?.via}`);
 });

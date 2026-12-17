@@ -153,7 +153,7 @@ export function Fortress(props: FortressProps) {
         {own()}
         <Show when={!props.joined}>
           <Card data-fortress="out" title={props.text.fortress} hint={fill(props.removedHere ? props.text.removedHereHint : props.text.outHint, { app: props.app.name })}>
-            <EmptyState nested glyph={glyphFor(keys().join)} title={props.removedHere ? props.text.removedHereTitle : props.text.outTitle} />
+            <EmptyState nested art="empty-fortress" title={props.removedHere ? props.text.removedHereTitle : props.text.outTitle} />
             <Show when={props.found}>
               {(found) => (
                 <p class="glim-instance-found">

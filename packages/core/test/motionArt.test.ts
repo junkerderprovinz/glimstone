@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const CSS = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
@@ -266,4 +266,12 @@ test('the empty pictures and the choice pictures keep their accent drifting once
     assert.match(art(name), /class="glim-art glim-art-scene"/, name);
   }
   assert.match(art('choice-server'), /glim-art-idle glim-art-idle-x/);
+});
+
+test('the house pictures an app imports from the core are the files in art, byte for byte', async () => {
+  const { EMPTY_ART } = await import('../src/emptyArt.ts');
+  const dir = new URL('../art/', import.meta.url);
+  const files = readdirSync(dir).filter((f) => /^(empty|signin-).*\.svg$/.test(f)).map((f) => f.replace(/\.svg$/, '')).sort();
+  assert.deepEqual(Object.keys(EMPTY_ART).sort(), files);
+  for (const name of files) assert.equal(EMPTY_ART[name as keyof typeof EMPTY_ART], readFileSync(new URL(`${name}.svg`, dir), 'utf8'), name);
 });

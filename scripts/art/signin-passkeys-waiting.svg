@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" class="glim-art-scene">
+  <defs>
+    <clipPath id="clip-1"><circle cx="70" cy="76" r="30" /><rect x="92" y="68" width="76" height="16" rx="8" /><rect x="140" y="80" width="10" height="20" rx="4" /><rect x="156" y="80" width="10" height="14" rx="4" /></clipPath>
+    <clipPath id="clip-2"><path d="M 141 40 V 33 A 9 9 0 0 1 159 33 V 40 H 154 V 33 A 4 4 0 0 0 146 33 V 40 Z" /><rect x="137" y="39" width="26" height="20" rx="5" /></clipPath>
+  </defs>
+  <g id="key"><g clip-path="url(#clip-1)"><circle cx="70" cy="76" r="30"  fill="#3A3A3A" /><rect x="92" y="68" width="76" height="16" rx="8"  fill="#3A3A3A" /><rect x="140" y="80" width="10" height="20" rx="4"  fill="#3A3A3A" /><rect x="156" y="80" width="10" height="14" rx="4"  fill="#3A3A3A" /><polygon points="40,46 168,46 27,106 40,106" fill="#4A4A4A" /></g><circle cx="70" cy="76" r="11" fill="#2A2A2A" /></g>
+  <g id="lock"><g clip-path="url(#clip-2)"><path d="M 141 40 V 33 A 9 9 0 0 1 159 33 V 40 H 154 V 33 A 4 4 0 0 0 146 33 V 40 Z" fill="#C99A0E" /><rect x="137" y="39" width="26" height="20" rx="5" fill="#C99A0E" /><polygon points="137,22 163,22 135,59 137,59" fill="#FCC419" /></g><circle cx="150" cy="47" r="3" fill="#2A2A2A" /><rect x="148.5" y="48" width="3" height="6" rx="1.5" fill="#2A2A2A" /></g>
+</svg>

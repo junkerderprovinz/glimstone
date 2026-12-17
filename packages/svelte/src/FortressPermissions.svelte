@@ -25,7 +25,6 @@
   import { fill, MARKS, permissionsWith, shake } from "@glimstone/core";
   import Card from "./Card.svelte";
   import EmptyState from "./EmptyState.svelte";
-  import { glyphFor } from "./glyphs.js";
   import MarkSvg from "./MarkSvg.svelte";
   import Selector from "./Selector.svelte";
   import Toggle from "./Toggle.svelte";
@@ -58,7 +57,7 @@
 
 <Card data-glim="FortressPermissions" title={text.permissions} hint={text.permissionsAbout} {hueIndex}>
   {#if permissions.length === 0}
-    <EmptyState nested glyph={glyphFor("link")} title={text.noPermissions} />
+    <EmptyState nested art="empty-permissions" title={text.noPermissions} />
   {:else}
     {#if narrows}
       <Selector

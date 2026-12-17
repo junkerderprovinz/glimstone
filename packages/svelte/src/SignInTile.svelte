@@ -52,7 +52,7 @@
     signInServiceStatus,
     signInTileCards,
     signInWhen,
-    signInCardGlyphKey,
+    signInCardArt,
     signInCardNotice,
     signInCardWaiting,
     signInPasswordAsks,
@@ -145,20 +145,20 @@
   }
 </script>
 
-<!-- A card that waits for a password draws the empty state its list would, with the card's glyph,
+<!-- A card that waits for a password draws the empty state its list would, with its picture of the card waiting,
      over its button greyed where it has one. -->
 {#snippet cardNotice(card: Exclude<SignInTileCard, "password">)}
   {@const n = notice(card)!}
   {@const w = signInCardWaiting(text, s, card)}
   {#if w}
     <div class="glim-signin-tile-body">
-      <EmptyState nested glyph={glyph(keys[signInCardGlyphKey(card)])} title={n.title} />
+      <EmptyState nested art={signInCardArt(card, s)} title={n.title} />
       <div class="glim-signin-tile-foot glim-empty-foot">
         <Button label={w.label} labelKey={keys[w.key]} disabled title={n.title} />
       </div>
     </div>
   {:else}
-    <EmptyState nested glyph={glyph(keys[signInCardGlyphKey(card)])} title={n.title} />
+    <EmptyState nested art={signInCardArt(card, s)} title={n.title} />
   {/if}
 {/snippet}
 
@@ -187,7 +187,7 @@
                 {#if asks}{@render askPasswordRow()}{/if}
               </FieldRowGroup>
             {:else if !s.editing}
-              <EmptyState nested glyph={glyph(keys.setPassword)} title={t.none} />
+              <EmptyState nested art={signInCardArt("password", s)} title={t.none} />
             {/if}
             {#if s.editing}
               <FieldRowGroup>
@@ -258,7 +258,7 @@
                 <FieldRow label={t.codesLeft} value={plural(lang, t.codesLeftValue, s.me?.recoveryLeft ?? 0)} />
               </FieldRowGroup>
             {:else}
-              <EmptyState nested glyph={glyph(keys.setUp)} title={t.none} />
+              <EmptyState nested art={signInCardArt("twoFactor", s)} title={t.none} />
             {/if}
             <div class="glim-signin-tile-foot glim-empty-foot">
               {#if on}
@@ -300,7 +300,7 @@
                 {/each}
               </div>
             {:else if here}
-              <EmptyState nested glyph={glyph(keys.passkey)} title={t.none} />
+              <EmptyState nested art={signInCardArt("passkeys", s)} title={t.none} />
             {/if}
             {#if here}
               <div class="glim-signin-tile-foot glim-empty-foot">
@@ -369,7 +369,7 @@
                 {/each}
               </div>
             {:else}
-              <EmptyState nested glyph={glyph(keys.token)} title={t.none} />
+              <EmptyState nested art={signInCardArt("tokens", s)} title={t.none} />
             {/if}
             <div class="glim-signin-tile-foot glim-empty-foot">
               <Button label={t.create} labelKey={keys.createToken} data-signin-tile="token-ask" onClick={flow.askToken} />
@@ -418,7 +418,7 @@
                 {/each}
               </div>
             {:else}
-              <EmptyState nested glyph={glyph(keys.service)} title={t.none} />
+              <EmptyState nested art={signInCardArt("services", s)} title={t.none} />
             {/if}
             <div class="glim-signin-tile-foot glim-empty-foot">
               <Button label={t.add} labelKey={keys.addService} data-signin-tile="service-pick" onClick={flow.pickService} />

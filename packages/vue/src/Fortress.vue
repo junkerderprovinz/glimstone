@@ -118,7 +118,7 @@ const line = computed(() => othersLine(props.text, props.lang, props.apps));
     <div class="glim-fortress-grid">
       <slot :remove="flow.openRemove" />
       <Card v-if="!joined" data-fortress="out" :title="text.fortress" :hint="fill(removedHere ? text.removedHereHint : text.outHint, { app: app.name })">
-        <EmptyState nested :glyph="glyphFor(keys.join)" :title="removedHere ? text.removedHereTitle : text.outTitle" />
+        <EmptyState nested art="empty-fortress" :title="removedHere ? text.removedHereTitle : text.outTitle" />
         <p v-if="found" class="glim-instance-found">
           <img v-if="found.logo" :src="found.logo" alt="" />
           <span>{{ fill(text.found, { app: found.app, device: found.device }) }}</span>

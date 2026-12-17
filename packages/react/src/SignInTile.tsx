@@ -29,7 +29,7 @@ import {
   signInTestLabel,
   signInTileCards,
   signInWhen,
-  signInCardGlyphKey,
+  signInCardArt,
   signInCardNotice,
   signInCardWaiting,
   signInShortHint,
@@ -37,6 +37,7 @@ import {
   signInPasswordElsewhere,
   tokenFacts,
   type Catalog,
+  type EmptyArtName,
   type SignInApi,
   type SignInTileCard,
   type SignInTileField,
@@ -180,12 +181,12 @@ function rowText(ctx: Ctx, edit = ctx.text.services.edit) {
   return { test: ctx.text.services.test, edit, remove: ctx.text.remove };
 }
 
-// A card that waits for a password draws the empty state its list would, with the card's glyph.
-function Notice({ notice, glyph, button }: { notice: { title: string }; glyph: ReactNode; button?: { label: string; labelKey: string } | null }) {
-  if (!button) return <EmptyState nested glyph={glyph} title={notice.title} />;
+// A card that waits for a password draws the empty state its list would, with its picture of the card waiting.
+function Notice({ notice, art, button }: { notice: { title: string }; art: EmptyArtName; button?: { label: string; labelKey: string } | null }) {
+  if (!button) return <EmptyState nested art={art} title={notice.title} />;
   return (
     <div className="glim-signin-tile-body">
-      <EmptyState nested glyph={glyph} title={notice.title} />
+      <EmptyState nested art={art} title={notice.title} />
       <div className="glim-signin-tile-foot glim-empty-foot">
         <Button label={button.label} labelKey={button.labelKey} disabled title={notice.title} />
       </div>
@@ -220,7 +221,7 @@ function PasswordCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
               {asks && <AskPasswordRow ctx={ctx} />}
             </FieldRowGroup>
           ) : (
-            !s.editing && <EmptyState nested glyph={glyphFor(keys.setPassword)} title={t.none} />
+            !s.editing && <EmptyState nested art={signInCardArt("password", s)} title={t.none} />
           )}
           {s.editing && (
             <FieldRowGroup>
@@ -284,7 +285,7 @@ function AskPasswordCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
   const notice = signInCardNotice(text, s, "askPassword");
   return (
     <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="askPassword">
-      {notice ? <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("askPassword")])} /> : <AskPasswordRow ctx={ctx} />}
+      {notice ? <Notice notice={notice} art={signInCardArt("askPassword", s)} /> : <AskPasswordRow ctx={ctx} />}
     </Card>
   );
 }
@@ -297,7 +298,7 @@ function TwoFactorCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
   return (
     <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="twoFactor">
       {notice ? (
-        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("twoFactor")])} button={waitingButton(ctx, "twoFactor")} />
+        <Notice notice={notice} art={signInCardArt("twoFactor", s)} button={waitingButton(ctx, "twoFactor")} />
       ) : (
         <div className="glim-signin-tile-body">
           {on ? (
@@ -306,7 +307,7 @@ function TwoFactorCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
               <FieldRow label={t.codesLeft} value={plural(lang, t.codesLeftValue, s.me?.recoveryLeft ?? 0)} />
             </FieldRowGroup>
           ) : (
-            <EmptyState nested glyph={glyphFor(keys.setUp)} title={t.none} />
+            <EmptyState nested art={signInCardArt("twoFactor", s)} title={t.none} />
           )}
           <div className="glim-signin-tile-foot glim-empty-foot">
             {on ? (
@@ -333,7 +334,7 @@ function PasskeysCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
   return (
     <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="passkeys">
       {notice ? (
-        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("passkeys")])} button={waitingButton(ctx, "passkeys")} />
+        <Notice notice={notice} art={signInCardArt("passkeys", s)} button={waitingButton(ctx, "passkeys")} />
       ) : (
         <div className="glim-signin-tile-body">
           {!here && !hidden && (
@@ -360,7 +361,7 @@ function PasskeysCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
               })}
             </div>
           ) : (
-            here && <EmptyState nested glyph={glyphFor(keys.passkey)} title={t.none} />
+            here && <EmptyState nested art={signInCardArt("passkeys", s)} title={t.none} />
           )}
           {here && (
             <div className="glim-signin-tile-foot glim-empty-foot">
@@ -381,7 +382,7 @@ function SessionsCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
   if (notice) {
     return (
       <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="sessions">
-        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("sessions")])} button={waitingButton(ctx, "sessions")} />
+        <Notice notice={notice} art={signInCardArt("sessions", s)} button={waitingButton(ctx, "sessions")} />
       </Card>
     );
   }
@@ -421,7 +422,7 @@ function TokensCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
   return (
     <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="tokens">
       {notice ? (
-        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("tokens")])} />
+        <Notice notice={notice} art={signInCardArt("tokens", s)} />
       ) : (
         <div className="glim-signin-tile-body">
           {s.tokens.length > 0 ? (
@@ -446,7 +447,7 @@ function TokensCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
               ))}
             </div>
           ) : (
-            <EmptyState nested glyph={glyphFor(keys.token)} title={t.none} />
+            <EmptyState nested art={signInCardArt("tokens", s)} title={t.none} />
           )}
           <div className="glim-signin-tile-foot glim-empty-foot">
             <Button label={t.create} labelKey={keys.createToken} data-signin-tile="token-ask" onClick={flow.askToken} />
@@ -464,7 +465,7 @@ function ServicesCard({ ctx, hue, providers }: { ctx: Ctx; hue: number; provider
   return (
     <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="services">
       {notice ? (
-        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("services")])} />
+        <Notice notice={notice} art={signInCardArt("services", s)} />
       ) : (
         <div className="glim-signin-tile-body">
           {(s.services?.length ?? 0) > 0 ? (
@@ -511,7 +512,7 @@ function ServicesCard({ ctx, hue, providers }: { ctx: Ctx; hue: number; provider
               })}
             </div>
           ) : (
-            <EmptyState nested glyph={glyphFor(keys.service)} title={t.none} />
+            <EmptyState nested art={signInCardArt("services", s)} title={t.none} />
           )}
           <div className="glim-signin-tile-foot glim-empty-foot">
             <Button label={t.add} labelKey={keys.addService} data-signin-tile="service-pick" onClick={flow.pickService} />
@@ -529,7 +530,7 @@ function AccountsCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
   if (notice) {
     return (
       <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="accounts">
-        <Notice notice={notice} glyph={glyphFor(keys[signInCardGlyphKey("accounts")])} />
+        <Notice notice={notice} art={signInCardArt("accounts", s)} />
       </Card>
     );
   }

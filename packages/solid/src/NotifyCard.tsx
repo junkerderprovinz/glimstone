@@ -128,7 +128,7 @@ export function NotifyCard(props: NotifyCardProps) {
               {own.text.notLoaded}
             </p>
           </Show>
-          <Show when={rows().length > 0} fallback={<Show when={s().loaded}>{<EmptyState nested glyph={glyphFor(keys().notifications)} title={fill(own.text.empty, { app: own.app })} />}</Show>}>
+          <Show when={rows().length > 0} fallback={<Show when={s().loaded}>{<EmptyState nested art="empty-notify" title={fill(own.text.empty, { app: own.app })} />}</Show>}>
             <div class="glim-list glim-notify-rows">
               <Index each={rows()}>
                 {(r) => {

@@ -7631,9 +7631,11 @@ test.describe("SignInTile", () => {
     await expect(cardOf(page, "password", name).locator('[data-glim="FieldRow"]')).toHaveCount(0);
     await expect(cardOf(page, "askPassword", name)).toHaveCount(0);
     const waiting = { twoFactor: "Set up", passkeys: "Add a passkey", sessions: "Sign out everywhere else" };
+    const art = { twoFactor: "two-factor", passkeys: "passkeys", sessions: "sessions" };
     for (const [card, label] of Object.entries(waiting)) {
       await expect(cardOf(page, card, name).locator(".glim-empty-title")).toHaveText("Ready once there’s a password");
-      await expect(cardOf(page, card, name).locator(".glim-empty-glyph svg")).toHaveCount(1);
+      await expect(cardOf(page, card, name).locator(`.glim-empty-art svg [id^="signin-${art[card as keyof typeof art]}-waiting-"]`).first()).toBeAttached();
+      await expect(cardOf(page, card, name).locator(".glim-empty-glyph")).toHaveCount(0);
       await expect(cardOf(page, card, name).locator(".glim-btn")).toHaveCount(1);
       const button = cardOf(page, card, name).getByRole("button", { name: label });
       await expect(button).toBeDisabled();
@@ -7645,7 +7647,7 @@ test.describe("SignInTile", () => {
     }
     await expect(cardOf(page, "services", name).getByRole("button", { name: "Add a sign-in service" })).toBeVisible();
     await expect(cardOf(page, "services", name).locator(".glim-empty-title")).toHaveText("No sign-in service yet");
-    await expect(cardOf(page, "services", name).locator(".glim-empty-glyph svg")).toHaveCount(1);
+    await expect(cardOf(page, "services", name).locator('.glim-empty-art svg [id^="signin-services-"]').first()).toBeAttached();
     await expect(cardOf(page, "services", name).locator(".glim-empty-hint")).toHaveCount(0);
     await cardOf(page, "tokens", name).getByRole("button", { name: "Create a token" }).click();
     const make = dialog(page, "Create a token");
@@ -7797,25 +7799,26 @@ test.describe("SignInTile", () => {
     await open(page, "/components/sign-in-tile");
     const card = cardOf(page, "twoFactor");
     await expect(card.locator(".glim-empty-title")).toHaveText("Not set up yet");
+    await expect(card.locator('.glim-empty-art svg [id^="signin-two-factor-plus"]')).toBeAttached();
     await expect(card.locator(".glim-empty-hint")).toHaveCount(0);
     await expect(card.locator('[data-glim="FieldRow"]')).toHaveCount(0);
     await expect(card.getByRole("button", { name: "Set up" })).toBeVisible();
   });
 
-  test("[signin-tile-empty-centre] an empty card's glyph and title stand in its middle, its button in the corner under them, and on a phone all three stack in the middle", async ({ page }) => {
+  test("[signin-tile-empty-centre] an empty card's picture and title stand in its middle, its button in the corner under them, and on a phone all three stack in the middle", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const card = cardOf(page, "twoFactor");
     const box = async (l: Locator) => (await l.boundingBox())!;
     const [whole, say, button] = [await box(card), await box(card.locator(".glim-empty")), await box(card.getByRole("button", { name: "Set up" }))];
     const title = await box(card.locator(".glim-empty-title"));
-    const glyph = await box(card.locator(".glim-empty-glyph"));
-    expect(Math.abs((glyph.y + title.y + title.height) / 2 - (whole.y + whole.height / 2))).toBeLessThan(3);
+    const art = await box(card.locator(".glim-empty-art"));
+    expect(Math.abs((art.y + title.y + title.height) / 2 - (whole.y + whole.height / 2))).toBeLessThan(3);
     expect(whole.y + whole.height - (button.y + button.height)).toBeLessThan(26);
     expect(whole.x + whole.width - (button.x + button.width)).toBeLessThan(26);
     expect(Math.round(whole.height)).toBe(160);
     await page.setViewportSize({ width: 390, height: 700 });
     const [narrowSay, narrowButton] = [await box(card.locator(".glim-empty")), await box(card.getByRole("button", { name: "Set up" }))];
-    expect(Math.round(narrowSay.height)).toBe(58);
+    expect(Math.round(narrowSay.height)).toBe(110);
     expect(narrowButton.y).toBeGreaterThanOrEqual(narrowSay.y + narrowSay.height);
     expect(say.height).toBeGreaterThan(narrowSay.height);
     const narrowCard = await box(card);
@@ -8451,7 +8454,7 @@ test.describe("Fortress", () => {
     const out = outside(page).locator('[data-fortress="out"]');
     await expect(out).toHaveAttribute("data-glim", "Card");
     await expect(out.locator('[data-glim="EmptyState"] .glim-empty-title')).toHaveText("Not in a fortress yet");
-    await expect(out.locator('[data-glim="EmptyState"] .glim-empty-glyph svg')).toHaveCount(1);
+    await expect(out.locator('[data-glim="EmptyState"] .glim-empty-art svg [id^="empty-fortress-flag"]')).toBeAttached();
     await expect(out.locator('[data-glim="InfoBubble"]')).toHaveCount(1);
     await expect(out.locator("h3")).toHaveCount(0);
     const join = out.getByRole("button", { name: "Enter phrase" });

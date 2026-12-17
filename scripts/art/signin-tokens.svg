@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" class="glim-art-scene">
+  <defs>
+    <clipPath id="clip-1"><rect x="40" y="38" width="120" height="76" rx="14" /></clipPath>
+    <clipPath id="clip-2"><path d="M 153.5 23 H 162.5 V 31.5 H 171 V 40.5 H 162.5 V 49 H 153.5 V 40.5 H 145 V 31.5 H 153.5 Z" /></clipPath>
+  </defs>
+  <g id="token"><g clip-path="url(#clip-1)"><rect x="40" y="38" width="120" height="76" rx="14"  fill="#3A3A3A" /><polygon points="40,38 160,38 28,114 40,114" fill="#4A4A4A" /></g><circle cx="62" cy="76" r="8" fill="#2A2A2A" /><rect x="84" y="56" width="58" height="7" rx="3.5" fill="#8A8A8A" /><rect x="84" y="72" width="42" height="7" rx="3.5" fill="#8A8A8A" /><rect x="84" y="88" width="50" height="7" rx="3.5" fill="#8A8A8A" /></g>
+  <g id="plus"><g clip-path="url(#clip-2)"><path d="M 153.5 23 H 162.5 V 31.5 H 171 V 40.5 H 162.5 V 49 H 153.5 V 40.5 H 145 V 31.5 H 153.5 Z" fill="#C99A0E" /><polygon points="145,23 171,23 145,49" fill="#FCC419" /></g></g>
+</svg>
