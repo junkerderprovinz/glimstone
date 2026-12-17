@@ -7448,7 +7448,7 @@ test.describe("RelayCard", () => {
     await expect(state(page)).toHaveText("Connected");
   });
 
-  test("[relay-window] Info & setup opens a window named after the way, with Info and Setup side by side and Yggdrasil told for the way", async ({ page }) => {
+  test("[relay-window] Info & setup opens a window named after the way, with the way on top and Info and Setup side by side under it", async ({ page }) => {
     await open(page, "/components/relay-card");
     const yggdrasil: Record<string, RegExp> = {
       ParleyPort: /counts toward the relay's limit\.$/,
@@ -7467,7 +7467,8 @@ test.describe("RelayCard", () => {
       const groups = more(page).locator("[data-relay-group]");
       await expect(groups).toHaveCount(2);
       await expect(groups.locator(".glim-relay-group-head")).toHaveText(["Info", "Setup"]);
-      await expect(groups.first().locator("[data-relay]")).toHaveCount(5);
+      await expect(groups.locator('[data-relay="way"]')).toHaveCount(0);
+      await expect(groups.first().locator("[data-relay]")).toHaveCount(4);
       await expect(more(page).locator('[data-relay="e2e"]')).not.toHaveClass(/glim-relay-box/);
       await expect(more(page).locator('.glim-relay-box:has([data-relay="sees"]):has([data-relay="hidden"])')).toHaveCount(1);
       await expect(more(page).locator('[data-relay="routes"] li')).toHaveCount(3);
@@ -7479,15 +7480,23 @@ test.describe("RelayCard", () => {
     }
   });
 
-  test("[relay-window] the two groups stand side by side in a wide window and Info comes first on a phone", async ({ page }) => {
+  test("[relay-window] the way spans the window above the two groups, which stand side by side when wide and Info first on a phone", async ({ page }) => {
     await open(page, "/components/relay-card");
     await openMore(page, "All about the project's relay");
+    const way = more(page).locator('[data-relay="way"]');
     const [info, setup] = [more(page).locator('[data-relay-group="info"]'), more(page).locator('[data-relay-group="setup"]')];
-    const wide = [(await info.boundingBox())!, (await setup.boundingBox())!];
+    const spans = async () => {
+      const [w, i, s] = [(await way.boundingBox())!, (await info.boundingBox())!, (await setup.boundingBox())!];
+      expect(Math.abs(w.x - i.x)).toBeLessThan(2);
+      expect(Math.abs(w.x + w.width - Math.max(i.x + i.width, s.x + s.width))).toBeLessThan(2);
+      expect(i.y).toBeGreaterThan(w.y + w.height + 7);
+      return [i, s];
+    };
+    const wide = await spans();
     expect(Math.abs(wide[0].y - wide[1].y)).toBeLessThan(2);
     expect(wide[1].x).toBeGreaterThan(wide[0].x + wide[0].width - 1);
     await page.setViewportSize({ width: 420, height: 900 });
-    const narrow = [(await info.boundingBox())!, (await setup.boundingBox())!];
+    const narrow = await spans();
     expect(narrow[1].y).toBeGreaterThan(narrow[0].y + narrow[0].height - 1);
   });
 

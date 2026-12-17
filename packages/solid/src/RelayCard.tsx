@@ -213,16 +213,16 @@ function RelayWindow(props: { text: RelayCardText; form: RelayForm; mark?: strin
   const close = () => [{ label: props.text.close, labelKey: "common.close", glyph: <IconCheck />, primary: true, wayOut: true }];
   return (
     <Window title={relayWindowTitle(props.form, props.text)} class="glim-relay-window" text={{ cancel: props.text.close, close: props.text.close }} actions={close()} onClose={props.onClose}>
+      <section class="glim-relay-way" data-relay="way">
+        <h4 class="glim-relay-way-head">
+          <span class={props.form === "instance" && !props.mark ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} innerHTML={relayWayMark(props.form, props.mark)} />
+          {relayWayTitle(props.form, props.text)}
+        </h4>
+        <For each={relayWayLines(props.form, props.text)}>{(line) => <p>{line}</p>}</For>
+      </section>
       <div class="glim-relay-groups">
         <section class="glim-relay-group" data-relay-group="info">
           <h3 class="glim-relay-group-head">{props.text.groupInfo}</h3>
-          <section class="glim-relay-way" data-relay="way">
-            <h4 class="glim-relay-way-head">
-              <span class={props.form === "instance" && !props.mark ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} innerHTML={relayWayMark(props.form, props.mark)} />
-              {relayWayTitle(props.form, props.text)}
-            </h4>
-            <For each={relayWayLines(props.form, props.text)}>{(line) => <p>{line}</p>}</For>
-          </section>
           <section class="glim-relay-routes" data-relay="routes">
             <p>{props.text.routesLead}</p>
             <Steps items={relayRoutes(props.form, props.text)} />

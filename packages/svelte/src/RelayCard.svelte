@@ -209,16 +209,16 @@
   </Card>
   {#if open}
     <Window class="glim-relay-window" title={relayWindowTitle(form, text)} text={{ cancel: text.close, close: text.close }} actions={close} onClose={() => (open = false)}>
+      <section class="glim-relay-way" data-relay="way">
+        <h4 class="glim-relay-way-head">
+          <span class={["glim-relay-way-mark", form === "instance" && !mark && "glim-relay-way-mark--glyph"].filter(Boolean).join(" ")}>{@html relayWayMark(form, mark)}</span>
+          {relayWayTitle(form, text)}
+        </h4>
+        {#each relayWayLines(form, text) as line (line)}<p>{line}</p>{/each}
+      </section>
       <div class="glim-relay-groups">
         <section class="glim-relay-group" data-relay-group="info">
           <h3 class="glim-relay-group-head">{text.groupInfo}</h3>
-          <section class="glim-relay-way" data-relay="way">
-            <h4 class="glim-relay-way-head">
-              <span class={["glim-relay-way-mark", form === "instance" && !mark && "glim-relay-way-mark--glyph"].filter(Boolean).join(" ")}>{@html relayWayMark(form, mark)}</span>
-              {relayWayTitle(form, text)}
-            </h4>
-            {#each relayWayLines(form, text) as line (line)}<p>{line}</p>{/each}
-          </section>
           <section class="glim-relay-routes" data-relay="routes">
             <p>{text.routesLead}</p>
             <ol class="glim-relay-steps">

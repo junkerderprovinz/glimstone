@@ -19,7 +19,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🎨 Design
 
-- **The relay card's window shows everything at once in two groups**, Info and Setup, side by side and Info first on a phone. Info opens with the picked way, whose mark on This instance is the app's own logo (`relayWayMark(form, mark)`), then the routes, the encryption as a short paragraph and one box with what the relay sees and does not see. The window is up to 64rem wide.
+- **The relay card's window shows everything at once in two groups**, Info and Setup, side by side and Info first on a phone, under the picked way across the full width, whose mark on This instance is the app's own logo (`relayWayMark(form, mark)`). Info has the routes, the encryption as a short paragraph and one box with what the relay sees and does not see. The window is up to 64rem wide.
 - **The relay card's badges stand inside the picture's top right corner**, within its padding, on a wide card and a phone alike.
 
 - **The cards in `glim-instance-grid` are at most 32rem wide.** The columns run from 24rem to 32rem, so a wide page holds more cards instead of stretching two across it.

@@ -1306,9 +1306,9 @@ const form = computed(() => relayFormOf(relay));
           while <code>checking</code> is set.
         </li>
         <li>
-          The window behind Info &amp; setup is named after the way and shows everything at once in two groups, Info and
-          Setup, side by side and Info first on a phone. Info has the way with its mark, how a message travels, the
-          encryption and what the relay sees and does not see. Setup has the steps for the way and what to check. On the
+          The window behind Info &amp; setup is named after the way and shows everything at once. The way with its mark
+          spans the top, and under it stand two groups, Info and Setup, side by side and Info first on a phone. Info has
+          how a message travels, the encryption and what the relay sees and does not see. Setup has the steps for the way and what to check. On the
           self-hosted way the first step carries the Docker command with a Copy button, <code>ownRelay</code> if the app
           hands in its own.
         </li>

@@ -216,18 +216,18 @@ function RelayWindow({ text, form, mark, command, onClose }: { text: RelayCardTe
   const close = [{ label: text.close, labelKey: "common.close", glyph: <IconCheck />, primary: true, wayOut: true }];
   return (
     <Window title={relayWindowTitle(form, text)} className="glim-relay-window" text={{ cancel: text.close, close: text.close }} actions={close} onClose={onClose}>
+      <section className="glim-relay-way" data-relay="way">
+        <h4 className="glim-relay-way-head">
+          <Raw html={relayWayMark(form, mark)} className={form === "instance" && !mark ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} />
+          {relayWayTitle(form, text)}
+        </h4>
+        {relayWayLines(form, text).map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+      </section>
       <div className="glim-relay-groups">
         <section className="glim-relay-group" data-relay-group="info">
           <h3 className="glim-relay-group-head">{text.groupInfo}</h3>
-          <section className="glim-relay-way" data-relay="way">
-            <h4 className="glim-relay-way-head">
-              <Raw html={relayWayMark(form, mark)} className={form === "instance" && !mark ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} />
-              {relayWayTitle(form, text)}
-            </h4>
-            {relayWayLines(form, text).map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </section>
           <section className="glim-relay-routes" data-relay="routes">
             <p>{text.routesLead}</p>
             <Steps items={relayRoutes(form, text)} />
