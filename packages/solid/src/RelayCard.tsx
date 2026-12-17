@@ -1,6 +1,7 @@
 import { createMemo, createSignal, createUniqueId, For, mergeProps, onCleanup, Show } from "solid-js";
 import {
   COPIED_MS,
+  componentText,
   copyText,
   relayChecks,
   relayCounter,
@@ -8,6 +9,7 @@ import {
   relayGlyph,
   relayHidden,
   relayPlaintext,
+  relayPlaintextNoticeKey,
   relayRouteSvg,
   relayRoutes,
   relaySaid,
@@ -21,9 +23,11 @@ import {
   relayWindowTitle,
   RELAY_RUN_COMMAND,
   relayAddressError,
+  relayViaBadges,
   type RelayCardText,
   type RelayForm,
   type RelayGlyphName,
+  type RelayRoute,
   type RelayUsage,
 } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
@@ -32,11 +36,13 @@ import { Card } from "./Card.tsx";
 import { IconCheck, IconCopy } from "./glyphs.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
 import { Meter } from "./Meter.tsx";
+import { Notice } from "./Notice.tsx";
 import { Selector } from "./Selector.tsx";
 import { TextField } from "./TextField.tsx";
+import { useDismissed } from "./useDismissed.ts";
 import { Window } from "./Window.tsx";
 
-export type { RelayCardText, RelayForm, RelayUsage } from "@glimstone/core";
+export type { RelayCardText, RelayForm, RelayRoute, RelayUsage } from "@glimstone/core";
 
 // The settings card "Relay" ("The relay card" in the design language): which
 // relay carries a group of paired instances between networks. The app keeps
@@ -47,7 +53,7 @@ export interface RelayCardProps {
   text: RelayCardText;
   /** The app's name, for the picture of the instance way. */
   app: string;
-  /** The interface language, which writes today's traffic. */
+  /** The interface language, which writes today's traffic and names a notice's cross. */
   lang: string;
   /** The chosen way, `relayFormOf(config)` unless one was just picked. */
   form: RelayForm;
@@ -60,6 +66,8 @@ export interface RelayCardProps {
   /** Why the proxy was refused. */
   proxyError?: string;
   connected: boolean;
+  /** The ways the reached members take, each named by a badge beside the state. Empty while nobody is reached. */
+  routes?: readonly RelayRoute[];
   /** Whether this instance is in a group. The relay key comes from the group's words, so without one nothing is dialled. */
   grouped?: boolean;
   /** A check runs right now, started by onRefresh or by the app itself. */
@@ -84,7 +92,7 @@ export interface RelayCardProps {
 }
 
 export function RelayCard(props: RelayCardProps) {
-  const p = mergeProps({ proxy: "", grouped: true, checking: false, canServe: false }, props);
+  const p = mergeProps({ proxy: "", routes: [], grouped: true, checking: false, canServe: false }, props);
   const state = createMemo(() => relayState({ form: p.form, connected: p.connected, grouped: p.grouped, address: p.address, checking: p.checking }, p.text));
   const said = createMemo(() => relaySaid(p.form, state().status, p.address, p.text));
   const counter = createMemo(() => (p.usage ? relayCounter(p.usage, p.text, p.lang) : undefined));
@@ -92,16 +100,28 @@ export function RelayCard(props: RelayCardProps) {
   const field = createUniqueId();
   const proxyField = createUniqueId();
   const addressNote = createMemo(() => relayAddressError(p.address, p.addressError, p.text));
+  const [plaintextHidden, setPlaintextHidden] = useDismissed(() => relayPlaintextNoticeKey(p.address));
   return (
     <div data-glim="RelayCard">
       <Card
         title={p.text.title}
         hueIndex={p.hueIndex}
         action={
-          <span class="glim-relay-state" data-relay="state">
-            <Badge tone={state().tone} size="large">
-              {state().word}
-            </Badge>
+          <span class="glim-relay-badges">
+            <For each={relayViaBadges(p.routes, p.text)}>
+              {(via) => (
+                <span class="glim-relay-via" data-relay="via" data-route={via.route}>
+                  <Badge tone={via.tone} size="large">
+                    {via.word}
+                  </Badge>
+                </span>
+              )}
+            </For>
+            <span class="glim-relay-state" data-relay="state">
+              <Badge tone={state().tone} size="large">
+                {state().word}
+              </Badge>
+            </span>
           </span>
         }
       >
@@ -153,10 +173,10 @@ export function RelayCard(props: RelayCardProps) {
                     error={addressNote()}
                     onInput={(e) => p.onAddress(e.currentTarget.value)}
                   />
-                  <Show when={!addressNote() && relayPlaintext(p.address)}>
-                    <p class="glim-relay-warning" role="status">
+                  <Show when={!addressNote() && relayPlaintext(p.address) && !plaintextHidden()}>
+                    <Notice tone="warn" onDismiss={() => setPlaintextHidden(true)} text={componentText(p.lang).notice}>
                       {p.text.plaintextWarning}
-                    </p>
+                    </Notice>
                   </Show>
                 </div>
               </Show>

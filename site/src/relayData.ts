@@ -1,7 +1,7 @@
 // A made-up app for the relay demos. ParleyPort and this instance stand
 // connected and the own relay does not answer, so the demo shows every state.
 // ParleyPort reports a day against its limit, the other two their traffic alone.
-import { relayCardTextEn, type RelayForm, type RelayUsage } from "@glimstone/core";
+import { relayCardTextEn, type RelayForm, type RelayRoute, type RelayUsage } from "@glimstone/core";
 
 export const RELAY_TEXT = relayCardTextEn;
 
@@ -27,3 +27,5 @@ const USAGE: Record<RelayForm, RelayUsage> = {
 export const relayUsage = (form: RelayForm) => USAGE[form];
 
 export const relayConnected = (form: RelayForm) => form !== "own";
+// How the members reached on each way send their files. Nobody is reached through the own relay.
+export const relayRoutesFor = (form: RelayForm): RelayRoute[] => (form === "project" ? ["lan", "relay"] : form === "instance" ? ["yggdrasil"] : []);

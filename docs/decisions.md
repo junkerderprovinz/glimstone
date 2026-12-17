@@ -901,3 +901,15 @@ With the state badge at the card's top right, an empty address on the self-hoste
 ## Instances: one card for ArrowLoop, BombVault and KnightLoader
 
 The three apps still drew their own instances apart: ArrowLoop a tall card with jobs and the last five runs, BombVault cards of its own with role tiles, and KnightLoader tiles with a state pill. A side-by-side comparison (instance-cards, round 4) settled on one card for all three. It wears the app's logo on every card, so the kind glyph moved back to the pairing bars, where every row is the same app. The eyebrow names kind and system, the foot holds one line and a single Open, and the lists went behind Open. A card is as tall as its content, and the cards of one app share one height in `glim-instance-grid`, since the cards of one app read as a set while two apps never line up. BombVault's roles became `RoleToggle`, which turns off on a second press like `ConfirmButton` and leaves turning on to the app's setup, since a role needs the other instance's consent.
+
+## Relay card: the ways the files take beside the state
+
+The state badge stays at the card's top right, and badges before it name the ways the reached members' files take, in the colours of the pairing bars, so somebody whose files go over Yggdrasil reads that on the card. The card cannot know these ways itself, since they differ from member to member, so the app passes them in. The longer text about how the files travel stays in the Info & setup window, which is what that button is for. The warning about an address without TLS became a notice with a cross, like every other notice in a card, and it comes back for another address without TLS.
+
+## Instances: cards at most 32rem wide
+
+The instance grid let two cards stretch across a wide page, about 1000px each on a 2029px screen, while the compared proposal showed cards around 32rem wide. The grid's columns are now between 24rem and 32rem, so a wide page holds more cards side by side and a narrow one gives a card its whole width.
+
+## Pairing: the words of the bars pinned in GlimStone
+
+A KnightLoader preview built from GlimStone alone came out different from ArrowLoop, because the pairing rule left the badges' order, colours and words to each app. The rule now names each part of a bar, the order of the badges under the name, their tones, and the ways' words from `relayViaBadges`, which the relay card uses too. A picture of the group's network belongs to the Instances tab, not to the pairing page.

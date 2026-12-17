@@ -2,6 +2,7 @@
 import { computed, h, onBeforeUnmount, ref, useId, type FunctionalComponent } from "vue";
 import {
   COPIED_MS,
+  componentText,
   copyText,
   relayChecks,
   relayCounter,
@@ -9,6 +10,7 @@ import {
   relayGlyph,
   relayHidden,
   relayPlaintext,
+  relayPlaintextNoticeKey,
   relayRouteSvg,
   relayRoutes,
   relaySaid,
@@ -22,9 +24,11 @@ import {
   relayWindowTitle,
   RELAY_RUN_COMMAND,
   relayAddressError,
+  relayViaBadges,
   type RelayCardText,
   type RelayForm,
   type RelayGlyphName,
+  type RelayRoute,
   type RelayUsage,
 } from "@glimstone/core";
 import Badge from "./Badge.vue";
@@ -32,7 +36,9 @@ import Button from "./Button.vue";
 import Card from "./Card.vue";
 import { IconCheck, IconCopy } from "./glyphs";
 import InfoBubble from "./InfoBubble.vue";
+import { useDismissed } from "./dismissed";
 import Meter from "./Meter.vue";
+import Notice from "./Notice.vue";
 import Selector from "./Selector.vue";
 import TextField from "./TextField.vue";
 import Window from "./Window.vue";
@@ -46,7 +52,7 @@ const props = withDefaults(
     text: RelayCardText;
     /** The app's name, for the picture of the instance way. */
     app: string;
-    /** The interface language, which writes today's traffic. */
+    /** The interface language, which writes today's traffic and names a notice's cross. */
     lang: string;
     /** The chosen way, `relayFormOf(config)` unless one was just picked. */
     form: RelayForm;
@@ -59,6 +65,8 @@ const props = withDefaults(
     /** Why the proxy was refused. */
     proxyError?: string;
     connected: boolean;
+    /** The ways the reached members take, each named by a badge beside the state. Empty while nobody is reached. */
+    routes?: readonly RelayRoute[];
     /** Whether this instance is in a group. The relay key comes from the group's words, so without one nothing is dialled. */
     grouped?: boolean;
     /** A check runs right now, started by onRefresh or by the app itself. */
@@ -80,7 +88,7 @@ const props = withDefaults(
     /** The card's rainbow position. */
     hueIndex?: number;
   }>(),
-  { proxy: "", grouped: true, checking: false, canServe: false },
+  { proxy: "", routes: () => [], grouped: true, checking: false, canServe: false },
 );
 const emit = defineEmits<{ "update:address": [address: string] }>();
 
@@ -92,6 +100,8 @@ const command = computed(() => props.ownRelay ?? RELAY_RUN_COMMAND);
 const field = useId();
 const proxyField = useId();
 const addressNote = computed(() => relayAddressError(props.address, props.addressError, props.text));
+const plaintextHidden = useDismissed(() => relayPlaintextNoticeKey(props.address));
+const noticeText = computed(() => componentText(props.lang).notice);
 const open = ref(false);
 const close = computed(() => [{ label: props.text.close, labelKey: "common.close", glyph: IconCheck, primary: true, wayOut: true }]);
 
@@ -116,8 +126,13 @@ const InfoGlyph = glyph("info");
   <div data-glim="RelayCard">
     <Card :title="text.title" :hue-index="hueIndex">
       <template #action>
-        <span class="glim-relay-state" data-relay="state">
-          <Badge :tone="state.tone" size="large">{{ state.word }}</Badge>
+        <span class="glim-relay-badges">
+          <span v-for="via in relayViaBadges(routes, text)" :key="via.route" class="glim-relay-via" data-relay="via" :data-route="via.route">
+            <Badge :tone="via.tone" size="large">{{ via.word }}</Badge>
+          </span>
+          <span class="glim-relay-state" data-relay="state">
+            <Badge :tone="state.tone" size="large">{{ state.word }}</Badge>
+          </span>
         </span>
       </template>
       <div class="glim-relay-body" :data-relay-form="form" :data-relay-status="state.status">
@@ -138,7 +153,7 @@ const InfoGlyph = glyph("info");
             <div v-if="form === 'own'" class="glim-relay-control" data-relay="address">
               <label :for="field">{{ text.address }}</label>
               <TextField :id="field" mono dir="ltr" spellcheck="false" autocomplete="off" :model-value="address" :placeholder="text.addressExample" :error="addressNote" @update:model-value="emit('update:address', $event)" />
-              <p v-if="!addressNote && relayPlaintext(address)" class="glim-relay-warning" role="status">{{ text.plaintextWarning }}</p>
+              <Notice v-if="!addressNote && relayPlaintext(address) && !plaintextHidden" tone="warn" :text="noticeText" @dismiss="plaintextHidden = true">{{ text.plaintextWarning }}</Notice>
             </div>
             <div v-if="form === 'own' && props['onUpdate:proxy']" class="glim-relay-control" data-relay="proxy">
               <span class="glim-relay-label">

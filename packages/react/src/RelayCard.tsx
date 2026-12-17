@@ -1,5 +1,6 @@
 import {
   COPIED_MS,
+  componentText,
   copyText,
   relayChecks,
   relayCounter,
@@ -7,6 +8,7 @@ import {
   relayGlyph,
   relayHidden,
   relayPlaintext,
+  relayPlaintextNoticeKey,
   relayRouteSvg,
   relayRoutes,
   relaySaid,
@@ -20,9 +22,11 @@ import {
   relayWindowTitle,
   RELAY_RUN_COMMAND,
   relayAddressError,
+  relayViaBadges,
   type RelayCardText,
   type RelayForm,
   type RelayGlyphName,
+  type RelayRoute,
   type RelayUsage,
 } from "@glimstone/core";
 import { useEffect, useId, useRef, useState } from "react";
@@ -32,11 +36,13 @@ import { Card } from "./Card.tsx";
 import { IconCheck, IconCopy } from "./glyphs.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
 import { Meter } from "./Meter.tsx";
+import { Notice } from "./Notice.tsx";
 import { Selector } from "./Selector.tsx";
 import { TextField } from "./TextField.tsx";
+import { useDismissed } from "./useDismissed.ts";
 import { Window } from "./Window.tsx";
 
-export type { RelayCardText, RelayForm, RelayUsage } from "@glimstone/core";
+export type { RelayCardText, RelayForm, RelayRoute, RelayUsage } from "@glimstone/core";
 
 // The settings card "Relay" ("The relay card" in the design language): which
 // relay carries a group of paired instances between networks. The app keeps
@@ -47,7 +53,7 @@ export interface RelayCardProps {
   text: RelayCardText;
   /** The app's name, for the picture of the instance way. */
   app: string;
-  /** The interface language, which writes today's traffic. */
+  /** The interface language, which writes today's traffic and names a notice's cross. */
   lang: string;
   /** The chosen way, `relayFormOf(config)` unless one was just picked. */
   form: RelayForm;
@@ -60,6 +66,8 @@ export interface RelayCardProps {
   /** Why the proxy was refused. */
   proxyError?: string;
   connected: boolean;
+  /** The ways the reached members take, each named by a badge beside the state. Empty while nobody is reached. */
+  routes?: readonly RelayRoute[];
   /** Whether this instance is in a group. The relay key comes from the group's words, so without one nothing is dialled. */
   grouped?: boolean;
   /** A check runs right now, started by onRefresh or by the app itself. */
@@ -93,6 +101,7 @@ export function RelayCard({
   proxy = "",
   proxyError,
   connected,
+  routes = [],
   grouped = true,
   checking = false,
   usage,
@@ -112,16 +121,26 @@ export function RelayCard({
   const field = useId();
   const proxyField = useId();
   const addressNote = relayAddressError(address, addressError, text);
+  const [plaintextHidden, setPlaintextHidden] = useDismissed(relayPlaintextNoticeKey(address));
   return (
     <div data-glim="RelayCard">
       <Card
         title={text.title}
         hueIndex={hueIndex}
         action={
-          <span className="glim-relay-state" data-relay="state">
-            <Badge tone={state.tone} size="large">
-              {state.word}
-            </Badge>
+          <span className="glim-relay-badges">
+            {relayViaBadges(routes, text).map((via) => (
+              <span key={via.route} className="glim-relay-via" data-relay="via" data-route={via.route}>
+                <Badge tone={via.tone} size="large">
+                  {via.word}
+                </Badge>
+              </span>
+            ))}
+            <span className="glim-relay-state" data-relay="state">
+              <Badge tone={state.tone} size="large">
+                {state.word}
+              </Badge>
+            </span>
           </span>
         }
       >
@@ -161,10 +180,10 @@ export function RelayCard({
                 <div className="glim-relay-control" data-relay="address">
                   <label htmlFor={field}>{text.address}</label>
                   <TextField id={field} mono dir="ltr" spellCheck={false} autoComplete="off" value={address} placeholder={text.addressExample} error={addressNote} onChange={(e) => onAddress(e.target.value)} />
-                  {!addressNote && relayPlaintext(address) && (
-                    <p className="glim-relay-warning" role="status">
+                  {!addressNote && relayPlaintext(address) && !plaintextHidden && (
+                    <Notice tone="warn" onDismiss={() => setPlaintextHidden(true)} text={componentText(lang).notice}>
                       {text.plaintextWarning}
-                    </p>
+                    </Notice>
                   )}
                 </div>
               )}

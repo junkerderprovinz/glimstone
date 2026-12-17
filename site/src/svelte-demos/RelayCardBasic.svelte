@@ -1,6 +1,6 @@
 <script lang="ts">
   import { RelayCard, type RelayForm } from "@glimstone/svelte";
-  import { RELAY_ADDRESS, RELAY_APP, RELAY_CHECK_MS, RELAY_MARK, RELAY_TEXT, relayConnected, relayUsage } from "../relayData";
+  import { RELAY_ADDRESS, RELAY_APP, RELAY_CHECK_MS, RELAY_MARK, RELAY_TEXT, relayConnected, relayRoutesFor, relayUsage } from "../relayData";
 
   // An instance of a made-up app on ParleyPort. Its own relay does not answer,
   // so that way shows what fails, and Check again runs for a moment.
@@ -20,6 +20,7 @@
     {address}
     {proxy}
     connected={relayConnected(form)}
+    routes={relayRoutesFor(form)}
     {checking}
     usage={relayUsage(form)}
     canServe

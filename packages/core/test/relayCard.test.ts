@@ -13,6 +13,7 @@ import {
   relayHost,
   relayModeOf,
   relayPlaintext,
+  relayPlaintextNoticeKey,
   relayRouteSvg,
   relayRoutes,
   relayAddressError,
@@ -21,6 +22,7 @@ import {
   relaySetupSteps,
   relayState,
   relayUsageLine,
+  relayViaBadges,
   relayWayLines,
   relayWayMark,
   relayWayTitle,
@@ -169,6 +171,21 @@ test('an address without TLS is told apart', () => {
   assert.ok(relayPlaintext(' http://relay.lan '));
   assert.ok(!relayPlaintext('wss://relay.example.org'));
   assert.ok(!relayPlaintext('relay.example.org:8760'));
+});
+
+test('the ways the members take stand as badges, each once and in the order an instance tries them', () => {
+  const t = en;
+  assert.deepEqual(relayViaBadges(['relay', 'lan', 'relay'], t), [
+    { route: 'lan', tone: 'ok', word: 'Direct on the same network' },
+    { route: 'relay', tone: 'warn', word: 'Via the relay' },
+  ]);
+  assert.deepEqual(relayViaBadges(['yggdrasil'], t), [{ route: 'yggdrasil', tone: 'active', word: 'Direct via Yggdrasil' }]);
+  assert.deepEqual(relayViaBadges([], t), []);
+});
+
+test('the warning about an address without TLS is dismissed for that address only', () => {
+  assert.equal(relayPlaintextNoticeKey(' ws://192.168.1.5:8080 '), 'relay-plaintext-ws://192.168.1.5:8080');
+  assert.notEqual(relayPlaintextNoticeKey('ws://192.168.1.5:8080'), relayPlaintextNoticeKey('ws://192.168.1.6:8080'));
 });
 
 test('the host of an address, typed with a scheme or without', () => {

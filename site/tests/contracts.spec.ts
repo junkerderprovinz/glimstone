@@ -7320,6 +7320,26 @@ test.describe("RelayCard", () => {
     await expect(demo(page).locator(".glim-relay-side")).not.toContainText(/MB\/s|limit/i);
   });
 
+  test("[relay-via] badges beside the state name the ways the reached members take", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    const via = demo(page).locator('[data-relay="via"]');
+    await expect(via).toHaveText(["Direct on the same network", "Via the relay"]);
+    await expect(via.locator(".glim-badge").first()).toHaveClass(/glim-badge--ok/);
+    await expect(via.locator(".glim-badge").last()).toHaveClass(/glim-badge--warn/);
+    const card = (await demo(page).locator('[data-glim="Card"]').boundingBox())!;
+    const state = (await demo(page).locator('[data-relay="state"]').boundingBox())!;
+    const last = (await via.last().boundingBox())!;
+    expect(last.x + last.width).toBeLessThanOrEqual(state.x);
+    expect(Math.abs(last.y + last.height / 2 - (state.y + state.height / 2))).toBeLessThan(4);
+    expect(state.y + state.height).toBeLessThan(card.y + 40);
+    await pick(page, "Self-hosted");
+    await expect(via).toHaveCount(0);
+    await pick(page, "This instance");
+    await expect(via).toHaveText(["Direct via Yggdrasil"]);
+    await expect(via.locator(".glim-badge")).toHaveClass(/glim-badge--active/);
+    await expect(demo(page).locator(".glim-relay-side")).not.toContainText("Yggdrasil");
+  });
+
   test("[relay-usage] today's traffic, with a meter only against a daily limit", async ({ page }) => {
     await open(page, "/components/relay-card");
     await expect(count(page)).toHaveText("Transferred today: 340 MB of 2 GB");
@@ -7351,15 +7371,24 @@ test.describe("RelayCard", () => {
     await expect(field).toHaveCount(0);
   });
 
-  test("[relay-plaintext] an address without TLS gets a warning", async ({ page }) => {
+  test("[relay-plaintext] an address without TLS gets a warning that can be dismissed for that address", async ({ page }) => {
     await open(page, "/components/relay-card");
     await pick(page, "Self-hosted");
     const field = demo(page).getByLabel("Address of your ParleyPort");
+    const warning = demo(page).locator('[data-relay="address"] [data-glim="Notice"]');
     await field.fill("ws://192.168.1.5:8080");
     await expect(said(page)).toHaveText("Address: ws://192.168.1.5:8080");
-    await expect(demo(page).locator(".glim-relay-warning")).toContainText("crosses the network in plain text");
+    await expect(warning).toContainText("crosses the network in plain text");
+    await expect(warning).toHaveClass(/glim-notice--warn/);
+    await warning.getByRole("button", { name: "Dismiss notice" }).click();
+    await expect(warning).toHaveCount(0);
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.endsWith("notice-relay-plaintext-ws://192.168.1.5:8080")).length)).toBe(1);
+    await field.fill("ws://192.168.1.6:8080");
+    await expect(warning).toContainText("crosses the network in plain text");
+    await field.fill("ws://192.168.1.5:8080");
+    await expect(warning).toHaveCount(0);
     await field.fill("wss://relay.example.org");
-    await expect(demo(page).locator(".glim-relay-warning")).toHaveCount(0);
+    await expect(warning).toHaveCount(0);
   });
 
   test("[relay-proxy] the self-hosted way offers a SOCKS5 proxy where the app takes one", async ({ page }) => {
@@ -8828,6 +8857,25 @@ test.describe("InstanceCard", () => {
     expect(cellar.y + cellar.height - (foot.y + foot.height)).toBeLessThan(32);
     const [tower, laptop] = [await box(card(page, "tower")), await box(card(page, "laptop"))];
     expect(Math.round(laptop.height)).toBe(Math.round(tower.height));
+  });
+
+  test("[instance-width] a card in the grid stays at most 32rem wide on a wide page and fills a narrow one", async ({ page }) => {
+    await page.setViewportSize({ width: 2029, height: 1100 });
+    await open(page, "/components/instance-card");
+    const widths = (px: number) =>
+      page.evaluate((px) => {
+        const grid = document.createElement("div");
+        grid.className = "glim-instance-grid";
+        grid.style.width = `${px}px`;
+        grid.append(document.createElement("div"), document.createElement("div"));
+        document.querySelector("main")!.append(grid);
+        const w = [...grid.children].map((c) => c.getBoundingClientRect().width);
+        grid.remove();
+        return w;
+      }, px);
+    const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+    for (const w of await widths(1800)) expect(w).toBeLessThanOrEqual(32 * rem + 0.5);
+    for (const w of await widths(300)) expect(w).toBeCloseTo(300, 0);
   });
 
   test("[instance-own-height] each app's grid keeps the height of its own tallest card", async ({ page }) => {

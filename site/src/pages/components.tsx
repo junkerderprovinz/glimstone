@@ -1277,9 +1277,10 @@ const form = computed(() => relayFormOf(relay));
       <H2>Rules</H2>
       <ul>
         <li>
-          A badge at the card's top right, where a connection row has its badges, says whether the relay answers. The
-          picture comes first in the card, and a sentence under it says the same in words, naming the host of an own
-          ParleyPort.
+          A badge at the card's top right, where a connection row has its badges, says whether the relay answers. Before
+          it, one badge per way the reached members' files take, from <code>routes</code>, in the colours of the pairing
+          bars. The picture comes first in the card, and a sentence under it says the state in words, naming the host of
+          an own ParleyPort.
         </li>
         <li>
           Three ways in one picker: ParleyPort, a self-hosted ParleyPort, or this instance. The last one stands there only
@@ -1291,7 +1292,8 @@ const form = computed(() => relayFormOf(relay));
         </li>
         <li>
           Only the self-hosted way asks for an address. Left empty, the field says Address missing and the badge No
-          connection, and an address without TLS gets a warning, since the relay key then travels in the clear.
+          connection. An address without TLS gets a warning notice, since the relay key then travels in the clear. Its
+          cross dismisses it for that address, and another address without TLS shows it again.
         </li>
         <li>
           An app that passes <code>onProxy</code> also offers a SOCKS5 proxy under the address, for reaching the own

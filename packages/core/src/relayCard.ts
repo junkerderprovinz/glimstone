@@ -77,6 +77,10 @@ export interface RelayCardText {
   routeLan: string;
   routeYggdrasil: string;
   routeRelay: string;
+  /** The badges at the card's top right that name the ways the members take. */
+  viaLan: string;
+  viaYggdrasil: string;
+  viaRelay: string;
   setupTitle: string;
   setupProject: string;
   setupOwnInstall: string;
@@ -225,6 +229,21 @@ export function relayWindowTitle(form: RelayForm, text: RelayCardText): string {
   return text[TITLE[form]];
 }
 
+/** A way the files of one member take: the same network, Yggdrasil, or the relay. */
+export type RelayRoute = "lan" | "yggdrasil" | "relay";
+export const RELAY_ROUTES = ["lan", "yggdrasil", "relay"] as const satisfies readonly RelayRoute[];
+
+const VIA: Record<RelayRoute, { tone: "ok" | "active" | "warn"; key: "viaLan" | "viaYggdrasil" | "viaRelay" }> = {
+  lan: { tone: "ok", key: "viaLan" },
+  yggdrasil: { tone: "active", key: "viaYggdrasil" },
+  relay: { tone: "warn", key: "viaRelay" },
+};
+
+/** The ways the reached members take, one badge each, in the colours of the pairing bars. */
+export function relayViaBadges(routes: readonly RelayRoute[], text: RelayCardText): { route: RelayRoute; tone: "ok" | "active" | "warn"; word: string }[] {
+  return RELAY_ROUTES.filter((r) => routes.includes(r)).map((route) => ({ route, tone: VIA[route].tone, word: text[VIA[route].key] }));
+}
+
 /** The ways a file takes, in the order an instance tries them: the network it is on, Yggdrasil, and the relay. */
 export function relayRoutes(text: RelayCardText): string[] {
   return [text.routeLan, text.routeYggdrasil, text.routeRelay];
@@ -263,6 +282,11 @@ export function relayChecks(form: RelayForm, text: RelayCardText): string[] {
 // travels in the clear, so the card says so.
 export function relayPlaintext(address: string): boolean {
   return /^(ws|http):\/\//i.test(address.trim());
+}
+
+/** The key the warning about an address without TLS is dismissed under, one for each address. */
+export function relayPlaintextNoticeKey(address: string): string {
+  return `relay-plaintext-${address.trim()}`;
 }
 
 // Without a scheme, URL would take "relay.lan:8443" for scheme and path, so

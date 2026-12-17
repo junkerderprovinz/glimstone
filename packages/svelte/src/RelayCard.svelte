@@ -1,14 +1,14 @@
 <script lang="ts" module>
-  import type { RelayCardText, RelayForm, RelayUsage } from "@glimstone/core";
+  import type { RelayCardText, RelayForm, RelayRoute, RelayUsage } from "@glimstone/core";
 
-  export type { RelayCardText, RelayForm, RelayUsage } from "@glimstone/core";
+  export type { RelayCardText, RelayForm, RelayRoute, RelayUsage } from "@glimstone/core";
 
   export interface RelayCardProps {
     /** The card's words, `relayCardText(lang)` or the app's own. */
     text: RelayCardText;
     /** The app's name, for the picture of the instance way. */
     app: string;
-    /** The interface language, which writes today's traffic. */
+    /** The interface language, which writes today's traffic and names a notice's cross. */
     lang: string;
     /** The chosen way, `relayFormOf(config)` unless one was just picked. */
     form: RelayForm;
@@ -21,6 +21,8 @@
     /** Why the proxy was refused. */
     proxyError?: string;
     connected: boolean;
+    /** The ways the reached members take, each named by a badge beside the state. Empty while nobody is reached. */
+    routes?: readonly RelayRoute[];
     /** Whether this instance is in a group. The relay key comes from the group's words, so without one nothing is dialled. */
     grouped?: boolean;
     /** A check runs right now, started by onRefresh or by the app itself. */
@@ -49,6 +51,7 @@
   import { createRawSnippet, onDestroy } from "svelte";
   import {
     COPIED_MS,
+    componentText,
     copyText,
     relayChecks,
     relayCounter,
@@ -56,6 +59,7 @@
     relayGlyph,
     relayHidden,
     relayPlaintext,
+    relayPlaintextNoticeKey,
     relayRouteSvg,
     relayRoutes,
     relaySaid,
@@ -69,6 +73,7 @@
     relayWindowTitle,
     RELAY_RUN_COMMAND,
     relayAddressError,
+    relayViaBadges,
     type RelayGlyphName,
   } from "@glimstone/core";
   import Badge from "./Badge.svelte";
@@ -76,10 +81,12 @@
   import Card from "./Card.svelte";
   import InfoBubble from "./InfoBubble.svelte";
   import Meter from "./Meter.svelte";
+  import Notice from "./Notice.svelte";
   import Selector from "./Selector.svelte";
   import TextField from "./TextField.svelte";
   import Window from "./Window.svelte";
   import { IconCheck, IconCopy } from "./glyphs.js";
+  import { useDismissed } from "./dismissed.svelte.js";
 
   // The settings card "Relay" ("The relay card" in the design language): which
   // relay carries a group of paired instances between networks. The app keeps
@@ -94,6 +101,7 @@
     proxy = "",
     proxyError,
     connected,
+    routes = [],
     grouped = true,
     checking = false,
     usage,
@@ -119,6 +127,7 @@
   const field = $props.id();
   const proxyField = `${field}-proxy`;
   const addressNote = $derived(relayAddressError(address, addressError, text));
+  const plaintextNotice = useDismissed(() => relayPlaintextNoticeKey(address));
   let open = $state(false);
   const close = $derived([{ label: text.close, labelKey: "common.close", glyph: IconCheck, primary: true, wayOut: true }]);
 
@@ -136,8 +145,15 @@
 <div data-glim="RelayCard">
   <Card title={text.title} {hueIndex}>
     {#snippet action()}
-      <span class="glim-relay-state" data-relay="state">
-        <Badge tone={relay.tone} size="large">{relay.word}</Badge>
+      <span class="glim-relay-badges">
+        {#each relayViaBadges(routes, text) as via (via.route)}
+          <span class="glim-relay-via" data-relay="via" data-route={via.route}>
+            <Badge tone={via.tone} size="large">{via.word}</Badge>
+          </span>
+        {/each}
+        <span class="glim-relay-state" data-relay="state">
+          <Badge tone={relay.tone} size="large">{relay.word}</Badge>
+        </span>
       </span>
     {/snippet}
     <div class="glim-relay-body" data-relay-form={form} data-relay-status={relay.status}>
@@ -161,8 +177,8 @@
             <div class="glim-relay-control" data-relay="address">
               <label for={field}>{text.address}</label>
               <TextField id={field} mono dir="ltr" spellcheck="false" autocomplete="off" value={address} placeholder={text.addressExample} error={addressNote} oninput={(e) => onAddress(e.currentTarget.value)} />
-              {#if !addressNote && relayPlaintext(address)}
-                <p class="glim-relay-warning" role="status">{text.plaintextWarning}</p>
+              {#if !addressNote && relayPlaintext(address) && !plaintextNotice.current}
+                <Notice tone="warn" onDismiss={() => (plaintextNotice.current = true)} text={componentText(lang).notice}>{text.plaintextWarning}</Notice>
               {/if}
             </div>
           {/if}
