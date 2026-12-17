@@ -18,6 +18,7 @@ export const tr: RelayCardText = {
   noLimitOwn: "Veri sınırı yok, kendi rölenin sınırı yok.",
   noLimitLan: "Veri sınırı yok, örneklerin aynı ağda birbirine doğrudan ulaşıyor.",
   noLimitYggdrasil: "Veri sınırı yok, örneklerin birbirine Yggdrasil üzerinden doğrudan ulaşıyor.",
+  limitReason: "{usage}. Projenin rölesini herkes paylaşır, bu yüzden aktardıklarının günlük bir sınırı vardır.",
   address: "ParleyPort'unun adresi",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Bu adreste TLS yok, bu yüzden röle anahtarı ağda düz metin olarak geçer. Yol üzerindeki herkes onu okuyup röledeki grubuna katılabilir. Örneklerinin birbirine ne gönderdiğini okuyamaz, ama hangi örneklerin ne zaman konuştuğunu görür. Bunu yalnızca güvendiğin bir ağda kullan.",

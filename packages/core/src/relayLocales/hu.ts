@@ -18,6 +18,7 @@ export const hu: RelayCardText = {
   noLimitOwn: "Nincs adatkorlát, a saját relaydnek nincs korlátja.",
   noLimitLan: "Nincs adatkorlát, a példányaid közvetlenül érik el egymást ugyanazon a hálózaton.",
   noLimitYggdrasil: "Nincs adatkorlát, a példányaid közvetlenül érik el egymást a Yggdrasilon keresztül.",
+  limitReason: "{usage}. A projekt relayét mindenki közösen használja, ezért arra, amit továbbít, napi korlát vonatkozik.",
   address: "A ParleyPortod címe",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Ennek a címnek nincs TLS-e, így a relay kulcsa titkosítatlan szövegként halad át a hálózaton. Bárki útközben elolvashatja, és csatlakozhat vele a csoportodhoz a relayen. Azt nem olvashatja el, amit a példányaid egymásnak küldenek, de látja, mely példányok és mikor beszélnek egymással. Csak megbízható hálózaton használd.",

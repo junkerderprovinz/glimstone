@@ -18,6 +18,7 @@ export const vi: RelayCardText = {
   noLimitOwn: "Không giới hạn dữ liệu, relay của riêng bạn không có giới hạn.",
   noLimitLan: "Không giới hạn dữ liệu, các phiên bản của bạn kết nối trực tiếp với nhau trong cùng một mạng.",
   noLimitYggdrasil: "Không giới hạn dữ liệu, các phiên bản của bạn kết nối trực tiếp với nhau qua Yggdrasil.",
+  limitReason: "{usage}. Mọi người dùng chung relay của dự án, nên dữ liệu đi qua nó có giới hạn mỗi ngày.",
   address: "Địa chỉ ParleyPort của bạn",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Địa chỉ này không có TLS, nên khóa relay đi qua mạng dưới dạng văn bản thường. Bất kỳ ai trên đường truyền đều có thể đọc nó và tham gia nhóm của bạn trên relay. Họ không đọc được những gì các phiên bản của bạn gửi cho nhau, nhưng thấy được phiên bản nào trao đổi với nhau và vào lúc nào. Chỉ dùng cách này trên mạng mà bạn tin tưởng.",

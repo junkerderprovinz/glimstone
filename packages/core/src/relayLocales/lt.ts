@@ -18,6 +18,7 @@ export const lt: RelayCardText = {
   noLimitOwn: "Be duomenų limito, tavo savas relay neturi limito.",
   noLimitLan: "Be duomenų limito, tavo egzemplioriai pasiekia vienas kitą tiesiogiai tame pačiame tinkle.",
   noLimitYggdrasil: "Be duomenų limito, tavo egzemplioriai pasiekia vienas kitą tiesiogiai per Yggdrasil.",
+  limitReason: "{usage}. Projekto relay naudojasi visi, todėl tam, ką jis perduoda, taikomas dienos limitas.",
   address: "Tavo ParleyPort adresas",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Šis adresas neturi TLS, todėl relay raktas tinklu keliauja atviru tekstu. Bet kas pakeliui gali jį perskaityti ir per relay prisijungti prie tavo grupės. Jis negali perskaityti, ką tavo egzemplioriai siunčia vienas kitam, bet mato, kurie egzemplioriai ir kada bendrauja. Naudok tai tik tinkle, kuriuo pasitiki.",

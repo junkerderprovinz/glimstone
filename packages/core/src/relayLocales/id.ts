@@ -18,6 +18,7 @@ export const id: RelayCardText = {
   noLimitOwn: "Tanpa batas data, relay Anda sendiri tidak punya batas.",
   noLimitLan: "Tanpa batas data, instance Anda saling terhubung langsung di jaringan yang sama.",
   noLimitYggdrasil: "Tanpa batas data, instance Anda saling terhubung langsung lewat Yggdrasil.",
+  limitReason: "{usage}. Semua orang berbagi relay proyek, jadi data yang diteruskannya punya batas harian.",
   address: "Alamat ParleyPort Anda",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Alamat ini tidak memakai TLS, jadi kunci relay melintasi jaringan sebagai teks biasa. Siapa pun di sepanjang jalur dapat membacanya dan bergabung dengan grup Anda di relay. Ia tidak dapat membaca apa yang dikirim instance Anda satu sama lain, tetapi dapat melihat instance mana yang berkomunikasi dan kapan. Gunakan ini hanya di jaringan yang Anda percayai.",

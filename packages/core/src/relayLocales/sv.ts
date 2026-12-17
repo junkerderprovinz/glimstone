@@ -18,6 +18,7 @@ export const sv: RelayCardText = {
   noLimitOwn: "Ingen datagräns, ditt eget relä har ingen gräns.",
   noLimitLan: "Ingen datagräns, dina instanser når varandra direkt i samma nätverk.",
   noLimitYggdrasil: "Ingen datagräns, dina instanser når varandra direkt över Yggdrasil.",
+  limitReason: "{usage}. Alla delar projektets relä, därför har det som går genom det en daglig gräns.",
   address: "Adress till din ParleyPort",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Den här adressen saknar TLS, så reläets nyckel går över nätverket i klartext. Vem som helst längs vägen kan läsa den och gå med i din grupp på reläet. De kan inte läsa vad dina instanser skickar till varandra, men de ser vilka instanser som pratar med varandra och när. Använd det bara i ett nätverk du litar på.",

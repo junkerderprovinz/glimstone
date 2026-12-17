@@ -18,6 +18,7 @@ export const ro: RelayCardText = {
   noLimitOwn: "Fără limită de date, relay-ul tău propriu nu are limită.",
   noLimitLan: "Fără limită de date, instanțele tale se conectează direct între ele în aceeași rețea.",
   noLimitYggdrasil: "Fără limită de date, instanțele tale se conectează direct între ele prin Yggdrasil.",
+  limitReason: "{usage}. Toți folosesc în comun relay-ul proiectului, de aceea ce trece prin el are o limită zilnică.",
   address: "Adresa ParleyPort-ului tău",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Această adresă nu are TLS, așa că cheia relay-ului traversează rețeaua ca text simplu. Oricine de pe traseu o poate citi și se poate alătura grupului tău pe relay. Nu poate citi ce își trimit instanțele tale, dar vede ce instanțe comunică și când. Folosește asta doar într-o rețea în care ai încredere.",

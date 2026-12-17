@@ -18,6 +18,7 @@ export const da: RelayCardText = {
   noLimitOwn: "Ingen datagrænse, din egen videresender har ingen grænse.",
   noLimitLan: "Ingen datagrænse, dine instanser når hinanden direkte på samme netværk.",
   noLimitYggdrasil: "Ingen datagrænse, dine instanser når hinanden direkte over Yggdrasil.",
+  limitReason: "{usage}. Alle deler projektets videresender, derfor har det, den sender videre, en daglig grænse.",
   address: "Adressen på din ParleyPort",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Denne adresse har ikke TLS, så videresenderens nøgle krydser netværket i klartekst. Alle undervejs kan læse den og slutte sig til din gruppe på videresenderen. De kan ikke læse, hvad dine instanser sender hinanden, men de kan se, hvilke instanser der taler sammen, og hvornår. Brug det kun på et netværk, du stoler på.",

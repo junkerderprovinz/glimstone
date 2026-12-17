@@ -202,10 +202,12 @@ test('the ways the members take stand as badges, each once and in the order an i
   assert.deepEqual(relayViaBadges([], t), []);
 });
 
-test('a relay with a daily limit counts today against it while a member goes through it or nobody is reached yet', () => {
+test('a relay with a daily limit counts today against it, and why, while a member goes through it or nobody is reached yet', () => {
   const usage = { used: 340e6, daily: 2e9 };
-  assert.deepEqual(relayLimitLine('project', ['lan', 'relay'], usage, en, 'en'), { text: 'Transferred today: 340 MB of 2 GB', value: 0.17 });
-  assert.deepEqual(relayLimitLine('project', [], usage, en, 'en'), { text: 'Transferred today: 340 MB of 2 GB', value: 0.17 });
+  const line = "Transferred today: 340 MB of 2 GB. Everyone shares the project's relay, so what it passes on has a daily limit.";
+  assert.deepEqual(relayLimitLine('project', ['lan', 'relay'], usage, en, 'en'), { text: line, value: 0.17 });
+  assert.deepEqual(relayLimitLine('project', [], usage, en, 'en'), { text: line, value: 0.17 });
+  assert.deepEqual(relayLimitLine('project', ['relay'], { used: 45e6 }, en, 'en'), { text: 'Transferred today: 45 MB' });
 });
 
 test('a ParleyPort way without usage follows a relay of the group, which has no limit', () => {
@@ -219,6 +221,15 @@ test('without a member on the relay, or on a relay without a limit, the line say
   assert.deepEqual(relayLimitLine('project', ['lan', 'yggdrasil'], usage, de, 'de'), { text: 'Kein Datenlimit, deine Instanzen erreichen einander direkt über Yggdrasil.' });
   assert.deepEqual(relayLimitLine('own', ['relay'], { used: 5 }, de, 'de'), { text: 'Kein Datenlimit, dein eigenes Relay hat keine Grenze.' });
   assert.deepEqual(relayLimitLine('instance', [], undefined, de, 'de'), { text: 'Kein Datenlimit, dein eigenes Relay hat keine Grenze.' });
+});
+
+test('members that reach each other without a relay have no limit whatever relay the app follows', () => {
+  for (const form of ['project', 'own', 'instance'] as const) {
+    for (const usage of [{ used: 340e6, daily: 2e9 }, undefined]) {
+      assert.deepEqual(relayLimitLine(form, ['lan'], usage, de, 'de'), { text: 'Kein Datenlimit, deine Instanzen erreichen einander direkt im selben Netz.' });
+      assert.deepEqual(relayLimitLine(form, ['yggdrasil', 'lan'], usage, de, 'de'), { text: 'Kein Datenlimit, deine Instanzen erreichen einander direkt über Yggdrasil.' });
+    }
+  }
 });
 
 test('the warning about an address without TLS is dismissed for that address only', () => {

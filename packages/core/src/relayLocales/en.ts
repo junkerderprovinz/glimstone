@@ -18,6 +18,7 @@ export const en: RelayCardText = {
   noLimitOwn: "No data limit, your own relay has no limit.",
   noLimitLan: "No data limit, your instances reach each other directly on the same network.",
   noLimitYggdrasil: "No data limit, your instances reach each other directly over Yggdrasil.",
+  limitReason: "{usage}. Everyone shares the project's relay, so what it passes on has a daily limit.",
   address: "Address of your ParleyPort",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "This address has no TLS, so the relay key crosses the network in plain text. Anyone along the way can read it and join your group on the relay. They cannot read what your instances send each other, but they can see which instances talk and when. Use this only on a network you trust.",

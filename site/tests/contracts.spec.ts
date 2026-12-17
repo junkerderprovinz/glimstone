@@ -7322,7 +7322,7 @@ test.describe("RelayCard", () => {
     await pick(page, "This instance");
     await expect(way).toHaveText(["This instance serves your group as its relay. The others switch to it on their own."]);
     expect((await demo(page).locator('.glim-relay-side > :not([data-relay="count"])').allTextContents()).join(" ")).not.toMatch(/MB\/s|limit/i);
-    await expect(count(page)).toHaveText("No data limit, your own relay has no limit.");
+    await expect(count(page)).toHaveText("No data limit, your instances reach each other directly over Yggdrasil.");
   });
 
   test("[relay-via] badges beside the state name the ways the reached members take", async ({ page }) => {
@@ -7340,18 +7340,18 @@ test.describe("RelayCard", () => {
     await pick(page, "This instance");
     await expect(via).toHaveText(["Direct via Yggdrasil"]);
     await expect(via.locator(".glim-badge")).toHaveClass(/glim-badge--active/);
-    await expect(demo(page).locator(".glim-relay-side")).not.toContainText("Yggdrasil");
+    expect((await demo(page).locator('.glim-relay-side > :not([data-relay="count"])').allTextContents()).join(" ")).not.toContain("Yggdrasil");
   });
 
-  test("[relay-usage] today's traffic against ParleyPort's limit while a member goes through it, else no data limit", async ({ page }) => {
+  test("[relay-usage] today's traffic against ParleyPort's limit and why while a member goes through it, else no data limit and why", async ({ page }) => {
     await open(page, "/components/relay-card");
-    await expect(count(page)).toHaveText("Transferred today: 340 MB of 2 GB");
+    await expect(count(page)).toHaveText("Transferred today: 340 MB of 2 GB. Everyone shares the project's relay, so what it passes on has a daily limit.");
     await expect(count(page).getByRole("meter")).toHaveAttribute("aria-valuenow", "17");
     await pick(page, "Self-hosted");
     await expect(count(page)).toHaveText("No data limit, your own relay has no limit.");
     await expect(count(page).getByRole("meter")).toHaveCount(0);
     await pick(page, "This instance");
-    await expect(count(page)).toHaveText("No data limit, your own relay has no limit.");
+    await expect(count(page)).toHaveText("No data limit, your instances reach each other directly over Yggdrasil.");
     await expect(count(page).getByRole("meter")).toHaveCount(0);
     const way = (await demo(page).locator('.glim-relay-side [data-relay="way"]').boundingBox())!;
     const line = (await count(page).boundingBox())!;

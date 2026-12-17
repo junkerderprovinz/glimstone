@@ -18,6 +18,7 @@ export const ca: RelayCardText = {
   noLimitOwn: "Sense límit de dades, el teu propi repetidor no té límit.",
   noLimitLan: "Sense límit de dades, les teves instàncies es connecten directament entre elles a la mateixa xarxa.",
   noLimitYggdrasil: "Sense límit de dades, les teves instàncies es connecten directament entre elles per Yggdrasil.",
+  limitReason: "{usage}. Tothom comparteix el repetidor del projecte, per això el que hi passa té un límit diari.",
   address: "Adreça del teu ParleyPort",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Aquesta adreça no té TLS, així que la clau del repetidor travessa la xarxa en text pla. Qualsevol que hi hagi pel camí la pot llegir i unir-se al teu grup al repetidor. No pot llegir el que s'envien les teves instàncies, però veu quines instàncies parlen entre elles i quan. Fes-ho servir només en una xarxa de confiança.",

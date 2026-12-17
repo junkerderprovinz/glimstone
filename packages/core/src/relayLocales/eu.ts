@@ -18,6 +18,7 @@ export const eu: RelayCardText = {
   noLimitOwn: "Datu-mugarik ez, zure bitartekari propioak ez du mugarik.",
   noLimitLan: "Datu-mugarik ez, zure instantziak zuzenean iristen dira elkarrengana sare berean.",
   noLimitYggdrasil: "Datu-mugarik ez, zure instantziak zuzenean iristen dira elkarrengana Yggdrasil bidez.",
+  limitReason: "{usage}. Denek partekatzen dute proiektuaren bitartekaria, horregatik du eguneko muga hark igarotzen duenak.",
   address: "Zure ParleyPort-en helbidea",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Helbide honek ez du TLSrik, beraz bitartekariaren gakoak testu arruntean zeharkatzen du sarea. Bidean dagoen edonork irakur dezake eta zure taldearekin bat egin bitartekarian. Ezin du irakurri zure instantziek elkarri bidaltzen diotena, baina ikusten du zein instantziak hitz egiten duten eta noiz. Erabili hau konfiantzazko sare batean bakarrik.",

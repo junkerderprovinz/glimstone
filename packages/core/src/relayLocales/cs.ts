@@ -18,6 +18,7 @@ export const cs: RelayCardText = {
   noLimitOwn: "Bez datového limitu, tvůj vlastní přeposílač žádný limit nemá.",
   noLimitLan: "Bez datového limitu, tvoje instance se spojují přímo ve stejné síti.",
   noLimitYggdrasil: "Bez datového limitu, tvoje instance se spojují přímo přes Yggdrasil.",
+  limitReason: "{usage}. Přeposílač projektu sdílejí všichni, proto to, co přeposílá, má denní limit.",
   address: "Adresa tvého serveru ParleyPort",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Tato adresa nemá TLS, takže klíč přeposílače prochází sítí jako prostý text. Kdokoli po cestě ho může přečíst a připojit se k tvé skupině na přeposílači. Nepřečte, co si tvoje instance posílají, ale uvidí, které instance spolu komunikují a kdy. Používej to jen v síti, které důvěřuješ.",

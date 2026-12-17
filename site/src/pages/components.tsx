@@ -1287,8 +1287,9 @@ const form = computed(() => relayFormOf(relay));
           when the others can reach this instance. Under the picker the card says what the picked way is.
         </li>
         <li>
-          One line under that says whether a limit applies: on ParleyPort, while files go through the relay, today's
-          traffic with a short meter against the daily limit, and otherwise No data limit with the reason.
+          One line under that says whether a limit applies, and why. Members that reach each other directly have none on
+          any way. On ParleyPort, while files go through the relay, it is today's traffic with a short meter against the
+          daily limit and the reason, the relay everyone shares.
         </li>
         <li>
           Only the self-hosted way asks for an address. Left empty, the field says Address missing and the badge No

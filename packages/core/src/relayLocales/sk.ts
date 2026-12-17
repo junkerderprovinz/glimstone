@@ -18,6 +18,7 @@ export const sk: RelayCardText = {
   noLimitOwn: "Bez dátového limitu, tvoj vlastný relay nemá limit.",
   noLimitLan: "Bez dátového limitu, tvoje inštancie sa navzájom dosiahnu priamo v tej istej sieti.",
   noLimitYggdrasil: "Bez dátového limitu, tvoje inštancie sa navzájom dosiahnu priamo cez Yggdrasil.",
+  limitReason: "{usage}. Relay projektu zdieľajú všetci, preto to, čo preposiela, má denný limit.",
   address: "Adresa tvojho ParleyPortu",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Táto adresa nemá TLS, takže kľúč relaya prechádza sieťou ako obyčajný text. Ktokoľvek po ceste ho môže prečítať a pripojiť sa k tvojej skupine na relayi. Neprečíta, čo si tvoje inštancie posielajú, ale uvidí, ktoré inštancie spolu komunikujú a kedy. Používaj to len v sieti, ktorej dôveruješ.",

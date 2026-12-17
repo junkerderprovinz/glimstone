@@ -18,6 +18,7 @@ export const ms: RelayCardText = {
   noLimitOwn: "Tiada had data, relay anda sendiri tiada had.",
   noLimitLan: "Tiada had data, instans anda saling berhubung terus dalam rangkaian yang sama.",
   noLimitYggdrasil: "Tiada had data, instans anda saling berhubung terus melalui Yggdrasil.",
+  limitReason: "{usage}. Semua orang berkongsi relay projek, jadi data yang dihantarnya ada had harian.",
   address: "Alamat ParleyPort anda",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Alamat ini tiada TLS, jadi kunci relay melalui rangkaian sebagai teks biasa. Sesiapa di sepanjang laluan boleh membacanya dan menyertai kumpulan anda pada relay. Mereka tidak boleh membaca apa yang dihantar oleh instans anda sesama sendiri, tetapi boleh melihat instans mana yang berhubung dan bila. Gunakan ini hanya pada rangkaian yang anda percayai.",

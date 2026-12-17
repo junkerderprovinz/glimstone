@@ -18,6 +18,7 @@ export const ko: RelayCardText = {
   noLimitOwn: "데이터 한도 없음. 내 릴레이에는 한도가 없습니다.",
   noLimitLan: "데이터 한도 없음. 인스턴스들이 같은 네트워크에서 서로 직접 연결됩니다.",
   noLimitYggdrasil: "데이터 한도 없음. 인스턴스들이 Yggdrasil로 서로 직접 연결됩니다.",
+  limitReason: "{usage}. 프로젝트 릴레이는 모두가 함께 쓰기 때문에 릴레이가 전달하는 데이터에는 하루 한도가 있습니다.",
   address: "내 ParleyPort 주소",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "이 주소에는 TLS가 없어서 릴레이 키가 평문으로 네트워크를 지나갑니다. 경로상의 누구나 키를 읽고 릴레이에서 사용자의 그룹에 들어올 수 있습니다. 인스턴스끼리 주고받는 내용은 읽을 수 없지만, 어떤 인스턴스가 언제 통신하는지는 볼 수 있습니다. 신뢰하는 네트워크에서만 사용하세요.",

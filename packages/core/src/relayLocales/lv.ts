@@ -18,6 +18,7 @@ export const lv: RelayCardText = {
   noLimitOwn: "Bez datu limita, tavam pašam relay nav limita.",
   noLimitLan: "Bez datu limita, tavas instances sasniedz cita citu tieši vienā tīklā.",
   noLimitYggdrasil: "Bez datu limita, tavas instances sasniedz cita citu tieši pa Yggdrasil.",
+  limitReason: "{usage}. Projekta relay izmanto visi, tāpēc tam, ko tas pārsūta, ir dienas limits.",
   address: "Tava ParleyPort adrese",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Šai adresei nav TLS, tāpēc relay atslēga tīklā pārvietojas kā atklāts teksts. Ikviens pa ceļam to var nolasīt un caur relay pievienoties tavai grupai. Viņš nevar nolasīt, ko tavas instances sūta cita citai, bet redz, kuras instances un kad sazinās. Izmanto to tikai tīklā, kuram uzticies.",

@@ -18,6 +18,7 @@ export const ja: RelayCardText = {
   noLimitOwn: "データ上限なし。自分のリレーには上限がありません。",
   noLimitLan: "データ上限なし。インスタンス同士が同じネットワーク内で直接つながっています。",
   noLimitYggdrasil: "データ上限なし。インスタンス同士が Yggdrasil で直接つながっています。",
+  limitReason: "{usage}。プロジェクトのリレーは全員で共有しているため、中継するデータには 1 日の上限があります。",
   address: "あなたの ParleyPort のアドレス",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "このアドレスには TLS がないため、リレーの鍵が平文でネットワークを流れます。経路上の誰でもそれを読み取り、リレー上であなたのグループに参加できます。インスタンス同士が送る内容は読めませんが、どのインスタンスがいつ通信しているかは見えます。信頼できるネットワークでのみ使ってください。",

@@ -18,6 +18,7 @@ export const es: RelayCardText = {
   noLimitOwn: "Sin límite de datos, tu propio repetidor no tiene límite.",
   noLimitLan: "Sin límite de datos, tus instancias se conectan directamente entre sí en la misma red.",
   noLimitYggdrasil: "Sin límite de datos, tus instancias se conectan directamente entre sí por Yggdrasil.",
+  limitReason: "{usage}. Todos comparten el repetidor del proyecto, por eso lo que pasa por él tiene un límite diario.",
   address: "Dirección de tu ParleyPort",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Esta dirección no tiene TLS, así que la clave del repetidor cruza la red en texto plano. Cualquiera que esté en el camino puede leerla y unirse a tu grupo en el repetidor. No puede leer lo que se envían tus instancias, pero ve qué instancias hablan entre sí y cuándo. Úsalo solo en una red de confianza.",

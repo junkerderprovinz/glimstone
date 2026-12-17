@@ -18,6 +18,7 @@ export const is: RelayCardText = {
   noLimitOwn: "Ekkert gagnahámark, þitt eigið relay hefur ekkert hámark.",
   noLimitLan: "Ekkert gagnahámark, tilvikin þín ná beint hvert til annars á sama neti.",
   noLimitYggdrasil: "Ekkert gagnahámark, tilvikin þín ná beint hvert til annars um Yggdrasil.",
+  limitReason: "{usage}. Allir deila relay verkefnisins, þess vegna hefur það sem það miðlar daglegt hámark.",
   address: "Vistfang ParleyPort hjá þér",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Þetta vistfang er ekki með TLS, svo lykill relaysins fer um netið sem ódulkóðaður texti. Hver sem er á leiðinni getur lesið hann og gengið í hópinn þinn á relayinu. Hann getur ekki lesið það sem tilvikin þín senda hvert öðru, en hann sér hvaða tilvik tala saman og hvenær. Notaðu þetta aðeins á neti sem þú treystir.",

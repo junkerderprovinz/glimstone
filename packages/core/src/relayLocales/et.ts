@@ -18,6 +18,7 @@ export const et: RelayCardText = {
   noLimitOwn: "Andmelimiiti pole, sinu oma edastajal pole limiiti.",
   noLimitLan: "Andmelimiiti pole, sinu eksemplarid jõuavad samas võrgus otse üksteiseni.",
   noLimitYggdrasil: "Andmelimiiti pole, sinu eksemplarid jõuavad Yggdrasili kaudu otse üksteiseni.",
+  limitReason: "{usage}. Projekti edastajat jagavad kõik, seepärast on sellel, mida see edasi saadab, päevane limiit.",
   address: "Sinu ParleyPorti aadress",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Sellel aadressil pole TLS-i, seega liigub edastaja võti võrgus lihttekstina. Igaüks teel saab seda lugeda ja edastajas sinu grupiga liituda. Ta ei saa lugeda, mida su eksemplarid üksteisele saadavad, kuid näeb, millised eksemplarid omavahel suhtlevad ja millal. Kasuta seda ainult võrgus, mida usaldad.",

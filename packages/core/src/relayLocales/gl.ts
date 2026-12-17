@@ -18,6 +18,7 @@ export const gl: RelayCardText = {
   noLimitOwn: "Sen límite de datos, o teu propio relé non ten límite.",
   noLimitLan: "Sen límite de datos, as túas instancias conéctanse directamente entre si na mesma rede.",
   noLimitYggdrasil: "Sen límite de datos, as túas instancias conéctanse directamente entre si por Yggdrasil.",
+  limitReason: "{usage}. Todos comparten o relé do proxecto, por iso o que pasa por el ten un límite diario.",
   address: "Enderezo do teu ParleyPort",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Este enderezo non ten TLS, así que a chave do relé atravesa a rede en texto simple. Calquera que estea no camiño pode lela e unirse ao teu grupo no relé. Non pode ler o que se envían as túas instancias, pero ve que instancias falan entre si e cando. Úsao só nunha rede na que confíes.",

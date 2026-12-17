@@ -18,6 +18,7 @@ export const zh: RelayCardText = {
   noLimitOwn: "没有流量限额，你自己的中继不设限额。",
   noLimitLan: "没有流量限额，你的实例在同一网络中直接互连。",
   noLimitYggdrasil: "没有流量限额，你的实例经由 Yggdrasil 直接互连。",
+  limitReason: "{usage}。项目的中继由所有人共用，因此经它转发的流量有每日限额。",
   address: "你的 ParleyPort 地址",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "这个地址没有 TLS，所以中继密钥以明文形式经过网络。途中的任何人都能读到它，并借此在中继上加入你的群组。他们读不到你的实例之间发送的内容，但能看到哪些实例在什么时候通信。只在你信任的网络中使用。",

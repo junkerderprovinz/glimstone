@@ -47,6 +47,8 @@ export interface RelayCardText {
   noLimitOwn: string;
   noLimitLan: string;
   noLimitYggdrasil: string;
+  /** Today's count against the project's limit, with `{usage}`, and why the relay has that limit. */
+  limitReason: string;
   address: string;
   addressExample: string;
   plaintextWarning: string;
@@ -228,15 +230,16 @@ export function relayUsageLine(usage: RelayUsage, text: RelayCardText, lang: str
 }
 
 /**
- * The line under the way: today's traffic against ParleyPort's daily limit while
- * a member goes through the relay or nobody is reached yet, and otherwise that
- * there is no data limit and why. Only ParleyPort's own relay has a limit, and
- * without usage the app follows a relay of the group instead.
+ * The line under the way. Members that reach each other without a relay have no
+ * limit, whichever relay the app follows. Once traffic crosses a relay, only
+ * ParleyPort's own relay counts it against a daily limit, and without usage the
+ * app follows a relay of the group instead.
  */
 export function relayLimitLine(form: RelayForm, routes: readonly RelayRoute[], usage: RelayUsage | undefined, text: RelayCardText, lang: string): { text: string; value?: number } {
+  if (routes.length > 0 && !routes.includes("relay")) return { text: routes.includes("yggdrasil") ? text.noLimitYggdrasil : text.noLimitLan };
   if (form !== "project" || !usage) return { text: text.noLimitOwn };
-  if (routes.length === 0 || routes.includes("relay")) return relayCounter(usage, text, lang);
-  return { text: routes.includes("yggdrasil") ? text.noLimitYggdrasil : text.noLimitLan };
+  const counter = relayCounter(usage, text, lang);
+  return counter.value === undefined ? counter : { ...counter, text: fill(text.limitReason, { usage: counter.text }) };
 }
 
 /** Today's count, with the share of the limit for its meter where the relay has a limit. */

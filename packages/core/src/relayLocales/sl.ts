@@ -18,6 +18,7 @@ export const sl: RelayCardText = {
   noLimitOwn: "Brez omejitve podatkov, tvoj lastni relay nima omejitve.",
   noLimitLan: "Brez omejitve podatkov, tvoje instance se dosežejo neposredno v istem omrežju.",
   noLimitYggdrasil: "Brez omejitve podatkov, tvoje instance se dosežejo neposredno prek Yggdrasil.",
+  limitReason: "{usage}. Relay projekta si delijo vsi, zato ima to, kar posreduje, dnevno omejitev.",
   address: "Naslov tvojega ParleyPorta",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Ta naslov nima TLS, zato ključ relaya potuje po omrežju kot navadno besedilo. Kdorkoli na poti ga lahko prebere in se pridruži tvoji skupini na relayu. Ne more prebrati, kaj si tvoje instance pošiljajo, vidi pa, katere instance in kdaj komunicirajo. To uporabljaj samo v omrežju, ki mu zaupaš.",

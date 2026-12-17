@@ -18,6 +18,7 @@ export const nl: RelayCardText = {
   noLimitOwn: "Geen datalimiet, je eigen relay heeft geen limiet.",
   noLimitLan: "Geen datalimiet, je instanties bereiken elkaar rechtstreeks op hetzelfde netwerk.",
   noLimitYggdrasil: "Geen datalimiet, je instanties bereiken elkaar rechtstreeks via Yggdrasil.",
+  limitReason: "{usage}. Iedereen deelt de relay van het project, daarom heeft wat hij doorgeeft een daglimiet.",
   address: "Adres van je ParleyPort",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Dit adres heeft geen TLS, dus de relaysleutel gaat als platte tekst over het netwerk. Iedereen onderweg kan hem lezen en daarmee lid worden van je groep op de relay. Wat je instanties elkaar sturen, kan die niet lezen, maar wel welke instanties wanneer met elkaar praten. Gebruik dit alleen op een netwerk dat je vertrouwt.",

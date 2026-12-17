@@ -18,6 +18,7 @@ export const pl: RelayCardText = {
   noLimitOwn: "Bez limitu danych, twój własny relay nie ma limitu.",
   noLimitLan: "Bez limitu danych, twoje instancje łączą się ze sobą bezpośrednio w tej samej sieci.",
   noLimitYggdrasil: "Bez limitu danych, twoje instancje łączą się ze sobą bezpośrednio przez Yggdrasil.",
+  limitReason: "{usage}. Z relay projektu korzystają wszyscy, dlatego to, co przekazuje, ma dzienny limit.",
   address: "Adres twojego ParleyPort",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Ten adres nie ma TLS, więc klucz relaya przechodzi przez sieć otwartym tekstem. Każdy po drodze może go odczytać i dołączyć do twojej grupy na relayu. Nie odczyta tego, co twoje instancje wysyłają sobie nawzajem, ale zobaczy, które instancje i kiedy się komunikują. Używaj tego tylko w sieci, której ufasz.",

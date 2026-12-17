@@ -18,6 +18,7 @@ export const fi: RelayCardText = {
   noLimitOwn: "Ei datarajaa, omalla releelläsi ei ole rajaa.",
   noLimitLan: "Ei datarajaa, instanssisi tavoittavat toisensa suoraan samassa verkossa.",
   noLimitYggdrasil: "Ei datarajaa, instanssisi tavoittavat toisensa suoraan Yggdrasilin kautta.",
+  limitReason: "{usage}. Kaikki jakavat projektin releen, joten sen välittämällä datalla on päiväraja.",
   address: "ParleyPortisi osoite",
   addressExample: "relay.example.org:8760",
   plaintextWarning: "Tässä osoitteessa ei ole TLS:ää, joten releen avain kulkee verkossa selväkielisenä. Kuka tahansa matkan varrella voi lukea sen ja liittyä ryhmääsi releellä. Hän ei voi lukea, mitä instanssisi lähettävät toisilleen, mutta näkee, mitkä instanssit viestivät keskenään ja milloin. Käytä tätä vain verkossa, johon luotat.",
