@@ -159,9 +159,9 @@ export function relayWays(text: RelayCardText, app: string, forms: readonly Rela
   return forms.map((form) => ({ form, label: text[LABEL[form]], title: relayWayTitle(form, text), sub: fill(text[SUB[form]], { app }) }));
 }
 
-/** What the chosen way is, in the card's sub-card and the window's way box. */
+/** What the chosen way is, in the card's sub-card and the window's way box. A line the app leaves empty is left out. */
 export function relayWayLines(form: RelayForm, text: RelayCardText): string[] {
-  if (form === "project") return [text.projectSentence, text.projectLimits];
+  if (form === "project") return [text.projectSentence, text.projectLimits].filter(Boolean);
   return [form === "own" ? text.ownSentence : text.instanceSentence];
 }
 

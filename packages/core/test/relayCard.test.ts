@@ -55,6 +55,10 @@ test('each way says what it is in its own sub-card lines', () => {
   assert.deepEqual(relayWayLines('instance', de), ['Diese Instanz dient deiner Gruppe als Relay. Die anderen wechseln von selbst dorthin.']);
 });
 
+test('a line the app leaves empty is left out of the way', () => {
+  assert.deepEqual(relayWayLines('project', { ...de, projectLimits: '' }), ['Das Projekt betreibt ParleyPort kostenlos.']);
+});
+
 test('the state is checking while a check runs, a missing address on the own way, and otherwise the connection', () => {
   const base = { grouped: true, address: 'relay.beispiel.de:8760' };
   assert.deepEqual(relayState({ ...base, form: 'project', connected: true }, de), { status: 'ok', tone: 'ok', word: 'Verbunden' });
