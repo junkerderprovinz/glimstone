@@ -897,3 +897,7 @@ BombVault drew a phone on the card's accent where a logo would stand, KnightLoad
 ## Relay card: a field's trouble stands at the field
 
 With the state badge at the card's top right, an empty address on the self-hosted way put Address missing in the spot where every other card names its connection. The badge names only the connection, and the address field says Address missing under itself, the way a refused value does. The proxy field's explanation moved into an (i) beside its label, as every other explanation in the design language does, instead of a grey line under the field.
+
+## Instances: one card for ArrowLoop, BombVault and KnightLoader
+
+The three apps still drew their own instances apart: ArrowLoop a tall card with jobs and the last five runs, BombVault cards of its own with role tiles, and KnightLoader tiles with a state pill. A side-by-side comparison (instance-cards, round 4) settled on one card for all three. It wears the app's logo on every card, so the kind glyph moved back to the pairing bars, where every row is the same app. The eyebrow names kind and system, the foot holds one line and a single Open, and the lists went behind Open. A card is as tall as its content, and the cards of one app share one height in `glim-instance-grid`, since the cards of one app read as a set while two apps never line up. BombVault's roles became `RoleToggle`, which turns off on a second press like `ConfirmButton` and leaves turning on to the app's setup, since a role needs the other instance's consent.

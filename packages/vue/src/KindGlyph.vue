@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { kindGlyphSvg, type InstanceKind } from "@glimstone/core";
 
-// The glyph of a kind of instance, as an instance card and a pairing bar show
+// The glyph of a kind of instance, as a pairing bar shows
 // it in place of the app's logo. A word beside it names the kind, so a screen
 // reader skips the glyph.
 const props = withDefaults(

@@ -176,6 +176,8 @@ export const ru: ComponentWords = {
   colorChoice: { pick: "Выберите цвет", reset: "Сбросить цвет" },
   notice: { dismiss: "Скрыть уведомление", restore: "Снова показать скрытые уведомления" },
   confirmButton: { delete: "Точно удалить?", remove: "Точно убрать?", overwrite: "Точно перезаписать?", wipe: "Точно стереть всё?", armed: "Нажми ещё раз, чтобы подтвердить." },
+  roleToggle: { off: "Выкл.", question: "Точно выключить?", armed: "Нажми ещё раз, чтобы выключить." },
+  instanceCard: { open: "Открыть" },
   layout: {
     label: "Макет",
     cards: "С карточками",

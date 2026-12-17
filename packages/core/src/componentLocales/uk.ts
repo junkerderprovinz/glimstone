@@ -176,6 +176,8 @@ export const uk: ComponentWords = {
   colorChoice: { pick: "Виберіть колір", reset: "Скинути колір" },
   notice: { dismiss: "Сховати сповіщення", restore: "Знову показати приховані сповіщення" },
   confirmButton: { delete: "Справді видалити?", remove: "Справді прибрати?", overwrite: "Справді перезаписати?", wipe: "Справді стерти все?", armed: "Натисни ще раз, щоб підтвердити." },
+  roleToggle: { off: "Вимк.", question: "Справді вимкнути?", armed: "Натисни ще раз, щоб вимкнути." },
+  instanceCard: { open: "Відкрити" },
   layout: {
     label: "Макет",
     cards: "З картками",

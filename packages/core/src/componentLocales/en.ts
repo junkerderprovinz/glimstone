@@ -159,6 +159,8 @@ export const en: ComponentWords = {
   colorChoice: { pick: "Choose a colour", reset: "Reset colour" },
   notice: { dismiss: "Dismiss notice", restore: "Show hidden notices again" },
   confirmButton: { delete: "Really delete?", remove: "Really remove?", overwrite: "Really overwrite?", wipe: "Really wipe it all?", armed: "Press again to confirm." },
+  roleToggle: { off: "Off", question: "Really switch off?", armed: "Press again to switch it off." },
+  instanceCard: { open: "Open" },
   layout: {
     label: "Layout",
     cards: "With cards",

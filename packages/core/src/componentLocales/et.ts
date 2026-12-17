@@ -159,6 +159,8 @@ export const et: ComponentWords = {
   colorChoice: { pick: "Vali värv", reset: "Lähtesta värv" },
   notice: { dismiss: "Peida teade", restore: "Näita peidetud teateid uuesti" },
   confirmButton: { delete: "Kas tõesti kustutada?", remove: "Kas tõesti eemaldada?", overwrite: "Kas tõesti üle kirjutada?", wipe: "Kas tõesti kõik kustutada?", armed: "Kinnitamiseks vajuta uuesti." },
+  roleToggle: { off: "Väljas", question: "Kas tõesti välja lülitada?", armed: "Väljalülitamiseks vajuta uuesti." },
+  instanceCard: { open: "Ava" },
   layout: {
     label: "Paigutus",
     cards: "Kaartidega",

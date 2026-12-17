@@ -171,6 +171,8 @@ export const pl: ComponentWords = {
   colorChoice: { pick: "Wybierz kolor", reset: "Przywróć kolor" },
   notice: { dismiss: "Ukryj komunikat", restore: "Pokaż ponownie ukryte komunikaty" },
   confirmButton: { delete: "Na pewno usunąć?", remove: "Na pewno odłączyć?", overwrite: "Na pewno nadpisać?", wipe: "Na pewno wymazać wszystko?", armed: "Naciśnij ponownie, aby potwierdzić." },
+  roleToggle: { off: "Wyłączone", question: "Na pewno wyłączyć?", armed: "Naciśnij ponownie, aby wyłączyć." },
+  instanceCard: { open: "Otwórz" },
   layout: {
     label: "Układ",
     cards: "Z kartami",

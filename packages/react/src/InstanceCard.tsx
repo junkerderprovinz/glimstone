@@ -1,39 +1,53 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { hueVars, type InstanceFigure, type InstanceKind } from "@glimstone/core";
-import { KindGlyph } from "./KindGlyph.tsx";
+import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
+import { Button } from "./Button.tsx";
 
 export type { InstanceFigure } from "@glimstone/core";
 
-// One instance as a card in the Instances grid, or one app of the fortress
-// with a row for each place it runs ("The fortress" in the design language).
-// The mark stands at the start, the name with its badges beside it, and the
-// actions at the end of the card's foot.
+// One instance as a card on an app's Instances page, or one app of the
+// fortress with a row for each place it runs ("The fortress" in the design
+// language). The app's logo stands at the start, the name with its badges
+// beside it, and the foot holds one line and Open, which leads to the details.
 
 export interface InstanceCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
-  /** The app's mark, as an address or as an inline `<svg>`. */
+  /** The app's logo, as an address or as an inline `<svg>`, on every card of the app. */
   logo?: string | ReactNode;
-  /** Where the instance runs. Without a logo its glyph stands in the logo's box. */
-  kind?: InstanceKind;
   /** The device's name for an instance of this app, the app's name for another app. */
   name: string;
+  /** The kind of instance, such as "Container". */
   eyebrow?: string;
+  /** The system it runs on, such as "Unraid", after the kind. Left out when unknown. */
+  system?: string;
   /** Badges after the name, such as the state. */
   badges?: ReactNode;
   /** One quiet line of facts, joined with a dot. Empty ones are left out. */
   facts?: (string | undefined)[];
   /** A few numbers under the facts, each with its small label. */
   figures?: InstanceFigure[];
-  /** What the card holds under the head, such as a row per instance. */
+  /** What the card holds under the head, such as a row per instance or its roles. */
   children?: ReactNode;
-  /** The card's buttons. Without a body they stand beside the mark. */
+  /** The one line that matters most, at the start of the foot, such as the next run. */
+  note?: string;
+  /** Shows Open at the end of the foot, which leads to the instance's details. */
+  onOpen?: () => void;
+  /** The word on Open, in the app's language; componentText(lang).instanceCard. */
+  text?: InstanceCardText;
+  /** Buttons of the card's own, where it has no Open. */
   actions?: ReactNode;
   /** The card's position in the rainbow, counted over the cards on the page. */
   hueIndex?: number;
 }
 
-export function InstanceCard({ logo, kind, name, eyebrow, badges, facts, figures, children, actions, hueIndex, className, style, ...rest }: InstanceCardProps) {
+export function InstanceCard({ logo, name, eyebrow, system, badges, facts, figures, children, note, onOpen, text = INSTANCE_CARD_TEXT, actions, hueIndex, className, style, ...rest }: InstanceCardProps) {
   const shown = facts?.filter(Boolean) ?? [];
-  const acts = actions && <div className="glim-instance-acts">{actions}</div>;
+  const brow = instanceEyebrow(eyebrow, system);
+  const acts = (note || actions || onOpen) && (
+    <div className="glim-instance-acts">
+      {note && <p className="glim-instance-note">{note}</p>}
+      {actions}
+      {onOpen && <Button label={text.open} labelKey="open" onClick={onOpen} />}
+    </div>
+  );
   return (
     <div
       data-glim="InstanceCard"
@@ -45,14 +59,10 @@ export function InstanceCard({ logo, kind, name, eyebrow, badges, facts, figures
       <div className="glim-instance-top">
         {typeof logo === "string" ? (
           <img className="glim-instance-mark" src={logo} alt="" draggable={false} />
-        ) : logo ? (
-          <span className="glim-instance-mark" aria-hidden="true">
-            {logo}
-          </span>
         ) : (
-          kind && (
-            <span className="glim-instance-mark glim-instance-mark--kind">
-              <KindGlyph kind={kind} />
+          logo && (
+            <span className="glim-instance-mark" aria-hidden="true">
+              {logo}
             </span>
           )
         )}
@@ -61,7 +71,7 @@ export function InstanceCard({ logo, kind, name, eyebrow, badges, facts, figures
             <h3 className="glim-instance-title">{name}</h3>
             {badges && <span className="glim-instance-badges">{badges}</span>}
           </div>
-          {eyebrow && <span className="glim-eyebrow">{eyebrow}</span>}
+          {brow && <span className="glim-eyebrow">{brow}</span>}
           {shown.length > 0 && <p className="glim-instance-facts glim-num">{shown.join(" · ")}</p>}
           {figures && figures.length > 0 && (
             <dl className="glim-instance-figures">

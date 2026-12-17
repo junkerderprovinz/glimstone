@@ -159,6 +159,8 @@ export const fa: ComponentWords = {
   colorChoice: { pick: "یک رنگ انتخاب کنید", reset: "بازنشانی رنگ" },
   notice: { dismiss: "پنهان کردن پیام", restore: "نمایش دوبارهٔ پیام‌های پنهان" },
   confirmButton: { delete: "واقعاً حذف شود؟", remove: "واقعاً برداشته شود؟", overwrite: "واقعاً بازنویسی شود؟", wipe: "واقعاً همه پاک شود؟", armed: "برای تأیید دوباره بزن." },
+  roleToggle: { off: "خاموش", question: "واقعاً خاموش شود؟", armed: "برای خاموش کردن دوباره بزن." },
+  instanceCard: { open: "باز کردن" },
   layout: {
     label: "چیدمان",
     cards: "با کارت‌ها",

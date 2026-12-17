@@ -170,6 +170,8 @@ export const sr: ComponentWords = {
   colorChoice: { pick: "Изабери боју", reset: "Врати боју" },
   notice: { dismiss: "Сакриј обавештење", restore: "Поново прикажи скривена обавештења" },
   confirmButton: { delete: "Заиста обрисати?", remove: "Заиста уклонити?", overwrite: "Заиста преписати?", wipe: "Заиста све обрисати?", armed: "Притисни поново за потврду." },
+  roleToggle: { off: "Искључено", question: "Заиста искључити?", armed: "Притисни поново за искључивање." },
+  instanceCard: { open: "Отвори" },
   layout: {
     label: "Распоред",
     cards: "Са картицама",

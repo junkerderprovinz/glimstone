@@ -164,6 +164,8 @@ export const hu: ComponentWords = {
   colorChoice: { pick: "Válassz színt", reset: "Szín visszaállítása" },
   notice: { dismiss: "Értesítés elrejtése", restore: "Elrejtett értesítések megjelenítése újra" },
   confirmButton: { delete: "Biztosan törlöd?", remove: "Biztosan eltávolítod?", overwrite: "Biztosan felülírod?", wipe: "Biztosan mindent törölsz?", armed: "A megerősítéshez nyomd meg újra." },
+  roleToggle: { off: "Ki", question: "Biztosan kikapcsolod?", armed: "A kikapcsoláshoz nyomd meg újra." },
+  instanceCard: { open: "Megnyitás" },
   layout: {
     label: "Elrendezés",
     cards: "Kártyákkal",

@@ -159,6 +159,8 @@ export const tr: ComponentWords = {
   colorChoice: { pick: "Bir renk seçin", reset: "Rengi sıfırla" },
   notice: { dismiss: "Bildirimi gizle", restore: "Gizlenen bildirimleri yeniden göster" },
   confirmButton: { delete: "Gerçekten silinsin mi?", remove: "Gerçekten kaldırılsın mı?", overwrite: "Gerçekten üzerine yazılsın mı?", wipe: "Gerçekten her şey silinsin mi?", armed: "Onaylamak için yeniden bas." },
+  roleToggle: { off: "Kapalı", question: "Gerçekten kapatılsın mı?", armed: "Kapatmak için yeniden bas." },
+  instanceCard: { open: "Aç" },
   layout: {
     label: "Düzen",
     cards: "Kartlarla",

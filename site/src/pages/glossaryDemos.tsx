@@ -1446,16 +1446,20 @@ function InstanceCardDemo() {
   return (
     <div style={{ width: "100%", maxWidth: 420 }}>
       <InstanceCard
-        kind="container"
+        logo={HOME.logo}
         name="Atlas"
-        eyebrow={text.thisInstance}
-        facts={["192.168.1.61:3443", "v10.5.3"]}
+        eyebrow="Container"
+        system="Unraid"
+        badges={<Badge tone="neutral">{text.thisInstance}</Badge>}
+        facts={["v10.5.3", "192.168.1.61:3443"]}
         figures={[
           { value: "14 / 15", label: t("Protected", "Geschützt") },
-          { value: t("3 min ago", "vor 3 Min."), label: t("Last backup", "Letzte Sicherung") },
+          { value: "0", label: t("Anomalies", "Anomalien") },
         ]}
+        note={t("Last backup 3 min ago", "Letzte Sicherung vor 3 Min.")}
+        onOpen={() => {}}
+        text={componentText(t("en", "de")).instanceCard}
         hueIndex={0}
-        actions={<Button label={text.open} labelKey="open" />}
       />
     </div>
   );

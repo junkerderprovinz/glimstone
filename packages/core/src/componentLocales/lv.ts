@@ -170,6 +170,8 @@ export const lv: ComponentWords = {
   colorChoice: { pick: "Izvēlieties krāsu", reset: "Atiestatīt krāsu" },
   notice: { dismiss: "Paslēpt paziņojumu", restore: "Atkal rādīt paslēptos paziņojumus" },
   confirmButton: { delete: "Tiešām dzēst?", remove: "Tiešām noņemt?", overwrite: "Tiešām pārrakstīt?", wipe: "Tiešām dzēst visu?", armed: "Nospied vēlreiz, lai apstiprinātu." },
+  roleToggle: { off: "Izslēgts", question: "Tiešām izslēgt?", armed: "Nospied vēlreiz, lai izslēgtu." },
+  instanceCard: { open: "Atvērt" },
   layout: {
     label: "Izkārtojums",
     cards: "Ar kartītēm",

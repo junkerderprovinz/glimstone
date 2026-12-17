@@ -159,6 +159,8 @@ export const de: ComponentWords = {
   colorChoice: { pick: "Farbe wählen", reset: "Farbe zurücksetzen" },
   notice: { dismiss: "Hinweis ausblenden", restore: "Ausgeblendete Hinweise wieder zeigen" },
   confirmButton: { delete: "Wirklich löschen?", remove: "Wirklich entfernen?", overwrite: "Wirklich überschreiben?", wipe: "Wirklich alles löschen?", armed: "Zum Bestätigen noch einmal drücken." },
+  roleToggle: { off: "Aus", question: "Wirklich ausschalten?", armed: "Zum Ausschalten noch einmal drücken." },
+  instanceCard: { open: "Öffnen" },
   layout: {
     label: "Layout",
     cards: "Mit Karten",

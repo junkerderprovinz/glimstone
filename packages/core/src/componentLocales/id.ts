@@ -169,6 +169,8 @@ export const id: ComponentWords = {
   colorChoice: { pick: "Pilih warna", reset: "Atur ulang warna" },
   notice: { dismiss: "Sembunyikan pemberitahuan", restore: "Tampilkan lagi pemberitahuan yang disembunyikan" },
   confirmButton: { delete: "Yakin ingin menghapus?", remove: "Yakin ingin melepas?", overwrite: "Yakin ingin menimpa?", wipe: "Yakin ingin menghapus semuanya?", armed: "Tekan lagi untuk mengonfirmasi." },
+  roleToggle: { off: "Mati", question: "Yakin ingin mematikan?", armed: "Tekan lagi untuk mematikan." },
+  instanceCard: { open: "Buka" },
   layout: {
     label: "Tata letak",
     cards: "Dengan kartu",

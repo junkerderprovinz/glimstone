@@ -171,6 +171,8 @@ export const sl: ComponentWords = {
   colorChoice: { pick: "Izberi barvo", reset: "Ponastavi barvo" },
   notice: { dismiss: "Skrij obvestilo", restore: "Znova prikaži skrita obvestila" },
   confirmButton: { delete: "Res izbrisati?", remove: "Res odstraniti?", overwrite: "Res prepisati?", wipe: "Res vse izbrisati?", armed: "Za potrditev pritisni še enkrat." },
+  roleToggle: { off: "Izklopljeno", question: "Res izklopiti?", armed: "Za izklop pritisni še enkrat." },
+  instanceCard: { open: "Odpri" },
   layout: {
     label: "Postavitev",
     cards: "S karticami",

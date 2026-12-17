@@ -978,11 +978,12 @@ import { openRefusalText } from "@glimstone/core";
       <Demo name="FortressStatus" />
       <H2>The kind of an instance</H2>
       <p>
-        An instance card takes <code>kind</code>: container, server, desktop, phone or extension. Without a logo the
-        kind's glyph stands in the logo's box, lit on the card's hue, and <code>KindGlyph</code> draws the same glyph
-        anywhere else, such as on the tile of a pairing bar. <code>instanceKindOf(word)</code> turns the word an app
-        reports, android and mobile included, into a kind. The drawings themselves are in{" "}
-        <code>@glimstone/core/kindGlyph</code>, so a phone app draws the same five.
+        An instance card names its kind and system in the eyebrow and wears the app's logo, as every card of the app
+        does (<a href="#/components/instance-card">InstanceCard</a>). <code>KindGlyph</code> draws the kind where every
+        row is the same app, such as on the tile of a pairing bar: a container, a server, a desktop app, a phone or a
+        browser extension. <code>instanceKindOf(word)</code> turns the word an app reports, android and mobile included,
+        into a kind. The drawings themselves are in <code>@glimstone/core/kindGlyph</code>, so a phone app draws the
+        same five.
       </p>
       <H2>Without a framework</H2>
       <p>
@@ -1024,8 +1025,6 @@ import { openRefusalText } from "@glimstone/core";
       <PropsTable of="Fortress" />
       <H2>FortressPairing</H2>
       <PropsTable of="FortressPairing" />
-      <H2>InstanceCard</H2>
-      <PropsTable of="InstanceCard" />
       <H2>KindGlyph</H2>
       <PropsTable of="KindGlyph" />
       <H2>FortressAppCard</H2>
@@ -2777,6 +2776,75 @@ export function TablePage() {
       <ContractTable of="Table" />
       <H2>API</H2>
       <PropsTable of="Table" />
+    </>
+  );
+}
+
+export function InstanceCardPage() {
+  return (
+    <>
+      <p className="lead">One instance of an app as a card, the same in every app that has an Instances page.</p>
+      <Head file="react/InstanceCard.tsx" />
+      <Demo name="InstanceCardApps" />
+      <Usage
+        code={`import { componentText } from "@glimstone/core";
+import { Badge, InstanceCard, RoleToggle } from "@glimstone/react";
+
+<div className="glim-instance-grid">
+  {instances.map((inst, i) => (
+    <InstanceCard
+      key={inst.id}
+      logo={appLogo}
+      name={inst.device}
+      eyebrow={t(\`kind.\${inst.kind}\`)}
+      system={inst.system}
+      badges={inst.self ? <Badge tone="neutral">{t("thisInstance")}</Badge> : <Badge tone="ok">{t("connected")}</Badge>}
+      facts={[inst.version, inst.address]}
+      figures={[{ value: String(inst.jobs), label: t("jobs") }]}
+      note={t("nextRun", { at: inst.nextRun })}
+      onOpen={() => openDetails(inst.id)}
+      text={componentText(lang).instanceCard}
+      hueIndex={i}
+    />
+  ))}
+</div>`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>Every card of an app wears the app&apos;s logo, the cards of the other instances too. The kind glyph belongs to the pairing bars.</li>
+        <li>
+          The eyebrow names the kind and the system, such as &quot;Container · Unraid&quot;. Where the system is unknown it
+          names the kind alone.
+        </li>
+        <li>The facts are the version and the address. The figures are the app&apos;s own, a few of them.</li>
+        <li>
+          The foot holds one line, the one that matters most, and one Open, which leads to the details. Lists such as jobs
+          or past runs live behind Open, not on the card.
+        </li>
+        <li>
+          A card is as tall as its content. The cards of one app stand in one <code>glim-instance-grid</code>, where every
+          card takes the height of the tallest. Each app has a grid of its own, so no app&apos;s height reaches another.
+        </li>
+        <li>Badges: This instance on the card of the instance showing the page, the state on the others.</li>
+        <li>It looks the same on the web and in the phone app, whose words and eyebrow come from the core.</li>
+      </ul>
+      <H2>Roles on a card</H2>
+      <p>
+        Where one instance fills roles for another, the card holds a <code>RoleToggle</code> for each in a{" "}
+        <code>glim-role-toggles</code> row, which wraps on a narrow screen. A role that is on is filled in the card&apos;s
+        accent with its glyph and a short line of the app&apos;s, such as &quot;for Cellar&quot;. One that is off is
+        outlined and says Off. Pressing a role that is off calls <code>onTurnOn</code>, where the app opens its own setup and
+        then shows the role as waiting until the other instance allows it. Pressing one that is on asks &quot;Really switch
+        off?&quot; and only the second press calls <code>onTurnOff</code>. Escape or a press elsewhere lets it rest. Where
+        only the other instance can turn a role on, the app says so from <code>onTurnOn</code>.
+      </p>
+      <H2>Behaviour</H2>
+      <ContractTable of="InstanceCard" />
+      <ContractTable of="RoleToggle" />
+      <H2>API</H2>
+      <PropsTable of="InstanceCard" />
+      <H2>RoleToggle</H2>
+      <PropsTable of="RoleToggle" />
     </>
   );
 }

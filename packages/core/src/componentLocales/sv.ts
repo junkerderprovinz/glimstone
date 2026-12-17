@@ -159,6 +159,8 @@ export const sv: ComponentWords = {
   colorChoice: { pick: "Välj en färg", reset: "Återställ färgen" },
   notice: { dismiss: "Dölj meddelandet", restore: "Visa dolda meddelanden igen" },
   confirmButton: { delete: "Radera på riktigt?", remove: "Ta bort på riktigt?", overwrite: "Skriva över på riktigt?", wipe: "Radera allt på riktigt?", armed: "Tryck igen för att bekräfta." },
+  roleToggle: { off: "Av", question: "Stänga av på riktigt?", armed: "Tryck igen för att stänga av." },
+  instanceCard: { open: "Öppna" },
   layout: {
     label: "Layout",
     cards: "Med kort",

@@ -175,6 +175,8 @@ export const lt: ComponentWords = {
   colorChoice: { pick: "Pasirinkite spalvą", reset: "Atstatyti spalvą" },
   notice: { dismiss: "Slėpti pranešimą", restore: "Vėl rodyti paslėptus pranešimus" },
   confirmButton: { delete: "Tikrai ištrinti?", remove: "Tikrai pašalinti?", overwrite: "Tikrai perrašyti?", wipe: "Tikrai viską ištrinti?", armed: "Paspausk dar kartą, kad patvirtintum." },
+  roleToggle: { off: "Išjungta", question: "Tikrai išjungti?", armed: "Paspausk dar kartą, kad išjungtum." },
+  instanceCard: { open: "Atidaryti" },
   layout: {
     label: "Išdėstymas",
     cards: "Su kortelėmis",

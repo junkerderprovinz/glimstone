@@ -159,6 +159,8 @@ export const fi: ComponentWords = {
   colorChoice: { pick: "Valitse väri", reset: "Palauta väri" },
   notice: { dismiss: "Piilota ilmoitus", restore: "Näytä piilotetut ilmoitukset uudelleen" },
   confirmButton: { delete: "Poistetaanko varmasti?", remove: "Otetaanko varmasti pois?", overwrite: "Korvataanko varmasti?", wipe: "Tyhjennetäänkö kaikki varmasti?", armed: "Vahvista painamalla uudelleen." },
+  roleToggle: { off: "Pois", question: "Kytketäänkö varmasti pois?", armed: "Kytke pois painamalla uudelleen." },
+  instanceCard: { open: "Avaa" },
   layout: {
     label: "Asettelu",
     cards: "Kortein",

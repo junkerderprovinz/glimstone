@@ -1,7 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import GLYPHS from "../../packages/core/glyphs.json" with { type: "json" };
 import jsQR from "jsqr";
-import { KIND_GLYPHS } from "../../packages/core/src/kindGlyph.ts";
 import { MARKS } from "../../packages/core/src/marks.ts";
 import { statusSummaryView } from "../../packages/core/src/statusSummary.ts";
 import { VPN_MARKS } from "../../packages/core/src/vpnMarks.ts";
@@ -7982,22 +7981,6 @@ test.describe("Fortress", () => {
     expect(await drawn("b3")).toBe(path("IconPhone"));
   });
 
-  test("[fortress-kind] a card with a kind and no logo draws the kind's glyph in the logo's box", async ({ page }) => {
-    await open(page, "/components/fortress");
-    const mark = (id: string) => inside(page).locator(`[data-glim="InstanceCard"][data-instance="${id}"] .glim-instance-mark`);
-    const glyph = mark("pocket").locator('[data-glim="KindGlyph"]');
-    await expect(glyph).toHaveAttribute("data-kind", "phone");
-    expect(await glyph.locator("path").getAttribute("d")).toBe(KIND_GLYPHS.phone.svg.match(/ d="([^"]+)"/)![1]);
-    await expect(mark("pocket").locator("img")).toHaveCount(0);
-    await expect(mark("atlas")).toHaveJSProperty("tagName", "IMG");
-    const kind = (await mark("pocket").boundingBox())!;
-    const logo = (await mark("atlas").boundingBox())!;
-    expect(Math.round(kind.width)).toBe(Math.round(logo.width));
-    expect(Math.round(kind.height)).toBe(Math.round(logo.height));
-    const ink = (await glyph.locator("svg").boundingBox())!;
-    expect(ink.width).toBeGreaterThan(kind.width / 2);
-  });
-
   test("[fortress-open-none] an instance with nothing to open offers nothing and says nothing", async ({ page }) => {
     await open(page, "/components/fortress");
     await showOthers(page);
@@ -8793,5 +8776,152 @@ test.describe("CryptoDonateDialog", () => {
     const coin = await fill(card(page).getByRole("option", { name: "BTC, Bitcoin" }));
     expect(await fill(network(page, "Bitcoin"))).toBe(coin);
     expect(await fill(network(page, "Lightning"))).not.toBe(coin);
+  });
+});
+
+test.describe("InstanceCard", () => {
+  const demo = (page: Page) => stage(page, "InstanceCardApps");
+  const card = (page: Page, id: string) => demo(page).locator(`[data-glim="InstanceCard"][data-instance="${id}"]`);
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+  const box = async (l: Locator) => (await l.boundingBox())!;
+
+  test("[instance-logo] every card of an app wears the app's logo", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    for (const id of ["tower", "laptop", "atlas", "cellar"]) {
+      await expect(card(page, id).locator(".glim-instance-mark")).toHaveJSProperty("tagName", "IMG");
+      await expect(card(page, id).locator('[data-glim="KindGlyph"]')).toHaveCount(0);
+    }
+  });
+
+  test("[instance-eyebrow] the kind and the system, and the kind alone without a system", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    await expect(card(page, "tower").locator(".glim-eyebrow")).toHaveText("Container · Unraid");
+    await expect(card(page, "laptop").locator(".glim-eyebrow")).toHaveText("Desktop app");
+  });
+
+  test("[instance-foot] the note at the start of the foot and one Open at its end", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    const foot = card(page, "tower").locator(".glim-instance-acts");
+    await expect(foot.locator(".glim-instance-note")).toHaveText("Next run today, 18:00");
+    await expect(foot.getByRole("button")).toHaveCount(1);
+    await expect(foot.getByRole("button")).toHaveAccessibleName("Open");
+    const note = await box(foot.locator(".glim-instance-note"));
+    const open_ = await box(foot.getByRole("button"));
+    const c = await box(card(page, "tower"));
+    expect(note.x).toBeLessThan(open_.x);
+    expect(Math.abs(note.y + note.height / 2 - (open_.y + open_.height / 2))).toBeLessThan(4);
+    expect(c.x + c.width - (open_.x + open_.width)).toBeLessThan(40);
+  });
+
+  test("[instance-open] Open calls onOpen", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    await card(page, "laptop").getByRole("button", { name: "Open" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(said(page)).toHaveText("Opened Laptop");
+  });
+
+  test("[instance-grid] the cards of one app are as tall as the tallest, the foot at the bottom", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    const [atlas, cellar] = [await box(card(page, "atlas")), await box(card(page, "cellar"))];
+    expect(Math.round(cellar.height)).toBe(Math.round(atlas.height));
+    const foot = await box(card(page, "cellar").locator(".glim-instance-acts"));
+    expect(cellar.y + cellar.height - (foot.y + foot.height)).toBeLessThan(32);
+    const [tower, laptop] = [await box(card(page, "tower")), await box(card(page, "laptop"))];
+    expect(Math.round(laptop.height)).toBe(Math.round(tower.height));
+  });
+
+  test("[instance-own-height] each app's grid keeps the height of its own tallest card", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    const [tower, atlas] = [await box(card(page, "tower")), await box(card(page, "atlas"))];
+    expect(atlas.height - tower.height).toBeGreaterThan(30);
+    const content = await card(page, "tower").evaluate((el) => {
+      const kids = [...el.children].map((k) => k.getBoundingClientRect());
+      return Math.max(...kids.map((k) => k.bottom)) - el.getBoundingClientRect().top;
+    });
+    expect(tower.height - content).toBeLessThan(2);
+  });
+});
+
+test.describe("RoleToggle", () => {
+  const demo = (page: Page) => stage(page, "InstanceCardApps");
+  const role = (page: Page, name: string) => demo(page).locator(`[data-glim="RoleToggle"][data-role="${name}"]`).getByRole("button");
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+  const accent = (el: Locator) =>
+    el.evaluate((b) => {
+      const probe = document.createElement("span");
+      probe.style.cssText = "position: absolute; background-color: var(--accent)";
+      b.append(probe);
+      const want = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return getComputedStyle(b).backgroundColor === want;
+    });
+
+  test("[role-state] on is filled in the card's accent, off is quiet and says Off", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    await expect(role(page, "receiver")).toHaveAttribute("aria-pressed", "true");
+    await expect(role(page, "receiver")).toContainText("Receiver");
+    await expect(role(page, "receiver")).toContainText("for Cellar");
+    expect(await accent(role(page, "receiver"))).toBe(true);
+    await expect(role(page, "fetcher")).toHaveAttribute("aria-pressed", "false");
+    await expect(role(page, "fetcher")).toContainText("Off");
+    expect(await accent(role(page, "fetcher"))).toBe(false);
+  });
+
+  test("[role-on] a role that is off asks the app to turn it on", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    await role(page, "fetcher").focus();
+    await page.keyboard.press("Space");
+    await expect(said(page)).toHaveText("Asked Cellar for Fetcher");
+    await expect(role(page, "fetcher")).toContainText("Waiting for Cellar");
+    await expect(role(page, "fetcher")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("[role-arm] the first press on a role that is on asks, in the warning hue and to a screen reader", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    await role(page, "keeper").focus();
+    await page.keyboard.press("Enter");
+    await expect(role(page, "keeper")).toContainText("Really switch off?");
+    await expect(role(page, "keeper")).toHaveAttribute("data-armed", "");
+    await expect(demo(page).locator('[data-role="keeper"] [role="status"]')).toHaveText("Really switch off? Press again to switch it off.");
+    await expect(said(page)).toHaveText("Nothing yet");
+  });
+
+  test("[role-off] the second press switches it off", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    await role(page, "keeper").click();
+    await role(page, "keeper").click();
+    await expect(said(page)).toHaveText("Key keeper off");
+    await expect(role(page, "keeper")).toHaveAttribute("aria-pressed", "false");
+    await expect(role(page, "keeper")).toContainText("Off");
+  });
+
+  test("[role-escape] Escape lets it rest", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    await role(page, "keeper").click();
+    await page.keyboard.press("Escape");
+    await expect(role(page, "keeper")).not.toHaveAttribute("data-armed");
+    await expect(role(page, "keeper")).toContainText("for Cellar");
+    await expect(said(page)).toHaveText("Nothing yet");
+  });
+
+  test("[role-away] a press elsewhere lets it rest", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    await role(page, "keeper").click();
+    await page.locator("main h1").first().click();
+    await expect(role(page, "keeper")).not.toHaveAttribute("data-armed");
+    await expect(said(page)).toHaveText("Nothing yet");
+  });
+
+  test("[role-wrap] on a narrow card the toggles wrap and stay inside", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 860 });
+    await open(page, "/components/instance-card");
+    const row = demo(page).locator(".glim-role-toggles");
+    const tops = await row.locator('[data-glim="RoleToggle"]').evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().top))).size);
+    expect(tops).toBeGreaterThan(1);
+    const c = (await demo(page).locator('[data-instance="atlas"]').boundingBox())!;
+    for (const b of await row.locator('[data-glim="RoleToggle"]').all()) {
+      const r = (await b.boundingBox())!;
+      expect(r.x + r.width).toBeLessThanOrEqual(c.x + c.width);
+    }
   });
 });

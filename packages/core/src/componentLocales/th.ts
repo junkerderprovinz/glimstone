@@ -159,6 +159,8 @@ export const th: ComponentWords = {
   colorChoice: { pick: "เลือกสี", reset: "รีเซ็ตสี" },
   notice: { dismiss: "ซ่อนการแจ้งเตือน", restore: "แสดงการแจ้งเตือนที่ซ่อนไว้อีกครั้ง" },
   confirmButton: { delete: "ลบจริงไหม?", remove: "นำออกจริงไหม?", overwrite: "เขียนทับจริงไหม?", wipe: "ล้างทั้งหมดจริงไหม?", armed: "กดอีกครั้งเพื่อยืนยัน" },
+  roleToggle: { off: "ปิดอยู่", question: "ปิดจริงไหม?", armed: "กดอีกครั้งเพื่อปิด" },
+  instanceCard: { open: "เปิด" },
   layout: {
     label: "เลย์เอาต์",
     cards: "มีการ์ด",

@@ -36,6 +36,7 @@ export * from "./IconTipButton.tsx";
 export * from "./InfoBubble.tsx";
 export * from "./InfoTile.tsx";
 export * from "./InstanceCard.tsx";
+export * from "./RoleToggle.tsx";
 export * from "./Kbd.tsx";
 export * from "./KindGlyph.tsx";
 export * from "./ListGroupHead.tsx";

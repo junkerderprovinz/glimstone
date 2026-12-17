@@ -51,7 +51,7 @@ export default function FortressBasic() {
             />
             <InstanceCard
               data-instance="pocket"
-              kind="phone"
+              logo={HOME.logo}
               name="Pocket"
               eyebrow={text.forms.android}
               badges={

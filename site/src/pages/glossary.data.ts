@@ -1413,13 +1413,25 @@ export const GLOSSARY: GlossarySection[] = [
         en: "Instance card",
         de: "Instanzkarte",
         proposal: true,
-        code: ["InstanceCard", "KindGlyph", ".glim-instance"],
+        code: ["InstanceCard", "KindGlyph", ".glim-instance", ".glim-instance-grid"],
         components: ["InstanceCard", "KindGlyph"],
         text: {
-          en: "The card of one instance: the glyph of its kind or a logo, the device's name with its badges, the form as an eyebrow, a line of facts, a few figures and the buttons for this one instance.",
-          de: "Die Karte einer Instanz: die Glyphe ihrer Art oder ein Logo, der Name des Geräts mit seinen Plaketten, die Form als Eyebrow, eine Zeile Fakten, ein paar Kennzahlen und die Knöpfe für genau diese Instanz.",
+          en: "The card of one instance: the app's logo, the device's name with its badges, the kind and system as an eyebrow, the version and address, a few figures, and a foot with one line and Open. The cards of one app share one height. The kind glyph stands on the pairing bars.",
+          de: "Die Karte einer Instanz: das Logo der App, der Name des Geräts mit seinen Plaketten, Art und System als Eyebrow, Version und Adresse, ein paar Kennzahlen und ein Fuß mit einer Zeile und Öffnen. Die Karten einer App sind gleich hoch. Die Artglyphe steht auf den Kopplungsbalken.",
         },
         also: [{ en: "Kind glyph", de: "Artglyphe", code: "KindGlyph", proposal: true }],
+      },
+      {
+        id: "role-toggle",
+        en: "Role toggle",
+        de: "Rollen-Schalter",
+        proposal: true,
+        code: ["RoleToggle", ".glim-role-toggles"],
+        components: ["RoleToggle"],
+        text: {
+          en: "A role one instance fills for another, as a small toggle on its card: filled when on, outlined and Off when off. Turning it on starts the app's setup, and turning it off asks \"Really switch off?\" first.",
+          de: "Eine Rolle, die eine Instanz für eine andere übernimmt, als kleiner Schalter auf ihrer Karte: gefüllt, wenn sie an ist, umrandet mit „Aus“, wenn nicht. Einschalten startet die Einrichtung der App, Ausschalten fragt erst „Wirklich ausschalten?“.",
+        },
       },
       {
         id: "fortress-app-card",

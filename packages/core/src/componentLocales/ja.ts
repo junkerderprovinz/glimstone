@@ -159,6 +159,8 @@ export const ja: ComponentWords = {
   colorChoice: { pick: "色を選びます", reset: "色をリセット" },
   notice: { dismiss: "お知らせを非表示", restore: "非表示にしたお知らせを再表示" },
   confirmButton: { delete: "本当に削除しますか？", remove: "本当に取り外しますか？", overwrite: "本当に上書きしますか？", wipe: "本当にすべて消去しますか？", armed: "もう一度押すと確定します。" },
+  roleToggle: { off: "オフ", question: "本当にオフにしますか？", armed: "もう一度押すとオフになります。" },
+  instanceCard: { open: "開く" },
   layout: {
     label: "レイアウト",
     cards: "カードあり",

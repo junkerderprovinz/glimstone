@@ -75,6 +75,7 @@ const COMPONENTS = {
   FortressStatusWindow: "react/FortressStatusWindow.tsx",
   InstanceCard: "react/InstanceCard.tsx",
   KindGlyph: "react/KindGlyph.tsx",
+  RoleToggle: "react/RoleToggle.tsx",
   BusyRing: "react/BusyRing.tsx",
   SkeletonRow: "react/SkeletonRow.tsx",
   StatusSummary: "react/StatusSummary.tsx",

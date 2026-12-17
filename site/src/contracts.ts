@@ -641,6 +641,29 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "confirm-away", when: "Focus or a press goes elsewhere while it asks", then: "It rests again." },
     ],
   },
+  InstanceCard: {
+    pattern: { name: "Button", url: `${APG}button/` },
+    rows: [
+      { id: "instance-logo", when: "Always", then: "Every card of an app wears the app's logo, the other instances' cards too. The kind of an instance is a word in the eyebrow." },
+      { id: "instance-eyebrow", when: "The card has a kind and a system", then: "The eyebrow names both, joined with a dot, such as \"Container · Unraid\". Without a system it names the kind alone." },
+      { id: "instance-foot", when: "The card has a note and onOpen", then: "Its foot holds the note at the start and one Open at the end, in the same row, and no other button." },
+      { id: "instance-open", keys: ["Enter"], when: "Open is pressed", then: "onOpen is called, and the app shows the instance's details." },
+      { id: "instance-grid", when: "The cards of one app stand in a glim-instance-grid", then: "They are all as tall as the tallest of them, and the foot of a shorter card sits at its bottom." },
+      { id: "instance-own-height", when: "Two apps stand side by side, each in its own grid", then: "Each grid takes the height of its own tallest card, so no app's height reaches another." },
+    ],
+  },
+  RoleToggle: {
+    pattern: { name: "Button", url: `${APG}button/` },
+    rows: [
+      { id: "role-state", when: "Always", then: "A role that is on is filled in the card's accent with its glyph and the app's short line, aria-pressed true. One that is off is outlined and quiet and says Off, aria-pressed false." },
+      { id: "role-on", keys: ["Enter", "Space"], when: "A role that is off is pressed", then: "onTurnOn is called, so the app opens its setup, and the role waits for the other instance once the app says so." },
+      { id: "role-arm", keys: ["Enter", "Space"], when: "A role that is on is pressed once", then: "Its line asks \"Really switch off?\" in the warning hue, and a status line reads the question and \"Press again to switch it off.\"" },
+      { id: "role-off", when: "It is pressed again while it asks", then: "onTurnOff is called and the role rests." },
+      { id: "role-escape", keys: ["Escape"], when: "It asks and has focus", then: "It rests again and nothing is switched off." },
+      { id: "role-away", when: "A press goes elsewhere while it asks", then: "It rests again and nothing is switched off." },
+      { id: "role-wrap", when: "The card is narrow", then: "The toggles wrap onto more lines and none of them reaches past the card." },
+    ],
+  },
   CopyField: {
     pattern: { name: "Button", url: `${APG}button/` },
     rows: [
@@ -777,7 +800,6 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "fortress-others", keys: ["Space"], when: "The switch for the other apps is flipped", then: "Their cards and the permissions appear under it, and go again when it is flipped back. A reload on the same device keeps the choice." },
       { id: "fortress-others-line", when: "Always", then: "The switch names how many other apps run on how many devices, each app once however many places it runs in, and its (i) says what a fortress is." },
       { id: "fortress-app-card", when: "An app runs in several places", then: "Its card has a row per instance with the device, the form, the version and the state, Connected or Not reachable, and an instance that is away says when it was last seen." },
-      { id: "fortress-kind", when: "An instance card is handed a kind and no logo", then: "The kind's glyph stands in the box a logo takes: a container, a server, a desktop app, a phone or a browser extension." },
       { id: "fortress-open-none", when: "An instance has nothing to open", then: "Its card offers no Open and says nothing in its place." },
       { id: "fortress-open-row", when: "An app runs in several places and some of them open", then: "Every row that opens ends in a quiet Open with the open glyph, named by app and device, and a row that does not has none." },
       { id: "fortress-open-call", when: "Open is pressed, on the card or in a row", then: "The app's onOpen gets the app and that one instance, wherever it runs." },

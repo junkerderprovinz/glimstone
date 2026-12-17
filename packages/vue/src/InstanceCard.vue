@@ -1,30 +1,41 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { hueVars, type InstanceKind } from "@glimstone/core";
-import KindGlyph from "./KindGlyph.vue";
+import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, type InstanceCardText } from "@glimstone/core";
+import Button from "./Button.vue";
 
-// One instance as a card in the Instances grid, or one app of the fortress
-// with a row for each place it runs ("The fortress" in the design language).
-// The slot `logo` takes the place of the `logo` address, `badges` stands
-// after the name, the default slot is the body under the head, and `actions`
-// holds the card's buttons, beside the mark where there is no body.
-const props = defineProps<{
-  /** The address of the app's mark. */
-  logo?: string;
-  /** Where the instance runs. Without a logo its glyph stands in the logo's box. */
-  kind?: InstanceKind;
-  /** The device's name for an instance of this app, the app's name for another app. */
-  name: string;
-  eyebrow?: string;
-  /** One quiet line of facts, joined with a dot. Empty ones are left out. */
-  facts?: (string | undefined)[];
-  /** A few numbers under the facts, each with its small label. */
-  figures?: { value: string; label: string }[];
-  /** The card's position in the rainbow, counted over the cards on the page. */
-  hueIndex?: number;
-}>();
+// One instance as a card on an app's Instances page, or one app of the
+// fortress with a row for each place it runs ("The fortress" in the design
+// language). The slot `logo` takes the place of the `logo` address, `badges`
+// stands after the name, the default slot is the body under the head, and the
+// foot holds the note, the `actions` slot and Open.
+const props = withDefaults(
+  defineProps<{
+    /** The address of the app's logo, on every card of the app. */
+    logo?: string;
+    /** The device's name for an instance of this app, the app's name for another app. */
+    name: string;
+    /** The kind of instance, such as "Container". */
+    eyebrow?: string;
+    /** The system it runs on, such as "Unraid", after the kind. Left out when unknown. */
+    system?: string;
+    /** One quiet line of facts, joined with a dot. Empty ones are left out. */
+    facts?: (string | undefined)[];
+    /** A few numbers under the facts, each with its small label. */
+    figures?: { value: string; label: string }[];
+    /** The one line that matters most, at the start of the foot, such as the next run. */
+    note?: string;
+    /** Shows Open at the end of the foot, which leads to the instance's details. */
+    onOpen?: () => void;
+    /** The word on Open, in the app's language; componentText(lang).instanceCard. */
+    text?: InstanceCardText;
+    /** The card's position in the rainbow, counted over the cards on the page. */
+    hueIndex?: number;
+  }>(),
+  { text: () => INSTANCE_CARD_TEXT },
+);
 
 const shown = computed(() => (props.facts ?? []).filter(Boolean).join(" · "));
+const brow = computed(() => instanceEyebrow(props.eyebrow, props.system));
 const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIndex) : undefined));
 </script>
 
@@ -33,13 +44,12 @@ const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIn
     <div class="glim-instance-top">
       <span v-if="$slots.logo" class="glim-instance-mark" aria-hidden="true"><slot name="logo" /></span>
       <img v-else-if="logo" class="glim-instance-mark" :src="logo" alt="" draggable="false" />
-      <span v-else-if="kind" class="glim-instance-mark glim-instance-mark--kind"><KindGlyph :kind="kind" /></span>
       <div class="glim-instance-main">
         <div class="glim-instance-name">
           <h3 class="glim-instance-title">{{ name }}</h3>
           <span v-if="$slots.badges" class="glim-instance-badges"><slot name="badges" /></span>
         </div>
-        <span v-if="eyebrow" class="glim-eyebrow">{{ eyebrow }}</span>
+        <span v-if="brow" class="glim-eyebrow">{{ brow }}</span>
         <p v-if="shown" class="glim-instance-facts glim-num">{{ shown }}</p>
         <dl v-if="figures?.length" class="glim-instance-figures">
           <div v-for="f in figures" :key="f.label">
@@ -47,10 +57,18 @@ const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIn
             <dd class="glim-num">{{ f.value }}</dd>
           </div>
         </dl>
-        <div v-if="$slots.actions && !$slots.default" class="glim-instance-acts"><slot name="actions" /></div>
+        <div v-if="!$slots.default && (note || $slots.actions || onOpen)" class="glim-instance-acts">
+          <p v-if="note" class="glim-instance-note">{{ note }}</p>
+          <slot name="actions" />
+          <Button v-if="onOpen" :label="text.open" label-key="open" @click="onOpen" />
+        </div>
       </div>
     </div>
     <div v-if="$slots.default" class="glim-instance-body"><slot /></div>
-    <div v-if="$slots.actions && $slots.default" class="glim-instance-acts"><slot name="actions" /></div>
+    <div v-if="$slots.default && (note || $slots.actions || onOpen)" class="glim-instance-acts">
+      <p v-if="note" class="glim-instance-note">{{ note }}</p>
+      <slot name="actions" />
+      <Button v-if="onOpen" :label="text.open" label-key="open" @click="onOpen" />
+    </div>
   </div>
 </template>

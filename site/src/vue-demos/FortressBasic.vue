@@ -54,7 +54,7 @@ const answers = remembering(
         >
           <template #actions><Button label="Open" label-key="open" /></template>
         </InstanceCard>
-        <InstanceCard data-instance="pocket" kind="phone" name="Pocket" :eyebrow="text.forms.android" :facts="['v10.5.3']" :hue-index="1">
+        <InstanceCard data-instance="pocket" :logo="HOME.logo" name="Pocket" :eyebrow="text.forms.android" :facts="['v10.5.3']" :hue-index="1">
           <template #badges>
             <Badge>{{ text.viaRelay }}</Badge>
             <Badge tone="ok">{{ text.connected }}</Badge>

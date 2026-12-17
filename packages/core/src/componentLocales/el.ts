@@ -169,6 +169,8 @@ export const el: ComponentWords = {
   colorChoice: { pick: "Διάλεξε χρώμα", reset: "Επαναφορά χρώματος" },
   notice: { dismiss: "Απόκρυψη ειδοποίησης", restore: "Εμφάνιση ξανά των κρυφών ειδοποιήσεων" },
   confirmButton: { delete: "Σίγουρα διαγραφή;", remove: "Σίγουρα αφαίρεση;", overwrite: "Σίγουρα αντικατάσταση;", wipe: "Σίγουρα διαγραφή όλων;", armed: "Πάτησε ξανά για επιβεβαίωση." },
+  roleToggle: { off: "Ανενεργό", question: "Σίγουρα απενεργοποίηση;", armed: "Πάτησε ξανά για απενεργοποίηση." },
+  instanceCard: { open: "Άνοιγμα" },
   layout: {
     label: "Διάταξη",
     cards: "Με κάρτες",

@@ -175,6 +175,8 @@ export const pt: ComponentWords = {
   colorChoice: { pick: "Escolha uma cor", reset: "Repor a cor" },
   notice: { dismiss: "Ocultar o aviso", restore: "Mostrar de novo os avisos ocultos" },
   confirmButton: { delete: "Apagar mesmo?", remove: "Remover mesmo?", overwrite: "Substituir mesmo?", wipe: "Apagar mesmo tudo?", armed: "Prime outra vez para confirmar." },
+  roleToggle: { off: "Desligado", question: "Desligar mesmo?", armed: "Prime outra vez para desligar." },
+  instanceCard: { open: "Abrir" },
   layout: {
     label: "Disposição",
     cards: "Com cartões",

@@ -159,6 +159,8 @@ export const hi: ComponentWords = {
   colorChoice: { pick: "रंग चुनें", reset: "रंग रीसेट करें" },
   notice: { dismiss: "सूचना छिपाएँ", restore: "छिपी सूचनाएँ फिर से दिखाएँ" },
   confirmButton: { delete: "सच में हटाएँ?", remove: "सच में निकालें?", overwrite: "सच में बदल दें?", wipe: "सच में सब मिटा दें?", armed: "पुष्टि के लिए फिर से दबाएँ।" },
+  roleToggle: { off: "बंद", question: "सच में बंद करें?", armed: "बंद करने के लिए फिर से दबाएँ।" },
+  instanceCard: { open: "खोलें" },
   layout: {
     label: "लेआउट",
     cards: "कार्ड के साथ",

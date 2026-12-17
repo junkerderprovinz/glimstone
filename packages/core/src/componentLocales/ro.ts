@@ -175,6 +175,8 @@ export const ro: ComponentWords = {
   colorChoice: { pick: "Alege o culoare", reset: "Resetează culoarea" },
   notice: { dismiss: "Ascunde mesajul", restore: "Afișează din nou mesajele ascunse" },
   confirmButton: { delete: "Sigur ștergi?", remove: "Sigur elimini?", overwrite: "Sigur suprascrii?", wipe: "Sigur ștergi tot?", armed: "Apasă din nou ca să confirmi." },
+  roleToggle: { off: "Oprit", question: "Sigur oprești?", armed: "Apasă din nou ca să oprești." },
+  instanceCard: { open: "Deschide" },
   layout: {
     label: "Aspect",
     cards: "Cu carduri",

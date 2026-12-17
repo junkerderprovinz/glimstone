@@ -165,6 +165,8 @@ export const he: ComponentWords = {
   colorChoice: { pick: "בחרו צבע", reset: "איפוס הצבע" },
   notice: { dismiss: "הסתרת ההודעה", restore: "הצגה מחדש של ההודעות המוסתרות" },
   confirmButton: { delete: "באמת למחוק?", remove: "באמת להסיר?", overwrite: "באמת לשכתב?", wipe: "באמת למחוק הכול?", armed: "יש ללחוץ שוב כדי לאשר." },
+  roleToggle: { off: "כבוי", question: "באמת לכבות?", armed: "יש ללחוץ שוב כדי לכבות." },
+  instanceCard: { open: "פתיחה" },
   layout: {
     label: "פריסה",
     cards: "עם כרטיסים",

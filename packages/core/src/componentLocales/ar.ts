@@ -194,6 +194,8 @@ export const ar: ComponentWords = {
   colorChoice: { pick: "اختر لونًا", reset: "إعادة ضبط اللون" },
   notice: { dismiss: "إخفاء التنبيه", restore: "إظهار التنبيهات المخفية مجددًا" },
   confirmButton: { delete: "أتريد الحذف فعلًا؟", remove: "أتريد الإزالة فعلًا؟", overwrite: "أتريد الكتابة فوقه فعلًا؟", wipe: "أتريد مسح كل شيء فعلًا؟", armed: "اضغط مرة أخرى للتأكيد." },
+  roleToggle: { off: "متوقف", question: "أتريد الإيقاف فعلًا؟", armed: "اضغط مرة أخرى للإيقاف." },
+  instanceCard: { open: "فتح" },
   layout: {
     label: "التخطيط",
     cards: "مع البطاقات",

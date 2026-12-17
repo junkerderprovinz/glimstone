@@ -169,6 +169,8 @@ export const gl: ComponentWords = {
   colorChoice: { pick: "Escolle unha cor", reset: "Restablecer a cor" },
   notice: { dismiss: "Agochar o aviso", restore: "Mostrar de novo os avisos agochados" },
   confirmButton: { delete: "Seguro que queres eliminalo?", remove: "Seguro que queres quitalo?", overwrite: "Seguro que queres sobrescribilo?", wipe: "Seguro que queres borralo todo?", armed: "Preme outra vez para confirmar." },
+  roleToggle: { off: "Desactivado", question: "Seguro que queres desactivalo?", armed: "Preme outra vez para desactivalo." },
+  instanceCard: { open: "Abrir" },
   layout: {
     label: "Disposición",
     cards: "Con tarxetas",

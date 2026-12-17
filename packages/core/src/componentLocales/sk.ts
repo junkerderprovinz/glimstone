@@ -171,6 +171,8 @@ export const sk: ComponentWords = {
   colorChoice: { pick: "Vyber farbu", reset: "Obnoviť farbu" },
   notice: { dismiss: "Skryť upozornenie", restore: "Znova zobraziť skryté upozornenia" },
   confirmButton: { delete: "Naozaj vymazať?", remove: "Naozaj odobrať?", overwrite: "Naozaj prepísať?", wipe: "Naozaj všetko vymazať?", armed: "Potvrď ďalším stlačením." },
+  roleToggle: { off: "Vypnuté", question: "Naozaj vypnúť?", armed: "Vypneš ďalším stlačením." },
+  instanceCard: { open: "Otvoriť" },
   layout: {
     label: "Rozloženie",
     cards: "S kartami",

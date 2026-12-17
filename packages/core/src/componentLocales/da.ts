@@ -159,6 +159,8 @@ export const da: ComponentWords = {
   colorChoice: { pick: "Vælg en farve", reset: "Nulstil farven" },
   notice: { dismiss: "Skjul meddelelsen", restore: "Vis skjulte meddelelser igen" },
   confirmButton: { delete: "Vil du virkelig slette?", remove: "Vil du virkelig fjerne?", overwrite: "Vil du virkelig overskrive?", wipe: "Vil du virkelig slette alt?", armed: "Tryk igen for at bekræfte." },
+  roleToggle: { off: "Fra", question: "Vil du virkelig slå fra?", armed: "Tryk igen for at slå fra." },
+  instanceCard: { open: "Åbn" },
   layout: {
     label: "Layout",
     cards: "Med kort",
