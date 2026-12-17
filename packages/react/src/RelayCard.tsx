@@ -3,10 +3,10 @@ import {
   componentText,
   copyText,
   relayChecks,
-  relayCounter,
   relayFormsFor,
   relayGlyph,
   relayHidden,
+  relayLimitLine,
   relayPlaintext,
   relayPlaintextNoticeKey,
   relayRouteSvg,
@@ -116,7 +116,7 @@ export function RelayCard({
 }: RelayCardProps) {
   const state = relayState({ form, connected, grouped, address, checking }, text);
   const said = relaySaid(form, state.status, address, text);
-  const counter = usage && relayCounter(usage, text, lang);
+  const counter = relayLimitLine(form, routes, usage, text, lang);
   const [open, setOpen] = useState(false);
   const field = useId();
   const proxyField = useId();
@@ -124,29 +124,24 @@ export function RelayCard({
   const [plaintextHidden, setPlaintextHidden] = useDismissed(relayPlaintextNoticeKey(address));
   return (
     <div data-glim="RelayCard">
-      <Card
-        title={text.title}
-        hueIndex={hueIndex}
-        action={
-          <span className="glim-relay-badges">
-            {relayViaBadges(routes, text).map((via) => (
-              <span key={via.route} className="glim-relay-via" data-relay="via" data-route={via.route}>
-                <Badge tone={via.tone} size="large">
-                  {via.word}
-                </Badge>
-              </span>
-            ))}
-            <span className="glim-relay-state" data-relay="state">
-              <Badge tone={state.tone} size="large">
-                {state.word}
-              </Badge>
-            </span>
-          </span>
-        }
-      >
+      <Card title={text.title} hueIndex={hueIndex}>
         <div className="glim-relay-body" data-relay-form={form} data-relay-status={state.status}>
           <div className="glim-relay-layout">
             <div className="glim-relay-pic" data-relay="picture">
+              <span className="glim-relay-badges">
+                {relayViaBadges(routes, text).map((via) => (
+                  <span key={via.route} className="glim-relay-via" data-relay="via" data-route={via.route}>
+                    <Badge tone={via.tone} size="large">
+                      {via.word}
+                    </Badge>
+                  </span>
+                ))}
+                <span className="glim-relay-state" data-relay="state">
+                  <Badge tone={state.tone} size="large">
+                    {state.word}
+                  </Badge>
+                </span>
+              </span>
               <Raw html={relayRouteSvg(form, text, app, mark)} className="glim-relay-art" />
               {said && (
                 <p className="glim-relay-said" data-relay="said" role="status">
@@ -170,12 +165,10 @@ export function RelayCard({
                   <p key={line}>{line}</p>
                 ))}
               </div>
-              {counter && (
-                <div className="glim-relay-count" data-relay="count">
-                  {counter.value !== undefined && <Meter size="small" value={counter.value} label={counter.text} valueText={counter.text} />}
-                  <span className="glim-num">{counter.text}</span>
-                </div>
-              )}
+              <div className="glim-relay-count" data-relay="count">
+                {counter.value !== undefined && <Meter size="small" value={counter.value} label={counter.text} valueText={counter.text} />}
+                <span className="glim-num">{counter.text}</span>
+              </div>
               {form === "own" && (
                 <div className="glim-relay-control" data-relay="address">
                   <label htmlFor={field}>{text.address}</label>
@@ -214,77 +207,85 @@ export function RelayCard({
           </div>
         </div>
       </Card>
-      {open && <RelayWindow text={text} form={form} command={ownRelay ?? RELAY_RUN_COMMAND} onClose={() => setOpen(false)} />}
+      {open && <RelayWindow text={text} form={form} mark={mark} command={ownRelay ?? RELAY_RUN_COMMAND} onClose={() => setOpen(false)} />}
     </div>
   );
 }
 
-function RelayWindow({ text, form, command, onClose }: { text: RelayCardText; form: RelayForm; command: string; onClose: () => void }) {
+function RelayWindow({ text, form, mark, command, onClose }: { text: RelayCardText; form: RelayForm; mark?: string; command: string; onClose: () => void }) {
   const close = [{ label: text.close, labelKey: "common.close", glyph: <IconCheck />, primary: true, wayOut: true }];
   return (
     <Window title={relayWindowTitle(form, text)} className="glim-relay-window" text={{ cancel: text.close, close: text.close }} actions={close} onClose={onClose}>
-      <section className="glim-relay-routes" data-relay="routes">
-        <p>{text.routesLead}</p>
-        <Steps items={relayRoutes(text)} />
-      </section>
-      <section className="glim-relay-way" data-relay="way">
-        <h3 className="glim-relay-way-head">
-          <Raw html={relayWayMark(form)} className={form === "instance" ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} />
-          {relayWayTitle(form, text)}
-        </h3>
-        {relayWayLines(form, text).map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-      </section>
-      <section className="glim-relay-box" data-relay="setup">
-        <h3 className="glim-relay-box-head">
-          <Glyph name="settings" px={18} />
-          {text.setupTitle}
-        </h3>
-        <ol className="glim-relay-steps">
-          {relaySetupSteps(form, text).map((step, i) => (
-            <li key={step.text}>
-              <span className="glim-relay-step-num">{i + 1}</span>
-              <div className="glim-relay-step">
-                <p>{step.text}</p>
-                {step.command && <Command value={command} label={text.commandLabel} text={text} />}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section className="glim-relay-box glim-relay-box--e2e" data-relay="e2e">
-        <h3 className="glim-relay-box-head">
-          <Glyph name="lock" px={14} className="glim-relay-dot glim-relay-dot--ok" />
-          {text.e2eTitle}
-        </h3>
-        <p>{text.e2e}</p>
-      </section>
-      <div className="glim-relay-pair">
-        <section className="glim-relay-box" data-relay="sees">
-          <h3 className="glim-relay-box-head">
-            <Glyph name="eye" px={18} />
-            {text.seesTitle}
-          </h3>
-          <p>{text.seesLead}</p>
-          <List items={relaySees(text)} glyph="eye" />
+      <div className="glim-relay-groups">
+        <section className="glim-relay-group" data-relay-group="info">
+          <h3 className="glim-relay-group-head">{text.groupInfo}</h3>
+          <section className="glim-relay-way" data-relay="way">
+            <h4 className="glim-relay-way-head">
+              <Raw html={relayWayMark(form, mark)} className={form === "instance" && !mark ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} />
+              {relayWayTitle(form, text)}
+            </h4>
+            {relayWayLines(form, text).map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </section>
+          <section className="glim-relay-routes" data-relay="routes">
+            <p>{text.routesLead}</p>
+            <Steps items={relayRoutes(form, text)} />
+          </section>
+          <section className="glim-relay-e2e" data-relay="e2e">
+            <h4 className="glim-relay-box-head">
+              <Glyph name="lock" px={14} className="glim-relay-dot glim-relay-dot--ok" />
+              {text.e2eTitle}
+            </h4>
+            <p>{text.e2e}</p>
+          </section>
+          <div className="glim-relay-box glim-relay-pair">
+            <section className="glim-relay-seen" data-relay="sees">
+              <h4 className="glim-relay-box-head">
+                <Glyph name="eye" px={18} />
+                {text.seesTitle}
+              </h4>
+              <p>{text.seesLead}</p>
+              <List items={relaySees(text)} glyph="eye" />
+            </section>
+            <section className="glim-relay-seen" data-relay="hidden">
+              <h4 className="glim-relay-box-head">
+                <Glyph name="eyeOff" px={18} />
+                {text.notSeesTitle}
+              </h4>
+              <List items={relayHidden(text)} glyph="lock" ok />
+            </section>
+          </div>
         </section>
-        <section className="glim-relay-box" data-relay="hidden">
-          <h3 className="glim-relay-box-head">
-            <Glyph name="eyeOff" px={18} />
-            {text.notSeesTitle}
-          </h3>
-          <List items={relayHidden(text)} glyph="lock" ok />
+        <section className="glim-relay-group" data-relay-group="setup">
+          <h3 className="glim-relay-group-head">{text.groupSetup}</h3>
+          <section className="glim-relay-box" data-relay="setup">
+            <h4 className="glim-relay-box-head">
+              <Glyph name="settings" px={18} />
+              {text.setupTitle}
+            </h4>
+            <ol className="glim-relay-steps">
+              {relaySetupSteps(form, text).map((step, i) => (
+                <li key={step.text}>
+                  <span className="glim-relay-step-num">{i + 1}</span>
+                  <div className="glim-relay-step">
+                    <p>{step.text}</p>
+                    {step.command && <Command value={command} label={text.commandLabel} text={text} />}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section className="glim-relay-box" data-relay="check">
+            <h4 className="glim-relay-box-head">
+              <Glyph name="check" px={18} />
+              {text.checkTitle}
+            </h4>
+            <p>{text.checkLead}</p>
+            <List items={relayChecks(form, text)} glyph="tick" />
+          </section>
         </section>
       </div>
-      <section className="glim-relay-box" data-relay="check">
-        <h3 className="glim-relay-box-head">
-          <Glyph name="check" px={18} />
-          {text.checkTitle}
-        </h3>
-        <p>{text.checkLead}</p>
-        <List items={relayChecks(form, text)} glyph="tick" />
-      </section>
     </Window>
   );
 }

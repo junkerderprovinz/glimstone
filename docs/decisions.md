@@ -913,3 +913,7 @@ The instance grid let two cards stretch across a wide page, about 1000px each on
 ## Pairing: the words of the bars pinned in GlimStone
 
 A KnightLoader preview built from GlimStone alone came out different from ArrowLoop, because the pairing rule left the badges' order, colours and words to each app. The rule now names each part of a bar, the order of the badges under the name, their tones, and the ways' words from `relayViaBadges`, which the relay card uses too. A picture of the group's network belongs to the Instances tab, not to the pairing page.
+
+## Relay card: the limit line and the window in two groups
+
+The card named ParleyPort's limit even when every member reached the others directly, and the window stacked seven boxes, so the one answer people looked for, whether a limit applies to them, was hard to find. One line under the way now answers it, from the ways the members actually take, and the window shows Info beside Setup under two headings with nothing hidden behind tabs, so one look answers everything. An app that follows a relay of its own group passes no `usage`, and the card reads that as an own relay without a limit, so the app needs no extra prop. The badges moved into the picture's corner, since they describe what the picture shows.

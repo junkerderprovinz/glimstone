@@ -43,6 +43,10 @@ export interface RelayCardText {
   usedToday: string;
   /** Today's traffic on a relay without a limit, with `{used}`. */
   usedTodayOpen: string;
+  /** The line in place of today's traffic where nothing counts toward a limit. */
+  noLimitOwn: string;
+  noLimitLan: string;
+  noLimitYggdrasil: string;
   address: string;
   addressExample: string;
   plaintextWarning: string;
@@ -73,9 +77,15 @@ export interface RelayCardText {
   moreProject: string;
   moreOwn: string;
   moreInstance: string;
+  /** The window's two groups: what the way is, and how to set it up. */
+  groupInfo: string;
+  groupSetup: string;
   routesLead: string;
   routeLan: string;
+  /** On ParleyPort's own relay, where the node's traffic counts toward its limit. */
   routeYggdrasil: string;
+  routeYggdrasilOwn: string;
+  routeYggdrasilInstance: string;
   routeRelay: string;
   /** The badges at the card's top right that name the ways the members take. */
   viaLan: string;
@@ -217,6 +227,18 @@ export function relayUsageLine(usage: RelayUsage, text: RelayCardText, lang: str
   return usage.daily ? fill(text.usedToday, { used, daily: size(usage.daily, lang) }) : fill(text.usedTodayOpen, { used });
 }
 
+/**
+ * The line under the way: today's traffic against ParleyPort's daily limit while
+ * a member goes through the relay or nobody is reached yet, and otherwise that
+ * there is no data limit and why. Only ParleyPort's own relay has a limit, and
+ * without usage the app follows a relay of the group instead.
+ */
+export function relayLimitLine(form: RelayForm, routes: readonly RelayRoute[], usage: RelayUsage | undefined, text: RelayCardText, lang: string): { text: string; value?: number } {
+  if (form !== "project" || !usage) return { text: text.noLimitOwn };
+  if (routes.length === 0 || routes.includes("relay")) return relayCounter(usage, text, lang);
+  return { text: routes.includes("yggdrasil") ? text.noLimitYggdrasil : text.noLimitLan };
+}
+
 /** Today's count, with the share of the limit for its meter where the relay has a limit. */
 export function relayCounter(usage: RelayUsage, text: RelayCardText, lang: string): { text: string; value?: number } {
   const line = relayUsageLine(usage, text, lang);
@@ -244,9 +266,11 @@ export function relayViaBadges(routes: readonly RelayRoute[], text: RelayCardTex
   return RELAY_ROUTES.filter((r) => routes.includes(r)).map((route) => ({ route, tone: VIA[route].tone, word: text[VIA[route].key] }));
 }
 
-/** The ways a file takes, in the order an instance tries them: the network it is on, Yggdrasil, and the relay. */
-export function relayRoutes(text: RelayCardText): string[] {
-  return [text.routeLan, text.routeYggdrasil, text.routeRelay];
+const YGGDRASIL: Record<RelayForm, "routeYggdrasil" | "routeYggdrasilOwn" | "routeYggdrasilInstance"> = { project: "routeYggdrasil", own: "routeYggdrasilOwn", instance: "routeYggdrasilInstance" };
+
+/** The ways a file takes, in the order an instance tries them: the network it is on, Yggdrasil through the picked relay's node, and the relay. */
+export function relayRoutes(form: RelayForm, text: RelayCardText): string[] {
+  return [text.routeLan, text[YGGDRASIL[form]], text.routeRelay];
 }
 
 export interface RelaySetupStep {
@@ -345,9 +369,10 @@ export function relayGlyph(name: RelayGlyphName, px = 16): string {
 
 const LOGO = PARLEYPORT_SVG.replace(/^<svg xmlns="[^"]*"/, '<svg width="30" height="29" aria-hidden="true"');
 
-/** The mark at the head of the window's way box: ParleyPort's logo on both its ways, the glyph for this instance. */
-export function relayWayMark(form: RelayForm): string {
-  return form === "instance" ? relayGlyph("instance") : LOGO;
+/** The mark at the head of the window's way box: ParleyPort's logo on both its ways, and for this instance the app's own `mark`, else its glyph. */
+export function relayWayMark(form: RelayForm, mark?: string): string {
+  if (form !== "instance") return LOGO;
+  return mark ? `<img src="${esc(mark)}" width="36" height="36" alt="" draggable="false">` : relayGlyph("instance");
 }
 
 const PIC: Record<RelayForm, keyof RelayCardText> = { project: "picRelay", own: "picRelay", instance: "picInstance" };

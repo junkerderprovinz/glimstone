@@ -7289,7 +7289,7 @@ test.describe("RelayCard", () => {
     await expect(demo(page).getByRole("radio", { name: "Self-hosted" })).toHaveAttribute("aria-checked", "true");
   });
 
-  test("[relay-state] the badge at the card's top right and the sentence under the picture say what holds", async ({ page }) => {
+  test("[relay-state] the badge in the picture's top right corner and the sentence under the picture say what holds", async ({ page }) => {
     await open(page, "/components/relay-card");
     await expect(state(page)).toHaveText("Connected");
     await expect(sentence(page)).toHaveText("Your instances reach each other through ParleyPort.");
@@ -7299,39 +7299,42 @@ test.describe("RelayCard", () => {
     await pick(page, "This instance");
     await expect(state(page)).toHaveText("Connected");
     await expect(sentence(page)).toHaveText("Your instances reach each other through this instance.");
-    const card = (await demo(page).locator('[data-glim="Card"]').boundingBox())!;
-    const pic = (await demo(page).locator('[data-relay="picture"]').boundingBox())!;
-    const badge = (await state(page).boundingBox())!;
-    expect(Math.abs(badge.y + badge.height / 2 - card.y)).toBeLessThan(4);
-    expect(card.x + card.width - (badge.x + badge.width)).toBeLessThan(40);
-    expect(badge.y + badge.height).toBeLessThan(pic.y);
-    await expect(demo(page).locator('[data-relay="picture"] [data-relay="state"]')).toHaveCount(0);
+    await expect(demo(page).locator('[data-relay="picture"] [data-relay="state"]')).toHaveCount(1);
+    for (const width of [1280, 420]) {
+      await page.setViewportSize({ width, height: 900 });
+      const pic = (await demo(page).locator('[data-relay="picture"]').boundingBox())!;
+      const badge = (await state(page).boundingBox())!;
+      expect(badge.y - pic.y).toBeGreaterThan(0);
+      expect(badge.y - pic.y).toBeLessThan(32);
+      expect(pic.x + pic.width - (badge.x + badge.width)).toBeGreaterThan(0);
+      expect(pic.x + pic.width - (badge.x + badge.width)).toBeLessThan(32);
+    }
   });
 
-  test("[relay-way] the card says what the picked way is, and only ParleyPort names limits", async ({ page }) => {
+  test("[relay-way] the card says what the picked way is, and only ParleyPort names its limits", async ({ page }) => {
     await open(page, "/components/relay-card");
     const way = demo(page).locator('.glim-relay-side [data-relay="way"] p');
     await expect(way).toHaveText(["The project runs ParleyPort free of charge.", "Up to 5 MB/s and 2 GB a day for each group of paired instances."]);
     await pick(page, "Self-hosted");
     await expect(way).toHaveText(["You run ParleyPort yourself instead of using the project's relay."]);
-    await expect(demo(page).locator(".glim-relay-side")).not.toContainText(/MB\/s|limit/i);
+    expect((await demo(page).locator('.glim-relay-side > :not([data-relay="count"])').allTextContents()).join(" ")).not.toMatch(/MB\/s|limit/i);
+    await expect(count(page)).toHaveText("No data limit, your own relay has no limit.");
     await pick(page, "This instance");
     await expect(way).toHaveText(["This instance serves your group as its relay. The others switch to it on their own."]);
-    await expect(demo(page).locator(".glim-relay-side")).not.toContainText(/MB\/s|limit/i);
+    expect((await demo(page).locator('.glim-relay-side > :not([data-relay="count"])').allTextContents()).join(" ")).not.toMatch(/MB\/s|limit/i);
+    await expect(count(page)).toHaveText("No data limit, your own relay has no limit.");
   });
 
   test("[relay-via] badges beside the state name the ways the reached members take", async ({ page }) => {
     await open(page, "/components/relay-card");
-    const via = demo(page).locator('[data-relay="via"]');
+    const via = demo(page).locator('[data-relay="picture"] [data-relay="via"]');
     await expect(via).toHaveText(["Direct on the same network", "Via the relay"]);
     await expect(via.locator(".glim-badge").first()).toHaveClass(/glim-badge--ok/);
     await expect(via.locator(".glim-badge").last()).toHaveClass(/glim-badge--warn/);
-    const card = (await demo(page).locator('[data-glim="Card"]').boundingBox())!;
     const state = (await demo(page).locator('[data-relay="state"]').boundingBox())!;
     const last = (await via.last().boundingBox())!;
     expect(last.x + last.width).toBeLessThanOrEqual(state.x);
     expect(Math.abs(last.y + last.height / 2 - (state.y + state.height / 2))).toBeLessThan(4);
-    expect(state.y + state.height).toBeLessThan(card.y + 40);
     await pick(page, "Self-hosted");
     await expect(via).toHaveCount(0);
     await pick(page, "This instance");
@@ -7340,16 +7343,19 @@ test.describe("RelayCard", () => {
     await expect(demo(page).locator(".glim-relay-side")).not.toContainText("Yggdrasil");
   });
 
-  test("[relay-usage] today's traffic, with a meter only against a daily limit", async ({ page }) => {
+  test("[relay-usage] today's traffic against ParleyPort's limit while a member goes through it, else no data limit", async ({ page }) => {
     await open(page, "/components/relay-card");
     await expect(count(page)).toHaveText("Transferred today: 340 MB of 2 GB");
     await expect(count(page).getByRole("meter")).toHaveAttribute("aria-valuenow", "17");
     await pick(page, "Self-hosted");
-    await expect(count(page)).toHaveText("Transferred today: 1.2 GB");
+    await expect(count(page)).toHaveText("No data limit, your own relay has no limit.");
     await expect(count(page).getByRole("meter")).toHaveCount(0);
     await pick(page, "This instance");
-    await expect(count(page)).toHaveText("Transferred today: 860 MB");
+    await expect(count(page)).toHaveText("No data limit, your own relay has no limit.");
     await expect(count(page).getByRole("meter")).toHaveCount(0);
+    const way = (await demo(page).locator('.glim-relay-side [data-relay="way"]').boundingBox())!;
+    const line = (await count(page).boundingBox())!;
+    expect(line.y).toBeGreaterThan(way.y + way.height - 1);
   });
 
   test("[relay-address] only the self-hosted way asks for an address", async ({ page }) => {
@@ -7442,8 +7448,13 @@ test.describe("RelayCard", () => {
     await expect(state(page)).toHaveText("Connected");
   });
 
-  test("[relay-window] Info & setup opens a window named after the way", async ({ page }) => {
+  test("[relay-window] Info & setup opens a window named after the way, with Info and Setup side by side and Yggdrasil told for the way", async ({ page }) => {
     await open(page, "/components/relay-card");
+    const yggdrasil: Record<string, RegExp> = {
+      ParleyPort: /counts toward the relay's limit\.$/,
+      "Self-hosted": /node of your ParleyPort\. They find a direct path past it when your ParleyPort can also be reached over UDP\.$/,
+      "This instance": /node of the instance that is the relay\.$/,
+    };
     for (const [name, title] of [
       ["ParleyPort", "All about the project's relay"],
       ["Self-hosted", "All about your self-hosted relay"],
@@ -7452,13 +7463,32 @@ test.describe("RelayCard", () => {
       await pick(page, name);
       await openMore(page, title);
       const parts = await more(page).locator("[data-relay]").evaluateAll((all) => all.map((e) => e.getAttribute("data-relay")));
-      expect(parts.filter((p) => p !== "command")).toEqual(["routes", "way", "setup", "e2e", "sees", "hidden", "check"]);
+      expect(parts.filter((p) => p !== "command")).toEqual(["way", "routes", "e2e", "sees", "hidden", "setup", "check"]);
+      const groups = more(page).locator("[data-relay-group]");
+      await expect(groups).toHaveCount(2);
+      await expect(groups.locator(".glim-relay-group-head")).toHaveText(["Info", "Setup"]);
+      await expect(groups.first().locator("[data-relay]")).toHaveCount(5);
+      await expect(more(page).locator('[data-relay="e2e"]')).not.toHaveClass(/glim-relay-box/);
+      await expect(more(page).locator('.glim-relay-box:has([data-relay="sees"]):has([data-relay="hidden"])')).toHaveCount(1);
       await expect(more(page).locator('[data-relay="routes"] li')).toHaveCount(3);
+      await expect(more(page).locator('[data-relay="routes"] li').nth(1)).toContainText(yggdrasil[name]);
       await expect(more(page).locator('[data-relay="sees"] li')).toHaveText(["Which instance a message is for", "How big it is and when it arrives", "The IP addresses of your instances"]);
       await expect(more(page).locator('[data-relay="hidden"] li')).toHaveText(["What your instances send each other", "Your files", "Your twelve words"]);
       await more(page).getByRole("button", { name: "Close" }).click();
       await expect(more(page)).toHaveCount(0);
     }
+  });
+
+  test("[relay-window] the two groups stand side by side in a wide window and Info comes first on a phone", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    await openMore(page, "All about the project's relay");
+    const [info, setup] = [more(page).locator('[data-relay-group="info"]'), more(page).locator('[data-relay-group="setup"]')];
+    const wide = [(await info.boundingBox())!, (await setup.boundingBox())!];
+    expect(Math.abs(wide[0].y - wide[1].y)).toBeLessThan(2);
+    expect(wide[1].x).toBeGreaterThan(wide[0].x + wide[0].width - 1);
+    await page.setViewportSize({ width: 420, height: 900 });
+    const narrow = [(await info.boundingBox())!, (await setup.boundingBox())!];
+    expect(narrow[1].y).toBeGreaterThan(narrow[0].y + narrow[0].height - 1);
   });
 
   test("[relay-setup] the setup steps fit the way", async ({ page }) => {
@@ -7470,12 +7500,16 @@ test.describe("RelayCard", () => {
     await pick(page, "Self-hosted");
     await openMore(page, "All about your self-hosted relay");
     await expect(steps()).toHaveCount(3);
+    await expect(steps().nth(1)).toContainText("open UDP as well: the port your instances dial (443 for an https address), forwarded to 8760/udp.");
     await expect(steps().last()).toContainText("Enter its address on the card under “Address of your ParleyPort”.");
     await more(page).getByRole("button", { name: "Close" }).click();
     await pick(page, "This instance");
     await openMore(page, "All about this instance's relay");
     await expect(steps()).toHaveCount(3);
     await expect(steps().nth(1)).toContainText("/relay/connect");
+    const logo = more(page).locator('[data-relay="way"] .glim-relay-way-mark img');
+    await expect(logo).toHaveCount(1);
+    expect(await logo.getAttribute("src")).toBe(await demo(page).locator('[data-relay="picture"] image').first().getAttribute("href"));
   });
 
   test("[relay-command] the self-hosted setup carries the Docker command to copy", async ({ page, context, browserName }) => {

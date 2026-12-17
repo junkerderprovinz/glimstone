@@ -5,10 +5,10 @@ import {
   componentText,
   copyText,
   relayChecks,
-  relayCounter,
   relayFormsFor,
   relayGlyph,
   relayHidden,
+  relayLimitLine,
   relayPlaintext,
   relayPlaintextNoticeKey,
   relayRouteSvg,
@@ -94,7 +94,7 @@ const emit = defineEmits<{ "update:address": [address: string] }>();
 
 const state = computed(() => relayState(props, props.text));
 const said = computed(() => relaySaid(props.form, state.value.status, props.address, props.text));
-const counter = computed(() => props.usage && relayCounter(props.usage, props.text, props.lang));
+const counter = computed(() => relayLimitLine(props.form, props.routes, props.usage, props.text, props.lang));
 const ways = computed(() => relayWays(props.text, props.app, relayFormsFor(props.canServe)).map((w) => ({ id: w.form, label: w.label, glyph: glyph(w.form) })));
 const command = computed(() => props.ownRelay ?? RELAY_RUN_COMMAND);
 const field = useId();
@@ -125,19 +125,17 @@ const InfoGlyph = glyph("info");
 <template>
   <div data-glim="RelayCard">
     <Card :title="text.title" :hue-index="hueIndex">
-      <template #action>
-        <span class="glim-relay-badges">
-          <span v-for="via in relayViaBadges(routes, text)" :key="via.route" class="glim-relay-via" data-relay="via" :data-route="via.route">
-            <Badge :tone="via.tone" size="large">{{ via.word }}</Badge>
-          </span>
-          <span class="glim-relay-state" data-relay="state">
-            <Badge :tone="state.tone" size="large">{{ state.word }}</Badge>
-          </span>
-        </span>
-      </template>
       <div class="glim-relay-body" :data-relay-form="form" :data-relay-status="state.status">
         <div class="glim-relay-layout">
           <div class="glim-relay-pic" data-relay="picture">
+            <span class="glim-relay-badges">
+              <span v-for="via in relayViaBadges(routes, text)" :key="via.route" class="glim-relay-via" data-relay="via" :data-route="via.route">
+                <Badge :tone="via.tone" size="large">{{ via.word }}</Badge>
+              </span>
+              <span class="glim-relay-state" data-relay="state">
+                <Badge :tone="state.tone" size="large">{{ state.word }}</Badge>
+              </span>
+            </span>
             <span class="glim-relay-art" v-html="relayRouteSvg(form, text, app, mark)" />
             <p v-if="said" class="glim-relay-said" data-relay="said" role="status">{{ said }}</p>
           </div>
@@ -146,7 +144,7 @@ const InfoGlyph = glyph("info");
             <div class="glim-relay-way" data-relay="way">
               <p v-for="line in relayWayLines(form, text)" :key="line">{{ line }}</p>
             </div>
-            <div v-if="counter" class="glim-relay-count" data-relay="count">
+            <div class="glim-relay-count" data-relay="count">
               <Meter v-if="counter.value !== undefined" size="small" :value="counter.value" :label="counter.text" :value-text="counter.text" />
               <span class="glim-num">{{ counter.text }}</span>
             </div>
@@ -181,63 +179,71 @@ const InfoGlyph = glyph("info");
       </div>
     </Card>
     <Window v-if="open" class="glim-relay-window" :title="relayWindowTitle(form, text)" :text="{ cancel: text.close, close: text.close }" :actions="close" @close="open = false">
-      <section class="glim-relay-routes" data-relay="routes">
-        <p>{{ text.routesLead }}</p>
-        <ol class="glim-relay-steps">
-          <li v-for="(route, i) in relayRoutes(text)" :key="route">
-            <span class="glim-relay-step-num">{{ i + 1 }}</span>
-            <div class="glim-relay-step"><p>{{ route }}</p></div>
-          </li>
-        </ol>
-      </section>
-      <section class="glim-relay-way" data-relay="way">
-        <h3 class="glim-relay-way-head">
-          <span :class="['glim-relay-way-mark', form === 'instance' && 'glim-relay-way-mark--glyph']" v-html="relayWayMark(form)" />
-          {{ relayWayTitle(form, text) }}
-        </h3>
-        <p v-for="line in relayWayLines(form, text)" :key="line">{{ line }}</p>
-      </section>
-      <section class="glim-relay-box" data-relay="setup">
-        <h3 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('settings', 18)" />{{ text.setupTitle }}</h3>
-        <ol class="glim-relay-steps">
-          <li v-for="(step, i) in relaySetupSteps(form, text)" :key="step.text">
-            <span class="glim-relay-step-num">{{ i + 1 }}</span>
-            <div class="glim-relay-step">
-              <p>{{ step.text }}</p>
-              <span v-if="step.command" class="glim-copy glim-relay-copy" data-relay="command">
-                <TextField mono readonly dir="ltr" :model-value="command" :label="text.commandLabel" />
-                <Button tone="subtle" :label="copied ? text.copied : text.copy" :label-key="copied ? 'copied' : 'copy'" :glyph="copied ? IconCheck : IconCopy" @click="copy" />
-              </span>
-            </div>
-          </li>
-        </ol>
-      </section>
-      <section class="glim-relay-box glim-relay-box--e2e" data-relay="e2e">
-        <h3 class="glim-relay-box-head"><span class="glim-relay-dot glim-relay-dot--ok" v-html="relayGlyph('lock', 14)" />{{ text.e2eTitle }}</h3>
-        <p>{{ text.e2e }}</p>
-      </section>
-      <div class="glim-relay-pair">
-        <section class="glim-relay-box" data-relay="sees">
-          <h3 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('eye', 18)" />{{ text.seesTitle }}</h3>
-          <p>{{ text.seesLead }}</p>
-          <ul class="glim-relay-list">
-            <li v-for="item in relaySees(text)" :key="item"><span class="glim-relay-dot" v-html="relayGlyph('eye', 14)" />{{ item }}</li>
-          </ul>
+      <div class="glim-relay-groups">
+        <section class="glim-relay-group" data-relay-group="info">
+          <h3 class="glim-relay-group-head">{{ text.groupInfo }}</h3>
+          <section class="glim-relay-way" data-relay="way">
+            <h4 class="glim-relay-way-head">
+              <span :class="['glim-relay-way-mark', form === 'instance' && !mark && 'glim-relay-way-mark--glyph']" v-html="relayWayMark(form, mark)" />
+              {{ relayWayTitle(form, text) }}
+            </h4>
+            <p v-for="line in relayWayLines(form, text)" :key="line">{{ line }}</p>
+          </section>
+          <section class="glim-relay-routes" data-relay="routes">
+            <p>{{ text.routesLead }}</p>
+            <ol class="glim-relay-steps">
+              <li v-for="(route, i) in relayRoutes(form, text)" :key="route">
+                <span class="glim-relay-step-num">{{ i + 1 }}</span>
+                <div class="glim-relay-step"><p>{{ route }}</p></div>
+              </li>
+            </ol>
+          </section>
+          <section class="glim-relay-e2e" data-relay="e2e">
+            <h4 class="glim-relay-box-head"><span class="glim-relay-dot glim-relay-dot--ok" v-html="relayGlyph('lock', 14)" />{{ text.e2eTitle }}</h4>
+            <p>{{ text.e2e }}</p>
+          </section>
+          <div class="glim-relay-box glim-relay-pair">
+            <section class="glim-relay-seen" data-relay="sees">
+              <h4 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('eye', 18)" />{{ text.seesTitle }}</h4>
+              <p>{{ text.seesLead }}</p>
+              <ul class="glim-relay-list">
+                <li v-for="item in relaySees(text)" :key="item"><span class="glim-relay-dot" v-html="relayGlyph('eye', 14)" />{{ item }}</li>
+              </ul>
+            </section>
+            <section class="glim-relay-seen" data-relay="hidden">
+              <h4 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('eyeOff', 18)" />{{ text.notSeesTitle }}</h4>
+              <ul class="glim-relay-list">
+                <li v-for="item in relayHidden(text)" :key="item"><span class="glim-relay-dot glim-relay-dot--ok" v-html="relayGlyph('lock', 14)" />{{ item }}</li>
+              </ul>
+            </section>
+          </div>
         </section>
-        <section class="glim-relay-box" data-relay="hidden">
-          <h3 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('eyeOff', 18)" />{{ text.notSeesTitle }}</h3>
-          <ul class="glim-relay-list">
-            <li v-for="item in relayHidden(text)" :key="item"><span class="glim-relay-dot glim-relay-dot--ok" v-html="relayGlyph('lock', 14)" />{{ item }}</li>
-          </ul>
+        <section class="glim-relay-group" data-relay-group="setup">
+          <h3 class="glim-relay-group-head">{{ text.groupSetup }}</h3>
+          <section class="glim-relay-box" data-relay="setup">
+            <h4 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('settings', 18)" />{{ text.setupTitle }}</h4>
+            <ol class="glim-relay-steps">
+              <li v-for="(step, i) in relaySetupSteps(form, text)" :key="step.text">
+                <span class="glim-relay-step-num">{{ i + 1 }}</span>
+                <div class="glim-relay-step">
+                  <p>{{ step.text }}</p>
+                  <span v-if="step.command" class="glim-copy glim-relay-copy" data-relay="command">
+                    <TextField mono readonly dir="ltr" :model-value="command" :label="text.commandLabel" />
+                    <Button tone="subtle" :label="copied ? text.copied : text.copy" :label-key="copied ? 'copied' : 'copy'" :glyph="copied ? IconCheck : IconCopy" @click="copy" />
+                  </span>
+                </div>
+              </li>
+            </ol>
+          </section>
+          <section class="glim-relay-box" data-relay="check">
+            <h4 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('check', 18)" />{{ text.checkTitle }}</h4>
+            <p>{{ text.checkLead }}</p>
+            <ul class="glim-relay-list">
+              <li v-for="item in relayChecks(form, text)" :key="item"><span class="glim-relay-dot" v-html="relayGlyph('tick', 14)" />{{ item }}</li>
+            </ul>
+          </section>
         </section>
       </div>
-      <section class="glim-relay-box" data-relay="check">
-        <h3 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('check', 18)" />{{ text.checkTitle }}</h3>
-        <p>{{ text.checkLead }}</p>
-        <ul class="glim-relay-list">
-          <li v-for="item in relayChecks(form, text)" :key="item"><span class="glim-relay-dot" v-html="relayGlyph('tick', 14)" />{{ item }}</li>
-        </ul>
-      </section>
     </Window>
   </div>
 </template>

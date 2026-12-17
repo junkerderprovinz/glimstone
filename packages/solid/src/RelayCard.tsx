@@ -4,10 +4,10 @@ import {
   componentText,
   copyText,
   relayChecks,
-  relayCounter,
   relayFormsFor,
   relayGlyph,
   relayHidden,
+  relayLimitLine,
   relayPlaintext,
   relayPlaintextNoticeKey,
   relayRouteSvg,
@@ -95,7 +95,7 @@ export function RelayCard(props: RelayCardProps) {
   const p = mergeProps({ proxy: "", routes: [], grouped: true, checking: false, canServe: false }, props);
   const state = createMemo(() => relayState({ form: p.form, connected: p.connected, grouped: p.grouped, address: p.address, checking: p.checking }, p.text));
   const said = createMemo(() => relaySaid(p.form, state().status, p.address, p.text));
-  const counter = createMemo(() => (p.usage ? relayCounter(p.usage, p.text, p.lang) : undefined));
+  const counter = createMemo(() => relayLimitLine(p.form, p.routes, p.usage, p.text, p.lang));
   const [open, setOpen] = createSignal(false);
   const field = createUniqueId();
   const proxyField = createUniqueId();
@@ -103,31 +103,26 @@ export function RelayCard(props: RelayCardProps) {
   const [plaintextHidden, setPlaintextHidden] = useDismissed(() => relayPlaintextNoticeKey(p.address));
   return (
     <div data-glim="RelayCard">
-      <Card
-        title={p.text.title}
-        hueIndex={p.hueIndex}
-        action={
-          <span class="glim-relay-badges">
-            <For each={relayViaBadges(p.routes, p.text)}>
-              {(via) => (
-                <span class="glim-relay-via" data-relay="via" data-route={via.route}>
-                  <Badge tone={via.tone} size="large">
-                    {via.word}
-                  </Badge>
-                </span>
-              )}
-            </For>
-            <span class="glim-relay-state" data-relay="state">
-              <Badge tone={state().tone} size="large">
-                {state().word}
-              </Badge>
-            </span>
-          </span>
-        }
-      >
+      <Card title={p.text.title} hueIndex={p.hueIndex}>
         <div class="glim-relay-body" data-relay-form={p.form} data-relay-status={state().status}>
           <div class="glim-relay-layout">
             <div class="glim-relay-pic" data-relay="picture">
+              <span class="glim-relay-badges">
+                <For each={relayViaBadges(p.routes, p.text)}>
+                  {(via) => (
+                    <span class="glim-relay-via" data-relay="via" data-route={via.route}>
+                      <Badge tone={via.tone} size="large">
+                        {via.word}
+                      </Badge>
+                    </span>
+                  )}
+                </For>
+                <span class="glim-relay-state" data-relay="state">
+                  <Badge tone={state().tone} size="large">
+                    {state().word}
+                  </Badge>
+                </span>
+              </span>
               <span class="glim-relay-art" innerHTML={relayRouteSvg(p.form, p.text, p.app, p.mark)} />
               <Show when={said()}>
                 <p class="glim-relay-said" data-relay="said" role="status">
@@ -149,16 +144,12 @@ export function RelayCard(props: RelayCardProps) {
               <div class="glim-relay-way" data-relay="way">
                 <For each={relayWayLines(p.form, p.text)}>{(line) => <p>{line}</p>}</For>
               </div>
-              <Show when={counter()}>
-                {(c) => (
-                  <div class="glim-relay-count" data-relay="count">
-                    <Show when={c().value !== undefined}>
-                      <Meter size="small" value={c().value ?? 0} label={c().text} valueText={c().text} />
-                    </Show>
-                    <span class="glim-num">{c().text}</span>
-                  </div>
-                )}
-              </Show>
+              <div class="glim-relay-count" data-relay="count">
+                <Show when={counter().value !== undefined}>
+                  <Meter size="small" value={counter().value ?? 0} label={counter().text} valueText={counter().text} />
+                </Show>
+                <span class="glim-num">{counter().text}</span>
+              </div>
               <Show when={p.form === "own"}>
                 <div class="glim-relay-control" data-relay="address">
                   <label for={field}>{p.text.address}</label>
@@ -212,80 +203,88 @@ export function RelayCard(props: RelayCardProps) {
         </div>
       </Card>
       <Show when={open()}>
-        <RelayWindow text={p.text} form={p.form} command={p.ownRelay ?? RELAY_RUN_COMMAND} onClose={() => setOpen(false)} />
+        <RelayWindow text={p.text} form={p.form} mark={p.mark} command={p.ownRelay ?? RELAY_RUN_COMMAND} onClose={() => setOpen(false)} />
       </Show>
     </div>
   );
 }
 
-function RelayWindow(props: { text: RelayCardText; form: RelayForm; command: string; onClose: () => void }) {
+function RelayWindow(props: { text: RelayCardText; form: RelayForm; mark?: string; command: string; onClose: () => void }) {
   const close = () => [{ label: props.text.close, labelKey: "common.close", glyph: <IconCheck />, primary: true, wayOut: true }];
   return (
     <Window title={relayWindowTitle(props.form, props.text)} class="glim-relay-window" text={{ cancel: props.text.close, close: props.text.close }} actions={close()} onClose={props.onClose}>
-      <section class="glim-relay-routes" data-relay="routes">
-        <p>{props.text.routesLead}</p>
-        <Steps items={relayRoutes(props.text)} />
-      </section>
-      <section class="glim-relay-way" data-relay="way">
-        <h3 class="glim-relay-way-head">
-          <span class={props.form === "instance" ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} innerHTML={relayWayMark(props.form)} />
-          {relayWayTitle(props.form, props.text)}
-        </h3>
-        <For each={relayWayLines(props.form, props.text)}>{(line) => <p>{line}</p>}</For>
-      </section>
-      <section class="glim-relay-box" data-relay="setup">
-        <h3 class="glim-relay-box-head">
-          <Glyph name="settings" px={18} />
-          {props.text.setupTitle}
-        </h3>
-        <ol class="glim-relay-steps">
-          <For each={relaySetupSteps(props.form, props.text)}>
-            {(step, i) => (
-              <li>
-                <span class="glim-relay-step-num">{i() + 1}</span>
-                <div class="glim-relay-step">
-                  <p>{step.text}</p>
-                  <Show when={step.command}>
-                    <Command value={props.command} label={props.text.commandLabel} text={props.text} />
-                  </Show>
-                </div>
-              </li>
-            )}
-          </For>
-        </ol>
-      </section>
-      <section class="glim-relay-box glim-relay-box--e2e" data-relay="e2e">
-        <h3 class="glim-relay-box-head">
-          <Glyph name="lock" px={14} class="glim-relay-dot glim-relay-dot--ok" />
-          {props.text.e2eTitle}
-        </h3>
-        <p>{props.text.e2e}</p>
-      </section>
-      <div class="glim-relay-pair">
-        <section class="glim-relay-box" data-relay="sees">
-          <h3 class="glim-relay-box-head">
-            <Glyph name="eye" px={18} />
-            {props.text.seesTitle}
-          </h3>
-          <p>{props.text.seesLead}</p>
-          <List items={relaySees(props.text)} glyph="eye" />
+      <div class="glim-relay-groups">
+        <section class="glim-relay-group" data-relay-group="info">
+          <h3 class="glim-relay-group-head">{props.text.groupInfo}</h3>
+          <section class="glim-relay-way" data-relay="way">
+            <h4 class="glim-relay-way-head">
+              <span class={props.form === "instance" && !props.mark ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} innerHTML={relayWayMark(props.form, props.mark)} />
+              {relayWayTitle(props.form, props.text)}
+            </h4>
+            <For each={relayWayLines(props.form, props.text)}>{(line) => <p>{line}</p>}</For>
+          </section>
+          <section class="glim-relay-routes" data-relay="routes">
+            <p>{props.text.routesLead}</p>
+            <Steps items={relayRoutes(props.form, props.text)} />
+          </section>
+          <section class="glim-relay-e2e" data-relay="e2e">
+            <h4 class="glim-relay-box-head">
+              <Glyph name="lock" px={14} class="glim-relay-dot glim-relay-dot--ok" />
+              {props.text.e2eTitle}
+            </h4>
+            <p>{props.text.e2e}</p>
+          </section>
+          <div class="glim-relay-box glim-relay-pair">
+            <section class="glim-relay-seen" data-relay="sees">
+              <h4 class="glim-relay-box-head">
+                <Glyph name="eye" px={18} />
+                {props.text.seesTitle}
+              </h4>
+              <p>{props.text.seesLead}</p>
+              <List items={relaySees(props.text)} glyph="eye" />
+            </section>
+            <section class="glim-relay-seen" data-relay="hidden">
+              <h4 class="glim-relay-box-head">
+                <Glyph name="eyeOff" px={18} />
+                {props.text.notSeesTitle}
+              </h4>
+              <List items={relayHidden(props.text)} glyph="lock" ok />
+            </section>
+          </div>
         </section>
-        <section class="glim-relay-box" data-relay="hidden">
-          <h3 class="glim-relay-box-head">
-            <Glyph name="eyeOff" px={18} />
-            {props.text.notSeesTitle}
-          </h3>
-          <List items={relayHidden(props.text)} glyph="lock" ok />
+        <section class="glim-relay-group" data-relay-group="setup">
+          <h3 class="glim-relay-group-head">{props.text.groupSetup}</h3>
+          <section class="glim-relay-box" data-relay="setup">
+            <h4 class="glim-relay-box-head">
+              <Glyph name="settings" px={18} />
+              {props.text.setupTitle}
+            </h4>
+            <ol class="glim-relay-steps">
+              <For each={relaySetupSteps(props.form, props.text)}>
+                {(step, i) => (
+                  <li>
+                    <span class="glim-relay-step-num">{i() + 1}</span>
+                    <div class="glim-relay-step">
+                      <p>{step.text}</p>
+                      <Show when={step.command}>
+                        <Command value={props.command} label={props.text.commandLabel} text={props.text} />
+                      </Show>
+                    </div>
+                  </li>
+                )}
+              </For>
+            </ol>
+          </section>
+          <section class="glim-relay-box" data-relay="check">
+            <h4 class="glim-relay-box-head">
+              <Glyph name="check" px={18} />
+              {props.text.checkTitle}
+            </h4>
+            <p>{props.text.checkLead}</p>
+            <List items={relayChecks(props.form, props.text)} glyph="tick" />
+          </section>
         </section>
       </div>
-      <section class="glim-relay-box" data-relay="check">
-        <h3 class="glim-relay-box-head">
-          <Glyph name="check" px={18} />
-          {props.text.checkTitle}
-        </h3>
-        <p>{props.text.checkLead}</p>
-        <List items={relayChecks(props.form, props.text)} glyph="tick" />
-      </section>
     </Window>
   );
 }

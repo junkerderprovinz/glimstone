@@ -1277,18 +1277,18 @@ const form = computed(() => relayFormOf(relay));
       <H2>Rules</H2>
       <ul>
         <li>
-          A badge at the card's top right, where a connection row has its badges, says whether the relay answers. Before
-          it, one badge per way the reached members' files take, from <code>routes</code>, in the colours of the pairing
-          bars. The picture comes first in the card, and a sentence under it says the state in words, naming the host of
-          an own ParleyPort.
+          A badge in the top right corner of the picture, inside its padding, says whether the relay answers. Before it,
+          one badge per way the reached members' files take, from <code>routes</code>, in the colours of the pairing bars.
+          The picture comes first in the card, and a sentence under it says the state in words, naming the host of an own
+          ParleyPort.
         </li>
         <li>
           Three ways in one picker: ParleyPort, a self-hosted ParleyPort, or this instance. The last one stands there only
           when the others can reach this instance. Under the picker the card says what the picked way is.
         </li>
         <li>
-          Today's traffic stands under that: a short meter in front of it against a daily limit, or the amount alone for
-          a relay without one. Only ParleyPort names its limits.
+          One line under that says whether a limit applies: on ParleyPort, while files go through the relay, today's
+          traffic with a short meter against the daily limit, and otherwise No data limit with the reason.
         </li>
         <li>
           Only the self-hosted way asks for an address. Left empty, the field says Address missing and the badge No
@@ -1305,10 +1305,11 @@ const form = computed(() => relayFormOf(relay));
           while <code>checking</code> is set.
         </li>
         <li>
-          The window behind Info &amp; setup is named after the way. It lists how a message travels, the way itself, the
-          setup steps for it, the encryption, what the relay sees and does not see, and what to check. On the self-hosted
-          way the first step carries the Docker command with a Copy button, <code>ownRelay</code> if the app hands in its
-          own.
+          The window behind Info &amp; setup is named after the way and shows everything at once in two groups, Info and
+          Setup, side by side and Info first on a phone. Info has the way with its mark, how a message travels, the
+          encryption and what the relay sees and does not see. Setup has the steps for the way and what to check. On the
+          self-hosted way the first step carries the Docker command with a Copy button, <code>ownRelay</code> if the app
+          hands in its own.
         </li>
         <li>On a wide card the picture and the controls stand side by side. On a narrow one the picture comes first.</li>
       </ul>

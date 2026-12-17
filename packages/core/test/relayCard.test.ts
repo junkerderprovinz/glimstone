@@ -22,6 +22,7 @@ import {
   relaySetupSteps,
   relayState,
   relayUsageLine,
+  relayLimitLine,
   relayViaBadges,
   relayWayLines,
   relayWayMark,
@@ -114,11 +115,23 @@ test('the window is titled after the chosen way', () => {
   assert.equal(relayWindowTitle('instance', de), 'Alles zum Relay dieser Instanz');
 });
 
-test('the window first names the ways a file takes, the relay last', () => {
-  assert.deepEqual(relayRoutes(de), [
-    'Im selben Netz gehen sie direkt von Instanz zu Instanz.',
-    'In verschiedenen Netzen gehen sie über Yggdrasil, ein verschlüsseltes Netz zwischen deinen Instanzen. Am Anfang läuft das über den Knoten des Relays, danach möglichst auf einem direkten Weg ohne Relay.',
-    'Klappt beides nicht, trägt das Relay, das du hier wählst, die Dateien selbst.',
+test('the window names the ways a file takes for each way of the relay, the relay last', () => {
+  const lan = 'Im selben Netz gehen sie direkt von Instanz zu Instanz.';
+  const relay = 'Klappt beides nicht, trägt das Relay, das du hier wählst, die Dateien selbst.';
+  assert.deepEqual(relayRoutes('project', de), [
+    lan,
+    'In verschiedenen Netzen gehen sie über Yggdrasil, ein verschlüsseltes Netz zwischen deinen Instanzen. Am Anfang läuft das über den Knoten des Relays, danach möglichst auf einem direkten Weg ohne Relay. Solange es über den Knoten des Relays läuft, zählt es auf das Limit des Relays.',
+    relay,
+  ]);
+  assert.deepEqual(relayRoutes('own', de), [
+    lan,
+    'In verschiedenen Netzen gehen sie über Yggdrasil, ein verschlüsseltes Netz zwischen deinen Instanzen. Das läuft über den Knoten deines ParleyPort. Einen direkten Weg daran vorbei finden sie, wenn dein ParleyPort auch über UDP erreichbar ist.',
+    relay,
+  ]);
+  assert.deepEqual(relayRoutes('instance', de), [
+    lan,
+    'In verschiedenen Netzen gehen sie über Yggdrasil, ein verschlüsseltes Netz zwischen deinen Instanzen. Das läuft über den Knoten der Instanz, die das Relay ist.',
+    relay,
   ]);
 });
 
@@ -126,7 +139,7 @@ test('the setup steps follow the way, and the own way carries the docker command
   assert.deepEqual(relaySetupSteps('project', de), [{ text: 'Du musst nichts einrichten. Deine Instanzen nutzen das Relay des Projekts von selbst.' }]);
   assert.deepEqual(relaySetupSteps('own', de), [
     { text: 'Installier ParleyPort aus dem App-Store deines Servers, etwa bei Unraid oder MOS, oder starte es mit Docker:', command: true },
-    { text: 'Mach den Container von außen erreichbar, über eine Portfreigabe für 8760 oder deinen Reverse Proxy.' },
+    { text: 'Mach den Container von außen erreichbar, über eine Portfreigabe für 8760 oder deinen Reverse Proxy. Für direkte Wege zwischen deinen Instanzen gib auch UDP frei: den Port, den deine Instanzen wählen (443 bei einer https-Adresse), weiter an 8760/udp.' },
     { text: 'Trag seine Adresse in der Karte unter „Adresse deines ParleyPort“ ein.' },
   ]);
   assert.deepEqual(relaySetupSteps('instance', de).map((s) => s.text), [
@@ -157,6 +170,8 @@ test('both ParleyPort ways head their box with its logo and this instance with i
   assert.match(relayWayMark('project'), /^<svg [^>]*width="30"[^>]*aria-hidden="true"/);
   assert.equal(relayWayMark('own'), relayWayMark('project'));
   assert.equal(relayWayMark('instance'), relayGlyph('instance'));
+  assert.equal(relayWayMark('instance', 'data:image/png;base64,AA"'), '<img src="data:image/png;base64,AA&quot;" width="36" height="36" alt="" draggable="false">');
+  assert.equal(relayWayMark('own', 'logo.svg'), relayWayMark('own'));
 });
 
 test('every glyph is its own drawing and hidden from a screen reader', () => {
@@ -181,6 +196,25 @@ test('the ways the members take stand as badges, each once and in the order an i
   ]);
   assert.deepEqual(relayViaBadges(['yggdrasil'], t), [{ route: 'yggdrasil', tone: 'active', word: 'Direct via Yggdrasil' }]);
   assert.deepEqual(relayViaBadges([], t), []);
+});
+
+test('a relay with a daily limit counts today against it while a member goes through it or nobody is reached yet', () => {
+  const usage = { used: 340e6, daily: 2e9 };
+  assert.deepEqual(relayLimitLine('project', ['lan', 'relay'], usage, en, 'en'), { text: 'Transferred today: 340 MB of 2 GB', value: 0.17 });
+  assert.deepEqual(relayLimitLine('project', [], usage, en, 'en'), { text: 'Transferred today: 340 MB of 2 GB', value: 0.17 });
+});
+
+test('a ParleyPort way without usage follows a relay of the group, which has no limit', () => {
+  assert.deepEqual(relayLimitLine('project', ['relay'], undefined, en, 'en'), { text: 'No data limit, your own relay has no limit.' });
+  assert.deepEqual(relayLimitLine('project', [], undefined, en, 'en'), { text: 'No data limit, your own relay has no limit.' });
+});
+
+test('without a member on the relay, or on a relay without a limit, the line says there is no data limit and why', () => {
+  const usage = { used: 340e6, daily: 2e9 };
+  assert.deepEqual(relayLimitLine('project', ['lan'], usage, de, 'de'), { text: 'Kein Datenlimit, deine Instanzen erreichen einander direkt im selben Netz.' });
+  assert.deepEqual(relayLimitLine('project', ['lan', 'yggdrasil'], usage, de, 'de'), { text: 'Kein Datenlimit, deine Instanzen erreichen einander direkt über Yggdrasil.' });
+  assert.deepEqual(relayLimitLine('own', ['relay'], { used: 5 }, de, 'de'), { text: 'Kein Datenlimit, dein eigenes Relay hat keine Grenze.' });
+  assert.deepEqual(relayLimitLine('instance', [], undefined, de, 'de'), { text: 'Kein Datenlimit, dein eigenes Relay hat keine Grenze.' });
 });
 
 test('the warning about an address without TLS is dismissed for that address only', () => {
@@ -280,7 +314,7 @@ test('the card puts the picture and the choice side by side only where the card 
   assert.match(css, /@container glim-relay \(width < 26rem\) \{[^@]*\.glim-relay-ways \.glim-relay-glyph \{ display: none; \}/);
 });
 
-test('the window is as wide as 52rem allows and as tall as the screen, its body scrolling only past that', () => {
+test('the window is as wide as 64rem allows and as tall as the screen, its body scrolling only past that', () => {
   const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
-  assert.match(css, /\.glim-modal-card\.glim-relay-window \{[^}]*width: min\(52rem, calc\(100vw - 2rem\)\)[^}]*max-height: min\(calc\(100dvh - 2rem\), 100%\)/);
+  assert.match(css, /\.glim-modal-card\.glim-relay-window \{[^}]*width: min\(64rem, calc\(100vw - 2rem\)\)[^}]*max-height: min\(calc\(100dvh - 2rem\), 100%\)/);
 });
