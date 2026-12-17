@@ -56,6 +56,7 @@ export { default as Sparkline, type SparklineProps } from "./Sparkline.svelte";
 export { default as Meter, type MeterProps, type MeterSize } from "./Meter.svelte";
 export { default as Notice, type NoticeProps, type NoticeText, type NoticeTone } from "./Notice.svelte";
 export { default as NumberField, type NumberFieldProps } from "./NumberField.svelte";
+export { default as RateField, type RateFieldProps, type RateFieldText, type RateUnit } from "./RateField.svelte";
 export { default as PasswordField, type PasswordFieldProps } from "./PasswordField.svelte";
 export { default as PathField, type PathFieldProps } from "./PathField.svelte";
 export { default as PaypalDialog, type PaypalDialogProps, type PaypalSelectorProps } from "./PaypalDialog.svelte";

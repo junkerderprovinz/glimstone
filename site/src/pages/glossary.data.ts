@@ -641,6 +641,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "rate-field",
+        en: "Rate field",
+        de: "Ratenfeld",
+        code: ["RateField", ".glim-rate"],
+        components: ["RateField"],
+        rules: [14],
+        text: {
+          en: "A speed limit with its unit beside it. The arrows climb from KB/s into MB/s and back, and an empty field is no limit.",
+          de: "Ein Tempolimit mit seiner Einheit daneben. Die Pfeile steigen von KB/s in MB/s und wieder zurück, und ein leeres Feld heißt kein Limit.",
+        },
+      },
+      {
         id: "field-error",
         en: "Field error",
         de: "Feldfehler",

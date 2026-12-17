@@ -1,6 +1,7 @@
 import { createSignal, For, mergeProps, Show, type JSX } from "solid-js";
 import {
   backupCount,
+  backupCredentialsRow,
   backupKeyRow,
   backupPasswordRow,
   latestBackup,
@@ -12,11 +13,14 @@ import {
 } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
+import { ConfirmButton } from "./ConfirmButton.tsx";
 import { FieldRow } from "./FieldRow.tsx";
+import { FieldRowGroup } from "./FieldRowGroup.tsx";
 import { NumberField } from "./NumberField.tsx";
 import { PasswordField } from "./PasswordField.tsx";
 import { PathField } from "./PathField.tsx";
 import { Pill } from "./Pill.tsx";
+import { SubCard } from "./SubCard.tsx";
 import { TextField } from "./TextField.tsx";
 import { TimePicker } from "./TimePicker.tsx";
 import { Toggle } from "./Toggle.tsx";
@@ -24,9 +28,9 @@ import { Toggle } from "./Toggle.tsx";
 export type { AutoBackupCardLabelKeys, AutoBackupCardText, AutoBackupSettings } from "@glimstone/core";
 
 // The settings card "Automatic backups" ("The automatic backups card" in the
-// design language): the switch, the schedule, the folder and the password
-// that locks the copies. The app keeps all of it and hands in the calls, so
-// the card names no app or route.
+// design language), in titled groups: the plan with its switch, the folder,
+// and what locks the copies. Each row ends in one action at most. The app
+// keeps all of it and hands in the calls, so the card names no app or route.
 
 export interface AutoBackupCardProps {
   /** The schedule as the app stores it. */
@@ -39,6 +43,10 @@ export interface AutoBackupCardProps {
   onPassword?: (password: string) => Promise<unknown>;
   /** Without onPassword: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
   sealed?: boolean;
+  /** Whether backups and exports carry the stored credentials. They only go in locked, so the switch waits for a backup password or the app's key. */
+  credentials?: boolean;
+  /** Turns the credentials on or off. Left out, the card has no such switch. */
+  onCredentials?: (on: boolean) => void;
   /** When the newest copy was made, or nothing yet. */
   latest?: Date | null;
   /** The card's words, `componentText(lang).autoBackupCard` or the app's own. */
@@ -60,10 +68,12 @@ export interface AutoBackupCardProps {
   labelKeys?: Partial<AutoBackupCardLabelKeys>;
   /** Rows of the app's own after the card's, such as a backup made by hand. */
   children?: JSX.Element;
+  /** The heading over the app's own rows, which then stand as a group of their own, such as "File" over export and import. */
+  moreTitle?: string;
 }
 
 export function AutoBackupCard(props: AutoBackupCardProps) {
-  const merged = mergeProps({ failures: [], locked: false, sealed: true }, props);
+  const merged = mergeProps({ failures: [], locked: false, sealed: true, credentials: false }, props);
   const keys = (): AutoBackupCardLabelKeys => ({ ...AUTO_BACKUP_CARD_KEYS, ...merged.labelKeys });
   const [typed, setTyped] = createSignal("");
   const [busy, setBusy] = createSignal(false);
@@ -74,6 +84,16 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
   const set = (part: Partial<AutoBackupSettings>) => merged.onChange({ ...merged.value, ...part });
   const row = () => backupPasswordRow(merged.locked, typed(), busy());
   const keyRow = () => backupKeyRow(merged.sealed, merged.text, merged.app);
+  const carry = () => backupCredentialsRow(merged.credentials, { locked: merged.locked, passwordCall: !!merged.onPassword, sealed: merged.sealed }, merged.text);
+  const field = () => (
+    <PasswordField
+      value={typed()}
+      onInput={(e) => setTyped(e.currentTarget.value)}
+      autocomplete="new-password"
+      text={merged.text.passwordField}
+      error={refused()}
+    />
+  );
 
   function lock(password: string) {
     setBusy(true);
@@ -89,94 +109,114 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
 
   return (
     <Card data-glim="AutoBackupCard" title={merged.text.title} hint={withApp(merged.text.hint, merged.app)} hueIndex={merged.hueIndex}>
-      <FieldRow label={merged.text.on}>
-        <span class="glim-backup-latest">
-          {merged.text.latest}
-          <Pill class="glim-num">{latestBackup(merged.latest, merged.text, merged.lang)}</Pill>
-        </span>
-        <Toggle checked={merged.value.on} onChange={(on) => set({ on })} label={merged.text.on} hideLabel />
-      </FieldRow>
-      <Show when={merged.value.on}>
-        <FieldRow label={merged.text.everyDays} hint={withApp(merged.text.everyDaysHint, merged.app)}>
-          <NumberField
-            min={1}
-            max={365}
-            value={days() ?? String(merged.value.everyDays)}
-            onChange={(e) => {
-              const n = backupCount(e.currentTarget.value, 365);
-              setDays(n === null ? e.currentTarget.value : null);
-              if (n !== null) set({ everyDays: n });
-            }}
-            onBlur={() => setDays(null)}
-          />
-        </FieldRow>
-        <Show when={merged.value.at}>
-          {(at) => (
-            <FieldRow label={merged.text.at} hint={withApp(merged.text.atHint, merged.app)}>
-              <TimePicker value={at()} onChange={(next) => next && set({ at: next })} text={merged.text.timePicker} />
-            </FieldRow>
-          )}
-        </Show>
-        <FieldRow label={merged.text.keep} hint={merged.text.keepHint}>
-          <NumberField
-            min={1}
-            max={1000}
-            value={keep() ?? String(merged.value.keep)}
-            onChange={(e) => {
-              const n = backupCount(e.currentTarget.value, 1000);
-              setKeep(n === null ? e.currentTarget.value : null);
-              if (n !== null) set({ keep: n });
-            }}
-            onBlur={() => setKeep(null)}
-          />
-        </FieldRow>
-        <FieldRow label={merged.text.folder} hint={withApp(merged.text.folderHint, merged.app)}>
-          <Show
-            when={merged.pickFolder}
-            fallback={
-              <TextField
-                value={merged.value.folder}
-                onInput={(e) => set({ folder: e.currentTarget.value })}
-                placeholder={merged.folderPlaceholder}
-                mono
-                spellcheck={false}
-                error={merged.folderError}
+      <SubCard title={merged.text.groupPlan}>
+        <FieldRowGroup>
+          <FieldRow label={merged.text.on}>
+            <Toggle checked={merged.value.on} onChange={(on) => set({ on })} />
+          </FieldRow>
+          <FieldRow label={merged.text.latest} value={latestBackup(merged.latest, merged.text, merged.lang)} />
+          <Show when={merged.value.on}>
+            <FieldRow label={merged.text.everyDays} hint={withApp(merged.text.everyDaysHint, merged.app)}>
+              <NumberField
+                min={1}
+                max={365}
+                value={days() ?? String(merged.value.everyDays)}
+                onChange={(e) => {
+                  const n = backupCount(e.currentTarget.value, 365);
+                  setDays(n === null ? e.currentTarget.value : null);
+                  if (n !== null) set({ everyDays: n });
+                }}
+                onBlur={() => setDays(null)}
               />
-            }
+            </FieldRow>
+            <Show when={merged.value.at}>
+              {(at) => (
+                <FieldRow label={merged.text.at} hint={withApp(merged.text.atHint, merged.app)}>
+                  <TimePicker value={at()} onChange={(next) => next && set({ at: next })} text={merged.text.timePicker} />
+                </FieldRow>
+              )}
+            </Show>
+            <FieldRow label={merged.text.keep} hint={merged.text.keepHint}>
+              <NumberField
+                min={1}
+                max={1000}
+                value={keep() ?? String(merged.value.keep)}
+                onChange={(e) => {
+                  const n = backupCount(e.currentTarget.value, 1000);
+                  setKeep(n === null ? e.currentTarget.value : null);
+                  if (n !== null) set({ keep: n });
+                }}
+                onBlur={() => setKeep(null)}
+              />
+            </FieldRow>
+          </Show>
+        </FieldRowGroup>
+      </SubCard>
+      <Show when={merged.value.on}>
+        <SubCard title={merged.text.groupPlace}>
+          <FieldRowGroup>
+            <FieldRow label={merged.text.folder} hint={withApp(merged.text.folderHint, merged.app)}>
+              <Show
+                when={merged.pickFolder}
+                fallback={
+                  <TextField
+                    value={merged.value.folder}
+                    onInput={(e) => set({ folder: e.currentTarget.value })}
+                    placeholder={merged.folderPlaceholder}
+                    mono
+                    spellcheck={false}
+                    error={merged.folderError}
+                  />
+                }
+              >
+                {(pick) => (
+                  <PathField value={merged.value.folder} onChange={(folder) => set({ folder })} pick={pick()} placeholder={merged.folderPlaceholder} text={{ pick: merged.text.pick }} error={merged.folderError} />
+                )}
+              </Show>
+            </FieldRow>
+          </FieldRowGroup>
+        </SubCard>
+      </Show>
+      <SubCard title={merged.text.groupProtect}>
+        <FieldRowGroup>
+          <Show
+            when={merged.onPassword}
+            fallback={<FieldRow label={merged.text.password} hint={keyRow().hint} value={keyRow().value} tone={keyRow().tone} />}
           >
-            {(pick) => (
-              <PathField value={merged.value.folder} onChange={(folder) => set({ folder })} pick={pick()} placeholder={merged.folderPlaceholder} text={{ pick: merged.text.pick }} error={merged.folderError} />
+            <Show
+              when={merged.locked}
+              fallback={
+                <FieldRow label={merged.text.password} hint={merged.text.passwordHint}>
+                  <span class="glim-backup-password">
+                    {field()}
+                    <Button label={merged.text.passwordSave} labelKey={keys().save} busy={busy()} disabled={!row().canSave} onClick={() => lock(typed())} />
+                  </span>
+                </FieldRow>
+              }
+            >
+              <FieldRow label={merged.text.password} hint={merged.text.passwordHint}>
+                <span class="glim-backup-password">
+                  <Pill>{merged.text.passwordKept}</Pill>
+                  <ConfirmButton label={merged.text.passwordRemove} labelKey={keys().remove} verb="remove" text={merged.text.confirmButton} disabled={!row().canRemove} onConfirm={() => lock("")} />
+                </span>
+              </FieldRow>
+              <FieldRow label={merged.text.passwordNew}>
+                <span class="glim-backup-password">
+                  {field()}
+                  <Button label={merged.text.passwordReplace} labelKey={keys().replace} busy={busy()} disabled={!row().canSave} onClick={() => lock(typed())} />
+                </span>
+              </FieldRow>
+            </Show>
+          </Show>
+          <Show when={merged.onCredentials}>
+            {(toggle) => (
+              <FieldRow label={merged.text.credentials} hint={merged.text.credentialsHint}>
+                <Toggle checked={carry().checked} refused={carry().refused && withApp(carry().refused!, merged.app)} onChange={(on) => toggle()(on)} />
+              </FieldRow>
             )}
           </Show>
-        </FieldRow>
-        <Show
-          when={merged.onPassword}
-          fallback={<FieldRow label={merged.text.password} hint={keyRow().hint} value={keyRow().value} tone={keyRow().tone} />}
-        >
-          <FieldRow label={merged.text.password} hint={merged.text.passwordHint}>
-            <span class="glim-backup-password">
-              <PasswordField
-                value={typed()}
-                onInput={(e) => setTyped(e.currentTarget.value)}
-                autocomplete="new-password"
-                placeholder={merged.locked ? merged.text.passwordKept : undefined}
-                text={merged.text.passwordField}
-                error={refused()}
-              />
-              <Button
-                label={row().action === "replace" ? merged.text.passwordReplace : merged.text.passwordSave}
-                labelKey={row().action === "replace" ? keys().replace : keys().save}
-                busy={busy()}
-                disabled={!row().canSave}
-                onClick={() => lock(typed())}
-              />
-              <Show when={merged.locked}>
-                <Button label={merged.text.passwordRemove} labelKey={keys().remove} disabled={!row().canRemove} onClick={() => lock("")} />
-              </Show>
-            </span>
-          </FieldRow>
-        </Show>
-      </Show>
+        </FieldRowGroup>
+      </SubCard>
       <For each={merged.failures}>
         {(line) => (
           <p class="glim-backup-said" role="alert">
@@ -184,7 +224,9 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
           </p>
         )}
       </For>
-      {merged.children}
+      <Show when={merged.moreTitle} fallback={merged.children}>
+        {(title) => <SubCard title={title()}>{merged.children}</SubCard>}
+      </Show>
     </Card>
   );
 }

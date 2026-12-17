@@ -6,6 +6,7 @@
 
 import { en } from "./componentLocales/en.ts";
 import type { ComponentWords } from "./componentWords.ts";
+import type { ConfirmButtonText } from "./confirmButton.ts";
 import type { PasswordFieldText } from "./passwordField.ts";
 import type { PillTone } from "./pill.ts";
 import type { TimePickerText } from "./timePicker.ts";
@@ -14,6 +15,7 @@ import { timeAgo, withApp } from "./versionCards.ts";
 export type AutoBackupCardText = ComponentWords["autoBackupCard"] & {
   passwordField: PasswordFieldText;
   timePicker: TimePickerText;
+  confirmButton: ConfirmButtonText;
 };
 
 /** The schedule as the card edits it. An empty `folder` is the app's own backups folder. */
@@ -29,7 +31,7 @@ export interface AutoBackupSettings {
 export const AUTO_BACKUP_DEFAULTS: AutoBackupSettings = { on: true, everyDays: 1, at: "03:00", keep: 7, folder: "" };
 
 export function autoBackupCardText(w: ComponentWords): AutoBackupCardText {
-  return { ...w.autoBackupCard, passwordField: w.passwordField, timePicker: w.timePicker };
+  return { ...w.autoBackupCard, passwordField: w.passwordField, timePicker: w.timePicker, confirmButton: w.confirmButton };
 }
 
 export const AUTO_BACKUP_CARD_TEXT: AutoBackupCardText = autoBackupCardText(en);
@@ -75,4 +77,19 @@ export const AUTO_BACKUP_CARD_KEYS: AutoBackupCardLabelKeys = { save: "save", re
 export function backupCount(raw: string, max: number): number | null {
   const n = Number(raw);
   return raw.trim() !== "" && Number.isInteger(n) && n >= 1 && n <= max ? n : null;
+}
+
+/**
+ * The switch that takes the stored credentials into backups and exports. It
+ * only turns on once the copies are locked, by the backup password or by the
+ * app's own key, and says why while they are not.
+ */
+export function backupCredentialsRow(
+  on: boolean,
+  lock: { locked: boolean; passwordCall: boolean; sealed: boolean },
+  text: AutoBackupCardText,
+): { checked: boolean; refused: string | undefined } {
+  const locked = lock.passwordCall ? lock.locked : lock.sealed;
+  if (locked) return { checked: on, refused: undefined };
+  return { checked: false, refused: lock.passwordCall ? text.credentialsWaiting : text.credentialsUnlocked };
 }

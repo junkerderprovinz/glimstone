@@ -25,6 +25,7 @@ const COMPONENTS = {
   WindowBar: "react/WindowBar.tsx",
   Selector: "react/Selector.tsx",
   NumberField: "react/NumberField.tsx",
+  RateField: "react/RateField.tsx",
   SidebarRow: "react/SidebarRow.tsx",
   SettingsNav: "react/SettingsNav.tsx",
   EmptyState: "react/EmptyState.tsx",

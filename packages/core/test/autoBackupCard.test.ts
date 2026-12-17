@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AUTO_BACKUP_CARD_KEYS, AUTO_BACKUP_CARD_TEXT, AUTO_BACKUP_DEFAULTS, backupCount, backupKeyRow, backupPasswordRow, latestBackup } from '../src/autoBackupCard.ts';
+import { AUTO_BACKUP_CARD_KEYS, AUTO_BACKUP_CARD_TEXT, AUTO_BACKUP_DEFAULTS, backupCount, backupCredentialsRow, backupKeyRow, backupPasswordRow, latestBackup } from '../src/autoBackupCard.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 test('a typed password saves while none is set', () => {
@@ -71,4 +71,26 @@ test('an app that leaves the copies unlocked says so and warns about the folder'
   assert.equal(row.value, 'Not locked');
   assert.match(row.hint, /^Vault leaves the backups unlocked/);
   assert.equal(row.tone, 'warn');
+});
+
+test('the credentials go along only once the copies are locked', () => {
+  const t = AUTO_BACKUP_CARD_TEXT;
+  assert.deepEqual(backupCredentialsRow(true, { locked: true, passwordCall: true, sealed: true }, t), { checked: true, refused: undefined });
+  assert.deepEqual(backupCredentialsRow(false, { locked: true, passwordCall: true, sealed: true }, t), { checked: false, refused: undefined });
+  assert.deepEqual(backupCredentialsRow(true, { locked: false, passwordCall: true, sealed: true }, t), { checked: false, refused: t.credentialsWaiting });
+});
+
+test('an app with its own key carries the credentials without a password, and an unlocked one never does', () => {
+  const t = AUTO_BACKUP_CARD_TEXT;
+  assert.deepEqual(backupCredentialsRow(true, { locked: false, passwordCall: false, sealed: true }, t), { checked: true, refused: undefined });
+  assert.deepEqual(backupCredentialsRow(true, { locked: false, passwordCall: false, sealed: false }, t), { checked: false, refused: t.credentialsUnlocked });
+});
+
+test('the card names its groups and the credentials switch in every language', () => {
+  for (const lang of ['en', 'de', 'ja']) {
+    const t = componentText(lang).autoBackupCard;
+    for (const key of ['groupPlan', 'groupPlace', 'groupProtect', 'passwordNew', 'credentials', 'credentialsHint', 'credentialsWaiting', 'credentialsUnlocked'] as const) assert.ok(t[key], `${lang} ${key}`);
+  }
+  assert.equal(componentText('de').autoBackupCard.credentials, 'Zugangsdaten mitsichern');
+  assert.equal(componentText('de').autoBackupCard.confirmButton.remove, componentText('de').confirmButton.remove);
 });

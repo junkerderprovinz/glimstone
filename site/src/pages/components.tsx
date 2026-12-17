@@ -508,6 +508,56 @@ export function SelectorPage() {
   );
 }
 
+export function RateFieldPage() {
+  return (
+    <>
+      <p className="lead">
+        A speed limit with its unit beside it. The arrows climb from KB/s into MB/s and back, and an empty field is no
+        limit.
+      </p>
+      <Head file="react/RateField.tsx" />
+      <Demo name="RateFieldBasic" />
+      <Usage
+        code={`import { RateField } from "@glimstone/react";
+import { componentText } from "@glimstone/core";
+
+<RateField
+  value={settings.limitKb}
+  onChange={(limitKb) => save({ limitKb })}
+  timetable={settings.timetable}
+  onPlain={() => save({ timetable: undefined })}
+  text={componentText(lang).rateField}
+/>`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>
+          The value is whole KB/s, and 0 is no limit. The app turns it into its own form, such as rclone's{" "}
+          <code>750k</code> or <code>2M</code>.
+        </li>
+        <li>
+          Below one megabyte the field reads in KB/s, from there in MB/s. Nobody picks a unit: the arrows go 10, 20 up to
+          100, then by 50 to 950, then 1 MB/s, 1.5, and so on, and back down the same way.
+        </li>
+        <li>An amount typed counts in the unit shown and stays as typed until the field is left. Then it reads in the unit that fits.</li>
+        <li>
+          A limit that changes with the time of day, such as rclone's <code>08:00,8M 23:00,off</code>, cannot be
+          stepped. The field shows it as written and offers one limit in its place.
+        </li>
+      </ul>
+      <H2>Accessibility</H2>
+      <ul>
+        <li>It is a native spinbutton, and the unit is part of its description, so a screen reader says the amount and then the unit.</li>
+        <li>The arrows are hidden from screen readers and out of the tab order, as on a NumberField.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="RateField" />
+      <H2>API</H2>
+      <PropsTable of="RateField" />
+    </>
+  );
+}
+
 export function NumberFieldPage() {
   return (
     <>
@@ -1106,8 +1156,8 @@ export function AutoBackupCardPage() {
   return (
     <>
       <p className="lead">
-        The settings card "Automatic backups": the switch, the schedule, the folder and the password that locks the copies.
-        The app stores all of it and hands in the calls.
+        The settings card "Automatic backups", in three titled groups: the schedule with its switch, the folder, and what
+        locks the copies. The app stores all of it and hands in the calls.
       </p>
       <Head file="react/AutoBackupCard.tsx" />
       <Demo name="AutoBackupCardBasic" />
@@ -1120,6 +1170,8 @@ import { componentText } from "@glimstone/core";
   onChange={(autoBackup) => save({ autoBackup })}
   locked={backups.locked}
   onPassword={(password) => post("/api/backups/password", { password })}
+  credentials={backups.credentials}
+  onCredentials={(credentials) => save({ credentials })}
   latest={backups.latest}
   text={componentText(lang).autoBackupCard}
   app="CastleParcel"
@@ -1127,6 +1179,7 @@ import { componentText } from "@glimstone/core";
   pickFolder={(current) => openFolderPicker(current)}
   folderPlaceholder={backups.folder}
   failures={backups.failures}
+  moreTitle="File"
 >
   <BackupNowRow />
 </AutoBackupCard>`}
@@ -1135,7 +1188,15 @@ import { componentText } from "@glimstone/core";
       <p>
         <code>onPassword</code> gets the new password, or an empty one to remove it, and the card waits for its promise.
         A rejection's message stands under the field and the typed password stays. The stored password never comes back:
-        the app answers <code>locked</code>, and the empty field then says that a password is set.
+        the app answers <code>locked</code>, and the row then says so in a pill with Remove password beside it, which asks
+        once more before it takes the password away. A New password row under it holds the field and Replace password.
+      </p>
+      <H2>The credentials</H2>
+      <p>
+        With <code>onCredentials</code> the Protection group ends in a switch that takes the stored credentials into
+        backups and exports, and <code>credentials</code> is its state. They only go in locked, so the switch stands off
+        and says why while no backup password is set, or while the app leaves the copies unlocked. An app with its own
+        key has them locked already, and the switch works without a password.
       </p>
       <H2>An app with its own key</H2>
       <p>
@@ -1154,15 +1215,19 @@ import { componentText } from "@glimstone/core";
       <Demo name="AutoBackupCardUnlocked" />
       <H2>Rules</H2>
       <ul>
-        <li>While the switch is off, the schedule, the folder and the password are gone and only the latest backup stays.</li>
+        <li>
+          The rows stand in sub-cards: Schedule, Location and Protection. Rows of the app's own follow in a group of their
+          own when <code>moreTitle</code> names it.
+        </li>
+        <li>While the switch is off, the counts and the folder are gone. The latest backup and Protection stay, since the password and the credentials lock an export by hand too.</li>
         <li>
           The schedule saves as it changes, so <code>onChange</code> fires with every edit and the app saves it as{" "}
           "Saving" in the design language says. A count only reaches it once it is a whole number in range.
         </li>
         <li>The folder may stay empty. The placeholder shows where the copies go then.</li>
         <li>
-          The password keeps its buttons on the field's line. While a password is set, the save button reads Replace
-          password and Remove stands beside it.
+          Each row ends in one button at most. While a password is set, Remove stands beside the pill that says so, and
+          Replace password beside the field for a new one.
         </li>
         <li>The failures are the app's own words, each a line under the rows, and the app's own rows follow them.</li>
       </ul>

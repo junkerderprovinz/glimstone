@@ -29,6 +29,15 @@ test('every colour a picture may use has its token', () => {
   }
 });
 
+test('on the light ramp a picture takes the accent pure and shades it toward its ink, not black', () => {
+  const art = CSS.slice(CSS.indexOf('.glim-art {'), CSS.indexOf('}', CSS.indexOf('.glim-art {')));
+  const accent = art.match(/--art-accent: (.+);/)![1];
+  const shade = art.match(/--art-accent-shade: (.+);/)![1];
+  assert.match(accent, /^light-dark\(var\(--accent\), /);
+  assert.match(shade, /^light-dark\(color-mix\(in oklab, var\(--accent\), oklab\(from var\(--accent-ink\) /);
+  assert.doesNotMatch(shade.slice(0, shade.indexOf('), color-mix(in oklab, var(--art-accent)')), /black/);
+});
+
 test('a colour outside the palette stops the picture from being written', () => {
   assert.throws(() => themeArt(SOURCE.replace('#40C057', '#123456'), { prefix: 'seal', parts: PARTS }), /#123456/);
 });

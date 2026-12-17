@@ -20,7 +20,21 @@ export interface NumberFieldOptions {
    * an app that wants a different ink passes its own class.
    */
   buttonClass?: string;
+  /**
+   * Steps of the field's own in place of the input's `step`, such as the rate
+   * field's climb from KB/s into MB/s. The arrows, the wheel and the arrow keys
+   * go through it, and the host sets the value it is handed.
+   */
+  stepper?: NumberStepper;
 }
+
+/** A field's own steps: one step in a direction, and whether there is one. */
+export interface NumberStepper {
+  step(direction: 1 | -1): void;
+  can(direction: 1 | -1): boolean;
+}
+
+const steppers = new WeakMap<HTMLInputElement, NumberStepper>();
 
 // There is no labels option: the arrows are aria-hidden and out of the tab
 // order, so a `title` would only paint the OS balloon the design language
@@ -51,8 +65,10 @@ export function syncNumberSteppers(input: HTMLInputElement): void {
     input.parentElement?.querySelectorAll<HTMLButtonElement>(":scope > .glim-num-steppers > .glim-num-step") ?? [],
   );
   if (!up || !down) return;
-  up.disabled = input.disabled || input.readOnly || !wouldStep(input, 1);
-  down.disabled = input.disabled || input.readOnly || !wouldStep(input, -1);
+  const own = steppers.get(input);
+  const can = (direction: 1 | -1) => (own ? own.can(direction) : wouldStep(input, direction));
+  up.disabled = input.disabled || input.readOnly || !can(1);
+  down.disabled = input.disabled || input.readOnly || !can(-1);
 }
 
 /**
@@ -80,6 +96,8 @@ export function attachNumberSteppers(
     wrap.appendChild(input);
   }
   input.classList.add("glim-num-input");
+  const stepper = options.stepper;
+  if (stepper) steppers.set(input, stepper);
 
   const stack = doc.createElement("span");
   stack.className = "glim-num-steppers";
@@ -96,6 +114,12 @@ export function attachNumberSteppers(
     b.addEventListener("mousedown", (e) => e.preventDefault()); // keep focus in the field
     b.addEventListener("click", () => {
       if (input.disabled || input.readOnly) return;
+      if (stepper) {
+        if (!stepper.can(direction)) return;
+        stepper.step(direction);
+        roll(direction);
+        return;
+      }
       const before = input.value;
       if (direction > 0) input.stepUp();
       else input.stepDown();
@@ -143,6 +167,10 @@ export function attachNumberSteppers(
     if (e.deltaY === 0) return;
     const direction: 1 | -1 = e.deltaY < 0 ? 1 : -1;
     e.preventDefault();
+    if (stepper) {
+      if (stepper.can(direction)) stepper.step(direction);
+      return;
+    }
     if (!wouldStep(input, direction)) return;
     if (direction > 0) input.stepUp();
     else input.stepDown();
@@ -151,15 +179,26 @@ export function attachNumberSteppers(
     sync();
   }
 
+  // The browser would step the arrow keys by the input's `step`.
+  function key(e: KeyboardEvent) {
+    if (!stepper || input.readOnly || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+    e.preventDefault();
+    const direction: 1 | -1 = e.key === "ArrowUp" ? 1 : -1;
+    if (stepper.can(direction)) stepper.step(direction);
+  }
+
   input.addEventListener("input", sync);
   input.addEventListener("change", sync);
   input.addEventListener("wheel", wheel, { passive: false });
+  input.addEventListener("keydown", key);
   sync();
 
   return () => {
     input.removeEventListener("input", sync);
     input.removeEventListener("change", sync);
     input.removeEventListener("wheel", wheel);
+    input.removeEventListener("keydown", key);
+    steppers.delete(input);
     clearTimeout(rollTimer);
     input.removeAttribute("data-roll");
     input.classList.remove("glim-num-input");

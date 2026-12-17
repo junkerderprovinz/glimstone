@@ -48,6 +48,7 @@ export * from "./Chart.tsx";
 export * from "./Meter.tsx";
 export * from "./Notice.tsx";
 export * from "./NumberField.tsx";
+export * from "./RateField.tsx";
 export * from "./PasswordField.tsx";
 export * from "./PathField.tsx";
 export * from "./PaypalDialog.tsx";

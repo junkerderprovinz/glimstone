@@ -29,6 +29,7 @@ import type { FloatingPanelText } from "./floatingPanel.ts";
 import type { SignaturePadText } from "./signaturePad.ts";
 import type { PasswordFieldText } from "./passwordField.ts";
 import type { TimePickerText } from "./timePicker.ts";
+import type { RateFieldText } from "./rateField.ts";
 import { autoBackupCardText, type AutoBackupCardText } from "./autoBackupCard.ts";
 import { backupCardText, type BackupCardText } from "./backupCard.ts";
 import { settingsNavText, type SettingsNavText } from "./settingsNav.ts";
@@ -110,6 +111,7 @@ export interface ComponentText {
   signaturePad: SignaturePadText;
   passwordField: PasswordFieldText;
   timePicker: TimePickerText;
+  rateField: RateFieldText;
   autoBackupCard: AutoBackupCardText;
   backupCard: BackupCardText;
   versionCard: VersionCardText;
@@ -157,6 +159,7 @@ export function componentText(lang: string): ComponentText {
     signaturePad: w.signaturePad,
     passwordField: w.passwordField,
     timePicker: w.timePicker,
+    rateField: w.rateField,
     autoBackupCard: autoBackupCardText(w),
     backupCard: backupCardText(w),
     versionCard: versionCardText(w.versionCard, code),

@@ -123,7 +123,22 @@ export interface ComponentWords {
     unlocked: string;
     /** Why the folder matters while the copies are unlocked, with "{app}". */
     unlockedHint: string;
+    /** The headings of the card's groups: when, where, and what locks the copies. */
+    groupPlan: string;
+    groupPlace: string;
+    groupProtect: string;
+    /** The field that replaces a password that is set. */
+    passwordNew: string;
+    /** The switch that takes the stored credentials into backups and exports. */
+    credentials: string;
+    credentialsHint: string;
+    /** Why the switch waits while no backup password is set. */
+    credentialsWaiting: string;
+    /** Why the switch stays off in an app that leaves the copies unlocked, with "{app}". */
+    credentialsUnlocked: string;
   };
+  /** The speed limit field: its two units, the empty field, and the timetable it cannot step. */
+  rateField: { kb: string; mb: string; none: string; timetable: string; plain: string };
   backupCard: {
     title: string;
     /** "{app}". */
