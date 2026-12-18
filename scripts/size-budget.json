@@ -1,35 +1,35 @@
 {
   "tokens.css": {
-    "gzip": 97792,
-    "brotli": 78336
+    "gzip": 100352,
+    "brotli": 80896
   },
   "tailwind-theme.css": {
     "gzip": 1779,
     "brotli": 1489
   },
   "@glimstone/core": {
-    "gzip": 350720,
-    "brotli": 277504
+    "gzip": 356352,
+    "brotli": 281600
   },
   "@glimstone/react": {
-    "gzip": 59392,
-    "brotli": 49664
+    "gzip": 60416,
+    "brotli": 50688
   },
   "@glimstone/solid": {
-    "gzip": 77312,
-    "brotli": 61952
+    "gzip": 78848,
+    "brotli": 62976
   },
   "@glimstone/svelte": {
-    "gzip": 88064,
-    "brotli": 68096
+    "gzip": 89600,
+    "brotli": 69632
   },
   "@glimstone/vue": {
-    "gzip": 75776,
-    "brotli": 60928
+    "gzip": 76800,
+    "brotli": 61952
   },
   "plugin glimstone.js": {
-    "gzip": 374784,
-    "brotli": 299008
+    "gzip": 379904,
+    "brotli": 303104
   },
   "plugin fortress-card.js": {
     "gzip": 65024,

@@ -6,10 +6,10 @@ import { useFieldName } from "./fieldName.ts";
 
 export type { RateFieldText, RateUnit } from "@glimstone/core";
 
-// A speed limit with its unit beside it ("The rate field" in the design
-// language). The steppers climb from KB/s into MB/s and back, typing counts in
-// the unit shown, and an empty field is no limit. Inside a FieldRow the row
-// names it.
+// A speed limit with its unit inside the field ("The rate field" in the
+// design language). The steppers climb from KB/s into MB/s and back, typing
+// counts in the unit shown, and an empty field is no limit. Inside a FieldRow
+// the row names it.
 
 export interface RateFieldProps {
   /** The limit in whole KB/s, 0 for none. */
@@ -94,11 +94,11 @@ export function RateField({ value, onChange, timetable, onPlain, text, error, di
               if (kb !== null) onChange(kb);
             }}
             onBlur={() => setDraft(null)}
-            className="glim-num-input glim-num-field glim-num glim-rate-input"
+            className="glim-num-input glim-num-field glim-num"
           />
-        </span>
-        <span id={unitId} className="glim-rate-unit">
-          {shown.unit === "mb" ? text.mb : text.kb}
+          <span id={unitId} className="glim-num-unit">
+            {shown.unit === "mb" ? text.mb : text.kb}
+          </span>
         </span>
       </span>
       <FieldErrorLine id={err.errorId} error={error} />

@@ -14,6 +14,7 @@ export * from "./busy.ts";
 export * from "./carousel.ts";
 export * from "./clipboard.ts";
 export * from "./confirmButton.ts";
+export * from "./conflictSides.ts";
 export * from "./roleToggle.ts";
 export * from "./componentTexts.ts";
 export * from "./componentWords.ts";

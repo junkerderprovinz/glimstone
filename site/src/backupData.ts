@@ -1,14 +1,17 @@
 // A made-up app for the automatic backups demos. It already has a backup
-// password, its newest copy is three hours old, and its folder picker answers
-// at once with one folder. A password shorter than four characters is turned
-// down, as an app's own rule would be.
+// password, its folder holds nine of the fourteen copies it keeps, the newest
+// three hours old, and its folder picker answers at once with one folder. A
+// password shorter than four characters is turned down, as an app's own rule
+// would be.
 import { componentText, AUTO_BACKUP_DEFAULTS, type AutoBackupSettings } from "@glimstone/core";
 
 export const BACKUP_TEXT = componentText("en").autoBackupCard;
 
 export const BACKUP_APP = "Bravo";
 
-export const BACKUP_START = AUTO_BACKUP_DEFAULTS;
+export const BACKUP_START: AutoBackupSettings = { ...AUTO_BACKUP_DEFAULTS, keep: 14 };
+
+export const BACKUP_STORED = 9;
 
 // An app that backs up on its own clock and locks the copies with its own key.
 export const BACKUP_SEALED_START = { on: true, everyDays: 3, keep: 7, folder: "" };

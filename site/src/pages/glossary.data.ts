@@ -636,8 +636,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["NumberField"],
         rules: [14],
         text: {
-          en: "The two arrows sit inside the field as filled triangles. The mouse wheel changes the value only while the field has focus.",
-          de: "Die zwei Pfeile sitzen im Feld, als gefüllte Dreiecke. Das Mausrad verstellt den Wert nur, solange das Feld den Fokus hat.",
+          en: "The two arrows sit inside the field as filled triangles, and a unit such as days stands in front of them. The mouse wheel changes the value only while the field has focus.",
+          de: "Die zwei Pfeile sitzen als gefüllte Dreiecke im Feld, und eine Einheit wie Tage steht davor. Das Mausrad verstellt den Wert nur, solange das Feld den Fokus hat.",
         },
       },
       {
@@ -648,8 +648,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["RateField"],
         rules: [14],
         text: {
-          en: "A speed limit with its unit beside it. The arrows climb from KB/s into MB/s and back, and an empty field is no limit.",
-          de: "Ein Tempolimit mit seiner Einheit daneben. Die Pfeile steigen von KB/s in MB/s und wieder zurück, und ein leeres Feld heißt kein Limit.",
+          en: "A speed limit with its unit inside the field. The arrows climb from KB/s into MB/s and back, and an empty field is no limit.",
+          de: "Ein Tempolimit mit seiner Einheit im Feld. Die Pfeile steigen von KB/s in MB/s und wieder zurück, und ein leeres Feld heißt kein Limit.",
         },
       },
       {
@@ -1155,11 +1155,23 @@ export const GLOSSARY: GlossarySection[] = [
         en: "Automatic backups card",
         de: "Karte für automatische Sicherungen",
         proposal: true,
-        code: ["AutoBackupCard", "backupPasswordRow", ".glim-backup-password"],
+        code: ["AutoBackupCard", "backupStatusLine", ".glim-backup-status"],
         components: ["AutoBackupCard"],
         text: {
-          en: "The settings card for an app's scheduled backups: the switch, the schedule, the folder and the password that locks the copies.",
-          de: "Die Einstellungskarte für die geplanten Sicherungen einer App: der Schalter, der Plan, der Ordner und das Passwort, das die Kopien sperrt.",
+          en: "The settings card for an app's scheduled backups: a status band with the switch and the copies kept, the schedule in three tiles, the folder, and a band that says what locks the copies.",
+          de: "Die Einstellungskarte für die geplanten Sicherungen einer App: ein Statusband mit dem Schalter und den aufbewahrten Kopien, der Plan in drei Kacheln, der Ordner und ein Band, das sagt, womit die Kopien geschützt sind.",
+        },
+      },
+      {
+        id: "conflict-sides",
+        en: "Conflict sides",
+        de: "Konfliktseiten",
+        proposal: true,
+        code: ["ConflictSides", "conflictView", ".glim-conflict-side"],
+        components: ["ConflictSides"],
+        text: {
+          en: "The two versions of a file that changed on both sides, next to each other, each with its own Keep. The newer side wears the accent's tint, and a value that differs is marked.",
+          de: "Die zwei Fassungen einer Datei, die sich auf beiden Seiten geändert hat, nebeneinander, jede mit eigenem Knopf zum Behalten. Die neuere Seite ist in der Akzentfarbe getönt, und ein abweichender Wert ist markiert.",
         },
       },
       {

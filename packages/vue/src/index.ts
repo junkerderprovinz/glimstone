@@ -9,6 +9,7 @@ export { default as Checkbox } from "./Checkbox.vue";
 export { default as CoffeeDialog } from "./CoffeeDialog.vue";
 export { default as ColorPicker } from "./ColorPicker.vue";
 export { default as ConfirmButton } from "./ConfirmButton.vue";
+export { default as ConflictSides } from "./ConflictSides.vue";
 export { default as ConfirmDialog } from "./ConfirmDialog.vue";
 export { default as ConnectionRow } from "./ConnectionRow.vue";
 export { default as ContextMenu } from "./ContextMenu.vue";
@@ -107,7 +108,7 @@ export type { SelectEntry, SelectGroup, SelectOption, SelectSubmenu } from "./se
 export type { SelectorItem } from "./selectorItem";
 export type { SettingsNavGroup, SettingsNavItem } from "./settingsNavItem";
 export type { ConnectionAction, ListRowAction, ListRowMenu, MenuBarMenu, MenuEntry, MenuHead, MenuItem, PickerItem, StatusNeed, TreeNode, WindowAction } from "./windowParts";
-export type { AutoBackupCardLabelKeys, AutoBackupCardText, AutoBackupSettings, BackupCardLabelKeys, BackupCardText, BackupExportOptions, BackupFile, BackupLock, BackupSecretText, ConnectionRowLabelKeys, ConnectionRowText, ConnectionTest, NotifyCardLabelKeys, NotifyCardText, PickBadge, PickerText, PickGroup, RelayCardText, RelayForm, RelayRoute, RelayUsage, ResetAnswer, SignInAnswer, SignInCardService, SignInReauthText, SignInText, SignInTileCard, SignInTileLabelKeys, SignInTileText, TileMark } from "@glimstone/core";
+export type { AutoBackupCardLabelKeys, AutoBackupCardText, AutoBackupSettings, ConflictSide, ConflictSidesLabelKeys, ConflictSidesText, ConflictVersion, BackupCardLabelKeys, BackupCardText, BackupExportOptions, BackupFile, BackupLock, BackupSecretText, ConnectionRowLabelKeys, ConnectionRowText, ConnectionTest, NotifyCardLabelKeys, NotifyCardText, PickBadge, PickerText, PickGroup, RelayCardText, RelayForm, RelayRoute, RelayUsage, ResetAnswer, SignInAnswer, SignInCardService, SignInReauthText, SignInText, SignInTileCard, SignInTileLabelKeys, SignInTileText, TileMark } from "@glimstone/core";
 export type { ChangeAnswer, FortressAnswer, FortressApp, FortressInstance, FortressLogLine, FortressPermission, FortressStatusReport, FortressText, PhraseAnswer } from "@glimstone/core";
 export type { BadgeSize, BadgeTone, ButtonTone, ButtonVariant, CryptoCoin, CryptoNetwork, FortressLabelKeys, InstanceFigure, InstanceKind, MenuBarHandle, NotchInset, ReadmeBrand, ReadmePart, RoleState } from "@glimstone/core";
 export type { SelectMode, SelectSize, SelectWidth, SelectorActivation, SelectorOrientation, SelectorSize, SelectorVariant, SidebarCount, SignInLabelKeys, ToastViewportEntry, UpdateCheck, VersionRow } from "@glimstone/core";

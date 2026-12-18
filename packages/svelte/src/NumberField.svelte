@@ -12,6 +12,8 @@
     onChange?: (e: Event & { currentTarget: EventTarget & HTMLInputElement }) => void;
     /** Why the value cannot stand, as a line under the field until it is fixed. */
     error?: string;
+    /** What the number counts, such as "days", inside the field against the arrows. An empty field shows its placeholder there instead. */
+    unit?: string;
     /** Classes for the input. A width set here has to be definite, since the
      *  arrows sit against the input's end. */
     class?: string;
@@ -35,6 +37,7 @@
     class: className = "",
     ref = $bindable(null),
     error,
+    unit,
     onChange,
     "aria-label": ariaLabel,
     "aria-describedby": describedBy,
@@ -43,7 +46,9 @@
 
   const name = useFieldName(() => ariaLabel ?? undefined);
   const own = $props.id();
-  const err = $derived(fieldErrorView(error, rest.id ?? own, describedBy ?? undefined));
+  // The unit is part of what the field says, so a screen reader hears it after the number.
+  const unitId = $derived(`${rest.id ?? own}-unit`);
+  const err = $derived(fieldErrorView(error, rest.id ?? own, unit ? [describedBy, unitId].filter(Boolean).join(" ") : (describedBy ?? undefined)));
 
   $effect(() => attachNumberSteppers(ref!));
 
@@ -66,5 +71,8 @@
     type="number"
     class={`glim-num-input glim-num-field glim-num ${className}`.trim()}
   />
+  {#if unit}
+    <span id={unitId} class="glim-num-unit">{unit}</span>
+  {/if}
 </span>
 <FieldErrorLine id={err.errorId} {error} />

@@ -2281,11 +2281,11 @@ test.describe("Selector", () => {
 test.describe("RateField", () => {
   const demo = (page: Page) => stage(page, "RateFieldBasic");
   const field = (page: Page) => demo(page).getByRole("spinbutton", { name: "Bandwidth limit" });
-  const unit = (page: Page) => demo(page).locator(".glim-rate-unit").first();
+  const unit = (page: Page) => demo(page).locator(".glim-num-unit").first();
   const said = (page: Page) => demo(page).locator(".rate-field-said");
   const steps = (page: Page) => demo(page).locator(".glim-rate").first().locator(".glim-num-step");
 
-  test("[rate-unit] the unit stands after the field and describes it", async ({ page }) => {
+  test("[rate-unit] the unit stands inside the field in front of the arrows and describes it", async ({ page }) => {
     await open(page, "/components/rate-field");
     await expect(field(page)).toHaveValue("750");
     await expect(unit(page)).toHaveText("KB/s");
@@ -2293,7 +2293,9 @@ test.describe("RateField", () => {
     await expect(field(page)).toHaveAttribute("aria-describedby", new RegExp(`(^| )${id}( |$)`));
     const f = (await field(page).boundingBox())!;
     const u = (await unit(page).boundingBox())!;
-    expect(u.x).toBeGreaterThanOrEqual(f.x + f.width);
+    const arrows = (await demo(page).locator(".glim-num-steppers").first().boundingBox())!;
+    expect(u.x).toBeGreaterThan(f.x);
+    expect(u.x + u.width).toBeLessThanOrEqual(arrows.x + 1);
   });
 
   test("[rate-climb] past 950 KB/s the field turns into MB/s", async ({ page }) => {
@@ -2327,6 +2329,7 @@ test.describe("RateField", () => {
     await field(page).blur();
     await expect(field(page)).toHaveValue("");
     await expect(field(page)).toHaveAttribute("placeholder", "No limit");
+    await expect(unit(page)).toBeHidden();
     await expect(steps(page).last()).toBeDisabled();
     await expect(steps(page).first()).toBeEnabled();
   });
@@ -2383,7 +2386,8 @@ test.describe("NumberField", () => {
 
   const field = (page: Page) => stage(page, "NumberFieldBasic").getByRole("spinbutton", { name: "Snapshots to keep" });
   const said = (page: Page) => stage(page, "NumberFieldBasic").locator("p");
-  const arrows = (page: Page) => stage(page, "NumberFieldBasic").locator(".glim-num-step");
+  const arrows = (page: Page) => stage(page, "NumberFieldBasic").locator(".glim-num-wrap").first().locator(".glim-num-step");
+  const overdue = (page: Page) => stage(page, "NumberFieldBasic").getByRole("spinbutton", { name: "Overdue after" });
 
   test("[num-role] a spinbutton with its range", async ({ page }) => {
     await open(page, "/components/number-field");
@@ -2445,11 +2449,39 @@ test.describe("NumberField", () => {
 
   test("[num-hidden] the arrows are out of the tab order and the tree", async ({ page }) => {
     await open(page, "/components/number-field");
-    await expect(stage(page, "NumberFieldBasic").locator(".glim-num-steppers")).toHaveAttribute("aria-hidden", "true");
+    await expect(stage(page, "NumberFieldBasic").locator(".glim-num-steppers").first()).toHaveAttribute("aria-hidden", "true");
     await field(page).focus();
     await page.keyboard.press("Tab");
     const landed = await page.evaluate(() => document.activeElement?.className ?? "");
     expect(landed).not.toContain("glim-num-step");
+  });
+
+  test("[num-unit] a unit stands inside the field in front of the arrows and describes it", async ({ page }) => {
+    await open(page, "/components/number-field");
+    const wrap = stage(page, "NumberFieldBasic").locator(".glim-num-wrap").nth(1);
+    const unit = wrap.locator(".glim-num-unit");
+    await expect(unit).toHaveText("days");
+    await expect(overdue(page)).toHaveAccessibleDescription("days");
+    const f = (await overdue(page).boundingBox())!;
+    const u = (await unit.boundingBox())!;
+    const steps = (await wrap.locator(".glim-num-steppers").boundingBox())!;
+    expect(u.x).toBeGreaterThan(f.x);
+    expect(u.x + u.width).toBeLessThanOrEqual(steps.x + 1);
+    expect(f.width).toBeCloseTo(9 * 16, 0);
+    const ink = await unit.evaluate((e) => getComputedStyle(e).color);
+    expect(ink).not.toBe(await overdue(page).evaluate((e) => getComputedStyle(e).color));
+  });
+
+  test("[num-unit-empty] an emptied field shows its placeholder where the unit was", async ({ page }) => {
+    await open(page, "/components/rate-field");
+    const demo = stage(page, "RateFieldBasic");
+    const field = demo.getByRole("spinbutton", { name: "Bandwidth limit" });
+    const unit = demo.locator(".glim-num-unit").first();
+    await field.fill("");
+    await expect(unit).toBeHidden();
+    await expect(field).toHaveAttribute("placeholder", "No limit");
+    await field.pressSequentially("5");
+    await expect(unit).toBeVisible();
   });
 });
 
@@ -4163,7 +4195,7 @@ test.describe("PathField", () => {
 
   test("[path-error] the error line stands under the field and the button", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    const folder = stage(page, "AutoBackupCardUnlocked").locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: /^Backup folder$/ }) });
+    const folder = stage(page, "AutoBackupCardUnlocked").locator(".glim-backup-folder");
     const input = folder.locator(".glim-path input");
     const line = folder.locator(".glim-field-error");
     await expect(input).toHaveAttribute("aria-invalid", "true");
@@ -7017,39 +7049,66 @@ test.describe("NotifyCard", () => {
 
 test.describe("AutoBackupCard", () => {
   const demo = (page: Page) => stage(page, "AutoBackupCardBasic");
-  const row = (page: Page, name: string) => demo(page).locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: new RegExp(`^${name}$`) }) });
-  const field = (page: Page) => row(page, "New password").locator("input").first();
-  const group = (page: Page, title: string) => demo(page).locator(`[data-glim="SubCard"][data-glim-title="${title}"]`);
+  const status = (page: Page) => demo(page).locator(".glim-backup-status");
+  const guard = (page: Page) => demo(page).locator(".glim-backup-guard");
+  const tile = (page: Page, label: string) => demo(page).locator(".glim-backup-tile").filter({ has: page.locator(".glim-backup-tile-label", { hasText: label }) });
+  const field = (page: Page) => guard(page).getByLabel("Backup password", { exact: true });
+  const remove = (page: Page) => guard(page).locator('[data-glim="ConfirmButton"] button');
+  const ground = (el: ReturnType<Page["locator"]>) => el.evaluate((e) => getComputedStyle(e).backgroundColor);
 
-  test("[backup-groups] the rows stand in three titled groups", async ({ page }) => {
+  async function removePassword(page: Page) {
+    await remove(page).click();
+    await remove(page).click();
+    await expect(guard(page).locator(".glim-backup-guard-title")).toHaveText("No password");
+  }
+
+  test("[backup-status] the band at the top holds the switch, the last and next run and the copies kept", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    await expect(demo(page).locator(".glim-subcard-title")).toHaveText(["Schedule", "Location", "Protection"]);
-    await expect(group(page, "Schedule").locator(".glim-field-row-label")).toHaveText(["Back up automatically", "Latest backup", "Days between backups", "Time of day", "Backups to keep"]);
-    await expect(group(page, "Location").locator(".glim-field-row-label")).toHaveText(["Backup folder"]);
-    await expect(group(page, "Protection").locator(".glim-field-row-label")).toHaveText(["Backup password", "New password", "Include credentials"]);
+    await expect(status(page).getByRole("switch", { name: "Back up automatically" })).toHaveAttribute("aria-checked", "true");
+    await expect(status(page).locator(".glim-backup-state")).toHaveText("Backs up automatically");
+    await expect(status(page).locator(".glim-backup-line")).toHaveText(/^Backed up 3 hours ago · next (today|tomorrow) at 03:00$/);
+    await expect(status(page).locator(".glim-backup-slot")).toHaveCount(14);
+    await expect(status(page).locator('.glim-backup-slot[data-slot="kept"]')).toHaveCount(9);
+    await expect(status(page).locator('.glim-backup-slot[data-slot="next"]')).toHaveCount(1);
+    await expect(status(page).locator(".glim-backup-kept")).toHaveText("9 of 14 kept");
+    const kept = status(page).locator('.glim-backup-slot[data-slot="kept"]').first();
+    const next = status(page).locator('.glim-backup-slot[data-slot="next"]');
+    expect(await next.evaluate((e) => getComputedStyle(e).outlineStyle)).toBe("dashed");
+    expect(await next.evaluate((e) => getComputedStyle(e).outlineColor)).toBe(await ground(kept));
   });
 
-  test("[backup-off] the switch takes the counts and the folder away and brings them back", async ({ page }) => {
+  test("[backup-off] the switch takes the tiles and the folder away and brings them back", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveCount(9);
-    await row(page, "Back up automatically").getByRole("switch").press("Space");
-    await expect(demo(page).locator(".glim-subcard-title")).toHaveText(["Schedule", "Protection"]);
-    await expect(demo(page).locator(".glim-field-row-label")).toHaveText(["Back up automatically", "Latest backup", "Backup password", "New password", "Include credentials"]);
-    await row(page, "Back up automatically").getByRole("switch").click();
-    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveCount(9);
-    await expect(row(page, "Backups to keep").locator("input")).toHaveValue("7");
+    await expect(demo(page).locator(".glim-backup-tile")).toHaveCount(3);
+    await status(page).getByRole("switch").press("Space");
+    await expect(status(page).locator(".glim-backup-state")).toHaveText("Automatic backups are off");
+    await expect(status(page).locator(".glim-backup-line")).toHaveText("Backed up 3 hours ago");
+    await expect(status(page).locator('.glim-backup-slot[data-slot="next"]')).toHaveCount(0);
+    await expect(demo(page).locator(".glim-backup-tile")).toHaveCount(0);
+    await expect(demo(page).locator(".glim-backup-folder")).toHaveCount(0);
+    await expect(guard(page)).toBeVisible();
+    await status(page).getByRole("switch").click();
+    await expect(demo(page).locator(".glim-backup-tile")).toHaveCount(3);
+    await expect(tile(page, "Keep").locator("input")).toHaveValue("14");
   });
 
-  test("[backup-one-action] each row ends in one button at most", async ({ page }) => {
+  test("[backup-tiles] the schedule stands in three tiles of one width, each with its bubble", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await open(page, "/components/auto-backup-card");
-    for (const r of await demo(page).locator('[data-glim="FieldRow"]').all()) {
-      expect(await r.locator(".glim-field-row-controls > * button:not(.glim-num-step):not(.glim-secret-eye):not([role=switch]), .glim-field-row-controls > button").count()).toBeLessThanOrEqual(1);
-    }
+    await expect(demo(page).locator(".glim-backup-tile-label")).toHaveText(["Every … days", "At", "Keep"]);
+    await expect(demo(page).locator(".glim-backup-tile .glim-info-icon")).toHaveCount(3);
+    const widths = await demo(page).locator(".glim-backup-tile").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
+    expect(new Set(widths).size).toBe(1);
+    const tops = await demo(page).locator(".glim-backup-tile").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
+    await expect(tile(page, "Every … days").getByRole("spinbutton", { name: "Days between backups" })).toHaveValue("1");
+    await expect(demo(page).locator(".glim-backup-folder-label")).toHaveText("Folder");
+    expect(await ground(demo(page).locator(".glim-backup-tile").first())).toBe(await ground(status(page)));
   });
 
   test("[backup-schedule] a count saves once it is whole and in range, and can be emptied on the way", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    const days = row(page, "Days between backups").locator("input");
+    const days = tile(page, "Every … days").locator("input");
     await days.fill("");
     await expect(days).toHaveValue("");
     await days.fill("14");
@@ -7062,135 +7121,220 @@ test.describe("AutoBackupCard", () => {
 
   test("[backup-folder] the picker's folder stands in the field, and an empty field shows where the copies go", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    const folder = row(page, "Backup folder").locator("input");
+    const folder = demo(page).locator(".glim-backup-folder input");
     await expect(folder).toHaveValue("");
     await expect(folder).toHaveAttribute("placeholder", "/config/backups");
-    await row(page, "Backup folder").getByRole("button", { name: "Choose a folder" }).click();
+    await demo(page).locator(".glim-backup-folder").getByRole("button", { name: "Choose a folder" }).click();
     await expect(folder).toHaveValue("/mnt/user/backups/bravo");
   });
 
-  test("[backup-kept] a set password says so in a pill, and a field under it takes a new one", async ({ page }) => {
+  test("[backup-guard] a set password heads the tinted band, which ends in Remove password", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    await expect(row(page, "Backup password").locator(".glim-pill")).toHaveText("A password is set");
-    await expect(row(page, "Backup password").locator("input")).toHaveCount(0);
-    await expect(row(page, "Backup password").getByRole("button", { name: "Remove password" })).toBeEnabled();
-    await expect(field(page)).toHaveValue("");
+    await expect(guard(page).locator(".glim-backup-guard-title")).toHaveText("Protected by a password");
+    await expect(guard(page).locator(".glim-backup-guard-line")).toHaveText("Stored credentials go in encrypted.");
+    await expect(remove(page)).toHaveAccessibleName("Remove password");
+    await expect(guard(page).locator("input")).toHaveCount(0);
+    expect(await ground(guard(page))).not.toBe(await ground(status(page)));
   });
 
-  test("[backup-replace] while a password is set the new one replaces it", async ({ page }) => {
+  test("[backup-remove] Remove asks once more, and the band then holds the field with Set password", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    const replace = row(page, "New password").getByRole("button", { name: "Replace password" });
-    await expect(replace).toBeDisabled();
-    await expect(demo(page).getByRole("button", { name: "Save password" })).toHaveCount(0);
+    await remove(page).click();
+    await expect(remove(page)).toHaveAccessibleName(/Really/);
+    await expect(guard(page).locator(".glim-backup-guard-title")).toHaveText("Protected by a password");
+    await remove(page).click();
+    await expect(guard(page).locator(".glim-backup-guard-title")).toHaveText("No password");
+    await expect(guard(page).locator(".glim-backup-guard-line")).toHaveText("Set a password to back up credentials too.");
+    await expect(guard(page).getByRole("button", { name: "Set password" })).toBeDisabled();
+  });
+
+  test("[backup-set] a typed password is set and the band says it is protected", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    await removePassword(page);
     await field(page).fill("castle-keep");
-    await expect(replace).toBeEnabled();
-    await replace.click();
-    await expect(field(page)).toHaveValue("");
-    await expect(row(page, "Backup password").locator(".glim-pill")).toHaveText("A password is set");
-    await expect(replace).toBeDisabled();
-  });
-
-  test("[backup-remove] Remove asks once more, and the rows fold into one with Save password", async ({ page }) => {
-    await open(page, "/components/auto-backup-card");
-    const remove = row(page, "Backup password").locator('[data-glim="ConfirmButton"] button');
-    await remove.click();
-    await expect(remove).toHaveAccessibleName(/Really/);
-    await expect(row(page, "Backup password").locator(".glim-pill")).toHaveText("A password is set");
-    await remove.click();
-    await expect(row(page, "New password")).toHaveCount(0);
-    await expect(row(page, "Backup password").locator(".glim-pill")).toHaveCount(0);
-    const typed = row(page, "Backup password").locator("input").first();
-    await typed.fill("castle-keep");
-    await expect(row(page, "Backup password").getByRole("button", { name: "Save password" })).toBeEnabled();
+    await guard(page).getByRole("button", { name: "Set password" }).click();
+    await expect(guard(page).locator(".glim-backup-guard-title")).toHaveText("Protected by a password");
+    await expect(remove(page)).toBeEnabled();
   });
 
   test("[backup-refused] the app's reason stands under the field and the typed password stays", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
+    await removePassword(page);
     await field(page).fill("abc");
-    await row(page, "New password").getByRole("button", { name: "Replace password" }).click();
-    await expect(row(page, "New password").locator(".glim-field-error")).toHaveText("Use at least four characters.");
+    await guard(page).getByRole("button", { name: "Set password" }).click();
+    await expect(guard(page).locator(".glim-field-error")).toHaveText("Use at least four characters.");
     await expect(field(page)).toHaveValue("abc");
-  });
-
-  test("[backup-latest] a row of its own says how long ago the newest copy was made", async ({ page }) => {
-    await open(page, "/components/auto-backup-card");
-    await expect(row(page, "Latest backup").locator(".glim-pill")).toHaveText("3 hours ago");
-    await expect(row(page, "Back up automatically").locator(".glim-pill")).toHaveCount(0);
   });
 
   test("[backup-password-width] the password field is only as wide as a password needs", async ({ page }) => {
     await page.setViewportSize({ width: 1918, height: 1000 });
     await open(page, "/components/auto-backup-card");
-    const secret = (await row(page, "New password").locator(".glim-secret").boundingBox())!;
+    await removePassword(page);
+    const secret = (await guard(page).locator(".glim-secret").boundingBox())!;
     expect(secret.width).toBeLessThanOrEqual(16 * 16 + 1);
   });
 
   test("[backup-phone] the card fits a phone, with the password's button under the field", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "/components/auto-backup-card");
+    await removePassword(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
-    const box = (await row(page, "New password").locator(".glim-secret").boundingBox())!;
-    const replace = (await row(page, "New password").getByRole("button", { name: "Replace password" }).boundingBox())!;
-    expect(replace.y).toBeGreaterThanOrEqual(box.y + box.height);
+    const box = (await guard(page).locator(".glim-secret").boundingBox())!;
+    const set = (await guard(page).getByRole("button", { name: "Set password" }).boundingBox())!;
+    expect(set.y).toBeGreaterThanOrEqual(box.y + box.height);
+    for (const el of await demo(page).locator(".glim-backup-tile, .glim-backup-status, .glim-backup-guard").all()) {
+      expect(await el.evaluate((e) => e.scrollWidth <= e.clientWidth + 1)).toBe(true);
+    }
   });
 
-  test("[backup-credentials] with a password set the credentials switch works", async ({ page }) => {
+  test("[backup-credentials] with a password set the credentials switch works and the line follows it", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    const on = row(page, "Include credentials").getByRole("switch");
+    const on = guard(page).getByRole("switch", { name: "Include credentials" });
+    await expect(guard(page).locator(".glim-backup-carry")).toContainText("Credentials");
     await expect(on).toHaveAttribute("aria-checked", "true");
     await on.click();
     await expect(on).toHaveAttribute("aria-checked", "false");
-    await expect(row(page, "Include credentials").locator(".glim-info-icon")).toHaveAttribute("aria-label", /^When this is on, every backup and export carries the stored credentials/);
+    await expect(guard(page).locator(".glim-backup-guard-line")).toHaveText("Credentials stay out.");
   });
 
   test("[backup-credentials-waiting] without a password the credentials switch stays off and says why", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    const remove = row(page, "Backup password").locator('[data-glim="ConfirmButton"] button');
-    await remove.click();
-    await remove.click();
-    const on = row(page, "Include credentials").getByRole("switch");
+    await removePassword(page);
+    const on = guard(page).getByRole("switch", { name: "Include credentials" });
     await expect(on).toHaveAttribute("aria-checked", "false");
     await on.click({ force: true });
     await expect(on).toHaveAttribute("aria-checked", "false");
     await expect(on).toHaveAccessibleDescription(/^Set a backup password first/);
   });
 
-  test("[backup-sealed] an app that locks the copies itself shows that in place of the password field", async ({ page }) => {
+  test("[backup-more] the app's buttons stand alone at the card's end on the right", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    const sealed = stage(page, "AutoBackupCardSealed").locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: /^Backup password$/ }) });
-    await expect(sealed.locator(".glim-pill")).toHaveText("Locked by Bravo");
-    await expect(sealed.locator("input")).toHaveCount(0);
-    await expect(sealed.getByRole("button", { name: /password/ })).toHaveCount(0);
-    await expect(sealed.locator(".glim-info-icon")).toHaveCount(1);
+    const more = demo(page).locator(".glim-backup-more");
+    await expect(more.getByRole("button")).toHaveText(["Export settings", "Import settings"]);
+    await expect(demo(page).locator(".glim-subcard-title")).toHaveCount(0);
+    const card = (await demo(page).locator('[data-glim="AutoBackupCard"]').boundingBox())!;
+    const last = (await more.getByRole("button").last().boundingBox())!;
+    const g = (await guard(page).boundingBox())!;
+    expect(last.y).toBeGreaterThan(g.y + g.height);
+    expect(Math.abs(last.x + last.width - (g.x + g.width))).toBeLessThanOrEqual(1);
+    expect(last.x + last.width).toBeLessThan(card.x + card.width);
+    expect(await more.evaluate((e) => getComputedStyle(e).borderTopWidth)).toBe("0px");
   });
 
-  test("[backup-no-time] a schedule without a time of day has no time row", async ({ page }) => {
+  test("[backup-sealed] an app that locks the copies itself says so in the band, with nothing to type", async ({ page }) => {
+    await open(page, "/components/auto-backup-card");
+    const sealed = stage(page, "AutoBackupCardSealed").locator(".glim-backup-guard");
+    await expect(sealed.locator(".glim-backup-guard-title")).toHaveText("Locked by Bravo");
+    await expect(sealed.locator(".glim-backup-guard-line")).toHaveText(/^Bravo locks the passwords/);
+    await expect(sealed.locator("input")).toHaveCount(0);
+    await expect(sealed.getByRole("button")).toHaveCount(0);
+  });
+
+  test("[backup-no-time] a schedule without a time of day has no At tile and names no next copy", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
     const sealed = stage(page, "AutoBackupCardSealed");
-    await expect(sealed.locator(".glim-field-row-label", { hasText: /^Time of day$/ })).toHaveCount(0);
-    await expect(sealed.locator(".glim-field-row-label", { hasText: /^Days between backups$/ })).toHaveCount(1);
-    await expect(row(page, "Time of day")).toHaveCount(1);
+    await expect(sealed.locator(".glim-backup-tile-label")).toHaveText(["Every … days", "Keep"]);
+    await expect(sealed.locator(".glim-backup-line")).toHaveText("Backed up 3 hours ago");
+    await expect(tile(page, "At")).toHaveCount(1);
   });
 
-  test("[backup-unlocked] an app that leaves the copies unlocked says so and warns", async ({ page }) => {
+  test("[backup-unlocked] an app that leaves the copies unlocked says so in the warning tint", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    const unlocked = stage(page, "AutoBackupCardUnlocked").locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: /^Backup password$/ }) });
-    await expect(unlocked.locator(".glim-pill")).toHaveText("Not locked");
-    await expect(unlocked.locator(".glim-pill")).toHaveClass(/glim-pill--warn/);
+    const unlocked = stage(page, "AutoBackupCardUnlocked").locator(".glim-backup-guard");
+    await expect(unlocked).toHaveClass(/glim-backup-guard--warn/);
+    await expect(unlocked.locator(".glim-backup-guard-title")).toHaveText("Not locked");
+    await expect(unlocked.locator(".glim-backup-guard-line")).toHaveText(/^Bravo leaves the backups unlocked/);
     await expect(unlocked.locator("input")).toHaveCount(0);
-    await expect(unlocked.getByRole("button", { name: /password/ })).toHaveCount(0);
-    await expect(unlocked.locator(".glim-info-icon")).toHaveAttribute("aria-label", /^Bravo leaves the backups unlocked/);
+    await expect(unlocked.getByRole("button")).toHaveCount(0);
+    expect(await ground(unlocked)).not.toBe(await ground(guard(page)));
   });
 
   test("[backup-folder-error] the app's folder error stands under the folder field", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    const folder = stage(page, "AutoBackupCardUnlocked").locator('[data-glim="FieldRow"]').filter({ has: page.locator(".glim-field-row-label", { hasText: /^Backup folder$/ }) });
+    const folder = stage(page, "AutoBackupCardUnlocked").locator(".glim-backup-folder");
     await expect(folder.locator(".glim-field-error")).toHaveText("Use a full path that starts with /.");
     await folder.getByRole("button", { name: "Choose a folder" }).click();
     await expect(folder.locator("input")).toHaveValue("/mnt/user/backups/bravo");
     await expect(folder.locator('.glim-field-error:not([data-closing])')).toHaveCount(0);
     await folder.locator("input").fill("bravo");
     await expect(folder.locator(".glim-field-error")).toHaveText("Use a full path that starts with /.");
+  });
+});
+
+test.describe("ConflictSides", () => {
+  const demo = (page: Page) => stage(page, "ConflictSidesBasic");
+  const side = (page: Page, name: string) => demo(page).getByRole("region", { name });
+  const said = (page: Page) => demo(page).locator(".conflict-sides-said");
+  const ground = (el: ReturnType<Page["locator"]>) => el.evaluate((e) => getComputedStyle(e).backgroundColor);
+
+  test("[conflict-sides] each side shows its values and ends in its own Keep", async ({ page }) => {
+    await open(page, "/components/conflict-sides");
+    const left = side(page, "Left side");
+    await expect(left.locator(".glim-conflict-place")).toHaveText("/mnt/user/documents");
+    await expect(left.locator("dt")).toHaveText(["Size", "Changed", "Now named"]);
+    await expect(left.locator("dd").last()).toHaveText("budget-2027.ods");
+    await expect(side(page, "Right side").locator("dd").last()).toHaveText("budget-2027 (conflict).ods");
+    const keep = left.getByRole("button", { name: "Keep this one" });
+    const box = (await left.boundingBox())!;
+    const k = (await keep.boundingBox())!;
+    expect(k.y + k.height).toBeLessThanOrEqual(box.y + box.height);
+    expect(k.width).toBeGreaterThan(box.width * 0.8);
+    await keep.hover();
+    await expect(page.getByRole("tooltip")).toHaveText("Keep /mnt/user/documents");
+  });
+
+  test("[conflict-newer] only the newer side is lit, with its badge and the accent Keep", async ({ page }) => {
+    await open(page, "/components/conflict-sides");
+    const left = side(page, "Left side");
+    const right = side(page, "Right side");
+    await expect(left.locator(".glim-badge")).toHaveText("Newer");
+    await expect(right.locator(".glim-badge")).toHaveCount(0);
+    expect(await ground(left)).not.toBe(await ground(right));
+    await expect(left.getByRole("button", { name: "Keep this one" })).toHaveClass(/glim-btn--accent/);
+    await expect(right.getByRole("button", { name: "Keep this one" })).toHaveClass(/glim-btn--neutral/);
+    expect(await left.evaluate((e) => getComputedStyle(e).borderTopWidth)).toBe("0px");
+  });
+
+  test("[conflict-differs] a value that differs is marked on both sides, without an underline", async ({ page }) => {
+    await open(page, "/components/conflict-sides");
+    for (const name of ["Left side", "Right side"]) {
+      const marks = side(page, name).locator("mark");
+      await expect(marks).toHaveCount(2);
+      expect(await marks.first().evaluate((e) => getComputedStyle(e).textDecorationLine)).toBe("none");
+      expect(await marks.first().evaluate((e) => getComputedStyle(e).backgroundColor)).toMatch(/color\(srgb|rgba/);
+    }
+    await expect(side(page, "Left side").locator("dd").last().locator("mark")).toHaveCount(0);
+  });
+
+  test("[conflict-keep] a side's Keep hands that side on and waits for the app", async ({ page }) => {
+    await page.clock.install();
+    await open(page, "/components/conflict-sides");
+    await side(page, "Right side").getByRole("button", { name: "Keep this one" }).click();
+    await expect(demo(page).getByRole("button", { name: "Keep both files" })).toBeDisabled();
+    await page.clock.runFor(300);
+    await expect(said(page)).toHaveText("Kept the right side");
+    await expect(demo(page).getByRole("button", { name: "Keep both files" })).toBeEnabled();
+  });
+
+  test("[conflict-both] Keep both files stands centred under the sides", async ({ page }) => {
+    await open(page, "/components/conflict-sides");
+    const both = demo(page).getByRole("button", { name: "Keep both files" });
+    const sides = (await demo(page).locator(".glim-conflict-sides").boundingBox())!;
+    const b = (await both.boundingBox())!;
+    expect(b.y).toBeGreaterThan(sides.y + sides.height);
+    expect(Math.abs(b.x + b.width / 2 - (sides.x + sides.width / 2))).toBeLessThanOrEqual(2);
+    await expect(demo(page).locator(".glim-conflict-trash")).toHaveText("The other version goes to the trash.");
+    await both.click();
+    await expect(said(page)).toHaveText("Kept both files");
+  });
+
+  test("[conflict-phone] the sides stand one under the other on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/conflict-sides");
+    const l = (await side(page, "Left side").boundingBox())!;
+    const r = (await side(page, "Right side").boundingBox())!;
+    expect(r.y).toBeGreaterThanOrEqual(l.y + l.height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
   });
 });
 

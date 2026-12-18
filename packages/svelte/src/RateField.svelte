@@ -27,10 +27,10 @@
   import FieldErrorLine from "./FieldErrorLine.svelte";
   import { useFieldName } from "./fieldName.js";
 
-  // A speed limit with its unit beside it ("The rate field" in the design
-  // language). The steppers climb from KB/s into MB/s and back, typing counts
-  // in the unit shown, and an empty field is no limit. Inside a FieldRow the
-  // row names it.
+  // A speed limit with its unit inside the field ("The rate field" in the
+  // design language). The steppers climb from KB/s into MB/s and back,
+  // typing counts in the unit shown, and an empty field is no limit. Inside a
+  // FieldRow the row names it.
   let { value = $bindable(), onChange, timetable, onPlain, text, error, disabled, "aria-label": ariaLabel }: RateFieldProps = $props();
 
   const name = useFieldName(() => ariaLabel ?? undefined);
@@ -103,10 +103,10 @@
         value={shown.amount}
         oninput={typedIn}
         onblur={() => (draft = null)}
-        class="glim-num-input glim-num-field glim-num glim-rate-input"
+        class="glim-num-input glim-num-field glim-num"
       />
+      <span id={unitId} class="glim-num-unit">{shown.unit === "mb" ? text.mb : text.kb}</span>
     </span>
-    <span id={unitId} class="glim-rate-unit">{shown.unit === "mb" ? text.mb : text.kb}</span>
   </span>
   <FieldErrorLine id={err.errorId} {error} />
 {/if}
