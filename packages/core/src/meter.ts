@@ -3,6 +3,11 @@
 // its end. Both take a value from 0 to 1, and without one they are busy: the
 // level is still being read, or the work has no measure yet.
 
+import { en } from "./componentLocales/en.ts";
+import type { ComponentWords } from "./componentWords.ts";
+import { formatFileSize } from "./fileUpload.ts";
+import { fill } from "./fortressText.ts";
+
 export type MeterSize = "small" | "medium";
 
 export interface BarView {
@@ -24,6 +29,8 @@ export interface MeterOptions {
   size?: MeterSize;
   /** From here on the fill is the fault colour. */
   threshold?: number;
+  /** From here up to `threshold` the fill is the warning colour. */
+  warnAt?: number;
   /** Slim and grey, for a footer line or a dense list where an accent bar on
    *  every row would shout. */
   quiet?: boolean;
@@ -34,13 +41,55 @@ export interface MeterOptions {
  * quiet or not, since a disk that is nearly full is a problem to see from
  * across the room.
  */
-export function meterView(value: number | null | undefined, { size = "medium", threshold = 0.9, quiet = false }: MeterOptions = {}): BarView {
+export function meterView(value: number | null | undefined, { size = "medium", threshold = 0.9, warnAt, quiet = false }: MeterOptions = {}): BarView {
   const { v, width, percent } = measure(value);
   const classes = ["glim-meter", "glim-meter-track", `glim-meter-track--${size}`];
   if (quiet) classes.push("glim-meter-track--quiet");
   if (v === null) classes.push("glim-meter-track--busy");
   else if (v >= threshold) classes.push("glim-meter-track--full");
+  else if (warnAt !== undefined && v >= warnAt) classes.push("glim-meter-track--warn");
   return { className: classes.join(" "), width, percent };
+}
+
+/** How much a disk or a storage holds, in bytes. Either of `used` and `free` will do. */
+export interface MeterSpace {
+  total: number;
+  used?: number;
+  free?: number;
+}
+
+export type SpaceMeterText = ComponentWords["spaceMeter"];
+
+export const SPACE_METER_TEXT: SpaceMeterText = en.spaceMeter;
+
+/** Where a space meter turns to the warning colour, a quarter before it is full. */
+export const SPACE_WARN_AT = 0.75;
+
+function pageLang(): string | undefined {
+  return typeof document === "object" ? document.documentElement.lang || undefined : undefined;
+}
+
+/**
+ * A space meter's level and the two lines under it, what is used and what is
+ * free of the whole, with the sizes written in `lang`, the page's language
+ * when left out. Null while there is no whole to measure against.
+ */
+export function spaceMeterView(space: MeterSpace, text: SpaceMeterText, lang = pageLang()): { value: number; used: string; free: string } | null {
+  const { total } = space;
+  if (!(total > 0)) return null;
+  const used = Math.min(total, Math.max(0, space.used ?? total - (space.free ?? 0)));
+  const free = Math.max(0, space.free ?? total - used);
+  const size = (n: number) => formatFileSize(n, lang);
+  return { value: used / total, used: fill(text.used, { used: size(used) }), free: fill(text.free, { free: size(free), total: size(total) }) };
+}
+
+/**
+ * A space meter's track, an 8px bar that warns from `warnAt`. A storage that
+ * is nearly empty keeps a sliver of fill, so the bar never reads as unread.
+ */
+export function spaceMeterBar(value: number, { threshold = 0.9, warnAt = SPACE_WARN_AT }: { threshold?: number; warnAt?: number } = {}): BarView {
+  const view = meterView(value, { threshold, warnAt });
+  return { ...view, className: `${view.className} glim-meter-track--space`, width: `${Math.max(view.percent ?? 0, 2)}%` };
 }
 
 /**

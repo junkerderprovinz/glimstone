@@ -122,6 +122,16 @@ export const lv: ComponentWords = {
     hide: "Slēpt",
     badges: { running: "Darbojas", stopped: "Apturēts" },
   },
+  connectionRow: {
+    ok: "Savienots",
+    unchecked: "Nav pārbaudīts",
+    fail: "Nav savienots",
+    warn: "Ierobežots",
+  },
+  spaceMeter: {
+    used: "{used} aizņemts",
+    free: "{free} brīvs no {total}",
+  },
   backupCard: {
     title: "Iestatījumu rezerves kopija",
     hint: "Vienā failā ir visi {app} iestatījumi. Glabā to citur, un jauna instalācija būs tikai viena importa attālumā.",

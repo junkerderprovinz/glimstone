@@ -127,6 +127,16 @@ export const it: ComponentWords = {
     hide: "Nascondi",
     badges: { running: "In corso", stopped: "Interrotta" },
   },
+  connectionRow: {
+    ok: "Connesso",
+    unchecked: "Non verificato",
+    fail: "Non connesso",
+    warn: "Limitato",
+  },
+  spaceMeter: {
+    used: "{used} usati",
+    free: "{free} liberi su {total}",
+  },
   backupCard: {
     title: "Backup delle impostazioni",
     hint: "Un solo file contiene tutte le impostazioni di {app}. Tienilo da un'altra parte e una nuova installazione è a un'importazione di distanza.",

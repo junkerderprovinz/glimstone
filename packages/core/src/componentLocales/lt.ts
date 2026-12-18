@@ -127,6 +127,16 @@ export const lt: ComponentWords = {
     hide: "Slėpti",
     badges: { running: "Vykdoma", stopped: "Sustabdyta" },
   },
+  connectionRow: {
+    ok: "Prisijungta",
+    unchecked: "Nepatikrinta",
+    fail: "Neprisijungta",
+    warn: "Ribota",
+  },
+  spaceMeter: {
+    used: "{used} užimta",
+    free: "{free} laisva iš {total}",
+  },
   backupCard: {
     title: "Nustatymų atsarginė kopija",
     hint: "Viename faile yra visi {app} nustatymai. Laikyk jį kitur, ir nauja įdiegtis bus tik per vieną importą.",

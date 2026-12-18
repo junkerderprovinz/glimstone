@@ -111,6 +111,16 @@ export const is: ComponentWords = {
     hide: "Fela",
     badges: { running: "Í gangi", stopped: "Stöðvuð" },
   },
+  connectionRow: {
+    ok: "Tengt",
+    unchecked: "Óathugað",
+    fail: "Ekki tengt",
+    warn: "Takmarkað",
+  },
+  spaceMeter: {
+    used: "{used} í notkun",
+    free: "{free} laust af {total}",
+  },
   backupCard: {
     title: "Afrit af stillingum",
     hint: "Ein skrá geymir allar stillingar {app}. Geymdu hana annars staðar, þá er ný uppsetning aðeins einum innflutningi frá.",

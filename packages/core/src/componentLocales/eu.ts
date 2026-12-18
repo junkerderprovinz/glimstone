@@ -116,6 +116,16 @@ export const eu: ComponentWords = {
     hide: "Ezkutatu",
     badges: { running: "Exekutatzen", stopped: "Geldituta" },
   },
+  connectionRow: {
+    ok: "Konektatuta",
+    unchecked: "Egiaztatu gabe",
+    fail: "Konektatu gabe",
+    warn: "Mugatua",
+  },
+  spaceMeter: {
+    used: "{used} erabilita",
+    free: "{free} libre, guztira {total}",
+  },
   backupCard: {
     title: "Ezarpenen babeskopia",
     hint: "Fitxategi bakar batek {app}-en ezarpen guztiak ditu. Gorde beste nonbait, eta instalazio berri bat inportazio batera egongo da.",

@@ -6907,6 +6907,19 @@
     color: var(--stone-text-sub);
   }
   .glim-choice:disabled .glim-choice-sub { color: inherit; }
+  /* Several ways to add one thing, such as a storage target, stand as stacked
+     tiles side by side: the picture over the words, as many to a line as fit. */
+  .glim-choice--stacked {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-8);
+  }
+  .glim-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-6);
+  }
 
   /* The state of things at the top of an overview (StatusSummary, rule 33):
      one sentence beside its mark on the page, and under it, in one card, only
@@ -8673,6 +8686,7 @@
   .glim-connection-badges .glim-badge--ok { background: linear-gradient(var(--status-ok-bg), var(--status-ok-bg)) var(--stone-surface); }
   .glim-connection-badges .glim-badge--fail { background: linear-gradient(var(--status-fail-bg), var(--status-fail-bg)) var(--stone-surface); }
   .glim-connection-badges .glim-badge--active { background: linear-gradient(var(--accent-soft), var(--accent-soft)) var(--stone-surface); }
+  .glim-connection-badges .glim-badge--warn { background: linear-gradient(var(--status-warn-bg), var(--status-warn-bg)) var(--stone-surface); }
   .glim-connection-badges .glim-badge--neutral { background-color: color-mix(in srgb, var(--stone-surface2), var(--stone-surface3)); }
   .glim-connection-about {
     display: flex;
@@ -8687,6 +8701,15 @@
     margin: 0;
     overflow-wrap: anywhere;
   }
+  /* Rows in a list stand as tall as one with a space meter, their content in
+     the middle, so the tiles at their start line up down the card. */
+  .glim-connection-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .glim-connection-list > .glim-connection { min-height: 7rem; }
+  .glim-connection-list > .glim-connection > .glim-connection-main { justify-content: center; }
   @container connection (max-width: 30rem) {
     .glim-connection-tile { width: 4.5rem; }
     .glim-connection-mark { width: 2rem; height: 2rem; }
@@ -8924,10 +8947,39 @@
     background-color: var(--stone-surface2);
   }
   .glim-meter-track--quiet > .glim-meter-fill { background-color: var(--stone-text-muted); }
-  :is(button, a):is(:hover, :focus-visible) .glim-meter-track--quiet:not(.glim-meter-track--full) > .glim-meter-fill {
+  :is(button, a):is(:hover, :focus-visible) .glim-meter-track--quiet:not(.glim-meter-track--full, .glim-meter-track--warn) > .glim-meter-fill {
     background-color: var(--accent);
   }
   .glim-meter-track--full .glim-meter-fill { background-color: var(--status-fail-solid); }
+  .glim-meter-track--warn .glim-meter-fill { background-color: var(--status-warn-solid); }
+  /* The space meter: how full a disk or a storage is, as a bar with what is
+     used under its start and what is free under its end. Its track is a wash
+     of the muted text rather than a surface, so it reads on a card and in the
+     well of a row alike. */
+  .glim-meter-space {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+    max-width: 26rem;
+    margin-top: var(--space-2);
+  }
+  .glim-meter-track--space {
+    width: 100%;
+    height: 0.5rem;
+    background-color: color-mix(in srgb, var(--stone-text-muted) 18%, transparent);
+  }
+  .glim-meter-space-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-8);
+    font-size: var(--text-meta);
+    color: var(--stone-text-sub);
+  }
+  /* A phone's row is too narrow for both lines side by side, and a figure torn
+     from its unit reads worse than the free line standing under the used one. */
+  .glim-meter-space-legend > * { white-space: nowrap; }
   .glim-active .glim-meter-track { background-color: color-mix(in srgb, var(--accent-contrast) 22%, transparent); }
   .glim-active .glim-meter-fill { background-color: var(--accent-contrast); }
 

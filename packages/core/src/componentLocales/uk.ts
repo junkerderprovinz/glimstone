@@ -128,6 +128,16 @@ export const uk: ComponentWords = {
     hide: "Сховати",
     badges: { running: "Виконується", stopped: "Зупинено" },
   },
+  connectionRow: {
+    ok: "Підключено",
+    unchecked: "Не перевірено",
+    fail: "Немає підключення",
+    warn: "Обмежено",
+  },
+  spaceMeter: {
+    used: "Зайнято {used}",
+    free: "Вільно {free} з {total}",
+  },
   backupCard: {
     title: "Резервна копія налаштувань",
     hint: "В одному файлі всі налаштування {app}. Зберігай його деінде, і для нового встановлення вистачить одного імпорту.",

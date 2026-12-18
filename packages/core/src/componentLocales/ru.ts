@@ -128,6 +128,16 @@ export const ru: ComponentWords = {
     hide: "Скрыть",
     badges: { running: "Выполняется", stopped: "Остановлен" },
   },
+  connectionRow: {
+    ok: "Подключено",
+    unchecked: "Не проверено",
+    fail: "Нет подключения",
+    warn: "Ограничено",
+  },
+  spaceMeter: {
+    used: "Занято {used}",
+    free: "Свободно {free} из {total}",
+  },
   backupCard: {
     title: "Резервная копия настроек",
     hint: "В одном файле все настройки {app}. Храни его в другом месте, и для новой установки хватит одного импорта.",

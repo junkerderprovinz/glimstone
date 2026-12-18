@@ -111,6 +111,16 @@ export const fi: ComponentWords = {
     hide: "Piilota",
     badges: { running: "Käynnissä", stopped: "Pysäytetty" },
   },
+  connectionRow: {
+    ok: "Yhdistetty",
+    unchecked: "Tarkistamatta",
+    fail: "Ei yhteyttä",
+    warn: "Rajoitettu",
+  },
+  spaceMeter: {
+    used: "{used} käytössä",
+    free: "{free} vapaana, yhteensä {total}",
+  },
   backupCard: {
     title: "Asetusten varmuuskopio",
     hint: "Yksi tiedosto sisältää kaikki sovelluksen {app} asetukset. Pidä se jossain muualla, niin uusi asennus on yhden tuonnin päässä.",

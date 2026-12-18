@@ -169,6 +169,10 @@ export interface ComponentWords {
     hide: string;
     badges: { running: string; stopped: string };
   };
+  /** The badge of a connection row by how its last check went: reached, not checked yet, not reached, and reached with a limit. */
+  connectionRow: { ok: string; unchecked: string; fail: string; warn: string };
+  /** The two lines under a space meter: "{used}", and "{free}" of "{total}". */
+  spaceMeter: { used: string; free: string };
   backupCard: {
     title: string;
     /** "{app}". */

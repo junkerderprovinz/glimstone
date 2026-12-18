@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" class="glim-art-scene">
+  <defs><clipPath id="cloud-c0"><rect x="20" y="118" width="296" height="92" rx="46"/><circle cx="108" cy="122" r="60"/><circle cx="196" cy="98" r="80"/><circle cx="270" cy="148" r="46"/></clipPath><clipPath id="lit-1"><path d="M155.5 21H164.5V29.5H173V38.5H164.5V47H155.5V38.5H147V29.5H155.5Z"/></clipPath></defs>
+  <g id="body"><g transform="translate(30 37.95) scale(0.4605) translate(-16 -14)"><g><g clip-path="url(#cloud-c0)"><rect fill="#3A3A3A" x="20" y="118" width="296" height="92" rx="46"/><circle fill="#3A3A3A" cx="108" cy="122" r="60"/><circle fill="#3A3A3A" cx="196" cy="98" r="80"/><circle fill="#3A3A3A" cx="270" cy="148" r="46"/><path d="M20 18H316L20 210Z" fill="#4A4A4A"/></g></g></g></g>
+  <g id="detail"><rect fill="#2A2A2A" x="54" y="99" width="96" height="18" rx="9"/><rect fill="#8A8A8A" x="66" y="105" width="22" height="6" rx="3"/></g>
+  <g id="add"><path d="M155.5 21H164.5V29.5H173V38.5H164.5V47H155.5V38.5H147V29.5H155.5Z" fill="#C99A0E"/><path d="M147 21H173L147 47Z" clip-path="url(#lit-1)" fill="#FCC419"/></g>
+  <g id="mote"><circle cx="174" cy="54" r="4.5" fill="#FCC419"/><path d="M177.18 50.82A4.5 4.5 0 0 1 170.82 57.18Z" fill="#C99A0E"/></g>
+</svg>

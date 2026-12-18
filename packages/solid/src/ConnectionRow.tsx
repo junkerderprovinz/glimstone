@@ -1,19 +1,21 @@
-import { children, createMemo, Index, Show, splitProps, type JSX } from "solid-js";
-import { connectionButtons, connectionTestFace, connectionTile, type ConnectionAction as CoreConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionTest, type TileMark } from "@glimstone/core";
+import { children, createMemo, Index, mergeProps, Show, splitProps, type JSX } from "solid-js";
+import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, type ConnectionAction as CoreConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
+import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { BrandMark } from "./ReadmeButton.tsx";
 import { IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.tsx";
 import { css } from "./style.ts";
 
-export type { ConnectionRowLabelKeys, ConnectionRowText, ConnectionTest } from "@glimstone/core";
+export type { ConnectionRowLabelKeys, ConnectionRowText, ConnectionState, ConnectionStateText, ConnectionTest } from "@glimstone/core";
 
 export type ConnectionAction = CoreConnectionAction<JSX.Element>;
 
 // A connected service or account as a compact row ("Connections" in the design
 // language): its mark lit on a tile the row's whole height, its name with any
-// badges, one quiet line on how it stands, and at the end the app's own
-// actions, then its test, edit and remove. A built-in button stands only where
-// its handler is passed. The other props of a <div> go to the row.
+// badges and its state at the top right, one quiet line on where it leads, and
+// at the end the app's own actions, then its test, edit and remove. A built-in
+// button stands only where its handler is passed. The other props of a <div>
+// go to the row.
 
 export interface ConnectionRowProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "children" | "class"> {
   /** The service's name, also the row's accessible name. */
@@ -22,6 +24,12 @@ export interface ConnectionRowProps extends Omit<JSX.HTMLAttributes<HTMLDivEleme
   mark: TileMark | JSX.Element;
   /** One quiet line under the name, such as who is signed in or where it connects. */
   status?: string;
+  /** How the last check went, as a badge at the top right: Connected, Not checked, a limit, or Not connected. */
+  state?: ConnectionState;
+  /** The app's own words for the state, such as the limit only it can name. */
+  stateLabel?: string;
+  /** The words of the states, from `componentText(lang).connectionRow`. */
+  stateText?: ConnectionStateText;
   /** Badges after the name, for a state that is not the normal case, such as a failed connection. */
   badges?: JSX.Element;
   /** More quiet lines under the status, such as what uses the connection. */
@@ -44,13 +52,14 @@ export interface ConnectionRowProps extends Omit<JSX.HTMLAttributes<HTMLDivEleme
 const NARROW = 640;
 
 export function ConnectionRow(props: ConnectionRowProps) {
-  const [own, rest] = splitProps(props, ["name", "mark", "status", "badges", "children", "control", "test", "actions", "text", "labelKeys", "onTest", "onEdit", "onRemove", "class"]);
+  const [own, rest] = splitProps(mergeProps({ stateText: CONNECTION_STATE_TEXT }, props), ["name", "mark", "status", "state", "stateLabel", "stateText", "badges", "children", "control", "test", "actions", "text", "labelKeys", "onTest", "onEdit", "onRemove", "class"]);
   // A glyph is drawn anew on every read, so the mark is read once.
   const mark = createMemo(() => own.mark);
   const tile = () => connectionTile(mark());
   const buttons = createMemo(() => connectionButtons(own, { test: <IconCheck />, edit: <IconPencil />, remove: <IconTrash /> }));
   // Read twice, to test and to draw, so it is resolved once.
   const badges = children(() => own.badges);
+  const badge = () => connectionStateBadge(own.state, own.stateText, own.stateLabel);
   return (
     <div data-glim="ConnectionRow" role="group" aria-label={own.name} {...rest} class={["glim-well glim-connection", own.class].filter(Boolean).join(" ")}>
       <span class="glim-connection-tile" style={css(tile().style)} aria-hidden="true">
@@ -63,8 +72,11 @@ export function ConnectionRow(props: ConnectionRowProps) {
       <div class="glim-connection-main">
         <div class="glim-connection-head">
           <span class="glim-connection-name">{own.name}</span>
-          <Show when={badges()}>
-            <span class="glim-connection-badges">{badges()}</span>
+          <Show when={badges() || badge()}>
+            <span class="glim-connection-badges">
+              {badges()}
+              <Show when={badge()}>{(b) => <Badge tone={b().tone}>{b().label}</Badge>}</Show>
+            </span>
           </Show>
           {own.control}
         </div>

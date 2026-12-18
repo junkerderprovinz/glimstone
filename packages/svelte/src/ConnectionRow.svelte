@@ -1,9 +1,9 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
-  import type { ConnectionAction as CoreConnectionAction, ConnectionRowLabelKeys, ConnectionRowText, ConnectionTest, TileMark } from "@glimstone/core";
+  import type { ConnectionAction as CoreConnectionAction, ConnectionRowLabelKeys, ConnectionRowText, ConnectionState, ConnectionStateText, ConnectionTest, TileMark } from "@glimstone/core";
 
-  export type { ConnectionRowLabelKeys, ConnectionRowText, ConnectionTest } from "@glimstone/core";
+  export type { ConnectionRowLabelKeys, ConnectionRowText, ConnectionState, ConnectionStateText, ConnectionTest } from "@glimstone/core";
 
   export type ConnectionAction = CoreConnectionAction<Snippet>;
 
@@ -14,6 +14,12 @@
     mark: TileMark | Snippet;
     /** One quiet line under the name, such as who is signed in or where it connects. */
     status?: string;
+    /** How the last check went, as a badge at the top right: Connected, Not checked, a limit, or Not connected. */
+    state?: ConnectionState;
+    /** The app's own words for the state, such as the limit only it can name. */
+    stateLabel?: string;
+    /** The words of the states, from `componentText(lang).connectionRow`. */
+    stateText?: ConnectionStateText;
     /** Badges after the name, for a state that is not the normal case, such as a failed connection. */
     badges?: Snippet;
     /** More quiet lines under the status, such as what uses the connection. */
@@ -34,7 +40,8 @@
 </script>
 
 <script lang="ts">
-  import { connectionButtons, connectionTestFace, connectionTile } from "@glimstone/core";
+  import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile } from "@glimstone/core";
+  import Badge from "./Badge.svelte";
   import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
   import { IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.js";
@@ -42,15 +49,17 @@
 
   // A connected service or account as a compact row ("Connections" in the design
   // language): its mark lit on a tile the row's whole height, its name with any
-  // badges, one quiet line on how it stands, and at the end the app's own
-  // actions, then its test, edit and remove. A built-in button stands only where
-  // its handler is passed. The other props of a <div> go to the row.
-  let { name, mark, status, badges, children, control, test, actions, text, labelKeys, onTest, onEdit, onRemove, class: className, ...rest }: ConnectionRowProps = $props();
+  // badges and its state at the top right, one quiet line on where it leads,
+  // and at the end the app's own actions, then its test, edit and remove. A
+  // built-in button stands only where its handler is passed. The other props of
+  // a <div> go to the row.
+  let { name, mark, status, state, stateLabel, stateText = CONNECTION_STATE_TEXT, badges, children, control, test, actions, text, labelKeys, onTest, onEdit, onRemove, class: className, ...rest }: ConnectionRowProps = $props();
 
   // On a phone the buttons show their glyphs alone, so they keep to one line.
   const NARROW = 640;
 
   const tile = $derived(connectionTile(mark));
+  const badge = $derived(connectionStateBadge(state, stateText, stateLabel));
   const buttons = $derived(
     connectionButtons({ actions, test, text, labelKeys, onTest, onEdit, onRemove }, { test: IconCheck, edit: IconPencil, remove: IconTrash }).map((b) => {
       const face = connectionTestFace(b);
@@ -68,7 +77,12 @@
   <div class="glim-connection-main">
     <div class="glim-connection-head">
       <span class="glim-connection-name">{name}</span>
-      {#if badges}<span class="glim-connection-badges">{@render badges()}</span>{/if}
+      {#if badges || badge}
+        <span class="glim-connection-badges">
+          {@render badges?.()}
+          {#if badge}<Badge tone={badge.tone}>{badge.label}</Badge>{/if}
+        </span>
+      {/if}
       {@render control?.()}
     </div>
     <div class="glim-connection-foot">

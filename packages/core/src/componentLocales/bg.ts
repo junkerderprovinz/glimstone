@@ -116,6 +116,16 @@ export const bg: ComponentWords = {
     hide: "Скрий",
     badges: { running: "Изпълнява се", stopped: "Спряно" },
   },
+  connectionRow: {
+    ok: "Свързано",
+    unchecked: "Непроверено",
+    fail: "Няма връзка",
+    warn: "Ограничено",
+  },
+  spaceMeter: {
+    used: "{used} заети",
+    free: "{free} свободни от {total}",
+  },
   backupCard: {
     title: "Архив на настройките",
     hint: "Един файл съдържа всички настройки на {app}. Пази го на друго място и новата инсталация е само на един импорт разстояние.",

@@ -31,6 +31,8 @@ import type { PasswordFieldText } from "./passwordField.ts";
 import type { TimePickerText } from "./timePicker.ts";
 import type { RateFieldText } from "./rateField.ts";
 import { runsText, type RunsText } from "./runs.ts";
+import type { ConnectionStateText } from "./connectionRow.ts";
+import type { SpaceMeterText } from "./meter.ts";
 import { autoBackupCardText, type AutoBackupCardText } from "./autoBackupCard.ts";
 import { backupCardText, type BackupCardText } from "./backupCard.ts";
 import { settingsNavText, type SettingsNavText } from "./settingsNav.ts";
@@ -114,6 +116,9 @@ export interface ComponentText {
   timePicker: TimePickerText;
   rateField: RateFieldText;
   runs: RunsText;
+  /** The words of a connection row's state badge. */
+  connectionRow: ConnectionStateText;
+  spaceMeter: SpaceMeterText;
   autoBackupCard: AutoBackupCardText;
   backupCard: BackupCardText;
   versionCard: VersionCardText;
@@ -163,6 +168,8 @@ export function componentText(lang: string): ComponentText {
     timePicker: w.timePicker,
     rateField: w.rateField,
     runs: runsText(w.runs, code),
+    connectionRow: w.connectionRow,
+    spaceMeter: w.spaceMeter,
     autoBackupCard: autoBackupCardText(w),
     backupCard: backupCardText(w),
     versionCard: versionCardText(w.versionCard, code),

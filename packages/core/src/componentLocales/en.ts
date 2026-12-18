@@ -111,6 +111,16 @@ export const en: ComponentWords = {
     hide: "Hide",
     badges: { running: "Running", stopped: "Stopped" },
   },
+  connectionRow: {
+    ok: "Connected",
+    unchecked: "Not checked",
+    fail: "Not connected",
+    warn: "Limited",
+  },
+  spaceMeter: {
+    used: "{used} used",
+    free: "{free} of {total} free",
+  },
   backupCard: {
     title: "Settings backup",
     hint: "One file holds every setting of {app}. Keep it somewhere else, and a new install is one import away.",

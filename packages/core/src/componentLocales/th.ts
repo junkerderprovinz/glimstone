@@ -111,6 +111,16 @@ export const th: ComponentWords = {
     hide: "ซ่อน",
     badges: { running: "กำลังรัน", stopped: "หยุดแล้ว" },
   },
+  connectionRow: {
+    ok: "เชื่อมต่อแล้ว",
+    unchecked: "ยังไม่ได้ตรวจ",
+    fail: "ไม่ได้เชื่อมต่อ",
+    warn: "จำกัด",
+  },
+  spaceMeter: {
+    used: "ใช้ไป {used}",
+    free: "ว่าง {free} จาก {total}",
+  },
   backupCard: {
     title: "ข้อมูลสำรองของการตั้งค่า",
     hint: "ไฟล์เดียวเก็บการตั้งค่าทั้งหมดของ {app} เก็บไว้ที่อื่น แล้วการติดตั้งใหม่ก็ห่างแค่การนำเข้าครั้งเดียว",

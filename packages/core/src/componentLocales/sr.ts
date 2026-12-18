@@ -122,6 +122,16 @@ export const sr: ComponentWords = {
     hide: "Сакриј",
     badges: { running: "Извршава се", stopped: "Заустављено" },
   },
+  connectionRow: {
+    ok: "Повезано",
+    unchecked: "Није проверено",
+    fail: "Није повезано",
+    warn: "Ограничено",
+  },
+  spaceMeter: {
+    used: "{used} заузето",
+    free: "{free} слободно од {total}",
+  },
   backupCard: {
     title: "Резервна копија подешавања",
     hint: "Једна датотека садржи сва подешавања апликације {app}. Сачувај је негде другде и нова инсталација биће само један увоз далеко.",

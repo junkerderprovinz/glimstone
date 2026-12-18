@@ -116,6 +116,16 @@ export const nl: ComponentWords = {
     hide: "Verbergen",
     badges: { running: "Bezig", stopped: "Gestopt" },
   },
+  connectionRow: {
+    ok: "Verbonden",
+    unchecked: "Niet gecontroleerd",
+    fail: "Niet verbonden",
+    warn: "Beperkt",
+  },
+  spaceMeter: {
+    used: "{used} in gebruik",
+    free: "{free} van {total} vrij",
+  },
   backupCard: {
     title: "Back-up van de instellingen",
     hint: "Eén bestand bevat alle instellingen van {app}. Bewaar het ergens anders, dan is een nieuwe installatie één import verwijderd.",

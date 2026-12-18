@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { connectionButtons, connectionTestFace, connectionTile } from '../src/connectionRow.ts';
+import { readFileSync } from 'node:fs';
+import { CONNECTION_STATE_TEXT, connectionButtons, connectionPlace, connectionStateBadge, connectionTestFace, connectionTile } from '../src/connectionRow.ts';
+import { componentText } from '../src/componentTexts.ts';
 
 test('a brand stands on its own tile colour with its ink', () => {
   assert.deepEqual(connectionTile({ svg: '<svg/>', tile: '#192e45', ink: '#ffffff' }), {
@@ -82,4 +84,45 @@ test('each button runs its own handler', () => {
 test("Test, Edit and Remove wear the package's glyphs and an action of the app's its own", () => {
   const worn = connectionButtons({ actions: [{ ...mount, glyph: 'link' }], text, onTest: run, onEdit: run, onRemove: run }, glyphs).map((b) => b.glyph);
   assert.deepEqual(worn, ['link', 'check', 'pencil', 'trash']);
+});
+
+test('a state stands as a badge in its tone, in the words of the page', () => {
+  assert.deepEqual(connectionStateBadge('ok', CONNECTION_STATE_TEXT), { tone: 'ok', label: 'Connected' });
+  assert.deepEqual(connectionStateBadge('unchecked', CONNECTION_STATE_TEXT), { tone: 'neutral', label: 'Not checked' });
+  assert.deepEqual(connectionStateBadge('fail', CONNECTION_STATE_TEXT), { tone: 'fail', label: 'Not connected' });
+  assert.deepEqual(connectionStateBadge('warn', CONNECTION_STATE_TEXT), { tone: 'warn', label: 'Limited' });
+  assert.equal(connectionStateBadge('ok', componentText('de').connectionRow)?.label, 'Verbunden');
+});
+
+test("an app's own words for a state win over the table", () => {
+  assert.deepEqual(connectionStateBadge('warn', CONNECTION_STATE_TEXT, 'Only through the relay'), { tone: 'warn', label: 'Only through the relay' });
+});
+
+test('a row without a state has no state badge', () => {
+  assert.equal(connectionStateBadge(undefined, CONNECTION_STATE_TEXT), undefined);
+});
+
+test('where a connection leads is its host, without the scheme and the path', () => {
+  assert.equal(connectionPlace('https://cloud.example.org/remote.php/dav/files/maria'), 'cloud.example.org');
+  assert.equal(connectionPlace('sftp://nas.local:2222/backups'), 'nas.local:2222');
+  assert.equal(connectionPlace('10.234.78.7:9200'), '10.234.78.7:9200');
+  assert.equal(connectionPlace('webdav.example.org/dav'), 'webdav.example.org');
+  assert.equal(connectionPlace(''), '');
+});
+
+const CSS = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+
+function rule(selector: string): string {
+  const at = CSS.indexOf(`${selector} {`);
+  assert.ok(at >= 0, `no rule ${selector}`);
+  return CSS.slice(at + selector.length + 2, CSS.indexOf('}', at));
+}
+
+test('rows in a list are one height with their content in the middle, so their tiles line up', () => {
+  assert.match(rule('.glim-connection-list > .glim-connection'), /min-height: 7rem;/);
+  assert.match(rule('.glim-connection-list > .glim-connection > .glim-connection-main'), /justify-content: center;/);
+});
+
+test('a warning badge lays its wash over the card as the others do', () => {
+  assert.match(rule('.glim-connection-badges .glim-badge--warn'), /background: linear-gradient\(var\(--status-warn-bg\), var\(--status-warn-bg\)\) var\(--stone-surface\);/);
 });

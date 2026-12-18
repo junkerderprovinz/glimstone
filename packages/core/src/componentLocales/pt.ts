@@ -127,6 +127,16 @@ export const pt: ComponentWords = {
     hide: "Ocultar",
     badges: { running: "Em execução", stopped: "Parada" },
   },
+  connectionRow: {
+    ok: "Ligado",
+    unchecked: "Não verificado",
+    fail: "Sem ligação",
+    warn: "Limitado",
+  },
+  spaceMeter: {
+    used: "{used} em uso",
+    free: "{free} livres de {total}",
+  },
   backupCard: {
     title: "Backup das definições",
     hint: "Um único ficheiro guarda todas as definições do {app}. Guarda-o noutro sítio e uma instalação nova fica a uma importação de distância.",

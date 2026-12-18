@@ -116,6 +116,16 @@ export const hu: ComponentWords = {
     hide: "Elrejtés",
     badges: { running: "Fut", stopped: "Leállítva" },
   },
+  connectionRow: {
+    ok: "Csatlakozva",
+    unchecked: "Nincs ellenőrizve",
+    fail: "Nincs kapcsolat",
+    warn: "Korlátozott",
+  },
+  spaceMeter: {
+    used: "{used} foglalt",
+    free: "{free} szabad, összesen {total}",
+  },
   backupCard: {
     title: "Beállítások biztonsági mentése",
     hint: "Egyetlen fájl tartalmazza a(z) {app} összes beállítását. Tartsd máshol, és egy új telepítés csak egy importálásnyira lesz.",

@@ -275,3 +275,14 @@ test('the house pictures an app imports from the core are the files in art, byte
   assert.deepEqual(Object.keys(EMPTY_ART).sort(), files);
   for (const name of files) assert.equal(EMPTY_ART[name as keyof typeof EMPTY_ART], readFileSync(new URL(`${name}.svg`, dir), 'utf8'), name);
 });
+
+test('the pictures of the ways to add a target come with the core, each with its plus drifting and a spark circling', async () => {
+  const { EMPTY_ART } = await import('../src/emptyArt.ts');
+  for (const name of ['empty-cloud', 'empty-storage', 'empty-protocol', 'empty-shares', 'empty-drives'] as const) {
+    const svg = (EMPTY_ART as Record<string, string>)[name];
+    assert.ok(svg, name);
+    assert.match(svg, /class="glim-art glim-art-scene"/, name);
+    assert.match(svg, /data-part="add"[^>]*><g class="glim-art-pop glim-art-idle">/, name);
+    assert.match(svg, /<g class="glim-art-orbit">/, name);
+  }
+});

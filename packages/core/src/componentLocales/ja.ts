@@ -111,6 +111,16 @@ export const ja: ComponentWords = {
     hide: "隠す",
     badges: { running: "実行中", stopped: "停止" },
   },
+  connectionRow: {
+    ok: "接続済み",
+    unchecked: "未確認",
+    fail: "未接続",
+    warn: "制限あり",
+  },
+  spaceMeter: {
+    used: "{used} 使用中",
+    free: "{total} 中 {free} 空き",
+  },
   backupCard: {
     title: "設定のバックアップ",
     hint: "{app} の設定はすべて 1 つのファイルに入ります。別の場所に保管しておけば、新しいインストールもインポート 1 回で済みます。",

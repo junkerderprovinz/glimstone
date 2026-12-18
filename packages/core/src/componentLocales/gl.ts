@@ -121,6 +121,16 @@ export const gl: ComponentWords = {
     hide: "Agochar",
     badges: { running: "En curso", stopped: "Detida" },
   },
+  connectionRow: {
+    ok: "Conectado",
+    unchecked: "Sen comprobar",
+    fail: "Sen conexión",
+    warn: "Limitado",
+  },
+  spaceMeter: {
+    used: "{used} en uso",
+    free: "{free} libres de {total}",
+  },
   backupCard: {
     title: "Copia de seguridade dos axustes",
     hint: "Un só ficheiro garda todos os axustes de {app}. Gárdao noutro sitio e unha instalación nova estará a unha importación de distancia.",

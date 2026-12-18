@@ -111,6 +111,16 @@ export const tr: ComponentWords = {
     hide: "Gizle",
     badges: { running: "Çalışıyor", stopped: "Durduruldu" },
   },
+  connectionRow: {
+    ok: "Bağlı",
+    unchecked: "Denetlenmedi",
+    fail: "Bağlı değil",
+    warn: "Sınırlı",
+  },
+  spaceMeter: {
+    used: "{used} kullanılıyor",
+    free: "{free} boş, toplam {total}",
+  },
   backupCard: {
     title: "Ayarların yedeği",
     hint: "Tek bir dosya {app} uygulamasının tüm ayarlarını tutar. Onu başka bir yerde sakla, yeni bir kurulumda tek bir içe aktarma yeter.",

@@ -50,3 +50,14 @@ test('a choice tile has no arrow, and its picture rises a little when the tile l
   assert.match(rule('.glim-choice-art'), /transition: translate var\(--motion-control-dur\) var\(--motion-ease\)/);
   assert.match(rule(`${LIT} .glim-choice-art`), /translate: 0 -2px/);
 });
+
+test('a stacked choice tile puts its picture above its words, all at the start', () => {
+  const stacked = rule('.glim-choice--stacked');
+  assert.match(stacked, /grid-template-columns: minmax\(0, 1fr\);/);
+  assert.match(stacked, /align-content: start;/);
+  assert.match(stacked, /justify-items: start;/);
+});
+
+test('stacked choice tiles share a grid that fits as many to a line as have room', () => {
+  assert.match(rule('.glim-choice-grid'), /grid-template-columns: repeat\(auto-fit, minmax\(9rem, 1fr\)\);/);
+});

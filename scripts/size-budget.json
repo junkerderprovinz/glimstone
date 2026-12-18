@@ -1,15 +1,15 @@
 {
   "tokens.css": {
-    "gzip": 101376,
-    "brotli": 80896
+    "gzip": 102400,
+    "brotli": 81920
   },
   "tailwind-theme.css": {
     "gzip": 1779,
     "brotli": 1489
   },
   "@glimstone/core": {
-    "gzip": 364544,
-    "brotli": 287744
+    "gzip": 370176,
+    "brotli": 292864
   },
   "@glimstone/react": {
     "gzip": 61440,
@@ -28,8 +28,8 @@
     "brotli": 62976
   },
   "plugin glimstone.js": {
-    "gzip": 387072,
-    "brotli": 308736
+    "gzip": 392704,
+    "brotli": 312832
   },
   "plugin fortress-card.js": {
     "gzip": 65024,

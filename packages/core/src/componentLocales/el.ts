@@ -121,6 +121,16 @@ export const el: ComponentWords = {
     hide: "Απόκρυψη",
     badges: { running: "Εκτελείται", stopped: "Διακόπηκε" },
   },
+  connectionRow: {
+    ok: "Συνδέθηκε",
+    unchecked: "Δεν ελέγχθηκε",
+    fail: "Χωρίς σύνδεση",
+    warn: "Περιορισμένη",
+  },
+  spaceMeter: {
+    used: "{used} σε χρήση",
+    free: "{free} ελεύθερα από {total}",
+  },
   backupCard: {
     title: "Αντίγραφο ασφαλείας ρυθμίσεων",
     hint: "Ένα αρχείο περιέχει όλες τις ρυθμίσεις του {app}. Κράτησέ το κάπου αλλού και μια νέα εγκατάσταση απέχει μόνο μία εισαγωγή.",

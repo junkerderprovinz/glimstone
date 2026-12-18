@@ -118,6 +118,16 @@ export const cs: ComponentWords = {
     hide: "Skrýt",
     badges: { running: "Běží", stopped: "Zastaveno" },
   },
+  connectionRow: {
+    ok: "Připojeno",
+    unchecked: "Neověřeno",
+    fail: "Nepřipojeno",
+    warn: "Omezeno",
+  },
+  spaceMeter: {
+    used: "{used} obsazeno",
+    free: "{free} volných z {total}",
+  },
   backupCard: {
     title: "Záloha nastavení",
     hint: "Jeden soubor obsahuje všechna nastavení {app}. Ulož ho jinam a nová instalace bude jen jeden import daleko.",

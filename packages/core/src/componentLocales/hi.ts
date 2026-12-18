@@ -111,6 +111,16 @@ export const hi: ComponentWords = {
     hide: "छिपाएँ",
     badges: { running: "चल रहा है", stopped: "रोका गया" },
   },
+  connectionRow: {
+    ok: "कनेक्टेड",
+    unchecked: "जाँचा नहीं गया",
+    fail: "कनेक्ट नहीं",
+    warn: "सीमित",
+  },
+  spaceMeter: {
+    used: "{used} इस्तेमाल में",
+    free: "{total} में से {free} खाली",
+  },
   backupCard: {
     title: "सेटिंग्स का बैकअप",
     hint: "एक फ़ाइल में {app} की सारी सेटिंग्स होती हैं। इसे कहीं और रखें, तो नया इंस्टॉल बस एक आयात दूर होगा।",
