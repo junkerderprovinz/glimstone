@@ -60,6 +60,7 @@ GlimStone 5.2.3 adds what an app needs to show its storage targets, its runs and
 
 - **The relay card's fields keep their height in a wide card.** A line under a field could take height from the field above it, which squeezed the proxy field to half its height in ArrowLoop.
 - **A picture keeps its shaded half in a dark window.** On the dark theme a picture's stone shade came out almost as light as a dialog's surface, so the bell in KnightLoader's empty Events window showed only its lit half. The shade now keeps more of the stone there. OLED and the light theme are unchanged.
+- **A running badge stays readable while it pulses.** RunDays' Running badge dimmed its words to 45% on every beat, so in the light theme they fell below the contrast a label needs. It now stays fully opaque and sends out the accent ring the live status dot uses.
 
 ## 5.2.2 - 2026-12-15
 

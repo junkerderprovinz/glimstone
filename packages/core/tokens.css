@@ -1873,7 +1873,8 @@
   }
   /* A live status dot, the accent dot of a running row, stays fully opaque and
      sends a ring of the accent outward, which reads as "running" without the
-     dot itself dimming. */
+     dot itself dimming. A live badge does the same, since its words would fall
+     under the contrast a label needs halfway through a dim. */
   @keyframes glim-live-ring {
     0%       { box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 55%, transparent); }
     70%, to  { box-shadow: 0 0 0 var(--motion-live-reach, 0px) transparent; }
@@ -1903,7 +1904,7 @@
         glim-fade-in var(--motion-toast-dur) ease-out backwards;
     }
     .glim-live { animation: glim-pulse var(--motion-pulse-dur) ease-in-out infinite; }
-    .glim-status-dot.glim-live {
+    :is(.glim-status-dot, .glim-badge).glim-live {
       opacity: 1;
       animation: glim-live-ring var(--motion-pulse-dur) ease-out infinite;
     }

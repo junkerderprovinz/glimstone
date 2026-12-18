@@ -9710,6 +9710,13 @@ test.describe("RunDays", () => {
     await expect(list(page).getByRole("button", { name: /Scans/ }).locator(".glim-badge")).toHaveText("Stopped");
   });
 
+  test("[days-live-badge] a running badge keeps its words fully opaque and sends out rings in the accent", async ({ page }) => {
+    await open(page, "/components/run-days");
+    const running = list(page).getByRole("button", { name: /Photos/ }).locator(".glim-badge");
+    expect(await running.evaluate((e) => getComputedStyle(e).animationName)).toBe("glim-live-ring");
+    expect(await running.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+  });
+
   test("[days-phone] on a phone what a run did moves 2px under its name", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "/components/run-days");

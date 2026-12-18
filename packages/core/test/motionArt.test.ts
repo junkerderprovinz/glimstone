@@ -131,8 +131,8 @@ test('a success blooms a ring outward and pops on the spring', () => {
   assert.doesNotMatch(ring, /scale:/);
 });
 
-test('a live status dot sends out a ring and stays opaque', () => {
-  const { body, at } = rule('.glim-status-dot.glim-live');
+test('a live status dot and a live badge send out a ring and stay opaque', () => {
+  const { body, at } = rule(':is(.glim-status-dot, .glim-badge).glim-live');
   assert.equal(mediaAt(at), NO_PREFERENCE);
   assert.match(body, /glim-live-ring var\(--motion-pulse-dur\) ease-out infinite/);
   assert.match(body, /opacity: 1;/);
