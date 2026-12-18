@@ -29,6 +29,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **`AutoBackupCard` takes `credentials` and `onCredentials`** (`v-model:credentials` in Vue): a switch in the protection band that takes the stored credentials into backups and exports. It only turns on once the copies are locked, by a backup password or the app's key, and says why while they are not. Core adds `backupCredentialsRow`.
 - **`AutoBackupCard` takes `stored`**, how many copies the folder holds, for the bar in its status band. Core adds `backupStatusLine`, `nextBackup`, `backupSlots`, `backupKept` and `backupGuard`.
 - **`EmptyState` takes `art`**, the name of a house picture from core's `EMPTY_ART`, in React, Vue, Solid and Svelte. It stands in the glyph's place at 6rem. `EMPTY_ART` holds every empty-state picture of `art/` as markup, so an app can show the same picture in a tile it builds itself, and `signInCardArt(card, state)` names the one a sign-in card shows.
+- **`ConfirmButton` takes `fit`** in React, Vue, Solid and Svelte, false when missing. With `fit` a button with words rests as wide as its own glyph and words, grows to show the question while it asks, and shrinks back once it rests. Without it the button keeps holding the width of its question at rest, as before.
 
 ## 🧩 Adopting apps
 

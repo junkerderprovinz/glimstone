@@ -3311,6 +3311,15 @@ import { ConfirmButton } from "@glimstone/react";
         </li>
         <li>It replaces a confirm window with a typed name, and a switch that asks the same thing a second time.</li>
       </ul>
+      <H2>Fitting its words</H2>
+      <p>
+        With words a confirm button holds the width of its question even at rest, so pressing it never moves the row.
+        Where that leaves a short verb in a wide box, pass <code>fit</code>: the button rests as wide as its own glyph and
+        words, grows to show the question while it asks, and shrinks back once it rests. It drops the floor of its width
+        stage down to the smallest one, as the answers in a window&apos;s foot do. In the reactive mode it keeps the floor,
+        so its words still open inside a box that was always their size.
+      </p>
+      <Demo name="ConfirmButtonFit" />
       <H2>Behaviour</H2>
       <ContractTable of="ConfirmButton" />
       <H2>API</H2>
