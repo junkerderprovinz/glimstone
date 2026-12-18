@@ -6137,8 +6137,8 @@ test.describe("Meter", () => {
     const track = await box(media);
     expect(track.height).toBe(8);
     expect(track.width).toBeLessThanOrEqual(416);
-    await expect(legend).toHaveText(["1.6 TB in use", "2.4 TB of 4 TB free"]);
-    await expect(media).toHaveAttribute("aria-valuetext", "1.6 TB in use, 2.4 TB of 4 TB free");
+    await expect(legend).toHaveText(["1.5 TB in use", "2.2 TB of 3.6 TB free"]);
+    await expect(media).toHaveAttribute("aria-valuetext", "1.5 TB in use, 2.2 TB of 3.6 TB free");
     await expect(media).toHaveAttribute("aria-valuenow", "40");
     await expect(space.locator(".glim-meter-space-legend")).toHaveAttribute("aria-hidden", "true");
     expect(await space.locator(".glim-meter-space-legend").evaluate((e) => getComputedStyle(e).fontVariantNumeric)).toContain("tabular-nums");

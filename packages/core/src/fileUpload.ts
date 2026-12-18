@@ -31,12 +31,16 @@ export const FILE_UPLOAD_TEXT: FileUploadText = fileUploadText(en.fileUpload, "e
 
 const UNITS = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"] as const;
 
-/** A file's size in the largest unit that keeps it at one or more, in the page's language. */
+/**
+ * A size in the largest unit that keeps it at one or more, in the page's
+ * language. It counts in steps of 1024, as the systems the apps run on do, so a
+ * 4 TB disk reads as the 3.6 TB its own tools show.
+ */
 export function formatFileSize(bytes: number, locale?: string): string {
   let unit = 0;
   let value = bytes;
-  while (value >= 1000 && unit < UNITS.length - 1) {
-    value /= 1000;
+  while (value >= 1024 && unit < UNITS.length - 1) {
+    value /= 1024;
     unit++;
   }
   return new Intl.NumberFormat(locale, {

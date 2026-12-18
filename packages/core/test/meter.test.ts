@@ -22,22 +22,22 @@ test('a meter with a warning level takes the warning colour from there and the f
 });
 
 test('a space meter says what is in use on one side and what is free of the whole on the other', () => {
-  const view = spaceMeterView({ used: 63e6, total: 100e6 }, SPACE_METER_TEXT, 'en')!;
+  const view = spaceMeterView({ used: 63 * 1024 ** 2, total: 100 * 1024 ** 2 }, SPACE_METER_TEXT, 'en')!;
   assert.equal(view.value, 0.63);
   assert.equal(view.used, '63 MB in use');
   assert.equal(view.free, '37 MB of 100 MB free');
 });
 
 test('a space meter writes its figures the way the page language does', () => {
-  const view = spaceMeterView({ used: 1.02e12, total: 1.8e12 }, componentText('de').spaceMeter, 'de')!;
+  const view = spaceMeterView({ used: 1024 ** 4, total: 1.8 * 1024 ** 4 }, componentText('de').spaceMeter, 'de')!;
   // ICU keeps some units to their figure with a no-break space and others not.
   const plain = (s: string) => s.replace(/\s/g, ' ');
   assert.equal(plain(view.used), '1 TB belegt');
-  assert.equal(plain(view.free), '780 GB von 1,8 TB frei');
+  assert.equal(plain(view.free), '819 GB von 1,8 TB frei');
 });
 
 test('a space meter works out what is in use from what is free', () => {
-  const view = spaceMeterView({ free: 25e9, total: 100e9 }, SPACE_METER_TEXT, 'en')!;
+  const view = spaceMeterView({ free: 25 * 1024 ** 3, total: 100 * 1024 ** 3 }, SPACE_METER_TEXT, 'en')!;
   assert.equal(view.value, 0.75);
   assert.equal(view.used, '75 GB in use');
 });

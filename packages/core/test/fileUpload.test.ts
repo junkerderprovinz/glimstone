@@ -2,19 +2,23 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { FILE_UPLOAD_TEXT, formatFileSize, uploadProgressView } from '../src/fileUpload.ts';
 
-test('a size takes the largest unit that keeps it at one or more', () => {
+test('a size takes the largest unit that keeps it at one or more, in steps of 1024', () => {
   assert.equal(formatFileSize(512, 'en'), '512 byte');
-  assert.equal(formatFileSize(2_400, 'en'), '2.4 kB');
-  assert.equal(formatFileSize(15_300_000, 'en'), '15.3 MB');
-  assert.equal(formatFileSize(3_000_000_000, 'en'), '3 GB');
+  assert.equal(formatFileSize(2_458, 'en'), '2.4 kB');
+  assert.equal(formatFileSize(16_043_213, 'en'), '15.3 MB');
+  assert.equal(formatFileSize(3 * 1024 ** 3, 'en'), '3 GB');
+});
+
+test('a 4 TB disk reads as the 3.6 TB a system shows for it', () => {
+  assert.equal(formatFileSize(4e12, 'en'), '3.6 TB');
 });
 
 test('three digits before the point need none after it', () => {
-  assert.equal(formatFileSize(245_600_000, 'en'), '246 MB');
+  assert.equal(formatFileSize(245.6 * 1024 ** 2, 'en'), '246 MB');
 });
 
 test('a size is written in the language of the page', () => {
-  assert.equal(formatFileSize(2_400, 'de'), '2,4 kB');
+  assert.equal(formatFileSize(2_458, 'de'), '2,4 kB');
 });
 
 test('a refused file is named with its reason', () => {
