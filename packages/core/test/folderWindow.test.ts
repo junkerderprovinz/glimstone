@@ -103,7 +103,7 @@ test('the search narrows by name, in any case, and an empty one keeps every fold
 
 test('the window has its words in every language, German in du-form', () => {
   assert.deepEqual(componentText('en').folderWindow, FOLDER_WINDOW_TEXT);
-  assert.equal(componentText('de').folderWindow.selected, 'Ausgewählt');
+  assert.equal(componentText('de').folderWindow.selected, 'Gewählt');
   assert.equal(componentText('de').folderWindow.search, 'Ordner suchen');
   assert.equal(componentText('de').folderWindow.retry, 'Noch mal versuchen');
 });
