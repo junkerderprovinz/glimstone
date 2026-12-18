@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { FieldRow, PathField, Tree, Window, type TreeNode } from "@glimstone/react";
+import { FOLDER_WINDOW_TEXT } from "@glimstone/core";
+import { FOLDER_START, browseFolders, makeFolder } from "../folderData";
 import { Glyph } from "../glyph";
 
 const FOLDERS: Record<string, { name: string; kids: boolean }[]> = {
@@ -33,6 +35,7 @@ const parents = (path: string) => path.split("/").filter(Boolean).map((_, i, all
 
 export default function PathFieldBasic() {
   const [path, setPath] = useState("/mnt/user/media");
+  const [backups, setBackups] = useState(FOLDER_START);
   const [picked, setPicked] = useState("");
   const [asked, setAsked] = useState<{ chosen: string; answer: (path: string | null) => void } | null>(null);
   const finish = (answer: string | null) => {
@@ -57,6 +60,9 @@ export default function PathFieldBasic() {
           <PathField value={path} onChange={setPath} pick={() => null} />
         </FieldRow>
       </div>
+      <FieldRow label="Backups">
+        <PathField value={backups} onChange={setBackups} folders={{ browse: browseFolders, makeFolder, text: FOLDER_WINDOW_TEXT }} text={{ pick: "Browse" }} />
+      </FieldRow>
       <FieldRow label="Short">
         <PathField value={path} onChange={setPath} pick={() => null} width="medium" />
       </FieldRow>

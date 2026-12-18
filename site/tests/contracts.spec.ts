@@ -4177,6 +4177,226 @@ test.describe("PathField", () => {
     await expect(input).not.toHaveAttribute("aria-invalid", "true");
     await expect(folder.locator('.glim-field-error:not([data-closing])')).toHaveCount(0);
   });
+
+  test("[path-folders] with folders the button opens the folder window, and its folder lands in the field", async ({ page }) => {
+    await open(page, "/components/path-field");
+    const backups = demo(page).getByRole("textbox", { name: "Backups", exact: true });
+    await demo(page).getByRole("button", { name: "Browse" }).click();
+    const win = page.getByRole("dialog", { name: "Choose a folder" });
+    await expect(win.locator(".glim-folder-band")).toContainText("/mnt/user/backups");
+    await win.getByRole("button", { name: "arrowloop", exact: true }).click();
+    await expect(win.locator(".glim-folder-band")).toContainText("arrowloop");
+    await win.getByRole("button", { name: "Use this folder" }).click();
+    await expect(win).toBeHidden();
+    await expect(backups).toHaveValue("/mnt/user/backups/arrowloop");
+    await expect(backups).toBeFocused();
+  });
+});
+
+test.describe("FolderWindow", () => {
+  const demo = (page: Page) => stage(page, "FolderWindowBasic");
+  const win = (page: Page) => page.getByRole("dialog", { name: "Choose a folder" });
+  const band = (page: Page) => win(page).locator(".glim-folder-band");
+  const list = (page: Page) => win(page).locator(".glim-folder-list");
+  const folders = (page: Page) => list(page).locator(".glim-folder-row:has(.glim-folder-name)");
+  const names = (page: Page) => folders(page).evaluateAll((all) => all.map((r) => r.textContent?.trim()));
+  const search = (page: Page) => win(page).getByRole("searchbox", { name: "Search folders" });
+  const row = (page: Page, name: string) => list(page).getByRole("button", { name, exact: true });
+  const choose = (page: Page) => win(page).getByRole("button", { name: "Use this folder" });
+  const picked = (page: Page) => demo(page).locator("output");
+
+  async function show(page: Page, opener = "Choose a folder", look?: Record<string, unknown>) {
+    await open(page, "/components/folder-window", look);
+    await demo(page).getByRole("button", { name: opener }).click();
+    await expect(win(page)).toBeVisible();
+  }
+
+  test("[folder-dialog] a dialog named by its notch, at its start, the search focused, Cancel and Use this folder in its foot", async ({ page }) => {
+    await show(page);
+    await expect(win(page)).toHaveAttribute("aria-modal", "true");
+    await expect(search(page)).toBeFocused();
+    await expect(band(page)).toContainText("/mnt/user/backups");
+    expect(await names(page)).toEqual(["arrowloop", "bombvault", "rechner"]);
+    await expect(win(page).locator(".glim-modal-foot .glim-window-actions button")).toHaveText(["Cancel", "Use this folder"]);
+  });
+
+  test("[folder-band] Selected names the folder, every folder on its way opens it, the last stands bold", async ({ page }) => {
+    await show(page);
+    await expect(band(page)).toContainText("Selected");
+    await expect(band(page).getByRole("button")).toHaveText(["/", "mnt", "user"]);
+    const last = band(page).locator(".glim-folder-crumb--here");
+    await expect(last).toHaveText("backups");
+    expect(Number(await last.evaluate((e) => getComputedStyle(e).fontWeight))).toBeGreaterThanOrEqual(600);
+    await band(page).getByRole("button", { name: "user" }).click();
+    await expect(band(page).locator(".glim-folder-crumb--here")).toHaveText("user");
+    expect(await names(page)).toEqual(["appdata", "backups", "media"]);
+  });
+
+  test("[folder-open] a row opens its folder, the band follows and the search empties", async ({ page }) => {
+    await show(page);
+    await search(page).fill("bomb");
+    await row(page, "bombvault").click();
+    await expect(band(page).locator(".glim-folder-crumb--here")).toHaveText("bombvault");
+    await expect(search(page)).toHaveValue("");
+    await expect(list(page)).toContainText("No folders in here.");
+  });
+
+  test("[folder-up] one level up lists the folder above, and from a drive's top the places", async ({ page }) => {
+    await show(page);
+    await row(page, "One level up").click();
+    await expect(band(page).locator(".glim-folder-crumb--here")).toHaveText("user");
+    await band(page).getByRole("button", { name: "/" }).click();
+    await expect(band(page).locator(".glim-folder-crumb--here")).toHaveText("/");
+    await row(page, "One level up").click();
+    await expect(band(page)).toContainText("Drives and roots");
+    expect(await names(page)).toEqual(["/"]);
+    await expect(row(page, "One level up")).toHaveCount(0);
+  });
+
+  test("[folder-search] the rows narrow by name in any case, and one sentence says when none fits", async ({ page }) => {
+    await show(page);
+    await search(page).fill("LOOP");
+    expect(await names(page)).toEqual(["arrowloop"]);
+    await search(page).fill("zzz");
+    await expect(folders(page)).toHaveCount(0);
+    await expect(list(page)).toContainText("No folder matches.");
+  });
+
+  test("[folder-search-clear] the grey button or Escape empties the search, a second Escape closes", async ({ page }) => {
+    await show(page);
+    await search(page).fill("arr");
+    await win(page).getByRole("button", { name: "Clear search" }).click();
+    await expect(search(page)).toHaveValue("");
+    await expect(search(page)).toBeFocused();
+    await search(page).fill("arr");
+    await page.keyboard.press("Escape");
+    await expect(search(page)).toHaveValue("");
+    await expect(win(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(win(page)).toBeHidden();
+  });
+
+  test("[folder-arrows] ArrowDown walks from the search down the rows, ArrowUp from the first row back", async ({ page }) => {
+    await show(page);
+    await page.keyboard.press("ArrowDown");
+    await expect(row(page, "One level up")).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(row(page, "arrowloop")).toBeFocused();
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("ArrowUp");
+    await expect(search(page)).toBeFocused();
+  });
+
+  test("[folder-new] New folder is the last row; Enter makes and opens it, Escape gives up the name only", async ({ page }) => {
+    await show(page);
+    await expect(list(page).locator(".glim-folder-row").last()).toHaveText("New folder");
+    await row(page, "New folder").click();
+    const name = win(page).getByRole("textbox", { name: "New folder" });
+    await expect(name).toBeFocused();
+    await name.fill("fresh");
+    await page.keyboard.press("Enter");
+    await expect(band(page).locator(".glim-folder-crumb--here")).toHaveText("fresh");
+    await expect(list(page)).toContainText("No folders in here.");
+    await row(page, "New folder").click();
+    await win(page).getByRole("textbox", { name: "New folder" }).fill("gone");
+    await page.keyboard.press("Escape");
+    await expect(win(page)).toBeVisible();
+    await expect(win(page).getByRole("textbox", { name: "New folder" })).toHaveCount(0);
+    await expect(row(page, "New folder")).toBeFocused();
+  });
+
+  test("[folder-new-refused] a refused name says why and stays to be fixed", async ({ page }) => {
+    await show(page);
+    await row(page, "New folder").click();
+    const name = win(page).getByRole("textbox", { name: "New folder" });
+    await name.fill("a/b");
+    await win(page).getByRole("button", { name: "Create" }).click();
+    await expect(win(page).locator(".glim-folder-error")).toHaveText("A folder name cannot hold a slash.");
+    await expect(name).toHaveValue("a/b");
+  });
+
+  test("[folder-hidden] the switch at the foot's start lists hidden folders, and the app keeps its state", async ({ page }) => {
+    await show(page);
+    const flip = win(page).locator(".glim-window-start").getByRole("switch", { name: "Show hidden folders" });
+    await row(page, "One level up").click();
+    expect(await names(page)).toEqual(["appdata", "backups", "media"]);
+    await flip.click();
+    await expect(flip).toHaveAttribute("aria-checked", "true");
+    await expect(row(page, ".Recycle.Bin")).toBeVisible();
+    await win(page).getByRole("button", { name: "Cancel" }).click();
+    await demo(page).getByRole("button", { name: "Choose a folder" }).click();
+    await expect(win(page).getByRole("switch", { name: "Show hidden folders" })).toHaveAttribute("aria-checked", "true");
+    await row(page, "One level up").click();
+    await expect(row(page, ".Recycle.Bin")).toBeVisible();
+  });
+
+  test("[folder-places] places stand as tiles above the search; a tile opens, a whole place is handed over", async ({ page }) => {
+    await show(page);
+    const tiles = win(page).locator(".glim-provider-pick button.glim-readme-btn");
+    await expect(tiles).toHaveCount(3);
+    const tilesBottom = await win(page).locator(".glim-provider-pick").evaluate((e) => e.getBoundingClientRect().bottom);
+    const searchTop = await search(page).evaluate((e) => e.closest(".glim-folder-search")!.getBoundingClientRect().top);
+    expect(tilesBottom).toBeLessThan(searchTop);
+    await win(page).getByRole("button", { name: /^Family NAS/ }).click();
+    await expect(band(page)).toContainText("Family NAS:");
+    expect(await names(page)).toEqual(["media", "photos"]);
+    await row(page, "photos").click();
+    await expect(band(page)).toContainText("Family NAS: photos");
+    await win(page).getByRole("button", { name: /^USB stick/ }).click();
+    await expect(win(page)).toBeHidden();
+    await expect(picked(page)).toHaveText("Picked: /mnt/disks/usb");
+  });
+
+  test("[folder-choose] Use this folder hands over the open folder, and waits at the top and while reading", async ({ page }) => {
+    await show(page, "Start somewhere unknown");
+    await expect(choose(page)).toBeDisabled();
+    await row(page, "/").click();
+    await row(page, "mnt").click();
+    await row(page, "user").click();
+    await row(page, "media").click();
+    await expect(choose(page)).toBeDisabled();
+    await expect(row(page, "films")).toBeVisible();
+    await choose(page).click();
+    await expect(win(page)).toBeHidden();
+    await expect(picked(page)).toHaveText("Picked: /mnt/user/media");
+  });
+
+  test("[folder-busy] the band names the folder at once and the list says it is reading", async ({ page }) => {
+    await show(page);
+    await row(page, "One level up").click();
+    await row(page, "media").click();
+    await expect(band(page).locator(".glim-folder-crumb--here")).toHaveText("media");
+    await expect(list(page)).toContainText("Listing the folders…");
+    await expect(row(page, "backups")).toHaveCount(0);
+    await expect(row(page, "films")).toBeVisible();
+  });
+
+  test("[folder-start] a start that cannot be listed opens the top of the tree", async ({ page }) => {
+    await show(page, "Start somewhere unknown");
+    await expect(band(page)).toContainText("Drives and roots");
+    expect(await names(page)).toEqual(["/"]);
+    await expect(win(page).locator(".glim-folder-error")).toHaveCount(0);
+  });
+
+  test("[folder-error] a folder that cannot be listed says why and the last listing stays", async ({ page }) => {
+    await show(page);
+    await band(page).getByRole("button", { name: "mnt" }).click();
+    await row(page, "locked").click();
+    await expect(win(page).locator(".glim-folder-error")).toHaveText("Permission denied: /mnt/locked");
+    await expect(band(page).locator(".glim-folder-crumb--here")).toHaveText("mnt");
+    expect(await names(page)).toEqual(["disk1", "locked", "user"]);
+  });
+
+  test("[folder-hue] opened from a card with a rainbow position, the window wears its colour", async ({ page }) => {
+    await open(page, "/components/folder-window", { rainbow: "on" });
+    const opener = demo(page).getByRole("button", { name: "Choose a folder" });
+    const cardAccent = await opener.evaluate((el) => getComputedStyle(el).getPropertyValue("--accent").trim());
+    const pageAccent = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--accent").trim());
+    expect(cardAccent).not.toBe(pageAccent);
+    await opener.click();
+    await expect(win(page)).toHaveClass(/glim-hue/);
+    expect(await win(page).evaluate((el) => getComputedStyle(el).getPropertyValue("--accent").trim())).toBe(cardAccent);
+  });
 });
 
 test.describe("Tree", () => {

@@ -58,6 +58,7 @@ export { default as Notice, type NoticeProps, type NoticeText, type NoticeTone }
 export { default as NumberField, type NumberFieldProps } from "./NumberField.svelte";
 export { default as RateField, type RateFieldProps, type RateFieldText, type RateUnit } from "./RateField.svelte";
 export { default as PasswordField, type PasswordFieldProps } from "./PasswordField.svelte";
+export { default as FolderWindow, type FolderEntry, type FolderListing, type FolderWindowPlace, type FolderWindowProps, type FolderWindowSource, type FolderWindowText } from "./FolderWindow.svelte";
 export { default as PathField, type PathFieldProps } from "./PathField.svelte";
 export { default as PaypalDialog, type PaypalDialogProps, type PaypalSelectorProps } from "./PaypalDialog.svelte";
 export { default as PickerWindow, type PickBadge, type PickGroup, type PickerItem, type PickerText, type PickerWindowProps, type TileMark } from "./PickerWindow.svelte";
@@ -97,7 +98,7 @@ export { useDismissed } from "./dismissed.svelte.js";
 export { useConfirm, useDialogKeys, type ConfirmOptions, type ConfirmText } from "./confirm.svelte.js";
 export { useFieldName } from "./fieldName.js";
 export { deviceGlyph } from "./fortressParts.js";
-export { glyphFor, IconBack, IconCalendar, IconCancel, IconClock, IconCheck, IconClose, IconCopy, IconExpand, IconEye, IconEyeOff, IconFolderOpen, IconForward, IconMore, IconPause, IconPencil, IconPlay, IconResetArrow, IconSearch, IconStar, IconTrash, IconUpload, IconWindowMaximise, IconWindowMinimise, IconWindowRestore, setGlyphResolver } from "./glyphs.js";
+export { glyphFor, IconAdd, IconBack, IconCalendar, IconCancel, IconClock, IconCheck, IconClose, IconCopy, IconExpand, IconEye, IconEyeOff, IconFolder, IconFolderOpen, IconForward, IconMore, IconPause, IconPencil, IconPlay, IconResetArrow, IconSearch, IconStar, IconTrash, IconUpload, IconWindowMaximise, IconWindowMinimise, IconWindowRestore, setGlyphResolver } from "./glyphs.js";
 export * from "./portalHue.svelte.js";
 export { useTipBubble, type TipBubble, type TipBubbleOptions } from "./bubble.svelte.js";
 export * from "./useDragArmed.svelte.js";

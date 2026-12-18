@@ -49,6 +49,7 @@ export * from "./Notice.tsx";
 export * from "./NumberField.tsx";
 export * from "./RateField.tsx";
 export * from "./PasswordField.tsx";
+export * from "./FolderWindow.tsx";
 export * from "./PathField.tsx";
 export * from "./PaypalDialog.tsx";
 export * from "./PickerWindow.tsx";

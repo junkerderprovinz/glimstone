@@ -3358,6 +3358,179 @@
     .glim-pick-window .glim-provider-pick { gap: var(--space-4); }
   }
 
+  /* A picker's tiles stand half again as tall as a README button, with the
+     mark grown to match, so a brand reads at a glance. A wordmark keeps the
+     room it has, since it already spans the tile. */
+  .glim-pick-window .glim-provider-pick .glim-readme-btn { height: 4.375rem; }
+  .glim-pick-window .glim-provider-pick .glim-readme-btn-mark:not(.glim-readme-btn-mark--wordmark) {
+    width: 2.5rem;
+    height: 2rem;
+    inset-inline-start: 1rem;
+  }
+  .glim-pick-window .glim-provider-pick .glim-readme-btn-mark:not(.glim-readme-btn-mark--wordmark) ~ .glim-readme-btn-text { inset-inline-start: 4rem; }
+  /* Where the screen has room, the window widens to four tiles a row. */
+  @media (min-width: 68rem) {
+    .glim-window.glim-pick-window { max-width: 64rem; }
+    .glim-pick-window .glim-provider-pick {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+  }
+  /* The first group's eyebrow would only repeat the notch, unless it carries
+     a badge or an (i) the notch does not. */
+  .glim-pick-scroll > .glim-pick-section:first-child > .glim-pick-eyebrow:not(:has([data-glim="Badge"], .glim-info-icon)) { display: none; }
+  /* 24px on every side of the tiles: under the notch's badge, at the sides,
+     above the buttons and under them. */
+  .glim-window.glim-pick-window { padding-bottom: var(--space-4); }
+  .glim-pick-window > .glim-window-body { padding-top: calc(var(--space-11) + var(--space-5)); }
+  .glim-pick-window:not(.glim-pick-window--form) > .glim-window-body { padding-bottom: var(--space-4); }
+
+  /* The folder window (FolderWindow): the Selected band on top, whose folders
+     open with a click, the places as tiles, and the search over the open
+     folder's list as one block, New folder its last row. The switch for
+     hidden folders stands at the start of the foot. */
+  .glim-window.glim-folder-window { max-width: 42rem; }
+  .glim-folder-window > .glim-window-body { gap: var(--space-11); }
+  .glim-folder-band {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-5) var(--space-7);
+    border-radius: var(--radius-nested);
+    background-color: color-mix(in oklab, var(--accent) 12%, var(--stone-surface2));
+  }
+  .glim-folder-band-label {
+    flex: none;
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
+  }
+  .glim-folder-path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    min-width: 0;
+    font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: var(--text-body);
+  }
+  .glim-folder-path > span { white-space: pre; }
+  .glim-folder-sep { color: var(--stone-text-sub); }
+  .glim-folder-crumb {
+    color: var(--accent-ink);
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .glim-folder-crumb:hover { text-decoration-style: solid; }
+  .glim-folder-crumb--here,
+  .glim-folder-top {
+    font-weight: var(--font-weight-strong);
+    color: var(--stone-text);
+  }
+  .glim-folder-top {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-body);
+  }
+  .glim-folder-mark {
+    display: inline-grid;
+    flex: none;
+    color: var(--accent);
+  }
+  .glim-folder-error {
+    margin: 0;
+    font-size: var(--text-subline);
+    color: var(--status-fail-text);
+  }
+  .glim-folder-browse {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .glim-input.glim-folder-search {
+    border-radius: var(--radius-nested);
+    padding-inline: var(--space-6) var(--space-1);
+    gap: var(--space-5);
+  }
+  .glim-folder-search .glim-glyph-field-input { font-size: var(--text-body); }
+  .glim-folder-search .glim-glyph-field-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+  .glim-folder-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 20rem;
+    margin: 0;
+    padding: var(--space-3);
+    overflow-y: auto;
+    list-style: none;
+  }
+  .glim-folder-row,
+  .glim-folder-note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    width: 100%;
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-control);
+  }
+  .glim-folder-row {
+    text-align: start;
+    font-size: var(--text-body);
+    color: var(--stone-text);
+    cursor: pointer;
+    transition: background-color var(--motion-control-dur) var(--motion-ease), color var(--motion-control-dur) var(--motion-ease);
+  }
+  .glim-folder-row--up,
+  .glim-folder-row--new { color: var(--stone-text-sub); }
+  .glim-folder-row--up { font-size: var(--text-meta); }
+  .glim-folder-row:is(:hover, :focus-visible) {
+    background-color: color-mix(in oklab, var(--accent) 12%, transparent);
+    color: var(--stone-text);
+  }
+  .glim-folder-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: var(--font-weight-medium);
+  }
+  .glim-folder-chevron {
+    display: inline-grid;
+    flex: none;
+    color: var(--stone-text-sub);
+  }
+  :is(.glim-folder-chevron, .glim-folder-row--up):dir(rtl) svg { scale: -1 1; }
+  .glim-folder-note {
+    font-size: var(--text-subline);
+    color: var(--stone-text-muted);
+  }
+  .glim-folder-naming {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3);
+  }
+  .glim-folder-naming > .glim-input {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+  /* The switch leads, as in a settings row read from the start, and its words
+     stay quiet beside the buttons. */
+  .glim-folder-window .glim-window-start .glim-toggle {
+    flex-direction: row-reverse;
+    gap: var(--space-5);
+  }
+  .glim-folder-window .glim-window-start .glim-toggle-label {
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
+  }
+
   .glim-readme-btn-unit {
     position: relative;
     display: inline-flex;

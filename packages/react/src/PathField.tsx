@@ -1,21 +1,24 @@
-import { useId, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref } from "react";
 import { fieldErrorView, fieldWidthClass, PATH_ROOM_PX, type FieldWidth } from "@glimstone/core";
 import { Button } from "./Button.tsx";
+import { FolderWindow, type FolderWindowSource } from "./FolderWindow.tsx";
 import { FieldErrorLine } from "./fieldErrorLine.tsx";
 import { useFieldName } from "./fieldName.ts";
 import { IconFolderOpen } from "./glyphs.tsx";
 
-// A path to type and a button that asks the app for one. GlimStone does not
-// know where an app's folders come from, so `pick` is the app's own: it opens
-// whatever it opens and answers with a path. The other props of an <input> go
-// to the field.
+// A path to type and a button that asks for one. GlimStone does not know where
+// an app's folders come from: `pick` is the app's own picker and answers with
+// a path, and `folders` lists them for the house folder window instead. The
+// other props of an <input> go to the field.
 
 export interface PathFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type" | "width"> {
   value: string;
   /** Called with the path as it is typed and as the picker answers. */
   onChange: (path: string) => void;
   /** Handed the path in the field. Answers with a path, or with nothing when the person left. */
-  pick: (current: string) => string | null | undefined | Promise<string | null | undefined>;
+  pick?: (current: string) => string | null | undefined | Promise<string | null | undefined>;
+  /** Lists the app's folders for the folder window, which the button opens at the field's path when there is no pick. */
+  folders?: FolderWindowSource;
   /** Called with a path the picker answered with, after onChange. */
   onPicked?: (path: string) => void;
   /** The accessible name. Inside a FieldRow the row gives it. */
@@ -40,6 +43,7 @@ export function PathField({
   value,
   onChange,
   pick,
+  folders,
   onPicked,
   label,
   width,
@@ -62,6 +66,16 @@ export function PathField({
   const own = useRef<HTMLInputElement | null>(null);
   const box = useRef<HTMLSpanElement>(null);
   const [tight, setTight] = useState(false);
+  const [browsing, setBrowsing] = useState(false);
+  // What the folder window answered, taken once it is gone: as it goes it
+  // hands the focus back to the button, and the field takes it after that.
+  const browsed = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (browsing || browsed.current === undefined) return;
+    const answer = browsed.current;
+    browsed.current = undefined;
+    take(answer);
+  }, [browsing]);
   // Measured before the first paint as well, so a narrow field never shows its button wide for a frame.
   useLayoutEffect(() => {
     const el = box.current!;
@@ -71,12 +85,16 @@ export function PathField({
     return () => watcher.disconnect();
   }, []);
 
-  async function ask() {
-    const answer = await pick(value);
+  function take(answer: string | null | undefined) {
     own.current?.focus();
     if (!answer) return;
     onChange(answer);
     onPicked?.(answer);
+  }
+
+  async function ask() {
+    if (pick) take(await pick(value));
+    else if (folders) setBrowsing(true);
   }
 
   return (
@@ -104,6 +122,20 @@ export function PathField({
         <Button {...buttonAttrs} variant="icon" label={text.pick} labelKey={null} glyph={glyph ?? <IconFolderOpen />} compact={compact || tight} disabled={disabled} onClick={ask} />
       </span>
       <FieldErrorLine id={err.errorId} error={error} />
+      {browsing && folders && (
+        <FolderWindow
+          {...folders}
+          path={value}
+          onPick={(path) => {
+            browsed.current = path;
+            setBrowsing(false);
+          }}
+          onClose={() => {
+            browsed.current = null;
+            setBrowsing(false);
+          }}
+        />
+      )}
     </>
   );
 }

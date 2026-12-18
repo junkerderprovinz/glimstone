@@ -510,3 +510,67 @@ const drawn = (tile: Locator) =>
     };
     return { tile: rect(b), box: rect(b.querySelector(".glim-readme-btn-mark")!), mark, sub: line };
   });
+
+test.describe("PickerWindow geometry", () => {
+  const box = (l: Locator) => l.evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
+
+  test("[picker-tile-size] a tile stands 4.375rem tall, its mark 2.5 by 2rem at 1rem, its words from 4rem", async ({ page }) => {
+    await show(page);
+    const look = await tiles(page)
+      .first()
+      .evaluate((b) => {
+        const tile = b.getBoundingClientRect();
+        const mark = b.querySelector(".glim-readme-btn-mark")!.getBoundingClientRect();
+        const text = b.querySelector(".glim-readme-btn-text")!.getBoundingClientRect();
+        return { height: tile.height, markW: mark.width, markH: mark.height, markAt: mark.left - tile.left, textAt: text.left - tile.left };
+      });
+    expect(look).toEqual({ height: 70, markW: 40, markH: 32, markAt: 16, textAt: 64 });
+  });
+
+  test("[picker-wide] from 68rem on the window is 64rem wide with four tiles to a row, 8px apart", async ({ page }) => {
+    await show(page);
+    expect((await box(picker(page))).width).toBe(1024);
+    const first = picker(page).locator(".glim-pick-section").first().locator("button.glim-readme-btn");
+    const lefts = await first.evaluateAll((all) => [...new Set(all.map((b) => Math.round(b.getBoundingClientRect().left)))]);
+    expect(lefts).toHaveLength(4);
+    const [a, b] = [await box(first.nth(0)), await box(first.nth(1))];
+    expect(Math.round(b.left - a.right)).toBe(8);
+
+    await page.setViewportSize({ width: 1080, height: 860 });
+    expect((await box(picker(page))).width).toBe(768);
+    expect(await first.evaluateAll((all) => new Set(all.map((b) => Math.round(b.getBoundingClientRect().left))).size)).toBe(3);
+  });
+
+  test("[picker-first-eyebrow] the first group's eyebrow is hidden, the later ones stay", async ({ page }) => {
+    await show(page);
+    const eyebrows = picker(page).locator(".glim-pick-eyebrow");
+    await expect(eyebrows.nth(0)).toBeHidden();
+    await expect(eyebrows.nth(1)).toBeVisible();
+    await expect(eyebrows.nth(1)).toHaveText("Email and webhooks");
+    // The tiles of the first group start right under the search.
+    const search = await box(picker(page).locator(".glim-pick-search"));
+    const tile = await box(tiles(page).first());
+    expect(tile.top - search.bottom).toBeLessThan(40);
+  });
+
+  test("[picker-edges] 24px under the badge, at the sides, above the buttons and under them", async ({ page }) => {
+    await open(page, "/components/picker-window");
+    await stage(page, "PickerWindowOffice").getByRole("button", { name: "Choose a suite" }).click();
+    const card = page.getByRole("dialog", { name: "Choose an office suite" });
+    const all = card.locator(".glim-provider-pick button.glim-readme-btn");
+    const w = await box(card);
+    const badge = await box(card.locator(".glim-window-title .glim-badge"));
+    const first = await box(all.first());
+    const last = await box(all.last());
+    const grid = await box(card.locator(".glim-provider-pick"));
+    const button = await box(card.locator(".glim-modal-foot .glim-btn").last());
+    const edges = {
+      top: Math.round(first.top - badge.bottom),
+      start: Math.round(first.left - w.left),
+      end: Math.round(w.right - grid.right),
+      above: Math.round(button.top - last.bottom),
+      under: Math.round(w.bottom - button.bottom),
+    };
+    expect(edges).toEqual({ top: 24, start: 24, end: 24, above: 24, under: 24 });
+  });
+});

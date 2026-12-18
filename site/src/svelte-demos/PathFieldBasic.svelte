@@ -1,6 +1,8 @@
 <script lang="ts">
   import { FieldRow, PathField, Tree, Window, type TreeNode } from "@glimstone/svelte";
   import { glyph } from "../svelte/glyph";
+  import { FOLDER_WINDOW_TEXT } from "@glimstone/core";
+  import { FOLDER_START, browseFolders, makeFolder } from "../folderData";
 
   const FOLDERS: Record<string, { name: string; kids: boolean }[]> = {
     "": [
@@ -32,6 +34,7 @@
   const parents = (path: string) => path.split("/").filter(Boolean).map((_, i, all) => `/${all.slice(0, i + 1).join("/")}`);
 
   let path = $state("/mnt/user/media");
+  let backups = $state(FOLDER_START);
   let picked = $state("");
   let asked = $state<{ chosen: string; answer: (path: string | null) => void } | null>(null);
 
@@ -57,6 +60,9 @@
       <PathField bind:value={path} pick={() => null} />
     </FieldRow>
   </div>
+  <FieldRow label="Backups">
+    <PathField bind:value={backups} folders={{ browse: browseFolders, makeFolder, text: FOLDER_WINDOW_TEXT }} text={{ pick: "Browse" }} />
+  </FieldRow>
   <FieldRow label="Short">
     <PathField bind:value={path} pick={() => null} width="medium" />
   </FieldRow>

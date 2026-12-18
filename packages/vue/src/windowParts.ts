@@ -5,6 +5,8 @@ import type { Component } from "vue";
 import type {
   ButtonTone,
   ConnectionAction as CoreConnectionAction,
+  FolderPlace,
+  FolderSource,
   ListRowAction as CoreListRowAction,
   ListRowMenu as CoreListRowMenu,
   MenuEntry as CoreMenuEntry,
@@ -20,6 +22,8 @@ export type MenuItem = CoreMenuItem<Component>;
 export type MenuHead = CoreMenuHead<Component>;
 export type TreeNode = CoreTreeNode<Component>;
 export type PickerItem = PickItem<Component>;
+export type FolderWindowPlace = FolderPlace<Component>;
+export type FolderWindowSource = FolderSource<Component>;
 export type ConnectionAction = CoreConnectionAction<Component>;
 export type ListRowAction = CoreListRowAction<Component>;
 export type ListRowMenu = CoreListRowMenu<Component>;

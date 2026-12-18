@@ -1,21 +1,24 @@
-import { createSignal, createUniqueId, mergeProps, onCleanup, onMount, splitProps, type JSX } from "solid-js";
+import { createSignal, createUniqueId, mergeProps, onCleanup, onMount, Show, splitProps, type JSX } from "solid-js";
 import { fieldErrorView, fieldWidthClass, PATH_ROOM_PX, type FieldWidth } from "@glimstone/core";
 import { Button } from "./Button.tsx";
+import { FolderWindow, type FolderWindowSource } from "./FolderWindow.tsx";
 import { FieldErrorLine } from "./fieldErrorLine.tsx";
 import { useFieldName } from "./fieldName.ts";
 import { IconFolderOpen } from "./glyphs.tsx";
 
-// A path to type and a button that asks the app for one. GlimStone does not
-// know where an app's folders come from, so `pick` is the app's own: it opens
-// whatever it opens and answers with a path. The other props of an <input> go
-// to the field.
+// A path to type and a button that asks for one. GlimStone does not know where
+// an app's folders come from: `pick` is the app's own picker and answers with
+// a path, and `folders` lists them for the house folder window instead. The
+// other props of an <input> go to the field.
 
 export interface PathFieldProps extends Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type" | "width" | "class" | "ref"> {
   value: string;
   /** Called with the path as it is typed and as the picker answers. */
   onChange: (path: string) => void;
   /** Handed the path in the field. Answers with a path, or with nothing when the person left. */
-  pick: (current: string) => string | null | undefined | Promise<string | null | undefined>;
+  pick?: (current: string) => string | null | undefined | Promise<string | null | undefined>;
+  /** Lists the app's folders for the folder window, which the button opens at the field's path when there is no pick. */
+  folders?: FolderWindowSource;
   /** Called with a path the picker answered with, after onChange. */
   onPicked?: (path: string) => void;
   /** The accessible name. Inside a FieldRow the row gives it. */
@@ -39,7 +42,7 @@ export interface PathFieldProps extends Omit<JSX.InputHTMLAttributes<HTMLInputEl
 export function PathField(props: PathFieldProps) {
   const merged = mergeProps({ text: { pick: "Choose" }, compact: false }, props);
   const [own, rest] = splitProps(merged, [
-    "value", "onChange", "pick", "onPicked", "label", "width", "text", "glyph", "compact", "buttonAttrs", "error", "class", "style", "disabled", "id", "aria-describedby", "ref",
+    "value", "onChange", "pick", "folders", "onPicked", "label", "width", "text", "glyph", "compact", "buttonAttrs", "error", "class", "style", "disabled", "id", "aria-describedby", "ref",
   ]);
   const name = useFieldName(() => own.label);
   const fallback = createUniqueId();
@@ -55,12 +58,22 @@ export function PathField(props: PathFieldProps) {
     onCleanup(() => watcher.disconnect());
   });
 
-  async function ask() {
-    const answer = await own.pick(own.value);
+  function take(answer: string | null | undefined) {
     input.focus();
     if (!answer) return;
     own.onChange(answer);
     own.onPicked?.(answer);
+  }
+
+  const [browsing, setBrowsing] = createSignal(false);
+  async function ask() {
+    if (own.pick) take(await own.pick(own.value));
+    else if (own.folders) setBrowsing(true);
+  }
+  // As it goes the window hands the focus back to the button, so the field takes it after that.
+  function browsed(answer: string | null) {
+    setBrowsing(false);
+    queueMicrotask(() => take(answer));
   }
 
   return (
@@ -96,6 +109,9 @@ export function PathField(props: PathFieldProps) {
         />
       </span>
       <FieldErrorLine id={err().errorId} error={own.error} />
+      <Show when={browsing() && own.folders}>
+        {(folders) => <FolderWindow {...folders()} path={own.value} onPick={browsed} onClose={() => browsed(null)} />}
+      </Show>
     </>
   );
 }

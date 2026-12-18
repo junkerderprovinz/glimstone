@@ -912,6 +912,18 @@ A speed limit is a number with a unit, and people think of it in KB/s for a slow
 - **A limit that changes with the time of day stays as the app wrote it.** rclone takes a timetable such as `08:00,8M 23:00,off`, which no stepper can walk. The field shows it read-only in the mono face, with "Set one limit" beside it, and the app decides what that means.
 - **The unit is part of the field's description**, so a screen reader says the amount and then the unit.
 
+## The folder window
+
+Choosing a folder on a server is a walk through its tree, and the path is what people check before they press the button. `FolderWindow` draws that walk the way ArrowLoop, BombVault and KnightLoader show it.
+
+- **The chosen path stands on top in a band of its own**, with "Selected" before it, and each of its folders opens with a click. The folder the window shows is the one the button takes, so there is no second selection to tell apart from where one stands.
+- **The search and the folders are one block.** The search narrows the folders of this level as one types, Escape empties it, and the down arrow steps into the list. The list starts with One level up and ends with New folder, which turns into a name field with Create in place. A new folder opens once it is made, since it is usually made to be picked.
+- **Hidden folders stay out until the switch at the start of the foot shows them.** The app keeps the setting, since someone who wants them once usually wants them again.
+- **Places stand above the folders as tiles**: drives, shares or remotes the tree cannot be walked to, drawn like the picker window's tiles. A place marked `whole` is taken as it is, such as a drive that is not plugged in.
+- **The app answers one question, what lies in a folder** (`browse(path, hidden)`), and makes a folder when asked (`makeFolder`). A folder that cannot be read shows the app's message under the band and the window stays where it stood. A start path that cannot be opened falls back to the top.
+- **While a folder is read, the band already names it** and the list says "Listing the folders…". The button waits for the answer, so the path taken is always one that was listed.
+- **`PathField` opens this window by itself** when it gets `folders`, and the picked path goes into the field with the focus back on it.
+
 ## The settings backup card
 
 An app whose settings can move to another install shows "Settings backup", usually under System. `BackupCard` draws it: Export writes every setting to one file and Import puts such a file back. The app builds and reads the file, so the card names no route.
@@ -1138,9 +1150,11 @@ A page without React mounts the same select machine through [`packages/core/src/
 - **A big picker is one window with groups and a search field at the top right.** It has no "Popular" section, and the entry for typing one in by hand is the last tile. Group names follow the interface language, and every picker of that kind looks the same (the storage providers, the container registries, the MCP clients, the storage targets, the debrid services and the hosters).
 - **Every picker window has the same shape.** An "Add storage or cloud" window with a search in it is the model:
   - The title is the heading badge on the card's top edge, with the picker's (i) in it.
-  - The window is 48rem wide (`max-w-3xl`, 768px) and at most 85% of the screen tall. The heading, the search and the button row stay where they are, and only the tiles scroll.
+  - The window is 48rem wide (`max-w-3xl`, 768px) and at most 85% of the screen tall. The heading, the search and the button row stay where they are, and only the tiles scroll. From a 68rem screen up it grows to 64rem with four tiles to a row, 0.5rem apart, so a list of forty brands needs less scrolling.
   - A group has only an eyebrow heading (`.glim-eyebrow`), without a card or a well around it. Where the app says how well a group suits the job (a "Best fit" badge, say) or explains the group with an (i), both sit in the eyebrow's line.
-  - The tiles are README buttons ("Brand tiles") in `.glim-provider-pick`. They stand directly on the window's surface on their own surface2 ground, with no grey well under them. Three go to a row (`minmax(13rem, 1fr)`, 0.8125rem apart), and under the pointer each fills with its brand's colour.
+  - The first group's eyebrow stays hidden when it would only repeat the title in the notch. One that carries a badge or an (i) stays, since it says something the notch does not.
+  - The tiles are README buttons ("Brand tiles") in `.glim-provider-pick`. They stand directly on the window's surface on their own surface2 ground, with no grey well under them. Three go to a row (`minmax(13rem, 1fr)`, 0.8125rem apart), and under the pointer each fills with its brand's colour. A tile is 4.375rem tall with its mark at 2.5 by 2rem, 1rem in from the start and the name at 4rem, so the logo is what the eye finds first. A wordmark keeps its own size.
+  - The tiles keep 24px to everything around them: to the badge in the notch, to the window's sides, to the button row and from the buttons to the window's bottom edge. Even space on all four sides makes the tiles read as one block.
   - The button row holds only the way out, "Cancel" or "Close", at the end. Once a tile is picked, Back and the forward button join it there.
   - The window opens with `glim-modal-in` like every window, on the motion level's `--motion-modal-dur`.
   - On a phone the window is a bottom sheet ("Narrow windows"). The search spans the sheet's width above the tiles, and the tiles go two to a row (0.5rem apart), since the 13rem floor would leave a single column to scroll through.
