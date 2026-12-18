@@ -204,6 +204,26 @@ export interface ComponentWords {
     /** Under Keep both files: what happens to the version not kept. */
     otherToTrash: string;
   };
+  folderWindow: {
+    title: string;
+    /** The band that names the folder the window would hand over. */
+    selected: string;
+    /** The band at the top of the tree, and the name of the places' tiles. */
+    places: string;
+    search: string;
+    clear: string;
+    /** The search found no folder in a folder that has some. */
+    none: string;
+    up: string;
+    loading: string;
+    empty: string;
+    newFolder: string;
+    create: string;
+    hidden: string;
+    choose: string;
+    cancel: string;
+    close: string;
+  };
   backupCard: {
     title: string;
     /** "{app}". */

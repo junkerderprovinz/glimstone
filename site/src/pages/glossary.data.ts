@@ -686,8 +686,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["PathField"],
         rules: [25],
         text: {
-          en: "A path with a button that asks the app for a folder. The app usually answers with a window holding a tree.",
-          de: "Ein Pfad mit einem Knopf, der die App nach einem Ordner fragt. Die App zeigt dafür meist ein Fenster mit einem Baum.",
+          en: "A path with a button that asks for a folder. Given the folders to browse, it opens the folder window by itself.",
+          de: "Ein Pfad mit einem Knopf, der nach einem Ordner fragt. Bekommt er die Ordner zum Blättern, öffnet er selbst das Ordnerfenster.",
         },
       },
       {
@@ -986,6 +986,19 @@ export const GLOSSARY: GlossarySection[] = [
         text: {
           en: "The window for a big pick: README buttons in their groups under an open search, each lit in its brand's colour. The app hands over its list and gets back the id of the tile chosen.",
           de: "Das Fenster für eine große Auswahl: README-Knöpfe in ihren Gruppen unter einer offenen Suche, jeder in der Farbe seiner Marke beleuchtet. Die App übergibt ihre Liste und bekommt die ID der gewählten Kachel zurück.",
+        },
+      },
+      {
+        id: "folder-window",
+        en: "Folder window",
+        de: "Ordnerfenster",
+        proposal: true,
+        code: ["FolderWindow", ".glim-folder-window"],
+        components: ["FolderWindow"],
+        rules: [15],
+        text: {
+          en: "The window for picking a folder: the chosen path on top, its parts clickable, then a search over one list of folders that ends in New folder. The app only answers what lies in a folder.",
+          de: "Das Fenster zum Wählen eines Ordners: oben der gewählte Pfad, jeder Teil anklickbar, darunter eine Suche über eine Liste von Ordnern, die mit Neuer Ordner endet. Die App sagt nur, was in einem Ordner liegt.",
         },
       },
       {

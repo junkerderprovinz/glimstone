@@ -1964,6 +1964,14 @@ import { SERVICE_MARKS } from "@glimstone/core/serviceMarks";
         a letter typed on a tile narrows nothing, and the arrows and Enter work as before.
       </p>
       <Demo name="PickerWindowOffice" />
+      <H2>The tiles' room</H2>
+      <p>
+        A picker's tiles stand 4.375rem tall, half again as tall as a README button, with the mark grown to 2.5 by 2rem
+        so a brand reads at a glance. Where the screen is 68rem wide or more, the window grows to 64rem and holds four
+        tiles to a row. The first group's eyebrow is hidden, since the notch already says what the tiles are, unless it
+        carries a badge or an (i); the groups after it keep theirs. The tiles have 24px of room on every side: under
+        the notch's badge, at both sides, above the buttons and under them.
+      </p>
       <H2>The marks</H2>
       <p>
         <code>SERVICE_MARKS</code> holds the marks of the common notification services, each as markup with the colour
@@ -2514,6 +2522,10 @@ export function PathFieldPage() {
         answers with a path, or with nothing when the person left, and it may take its time. Most apps open a{" "}
         <a href="#/components/window">Window</a> with a <a href="#/components/tree">Tree</a>, as this demo does.
       </p>
+      <p>
+        An app that can list its folders passes <code>folders</code> instead, and the button opens the house{" "}
+        <a href="#/components/folder-window">FolderWindow</a> at the path in the field, as the Backups row does.
+      </p>
       <H2>Rules</H2>
       <ul>
         <li>The path is set in monospace, and the field takes the focus back once the picker has answered.</li>
@@ -2525,6 +2537,78 @@ export function PathFieldPage() {
       <ContractTable of="PathField" />
       <H2>API</H2>
       <PropsTable of="PathField" />
+    </>
+  );
+}
+
+export function FolderWindowPage() {
+  return (
+    <>
+      <p className="lead">
+        The window for a folder that has to exist, walked to instead of typed, so a typo cannot turn into a job that
+        copies nothing. The app lists its folders, and the window hands back the one somebody stands in.
+      </p>
+      <Head file="react/FolderWindow.tsx" />
+      <Demo name="FolderWindowBasic" />
+      <Usage
+        code={`import { FolderWindow } from "@glimstone/react";
+import { componentText } from "@glimstone/core";
+
+{open && (
+  <FolderWindow
+    path={field}
+    browse={(path, hidden) => api.get("/folders", { path, hidden })}
+    makeFolder={(parent, name) => api.post("/folders", { parent, name }).then((r) => r.path)}
+    places={drives.map((d) => ({ path: d.path, label: d.label, mark: <IconDrive />, whole: !d.attached }))}
+    showHidden={showHidden}
+    onShowHiddenChange={setShowHidden}
+    text={componentText(lang).folderWindow}
+    onPick={(path) => { setOpen(false); setField(path); }}
+    onClose={() => setOpen(false)}
+  />
+)}`}
+      />
+      <H2>What the app passes in</H2>
+      <ul>
+        <li>
+          <code>browse</code> lists one folder: its <code>path</code>, the <code>parent</code> one level up, its{" "}
+          <code>entries</code> and, where the app names the start of a path otherwise, how it reads as{" "}
+          <code>shown</code>. An empty path asks for the top of the tree. A rejection's message is shown as it is.
+        </li>
+        <li>
+          <code>makeFolder</code> makes one folder and answers with its path. Without it there is no New folder row.
+        </li>
+        <li>
+          <code>places</code> are the drives and remotes the tree cannot be walked to, as tiles above the search. A
+          place marked <code>whole</code>, such as a drive that is not plugged in, is handed over as it is.
+        </li>
+        <li>
+          <code>showHidden</code> turns on the switch at the start of the foot. The app keeps its state, usually for
+          every folder window at once, and hears each flip in <code>onShowHiddenChange</code>.
+        </li>
+      </ul>
+      <H2>Rules</H2>
+      <ul>
+        <li>
+          The Selected band on top names the folder the button would hand over. Every folder on its way is a link that
+          opens it, and the last one stands bold.
+        </li>
+        <li>The search and the list are one block. The search narrows the open folder and empties when another opens.</li>
+        <li>One level up leads the list and New folder ends it, so the list reads top to bottom like the tree.</li>
+        <li>
+          While a folder is read, the band names it at once and the list says so, so the folder just left never passes
+          for the new one. Use this folder waits meanwhile, and at the top of the tree.
+        </li>
+        <li>A start that cannot be listed, often a path from another machine, opens the top instead of an error.</li>
+      </ul>
+      <p>
+        A <a href="#/components/path-field">PathField</a> opens the window by itself when it is given{" "}
+        <code>folders</code> in place of <code>pick</code>.
+      </p>
+      <H2>Behaviour</H2>
+      <ContractTable of="FolderWindow" />
+      <H2>API</H2>
+      <PropsTable of="FolderWindow" />
     </>
   );
 }

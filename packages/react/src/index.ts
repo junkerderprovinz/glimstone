@@ -54,6 +54,7 @@ export * from "./RunLegend.tsx";
 export * from "./RunStrip.tsx";
 export * from "./RunsBand.tsx";
 export * from "./PasswordField.tsx";
+export * from "./FolderWindow.tsx";
 export * from "./PathField.tsx";
 export * from "./PaypalDialog.tsx";
 export * from "./PickerWindow.tsx";

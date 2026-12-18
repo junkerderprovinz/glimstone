@@ -2,6 +2,8 @@
 import { ref } from "vue";
 import { FieldRow, PathField, Tree, Window, type TreeNode } from "@glimstone/vue";
 import { glyph } from "../vue/glyph";
+import { FOLDER_WINDOW_TEXT } from "@glimstone/core";
+import { FOLDER_START, browseFolders, makeFolder } from "../folderData";
 
 const FOLDERS: Record<string, { name: string; kids: boolean }[]> = {
   "": [
@@ -33,6 +35,8 @@ async function load(id: string | null): Promise<TreeNode[]> {
 const parents = (path: string) => path.split("/").filter(Boolean).map((_, i, all) => `/${all.slice(0, i + 1).join("/")}`);
 
 const path = ref("/mnt/user/media");
+const backups = ref(FOLDER_START);
+const folders = { browse: browseFolders, makeFolder, text: FOLDER_WINDOW_TEXT };
 const picked = ref("");
 const chosen = ref<string | null>(null);
 const open = ref<string[]>([]);
@@ -67,6 +71,9 @@ const actions = () => [{ label: "Choose", labelKey: null, glyph: glyph("IconChec
         <PathField v-model="path" :pick="() => null" />
       </FieldRow>
     </div>
+    <FieldRow label="Backups">
+      <PathField v-model="backups" :folders="folders" :text="{ pick: 'Browse' }" />
+    </FieldRow>
     <FieldRow label="Short">
       <PathField v-model="path" :pick="() => null" width="medium" />
     </FieldRow>

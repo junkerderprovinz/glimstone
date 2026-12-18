@@ -1,6 +1,8 @@
 import { createSignal, Show } from "solid-js";
 import { FieldRow, PathField, Tree, Window, type TreeNode } from "@glimstone/solid";
 import { Glyph } from "../solid/glyph";
+import { FOLDER_WINDOW_TEXT } from "@glimstone/core";
+import { FOLDER_START, browseFolders, makeFolder } from "../folderData";
 
 const FOLDERS: Record<string, { name: string; kids: boolean }[]> = {
   "": [
@@ -33,6 +35,7 @@ const parents = (path: string) => path.split("/").filter(Boolean).map((_, i, all
 
 export default function PathFieldBasic() {
   const [path, setPath] = createSignal("/mnt/user/media");
+  const [backups, setBackups] = createSignal(FOLDER_START);
   const [picked, setPicked] = createSignal("");
   const [asked, setAsked] = createSignal<{ chosen: string; answer: (path: string | null) => void } | null>(null);
   const finish = (answer: string | null) => {
@@ -57,6 +60,9 @@ export default function PathFieldBasic() {
           <PathField value={path()} onChange={setPath} pick={() => null} />
         </FieldRow>
       </div>
+      <FieldRow label="Backups">
+        <PathField value={backups()} onChange={setBackups} folders={{ browse: browseFolders, makeFolder, text: FOLDER_WINDOW_TEXT }} text={{ pick: "Browse" }} />
+      </FieldRow>
       <FieldRow label="Short">
         <PathField value={path()} onChange={setPath} pick={() => null} width="medium" />
       </FieldRow>

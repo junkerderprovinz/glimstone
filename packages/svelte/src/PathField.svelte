@@ -2,6 +2,7 @@
   import type { Snippet } from "svelte";
   import type { HTMLInputAttributes } from "svelte/elements";
   import type { FieldWidth } from "@glimstone/core";
+  import type { FolderWindowSource } from "./FolderWindow.svelte";
 
   export interface PathFieldProps extends Omit<HTMLInputAttributes, "value" | "type" | "width" | "class"> {
     /** The path, bound with `bind:value`. */
@@ -9,7 +10,9 @@
     /** Called with the path as it is typed and as the picker answers. */
     onChange?: (path: string) => void;
     /** Handed the path in the field. Answers with a path, or with nothing when the person left. */
-    pick: (current: string) => string | null | undefined | Promise<string | null | undefined>;
+    pick?: (current: string) => string | null | undefined | Promise<string | null | undefined>;
+    /** Lists the app's folders for the folder window, which the button opens at the field's path when there is no pick. */
+    folders?: FolderWindowSource;
     /** Called with a path the picker answered with, after onChange. */
     onPicked?: (path: string) => void;
     /** The accessible name. Inside a FieldRow the row gives it. */
@@ -37,17 +40,19 @@
   import { fieldErrorView, fieldWidthClass, PATH_ROOM_PX } from "@glimstone/core";
   import Button from "./Button.svelte";
   import FieldErrorLine from "./FieldErrorLine.svelte";
+  import FolderWindow from "./FolderWindow.svelte";
   import { useFieldName } from "./fieldName.js";
   import { IconFolderOpen } from "./glyphs.js";
 
-  // A path to type and a button that asks the app for one. GlimStone does not
-  // know where an app's folders come from, so `pick` is the app's own: it opens
-  // whatever it opens and answers with a path. The other props of an <input> go
-  // to the field.
+  // A path to type and a button that asks for one. GlimStone does not know
+  // where an app's folders come from: `pick` is the app's own picker and
+  // answers with a path, and `folders` lists them for the house folder window
+  // instead. The other props of an <input> go to the field.
   let {
     value = $bindable(),
     onChange,
     pick,
+    folders,
     onPicked,
     label,
     width,
@@ -83,15 +88,24 @@
     onChange?.(path);
   }
 
-  async function ask() {
-    const answer = await pick(value);
-    // The picker's window gives the focus back to the button as it leaves,
-    // which in Svelte happens after the answer arrives, so the field waits for it.
+  // The picker's window gives the focus back to the button as it leaves,
+  // which in Svelte happens after the answer arrives, so the field waits for it.
+  async function take(answer: string | null | undefined) {
     await tick();
     ref?.focus();
     if (!answer) return;
     set(answer);
     onPicked?.(answer);
+  }
+
+  let browsing = $state(false);
+  async function ask() {
+    if (pick) await take(await pick(value));
+    else if (folders) browsing = true;
+  }
+  function browsed(answer: string | null) {
+    browsing = false;
+    void take(answer);
   }
 </script>
 
@@ -123,3 +137,6 @@
   />
 </span>
 <FieldErrorLine id={err.errorId} {error} />
+{#if browsing && folders}
+  <FolderWindow {...folders} path={value} onPick={browsed} onClose={() => browsed(null)} />
+{/if}

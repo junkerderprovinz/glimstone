@@ -30,6 +30,7 @@ const COMPONENTS = {
   RunLegend: "react/RunLegend.tsx",
   RunsBand: "react/RunsBand.tsx",
   RunDays: "react/RunDays.tsx",
+  FolderWindow: "react/FolderWindow.tsx",
   SidebarRow: "react/SidebarRow.tsx",
   SettingsNav: "react/SettingsNav.tsx",
   EmptyState: "react/EmptyState.tsx",
