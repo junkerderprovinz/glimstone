@@ -87,6 +87,11 @@
   --nav-row-h: 2.75rem;
   --seg-pinned-h: 2.25rem;
 
+  /* The height of a selector's well, the segmented strip apps put above a list,
+     so every strip stands as tall as the next. A control row has no reason to
+     move with the badge heights. */
+  --badge-md: 2.35rem;
+
   /* The type scale, a fixed table of six sizes, one per role. --text-meta
      serves a card's notch badge, .glim-eyebrow's label, the info bubble, a
      muted meta line and a count; the treatment carries the distinction. A
@@ -3359,19 +3364,15 @@
   }
 
   /* A picker's tiles stand half again as tall as a README button, with the
-     mark and the name grown to match, so a brand reads at a glance. The
-     picture grows by scale, since a fetched logo is sized in pixels and a
-     drawn one fills its box; a wordmark grows from its start. */
+     mark in a larger box and the name grown to match, so a brand reads at a
+     glance. */
   .glim-pick-window .glim-provider-pick .glim-readme-btn { height: 4.375rem; }
   .glim-pick-window .glim-provider-pick .glim-readme-btn-mark:not(.glim-readme-btn-mark--wordmark) {
-    width: 2.5rem;
-    height: 2rem;
+    width: 3rem;
+    height: 2.5rem;
     inset-inline-start: 1rem;
   }
-  .glim-pick-window .glim-provider-pick .glim-readme-btn-mark > * { scale: 1.25; }
-  .glim-pick-window .glim-provider-pick .glim-readme-btn-mark--wordmark > * { transform-origin: left center; }
-  [dir="rtl"] .glim-pick-window .glim-provider-pick .glim-readme-btn-mark--wordmark > * { transform-origin: right center; }
-  .glim-pick-window .glim-provider-pick .glim-readme-btn-mark:not(.glim-readme-btn-mark--wordmark) ~ .glim-readme-btn-text { inset-inline-start: 4.5rem; }
+  .glim-pick-window .glim-provider-pick .glim-readme-btn-mark:not(.glim-readme-btn-mark--wordmark) ~ .glim-readme-btn-text { inset-inline-start: 4.75rem; }
   .glim-pick-window .glim-provider-pick .glim-readme-btn-name { font-size: var(--text-title); }
   /* Where the screen has room, the window widens to four tiles a row. */
   @media (min-width: 68rem) {
@@ -5410,6 +5411,22 @@
     color: var(--stone-text-muted);
     text-align: center;
   }
+  /* A phone's half is narrow, and a long translation of Keep wraps rather
+     than lose its end to an ellipsis. */
+  :is(.glim-conflict-keep, .glim-conflict-both .glim-btn) {
+    --btn-pad-x: var(--space-5);
+    height: auto;
+    min-height: var(--btn-h);
+    min-width: 0;
+    max-width: 100%;
+    padding-block: var(--space-3);
+  }
+  :is(.glim-conflict-keep, .glim-conflict-both .glim-btn) .glim-btn-label {
+    white-space: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    text-align: start;
+  }
   /* The settings backup card (BackupCard): Export and Import share one line
      at the card's end and wrap on a narrow one. */
   .glim-backup-actions {
@@ -7438,11 +7455,10 @@
 
   /* The tiles look (StatusSummary with tiles): one card, the sentence on the
      left and on the right a large tile for each count that wants something,
-     leading to where it is taken care of. A phone puts the tiles under the
-     sentence across the card's width. The tiles already count, so the head
+     leading to where it is taken care of. Below a wide window the tiles stand
+     under the sentence across the card's width. The tiles already count, so the head
      carries no ring or meter of its own beside the mark. */
   .glim-status-summary--tiles {
-    container: status-summary / inline-size;
     padding: var(--space-9);
   }
   @media (min-width: 40rem) {
@@ -7465,7 +7481,7 @@
     padding: 0;
     list-style: none;
   }
-  @container status-summary (min-width: 44rem) {
+  @media (min-width: 64rem) {
     .glim-status-summary-body {
       flex-direction: row;
       align-items: center;
@@ -7782,7 +7798,7 @@
   }
   :is(.glim-run-row, .glim-run-fold) { cursor: pointer; }
   :is(.glim-run-row, .glim-run-fold):hover { background-color: var(--hover); }
-  .glim-run-row { flex-wrap: wrap; }
+  .glim-run-row { flex-wrap: wrap; row-gap: var(--space-1); }
   .glim-run-day-empty {
     gap: var(--space-6);
     border-radius: var(--radius-card);
@@ -9404,17 +9420,16 @@
     height: 0.5rem;
     background-color: color-mix(in srgb, var(--stone-text-muted) 18%, transparent);
   }
+  /* The two lines keep to their ends of the bar. On a narrow row each wraps
+     within its own half, so the free line never drops under the used one. */
   .glim-meter-space-legend {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0 var(--space-8);
+    gap: var(--space-8);
     font-size: var(--text-meta);
     color: var(--stone-text-sub);
   }
-  /* A phone's row is too narrow for both lines side by side, and a figure torn
-     from its unit reads worse than the free line standing under the used one. */
-  .glim-meter-space-legend > * { white-space: nowrap; }
+  .glim-meter-space-legend > :last-child { text-align: end; }
   .glim-active .glim-meter-track { background-color: color-mix(in srgb, var(--accent-contrast) 22%, transparent); }
   .glim-active .glim-meter-fill { background-color: var(--accent-contrast); }
 

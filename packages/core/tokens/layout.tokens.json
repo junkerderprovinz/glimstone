@@ -27,6 +27,11 @@
       "$value": "2.25rem",
       "$type": "dimension"
     },
+    "badge-md": {
+      "$value": "2.35rem",
+      "$type": "dimension",
+      "$description": "The height of a selector's well, the segmented strip apps put above a list, so every strip stands as tall as the next. A control row has no reason to move with the badge heights."
+    },
     "text-status": {
       "$value": "1.375rem",
       "$type": "dimension",

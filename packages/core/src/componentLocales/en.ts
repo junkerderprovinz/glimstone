@@ -126,7 +126,7 @@ export const en: ComponentWords = {
     warn: "Limited",
   },
   spaceMeter: {
-    used: "{used} used",
+    used: "{used} in use",
     free: "{free} of {total} free",
   },
   conflictSides: {

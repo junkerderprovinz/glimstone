@@ -514,7 +514,7 @@ const drawn = (tile: Locator) =>
 test.describe("PickerWindow geometry", () => {
   const box = (l: Locator) => l.evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
 
-  test("[picker-tile-size] a tile stands 4.375rem tall, its mark 2.5 by 2rem at 1rem and drawn a quarter larger, its name 16px from 4.5rem", async ({ page }) => {
+  test("[picker-tile-size] a tile stands 4.375rem tall, its mark 3 by 2.5rem at 1rem and drawn at its own size, its name 16px from 4.75rem", async ({ page }) => {
     await show(page);
     const look = await tiles(page)
       .first()
@@ -529,7 +529,7 @@ test.describe("PickerWindow geometry", () => {
           scale: getComputedStyle(drawn).scale, name: getComputedStyle(words.querySelector(".glim-readme-btn-name")!).fontSize,
         };
       });
-    expect(look).toEqual({ height: 70, markW: 40, markH: 32, markAt: 16, textAt: 72, scale: "1.25", name: "16px" });
+    expect(look).toEqual({ height: 70, markW: 48, markH: 40, markAt: 16, textAt: 76, scale: "none", name: "16px" });
   });
 
   test("[picker-wide] from 68rem on the window is 64rem wide with four tiles to a row, 8px apart", async ({ page }) => {

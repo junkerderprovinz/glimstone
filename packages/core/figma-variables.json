@@ -209,6 +209,13 @@
   },
   {
    "action": "CREATE",
+   "id": "variable:layout.badge-md",
+   "name": "layout/badge-md",
+   "variableCollectionId": "collection:Size",
+   "resolvedType": "FLOAT"
+  },
+  {
+   "action": "CREATE",
    "id": "variable:layout.text-status",
    "name": "layout/text-status",
    "variableCollectionId": "collection:Size",
@@ -1105,6 +1112,11 @@
    "variableId": "variable:layout.seg-pinned-h",
    "modeId": "mode:Size:Value",
    "value": 36
+  },
+  {
+   "variableId": "variable:layout.badge-md",
+   "modeId": "mode:Size:Value",
+   "value": 37.6
   },
   {
    "variableId": "variable:layout.text-status",

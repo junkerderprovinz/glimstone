@@ -6128,7 +6128,7 @@ test.describe("Meter", () => {
     }
   });
 
-  test("[meter-space] an 8px bar with what is used under its start and what is free under its end, heard once", async ({ page }) => {
+  test("[meter-space] an 8px bar with what is in use under its start and what is free under its end, side by side, heard once", async ({ page }) => {
     await open(page, "/components/meter");
     const media = stage(page, "MeterSpace").getByRole("meter", { name: "media" });
     const space = media.locator("xpath=..");
@@ -6137,8 +6137,8 @@ test.describe("Meter", () => {
     const track = await box(media);
     expect(track.height).toBe(8);
     expect(track.width).toBeLessThanOrEqual(416);
-    await expect(legend).toHaveText(["1.6 TB used", "2.4 TB of 4 TB free"]);
-    await expect(media).toHaveAttribute("aria-valuetext", "1.6 TB used, 2.4 TB of 4 TB free");
+    await expect(legend).toHaveText(["1.6 TB in use", "2.4 TB of 4 TB free"]);
+    await expect(media).toHaveAttribute("aria-valuetext", "1.6 TB in use, 2.4 TB of 4 TB free");
     await expect(media).toHaveAttribute("aria-valuenow", "40");
     await expect(space.locator(".glim-meter-space-legend")).toHaveAttribute("aria-hidden", "true");
     expect(await space.locator(".glim-meter-space-legend").evaluate((e) => getComputedStyle(e).fontVariantNumeric)).toContain("tabular-nums");
@@ -6146,6 +6146,8 @@ test.describe("Meter", () => {
     expect(used.top).toBeGreaterThanOrEqual(track.bottom);
     expect(Math.abs(used.left - track.left)).toBeLessThan(1);
     expect(Math.abs(free.right - track.right)).toBeLessThan(1);
+    // On a narrow row each line wraps in its own column, so the free line never drops under the used one.
+    expect(await space.locator(".glim-meter-space-legend").evaluate((e) => getComputedStyle(e).flexWrap)).toBe("nowrap");
   });
 
   test("[meter-space-levels] the accent below three quarters, the warning colour from there, the fault colour from nine tenths", async ({ page }) => {
@@ -7689,12 +7691,14 @@ test.describe("ConflictSides", () => {
     await expect(said(page)).toHaveText("Kept both files");
   });
 
-  test("[conflict-phone] the sides stand one under the other on a phone", async ({ page }) => {
+  test("[conflict-phone] the sides stand one under the other on a phone, and a long Keep wraps", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "/components/conflict-sides");
     const l = (await side(page, "Left side").boundingBox())!;
     const r = (await side(page, "Right side").boundingBox())!;
     expect(r.y).toBeGreaterThanOrEqual(l.y + l.height);
+    const labels = stage(page, "ConflictSidesBasic").locator(":is(.glim-conflict-keep, .glim-conflict-both .glim-btn) .glim-btn-label");
+    expect(await labels.evaluateAll((all) => all.map((e) => getComputedStyle(e).whiteSpace))).toEqual(["normal", "normal", "normal"]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
   });
 });
@@ -9401,12 +9405,18 @@ test.describe("StatusSummary with tiles", () => {
     await expect(demo(page).locator("output")).toHaveText("Resolve pressed 1 time.");
   });
 
-  test("[summary-tiles-place] beside the sentence when wide, under it on a phone", async ({ page }) => {
+  test("[summary-tiles-place] beside the sentence from a 64rem window, under it below that and on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await open(page, "/components/status-summary");
     const line = head(page).locator(".glim-status-summary-line");
     const [text, first] = [(await line.boundingBox())!, (await tiles(page).first().boundingBox())!];
     expect(first.x).toBeGreaterThan(text.x + text.width - 1);
     expect(Math.round(first.width)).toBe(168);
+    // A card can be wider than the docs' column in an app without a sidebar, so this one is widened to 56rem.
+    await page.setViewportSize({ width: 1000, height: 900 });
+    await head(page).evaluate((card) => (card.style.width = "56rem"));
+    await expect.poll(async () => (await tiles(page).first().boundingBox())!.y > (await line.boundingBox())!.y + 10).toBe(true);
+    await head(page).evaluate((card) => (card.style.width = ""));
     await page.setViewportSize({ width: 390, height: 844 });
     const [below, card] = [(await tiles(page).first().boundingBox())!, (await head(page).boundingBox())!];
     expect(below.y).toBeGreaterThan((await line.boundingBox())!.y + 10);
@@ -9619,12 +9629,13 @@ test.describe("RunDays", () => {
     await expect(list(page).getByRole("button", { name: /Scans/ }).locator(".glim-badge")).toHaveText("Stopped");
   });
 
-  test("[days-phone] on a phone what a run did moves under its name", async ({ page }) => {
+  test("[days-phone] on a phone what a run did moves 2px under its name", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "/components/run-days");
     const run = list(page).getByRole("button", { name: /Music mirror.*14 copied/ });
     const [name, summary] = [(await run.locator(".glim-run-row-name").boundingBox())!, (await run.locator(".glim-run-row-summary").boundingBox())!];
     expect(summary.y).toBeGreaterThan(name.y + name.height - 1);
+    expect(await run.evaluate((r) => getComputedStyle(r).rowGap)).toBe("2px");
     expect(await noSideScroll(page)).toBe(true);
   });
 });
