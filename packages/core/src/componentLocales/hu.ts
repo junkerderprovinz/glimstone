@@ -156,6 +156,8 @@ export const hu: ComponentWords = {
     up: "Egy szinttel feljebb",
     loading: "Mappák beolvasása…",
     empty: "Itt nincsenek mappák.",
+    noAnswer: "{place} nem válaszolt. Nézd meg, hogy be van-e kapcsolva és elérhető-e, aztán próbáld újra.",
+    retry: "Próbáld újra",
     newFolder: "Új mappa",
     create: "Létrehozás",
     hidden: "Rejtett mappák mutatása",

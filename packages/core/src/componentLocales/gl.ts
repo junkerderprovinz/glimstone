@@ -161,6 +161,8 @@ export const gl: ComponentWords = {
     up: "Subir un nivel",
     loading: "Listando os cartafoles…",
     empty: "Aquí non hai cartafoles.",
+    noAnswer: "{place} non respondeu. Comproba que estea acendido e accesible, e volve tentalo.",
+    retry: "Volver tentalo",
     newFolder: "Cartafol novo",
     create: "Crear",
     hidden: "Amosar os cartafoles ocultos",

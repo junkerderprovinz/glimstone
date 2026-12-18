@@ -156,6 +156,8 @@ export const eu: ComponentWords = {
     up: "Maila bat gora",
     loading: "Karpetak zerrendatzen…",
     empty: "Hemen ez dago karpetarik.",
+    noAnswer: "Ez da erantzunik jaso {place} aldetik. Egiaztatu piztuta eta eskuragarri dagoela, eta saiatu berriro.",
+    retry: "Saiatu berriro",
     newFolder: "Karpeta berria",
     create: "Sortu",
     hidden: "Erakutsi karpeta ezkutuak",

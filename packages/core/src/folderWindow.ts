@@ -5,6 +5,7 @@
 
 import { en } from "./componentLocales/en.ts";
 import type { ComponentWords } from "./componentWords.ts";
+import { fill } from "./fortressText.ts";
 import type { TileMark } from "./picker.ts";
 
 export type FolderWindowText = ComponentWords["folderWindow"];
@@ -47,40 +48,82 @@ export interface FolderCrumb {
   before: string;
 }
 
+// Two characters at least before the colon, so a Windows drive letter stays a
+// folder. Such a start names a remote or a drive by the app's id for it.
 const REMOTE = /^([^:/\\]{2,}:)([\s\S]*)$/;
 const LOCAL = /^([A-Za-z]:[\\/]?|[\\/]{1,2})?([\s\S]*)$/;
 
+const leadsTo = (place: string, path: string) =>
+  path.startsWith(place) && (path.length === place.length || /[:\\/]$/.test(place) || /^[\\/]/.test(path.slice(place.length)));
+
+/**
+ * folderPlaceOf finds the place `path` lies on among those the app names by an
+ * id, such as `nas:` or `volume:wd-8f3a/`, the longest where several lead to
+ * it. A place on a plain folder is left out, since its path reads well as it is.
+ */
+export function folderPlaceOf<P extends { path: string }>(path: string, places: readonly P[]): P | undefined {
+  let found: P | undefined;
+  for (const p of places) if (REMOTE.test(p.path) && leadsTo(p.path, path) && p.path.length > (found?.path.length ?? 0)) found = p;
+  return found;
+}
+
 /**
  * folderCrumbs cuts a path into the folders that lead to it. The head is a
- * remote with its colon, a drive or the root, and reads as `shown` begins
- * where the app names it otherwise.
+ * place by its label, a remote with its colon, a drive or the root, and reads
+ * as `shown` begins where the app names it otherwise.
  */
-export function folderCrumbs(path: string, shown = ""): FolderCrumb[] {
-  const remote = REMOTE.exec(path);
-  const [, head = "", rest = ""] = remote ?? LOCAL.exec(path) ?? [];
-  const sep = !remote && rest.includes("\\") ? "\\" : "/";
+export function folderCrumbs(path: string, shown = "", places: readonly { path: string; label: string }[] = []): FolderCrumb[] {
+  const place = folderPlaceOf(path, places);
+  const [, head = "", rest = ""] = place ? [path, place.path, path.slice(place.path.length)] : (REMOTE.exec(path) ?? LOCAL.exec(path) ?? []);
+  const byId = REMOTE.test(head);
+  const sep = !byId && rest.includes("\\") ? "\\" : "/";
+  const glue = !head || /[:\\/]$/.test(head) ? "" : sep;
   const names = rest.split(/[\\/]/).filter(Boolean);
 
-  let headLabel = head;
+  let headLabel = place ? place.label + (head.endsWith(":") ? ":" : "") : head;
   const tail = names.join("/");
   if (shown && (!tail || shown.endsWith(tail))) {
     headLabel = shown.slice(0, shown.length - tail.length).trimEnd();
-    if (remote && !headLabel.endsWith(":")) headLabel += ":";
+    if (byId && head.endsWith(":") && !headLabel.endsWith(":")) headLabel += ":";
   }
 
   const crumbs: FolderCrumb[] = head ? [{ label: headLabel, path: head, before: "" }] : [];
   names.forEach((name, i) => {
     const prev = crumbs[crumbs.length - 1]?.label ?? "";
     const before = !prev || /[\\/]$/.test(prev) ? "" : prev.endsWith(":") ? " " : sep;
-    crumbs.push({ label: name, path: head + names.slice(0, i + 1).join(sep), before });
+    crumbs.push({ label: name, path: head + glue + names.slice(0, i + 1).join(sep), before });
   });
   return crumbs;
+}
+
+/** folderCrumbsText reads the crumbs as one line, the way the band shows them. */
+export function folderCrumbsText(crumbs: readonly FolderCrumb[]): string {
+  return crumbs.map((c) => c.before + c.label).join("");
+}
+
+/** folderNoAnswerLine says that the place `path` lies on did not answer, by its label or else the id before its colon. */
+export function folderNoAnswerLine(text: Pick<FolderWindowText, "noAnswer">, path: string, places: readonly { path: string; label: string }[] = []): string {
+  const place = folderPlaceOf(path, places)?.label ?? REMOTE.exec(path)?.[1]?.slice(0, -1) ?? path;
+  return fill(text.noAnswer, { place });
 }
 
 /** folderMatches keeps the folders whose names hold the query, in any case. */
 export function folderMatches<E extends FolderEntry>(entries: E[], query: string): E[] {
   const needle = query.trim().toLowerCase();
   return needle ? entries.filter((e) => e.name.toLowerCase().includes(needle)) : entries;
+}
+
+/**
+ * FolderNoAnswer is what browse rejects with when a place does not answer,
+ * such as a remote that is switched off or one the app gave up waiting for.
+ * The window then names the place and offers to try again, where any other
+ * failure shows its own message.
+ */
+export class FolderNoAnswer extends Error {
+  constructor() {
+    super("no answer");
+    this.name = "FolderNoAnswer";
+  }
 }
 
 /** The app's way to list a folder: "" asks for the top, `hidden` for the folders a dot or a flag hides. */
@@ -106,14 +149,21 @@ const reason = (e: unknown) => (e instanceof Error ? e.message : String(e));
 /**
  * folderOpen lists one folder. With `fallback`, an unusable start, often a
  * placeholder or a path from another machine, lists the top of the tree
- * instead of ending in an error.
+ * instead of ending in an error. `silent` is the path asked for when its
+ * place did not answer, which no message explains, so the window says it.
  */
-export async function folderOpen(browse: FolderBrowse, path: string, hidden: boolean, fallback = false): Promise<{ listing: FolderListing | null; error: string }> {
+export async function folderOpen(
+  browse: FolderBrowse,
+  path: string,
+  hidden: boolean,
+  fallback = false,
+): Promise<{ listing: FolderListing | null; error: string; silent: string }> {
   try {
-    return { listing: await browse(path, hidden), error: "" };
+    return { listing: await browse(path, hidden), error: "", silent: "" };
   } catch (e) {
-    if (fallback && path) return folderOpen(browse, "", hidden);
-    return { listing: null, error: reason(e) };
+    const silent = e instanceof FolderNoAnswer ? path : "";
+    if (fallback && path) return { ...(await folderOpen(browse, "", hidden)), silent };
+    return { listing: null, error: silent ? "" : reason(e), silent };
   }
 }
 

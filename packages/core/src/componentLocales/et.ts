@@ -151,6 +151,8 @@ export const et: ComponentWords = {
     up: "Taseme võrra üles",
     loading: "Kaustade lugemine…",
     empty: "Siin pole kaustu.",
+    noAnswer: "{place} ei vastanud. Kontrolli, et see on sisse lülitatud ja kättesaadav, ja proovi uuesti.",
+    retry: "Proovi uuesti",
     newFolder: "Uus kaust",
     create: "Loo",
     hidden: "Näita peidetud kaustu",

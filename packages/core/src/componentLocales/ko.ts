@@ -151,6 +151,8 @@ export const ko: ComponentWords = {
     up: "한 단계 위로",
     loading: "폴더를 읽는 중…",
     empty: "여기에는 폴더가 없습니다.",
+    noAnswer: "{place}에서 응답이 없습니다. 켜져 있고 연결할 수 있는지 확인한 뒤 다시 시도하세요.",
+    retry: "다시 시도",
     newFolder: "새 폴더",
     create: "만들기",
     hidden: "숨긴 폴더 표시",

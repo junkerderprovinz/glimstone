@@ -148,7 +148,7 @@ export const nl: ComponentWords = {
   },
   folderWindow: {
     title: "Kies een map",
-    selected: "Gekozen",
+    selected: "Geselecteerd",
     places: "Schijven en hoofdmappen",
     search: "Mappen zoeken",
     clear: "Zoekopdracht wissen",
@@ -156,6 +156,8 @@ export const nl: ComponentWords = {
     up: "Een niveau omhoog",
     loading: "Mappen worden gelezen…",
     empty: "Hier staan geen mappen.",
+    noAnswer: "{place} gaf geen antwoord. Kijk of het aanstaat en bereikbaar is, en probeer het dan opnieuw.",
+    retry: "Opnieuw proberen",
     newFolder: "Nieuwe map",
     create: "Aanmaken",
     hidden: "Verborgen mappen tonen",

@@ -167,6 +167,8 @@ export const es: ComponentWords = {
     up: "Subir un nivel",
     loading: "Listando las carpetas…",
     empty: "Aquí no hay carpetas.",
+    noAnswer: "{place} no ha respondido. Comprueba que esté encendido y accesible, y vuelve a intentarlo.",
+    retry: "Volver a intentarlo",
     newFolder: "Carpeta nueva",
     create: "Crear",
     hidden: "Mostrar carpetas ocultas",

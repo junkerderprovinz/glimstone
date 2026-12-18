@@ -161,6 +161,8 @@ export const ms: ComponentWords = {
     up: "Naik satu aras",
     loading: "Membaca folder…",
     empty: "Tiada folder di sini.",
+    noAnswer: "{place} tidak menjawab. Pastikan ia dihidupkan dan boleh dicapai, kemudian cuba lagi.",
+    retry: "Cuba lagi",
     newFolder: "Folder baharu",
     create: "Cipta",
     hidden: "Tunjukkan folder tersembunyi",

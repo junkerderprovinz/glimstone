@@ -167,6 +167,8 @@ export const pt: ComponentWords = {
     up: "Subir um nível",
     loading: "A ler as pastas…",
     empty: "Não há pastas aqui.",
+    noAnswer: "{place} não respondeu. Verifica se está ligado e acessível e tenta de novo.",
+    retry: "Tentar de novo",
     newFolder: "Nova pasta",
     create: "Criar",
     hidden: "Mostrar pastas ocultas",

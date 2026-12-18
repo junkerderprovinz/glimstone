@@ -151,6 +151,8 @@ export const tr: ComponentWords = {
     up: "Bir üst düzey",
     loading: "Klasörler okunuyor…",
     empty: "Burada klasör yok.",
+    noAnswer: "{place} yanıt vermedi. Açık ve erişilebilir olduğunu kontrol et, sonra yeniden dene.",
+    retry: "Yeniden dene",
     newFolder: "Yeni klasör",
     create: "Oluştur",
     hidden: "Gizli klasörleri göster",

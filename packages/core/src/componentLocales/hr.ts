@@ -162,6 +162,8 @@ export const hr: ComponentWords = {
     up: "Jednu razinu gore",
     loading: "Učitavam mape…",
     empty: "Ovdje nema mapa.",
+    noAnswer: "{place} se nije javio. Provjeri je li uključen i dostupan, pa pokušaj ponovno.",
+    retry: "Pokušaj ponovno",
     newFolder: "Nova mapa",
     create: "Stvori",
     hidden: "Prikaži skrivene mape",

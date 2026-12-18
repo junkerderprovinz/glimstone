@@ -1,8 +1,10 @@
 import { createMemo, createSignal, For, mergeProps, onMount, Show, type JSX } from "solid-js";
 import {
   folderCrumbs,
+  folderCrumbsText,
   folderMade,
   folderMatches,
+  folderNoAnswerLine,
   folderOpen,
   folderRowKey,
   folderSearchKey,
@@ -17,7 +19,7 @@ import {
 import { BusyRing } from "./BusyRing.tsx";
 import { Button } from "./Button.tsx";
 import { GlyphField } from "./GlyphField.tsx";
-import { IconAdd, IconBack, IconCheck, IconClose, IconFolder, IconForward, IconSearch } from "./glyphs.tsx";
+import { IconAdd, IconBack, IconCheck, IconClose, IconFolder, IconForward, IconResetArrow, IconSearch } from "./glyphs.tsx";
 import { IconButton } from "./IconButton.tsx";
 import { BrandMark, ReadmeButton } from "./ReadmeButton.tsx";
 import { Toggle } from "./Toggle.tsx";
@@ -52,6 +54,8 @@ export function FolderWindow(props: FolderWindowProps) {
   const [opening, setOpening] = createSignal<string | null>(merged.path);
   const [query, setQuery] = createSignal("");
   const [error, setError] = createSignal("");
+  // The path whose place did not answer, to be asked for again.
+  const [silent, setSilent] = createSignal("");
   // null while the name row is closed.
   const [naming, setNaming] = createSignal<string | null>(null);
   let search: HTMLInputElement | undefined;
@@ -67,6 +71,7 @@ export function FolderWindow(props: FolderWindowProps) {
     const answer = await folderOpen(props.browse, path, hidden, fallback);
     if (mine !== ticket) return;
     setOpening(null);
+    setSilent(answer.silent);
     if (!answer.listing) return setError(answer.error);
     // A filter typed for one folder rarely fits the next.
     if (answer.listing.path !== at()?.path) setQuery("");
@@ -105,7 +110,7 @@ export function FolderWindow(props: FolderWindowProps) {
 
   const busy = () => opening() !== null;
   const here = () => opening() ?? at()?.path ?? "";
-  const crumbs = createMemo(() => folderCrumbs(here(), busy() ? "" : at()?.shown));
+  const crumbs = createMemo(() => folderCrumbs(here(), busy() ? "" : at()?.shown, merged.places));
   const listed = () => {
     const open = at();
     return open ? folderMatches(open.entries, query()) : [];
@@ -141,7 +146,7 @@ export function FolderWindow(props: FolderWindowProps) {
         </span>
         <span class="glim-folder-band-label">{props.text.selected}</span>
         <Show when={crumbs().length > 0} fallback={<span class="glim-folder-top">{props.text.places}</span>}>
-          <span class="glim-folder-path" title={here()} dir="ltr">
+          <span class="glim-folder-path" title={folderCrumbsText(crumbs())} dir="ltr">
             <For each={crumbs()}>
               {(c, i) => (
                 <span>
@@ -169,6 +174,13 @@ export function FolderWindow(props: FolderWindowProps) {
         </p>
       </Show>
 
+      <Show when={silent() && !busy()}>
+        <div class="glim-folder-silent" role="alert">
+          <p>{folderNoAnswerLine(props.text, silent(), merged.places)}</p>
+          <Button label={props.text.retry} labelKey="retry" glyph={<IconResetArrow />} onClick={() => void go(silent())} />
+        </div>
+      </Show>
+
       {/* Drives and remotes cannot be walked to, so they stand as tiles and open like any folder. */}
       <Show when={merged.places.length > 0}>
         <ul class="glim-provider-pick" aria-label={props.text.places}>
@@ -187,108 +199,106 @@ export function FolderWindow(props: FolderWindowProps) {
         </ul>
       </Show>
 
-      <div class="glim-folder-browse">
-        <GlyphField
-          ref={(el) => (search = el)}
-          class="glim-folder-search"
-          glyph={<IconSearch />}
-          type="search"
-          label={props.text.search}
-          placeholder={props.text.search}
-          spellcheck={false}
-          autocomplete="off"
-          value={query()}
-          onInput={(e) => setQuery(e.currentTarget.value)}
-          onKeyDown={(e) => used(e, folderSearchKey(e.key, query(), list, () => setQuery("")))}
-          after={
-            <Show when={query()}>
-              <IconButton
-                tip={props.text.clear}
-                glyph={<IconClose />}
-                onClick={() => {
-                  setQuery("");
-                  search?.focus();
-                }}
-              />
-            </Show>
-          }
-        />
-        <ul ref={list} class="glim-well glim-folder-list">
-          <Show when={at()?.path}>
-            <li>
-              <button type="button" class="glim-folder-row glim-folder-row--up" onKeyDown={rowKey} onClick={() => void go(at()?.parent ?? "")}>
-                <IconBack />
-                {props.text.up}
-              </button>
-            </li>
+      <GlyphField
+        ref={(el) => (search = el)}
+        class="glim-folder-search"
+        glyph={<IconSearch />}
+        type="search"
+        label={props.text.search}
+        placeholder={props.text.search}
+        spellcheck={false}
+        autocomplete="off"
+        value={query()}
+        onInput={(e) => setQuery(e.currentTarget.value)}
+        onKeyDown={(e) => used(e, folderSearchKey(e.key, query(), list, () => setQuery("")))}
+        after={
+          <Show when={query()}>
+            <IconButton
+              tip={props.text.clear}
+              glyph={<IconClose />}
+              onClick={() => {
+                setQuery("");
+                search?.focus();
+              }}
+            />
           </Show>
+        }
+      />
+      <ul ref={list} class="glim-well glim-folder-list">
+        <Show when={at()?.path}>
+          <li>
+            <button type="button" class="glim-folder-row glim-folder-row--up" onKeyDown={rowKey} onClick={() => void go(at()?.parent ?? "")}>
+              <IconBack />
+              {props.text.up}
+            </button>
+          </li>
+        </Show>
+        <Show
+          when={!busy()}
+          fallback={
+            <li class="glim-folder-note">
+              <BusyRing size="small" delay={0} />
+              {props.text.loading}
+            </li>
+          }
+        >
           <Show
-            when={!busy()}
+            when={listed().length > 0}
             fallback={
-              <li class="glim-folder-note">
-                <BusyRing size="small" delay={0} />
-                {props.text.loading}
-              </li>
+              <Show when={at()?.path || query()}>
+                <li class="glim-folder-note">{query() && at()?.entries.length ? props.text.none : props.text.empty}</li>
+              </Show>
             }
           >
-            <Show
-              when={listed().length > 0}
-              fallback={
-                <Show when={at()?.path || query()}>
-                  <li class="glim-folder-note">{query() && at()?.entries.length ? props.text.none : props.text.empty}</li>
-                </Show>
-              }
-            >
-              <For each={listed()}>
-                {(e) => (
-                  <li>
-                    <button type="button" class="glim-folder-row" onKeyDown={rowKey} onClick={() => void go(e.path)}>
-                      <span class="glim-folder-mark">
-                        <IconFolder />
-                      </span>
-                      <span class="glim-folder-name">{e.name}</span>
-                      <span class="glim-folder-chevron" aria-hidden="true">
-                        <IconForward />
-                      </span>
-                    </button>
-                  </li>
-                )}
-              </For>
-            </Show>
+            <For each={listed()}>
+              {(e) => (
+                <li>
+                  <button type="button" class="glim-folder-row" onKeyDown={rowKey} onClick={() => void go(e.path)}>
+                    <span class="glim-folder-mark">
+                      <IconFolder />
+                    </span>
+                    <span class="glim-folder-name">{e.name}</span>
+                    <span class="glim-folder-chevron" aria-hidden="true">
+                      <IconForward />
+                    </span>
+                  </button>
+                </li>
+              )}
+            </For>
           </Show>
-          <Show when={props.makeFolder && at()?.path && !busy() && naming() === null}>
-            <li>
-              <button ref={newRow} type="button" class="glim-folder-row glim-folder-row--new" onKeyDown={rowKey} onClick={() => setNaming("")}>
-                <IconAdd />
-                {props.text.newFolder}
-              </button>
-            </li>
-          </Show>
-          <Show when={naming() !== null}>
-            <li class="glim-folder-naming">
-              <input
-                ref={(el) => queueMicrotask(() => el.focus())}
-                class="glim-input glim-input--mono"
-                aria-label={props.text.newFolder}
-                placeholder={props.text.newFolder}
-                spellcheck={false}
-                autocomplete="off"
-                value={naming() ?? ""}
-                onInput={(e) => setNaming(e.currentTarget.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") void create();
-                  // Escape gives up the name, not the whole window.
-                  else if (e.key === "Escape") giveUpName();
-                  else return;
-                  used(e, true);
-                }}
-              />
-              <Button label={props.text.create} labelKey="add" glyph={<IconAdd />} disabled={(naming() ?? "").trim() === "" || busy()} onClick={() => void create()} />
-              <Button label={props.text.cancel} labelKey="common.cancel" glyph={<IconClose />} onClick={giveUpName} />
-            </li>
-          </Show>
-        </ul>
-      </div>
+        </Show>
+        <Show when={props.makeFolder && at()?.path && !busy() && naming() === null}>
+          <li>
+            <button ref={newRow} type="button" class="glim-folder-row glim-folder-row--new" onKeyDown={rowKey} onClick={() => setNaming("")}>
+              <IconAdd />
+              {props.text.newFolder}
+            </button>
+          </li>
+        </Show>
+        <Show when={naming() !== null}>
+          <li class="glim-folder-naming">
+            <input
+              ref={(el) => queueMicrotask(() => el.focus())}
+              class="glim-input glim-input--mono"
+              aria-label={props.text.newFolder}
+              placeholder={props.text.newFolder}
+              spellcheck={false}
+              autocomplete="off"
+              value={naming() ?? ""}
+              onInput={(e) => setNaming(e.currentTarget.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") void create();
+                // Escape gives up the name, not the whole window.
+                else if (e.key === "Escape") giveUpName();
+                else return;
+                used(e, true);
+              }}
+            />
+            <Button label={props.text.create} labelKey="add" glyph={<IconAdd />} disabled={(naming() ?? "").trim() === "" || busy()} onClick={() => void create()} />
+            <Button label={props.text.cancel} labelKey="common.cancel" glyph={<IconClose />} onClick={giveUpName} />
+          </li>
+        </Show>
+      </ul>
     </Window>
   );
 }

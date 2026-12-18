@@ -151,6 +151,8 @@ export const is: ComponentWords = {
     up: "Eitt stig upp",
     loading: "Les möppurnar…",
     empty: "Hér eru engar möppur.",
+    noAnswer: "{place} svaraði ekki. Athugaðu hvort kveikt sé á því og hvort það náist, og reyndu svo aftur.",
+    retry: "Reyna aftur",
     newFolder: "Ný mappa",
     create: "Búa til",
     hidden: "Sýna faldar möppur",

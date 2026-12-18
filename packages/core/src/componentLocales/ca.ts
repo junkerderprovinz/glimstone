@@ -162,6 +162,8 @@ export const ca: ComponentWords = {
     up: "Un nivell amunt",
     loading: "S'estan llistant les carpetes…",
     empty: "Aquí no hi ha cap carpeta.",
+    noAnswer: "{place} no ha respost. Comprova que estigui engegat i accessible, i torna-ho a provar.",
+    retry: "Torna-ho a provar",
     newFolder: "Carpeta nova",
     create: "Crea",
     hidden: "Mostra les carpetes ocultes",
