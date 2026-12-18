@@ -24,6 +24,8 @@ for (const name of pages) {
   test.describe(name, () => {
     for (const [variant, { look, dir }] of Object.entries(looks)) {
       test(`${name} ${variant}`, async ({ page }) => {
+        // Demos of runs and backups count from now, so a picture taken another day would differ.
+        await page.clock.setFixedTime(new Date("2026-12-18T10:30:00"));
         await page.addInitScript((l) => localStorage.setItem("gs-docs-look", JSON.stringify({ motion: "off", ...l })), look);
         await page.goto(`/#/components/${name}?fw=react`);
         await page.locator("main h1").first().waitFor();
