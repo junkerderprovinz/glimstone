@@ -66,7 +66,7 @@ const props = withDefaults(
 /** The schedule as the app stores it, replaced as a whole on each change. */
 const value = defineModel<AutoBackupSettings>({ required: true });
 /** Whether backups and exports carry the stored credentials, bound with v-model:credentials. They only go in locked, so the switch waits for a backup password or the app's key. Left unbound, the card has no such switch. */
-const credentials = defineModel<boolean | undefined>("credentials");
+const credentials = defineModel<boolean | undefined>("credentials", { default: undefined });
 
 const keys = computed<AutoBackupCardLabelKeys>(() => ({ ...AUTO_BACKUP_CARD_KEYS, ...props.labelKeys }));
 const typed = ref("");
@@ -171,7 +171,7 @@ function lock(password: string) {
           />
           <TextField
             v-else
-            :aria-label="text.folder"
+            :label="text.folder"
             :model-value="value.folder"
             :placeholder="folderPlaceholder"
             mono

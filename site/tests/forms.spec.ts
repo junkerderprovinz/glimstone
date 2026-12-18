@@ -316,7 +316,7 @@ test.describe("Form motion", () => {
 
   test("[num-column] under a mouse the arrows are one column of two halves, and the digits roll", async ({ page }) => {
     await open(page, "/components/number-field");
-    const wrap = stage(page, "NumberFieldBasic").locator(".glim-num-wrap");
+    const wrap = stage(page, "NumberFieldBasic").locator(".glim-num-wrap").first();
     const look = await wrap.evaluate((w) => {
       const box = w.getBoundingClientRect();
       const [up, down] = [...w.querySelectorAll(".glim-num-step")].map((b) => b.getBoundingClientRect());
