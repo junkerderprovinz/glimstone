@@ -1567,6 +1567,28 @@ export const GLOSSARY: GlossarySection[] = [
           de: "Der eine Ort, an dem man die Phrase ändert oder die Festung verlässt, als Karte in den Einstellungen der App. Eine Instanz entfernen bleibt auf der Karte dieser Instanz.",
         },
       },
+      {
+        id: "fortress-phrase-row",
+        en: "Phrase row",
+        de: "Phrasenzeile",
+        code: ["FortressPhraseRow"],
+        components: ["FortressPhraseRow"],
+        text: {
+          en: "Show phrase and Change in one row, each behind its window, for an app with a phrase card of its own. The pairing card then keeps Leave.",
+          de: "Phrase zeigen und Ändern in einer Zeile, jedes hinter seinem Fenster, für eine App mit eigener Phrasenkarte. Die Kopplungskarte behält dann Verlassen.",
+        },
+      },
+      {
+        id: "fortress-switch-row",
+        en: "Other apps row",
+        de: "Zeile der anderen Apps",
+        code: ["FortressSwitchRow"],
+        components: ["FortressSwitchRow"],
+        text: {
+          en: "The switch that shows the other apps of the fortress, as a row of the pairing card under Leave, with the line that counts them.",
+          de: "Der Schalter, der die anderen Apps der Festung zeigt, als Zeile der Kopplungskarte unter Verlassen, mit dem Satz, der sie zählt.",
+        },
+      },
     ],
   },
   {

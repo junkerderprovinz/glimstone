@@ -77,6 +77,8 @@ const COMPONENTS = {
   SignInReauthWindow: "react/SignInReauthWindow.tsx",
   Fortress: "react/Fortress.tsx",
   FortressPairing: "react/Fortress.tsx",
+  FortressPhraseRow: "react/Fortress.tsx",
+  FortressSwitchRow: "react/Fortress.tsx",
   FortressAppCard: "react/FortressAppCard.tsx",
   FortressDoubtWindow: "react/FortressAppCard.tsx",
   FortressStatusWindow: "react/FortressStatusWindow.tsx",

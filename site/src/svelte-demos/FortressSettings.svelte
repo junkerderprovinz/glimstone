@@ -1,15 +1,17 @@
 <script lang="ts">
-  import { Badge, Button, Fortress, FortressPairing, InstanceCard } from "@glimstone/svelte";
+  import { Badge, Button, Card, Fortress, FortressPairing, FortressPhraseRow, FortressSwitchRow, InstanceCard } from "@glimstone/svelte";
   import { fortressTextEn as text, memberName } from "@glimstone/core";
   import { APPS, HOME, household, PERMISSIONS } from "../fortressData";
 
-  // The fortress on a pairing page of its own: the card with the phrase, its
-  // change and Leave at the top, then the other apps drawn with the app's own
-  // card, and no second Show phrase in the corner. The code carries the
-  // address of an own relay after the words. The app's card removes through
-  // the fortress's own window.
+  // The fortress on a pairing page of its own: the phrase card with Show phrase
+  // and Change at the top, the fortress card with Leave and the switch for the
+  // other apps as two rows, then the other apps drawn with the app's own card,
+  // and no second Show phrase in the corner. The code carries the address of an
+  // own relay after the words. The app's card removes through the fortress's
+  // own window.
   let said = $state("Nothing yet");
   let permissions = $state.raw(PERMISSIONS);
+  let others = $state(true);
   const answers = household(
     (what) => (said = what),
     () => permissions,
@@ -18,18 +20,21 @@
 </script>
 
 <div class="fortress-demo">
-  <FortressPairing
-    {text}
-    lang="en"
-    app={HOME}
-    pairedWith={["Pocket"]}
-    phrasePassword
-    phraseQr={(words) => `${words.join(" ")}\nhttps://relay.example`}
-    onShowPhrase={answers.onShowPhrase}
-    onChangePhrase={answers.onChangePhrase}
-    onLeave={answers.onLeave}
-    hueIndex={0}
-  />
+  <Card title="Pairing phrase" hueIndex={0}>
+    <FortressPhraseRow
+      {text}
+      lang="en"
+      app={HOME}
+      pairedWith={["Pocket"]}
+      phrasePassword
+      phraseQr={(words) => `${words.join(" ")}\nhttps://relay.example`}
+      onShowPhrase={answers.onShowPhrase}
+      onChangePhrase={answers.onChangePhrase}
+    />
+  </Card>
+  <FortressPairing {text} lang="en" app={HOME} pairedWith={["Pocket"]} onLeave={answers.onLeave} hueIndex={1}>
+    {#snippet after()}<FortressSwitchRow {text} lang="en" apps={APPS} on={others} onChange={(next) => (others = next)} />{/snippet}
+  </FortressPairing>
   <Fortress
     {text}
     lang="en"
@@ -37,8 +42,9 @@
     joined
     apps={APPS}
     {permissions}
-    showOthers
-    hueStart={1}
+    showOthers={others}
+    hideSwitch
+    hueStart={2}
     onJoin={answers.onJoin}
     onPermission={answers.onPermission}
     onRemove={answers.onRemove}

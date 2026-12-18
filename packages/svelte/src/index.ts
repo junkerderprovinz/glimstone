@@ -24,7 +24,9 @@ export { default as FortressAppCard, type FortressApp, type FortressAppCardProps
 export { default as FortressDoubtWindow, type FortressDoubtWindowProps } from "./FortressDoubtWindow.svelte";
 export { default as FortressPairing, type FortressPairingProps } from "./FortressPairing.svelte";
 export { default as FortressPermissions, type FortressPermission, type FortressPermissionsProps } from "./FortressPermissions.svelte";
+export { default as FortressPhraseRow, type FortressPhraseRowProps } from "./FortressPhraseRow.svelte";
 export { default as FortressStatusWindow, type FortressLogLine, type FortressStatusReport, type FortressStatusWindowProps } from "./FortressStatusWindow.svelte";
+export { default as FortressSwitchRow, type FortressSwitchRowProps } from "./FortressSwitchRow.svelte";
 export { default as GlyphField, type GlyphFieldProps } from "./GlyphField.svelte";
 export { default as GlyphTile, type GlyphTileProps } from "./GlyphTile.svelte";
 export { default as HueChoice, type HueChoiceProps } from "./HueChoice.svelte";

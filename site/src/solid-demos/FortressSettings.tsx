@@ -1,31 +1,42 @@
 import { createSignal } from "solid-js";
-import { Badge, Button, Fortress, FortressPairing, InstanceCard } from "@glimstone/solid";
+import { Badge, Button, Card, Fortress, FortressPairing, FortressPhraseRow, FortressSwitchRow, InstanceCard } from "@glimstone/solid";
 import { fortressTextEn, memberName } from "@glimstone/core";
 import { APPS, HOME, household, PERMISSIONS } from "../fortressData";
 
-// The fortress on a pairing page of its own: the card with the phrase, its
-// change and Leave at the top, then the other apps drawn with the app's own
-// card, and no second Show phrase in the corner. The code carries the
-// address of an own relay after the words. The app's card removes through
-// the fortress's own window.
+// The fortress on a pairing page of its own: the phrase card with Show phrase
+// and Change at the top, the fortress card with Leave and the switch for the
+// other apps as two rows, then the other apps drawn with the app's own card,
+// and no second Show phrase in the corner. The code carries the address of an
+// own relay after the words. The app's card removes through the fortress's
+// own window.
 export default function FortressSettings() {
   const [said, setSaid] = createSignal("Nothing yet");
   const [permissions, setPermissions] = createSignal(PERMISSIONS);
+  const [others, setOthers] = createSignal(true);
   const answers = household((what) => setSaid(what), permissions, (next) => setPermissions(next));
   const text = fortressTextEn;
   return (
     <div class="fortress-demo">
+      <Card title="Pairing phrase" hueIndex={0}>
+        <FortressPhraseRow
+          text={text}
+          lang="en"
+          app={HOME}
+          pairedWith={["Pocket"]}
+          phrasePassword
+          phraseQr={(words) => `${words.join(" ")}\nhttps://relay.example`}
+          onShowPhrase={answers.onShowPhrase}
+          onChangePhrase={answers.onChangePhrase}
+        />
+      </Card>
       <FortressPairing
         text={text}
         lang="en"
         app={HOME}
         pairedWith={["Pocket"]}
-        phrasePassword
-        phraseQr={(words) => `${words.join(" ")}\nhttps://relay.example`}
-        onShowPhrase={answers.onShowPhrase}
-        onChangePhrase={answers.onChangePhrase}
         onLeave={answers.onLeave}
-        hueIndex={0}
+        hueIndex={1}
+        after={<FortressSwitchRow text={text} lang="en" apps={APPS} on={others()} onChange={setOthers} />}
       />
       <Fortress
         text={text}
@@ -34,8 +45,9 @@ export default function FortressSettings() {
         joined
         apps={APPS}
         permissions={permissions()}
-        showOthers
-        hueStart={1}
+        showOthers={others()}
+        hideSwitch
+        hueStart={2}
         onJoin={answers.onJoin}
         onPermission={answers.onPermission}
         onRemove={answers.onRemove}

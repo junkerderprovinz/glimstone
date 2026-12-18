@@ -548,6 +548,78 @@ function FortressWindow(props: { flow: FortressFlow; state: FortressState; conte
   return view;
 }
 
+export interface FortressPhraseRowProps {
+  text: FortressText;
+  lang: string;
+  app: { id: string; name: string };
+  /** `password` is set where `phrasePassword` asks for it first. Without it there is no Show phrase. */
+  onShowPhrase?: (password?: string) => Promise<PhraseAnswer>;
+  /** Asks for the app's password before the phrase shows. */
+  phrasePassword?: boolean;
+  /** What the QR code beside the words carries, the words alone without it. */
+  phraseQr?: (words: string[]) => string;
+  /** Without it there is no way to change the phrase here, for an app that cannot keep a new one. */
+  onChangePhrase?: () => Promise<ChangeAnswer>;
+  /** The devices that move to the new phrase. */
+  pairedWith?: string[];
+  labelKeys?: Partial<FortressLabelKeys>;
+}
+
+/**
+ * The row with Show phrase and Change, each behind its window. An app puts it
+ * on the card where its phrase lives, so the fortress card keeps leaving.
+ */
+export function FortressPhraseRow(props: FortressPhraseRowProps) {
+  const flow = createFortressFlow(() => ({
+    onShowPhrase: props.onShowPhrase,
+    onChangePhrase: props.onChangePhrase,
+    phrasePassword: props.phrasePassword,
+    failed: props.text.failed,
+  }));
+  const s = useFlowState(flow);
+  const keys = () => ({ ...LABEL_KEYS, ...props.labelKeys });
+  return (
+    <Show when={props.onShowPhrase || props.onChangePhrase}>
+      <FieldRow data-glim="FortressPhraseRow" label={props.text.phraseTitle} hint={props.onChangePhrase && props.text.changePhraseAbout}>
+        <Show when={props.onShowPhrase}>
+          <Button
+            label={props.text.showPhrase}
+            labelKey={keys().showPhrase}
+            busy={s().busy === "show"}
+            onClick={() => void flow.openPhrase()}
+            data-fortress="show"
+          />
+        </Show>
+        <Show when={props.onChangePhrase}>
+          <Button label={props.text.change} labelKey={keys().changePhrase} onClick={flow.openChange} data-fortress="open-change" />
+        </Show>
+      </FieldRow>
+      <Show when={s().window}>
+        <FortressWindow flow={flow} state={s()} context={props} keys={keys()} />
+      </Show>
+    </Show>
+  );
+}
+
+/** The switch for the other apps as a row of the fortress card. */
+export function FortressSwitchRow(props: { text: FortressText; lang: string; apps: FortressApp[]; on: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <FieldRow
+      data-glim="FortressSwitchRow"
+      label={props.text.showOthers}
+      hint={props.text.about}
+      drawn={
+        <span class="glim-fortress-switch-text">
+          <span class="glim-fortress-switch-name">{props.text.showOthers}</span>
+          <span class="glim-fortress-sub">{othersLine(props.text, props.lang, props.apps)}</span>
+        </span>
+      }
+    >
+      <Toggle label={props.text.showOthers} hideLabel checked={props.on} onChange={props.onChange} data-fortress="others" />
+    </FieldRow>
+  );
+}
+
 export interface FortressPairingProps {
   text: FortressText;
   lang: string;
@@ -574,17 +646,13 @@ export interface FortressPairingProps {
 }
 
 /**
- * The fortress in the app's pairing settings: the one place where the phrase
- * shows and changes and the app leaves, each behind a window that says what
- * it does. An app that shows the phrase here leaves Show phrase out of its
- * Fortress.
+ * The fortress card in the app's pairing settings: leaving, behind a window
+ * that says what it does, and the rows an app adds. Without a phrase card of
+ * its own, the card also holds Show phrase and Change.
  */
 export function FortressPairing(props: FortressPairingProps) {
   const flow = createFortressFlow(() => ({
     onLeave: props.onLeave,
-    onShowPhrase: props.onShowPhrase,
-    onChangePhrase: props.onChangePhrase,
-    phrasePassword: props.phrasePassword,
     failed: props.text.failed,
   }));
   const s = useFlowState(flow);
@@ -592,22 +660,7 @@ export function FortressPairing(props: FortressPairingProps) {
   return (
     <Card data-glim="FortressPairing" title={props.text.pairing} hueIndex={props.hueIndex}>
       {props.children}
-      <Show when={props.onShowPhrase || props.onChangePhrase}>
-        <FieldRow label={props.text.phraseTitle} hint={props.onChangePhrase && props.text.changePhraseAbout}>
-          <Show when={props.onShowPhrase}>
-            <Button
-              label={props.text.showPhrase}
-              labelKey={keys().showPhrase}
-              busy={s().busy === "show"}
-              onClick={() => void flow.openPhrase()}
-              data-fortress="show"
-            />
-          </Show>
-          <Show when={props.onChangePhrase}>
-            <Button label={props.text.change} labelKey={keys().changePhrase} onClick={flow.openChange} data-fortress="open-change" />
-          </Show>
-        </FieldRow>
-      </Show>
+      <FortressPhraseRow {...props} />
       <FieldRow label={props.text.leaveRow} hint={fill(props.text.leaveAbout, { app: props.app.name })}>
         <Button label={props.text.leaveConfirm} labelKey={keys().leave} onClick={flow.openLeave} data-fortress="open-leave" />
       </FieldRow>

@@ -1126,13 +1126,36 @@ import { fortressText } from "@glimstone/core";
       />
       <H2>A pairing page of its own</H2>
       <p>
-        An app whose pairing page carries the fortress shows the phrase once, in <code>FortressPairing</code> at the top,
-        with its change and Leave beside it. It hands <code>onShowPhrase</code> to that card and not to{" "}
-        <code>Fortress</code>, so the corner stays empty, and it can draw the other apps with the cards of its own
-        Instances tab through <code>renderApp</code>. <code>phraseQr</code> puts what a phone needs besides the words
-        into the code, such as the address of an own relay.
+        An app whose pairing page carries the fortress shows the phrase once, on a phrase card at the top, where{" "}
+        <code>FortressPhraseRow</code> holds Show phrase and Change. The <code>FortressPairing</code> card below keeps
+        Leave, and <code>FortressSwitchRow</code> in its <code>after</code> makes the switch for the other apps its
+        second row, under a hairline. <code>Fortress</code> then gets <code>hideSwitch</code> and no{" "}
+        <code>onShowPhrase</code>, so its corner stays empty, and it can draw the other apps with the cards of the
+        app's Instances tab through <code>renderApp</code>. <code>phraseQr</code> puts what a phone needs besides the
+        words into the code, such as the address of an own relay.
       </p>
       <Demo name="FortressSettings" />
+      <Usage
+        code={`import { Card, Fortress, FortressPairing, FortressPhraseRow, FortressSwitchRow } from "@glimstone/react";
+
+<Card title={t("pairingPhrase")}>
+  <FortressPhraseRow
+    text={fortressText(lang)}
+    lang={lang}
+    app={{ id: "alpha", name: "Alpha" }}
+    onShowPhrase={(password) => api.phrase(password)}
+    onChangePhrase={() => api.changePhrase()}
+  />
+</Card>
+<FortressPairing
+  text={fortressText(lang)}
+  lang={lang}
+  app={{ id: "alpha", name: "Alpha" }}
+  onLeave={() => api.leave()}
+  after={<FortressSwitchRow text={fortressText(lang)} lang={lang} apps={status.apps} on={showOthers} onChange={setShowOthers} />}
+/>
+<Fortress {...fortress} hideSwitch showOthers={showOthers} onShowOthers={setShowOthers} />`}
+      />
       <H2>Outside a fortress</H2>
       <p>
         An app in no fortress keeps its own cards and shows an empty place beside them, with the one way in in the

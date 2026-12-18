@@ -9049,6 +9049,28 @@ test.describe("Fortress", () => {
     await expect(dialog(page).locator('[data-fortress="words"] li')).toHaveCount(12);
   });
 
+  test("[fortress-rows] the phrase card holds Show phrase and Change, the fortress card Leave and the switch for the other apps", async ({ page }) => {
+    await open(page, "/components/fortress");
+    const card = settings(page).locator('[data-glim="FortressPairing"]');
+    const phrase = settings(page).locator(".glim-panel").filter({ has: page.locator('[data-fortress="open-change"]') });
+    await expect(phrase).toHaveCount(1);
+    await expect(phrase.getByRole("button")).toHaveText(["Show phrase", "Change"]);
+    await expect(phrase.locator(".glim-field-row")).toHaveAttribute("data-glim", "FortressPhraseRow");
+    await expect(card.locator('[data-fortress="show"], [data-fortress="open-change"]')).toHaveCount(0);
+    const rows = card.locator(".glim-field-row");
+    await expect(rows).toHaveCount(2);
+    await expect(rows.nth(0).locator('[data-fortress="open-leave"]')).toBeVisible();
+    const others = rows.nth(1).getByRole("switch", { name: "Show the other apps of the fortress" });
+    await expect(others).toHaveAttribute("data-fortress", "others");
+    await expect(rows.nth(1)).toHaveAttribute("data-glim", "FortressSwitchRow");
+    await expect(settings(page).locator(".glim-fortress-switch")).toHaveCount(0);
+    // The switch's name weighs what the leave row's name weighs, as a row of the same card.
+    const weight = (el: Locator) => el.evaluate((e) => getComputedStyle(e).fontWeight);
+    expect(await weight(rows.nth(1).locator(".glim-fortress-switch-name"))).toBe(await weight(rows.nth(0).locator(".glim-field-row-label")));
+    await others.click();
+    await expect(settings(page).locator("[data-own-card]")).toHaveCount(0);
+  });
+
   test("[fortress-qr-own] the code carries what the app gives it", async ({ page }) => {
     await open(page, "/components/fortress");
     await settings(page).getByRole("button", { name: "Show phrase" }).click();

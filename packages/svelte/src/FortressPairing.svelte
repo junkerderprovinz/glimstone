@@ -33,13 +33,13 @@
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import FieldRow from "./FieldRow.svelte";
+  import FortressPhraseRow from "./FortressPhraseRow.svelte";
   import FortressWindow from "./FortressWindow.svelte";
   import { LABEL_KEYS } from "./fortressParts.js";
 
-  // The fortress in the app's pairing settings: the one place where the phrase
-  // shows and changes and the app leaves, each behind a window that says what
-  // it does. An app that shows the phrase here leaves Show phrase out of its
-  // Fortress.
+  // The fortress card in the app's pairing settings: leaving, behind a window
+  // that says what it does, and the rows an app adds. Without a phrase card of
+  // its own, the card also holds Show phrase and Change.
   let {
     text,
     lang,
@@ -57,7 +57,7 @@
     after,
   }: FortressPairingProps = $props();
 
-  const flow = createFortressFlow(() => ({ onLeave, onShowPhrase, onChangePhrase, phrasePassword, failed: text.failed }));
+  const flow = createFortressFlow(() => ({ onLeave, failed: text.failed }));
   let s = $state.raw(flow.state());
   $effect(() => flow.subscribe(() => (s = flow.state())));
   const keys = $derived({ ...LABEL_KEYS, ...labelKeys });
@@ -65,16 +65,7 @@
 
 <Card data-glim="FortressPairing" title={text.pairing} {hueIndex}>
   {@render children?.()}
-  {#if onShowPhrase || onChangePhrase}
-    <FieldRow label={text.phraseTitle} hint={onChangePhrase && text.changePhraseAbout}>
-      {#if onShowPhrase}
-        <Button label={text.showPhrase} labelKey={keys.showPhrase} busy={s.busy === "show"} onClick={() => void flow.openPhrase()} data-fortress="show" />
-      {/if}
-      {#if onChangePhrase}
-        <Button label={text.change} labelKey={keys.changePhrase} onClick={flow.openChange} data-fortress="open-change" />
-      {/if}
-    </FieldRow>
-  {/if}
+  <FortressPhraseRow {text} {lang} {app} {onShowPhrase} {phrasePassword} {phraseQr} {onChangePhrase} {pairedWith} {labelKeys} />
   <FieldRow label={text.leaveRow} hint={fill(text.leaveAbout, { app: app.name })}>
     <Button label={text.leaveConfirm} labelKey={keys.leave} onClick={flow.openLeave} data-fortress="open-leave" />
   </FieldRow>
