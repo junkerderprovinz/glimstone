@@ -15,6 +15,11 @@ for (const theme of ["dark", "light"]) {
       await page.goto(`/#${path}?fw=react`);
       await page.locator("main h1").first().waitFor();
       await page.evaluate(() => document.fonts.ready);
+      // A selector's thumb springs to its segment's width once the font lands and
+      // overshoots under the next label for a moment, so axe waits for it to rest.
+      await page.evaluate(() =>
+        Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))),
+      );
       // The calibration page's left side is an app prototype's own markup, kept
       // to compare against, not GlimStone's.
       const { violations } = await new AxeBuilder({ page })
