@@ -92,46 +92,60 @@ export interface ComponentWords {
     title: string;
     /** "{app}". */
     hint: string;
+    /** The switch's name for a screen reader. */
     on: string;
+    /** The status band's heading while the switch is on, and while it is off. */
+    running: string;
+    stopped: string;
+    /** "{when}", a time before now such as "3 hours ago". */
+    last: string;
+    /** The status line while there is no copy yet. */
+    none: string;
+    /** When the next copy is due, after the last: each with "{at}", the time of day, and nextOn with "{day}" too. */
+    nextToday: string;
+    nextTomorrow: string;
+    nextOn: string;
+    /** Under the bar of copies, with "{count}" and "{keep}". */
+    kept: string;
+    /** The fields' names for a screen reader, and the short labels the tiles and the folder row show. */
     everyDays: string;
+    everyDaysShort: string;
     /** "{app}". */
     everyDaysHint: string;
     at: string;
+    atShort: string;
     /** "{app}". */
     atHint: string;
     keep: string;
+    keepShort: string;
     keepHint: string;
     folder: string;
+    folderShort: string;
     /** "{app}". */
     folderHint: string;
     pick: string;
-    latest: string;
-    none: string;
+    /** The password field's name for a screen reader. */
     password: string;
-    passwordHint: string;
-    /** What the empty field shows while a password is set. */
-    passwordKept: string;
     passwordSave: string;
-    /** The save button while a password is set, since a new one takes its place. */
-    passwordReplace: string;
     passwordRemove: string;
-    /** The password row of an app that locks the copies with its own key, with "{app}". */
+    /** The protection band's heading while a password is set, with the line for the credentials going in or staying out. */
+    guarded: string;
+    carried: string;
+    leftOut: string;
+    /** The protection band while no password is set. */
+    open: string;
+    openHint: string;
+    /** The band of an app that locks the copies with its own key, with "{app}". */
     sealed: string;
     /** "{app}". */
     sealedHint: string;
-    /** The password row of an app that leaves the copies unlocked. */
+    /** The band of an app that leaves the copies unlocked. */
     unlocked: string;
     /** Why the folder matters while the copies are unlocked, with "{app}". */
     unlockedHint: string;
-    /** The headings of the card's groups: when, where, and what locks the copies. */
-    groupPlan: string;
-    groupPlace: string;
-    groupProtect: string;
-    /** The field that replaces a password that is set. */
-    passwordNew: string;
-    /** The switch that takes the stored credentials into backups and exports. */
+    /** The switch that takes the stored credentials into backups and exports: its name for a screen reader, and the short label beside it. */
     credentials: string;
-    credentialsHint: string;
+    credentialsShort: string;
     /** Why the switch waits while no backup password is set. */
     credentialsWaiting: string;
     /** Why the switch stays off in an app that leaves the copies unlocked, with "{app}". */
@@ -173,6 +187,23 @@ export interface ComponentWords {
   connectionRow: { ok: string; unchecked: string; fail: string; warn: string };
   /** The two lines under a space meter: "{used}", and "{free}" of "{total}". */
   spaceMeter: { used: string; free: string };
+  /** The two versions of a file in conflict: each side's name and values, its button, and keeping both under them. */
+  conflictSides: {
+    left: string;
+    right: string;
+    /** The badge on the side changed last. */
+    newer: string;
+    size: string;
+    changed: string;
+    /** The file's name on that side now. */
+    namedNow: string;
+    /** The button inside each side, and its bubble with "{side}", the side's place or its name. */
+    keep: string;
+    keepSide: string;
+    keepBoth: string;
+    /** Under Keep both files: what happens to the version not kept. */
+    otherToTrash: string;
+  };
   backupCard: {
     title: string;
     /** "{app}". */

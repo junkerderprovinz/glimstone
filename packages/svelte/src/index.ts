@@ -9,6 +9,7 @@ export { default as Checkbox, type CheckboxProps } from "./Checkbox.svelte";
 export { default as CoffeeDialog, type CoffeeDialogProps } from "./CoffeeDialog.svelte";
 export { default as ColorPicker, type ColorName, type ColorPickerPanelText, type ColorPickerProps } from "./ColorPicker.svelte";
 export { default as ConfirmButton, type ConfirmButtonProps } from "./ConfirmButton.svelte";
+export { default as ConflictSides, type ConflictSide, type ConflictSidesLabelKeys, type ConflictSidesProps, type ConflictSidesText, type ConflictVersion } from "./ConflictSides.svelte";
 export { default as ConfirmDialog, type ConfirmDialogProps } from "./ConfirmDialog.svelte";
 export { default as ConnectionRow, type ConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowProps, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest } from "./ConnectionRow.svelte";
 export { default as ContextMenu, type ContextMenuProps, type MenuEntry, type MenuHead, type MenuItem } from "./ContextMenu.svelte";

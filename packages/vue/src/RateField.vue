@@ -5,10 +5,10 @@ import Button from "./Button.vue";
 import FieldErrorLine from "./FieldErrorLine.vue";
 import { useFieldName } from "./fieldName";
 
-// A speed limit with its unit beside it ("The rate field" in the design
-// language), bound with v-model in whole KB/s, 0 for none. The steppers climb
-// from KB/s into MB/s and back, typing counts in the unit shown, and an empty
-// field is no limit. Inside a FieldRow the row names it.
+// A speed limit with its unit inside the field ("The rate field" in the
+// design language), bound with v-model in whole KB/s, 0 for none. The
+// steppers climb from KB/s into MB/s and back, typing counts in the unit
+// shown, and an empty field is no limit. Inside a FieldRow the row names it.
 defineOptions({ inheritAttrs: false });
 const props = defineProps<{
   /** A limit that changes with the time of day, in the app's own form such as rclone's "08:00,8M 23:00,off". The field shows it as it stands and offers one limit in its place. */
@@ -95,12 +95,12 @@ function onInput(e: Event) {
           :disabled="disabled"
           :placeholder="text.none"
           :value="shown.amount"
-          class="glim-num-input glim-num-field glim-num glim-rate-input"
+          class="glim-num-input glim-num-field glim-num"
           @input="onInput"
           @blur="draft = null"
         />
+        <span :id="unitId" class="glim-num-unit">{{ shown.unit === "mb" ? text.mb : text.kb }}</span>
       </span>
-      <span :id="unitId" class="glim-rate-unit">{{ shown.unit === "mb" ? text.mb : text.kb }}</span>
     </span>
     <FieldErrorLine :id="err.errorId" :error="error" />
   </template>

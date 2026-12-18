@@ -3,9 +3,11 @@ import { computed, ref } from "vue";
 import {
   backupCount,
   backupCredentialsRow,
-  backupKeyRow,
+  backupGuard,
+  backupKept,
   backupPasswordRow,
-  latestBackup,
+  backupSlots,
+  backupStatusLine,
   withApp,
   AUTO_BACKUP_CARD_KEYS,
   type AutoBackupCardLabelKeys,
@@ -15,38 +17,37 @@ import {
 import Button from "./Button.vue";
 import Card from "./Card.vue";
 import ConfirmButton from "./ConfirmButton.vue";
-import FieldRow from "./FieldRow.vue";
-import FieldRowGroup from "./FieldRowGroup.vue";
+import InfoBubble from "./InfoBubble.vue";
 import NumberField from "./NumberField.vue";
 import PasswordField from "./PasswordField.vue";
 import PathField from "./PathField.vue";
-import Pill from "./Pill.vue";
-import SubCard from "./SubCard.vue";
 import TextField from "./TextField.vue";
 import TimePicker from "./TimePicker.vue";
 import Toggle from "./Toggle.vue";
 
 // The settings card "Automatic backups" ("The automatic backups card" in the
-// design language), in titled groups: the plan with its switch, the folder,
-// and what locks the copies, with the schedule bound with v-model. Each row
-// ends in one action at most. The app keeps all of it and hands in the calls,
-// so the card names no app or route. Rows of the app's own, such as a backup
-// made by hand, go in the slot.
+// design language): a status band with the switch and the copies kept, the
+// schedule in three tiles, the folder, and a band that says what locks the
+// copies, with the schedule bound with v-model. The app keeps all of it and
+// hands in the calls, so the card names no app or route. Buttons of the app's
+// own, such as Export and Import, go in the slot.
 const props = withDefaults(
   defineProps<{
     /** Whether a backup password is set. The password itself never comes back. */
     locked?: boolean;
-    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the row says how the app locks the copies (`sealed`). */
+    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the band says how the app locks the copies (`sealed`). */
     onPassword?: (password: string) => Promise<unknown>;
     /** Without onPassword: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
     sealed?: boolean;
     /** When the newest copy was made, or nothing yet. */
     latest?: Date | null;
+    /** How many copies the folder holds, for the bar in the status band. Left out, the band has no bar. */
+    stored?: number;
     /** The card's words, `componentText(lang).autoBackupCard` or the app's own. */
     text: AutoBackupCardText;
     /** The app's name, for the sentences that say it. */
     app: string;
-    /** The interface language, which words the time of the latest copy. */
+    /** The interface language, which words the times in the status band. */
     lang: string;
     /** Asks the app for a folder. Without it the folder is typed. */
     pickFolder?: (current: string) => string | null | undefined | Promise<string | null | undefined>;
@@ -54,13 +55,11 @@ const props = withDefaults(
     folderPlaceholder?: string;
     /** Why the folder cannot stand, in the app's words, as a line under the field until it is fixed. */
     folderError?: string;
-    /** Why the last backups went wrong, in the app's words, each a line under the card's rows. */
+    /** Why the last backups went wrong, in the app's words, each a line under the status band. */
     failures?: readonly string[];
     /** The card's rainbow position. */
     hueIndex?: number;
     labelKeys?: Partial<AutoBackupCardLabelKeys>;
-    /** The heading over the slot's rows, which then stand as a group of their own, such as "File" over export and import. */
-    moreTitle?: string;
   }>(),
   { sealed: true, latest: null, failures: () => [] },
 );
@@ -77,8 +76,9 @@ const refused = ref<string | undefined>();
 const days = ref<number | null | undefined>();
 const keep = ref<number | null | undefined>();
 const row = computed(() => backupPasswordRow(props.locked, typed.value, busy.value));
-const keyRow = computed(() => backupKeyRow(props.sealed, props.text, props.app));
-const carry = computed(() => backupCredentialsRow(!!credentials.value, { locked: props.locked, passwordCall: !!props.onPassword, sealed: props.sealed }, props.text));
+const lockedBy = computed(() => ({ locked: props.locked, passwordCall: !!props.onPassword, sealed: props.sealed }));
+const carry = computed(() => backupCredentialsRow(!!credentials.value, lockedBy.value, props.text));
+const guard = computed(() => backupGuard(lockedBy.value, credentials.value === undefined ? undefined : carry.value.checked, props.text, props.app));
 
 function set(part: Partial<AutoBackupSettings>) {
   value.value = { ...value.value, ...part };
@@ -103,90 +103,122 @@ function lock(password: string) {
 
 <template>
   <Card data-glim="AutoBackupCard" :title="text.title" :hint="withApp(text.hint, app)" :hue-index="hueIndex">
-    <SubCard :title="text.groupPlan">
-      <FieldRowGroup>
-        <FieldRow :label="text.on">
-          <Toggle :model-value="value.on" @update:model-value="set({ on: $event })" />
-        </FieldRow>
-        <FieldRow :label="text.latest" :value="latestBackup(latest, text, lang)" />
-        <template v-if="value.on">
-          <FieldRow :label="text.everyDays" :hint="withApp(text.everyDaysHint, app)">
+    <div class="glim-backup-status">
+      <Toggle :model-value="value.on" :label="text.on" hide-label @update:model-value="set({ on: $event })" />
+      <div class="glim-backup-status-text">
+        <p class="glim-backup-state">{{ value.on ? text.running : text.stopped }}</p>
+        <p class="glim-backup-line">{{ backupStatusLine(value, latest, text, lang) }}</p>
+      </div>
+      <div v-if="stored !== undefined" class="glim-backup-bar">
+        <span class="glim-backup-slots" aria-hidden="true">
+          <span v-for="(slot, i) in backupSlots(stored, value.keep, value.on)" :key="i" class="glim-backup-slot" :data-slot="slot" />
+        </span>
+        <span class="glim-backup-kept">{{ backupKept(stored, value.keep, text) }}</span>
+      </div>
+    </div>
+
+    <p v-for="line in failures" :key="line" class="glim-backup-said" role="alert">{{ line }}</p>
+
+    <template v-if="value.on">
+      <div class="glim-backup-tiles">
+        <div class="glim-backup-tile">
+          <span class="glim-backup-tile-label">{{ text.everyDaysShort }}<InfoBubble :tip="withApp(text.everyDaysHint, app)" /></span>
+          <div>
             <NumberField
+              :aria-label="text.everyDays"
               :min="1"
               :max="365"
               :model-value="days === undefined ? value.everyDays : days"
               @update:model-value="count($event, 365, (n) => set({ everyDays: n }), (n) => (days = n))"
               @blur="days = undefined"
             />
-          </FieldRow>
-          <FieldRow v-if="value.at !== undefined" :label="text.at" :hint="withApp(text.atHint, app)">
-            <TimePicker :model-value="value.at" :text="text.timePicker" @update:model-value="$event && set({ at: $event })" />
-          </FieldRow>
-          <FieldRow :label="text.keep" :hint="text.keepHint">
+          </div>
+        </div>
+        <div v-if="value.at !== undefined" class="glim-backup-tile">
+          <span class="glim-backup-tile-label">{{ text.atShort }}<InfoBubble :tip="withApp(text.atHint, app)" /></span>
+          <div>
+            <TimePicker :label="text.at" :model-value="value.at" :text="text.timePicker" @update:model-value="$event && set({ at: $event })" />
+          </div>
+        </div>
+        <div class="glim-backup-tile">
+          <span class="glim-backup-tile-label">{{ text.keepShort }}<InfoBubble :tip="text.keepHint" /></span>
+          <div>
             <NumberField
+              :aria-label="text.keep"
               :min="1"
               :max="1000"
               :model-value="keep === undefined ? value.keep : keep"
               @update:model-value="count($event, 1000, (n) => set({ keep: n }), (n) => (keep = n))"
               @blur="keep = undefined"
             />
-          </FieldRow>
-        </template>
-      </FieldRowGroup>
-    </SubCard>
-    <SubCard v-if="value.on" :title="text.groupPlace">
-      <FieldRowGroup>
-        <FieldRow :label="text.folder" :hint="withApp(text.folderHint, app)">
+          </div>
+        </div>
+      </div>
+
+      <div class="glim-backup-folder">
+        <span class="glim-backup-folder-label">{{ text.folderShort }}<InfoBubble :tip="withApp(text.folderHint, app)" /></span>
+        <span class="glim-backup-folder-field">
           <PathField
             v-if="pickFolder"
+            :label="text.folder"
             :model-value="value.folder"
             :pick="pickFolder"
             :placeholder="folderPlaceholder"
             :text="{ pick: text.pick }"
             :error="folderError"
+            compact
             @update:model-value="set({ folder: $event })"
           />
           <TextField
             v-else
+            :aria-label="text.folder"
             :model-value="value.folder"
             :placeholder="folderPlaceholder"
             mono
             spellcheck="false"
             :error="folderError"
-            @update:model-value="set({ folder: $event })" />
-        </FieldRow>
-      </FieldRowGroup>
-    </SubCard>
-    <SubCard :title="text.groupProtect">
-      <FieldRowGroup>
-        <FieldRow v-if="!onPassword" :label="text.password" :hint="keyRow.hint" :value="keyRow.value" :tone="keyRow.tone" />
-        <template v-else-if="locked">
-          <FieldRow :label="text.password" :hint="text.passwordHint">
-            <span class="glim-backup-password">
-              <Pill>{{ text.passwordKept }}</Pill>
-              <ConfirmButton :label="text.passwordRemove" :label-key="keys.remove" verb="remove" :text="text.confirmButton" :disabled="!row.canRemove" @confirm="lock('')" />
-            </span>
-          </FieldRow>
-          <FieldRow :label="text.passwordNew">
-            <span class="glim-backup-password">
-              <PasswordField v-model="typed" autocomplete="new-password" :text="text.passwordField" :error="refused" />
-              <Button :label="text.passwordReplace" :label-key="keys.replace" :busy="busy" :disabled="!row.canSave" @click="lock(typed)" />
-            </span>
-          </FieldRow>
-        </template>
-        <FieldRow v-else :label="text.password" :hint="text.passwordHint">
-          <span class="glim-backup-password">
-            <PasswordField v-model="typed" autocomplete="new-password" :text="text.passwordField" :error="refused" />
-            <Button :label="text.passwordSave" :label-key="keys.save" :busy="busy" :disabled="!row.canSave" @click="lock(typed)" />
-          </span>
-        </FieldRow>
-        <FieldRow v-if="credentials !== undefined" :label="text.credentials" :hint="text.credentialsHint">
-          <Toggle :model-value="carry.checked" :refused="carry.refused && withApp(carry.refused, app)" @update:model-value="credentials = $event" />
-        </FieldRow>
-      </FieldRowGroup>
-    </SubCard>
-    <p v-for="line in failures" :key="line" class="glim-backup-said" role="alert">{{ line }}</p>
-    <SubCard v-if="moreTitle && $slots.default" :title="moreTitle"><slot /></SubCard>
-    <slot v-else />
+            @update:model-value="set({ folder: $event })"
+          />
+        </span>
+      </div>
+    </template>
+
+    <div :class="guard.tone === 'warn' ? 'glim-backup-guard glim-backup-guard--warn' : 'glim-backup-guard'">
+      <svg class="glim-backup-lock" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        <rect x="4" y="10" width="16" height="12" rx="2.5" fill="currentColor" />
+      </svg>
+      <div class="glim-backup-guard-text">
+        <p class="glim-backup-guard-title">{{ guard.title }}</p>
+        <p v-if="guard.line" class="glim-backup-guard-line">{{ guard.line }}</p>
+      </div>
+      <span v-if="credentials !== undefined" class="glim-backup-carry">
+        {{ text.credentialsShort }}
+        <Toggle
+          :model-value="carry.checked"
+          :refused="carry.refused && withApp(carry.refused, app)"
+          :label="text.credentials"
+          hide-label
+          @update:model-value="credentials = $event"
+        />
+      </span>
+      <template v-if="onPassword">
+        <ConfirmButton
+          v-if="locked"
+          :label="text.passwordRemove"
+          :label-key="keys.remove"
+          verb="remove"
+          :text="text.confirmButton"
+          :disabled="!row.canRemove"
+          @confirm="lock('')"
+        />
+        <span v-else class="glim-backup-password">
+          <PasswordField v-model="typed" autocomplete="new-password" :aria-label="text.password" :text="text.passwordField" :error="refused" />
+          <Button :label="text.passwordSave" :label-key="keys.save" :busy="busy" :disabled="!row.canSave" @click="lock(typed)" />
+        </span>
+      </template>
+    </div>
+
+    <div v-if="$slots.default" class="glim-backup-more"><slot /></div>
   </Card>
 </template>

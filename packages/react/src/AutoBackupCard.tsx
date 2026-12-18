@@ -2,9 +2,11 @@ import { useState, type ReactNode } from "react";
 import {
   backupCount,
   backupCredentialsRow,
-  backupKeyRow,
+  backupGuard,
+  backupKept,
   backupPasswordRow,
-  latestBackup,
+  backupSlots,
+  backupStatusLine,
   withApp,
   AUTO_BACKUP_CARD_KEYS,
   type AutoBackupCardLabelKeys,
@@ -14,13 +16,10 @@ import {
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
-import { FieldRow } from "./FieldRow.tsx";
-import { FieldRowGroup } from "./FieldRowGroup.tsx";
+import { InfoBubble } from "./InfoBubble.tsx";
 import { NumberField } from "./NumberField.tsx";
 import { PasswordField } from "./PasswordField.tsx";
 import { PathField } from "./PathField.tsx";
-import { Pill } from "./Pill.tsx";
-import { SubCard } from "./SubCard.tsx";
 import { TextField } from "./TextField.tsx";
 import { TimePicker } from "./TimePicker.tsx";
 import { Toggle } from "./Toggle.tsx";
@@ -28,9 +27,10 @@ import { Toggle } from "./Toggle.tsx";
 export type { AutoBackupCardLabelKeys, AutoBackupCardText, AutoBackupSettings } from "@glimstone/core";
 
 // The settings card "Automatic backups" ("The automatic backups card" in the
-// design language), in titled groups: the plan with its switch, the folder,
-// and what locks the copies. Each row ends in one action at most. The app
-// keeps all of it and hands in the calls, so the card names no app or route.
+// design language): a status band with the switch and the copies kept, the
+// schedule in three tiles, the folder, and a band that says what locks the
+// copies. The app keeps all of it and hands in the calls, so the card names no
+// app or route.
 
 export interface AutoBackupCardProps {
   /** The schedule as the app stores it. */
@@ -39,7 +39,7 @@ export interface AutoBackupCardProps {
   onChange: (next: AutoBackupSettings) => void;
   /** Whether a backup password is set. The password itself never comes back. */
   locked?: boolean;
-  /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the row says how the app locks the copies (`sealed`). */
+  /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the band says how the app locks the copies (`sealed`). */
   onPassword?: (password: string) => Promise<unknown>;
   /** Without onPassword: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
   sealed?: boolean;
@@ -49,11 +49,13 @@ export interface AutoBackupCardProps {
   onCredentials?: (on: boolean) => void;
   /** When the newest copy was made, or nothing yet. */
   latest?: Date | null;
+  /** How many copies the folder holds, for the bar in the status band. Left out, the band has no bar. */
+  stored?: number;
   /** The card's words, `componentText(lang).autoBackupCard` or the app's own. */
   text: AutoBackupCardText;
   /** The app's name, for the sentences that say it. */
   app: string;
-  /** The interface language, which words the time of the latest copy. */
+  /** The interface language, which words the times in the status band. */
   lang: string;
   /** Asks the app for a folder. Without it the folder is typed. */
   pickFolder?: (current: string) => string | null | undefined | Promise<string | null | undefined>;
@@ -61,15 +63,34 @@ export interface AutoBackupCardProps {
   folderPlaceholder?: string;
   /** Why the folder cannot stand, in the app's words, as a line under the field until it is fixed. */
   folderError?: string;
-  /** Why the last backups went wrong, in the app's words, each a line under the card's rows. */
+  /** Why the last backups went wrong, in the app's words, each a line under the status band. */
   failures?: readonly string[];
   /** The card's rainbow position. */
   hueIndex?: number;
   labelKeys?: Partial<AutoBackupCardLabelKeys>;
-  /** Rows of the app's own after the card's, such as a backup made by hand. */
+  /** Buttons of the app's own, such as Export and Import, alone at the card's end. */
   children?: ReactNode;
-  /** The heading over the app's own rows, which then stand as a group of their own, such as "File" over export and import. */
-  moreTitle?: string;
+}
+
+function Lock() {
+  return (
+    <svg className="glim-backup-lock" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="4" y="10" width="16" height="12" rx="2.5" fill="currentColor" />
+    </svg>
+  );
+}
+
+function Tile({ label, hint, children }: { label: string; hint: string; children: ReactNode }) {
+  return (
+    <div className="glim-backup-tile">
+      <span className="glim-backup-tile-label">
+        {label}
+        <InfoBubble tip={hint} />
+      </span>
+      <div>{children}</div>
+    </div>
+  );
 }
 
 export function AutoBackupCard({
@@ -81,6 +102,7 @@ export function AutoBackupCard({
   credentials = false,
   onCredentials,
   latest,
+  stored,
   text,
   app,
   lang,
@@ -91,7 +113,6 @@ export function AutoBackupCard({
   hueIndex,
   labelKeys,
   children,
-  moreTitle,
 }: AutoBackupCardProps) {
   const keys: AutoBackupCardLabelKeys = { ...AUTO_BACKUP_CARD_KEYS, ...labelKeys };
   const [typed, setTyped] = useState("");
@@ -102,8 +123,9 @@ export function AutoBackupCard({
   const [keep, setKeep] = useState<string | null>(null);
   const set = (part: Partial<AutoBackupSettings>) => onChange({ ...value, ...part });
   const row = backupPasswordRow(locked, typed, busy);
-  const keyRow = backupKeyRow(sealed, text, app);
-  const carry = backupCredentialsRow(credentials, { locked, passwordCall: !!onPassword, sealed }, text);
+  const lockedBy = { locked, passwordCall: !!onPassword, sealed };
+  const carry = backupCredentialsRow(credentials, lockedBy, text);
+  const guard = backupGuard(lockedBy, onCredentials ? carry.checked : undefined, text, app);
 
   function lock(password: string) {
     setBusy(true);
@@ -114,114 +136,117 @@ export function AutoBackupCard({
     ).finally(() => setBusy(false));
   }
 
-  const field = (
-    <PasswordField
-      value={typed}
-      onChange={(e) => setTyped(e.currentTarget.value)}
-      autoComplete="new-password"
-      text={text.passwordField}
-      error={refused}
-    />
-  );
-
   return (
     <Card data-glim="AutoBackupCard" title={text.title} hint={withApp(text.hint, app)} hueIndex={hueIndex}>
-      <SubCard title={text.groupPlan}>
-        <FieldRowGroup>
-          <FieldRow label={text.on}>
-            <Toggle checked={value.on} onChange={(on) => set({ on })} />
-          </FieldRow>
-          <FieldRow label={text.latest} value={latestBackup(latest, text, lang)} />
-          {value.on && (
-            <>
-              <FieldRow label={text.everyDays} hint={withApp(text.everyDaysHint, app)}>
-                <NumberField
-                  min={1}
-                  max={365}
-                  value={days ?? String(value.everyDays)}
-                  onChange={(e) => {
-                    const n = backupCount(e.currentTarget.value, 365);
-                    setDays(n === null ? e.currentTarget.value : null);
-                    if (n !== null) set({ everyDays: n });
-                  }}
-                  onBlur={() => setDays(null)}
-                />
-              </FieldRow>
-              {value.at !== undefined && (
-                <FieldRow label={text.at} hint={withApp(text.atHint, app)}>
-                  <TimePicker value={value.at} onChange={(at) => at && set({ at })} text={text.timePicker} />
-                </FieldRow>
-              )}
-              <FieldRow label={text.keep} hint={text.keepHint}>
-                <NumberField
-                  min={1}
-                  max={1000}
-                  value={keep ?? String(value.keep)}
-                  onChange={(e) => {
-                    const n = backupCount(e.currentTarget.value, 1000);
-                    setKeep(n === null ? e.currentTarget.value : null);
-                    if (n !== null) set({ keep: n });
-                  }}
-                  onBlur={() => setKeep(null)}
-                />
-              </FieldRow>
-            </>
-          )}
-        </FieldRowGroup>
-      </SubCard>
-      {value.on && (
-        <SubCard title={text.groupPlace}>
-          <FieldRowGroup>
-            <FieldRow label={text.folder} hint={withApp(text.folderHint, app)}>
-              {pickFolder ? (
-                <PathField value={value.folder} onChange={(folder) => set({ folder })} pick={pickFolder} placeholder={folderPlaceholder} text={{ pick: text.pick }} error={folderError} />
-              ) : (
-                <TextField value={value.folder} onChange={(e) => set({ folder: e.currentTarget.value })} placeholder={folderPlaceholder} mono spellCheck={false} error={folderError} />
-              )}
-            </FieldRow>
-          </FieldRowGroup>
-        </SubCard>
-      )}
-      <SubCard title={text.groupProtect}>
-        <FieldRowGroup>
-          {!onPassword ? (
-            <FieldRow label={text.password} hint={keyRow.hint} value={keyRow.value} tone={keyRow.tone} />
-          ) : locked ? (
-            <>
-              <FieldRow label={text.password} hint={text.passwordHint}>
-                <span className="glim-backup-password">
-                  <Pill>{text.passwordKept}</Pill>
-                  <ConfirmButton label={text.passwordRemove} labelKey={keys.remove} verb="remove" text={text.confirmButton} disabled={!row.canRemove} onConfirm={() => lock("")} />
-                </span>
-              </FieldRow>
-              <FieldRow label={text.passwordNew}>
-                <span className="glim-backup-password">
-                  {field}
-                  <Button label={text.passwordReplace} labelKey={keys.replace} busy={busy} disabled={!row.canSave} onClick={() => lock(typed)} />
-                </span>
-              </FieldRow>
-            </>
-          ) : (
-            <FieldRow label={text.password} hint={text.passwordHint}>
-              <span className="glim-backup-password">
-                {field}
-                <Button label={text.passwordSave} labelKey={keys.save} busy={busy} disabled={!row.canSave} onClick={() => lock(typed)} />
-              </span>
-            </FieldRow>
-          )}
-          {onCredentials && (
-            <FieldRow label={text.credentials} hint={text.credentialsHint}>
-              <Toggle checked={carry.checked} refused={carry.refused && withApp(carry.refused, app)} onChange={onCredentials} />
-            </FieldRow>
-          )}
-        </FieldRowGroup>
-      </SubCard>
+      <div className="glim-backup-status">
+        <Toggle checked={value.on} onChange={(on) => set({ on })} label={text.on} hideLabel />
+        <div className="glim-backup-status-text">
+          <p className="glim-backup-state">{value.on ? text.running : text.stopped}</p>
+          <p className="glim-backup-line">{backupStatusLine(value, latest, text, lang)}</p>
+        </div>
+        {stored !== undefined && (
+          <div className="glim-backup-bar">
+            <span className="glim-backup-slots" aria-hidden="true">
+              {backupSlots(stored, value.keep, value.on).map((slot, i) => (
+                <span key={i} className="glim-backup-slot" data-slot={slot} />
+              ))}
+            </span>
+            <span className="glim-backup-kept">{backupKept(stored, value.keep, text)}</span>
+          </div>
+        )}
+      </div>
+
       {failures.map((line) => (
         <p key={line} className="glim-backup-said" role="alert">
           {line}
         </p>
       ))}
-      {moreTitle ? <SubCard title={moreTitle}>{children}</SubCard> : children}
+
+      {value.on && (
+        <>
+          <div className="glim-backup-tiles">
+            <Tile label={text.everyDaysShort} hint={withApp(text.everyDaysHint, app)}>
+              <NumberField
+                aria-label={text.everyDays}
+                min={1}
+                max={365}
+                value={days ?? String(value.everyDays)}
+                onChange={(e) => {
+                  const n = backupCount(e.currentTarget.value, 365);
+                  setDays(n === null ? e.currentTarget.value : null);
+                  if (n !== null) set({ everyDays: n });
+                }}
+                onBlur={() => setDays(null)}
+              />
+            </Tile>
+            {value.at !== undefined && (
+              <Tile label={text.atShort} hint={withApp(text.atHint, app)}>
+                <TimePicker label={text.at} value={value.at} onChange={(at) => at && set({ at })} text={text.timePicker} />
+              </Tile>
+            )}
+            <Tile label={text.keepShort} hint={text.keepHint}>
+              <NumberField
+                aria-label={text.keep}
+                min={1}
+                max={1000}
+                value={keep ?? String(value.keep)}
+                onChange={(e) => {
+                  const n = backupCount(e.currentTarget.value, 1000);
+                  setKeep(n === null ? e.currentTarget.value : null);
+                  if (n !== null) set({ keep: n });
+                }}
+                onBlur={() => setKeep(null)}
+              />
+            </Tile>
+          </div>
+
+          <div className="glim-backup-folder">
+            <span className="glim-backup-folder-label">
+              {text.folderShort}
+              <InfoBubble tip={withApp(text.folderHint, app)} />
+            </span>
+            <span className="glim-backup-folder-field">
+              {pickFolder ? (
+                <PathField label={text.folder} value={value.folder} onChange={(folder) => set({ folder })} pick={pickFolder} placeholder={folderPlaceholder} text={{ pick: text.pick }} error={folderError} compact />
+              ) : (
+                <TextField aria-label={text.folder} value={value.folder} onChange={(e) => set({ folder: e.currentTarget.value })} placeholder={folderPlaceholder} mono spellCheck={false} error={folderError} />
+              )}
+            </span>
+          </div>
+        </>
+      )}
+
+      <div className={guard.tone === "warn" ? "glim-backup-guard glim-backup-guard--warn" : "glim-backup-guard"}>
+        <Lock />
+        <div className="glim-backup-guard-text">
+          <p className="glim-backup-guard-title">{guard.title}</p>
+          {guard.line && <p className="glim-backup-guard-line">{guard.line}</p>}
+        </div>
+        {onCredentials && (
+          <span className="glim-backup-carry">
+            {text.credentialsShort}
+            <Toggle checked={carry.checked} refused={carry.refused && withApp(carry.refused, app)} onChange={onCredentials} label={text.credentials} hideLabel />
+          </span>
+        )}
+        {onPassword &&
+          (locked ? (
+            <ConfirmButton label={text.passwordRemove} labelKey={keys.remove} verb="remove" text={text.confirmButton} disabled={!row.canRemove} onConfirm={() => lock("")} />
+          ) : (
+            <span className="glim-backup-password">
+              <PasswordField
+                value={typed}
+                onChange={(e) => setTyped(e.currentTarget.value)}
+                autoComplete="new-password"
+                aria-label={text.password}
+                text={text.passwordField}
+                error={refused}
+              />
+              <Button label={text.passwordSave} labelKey={keys.save} busy={busy} disabled={!row.canSave} onClick={() => lock(typed)} />
+            </span>
+          ))}
+      </div>
+
+      {children && <div className="glim-backup-more">{children}</div>}
     </Card>
   );
 }

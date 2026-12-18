@@ -13,12 +13,20 @@ defineOptions({ inheritAttrs: false });
 const props = defineProps<{
   /** Why the value cannot stand, as a line under the field until it is fixed. */
   error?: string;
+  /** What the number counts, such as "days", inside the field against the arrows. An empty field shows its placeholder there instead. */
+  unit?: string;
 }>();
 const model = defineModel<number | null>({ default: null });
 const attrs = useAttrs();
 const name = useFieldName(() => attrs["aria-label"] as string | undefined);
 const own = useId();
-const err = computed(() => fieldErrorView(props.error, (attrs.id as string | undefined) ?? own, attrs["aria-describedby"] as string | undefined));
+const fieldId = computed(() => (attrs.id as string | undefined) ?? own);
+// The unit is part of what the field says, so a screen reader hears it after the number.
+const unitId = computed(() => `${fieldId.value}-unit`);
+const err = computed(() => {
+  const describedBy = attrs["aria-describedby"] as string | undefined;
+  return fieldErrorView(props.error, fieldId.value, props.unit ? [describedBy, unitId.value].filter(Boolean).join(" ") : describedBy);
+});
 const input = shallowRef<HTMLInputElement | null>(null);
 
 let detach: (() => void) | undefined;
@@ -65,6 +73,7 @@ function onInput(e: Event) {
       class="glim-num-input glim-num-field glim-num"
       @input="onInput"
     />
+    <span v-if="unit" :id="unitId" class="glim-num-unit">{{ unit }}</span>
   </span>
   <FieldErrorLine :id="err.errorId" :error="error" />
 </template>

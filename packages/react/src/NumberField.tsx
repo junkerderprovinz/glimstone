@@ -25,14 +25,18 @@ export interface NumberFieldProps extends Omit<InputHTMLAttributes<HTMLInputElem
    *  arrows sit against the input's end. */
   /** Why the value cannot stand, as a line under the field until it is fixed. */
   error?: string;
+  /** What the number counts, such as "days", inside the field against the arrows. An empty field shows its placeholder there instead. */
+  unit?: string;
   className?: string;
   ref?: Ref<HTMLInputElement>;
 }
 
-export function NumberField({ className = "", ref, error, "aria-label": ariaLabel, "aria-describedby": describedBy, ...rest }: NumberFieldProps) {
+export function NumberField({ className = "", ref, error, unit, "aria-label": ariaLabel, "aria-describedby": describedBy, ...rest }: NumberFieldProps) {
   const name = useFieldName(ariaLabel);
   const id = useId();
-  const err = fieldErrorView(error, rest.id ?? id, describedBy);
+  // The unit is part of what the field says, so a screen reader hears it after the number.
+  const unitId = `${rest.id ?? id}-unit`;
+  const err = fieldErrorView(error, rest.id ?? id, unit ? [describedBy, unitId].filter(Boolean).join(" ") : describedBy);
   const own = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => attachNumberSteppers(own.current!), []);
@@ -58,6 +62,11 @@ export function NumberField({ className = "", ref, error, "aria-label": ariaLabe
           type="number"
           className={`glim-num-input glim-num-field glim-num ${className}`.trim()}
         />
+        {unit && (
+          <span id={unitId} className="glim-num-unit">
+            {unit}
+          </span>
+        )}
       </span>
       <FieldErrorLine id={err.errorId} error={error} />
     </>

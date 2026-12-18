@@ -33,6 +33,7 @@ import type { RateFieldText } from "./rateField.ts";
 import { runsText, type RunsText } from "./runs.ts";
 import type { ConnectionStateText } from "./connectionRow.ts";
 import type { SpaceMeterText } from "./meter.ts";
+import type { ConflictSidesText } from "./conflictSides.ts";
 import { autoBackupCardText, type AutoBackupCardText } from "./autoBackupCard.ts";
 import { backupCardText, type BackupCardText } from "./backupCard.ts";
 import { settingsNavText, type SettingsNavText } from "./settingsNav.ts";
@@ -119,6 +120,7 @@ export interface ComponentText {
   /** The words of a connection row's state badge. */
   connectionRow: ConnectionStateText;
   spaceMeter: SpaceMeterText;
+  conflictSides: ConflictSidesText;
   autoBackupCard: AutoBackupCardText;
   backupCard: BackupCardText;
   versionCard: VersionCardText;
@@ -170,6 +172,7 @@ export function componentText(lang: string): ComponentText {
     runs: runsText(w.runs, code),
     connectionRow: w.connectionRow,
     spaceMeter: w.spaceMeter,
+    conflictSides: w.conflictSides,
     autoBackupCard: autoBackupCardText(w),
     backupCard: backupCardText(w),
     versionCard: versionCardText(w.versionCard, code),

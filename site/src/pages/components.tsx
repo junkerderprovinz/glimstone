@@ -512,8 +512,8 @@ export function RateFieldPage() {
   return (
     <>
       <p className="lead">
-        A speed limit with its unit beside it. The arrows climb from KB/s into MB/s and back, and an empty field is no
-        limit.
+        A speed limit with its unit inside the field. The arrows climb from KB/s into MB/s and back, and an empty field
+        is no limit.
       </p>
       <Head file="react/RateField.tsx" />
       <Demo name="RateFieldBasic" />
@@ -540,6 +540,7 @@ import { componentText } from "@glimstone/core";
           100, then by 50 to 950, then 1 MB/s, 1.5, and so on, and back down the same way.
         </li>
         <li>An amount typed counts in the unit shown and stays as typed until the field is left. Then it reads in the unit that fits.</li>
+        <li>The unit stands inside the field against the arrows, as a NumberField's <code>unit</code> does. An empty field shows No limit in its place.</li>
         <li>
           A limit that changes with the time of day, such as rclone's <code>08:00,8M 23:00,off</code>, cannot be
           stepped. The field shows it as written and offers one limit in its place.
@@ -565,7 +566,7 @@ export function NumberFieldPage() {
       <Head file="react/NumberField.tsx" />
       <Demo name="NumberFieldBasic" />
       <Usage
-        code={`import { NumberField } from "@glimstone/react";\n\n<NumberField min={1} max={30} value={keep} onChange={(e) => setKeep(e.target.valueAsNumber)} />`}
+        code={`import { NumberField } from "@glimstone/react";\n\n<NumberField min={1} max={30} value={keep} onChange={(e) => setKeep(e.target.valueAsNumber)} />\n<NumberField min={1} max={365} unit="days" value={overdue} onChange={(e) => setOverdue(e.target.valueAsNumber)} />`}
       />
       <H2>Rules</H2>
       <ul>
@@ -580,6 +581,11 @@ export function NumberFieldPage() {
           <code>stepUp()</code>.
         </li>
         <li>The width belongs to the input and has to be definite, since the arrows sit against its end.</li>
+        <li>
+          A <code>unit</code> such as days stands inside the field in front of the arrows, in the quieter ink, so the
+          number reads first. Such a field is 9rem wide, and in a FieldRowGroup every number field takes that width, so
+          the fields of a card line up. An empty field with a placeholder shows the placeholder where the unit was.
+        </li>
         <li>Under a mouse the arrows are one column at the field's end, two halves with a hover ground each, and the digits roll in from the side they count towards.</li>
         <li>Under a finger the arrows sit side by side, each the field's full height.</li>
       </ul>
@@ -590,6 +596,7 @@ export function NumberFieldPage() {
           number pad.
         </li>
         <li>The arrows are hidden from screen readers and out of the tab order, since the input already does their job.</li>
+        <li>The unit is part of the field's description, so a screen reader says the number and then the unit.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="NumberField" />
@@ -1303,13 +1310,13 @@ export function AutoBackupCardPage() {
   return (
     <>
       <p className="lead">
-        The settings card "Automatic backups", in three titled groups: the schedule with its switch, the folder, and what
-        locks the copies. The app stores all of it and hands in the calls.
+        The settings card "Automatic backups": a status band with the switch and the copies kept, the schedule in three
+        tiles, the folder, and a band that says what locks the copies. The app stores all of it and hands in the calls.
       </p>
       <Head file="react/AutoBackupCard.tsx" />
       <Demo name="AutoBackupCardBasic" />
       <Usage
-        code={`import { AutoBackupCard } from "@glimstone/react";
+        code={`import { AutoBackupCard, Button } from "@glimstone/react";
 import { componentText } from "@glimstone/core";
 
 <AutoBackupCard
@@ -1320,68 +1327,117 @@ import { componentText } from "@glimstone/core";
   credentials={backups.credentials}
   onCredentials={(credentials) => save({ credentials })}
   latest={backups.latest}
+  stored={backups.files.length}
   text={componentText(lang).autoBackupCard}
   app="CastleParcel"
   lang={lang}
   pickFolder={(current) => openFolderPicker(current)}
   folderPlaceholder={backups.folder}
   failures={backups.failures}
-  moreTitle="File"
 >
-  <BackupNowRow />
+  <Button label="Export settings" labelKey="export" onClick={exportSettings} />
+  <Button label="Import settings" labelKey="import" onClick={importSettings} />
 </AutoBackupCard>`}
       />
+      <H2>The status band</H2>
+      <p>
+        The switch opens the card, beside what it is doing: "Backs up automatically" or "Automatic backups are off".
+        The line under it says how long ago the newest copy was made and, while the switch is on, when the next one is
+        due. <code>stored</code> is how many copies the folder holds, and the bar at the end has a pill for each copy
+        kept: filled for those there, dashed for the next one. Past thirty copies the bar stays thirty pills long and
+        fills in proportion.
+      </p>
       <H2>The password</H2>
       <p>
-        <code>onPassword</code> gets the new password, or an empty one to remove it, and the card waits for its promise.
-        A rejection's message stands under the field and the typed password stays. The stored password never comes back:
-        the app answers <code>locked</code>, and the row then says so in a pill with Remove password beside it, which asks
-        once more before it takes the password away. A New password row under it holds the field and Replace password.
+        The band at the bottom says what locks the copies. <code>onPassword</code> gets the new password, or an empty
+        one to remove it, and the card waits for its promise. A rejection's message stands under the field and the
+        typed password stays. The stored password never comes back: the app answers <code>locked</code>, and the band
+        then reads "Protected by a password" with Remove password, which asks once more before it takes the password
+        away.
       </p>
       <H2>The credentials</H2>
       <p>
-        With <code>onCredentials</code> the Protection group ends in a switch that takes the stored credentials into
-        backups and exports, and <code>credentials</code> is its state. They only go in locked, so the switch stands off
-        and says why while no backup password is set, or while the app leaves the copies unlocked. An app with its own
-        key has them locked already, and the switch works without a password.
+        With <code>onCredentials</code> the band holds a switch that takes the stored credentials into backups and
+        exports, and <code>credentials</code> is its state. Its line says whether they go in or stay out. They only go
+        in locked, so the switch stands off and says why while no backup password is set, or while the app leaves the
+        copies unlocked. An app with its own key has them locked already, and the switch works without a password.
       </p>
       <H2>An app with its own key</H2>
       <p>
-        An app that locks the copies with a key of its own hands in no <code>onPassword</code>. The password row then
-        says the copies are locked by the app, with why in its bubble, and offers nothing to type. A schedule without{" "}
-        <code>at</code> has no time row, for an app that backs up on its own clock every few days.
+        An app that locks the copies with a key of its own hands in no <code>onPassword</code>. The band then says the
+        copies are locked by the app and why, and offers nothing to type. A schedule without <code>at</code> has no
+        time tile, for an app that backs up on its own clock every few days.
       </p>
       <Demo name="AutoBackupCardSealed" />
       <H2>Copies without a lock</H2>
       <p>
         An app that leaves the copies unlocked sets <code>sealed={"{false}"}</code> and hands in no{" "}
-        <code>onPassword</code>. The row then reads Not locked in a warning pill, and its bubble says why the folder
+        <code>onPassword</code>. The band then takes the warning tint, reads Not locked, and says why the folder
         matters. <code>folderError</code> is the app's reason a folder cannot stand, and it stays under the folder field
         until the app takes it back.
       </p>
       <Demo name="AutoBackupCardUnlocked" />
       <H2>Rules</H2>
       <ul>
-        <li>
-          The rows stand in sub-cards: Schedule, Location and Protection. Rows of the app's own follow in a group of their
-          own when <code>moreTitle</code> names it.
-        </li>
-        <li>While the switch is off, the counts and the folder are gone. The latest backup and Protection stay, since the password and the credentials lock an export by hand too.</li>
+        <li>The card looks the same in every app. The app hands in its words and its calls, never a layout.</li>
+        <li>While the switch is off, the tiles and the folder are gone. The status band and the password band stay, since the password and the credentials lock an export by hand too.</li>
         <li>
           The schedule saves as it changes, so <code>onChange</code> fires with every edit and the app saves it as{" "}
           "Saving" in the design language says. A count only reaches it once it is a whole number in range.
         </li>
         <li>The folder may stay empty. The placeholder shows where the copies go then.</li>
-        <li>
-          Each row ends in one button at most. While a password is set, Remove stands beside the pill that says so, and
-          Replace password beside the field for a new one.
-        </li>
-        <li>The failures are the app's own words, each a line under the rows, and the app's own rows follow them.</li>
+        <li>The failures are the app's own words, each a line under the status band.</li>
+        <li>The app's own buttons, such as Export and Import, stand alone at the card's end, with no heading and no line above them.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="AutoBackupCard" />
       <H2>API</H2>
       <PropsTable of="AutoBackupCard" />
+    </>
+  );
+}
+
+export function ConflictSidesPage() {
+  return (
+    <>
+      <p className="lead">
+        The two versions of a file that changed on both sides of a sync, next to each other, each with its own Keep.
+        The newer side is lit and what differs is marked, so the choice takes a glance.
+      </p>
+      <Head file="react/ConflictSides.tsx" />
+      <Demo name="ConflictSidesBasic" />
+      <Usage
+        code={`import { ConflictSides } from "@glimstone/react";
+import { componentText } from "@glimstone/core";
+
+<ConflictSides
+  left={{ size: c.left.size, modified: new Date(c.left.mod), name: c.left.name, place: job.left }}
+  right={{ size: c.right.size, modified: new Date(c.right.mod), name: c.right.name, place: job.right }}
+  busy={deciding}
+  disabled={!idle}
+  text={componentText(lang).conflictSides}
+  lang={lang}
+  onKeep={(keep) => decide(c, keep)}
+/>`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>The app names the file, the job and why it conflicts above the sides. The sides hold only what tells the two versions apart.</li>
+        <li>Each side ends in its own Keep this one, and the bubble names the side it keeps. The newer side's button takes the accent, the other one stays neutral.</li>
+        <li>Only the newer side wears the accent's soft tint and the Newer badge. Two sides changed at the same moment have neither.</li>
+        <li>A size or a date that differs from the other side's is marked in the accent at 24%, without an underline, so the eye lands on the difference first.</li>
+        <li>Keep both files stands centred under the two, with what happens to the other version under it.</li>
+        <li>Side by side from a tablet's width on, one under the other on a phone.</li>
+      </ul>
+      <H2>Accessibility</H2>
+      <ul>
+        <li>Each side is a region named by its label, so Keep this one is heard inside the side it keeps.</li>
+        <li>A marked value is a <code>mark</code>, which a screen reader can announce as highlighted.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="ConflictSides" />
+      <H2>API</H2>
+      <PropsTable of="ConflictSides" />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { createEffect, createUniqueId, mergeProps, on, onCleanup, onMount, splitProps, type JSX } from "solid-js";
+import { createEffect, createUniqueId, mergeProps, on, onCleanup, onMount, Show, splitProps, type JSX } from "solid-js";
 import { attachNumberSteppers, fieldErrorView, syncNumberSteppers } from "@glimstone/core";
 import { FieldErrorLine } from "./fieldErrorLine.tsx";
 import { useFieldName } from "./fieldName.ts";
@@ -19,6 +19,8 @@ export interface NumberFieldProps extends Omit<JSX.InputHTMLAttributes<HTMLInput
   onChange?: (e: Event & { currentTarget: HTMLInputElement }) => void;
   /** Why the value cannot stand, as a line under the field until it is fixed. */
   error?: string;
+  /** What the number counts, such as "days", inside the field against the arrows. An empty field shows its placeholder there instead. */
+  unit?: string;
   /** Classes for the input. A width set here has to be definite, since the
    *  arrows sit against the input's end. */
   class?: string;
@@ -27,10 +29,12 @@ export interface NumberFieldProps extends Omit<JSX.InputHTMLAttributes<HTMLInput
 
 export function NumberField(props: NumberFieldProps) {
   const merged = mergeProps({ class: "" }, props);
-  const [own, rest] = splitProps(merged, ["class", "ref", "error", "onChange", "aria-label", "aria-describedby"]);
+  const [own, rest] = splitProps(merged, ["class", "ref", "error", "unit", "onChange", "aria-label", "aria-describedby"]);
   const name = useFieldName(() => own["aria-label"]);
   const fallback = createUniqueId();
-  const err = () => fieldErrorView(own.error, rest.id ?? fallback, own["aria-describedby"]);
+  // The unit is part of what the field says, so a screen reader hears it after the number.
+  const unitId = () => `${rest.id ?? fallback}-unit`;
+  const err = () => fieldErrorView(own.error, rest.id ?? fallback, own.unit ? [own["aria-describedby"], unitId()].filter(Boolean).join(" ") : own["aria-describedby"]);
   let input!: HTMLInputElement;
 
   onMount(() => onCleanup(attachNumberSteppers(input)));
@@ -59,6 +63,11 @@ export function NumberField(props: NumberFieldProps) {
           type="number"
           class={`glim-num-input glim-num-field glim-num ${own.class}`.trim()}
         />
+        <Show when={own.unit}>
+          <span id={unitId()} class="glim-num-unit">
+            {own.unit}
+          </span>
+        </Show>
       </span>
       <FieldErrorLine id={err().errorId} error={own.error} />
     </>

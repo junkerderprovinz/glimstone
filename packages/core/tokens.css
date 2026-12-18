@@ -4959,17 +4959,151 @@
   .glim-notify-said--fail,
   .glim-notify-problem { color: var(--status-fail-text); }
 
-  /* The automatic backups card (AutoBackupCard), in sub-cards for the plan,
-     the folder and the lock. A password row ends in one button: the field
-     with Save or Replace, or the set password's pill with Remove. The field
-     is as wide as a password needs, the button wraps under it only where the
-     two do not fit, and an error goes under both. */
-  .glim-backup-password {
+  /* The automatic backups card (AutoBackupCard): a status band with the
+     switch, the last and next run and a bar of the copies kept, the schedule
+     in three tiles, the folder, and a tinted band that says what locks the
+     copies. The app's own buttons stand alone at the card's end. The bands
+     and tiles are wells on the card, the one raised surface. */
+  .glim-backup-status,
+  .glim-backup-tile,
+  .glim-backup-guard {
+    border-radius: var(--radius-nested);
+    background-color: var(--stone-surface2);
+    padding: var(--space-8);
+  }
+  .glim-backup-status,
+  .glim-backup-guard {
     display: flex;
-    flex: 1 1 auto;
     flex-wrap: wrap;
     align-items: center;
+    gap: var(--space-8) var(--space-10);
+  }
+  .glim-backup-status-text {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+  .glim-backup-state {
+    margin: 0;
+    font-size: var(--text-status);
+    font-weight: 600;
+    color: var(--stone-text);
+  }
+  .glim-backup-line,
+  .glim-backup-kept {
+    margin: 0;
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
+  }
+  .glim-backup-line { margin-top: var(--space-3); }
+  .glim-backup-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-4);
+    margin-inline-start: auto;
+  }
+  /* A pill per copy kept: filled for those there, dashed for the next one
+     while the switch is on. Thirty at most, so the bar keeps to one line on a
+     wide card and wraps on a phone. */
+  .glim-backup-slots {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
+    gap: 5px;
+  }
+  .glim-backup-slot {
+    width: 10px;
+    height: 22px;
+    border-radius: 3px;
+    background-color: color-mix(in oklab, var(--stone-text) 14%, transparent);
+  }
+  .glim-backup-slot[data-slot="kept"] { background-color: var(--accent); }
+  .glim-backup-slot[data-slot="next"] {
+    background-color: transparent;
+    outline: 2px dashed var(--accent);
+    outline-offset: -2px;
+  }
+  /* Three tiles of one width on a card, two and one under them where a
+     phone has no room for three. */
+  .glim-backup-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+  }
+  .glim-backup-tile {
+    display: flex;
+    flex: 1 1 8.5rem;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+  .glim-backup-tile-label,
+  .glim-backup-folder-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--stone-text);
+  }
+  .glim-backup-tile-label { font-size: var(--text-subline); }
+  .glim-backup-folder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-10);
+  }
+  .glim-backup-folder-label {
+    min-width: 7rem;
+    font-size: var(--text-body);
+  }
+  .glim-backup-folder-field {
+    display: flex;
+    flex: 1 1 14rem;
+    flex-direction: column;
+    min-width: 0;
+  }
+  /* The path takes the row's width, the way the tiles above it do. */
+  .glim-backup-folder-field > .glim-path {
+    flex: none;
+    max-width: none;
+  }
+  /* The protection band takes the accent as a tint, and the warning hue for
+     an app that leaves the copies unlocked. */
+  .glim-backup-guard { background-color: color-mix(in oklab, var(--accent) 12%, var(--stone-surface2)); }
+  .glim-backup-guard--warn { background-color: color-mix(in oklab, var(--status-warn-solid) 12%, var(--stone-surface2)); }
+  .glim-backup-lock {
+    flex: none;
+    color: var(--accent);
+  }
+  .glim-backup-guard--warn .glim-backup-lock { color: var(--status-warn-solid); }
+  .glim-backup-guard-text {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+  .glim-backup-guard-title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--stone-text);
+  }
+  .glim-backup-guard-line {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
+  }
+  .glim-backup-carry {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    font-size: var(--text-subline);
+    color: var(--stone-text);
+  }
+  /* The field and Set password: as wide as a password needs, on a line of
+     their own where the band has no room beside the text, with an error
+     under both. */
+  .glim-backup-password {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-4) var(--space-6);
     min-width: 0;
   }
@@ -4981,6 +5115,12 @@
   .glim-backup-password > .glim-field-error {
     order: 1;
     flex-basis: 100%;
+  }
+  .glim-backup-more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-6);
   }
   /* The app's check of a picked file, a line each, read before the import goes ahead. */
   .glim-backup-report {
@@ -4995,6 +5135,97 @@
     margin: 0;
     font-size: var(--text-subline);
     color: var(--status-fail-text);
+  }
+  /* The two versions of a file in conflict (ConflictSides): side by side from
+     a tablet's width on, each with its values and its own Keep, the newer one
+     lit with the accent's soft tint. A value that differs from the other side
+     wears a mark of the accent, so the eye finds the difference first. Keeping
+     both stands centred under the two. */
+  .glim-conflict {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0;
+  }
+  .glim-conflict-sides {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 40rem) {
+    .glim-conflict-sides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .glim-conflict-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-8);
+    min-width: 0;
+    padding: var(--space-8);
+    border-radius: var(--radius-card);
+    background-color: var(--stone-surface2);
+  }
+  .glim-conflict-side--newer { background-color: var(--accent-soft); }
+  .glim-conflict-holds {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+  .glim-conflict-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .glim-conflict-place-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .glim-conflict-place {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--stone-text);
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .glim-conflict-values {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-1) var(--space-6);
+    margin: 0;
+    font-size: var(--text-subline);
+  }
+  .glim-conflict-values dt { color: var(--stone-text-sub); }
+  .glim-conflict-values dd {
+    margin: 0;
+    color: var(--stone-text);
+  }
+  .glim-conflict-name {
+    font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .glim-conflict-differs {
+    padding-inline: var(--space-3);
+    border-radius: 4px;
+    background-color: color-mix(in srgb, var(--accent) 24%, transparent);
+    color: var(--stone-text);
+    font-weight: 600;
+  }
+  /* A disabled Keep sits in its bubble's wrapper, which takes the width too. */
+  .glim-conflict-keep,
+  .glim-conflict-side > .glim-tip-wrap { width: 100%; }
+  .glim-conflict-both {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .glim-conflict-trash {
+    font-size: var(--text-subline);
+    color: var(--stone-text-muted);
+    text-align: center;
   }
   /* The settings backup card (BackupCard): Export and Import share one line
      at the card's end and wrap on a narrow one. */
@@ -6696,22 +6927,43 @@
   .glim-num-wrap:has(> .glim-num-field) { overflow: hidden; }
   .glim-num-wrap:has(> .glim-num-field:disabled) { opacity: 0.5; }
 
-  /* The rate field (RateField): the number field with its unit after it in the
-     quieter ink, so the amount reads first. The unit keeps one width for KB/s
-     and MB/s, so the field stays put when it turns. A timetable stands as the
-     app wrote it, in the mono face, beside the button that sets one limit. */
-  .glim-rate {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    max-width: 100%;
+  /* A unit inside the number field (NumberField's unit, RateField): in the
+     quieter ink against the steppers, so the amount reads first and the field
+     says what it counts. Such a field is wider, and in a group every number
+     field takes that width, so the fields of a card line up. An empty field
+     shows its placeholder, such as No limit, in the unit's place. */
+  .glim-num-wrap:has(> .glim-num-unit) {
+    --num-unit-end: var(--space-12);
+    --num-unit-room: 2.75rem;
   }
-  .glim-rate-input { width: 9rem; }
-  .glim-rate-unit {
-    min-width: 2.75rem;
+  .glim-num-unit {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--num-unit-end);
+    translate: 0 -50%;
     color: var(--stone-text-sub);
     font-size: var(--text-body);
     white-space: nowrap;
+    pointer-events: none;
+  }
+  .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field,
+  .glim-field-row-group:has(.glim-num-unit) .glim-num-field { width: 9rem; }
+  .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field:not(:placeholder-shown) { padding-inline-end: calc(var(--num-unit-end) + var(--num-unit-room)); }
+  .glim-num-wrap > .glim-num-field:placeholder-shown + .glim-num-unit { display: none; }
+  /* Under a coarse pointer the two arrows stand side by side, each 2rem wide. */
+  @media (pointer: coarse) {
+    .glim-num-wrap:has(> .glim-num-unit) { --num-unit-end: calc(4rem + var(--space-4)); }
+    .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field,
+    .glim-field-row-group:has(.glim-num-unit) .glim-num-field { width: 11.5rem; }
+  }
+
+  /* The rate field (RateField) is such a field with KB/s or MB/s inside. A
+     timetable stands as the app wrote it, in the mono face, beside the button
+     that sets one limit. */
+  .glim-rate {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
   }
   .glim-rate--timetable {
     flex-wrap: wrap;
