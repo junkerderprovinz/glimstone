@@ -30,7 +30,11 @@ for (const name of pages) {
         await page.goto(`/#/components/${name}?fw=react`);
         await page.locator("main h1").first().waitFor();
         // The site's build turns :dir() into a list of right-to-left languages, so the page takes one along.
-        if (dir) await page.evaluate((d) => Object.assign(document.documentElement, { dir: d, lang: "ar" }), dir);
+        if (dir) {
+          await page.evaluate((d) => Object.assign(document.documentElement, { dir: d, lang: "ar" }), dir);
+          // A switch that is on slides its knob to the other end, so the picture waits for it to land.
+          await page.evaluate(() => (document.body.offsetWidth, Promise.all(document.getAnimations().map((a) => a.finished))));
+        }
         await page.evaluate(() => document.fonts.ready);
         const stage = page.locator("[data-demo]").first();
         await stage.scrollIntoViewIfNeeded();
