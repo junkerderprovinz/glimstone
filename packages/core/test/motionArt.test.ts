@@ -171,8 +171,43 @@ test("a picture's brightest part stands off the stone on every ramp", () => {
 
 test("a picture's stone shade sinks toward the ground, never toward black", () => {
   const body = rule('.glim-art').body;
-  assert.match(body, /--art-stone-shade: color-mix\(in oklab, var\(--art-stone\) 55%, var\(--art-deep\)\);/);
+  assert.match(body, /--art-stone-shade: light-dark\(color-mix\(in oklab, var\(--art-stone\) 55%, var\(--art-deep\)\), /);
   assert.doesNotMatch(body.match(/--art-stone-shade:[^;]+;/)![0], /black/);
+});
+
+/** The dark half of a stone step, as its oklch lightness. */
+function darkL(body: string, name: string): number {
+  const m = body.match(new RegExp(`--${name}: light-dark\\(.+?, (?:oklch\\(from var\\(--tone\\) ([\\d.]+)|(#000000))`))!;
+  return m[2] ? 0 : Number(m[1]);
+}
+
+/** The first rule for the selector that sets the property. */
+function ruleSetting(selector: string, property: string): string {
+  for (let from = 0; ; ) {
+    const { body, at } = rule(selector, from);
+    if (body.includes(`${property}:`)) return body;
+    from = at + 1;
+  }
+}
+
+/** The stone's share in the dark half of a rule's stone shade. */
+function darkShare(body: string): number {
+  const mixes = [...body.match(/--art-stone-shade:[^;]+;/)![0].matchAll(/var\(--art-stone\) (\d+)%/g)];
+  return Number(mixes[mixes.length - 1][1]) / 100;
+}
+
+test("a picture's stone shade stands off a window on the dark ramps", () => {
+  const ramps = [
+    { stones: ruleSetting('[data-theme]', '--stone-surface3'), art: rule('.glim-art').body },
+    { stones: ruleSetting('[data-oled]', '--stone-surface3'), art: rule('[data-oled] .glim-art').body },
+  ];
+  for (const { stones, art } of ramps) {
+    const share = darkShare(art);
+    const shade = share * darkL(stones, 'stone-surface3') + (1 - share) * darkL(stones, 'stone-ground');
+    const overlay = darkL(stones, 'surface-overlay');
+    assert.ok(Math.abs(shade - overlay) >= 0.03, `shade ${shade.toFixed(3)} against window ${overlay}`);
+    assert.ok(shade < darkL(stones, 'stone-surface3') - 0.02, `shade ${shade.toFixed(3)} against its stone`);
+  }
 });
 
 test('every picture colour role can colour a gradient stop', () => {
