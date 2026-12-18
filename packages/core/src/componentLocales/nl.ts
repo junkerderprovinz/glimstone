@@ -156,6 +156,8 @@ export const nl: ComponentWords = {
     up: "Een niveau omhoog",
     loading: "Mappen worden gelezen…",
     empty: "Hier staan geen mappen.",
+    noAnswer: "{place} gaf geen antwoord. Kijk of het aanstaat en bereikbaar is, en probeer het dan opnieuw.",
+    retry: "Opnieuw proberen",
     newFolder: "Nieuwe map",
     create: "Aanmaken",
     hidden: "Verborgen mappen tonen",

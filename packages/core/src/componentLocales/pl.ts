@@ -163,6 +163,8 @@ export const pl: ComponentWords = {
     up: "Poziom wyżej",
     loading: "Wczytywanie folderów…",
     empty: "Tu nie ma folderów.",
+    noAnswer: "{place} nie odpowiada. Sprawdź, czy jest włączony i osiągalny, a potem spróbuj ponownie.",
+    retry: "Spróbuj ponownie",
     newFolder: "Nowy folder",
     create: "Utwórz",
     hidden: "Pokaż ukryte foldery",

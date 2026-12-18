@@ -151,6 +151,8 @@ export const ja: ComponentWords = {
     up: "1つ上の階層へ",
     loading: "フォルダーを読み込み中…",
     empty: "ここにはフォルダーがありません。",
+    noAnswer: "{place} から応答がありません。電源が入っていて接続できる状態か確認してから、もう一度お試しください。",
+    retry: "もう一度試す",
     newFolder: "新しいフォルダー",
     create: "作成",
     hidden: "隠しフォルダーを表示",

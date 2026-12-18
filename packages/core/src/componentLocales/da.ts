@@ -151,6 +151,8 @@ export const da: ComponentWords = {
     up: "Et niveau op",
     loading: "Henter mapperne…",
     empty: "Her er ingen mapper.",
+    noAnswer: "{place} svarede ikke. Tjek, at den er tændt og kan nås, og prøv så igen.",
+    retry: "Prøv igen",
     newFolder: "Ny mappe",
     create: "Opret",
     hidden: "Vis skjulte mapper",

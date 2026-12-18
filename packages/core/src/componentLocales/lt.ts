@@ -167,6 +167,8 @@ export const lt: ComponentWords = {
     up: "Vienu lygiu aukščiau",
     loading: "Skaitomi aplankai…",
     empty: "Čia aplankų nėra.",
+    noAnswer: "{place} neatsakė. Patikrink, ar jis įjungtas ir pasiekiamas, ir bandyk dar kartą.",
+    retry: "Bandyti dar kartą",
     newFolder: "Naujas aplankas",
     create: "Sukurti",
     hidden: "Rodyti paslėptus aplankus",

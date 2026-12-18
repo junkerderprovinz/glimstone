@@ -167,6 +167,8 @@ export const it: ComponentWords = {
     up: "Su di un livello",
     loading: "Lettura delle cartelle…",
     empty: "Qui non ci sono cartelle.",
+    noAnswer: "{place} non ha risposto. Controlla che sia acceso e raggiungibile, poi riprova.",
+    retry: "Riprova",
     newFolder: "Nuova cartella",
     create: "Crea",
     hidden: "Mostra le cartelle nascoste",

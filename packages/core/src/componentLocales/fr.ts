@@ -162,6 +162,8 @@ export const fr: ComponentWords = {
     up: "Remonter d'un niveau",
     loading: "Lecture des dossiers…",
     empty: "Aucun dossier ici.",
+    noAnswer: "{place} n'a pas répondu. Vérifiez qu'il est allumé et joignable, puis réessayez.",
+    retry: "Réessayer",
     newFolder: "Nouveau dossier",
     create: "Créer",
     hidden: "Afficher les dossiers masqués",

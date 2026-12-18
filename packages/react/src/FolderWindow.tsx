@@ -1,8 +1,10 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import {
   folderCrumbs,
+  folderCrumbsText,
   folderMade,
   folderMatches,
+  folderNoAnswerLine,
   folderOpen,
   folderRowKey,
   folderSearchKey,
@@ -17,7 +19,7 @@ import {
 import { BusyRing } from "./BusyRing.tsx";
 import { Button } from "./Button.tsx";
 import { GlyphField } from "./GlyphField.tsx";
-import { IconAdd, IconBack, IconCheck, IconClose, IconFolder, IconForward, IconSearch } from "./glyphs.tsx";
+import { IconAdd, IconBack, IconCheck, IconClose, IconFolder, IconForward, IconResetArrow, IconSearch } from "./glyphs.tsx";
 import { IconButton } from "./IconButton.tsx";
 import { BrandMark, ReadmeButton } from "./ReadmeButton.tsx";
 import { Toggle } from "./Toggle.tsx";
@@ -62,6 +64,8 @@ export function FolderWindow({
   const [opening, setOpening] = useState<string | null>(start);
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
+  // The path whose place did not answer, to be asked for again.
+  const [silent, setSilent] = useState("");
   // null while the name row is closed.
   const [naming, setNaming] = useState<string | null>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -74,9 +78,10 @@ export function FolderWindow({
     const mine = ++ticket.current;
     setOpening(path);
     setError("");
-    const { listing, error: why } = await folderOpen(browse, path, hidden, fallback);
+    const { listing, error: why, silent: quiet } = await folderOpen(browse, path, hidden, fallback);
     if (mine !== ticket.current) return;
     setOpening(null);
+    setSilent(quiet);
     if (!listing) return setError(why);
     // A filter typed for one folder rarely fits the next.
     if (listing.path !== at?.path) setQuery("");
@@ -114,7 +119,7 @@ export function FolderWindow({
 
   const busy = opening !== null;
   const here = opening ?? at?.path ?? "";
-  const crumbs = folderCrumbs(here, busy ? "" : at?.shown);
+  const crumbs = folderCrumbs(here, busy ? "" : at?.shown, places);
   const listed = at ? folderMatches(at.entries, query) : [];
 
   return (
@@ -148,7 +153,7 @@ export function FolderWindow({
         {crumbs.length === 0 ? (
           <span className="glim-folder-top">{text.places}</span>
         ) : (
-          <span className="glim-folder-path" title={here} dir="ltr">
+          <span className="glim-folder-path" title={folderCrumbsText(crumbs)} dir="ltr">
             {crumbs.map((c, i) => (
               <span key={c.path}>
                 {c.before && <span className="glim-folder-sep">{c.before}</span>}
@@ -171,6 +176,13 @@ export function FolderWindow({
         </p>
       )}
 
+      {silent && !busy && (
+        <div className="glim-folder-silent" role="alert">
+          <p>{folderNoAnswerLine(text, silent, places)}</p>
+          <Button label={text.retry} labelKey="retry" glyph={<IconResetArrow />} onClick={() => void go(silent)} />
+        </div>
+      )}
+
       {/* Drives and remotes cannot be walked to, so they stand as tiles and open like any folder. */}
       {places.length > 0 && (
         <ul className="glim-provider-pick" aria-label={text.places}>
@@ -187,96 +199,94 @@ export function FolderWindow({
         </ul>
       )}
 
-      <div className="glim-folder-browse">
-        <GlyphField
-          ref={search}
-          className="glim-folder-search"
-          glyph={<IconSearch />}
-          type="search"
-          label={text.search}
-          placeholder={text.search}
-          spellCheck={false}
-          autoComplete="off"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => used(e, folderSearchKey(e.key, query, list.current, () => setQuery("")))}
-          after={
-            query && (
-              <IconButton
-                tip={text.clear}
-                glyph={<IconClose />}
-                onClick={() => {
-                  setQuery("");
-                  search.current?.focus();
-                }}
-              />
-            )
-          }
-        />
-        <ul ref={list} className="glim-well glim-folder-list">
-          {at?.path && (
-            <li>
-              <button type="button" className="glim-folder-row glim-folder-row--up" onKeyDown={rowKey} onClick={() => void go(at.parent ?? "")}>
-                <IconBack />
-                {text.up}
+      <GlyphField
+        ref={search}
+        className="glim-folder-search"
+        glyph={<IconSearch />}
+        type="search"
+        label={text.search}
+        placeholder={text.search}
+        spellCheck={false}
+        autoComplete="off"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => used(e, folderSearchKey(e.key, query, list.current, () => setQuery("")))}
+        after={
+          query && (
+            <IconButton
+              tip={text.clear}
+              glyph={<IconClose />}
+              onClick={() => {
+                setQuery("");
+                search.current?.focus();
+              }}
+            />
+          )
+        }
+      />
+      <ul ref={list} className="glim-well glim-folder-list">
+        {at?.path && (
+          <li>
+            <button type="button" className="glim-folder-row glim-folder-row--up" onKeyDown={rowKey} onClick={() => void go(at.parent ?? "")}>
+              <IconBack />
+              {text.up}
+            </button>
+          </li>
+        )}
+        {busy ? (
+          <li className="glim-folder-note">
+            <BusyRing size="small" delay={0} />
+            {text.loading}
+          </li>
+        ) : listed.length === 0 ? (
+          (at?.path || query) && <li className="glim-folder-note">{query && at?.entries.length ? text.none : text.empty}</li>
+        ) : (
+          listed.map((e) => (
+            <li key={e.path}>
+              <button type="button" className="glim-folder-row" onKeyDown={rowKey} onClick={() => void go(e.path)}>
+                <span className="glim-folder-mark">
+                  <IconFolder />
+                </span>
+                <span className="glim-folder-name">{e.name}</span>
+                <span className="glim-folder-chevron" aria-hidden="true">
+                  <IconForward />
+                </span>
               </button>
             </li>
-          )}
-          {busy ? (
-            <li className="glim-folder-note">
-              <BusyRing size="small" delay={0} />
-              {text.loading}
-            </li>
-          ) : listed.length === 0 ? (
-            (at?.path || query) && <li className="glim-folder-note">{query && at?.entries.length ? text.none : text.empty}</li>
-          ) : (
-            listed.map((e) => (
-              <li key={e.path}>
-                <button type="button" className="glim-folder-row" onKeyDown={rowKey} onClick={() => void go(e.path)}>
-                  <span className="glim-folder-mark">
-                    <IconFolder />
-                  </span>
-                  <span className="glim-folder-name">{e.name}</span>
-                  <span className="glim-folder-chevron" aria-hidden="true">
-                    <IconForward />
-                  </span>
-                </button>
-              </li>
-            ))
-          )}
-          {makeFolder && at?.path && !busy && naming === null && (
-            <li>
-              <button ref={newRow} type="button" className="glim-folder-row glim-folder-row--new" onKeyDown={rowKey} onClick={() => setNaming("")}>
-                <IconAdd />
-                {text.newFolder}
-              </button>
-            </li>
-          )}
-          {naming !== null && (
-            <li className="glim-folder-naming">
-              <input
-                autoFocus
-                className="glim-input glim-input--mono"
-                aria-label={text.newFolder}
-                placeholder={text.newFolder}
-                spellCheck={false}
-                autoComplete="off"
-                value={naming}
-                onChange={(e) => setNaming(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") void create();
-                  // Escape gives up the name, not the whole window.
-                  else if (e.key === "Escape") giveUpName();
-                  else return;
-                  used(e, true);
-                }}
-              />
-              <Button label={text.create} labelKey="add" glyph={<IconAdd />} disabled={naming.trim() === "" || busy} onClick={() => void create()} />
-              <Button label={text.cancel} labelKey="common.cancel" glyph={<IconClose />} onClick={giveUpName} />
-            </li>
-          )}
-        </ul>
-      </div>
+          ))
+        )}
+        {makeFolder && at?.path && !busy && naming === null && (
+          <li>
+            <button ref={newRow} type="button" className="glim-folder-row glim-folder-row--new" onKeyDown={rowKey} onClick={() => setNaming("")}>
+              <IconAdd />
+              {text.newFolder}
+            </button>
+          </li>
+        )}
+        {naming !== null && (
+          <li className="glim-folder-naming">
+            <input
+              autoFocus
+              className="glim-input glim-input--mono"
+              aria-label={text.newFolder}
+              placeholder={text.newFolder}
+              spellCheck={false}
+              autoComplete="off"
+              value={naming}
+              onChange={(e) => setNaming(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") void create();
+                // Escape gives up the name, not the whole window.
+                else if (e.key === "Escape") giveUpName();
+                else return;
+                used(e, true);
+              }}
+            />
+            <Button label={text.create} labelKey="add" glyph={<IconAdd />} disabled={naming.trim() === "" || busy} onClick={() => void create()} />
+            <Button label={text.cancel} labelKey="common.cancel" glyph={<IconClose />} onClick={giveUpName} />
+          </li>
+        )}
+      </ul>
     </Window>
   );
 }

@@ -162,6 +162,8 @@ export const lv: ComponentWords = {
     up: "Vienu līmeni augstāk",
     loading: "Nolasa mapes…",
     empty: "Šeit nav mapju.",
+    noAnswer: "{place} neatbildēja. Pārbaudi, vai tas ir ieslēgts un sasniedzams, un mēģini vēlreiz.",
+    retry: "Mēģināt vēlreiz",
     newFolder: "Jauna mape",
     create: "Izveidot",
     hidden: "Rādīt slēptās mapes",

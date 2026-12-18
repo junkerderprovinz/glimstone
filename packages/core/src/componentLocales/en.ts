@@ -143,7 +143,7 @@ export const en: ComponentWords = {
   },
   folderWindow: {
     title: "Choose a folder",
-    selected: "Selected",
+    selected: "Chosen",
     places: "Drives and roots",
     search: "Search folders",
     clear: "Clear search",
@@ -151,6 +151,8 @@ export const en: ComponentWords = {
     up: "One level up",
     loading: "Listing the folders…",
     empty: "No folders in here.",
+    noAnswer: "{place} didn't answer. Check that it's switched on and reachable, then try again.",
+    retry: "Try again",
     newFolder: "New folder",
     create: "Create",
     hidden: "Show hidden folders",

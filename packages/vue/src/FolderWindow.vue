@@ -2,8 +2,10 @@
 import { computed, onMounted, ref, shallowRef } from "vue";
 import {
   folderCrumbs,
+  folderCrumbsText,
   folderMade,
   folderMatches,
+  folderNoAnswerLine,
   folderOpen,
   folderRowKey,
   folderSearchKey,
@@ -19,7 +21,7 @@ import BrandMark from "./BrandMark.vue";
 import BusyRing from "./BusyRing.vue";
 import Button from "./Button.vue";
 import GlyphField from "./GlyphField.vue";
-import { IconAdd, IconBack, IconCheck, IconClose, IconFolder, IconForward, IconSearch } from "./glyphs";
+import { IconAdd, IconBack, IconCheck, IconClose, IconFolder, IconForward, IconResetArrow, IconSearch } from "./glyphs";
 import IconButton from "./IconButton.vue";
 import ReadmeButton from "./ReadmeButton.vue";
 import Toggle from "./Toggle.vue";
@@ -58,6 +60,8 @@ const at = shallowRef<FolderListing | null>(null);
 const opening = ref<string | null>(props.path);
 const query = ref("");
 const error = ref("");
+// The path whose place did not answer, to be asked for again.
+const silent = ref("");
 // null while the name row is closed.
 const naming = ref<string | null>(null);
 const field = shallowRef<{ input: HTMLInputElement | null } | null>(null);
@@ -74,6 +78,7 @@ async function go(path: string, fallback = false, hidden = showHidden.value ?? f
   const answer = await folderOpen(props.browse, path, hidden, fallback);
   if (mine !== ticket) return;
   opening.value = null;
+  silent.value = answer.silent;
   if (!answer.listing) {
     error.value = answer.error;
     return;
@@ -131,7 +136,7 @@ function onNameKey(e: KeyboardEvent) {
 
 const busy = computed(() => opening.value !== null);
 const here = computed(() => opening.value ?? at.value?.path ?? "");
-const crumbs = computed(() => folderCrumbs(here.value, busy.value ? "" : at.value?.shown));
+const crumbs = computed(() => folderCrumbs(here.value, busy.value ? "" : at.value?.shown, props.places));
 const listed = computed(() => (at.value ? folderMatches(at.value.entries, query.value) : []));
 const actions = computed<WindowAction[]>(() => [
   {
@@ -169,7 +174,7 @@ function openPlace(place: FolderWindowPlace) {
       <span class="glim-folder-mark"><IconFolder /></span>
       <span class="glim-folder-band-label">{{ text.selected }}</span>
       <span v-if="crumbs.length === 0" class="glim-folder-top">{{ text.places }}</span>
-      <span v-else class="glim-folder-path" :title="here" dir="ltr">
+      <span v-else class="glim-folder-path" :title="folderCrumbsText(crumbs)" dir="ltr">
         <span v-for="(c, i) in crumbs" :key="c.path"
           ><span v-if="c.before" class="glim-folder-sep">{{ c.before }}</span
           ><span v-if="i === crumbs.length - 1" class="glim-folder-crumb--here">{{ c.label }}</span
@@ -179,6 +184,11 @@ function openPlace(place: FolderWindowPlace) {
     </div>
 
     <p v-if="error" class="glim-folder-error" role="alert">{{ error }}</p>
+
+    <div v-if="silent && !busy" class="glim-folder-silent" role="alert">
+      <p>{{ folderNoAnswerLine(text, silent, places) }}</p>
+      <Button :label="text.retry" label-key="retry" :glyph="IconResetArrow" @click="go(silent)" />
+    </div>
 
     <!-- Drives and remotes cannot be walked to, so they stand as tiles and open like any folder. -->
     <ul v-if="places.length > 0" class="glim-provider-pick" :aria-label="text.places">
@@ -192,62 +202,60 @@ function openPlace(place: FolderWindowPlace) {
       </li>
     </ul>
 
-    <div class="glim-folder-browse">
-      <GlyphField
-        ref="field"
-        v-model="query"
-        class="glim-folder-search"
-        :glyph="IconSearch"
-        type="search"
-        :label="text.search"
-        :placeholder="text.search"
-        spellcheck="false"
-        autocomplete="off"
-        @keydown="onSearchKey"
-      >
-        <template v-if="query" #after>
-          <IconButton :tip="text.clear" :glyph="IconClose" @click="clear" />
-        </template>
-      </GlyphField>
-      <ul ref="list" class="glim-well glim-folder-list">
-        <li v-if="at?.path">
-          <button type="button" class="glim-folder-row glim-folder-row--up" @keydown="onRowKey" @click="go(at.parent ?? '')">
-            <IconBack />{{ text.up }}
+    <GlyphField
+      ref="field"
+      v-model="query"
+      class="glim-folder-search"
+      :glyph="IconSearch"
+      type="search"
+      :label="text.search"
+      :placeholder="text.search"
+      spellcheck="false"
+      autocomplete="off"
+      @keydown="onSearchKey"
+    >
+      <template v-if="query" #after>
+        <IconButton :tip="text.clear" :glyph="IconClose" @click="clear" />
+      </template>
+    </GlyphField>
+    <ul ref="list" class="glim-well glim-folder-list">
+      <li v-if="at?.path">
+        <button type="button" class="glim-folder-row glim-folder-row--up" @keydown="onRowKey" @click="go(at.parent ?? '')">
+          <IconBack />{{ text.up }}
+        </button>
+      </li>
+      <li v-if="busy" class="glim-folder-note"><BusyRing size="small" :delay="0" />{{ text.loading }}</li>
+      <template v-else-if="listed.length === 0">
+        <li v-if="at?.path || query" class="glim-folder-note">{{ query && at?.entries.length ? text.none : text.empty }}</li>
+      </template>
+      <template v-else>
+        <li v-for="e in listed" :key="e.path">
+          <button type="button" class="glim-folder-row" @keydown="onRowKey" @click="go(e.path)">
+            <span class="glim-folder-mark"><IconFolder /></span>
+            <span class="glim-folder-name">{{ e.name }}</span>
+            <span class="glim-folder-chevron" aria-hidden="true"><IconForward /></span>
           </button>
         </li>
-        <li v-if="busy" class="glim-folder-note"><BusyRing size="small" :delay="0" />{{ text.loading }}</li>
-        <template v-else-if="listed.length === 0">
-          <li v-if="at?.path || query" class="glim-folder-note">{{ query && at?.entries.length ? text.none : text.empty }}</li>
-        </template>
-        <template v-else>
-          <li v-for="e in listed" :key="e.path">
-            <button type="button" class="glim-folder-row" @keydown="onRowKey" @click="go(e.path)">
-              <span class="glim-folder-mark"><IconFolder /></span>
-              <span class="glim-folder-name">{{ e.name }}</span>
-              <span class="glim-folder-chevron" aria-hidden="true"><IconForward /></span>
-            </button>
-          </li>
-        </template>
-        <li v-if="makeFolder && at?.path && !busy && naming === null">
-          <button ref="newRow" type="button" class="glim-folder-row glim-folder-row--new" @keydown="onRowKey" @click="naming = ''">
-            <IconAdd />{{ text.newFolder }}
-          </button>
-        </li>
-        <li v-if="naming !== null" class="glim-folder-naming">
-          <input
-            v-model="naming"
-            v-focus
-            class="glim-input glim-input--mono"
-            :aria-label="text.newFolder"
-            :placeholder="text.newFolder"
-            spellcheck="false"
-            autocomplete="off"
-            @keydown="onNameKey"
-          />
-          <Button :label="text.create" label-key="add" :glyph="IconAdd" :disabled="naming.trim() === '' || busy" @click="create" />
-          <Button :label="text.cancel" label-key="common.cancel" :glyph="IconClose" @click="giveUpName" />
-        </li>
-      </ul>
-    </div>
+      </template>
+      <li v-if="makeFolder && at?.path && !busy && naming === null">
+        <button ref="newRow" type="button" class="glim-folder-row glim-folder-row--new" @keydown="onRowKey" @click="naming = ''">
+          <IconAdd />{{ text.newFolder }}
+        </button>
+      </li>
+      <li v-if="naming !== null" class="glim-folder-naming">
+        <input
+          v-model="naming"
+          v-focus
+          class="glim-input glim-input--mono"
+          :aria-label="text.newFolder"
+          :placeholder="text.newFolder"
+          spellcheck="false"
+          autocomplete="off"
+          @keydown="onNameKey"
+        />
+        <Button :label="text.create" label-key="add" :glyph="IconAdd" :disabled="naming.trim() === '' || busy" @click="create" />
+        <Button :label="text.cancel" label-key="common.cancel" :glyph="IconClose" @click="giveUpName" />
+      </li>
+    </ul>
   </Window>
 </template>

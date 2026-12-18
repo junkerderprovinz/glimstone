@@ -151,6 +151,8 @@ export const fi: ComponentWords = {
     up: "Taso ylöspäin",
     loading: "Luetaan kansioita…",
     empty: "Täällä ei ole kansioita.",
+    noAnswer: "{place} ei vastannut. Tarkista, että se on päällä ja tavoitettavissa, ja yritä uudelleen.",
+    retry: "Yritä uudelleen",
     newFolder: "Uusi kansio",
     create: "Luo",
     hidden: "Näytä piilotetut kansiot",

@@ -3392,11 +3392,25 @@
   .glim-pick-window:not(.glim-pick-window--form) > .glim-window-body { padding-bottom: var(--space-4); }
 
   /* The folder window (FolderWindow): the Selected band on top, whose folders
-     open with a click, the places as tiles, and the search over the open
-     folder's list as one block, New folder its last row. The switch for
-     hidden folders stands at the start of the foot. */
+     open with a click, the places as tiles, the search and the open folder's
+     list, New folder its last row. The switch for hidden folders stands at the
+     start of the foot. It keeps a card's frame rather than a window's: the
+     card's quieter notch, 20px of room at the sides and the bottom, and the
+     body starting where a card's first line does, under the notch and one gap. */
   .glim-window.glim-folder-window { max-width: 42rem; }
-  .glim-folder-window > .glim-window-body { gap: var(--space-11); }
+  .glim-folder-window .glim-window-title .glim-badge--heading {
+    --badge-h: 22px;
+    --badge-px: 0.75rem;
+    font-size: var(--text-meta);
+  }
+  .glim-folder-window > .glim-window-body {
+    gap: var(--space-11);
+    padding: calc(var(--space-9) + var(--space-8)) var(--space-9) var(--space-8);
+  }
+  .glim-folder-window > .glim-modal-foot {
+    gap: var(--space-4);
+    padding-bottom: var(--space-9);
+  }
   .glim-folder-band {
     display: flex;
     align-items: center;
@@ -3449,12 +3463,29 @@
     font-size: var(--text-subline);
     color: var(--status-fail-text);
   }
-  .glim-folder-browse {
+  /* A place that did not answer, named on the fail wash beside the way to ask
+     it again. The words take the room, and the button wraps under them. */
+  .glim-folder-silent {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-card);
+    background-color: var(--status-fail-bg);
   }
+  .glim-folder-silent > p {
+    flex: 1 1 16rem;
+    min-width: 0;
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.625;
+    color: var(--stone-text);
+  }
+  /* A line of body text with 9px above and below it, taller than a form
+     field, since it heads the list rather than sitting in a form. */
   .glim-input.glim-folder-search {
+    height: calc(var(--text-body) * 1.5 + 1.125rem);
     border-radius: var(--radius-nested);
     padding-inline: var(--space-6) var(--space-1);
     gap: var(--space-5);

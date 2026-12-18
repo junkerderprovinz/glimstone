@@ -21,8 +21,10 @@
   import { onMount } from "svelte";
   import {
     folderCrumbs,
+    folderCrumbsText,
     folderMade,
     folderMatches,
+    folderNoAnswerLine,
     folderOpen,
     folderRowKey,
     folderSearchKey,
@@ -36,7 +38,7 @@
   import BusyRing from "./BusyRing.svelte";
   import Button from "./Button.svelte";
   import GlyphField from "./GlyphField.svelte";
-  import { IconAdd, IconBack, IconCheck, IconClose, IconFolder, IconForward, IconSearch } from "./glyphs.js";
+  import { IconAdd, IconBack, IconCheck, IconClose, IconFolder, IconForward, IconResetArrow, IconSearch } from "./glyphs.js";
   import IconButton from "./IconButton.svelte";
   import ReadmeButton from "./ReadmeButton.svelte";
   import { css } from "./style.js";
@@ -69,6 +71,8 @@
   let opening = $state<string | null>(start);
   let query = $state("");
   let error = $state("");
+  // The path whose place did not answer, to be asked for again.
+  let silent = $state("");
   // null while the name row is closed.
   let naming = $state<string | null>(null);
   let search: HTMLInputElement | null = $state(null);
@@ -84,6 +88,7 @@
     const answer = await folderOpen(browse, path, hidden, fallback);
     if (mine !== ticket) return;
     opening = null;
+    silent = answer.silent;
     if (!answer.listing) {
       error = answer.error;
       return;
@@ -135,7 +140,7 @@
 
   const busy = $derived(opening !== null);
   const here = $derived(opening ?? at?.path ?? "");
-  const crumbs = $derived(folderCrumbs(here, busy ? "" : at?.shown));
+  const crumbs = $derived(folderCrumbs(here, busy ? "" : at?.shown, places));
   const listed = $derived(at ? folderMatches(at.entries, query) : []);
 </script>
 
@@ -182,7 +187,7 @@
     {#if crumbs.length === 0}
       <span class="glim-folder-top">{text.places}</span>
     {:else}
-      <span class="glim-folder-path" title={here} dir="ltr">
+      <span class="glim-folder-path" title={folderCrumbsText(crumbs)} dir="ltr">
         {#each crumbs as c, i (c.path)}
           <span
             >{#if c.before}<span class="glim-folder-sep">{c.before}</span>{/if}{#if i === crumbs.length - 1}<span class="glim-folder-crumb--here"
@@ -196,6 +201,13 @@
 
   {#if error}
     <p class="glim-folder-error" role="alert">{error}</p>
+  {/if}
+
+  {#if silent && !busy}
+    <div class="glim-folder-silent" role="alert">
+      <p>{folderNoAnswerLine(text, silent, places)}</p>
+      <Button label={text.retry} labelKey="retry" glyph={IconResetArrow} onClick={() => void go(silent)} />
+    </div>
   {/if}
 
   <!-- Drives and remotes cannot be walked to, so they stand as tiles and open like any folder. -->
@@ -215,68 +227,66 @@
     </ul>
   {/if}
 
-  <div class="glim-folder-browse">
-    <GlyphField
-      bind:ref={search}
-      bind:value={query}
-      class="glim-folder-search"
-      glyph={IconSearch}
-      type="search"
-      label={text.search}
-      placeholder={text.search}
-      spellcheck="false"
-      autocomplete="off"
-      onkeydown={(e) => used(e, folderSearchKey(e.key, query, list ?? null, () => (query = "")))}
-      after={query ? clearButton : undefined}
-    />
-    <ul bind:this={list} class="glim-well glim-folder-list">
-      {#if at?.path}
+  <GlyphField
+    bind:ref={search}
+    bind:value={query}
+    class="glim-folder-search"
+    glyph={IconSearch}
+    type="search"
+    label={text.search}
+    placeholder={text.search}
+    spellcheck="false"
+    autocomplete="off"
+    onkeydown={(e) => used(e, folderSearchKey(e.key, query, list ?? null, () => (query = "")))}
+    after={query ? clearButton : undefined}
+  />
+  <ul bind:this={list} class="glim-well glim-folder-list">
+    {#if at?.path}
+      <li>
+        <button type="button" class="glim-folder-row glim-folder-row--up" onkeydown={rowKey} onclick={() => go(at?.parent ?? "")}>
+          {@render IconBack()}{text.up}
+        </button>
+      </li>
+    {/if}
+    {#if busy}
+      <li class="glim-folder-note"><BusyRing size="small" delay={0} />{text.loading}</li>
+    {:else if listed.length === 0}
+      {#if at?.path || query}
+        <li class="glim-folder-note">{query && at?.entries.length ? text.none : text.empty}</li>
+      {/if}
+    {:else}
+      {#each listed as e (e.path)}
         <li>
-          <button type="button" class="glim-folder-row glim-folder-row--up" onkeydown={rowKey} onclick={() => go(at?.parent ?? "")}>
-            {@render IconBack()}{text.up}
+          <button type="button" class="glim-folder-row" onkeydown={rowKey} onclick={() => go(e.path)}>
+            <span class="glim-folder-mark">{@render IconFolder()}</span>
+            <span class="glim-folder-name">{e.name}</span>
+            <span class="glim-folder-chevron" aria-hidden="true">{@render IconForward()}</span>
           </button>
         </li>
-      {/if}
-      {#if busy}
-        <li class="glim-folder-note"><BusyRing size="small" delay={0} />{text.loading}</li>
-      {:else if listed.length === 0}
-        {#if at?.path || query}
-          <li class="glim-folder-note">{query && at?.entries.length ? text.none : text.empty}</li>
-        {/if}
-      {:else}
-        {#each listed as e (e.path)}
-          <li>
-            <button type="button" class="glim-folder-row" onkeydown={rowKey} onclick={() => go(e.path)}>
-              <span class="glim-folder-mark">{@render IconFolder()}</span>
-              <span class="glim-folder-name">{e.name}</span>
-              <span class="glim-folder-chevron" aria-hidden="true">{@render IconForward()}</span>
-            </button>
-          </li>
-        {/each}
-      {/if}
-      {#if makeFolder && at?.path && !busy && naming === null}
-        <li>
-          <button bind:this={newRow} type="button" class="glim-folder-row glim-folder-row--new" onkeydown={rowKey} onclick={() => (naming = "")}>
-            {@render IconAdd()}{text.newFolder}
-          </button>
-        </li>
-      {/if}
-      {#if naming !== null}
-        <li class="glim-folder-naming">
-          <input
-            use:focus
-            bind:value={naming}
-            class="glim-input glim-input--mono"
-            aria-label={text.newFolder}
-            placeholder={text.newFolder}
-            spellcheck="false"
-            autocomplete="off"
-            onkeydown={nameKey}
-          />
-          <Button label={text.create} labelKey="add" glyph={IconAdd} disabled={naming.trim() === "" || busy} onClick={() => void create()} />
-          <Button label={text.cancel} labelKey="common.cancel" glyph={IconClose} onClick={giveUpName} />
-        </li>
-      {/if}
-    </ul>
-  </div>
+      {/each}
+    {/if}
+    {#if makeFolder && at?.path && !busy && naming === null}
+      <li>
+        <button bind:this={newRow} type="button" class="glim-folder-row glim-folder-row--new" onkeydown={rowKey} onclick={() => (naming = "")}>
+          {@render IconAdd()}{text.newFolder}
+        </button>
+      </li>
+    {/if}
+    {#if naming !== null}
+      <li class="glim-folder-naming">
+        <input
+          use:focus
+          bind:value={naming}
+          class="glim-input glim-input--mono"
+          aria-label={text.newFolder}
+          placeholder={text.newFolder}
+          spellcheck="false"
+          autocomplete="off"
+          onkeydown={nameKey}
+        />
+        <Button label={text.create} labelKey="add" glyph={IconAdd} disabled={naming.trim() === "" || busy} onClick={() => void create()} />
+        <Button label={text.cancel} labelKey="common.cancel" glyph={IconClose} onClick={giveUpName} />
+      </li>
+    {/if}
+  </ul>
 </Window>

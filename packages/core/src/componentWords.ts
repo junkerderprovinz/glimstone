@@ -217,6 +217,10 @@ export interface ComponentWords {
     up: string;
     loading: string;
     empty: string;
+    /** "{place}": a drive or a remote that did not answer, and what to check before trying again. */
+    noAnswer: string;
+    /** The button beside noAnswer that asks the place once more. */
+    retry: string;
     newFolder: string;
     create: string;
     hidden: string;

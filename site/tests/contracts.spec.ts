@@ -4253,9 +4253,40 @@ test.describe("FolderWindow", () => {
     await expect(win(page).locator(".glim-modal-foot .glim-window-actions button")).toHaveText(["Cancel", "Use this folder"]);
   });
 
+  test("[folder-frame] a card's notch, the body 20px in and 36px down, the foot ending 20px above the edge with its buttons 8px apart", async ({ page }) => {
+    await show(page);
+    const frame = await win(page).evaluate((card) => {
+      const edge = card.getBoundingClientRect();
+      const notch = card.querySelector(".glim-window-title .glim-badge")!;
+      const band = card.querySelector(".glim-folder-band")!.getBoundingClientRect();
+      const foot = card.querySelector(".glim-window-actions")!.getBoundingClientRect();
+      const [cancel, use] = [...card.querySelectorAll(".glim-window-actions > *")].map((b) => b.getBoundingClientRect());
+      // Firefox lays boxes out on a 1/60px grid, so a gap can come back a hair off.
+      const px = (n: number) => Math.round(n * 10) / 10;
+      return {
+        notch: px(notch.getBoundingClientRect().height),
+        notchSize: getComputedStyle(notch).fontSize,
+        top: px(band.top - edge.top),
+        start: px(band.left - edge.left),
+        end: px(edge.right - band.right),
+        bottom: px(edge.bottom - foot.bottom),
+        buttons: px(use!.left - cancel!.right),
+      };
+    });
+    expect(frame).toEqual({ notch: 22, notchSize: "12px", top: 36, start: 20, end: 20, bottom: 20, buttons: 8 });
+  });
+
+  test("[folder-search-room] the search is 39px tall and 28px above the list", async ({ page }) => {
+    await show(page);
+    const field = (await win(page).locator(".glim-folder-search").boundingBox())!;
+    const rows = (await list(page).boundingBox())!;
+    expect(field.height).toBeCloseTo(39, 1);
+    expect(rows.y - (field.y + field.height)).toBeCloseTo(28, 1);
+  });
+
   test("[folder-band] Selected names the folder, every folder on its way opens it, the last stands bold", async ({ page }) => {
     await show(page);
-    await expect(band(page)).toContainText("Selected");
+    await expect(band(page).locator(".glim-folder-band-label")).toHaveText("Chosen");
     await expect(band(page).getByRole("button")).toHaveText(["/", "mnt", "user"]);
     const last = band(page).locator(".glim-folder-crumb--here");
     await expect(last).toHaveText("backups");
@@ -4366,7 +4397,7 @@ test.describe("FolderWindow", () => {
   test("[folder-places] places stand as tiles above the search; a tile opens, a whole place is handed over", async ({ page }) => {
     await show(page);
     const tiles = win(page).locator(".glim-provider-pick button.glim-readme-btn");
-    await expect(tiles).toHaveCount(3);
+    await expect(tiles).toHaveCount(4);
     const tilesBottom = await win(page).locator(".glim-provider-pick").evaluate((e) => e.getBoundingClientRect().bottom);
     const searchTop = await search(page).evaluate((e) => e.closest(".glim-folder-search")!.getBoundingClientRect().top);
     expect(tilesBottom).toBeLessThan(searchTop);
@@ -4378,6 +4409,43 @@ test.describe("FolderWindow", () => {
     await win(page).getByRole("button", { name: /^USB stick/ }).click();
     await expect(win(page)).toBeHidden();
     await expect(picked(page)).toHaveText("Picked: /mnt/disks/usb");
+  });
+
+  test("[folder-place-names] a place known by an id reads by its name, while it is read too", async ({ page }) => {
+    await show(page);
+    await win(page).getByRole("button", { name: /^Backup disk/ }).click();
+    await expect(list(page)).toContainText("Listing the folders…");
+    await expect(band(page).locator(".glim-folder-path")).toHaveText("Backup disk");
+    await row(page, "arrowloop").click();
+    await expect(band(page).locator(".glim-folder-path")).toHaveText("Backup disk/arrowloop");
+    await expect(band(page).locator(".glim-folder-path")).toHaveAttribute("title", "Backup disk/arrowloop");
+    await win(page).getByRole("button", { name: /^Family NAS/ }).click();
+    await expect(band(page).locator(".glim-folder-path")).toHaveText("Family NAS:");
+    await row(page, "photos").click();
+    await expect(band(page).locator(".glim-folder-path")).toHaveText("Family NAS: photos");
+  });
+
+  test("[folder-no-answer] a place that does not answer is named, and Try again asks once more", async ({ page }) => {
+    await show(page);
+    const line = win(page).getByRole("alert");
+    await win(page).getByRole("button", { name: /^Cabin Pi/ }).click();
+    await expect(line.locator("p")).toHaveText("Cabin Pi didn't answer. Check that it's switched on and reachable, then try again.");
+    await expect(line.getByRole("button")).toHaveText("Try again");
+    await expect(band(page).locator(".glim-folder-crumb--here")).toHaveText("backups");
+    expect(await names(page)).toEqual(["arrowloop", "bombvault", "rechner"]);
+    await line.getByRole("button", { name: "Try again" }).click();
+    await expect(list(page)).toContainText("Listing the folders…");
+    await expect(line).toHaveCount(0);
+    await expect(line).toContainText("Cabin Pi didn't answer.");
+    await row(page, "bombvault").click();
+    await expect(line).toHaveCount(0);
+  });
+
+  test("[folder-no-answer] a start that gets no answer opens the top with the line", async ({ page }) => {
+    await show(page, "Start on Cabin Pi");
+    await expect(win(page).getByRole("alert")).toContainText("Cabin Pi didn't answer.");
+    await expect(band(page)).toContainText("Drives and roots");
+    expect(await names(page)).toEqual(["/"]);
   });
 
   test("[folder-choose] Use this folder hands over the open folder, and waits at the top and while reading", async ({ page }) => {

@@ -151,6 +151,8 @@ export const zh: ComponentWords = {
     up: "上一级",
     loading: "正在读取文件夹…",
     empty: "这里没有文件夹。",
+    noAnswer: "{place} 没有响应。请确认它已开启且可以连接，然后再试一次。",
+    retry: "再试一次",
     newFolder: "新建文件夹",
     create: "创建",
     hidden: "显示隐藏文件夹",

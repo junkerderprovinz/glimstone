@@ -151,6 +151,8 @@ export const de: ComponentWords = {
     up: "Eine Ebene höher",
     loading: "Ordner werden gelesen…",
     empty: "Hier liegen keine Ordner.",
+    noAnswer: "{place} hat nicht geantwortet. Schau, ob es eingeschaltet und erreichbar ist, und versuch es dann noch mal.",
+    retry: "Noch mal versuchen",
     newFolder: "Neuer Ordner",
     create: "Anlegen",
     hidden: "Versteckte Ordner zeigen",

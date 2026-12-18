@@ -157,6 +157,8 @@ export const he: ComponentWords = {
     up: "רמה אחת למעלה",
     loading: "התיקיות נטענות…",
     empty: "אין כאן תיקיות.",
+    noAnswer: "{place} לא ענה. כדאי לבדוק שהוא פועל וזמין, ואז לנסות שוב.",
+    retry: "לנסות שוב",
     newFolder: "תיקייה חדשה",
     create: "יצירה",
     hidden: "הצגת תיקיות מוסתרות",

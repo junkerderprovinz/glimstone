@@ -161,6 +161,8 @@ export const id: ComponentWords = {
     up: "Naik satu tingkat",
     loading: "Membaca folder…",
     empty: "Tidak ada folder di sini.",
+    noAnswer: "{place} tidak menjawab. Pastikan perangkatnya menyala dan bisa dijangkau, lalu coba lagi.",
+    retry: "Coba lagi",
     newFolder: "Folder baru",
     create: "Buat",
     hidden: "Tampilkan folder tersembunyi",

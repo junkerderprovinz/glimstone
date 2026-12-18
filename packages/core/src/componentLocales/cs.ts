@@ -158,6 +158,8 @@ export const cs: ComponentWords = {
     up: "O úroveň výš",
     loading: "Načítám složky…",
     empty: "Tady nejsou žádné složky.",
+    noAnswer: "{place} neodpověděl. Zkontroluj, že je zapnutý a dostupný, a zkus to znovu.",
+    retry: "Zkusit znovu",
     newFolder: "Nová složka",
     create: "Vytvořit",
     hidden: "Zobrazit skryté složky",

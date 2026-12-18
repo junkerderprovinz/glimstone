@@ -156,6 +156,8 @@ export const no: ComponentWords = {
     up: "Ett nivå opp",
     loading: "Leser mappene…",
     empty: "Her er det ingen mapper.",
+    noAnswer: "{place} svarte ikke. Sjekk at den er slått på og kan nås, og prøv igjen.",
+    retry: "Prøv igjen",
     newFolder: "Ny mappe",
     create: "Opprett",
     hidden: "Vis skjulte mapper",

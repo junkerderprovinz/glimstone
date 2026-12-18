@@ -2573,14 +2573,16 @@ import { componentText } from "@glimstone/core";
         <li>
           <code>browse</code> lists one folder: its <code>path</code>, the <code>parent</code> one level up, its{" "}
           <code>entries</code> and, where the app names the start of a path otherwise, how it reads as{" "}
-          <code>shown</code>. An empty path asks for the top of the tree. A rejection's message is shown as it is.
+          <code>shown</code>. An empty path asks for the top of the tree. A rejection's message is shown as it is, and a
+          rejection with <code>FolderNoAnswer</code> names the place that did not answer and offers Try again.
         </li>
         <li>
           <code>makeFolder</code> makes one folder and answers with its path. Without it there is no New folder row.
         </li>
         <li>
           <code>places</code> are the drives and remotes the tree cannot be walked to, as tiles above the search. A
-          place marked <code>whole</code>, such as a drive that is not plugged in, is handed over as it is.
+          place marked <code>whole</code>, such as a drive that is not plugged in, is handed over as it is. A path on a
+          place known by an id, such as <code>nas:</code>, reads by the place's label in the band.
         </li>
         <li>
           <code>showHidden</code> turns on the switch at the start of the foot. The app keeps its state, usually for
@@ -2593,7 +2595,10 @@ import { componentText } from "@glimstone/core";
           The Selected band on top names the folder the button would hand over. Every folder on its way is a link that
           opens it, and the last one stands bold.
         </li>
-        <li>The search and the list are one block. The search narrows the open folder and empties when another opens.</li>
+        <li>
+          The window wears a card's frame and notch. The search heads the list, 28px above it like every other part, and
+          narrows the open folder. It empties when another folder opens.
+        </li>
         <li>One level up leads the list and New folder ends it, so the list reads top to bottom like the tree.</li>
         <li>
           While a folder is read, the band names it at once and the list says so, so the folder just left never passes

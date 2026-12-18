@@ -163,6 +163,8 @@ export const sk: ComponentWords = {
     up: "O úroveň vyššie",
     loading: "Načítavam priečinky…",
     empty: "Tu nie sú žiadne priečinky.",
+    noAnswer: "{place} neodpovedal. Skontroluj, či je zapnutý a dostupný, a skús to znova.",
+    retry: "Skúsiť znova",
     newFolder: "Nový priečinok",
     create: "Vytvoriť",
     hidden: "Zobraziť skryté priečinky",

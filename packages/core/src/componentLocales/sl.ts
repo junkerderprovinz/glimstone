@@ -163,6 +163,8 @@ export const sl: ComponentWords = {
     up: "Eno raven višje",
     loading: "Branje map…",
     empty: "Tu ni map.",
+    noAnswer: "{place} se ni odzval. Preveri, ali je vklopljen in dosegljiv, in poskusi znova.",
+    retry: "Poskusi znova",
     newFolder: "Nova mapa",
     create: "Ustvari",
     hidden: "Pokaži skrite mape",

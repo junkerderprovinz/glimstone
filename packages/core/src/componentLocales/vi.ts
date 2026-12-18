@@ -156,6 +156,8 @@ export const vi: ComponentWords = {
     up: "Lên một cấp",
     loading: "Đang đọc thư mục…",
     empty: "Không có thư mục nào ở đây.",
+    noAnswer: "{place} không phản hồi. Hãy kiểm tra xem nó đã bật và truy cập được chưa, rồi thử lại.",
+    retry: "Thử lại",
     newFolder: "Thư mục mới",
     create: "Tạo",
     hidden: "Hiện thư mục ẩn",

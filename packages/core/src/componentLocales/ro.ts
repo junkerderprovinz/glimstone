@@ -167,6 +167,8 @@ export const ro: ComponentWords = {
     up: "Un nivel mai sus",
     loading: "Se citesc folderele…",
     empty: "Aici nu sunt foldere.",
+    noAnswer: "{place} nu a răspuns. Verifică dacă este pornit și accesibil, apoi încearcă din nou.",
+    retry: "Încearcă din nou",
     newFolder: "Folder nou",
     create: "Creează",
     hidden: "Arată folderele ascunse",

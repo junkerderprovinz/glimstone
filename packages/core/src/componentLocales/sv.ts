@@ -151,6 +151,8 @@ export const sv: ComponentWords = {
     up: "En nivå upp",
     loading: "Läser mapparna…",
     empty: "Här finns inga mappar.",
+    noAnswer: "{place} svarade inte. Kontrollera att den är påslagen och går att nå, och försök sedan igen.",
+    retry: "Försök igen",
     newFolder: "Ny mapp",
     create: "Skapa",
     hidden: "Visa dolda mappar",
