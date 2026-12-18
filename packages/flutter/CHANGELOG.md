@@ -1,3 +1,7 @@
+## 5.2.3
+
+- No changes for Flutter. The web packages gain run strips, a space meter, conflict sides, a folder window and a rate field, and count file sizes in steps of 1024.
+
 ## 5.2.2
 
 - No changes for Flutter. Rule 56 keeps the ground tone's colours under the accent and moves only its strength to the Look page's first card.
