@@ -30,6 +30,7 @@ import type { SignaturePadText } from "./signaturePad.ts";
 import type { PasswordFieldText } from "./passwordField.ts";
 import type { TimePickerText } from "./timePicker.ts";
 import type { RateFieldText } from "./rateField.ts";
+import { runsText, type RunsText } from "./runs.ts";
 import { autoBackupCardText, type AutoBackupCardText } from "./autoBackupCard.ts";
 import { backupCardText, type BackupCardText } from "./backupCard.ts";
 import { settingsNavText, type SettingsNavText } from "./settingsNav.ts";
@@ -112,6 +113,7 @@ export interface ComponentText {
   passwordField: PasswordFieldText;
   timePicker: TimePickerText;
   rateField: RateFieldText;
+  runs: RunsText;
   autoBackupCard: AutoBackupCardText;
   backupCard: BackupCardText;
   versionCard: VersionCardText;
@@ -160,6 +162,7 @@ export function componentText(lang: string): ComponentText {
     passwordField: w.passwordField,
     timePicker: w.timePicker,
     rateField: w.rateField,
+    runs: runsText(w.runs, code),
     autoBackupCard: autoBackupCardText(w),
     backupCard: backupCardText(w),
     versionCard: versionCardText(w.versionCard, code),

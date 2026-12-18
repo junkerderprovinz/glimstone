@@ -57,6 +57,10 @@ export { default as Meter, type MeterProps, type MeterSize } from "./Meter.svelt
 export { default as Notice, type NoticeProps, type NoticeText, type NoticeTone } from "./Notice.svelte";
 export { default as NumberField, type NumberFieldProps } from "./NumberField.svelte";
 export { default as RateField, type RateFieldProps, type RateFieldText, type RateUnit } from "./RateField.svelte";
+export { default as RunDays, type RunDaysProps, type RunEntry, type RunPart, type RunState } from "./RunDays.svelte";
+export { default as RunLegend, type RunLegendProps } from "./RunLegend.svelte";
+export { default as RunStrip, type RunMark, type RunStripProps } from "./RunStrip.svelte";
+export { default as RunsBand, type RunDayCount, type RunsBandProps } from "./RunsBand.svelte";
 export { default as PasswordField, type PasswordFieldProps } from "./PasswordField.svelte";
 export { default as PathField, type PathFieldProps } from "./PathField.svelte";
 export { default as PaypalDialog, type PaypalDialogProps, type PaypalSelectorProps } from "./PaypalDialog.svelte";
@@ -78,7 +82,7 @@ export { default as SignInTile, type SignInTileCard, type SignInTileLabelKeys, t
 export { default as NotifyCard, type NotifyCardLabelKeys, type NotifyCardProps, type NotifyCardText } from "./NotifyCard.svelte";
 export { default as RelayCard, type RelayCardProps, type RelayCardText, type RelayForm, type RelayRoute, type RelayUsage } from "./RelayCard.svelte";
 export { default as SkeletonRow, type SkeletonRowProps } from "./SkeletonRow.svelte";
-export { default as StatusSummary, type StatusNeed, type StatusSummaryProps, type StatusSummaryTone } from "./StatusSummary.svelte";
+export { default as StatusSummary, type StatusNeed, type StatusSummaryProps, type StatusSummaryTone, type StatusTile } from "./StatusSummary.svelte";
 export { default as SubCard, type SubCardProps } from "./SubCard.svelte";
 export { default as Table, type TableColumn, type TableProps } from "./Table.svelte";
 export { default as TextArea, type TextAreaProps } from "./TextArea.svelte";

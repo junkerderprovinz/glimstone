@@ -44,6 +44,8 @@ export interface ListRowProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "
   remove?: ListRowAction;
   /** Every other action, such as pause, edit and delete, in the menu of the More button before the action. */
   menu?: ListRowMenu;
+  /** The item's last runs as a RunStrip, just before the More button. A phone leaves it out for the name's room. */
+  runs?: JSX.Element;
   class?: string;
 }
 
@@ -54,7 +56,7 @@ const reach = (e: Event) => takePageHue(e.currentTarget as HTMLElement);
 const NARROW = 640;
 
 export function ListRow(props: ListRowProps) {
-  const [own, rest] = splitProps(props, ["name", "tip", "mono", "meta", "steady", "tile", "badges", "status", "value", "actions", "action", "remove", "menu", "class", "onClick", "onKeyDown"]);
+  const [own, rest] = splitProps(props, ["name", "tip", "mono", "meta", "steady", "tile", "badges", "status", "value", "actions", "action", "remove", "menu", "runs", "class", "onClick", "onKeyDown"]);
   const [menuAt, setMenuAt] = createSignal<{ x: number; y: number } | null>(null);
   let more: HTMLElement | undefined;
   const keys: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {
@@ -68,6 +70,7 @@ export function ListRow(props: ListRowProps) {
   const badges = children(() => own.badges);
   const actions = children(() => own.actions);
   const value = children(() => own.value);
+  const runs = children(() => own.runs);
   const nameLine = () => (
     <span class={own.mono ? "glim-list-row-name glim-list-row-name--mono" : "glim-list-row-name"}>
       <span class="glim-list-row-title">{own.name}</span>
@@ -125,8 +128,11 @@ export function ListRow(props: ListRowProps) {
         </span>
       </Show>
       {/* The menu's clicks reach the row through its portal, so it stands in here, where they stop short of the row. */}
-      <Show when={own.action || own.remove || own.menu}>
+      <Show when={own.action || own.remove || own.menu || runs()}>
         <span class="glim-list-row-end" onClick={stay}>
+          <Show when={runs()}>
+            <span class="glim-list-row-runs">{runs()}</span>
+          </Show>
           <Show when={own.menu}>
             {(menu) => (
               <>

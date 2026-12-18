@@ -11,8 +11,10 @@ import type { ListRowAction, ListRowMenu } from "./windowParts";
 // One row of a list: a glyph tile, the name, badges, and at its end a More button
 // for the rest and one quiet action, both in view (rule 6), in the slots
 // `tile`, `badges` and `actions` and the props `action` and `menu`, and the
-// row's figure in the slot `value`, a column of fixed width at its end. A click
-// listener makes the whole row a way into its object, by keyboard too.
+// row's figure in the slot `value`, a column of fixed width at its end. The
+// slot `runs` takes the item's RunStrip just before the More button, and a
+// phone leaves it out for the name's room. A click listener makes the whole
+// row a way into its object, by keyboard too.
 const props = defineProps<{
   name: string;
   /** More about the row, drawn as an "(i)" beside the name. */
@@ -89,7 +91,8 @@ function reach(e: Event) {
     </span>
     <span v-if="$slots.value" class="glim-list-row-value"><slot name="value" /></span>
     <span v-if="$slots.actions" class="glim-list-row-actions" @click.stop><slot name="actions" /></span>
-    <span v-if="action || remove || menu" class="glim-list-row-end" @click.stop>
+    <span v-if="action || remove || menu || $slots.runs" class="glim-list-row-end" @click.stop>
+      <span v-if="$slots.runs" class="glim-list-row-runs"><slot name="runs" /></span>
       <IconTipButton
         v-if="menu"
         :tip="menu.label"

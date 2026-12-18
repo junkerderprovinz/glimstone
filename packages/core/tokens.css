@@ -6979,12 +6979,453 @@
   }
   .glim-status-summary-count[data-tone="warn"] { background-color: var(--status-warn-bg-strong); color: var(--status-warn-text); }
   .glim-status-summary-count[data-tone="fail"] { background-color: var(--status-fail-bg); color: var(--status-fail-text); }
+  .glim-status-summary-count[data-tone="info"] { background-color: var(--status-info-bg); color: var(--status-info-text); }
   .glim-status-summary-label {
     flex: 1 1 auto;
     min-width: 0;
   }
   @media (forced-colors: active) {
     :is(.glim-status-summary-mark, .glim-status-summary-count) { border: 1px solid CanvasText; }
+  }
+
+  /* The tiles look (StatusSummary with tiles): one card, the sentence on the
+     left and on the right a large tile for each count that wants something,
+     leading to where it is taken care of. A phone puts the tiles under the
+     sentence across the card's width. The tiles already count, so the head
+     carries no ring or meter of its own beside the mark. */
+  .glim-status-summary--tiles {
+    container: status-summary / inline-size;
+    padding: var(--space-9);
+  }
+  @media (min-width: 40rem) {
+    .glim-status-summary--tiles { padding: var(--space-10); }
+  }
+  .glim-status-summary-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-9);
+  }
+  .glim-status-summary-body > .glim-status-summary-line {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .glim-status-summary-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @container status-summary (min-width: 44rem) {
+    .glim-status-summary-body {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-12);
+    }
+    .glim-status-summary-tiles { display: flex; flex: none; }
+    .glim-status-summary-tiles .glim-status-tile { width: 10.5rem; }
+  }
+  .glim-status-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: var(--space-7) var(--space-8);
+    border: 0;
+    border-radius: var(--radius-control);
+    background-color: var(--status-neutral-bg);
+    color: var(--stone-text);
+    font: inherit;
+    text-align: start;
+  }
+  button.glim-status-tile {
+    cursor: pointer;
+    transition: background-color var(--motion-control-dur) var(--motion-ease);
+  }
+  .glim-status-tile-figure {
+    font-size: var(--text-status);
+    font-weight: var(--font-weight-strong);
+    line-height: 1.25;
+  }
+  .glim-status-tile-label {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--stone-text);
+  }
+  .glim-status-tile-action {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    font-size: var(--text-subline);
+    font-weight: 500;
+  }
+  .glim-status-tile-action > svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+  .glim-status-tile-action:dir(rtl) > svg { scale: -1 1; }
+  .glim-status-tile-note {
+    margin-top: var(--space-3);
+    font-size: var(--text-subline);
+    color: var(--stone-text-sub);
+  }
+  .glim-status-tile[data-tone="fail"] { background-color: var(--status-fail-bg); }
+  .glim-status-tile[data-tone="warn"] { background-color: var(--status-warn-bg); }
+  .glim-status-tile[data-tone="info"] { background-color: var(--status-info-bg); }
+  .glim-status-tile[data-tone="ok"] { background-color: var(--status-ok-bg); }
+  .glim-status-tile[data-tone="fail"] :is(.glim-status-tile-figure, .glim-status-tile-action) { color: var(--status-fail-text); }
+  .glim-status-tile[data-tone="warn"] :is(.glim-status-tile-figure, .glim-status-tile-action) { color: var(--status-warn-text); }
+  .glim-status-tile[data-tone="info"] :is(.glim-status-tile-figure, .glim-status-tile-action) { color: var(--status-info-text); }
+  .glim-status-tile[data-tone="ok"] :is(.glim-status-tile-figure, .glim-status-tile-action) { color: var(--status-ok-text); }
+  button.glim-status-tile[data-tone="fail"]:not(:disabled):hover { background-color: var(--status-fail-wash-hover); }
+  button.glim-status-tile[data-tone="warn"]:not(:disabled):hover { background-color: var(--status-warn-wash-hover); }
+  button.glim-status-tile[data-tone="info"]:not(:disabled):hover { background-color: color-mix(in srgb, var(--status-info-solid) 22%, transparent); }
+  button.glim-status-tile[data-tone="ok"]:not(:disabled):hover { background-color: var(--status-ok-wash-hover); }
+  button.glim-status-tile[data-tone="neutral"]:not(:disabled):hover { background-color: var(--hover); }
+  @media (forced-colors: active) {
+    .glim-status-tile { border: 1px solid CanvasText; }
+  }
+
+  /* Runs ("Runs" in the design language). The strip holds the last ten, a pill
+     each, oldest on the left in every language, and an item that has run less
+     often shows faint grey pills in front. It stands just before More in a
+     list row, and a phone leaves it out for the name's room. The pills keep
+     their colours under forced colours, since the colour is what they say. */
+  .glim-run-strip {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-1);
+    direction: ltr;
+  }
+  .glim-run-pill {
+    flex: none;
+    width: 0.375rem;
+    height: 1.125rem;
+    border-radius: 2px;
+    background-color: color-mix(in srgb, var(--stone-text-muted) 16%, transparent);
+    forced-color-adjust: none;
+  }
+  .glim-run-pill[data-mark="ok"] { background-color: var(--status-ok-solid); }
+  .glim-run-pill[data-mark="fail"] { background-color: var(--status-fail-solid); }
+  .glim-run-pill[data-mark="warn"] { background-color: var(--status-warn-solid); }
+  .glim-run-pill[data-mark="stopped"] { background-color: var(--status-neutral-solid); }
+  .glim-list-row-runs {
+    display: flex;
+    margin-inline-end: var(--space-7);
+  }
+  @media (max-width: 39.99rem) {
+    .glim-list-row-runs { display: none; }
+  }
+  .glim-run-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-9);
+    color: var(--stone-text-sub);
+    font-size: var(--text-meta);
+  }
+  .glim-run-legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .glim-run-legend-item > .glim-run-pill { height: 0.75rem; }
+  .glim-run-legend-order { margin-inline-start: auto; }
+
+  /* The band over a window of runs: a column a day, scaled against the busiest
+     one, the failures on top in red and the rest in the accent, so under
+     rainbow the card's own hue. Today stands in a frame of the accent. */
+  .glim-runs-band {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-9);
+    border-radius: var(--radius-card);
+    background-color: var(--stone-surface2);
+  }
+  .glim-runs-band-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-10);
+  }
+  .glim-runs-band-words {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .glim-runs-band-title {
+    color: var(--stone-text);
+    font-size: var(--text-body);
+    font-weight: 600;
+  }
+  .glim-runs-band-sub {
+    color: var(--stone-text-sub);
+    font-size: var(--text-subline);
+  }
+  .glim-runs-band-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--stone-text-sub);
+    font-size: var(--text-meta);
+  }
+  .glim-runs-band-legend > li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .glim-runs-band-legend > li::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 3px;
+    background-color: var(--accent);
+    forced-color-adjust: none;
+  }
+  .glim-runs-band-legend > li[data-key="failed"]::before { background-color: var(--status-fail-solid); }
+  .glim-runs-band-legend > li[data-key="today"]::before {
+    box-sizing: border-box;
+    border: 1px solid var(--accent);
+    background-color: var(--accent-soft);
+  }
+  .glim-runs-band-plot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .glim-runs-band-chart,
+  .glim-runs-band-dates {
+    display: flex;
+    gap: var(--space-3);
+  }
+  .glim-runs-band-chart { align-items: flex-end; }
+  .glim-runs-band-day {
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-end;
+    min-width: 4px;
+    height: 100%;
+  }
+  .glim-runs-band-day[data-today] {
+    box-sizing: border-box;
+    padding: 3px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background-color: var(--accent-soft);
+  }
+  .glim-runs-band-bars {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 3px;
+    width: 100%;
+  }
+  .glim-runs-band-failed {
+    border-radius: 9999px;
+    background-color: var(--status-fail-solid);
+    forced-color-adjust: none;
+  }
+  .glim-runs-band-fine {
+    border-radius: 3px;
+    background-color: var(--accent);
+    forced-color-adjust: none;
+  }
+  .glim-runs-band-none {
+    height: 3px;
+    border-radius: 9999px;
+    background-color: var(--stone-surface3);
+  }
+  .glim-runs-band-dates {
+    color: var(--stone-text-sub);
+    font-size: var(--text-meta);
+  }
+  .glim-runs-band-date {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 4px;
+    height: 1rem;
+  }
+  .glim-runs-band-label {
+    position: absolute;
+    top: 0;
+    white-space: nowrap;
+  }
+  .glim-runs-band-label[data-align="start"] { inset-inline-start: 0; }
+  .glim-runs-band-label[data-align="middle"] {
+    inset-inline-start: 50%;
+    translate: -50% 0;
+  }
+  .glim-runs-band-label[data-align="middle"]:dir(rtl) { translate: 50% 0; }
+  .glim-runs-band-label[data-align="end"] { inset-inline-end: 0; }
+  .glim-runs-band-label[data-today] {
+    color: var(--stone-text);
+    font-weight: 600;
+  }
+
+  /* The runs by day: a list a day under its name, each run one row with a dot
+     for how it went, and on a busy day one row that holds the quiet runs. On a
+     phone what a run did moves to a line of its own under the name. */
+  .glim-run-days {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-9);
+  }
+  .glim-run-day {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .glim-run-day-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin: 0;
+    padding-inline: var(--space-2);
+    font-size: var(--text-subline);
+    font-weight: 400;
+  }
+  .glim-run-day-name {
+    color: var(--stone-text);
+    font-size: var(--text-body);
+    font-weight: 600;
+  }
+  .glim-run-day-date { color: var(--stone-text-sub); }
+  .glim-run-day-total {
+    margin-inline-start: auto;
+    color: var(--stone-text-sub);
+  }
+  .glim-run-day-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background-color: var(--stone-surface2);
+    list-style: none;
+  }
+  .glim-run-day-list > li + li { border-top: 1px solid var(--stone-border); }
+  :is(.glim-run-row, .glim-run-fold, .glim-run-day-empty) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2) var(--space-8);
+    width: 100%;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: var(--space-4) var(--space-8);
+    border: 0;
+    background: none;
+    color: var(--stone-text-sub);
+    font: inherit;
+    font-size: var(--text-subline);
+    text-align: start;
+  }
+  :is(.glim-run-row, .glim-run-fold) { cursor: pointer; }
+  :is(.glim-run-row, .glim-run-fold):hover { background-color: var(--hover); }
+  .glim-run-row { flex-wrap: wrap; }
+  .glim-run-day-empty {
+    gap: var(--space-6);
+    border-radius: var(--radius-card);
+    background-color: var(--stone-surface2);
+  }
+  .glim-run-fold { gap: var(--space-6); }
+  .glim-run-day-empty::before,
+  :is(.glim-run-row-dot, .glim-run-fold-dot) {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .glim-run-day-empty::before {
+    content: "";
+    box-sizing: border-box;
+    border: 1px solid var(--stone-text-muted);
+  }
+  .glim-run-fold-dot {
+    box-sizing: border-box;
+    border: 1px solid var(--status-ok-solid);
+  }
+  .glim-run-row-dot { background-color: var(--status-ok-solid); }
+  .glim-run-row-dot[data-state="running"] { background-color: var(--accent); }
+  .glim-run-row-dot[data-state="fail"] { background-color: var(--status-fail-solid); }
+  .glim-run-row-dot[data-state="warn"] { background-color: var(--status-warn-solid); }
+  .glim-run-row-dot[data-state="stopped"] { background-color: var(--status-neutral-solid); }
+  .glim-run-row-name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--stone-text);
+    font-size: var(--text-body);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .glim-run-row-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    order: 1;
+    flex-basis: 100%;
+    min-width: 0;
+    padding-inline-start: calc(7px + var(--space-8));
+  }
+  .glim-run-part { white-space: nowrap; }
+  .glim-run-part--warn {
+    color: var(--status-warn-text);
+    font-weight: 600;
+  }
+  .glim-run-row-failure {
+    color: var(--status-fail-text);
+    overflow-wrap: anywhere;
+  }
+  :is(.glim-run-row-took, .glim-run-row-time) {
+    flex: none;
+    text-align: end;
+    white-space: nowrap;
+  }
+  .glim-run-row-time {
+    color: var(--stone-text);
+    font-weight: 500;
+  }
+  .glim-run-fold-words {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .glim-run-fold-toggle {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--stone-text);
+  }
+  .glim-run-fold-toggle > svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    transition: rotate var(--motion-control-dur) var(--motion-ease);
+  }
+  .glim-run-fold[aria-expanded="true"] .glim-run-fold-toggle > svg { rotate: 180deg; }
+  @media (min-width: 40rem) {
+    .glim-run-row {
+      display: grid;
+      grid-template-columns: auto minmax(6rem, 13rem) minmax(0, 1fr) 4rem 6rem;
+    }
+    .glim-run-row-summary {
+      order: 0;
+      padding-inline-start: 0;
+    }
   }
 
   /* The sub-card (rule 1): a titled group that lies on its card, with no
