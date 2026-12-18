@@ -29,7 +29,8 @@ for (const name of pages) {
         await page.addInitScript((l) => localStorage.setItem("gs-docs-look", JSON.stringify({ motion: "off", ...l })), look);
         await page.goto(`/#/components/${name}?fw=react`);
         await page.locator("main h1").first().waitFor();
-        if (dir) await page.evaluate((d) => (document.documentElement.dir = d), dir);
+        // The site's build turns :dir() into a list of right-to-left languages, so the page takes one along.
+        if (dir) await page.evaluate((d) => Object.assign(document.documentElement, { dir: d, lang: "ar" }), dir);
         await page.evaluate(() => document.fonts.ready);
         const stage = page.locator("[data-demo]").first();
         await stage.scrollIntoViewIfNeeded();
