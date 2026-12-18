@@ -414,7 +414,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "folder-dialog", when: "The window opens", then: "A dialog named by its notch lists the folder it starts at, with the search focused, Cancel and Use this folder in its foot." },
       { id: "folder-frame", when: "The window opens", then: "Its notch is a card's, 22px tall in the meta size. The body stands 20px in from both sides and 36px under the top edge, and the foot ends 20px above the bottom edge, its buttons 8px apart." },
-      { id: "folder-band", when: "A folder is open", then: "The Selected band names it, every folder on its way is a button that opens it, and the last one stands bold." },
+      { id: "folder-band", when: "A folder is open", then: "The Chosen band names it, every folder on its way is a button that opens it, and the last one stands bold." },
       { id: "folder-open", when: "A folder's row is clicked", then: "That folder is listed, the band follows, and the search empties." },
       { id: "folder-up", when: "One level up is clicked", then: "The folder above is listed, and from a drive's top the places." },
       { id: "folder-search-room", when: "The window opens", then: "The search is 39px tall and stands 28px above the list, the room between every other part of the window." },

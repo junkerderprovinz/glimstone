@@ -143,7 +143,7 @@ export const de: ComponentWords = {
   },
   folderWindow: {
     title: "Ordner wählen",
-    selected: "Ausgewählt",
+    selected: "Gewählt",
     places: "Laufwerke und Wurzeln",
     search: "Ordner suchen",
     clear: "Suche leeren",

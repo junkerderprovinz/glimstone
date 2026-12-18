@@ -143,7 +143,7 @@ export const en: ComponentWords = {
   },
   folderWindow: {
     title: "Choose a folder",
-    selected: "Selected",
+    selected: "Chosen",
     places: "Drives and roots",
     search: "Search folders",
     clear: "Clear search",

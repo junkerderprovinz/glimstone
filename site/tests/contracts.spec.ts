@@ -4286,7 +4286,7 @@ test.describe("FolderWindow", () => {
 
   test("[folder-band] Selected names the folder, every folder on its way opens it, the last stands bold", async ({ page }) => {
     await show(page);
-    await expect(band(page).locator(".glim-folder-band-label")).toHaveText("Selected");
+    await expect(band(page).locator(".glim-folder-band-label")).toHaveText("Chosen");
     await expect(band(page).getByRole("button")).toHaveText(["/", "mnt", "user"]);
     const last = band(page).locator(".glim-folder-crumb--here");
     await expect(last).toHaveText("backups");

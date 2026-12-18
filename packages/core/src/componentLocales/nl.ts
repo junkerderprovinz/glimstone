@@ -148,7 +148,7 @@ export const nl: ComponentWords = {
   },
   folderWindow: {
     title: "Kies een map",
-    selected: "Geselecteerd",
+    selected: "Gekozen",
     places: "Schijven en hoofdmappen",
     search: "Mappen zoeken",
     clear: "Zoekopdracht wissen",
