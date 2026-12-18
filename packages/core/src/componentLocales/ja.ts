@@ -89,6 +89,16 @@ export const ja: ComponentWords = {
     timetable: "時刻によって変わります",
     plain: "制限をひとつにする",
   },
+  connectionRow: {
+    ok: "接続済み",
+    unchecked: "未確認",
+    fail: "未接続",
+    warn: "制限あり",
+  },
+  spaceMeter: {
+    used: "{used} 使用中",
+    free: "{total} 中 {free} 空き",
+  },
   backupCard: {
     title: "設定のバックアップ",
     hint: "{app} の設定はすべて 1 つのファイルに入ります。別の場所に保管しておけば、新しいインストールもインポート 1 回で済みます。",

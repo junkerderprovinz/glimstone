@@ -105,6 +105,16 @@ export const ro: ComponentWords = {
     timetable: "Se schimbă după ora din zi",
     plain: "Setează o singură limită",
   },
+  connectionRow: {
+    ok: "Conectat",
+    unchecked: "Neverificat",
+    fail: "Neconectat",
+    warn: "Limitat",
+  },
+  spaceMeter: {
+    used: "{used} folosiți",
+    free: "{free} liberi din {total}",
+  },
   backupCard: {
     title: "Copie de rezervă a setărilor",
     hint: "Un singur fișier conține toate setările {app}. Păstrează-l în altă parte, iar o instalare nouă e la un import distanță.",

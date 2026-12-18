@@ -89,6 +89,16 @@ export const da: ComponentWords = {
     timetable: "Skifter med tidspunktet",
     plain: "Sæt én grænse",
   },
+  connectionRow: {
+    ok: "Forbundet",
+    unchecked: "Ikke tjekket",
+    fail: "Ikke forbundet",
+    warn: "Begrænset",
+  },
+  spaceMeter: {
+    used: "{used} brugt",
+    free: "{free} ledig af {total}",
+  },
   backupCard: {
     title: "Sikkerhedskopi af indstillingerne",
     hint: "Én fil rummer alle indstillinger i {app}. Gem den et andet sted, så er en ny installation kun én import væk.",

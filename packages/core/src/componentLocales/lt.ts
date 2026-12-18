@@ -105,6 +105,16 @@ export const lt: ComponentWords = {
     timetable: "Keičiasi pagal paros laiką",
     plain: "Nustatyti vieną ribą",
   },
+  connectionRow: {
+    ok: "Prisijungta",
+    unchecked: "Nepatikrinta",
+    fail: "Neprisijungta",
+    warn: "Ribota",
+  },
+  spaceMeter: {
+    used: "{used} užimta",
+    free: "{free} laisva iš {total}",
+  },
   backupCard: {
     title: "Nustatymų atsarginė kopija",
     hint: "Viename faile yra visi {app} nustatymai. Laikyk jį kitur, ir nauja įdiegtis bus tik per vieną importą.",

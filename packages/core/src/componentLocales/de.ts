@@ -89,6 +89,16 @@ export const de: ComponentWords = {
     timetable: "Wechselt mit der Uhrzeit",
     plain: "Ein festes Limit setzen",
   },
+  connectionRow: {
+    ok: "Verbunden",
+    unchecked: "Nicht geprüft",
+    fail: "Nicht verbunden",
+    warn: "Eingeschränkt",
+  },
+  spaceMeter: {
+    used: "{used} belegt",
+    free: "{free} von {total} frei",
+  },
   backupCard: {
     title: "Sicherung der Einstellungen",
     hint: "Eine Datei enthält alle Einstellungen von {app}. Leg sie woanders ab, dann ist eine neue Installation nur einen Import entfernt.",

@@ -101,6 +101,16 @@ export const sl: ComponentWords = {
     timetable: "Spreminja se glede na uro",
     plain: "Nastavi eno omejitev",
   },
+  connectionRow: {
+    ok: "Povezano",
+    unchecked: "Ni preverjeno",
+    fail: "Ni povezano",
+    warn: "Omejeno",
+  },
+  spaceMeter: {
+    used: "{used} zasedeno",
+    free: "{free} prostega od {total}",
+  },
   backupCard: {
     title: "Varnostna kopija nastavitev",
     hint: "Ena datoteka vsebuje vse nastavitve aplikacije {app}. Shrani jo drugam in nova namestitev bo le en uvoz stran.",

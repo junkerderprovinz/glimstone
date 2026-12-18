@@ -94,6 +94,16 @@ export const no: ComponentWords = {
     timetable: "Skifter med tiden på døgnet",
     plain: "Sett én grense",
   },
+  connectionRow: {
+    ok: "Tilkoblet",
+    unchecked: "Ikke sjekket",
+    fail: "Ikke tilkoblet",
+    warn: "Begrenset",
+  },
+  spaceMeter: {
+    used: "{used} brukt",
+    free: "{free} ledig av {total}",
+  },
   backupCard: {
     title: "Sikkerhetskopi av innstillingene",
     hint: "Én fil inneholder alle innstillingene i {app}. Legg den et annet sted, så er en ny installasjon bare én import unna.",

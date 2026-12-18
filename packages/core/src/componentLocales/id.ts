@@ -99,6 +99,16 @@ export const id: ComponentWords = {
     timetable: "Berubah menurut jam",
     plain: "Pakai satu batas",
   },
+  connectionRow: {
+    ok: "Terhubung",
+    unchecked: "Belum diperiksa",
+    fail: "Tidak terhubung",
+    warn: "Terbatas",
+  },
+  spaceMeter: {
+    used: "{used} terpakai",
+    free: "{free} kosong dari {total}",
+  },
   backupCard: {
     title: "Cadangan pengaturan",
     hint: "Satu file berisi semua pengaturan {app}. Simpan di tempat lain, maka instalasi baru hanya berjarak satu impor.",

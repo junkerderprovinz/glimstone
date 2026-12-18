@@ -100,6 +100,16 @@ export const ca: ComponentWords = {
     timetable: "Canvia segons l'hora del dia",
     plain: "Posa un sol límit",
   },
+  connectionRow: {
+    ok: "Connectat",
+    unchecked: "Sense comprovar",
+    fail: "No connectat",
+    warn: "Limitat",
+  },
+  spaceMeter: {
+    used: "{used} en ús",
+    free: "{free} lliures de {total}",
+  },
   backupCard: {
     title: "Còpia de seguretat de la configuració",
     hint: "Un sol fitxer conté tota la configuració de {app}. Desa'l en un altre lloc i una instal·lació nova serà a una importació de distància.",

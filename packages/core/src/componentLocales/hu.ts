@@ -94,6 +94,16 @@ export const hu: ComponentWords = {
     timetable: "Napszak szerint változik",
     plain: "Egy korlát beállítása",
   },
+  connectionRow: {
+    ok: "Csatlakozva",
+    unchecked: "Nincs ellenőrizve",
+    fail: "Nincs kapcsolat",
+    warn: "Korlátozott",
+  },
+  spaceMeter: {
+    used: "{used} foglalt",
+    free: "{free} szabad, összesen {total}",
+  },
   backupCard: {
     title: "Beállítások biztonsági mentése",
     hint: "Egyetlen fájl tartalmazza a(z) {app} összes beállítását. Tartsd máshol, és egy új telepítés csak egy importálásnyira lesz.",

@@ -101,6 +101,16 @@ export const pl: ComponentWords = {
     timetable: "Zmienia się z porą dnia",
     plain: "Ustaw jeden limit",
   },
+  connectionRow: {
+    ok: "Połączono",
+    unchecked: "Niesprawdzone",
+    fail: "Brak połączenia",
+    warn: "Ograniczone",
+  },
+  spaceMeter: {
+    used: "{used} zajęte",
+    free: "{free} wolne z {total}",
+  },
   backupCard: {
     title: "Kopia zapasowa ustawień",
     hint: "Jeden plik zawiera wszystkie ustawienia {app}. Trzymaj go gdzie indziej, a nowa instalacja będzie o jeden import od gotowości.",

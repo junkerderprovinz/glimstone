@@ -100,6 +100,16 @@ export const hr: ComponentWords = {
     timetable: "Mijenja se prema dobu dana",
     plain: "Postavi jedno ograničenje",
   },
+  connectionRow: {
+    ok: "Povezano",
+    unchecked: "Nije provjereno",
+    fail: "Nije povezano",
+    warn: "Ograničeno",
+  },
+  spaceMeter: {
+    used: "{used} zauzeto",
+    free: "{free} slobodno od {total}",
+  },
   backupCard: {
     title: "Sigurnosna kopija postavki",
     hint: "Jedna datoteka sadrži sve postavke aplikacije {app}. Spremi je negdje drugdje i nova instalacija bit će samo jedan uvoz daleko.",

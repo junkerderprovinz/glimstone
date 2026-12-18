@@ -89,6 +89,16 @@ export const ko: ComponentWords = {
     timetable: "시간대에 따라 바뀜",
     plain: "제한 하나로 설정",
   },
+  connectionRow: {
+    ok: "연결됨",
+    unchecked: "확인 안 됨",
+    fail: "연결 안 됨",
+    warn: "제한됨",
+  },
+  spaceMeter: {
+    used: "{used} 사용 중",
+    free: "{total} 중 {free} 남음",
+  },
   backupCard: {
     title: "설정 백업",
     hint: "파일 하나에 {app}의 모든 설정이 들어 있습니다. 다른 곳에 보관해 두면 새로 설치할 때 가져오기 한 번이면 됩니다.",

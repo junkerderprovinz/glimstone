@@ -105,6 +105,16 @@ export const pt: ComponentWords = {
     timetable: "Muda com a hora do dia",
     plain: "Definir um só limite",
   },
+  connectionRow: {
+    ok: "Ligado",
+    unchecked: "Não verificado",
+    fail: "Sem ligação",
+    warn: "Limitado",
+  },
+  spaceMeter: {
+    used: "{used} em uso",
+    free: "{free} livres de {total}",
+  },
   backupCard: {
     title: "Backup das definições",
     hint: "Um único ficheiro guarda todas as definições do {app}. Guarda-o noutro sítio e uma instalação nova fica a uma importação de distância.",

@@ -95,6 +95,16 @@ export const he: ComponentWords = {
     timetable: "משתנה לפי שעות היום",
     plain: "הגבלה אחת קבועה",
   },
+  connectionRow: {
+    ok: "מחובר",
+    unchecked: "לא נבדק",
+    fail: "לא מחובר",
+    warn: "מוגבל",
+  },
+  spaceMeter: {
+    used: "{used} בשימוש",
+    free: "{free} פנויים מתוך {total}",
+  },
   backupCard: {
     title: "גיבוי ההגדרות",
     hint: "קובץ אחד מכיל את כל ההגדרות של {app}. שמור אותו במקום אחר, והתקנה חדשה תהיה במרחק ייבוא אחד.",

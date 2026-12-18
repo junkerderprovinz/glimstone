@@ -94,6 +94,16 @@ export const vi: ComponentWords = {
     timetable: "Thay đổi theo giờ trong ngày",
     plain: "Đặt một giới hạn",
   },
+  connectionRow: {
+    ok: "Đã kết nối",
+    unchecked: "Chưa kiểm tra",
+    fail: "Chưa kết nối",
+    warn: "Hạn chế",
+  },
+  spaceMeter: {
+    used: "Đã dùng {used}",
+    free: "Còn trống {free} trên {total}",
+  },
   backupCard: {
     title: "Bản sao lưu cài đặt",
     hint: "Một tệp chứa mọi cài đặt của {app}. Hãy cất nó ở nơi khác, khi đó một bản cài mới chỉ cách một lần nhập.",

@@ -99,6 +99,16 @@ export const ms: ComponentWords = {
     timetable: "Berubah mengikut waktu",
     plain: "Tetapkan satu had",
   },
+  connectionRow: {
+    ok: "Bersambung",
+    unchecked: "Belum disemak",
+    fail: "Tidak bersambung",
+    warn: "Terhad",
+  },
+  spaceMeter: {
+    used: "{used} digunakan",
+    free: "{free} kosong daripada {total}",
+  },
   backupCard: {
     title: "Sandaran tetapan",
     hint: "Satu fail menyimpan semua tetapan {app}. Simpan di tempat lain, dan pemasangan baharu hanya satu import lagi.",

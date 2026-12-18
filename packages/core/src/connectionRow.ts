@@ -3,7 +3,10 @@
 // it stands, and at the end any actions of the app's own, then its test, edit
 // and remove.
 
+import type { BadgeTone } from "./badge.ts";
 import type { ButtonTone } from "./button.ts";
+import { en } from "./componentLocales/en.ts";
+import type { ComponentWords } from "./componentWords.ts";
 import { isTileMark } from "./picker.ts";
 
 /** Where the row's test stands, as on a window's test action. */
@@ -100,4 +103,31 @@ export function connectionButtons<G>(row: ConnectionRowButtons<G>, glyphs: { tes
   if (row.onEdit) buttons.push({ id: "edit", label: row.text.edit, labelKey: keys.edit, glyph: glyphs.edit, onClick: row.onEdit });
   if (row.onRemove) buttons.push({ id: "remove", label: row.text.remove, labelKey: keys.remove, glyph: glyphs.remove, onClick: row.onRemove });
   return buttons;
+}
+
+/** How the row's last check went: reached, not checked yet, reached with a limit, or not reached. */
+export type ConnectionState = "ok" | "unchecked" | "warn" | "fail";
+
+export type ConnectionStateText = ComponentWords["connectionRow"];
+
+export const CONNECTION_STATE_TEXT: ConnectionStateText = en.connectionRow;
+
+const STATE_TONE: Record<ConnectionState, BadgeTone> = { ok: "ok", unchecked: "neutral", warn: "warn", fail: "fail" };
+
+/**
+ * The badge at the top right of a row that says how it stands. The app's own
+ * `label` wins, for a limit only it can name, such as a relay's.
+ */
+export function connectionStateBadge(state: ConnectionState | undefined, text: ConnectionStateText, label?: string): { tone: BadgeTone; label: string } | undefined {
+  if (!state) return undefined;
+  return { tone: STATE_TONE[state], label: label || text[state] };
+}
+
+/**
+ * Where a connection leads, for the line under its name: the host of an
+ * address, and its port where it has one. The scheme and the path only make
+ * two rows harder to tell apart.
+ */
+export function connectionPlace(address: string): string {
+  return address.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").replace(/\/.*$/, "");
 }

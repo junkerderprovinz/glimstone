@@ -881,9 +881,10 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["ConnectionRow"],
         rules: [1, 33],
         text: {
-          en: "A connected service or account in one row: its mark lit on a brand tile the row's whole height, the name, one quiet line on how it stands, and Test, Edit and Remove at the end.",
-          de: "Ein verbundener Dienst oder ein Konto in einer Zeile: sein Zeichen auf einer Markenkachel so hoch wie die Zeile, der Name, eine leise Zeile zum Stand, und Testen, Bearbeiten und Entfernen am Ende.",
+          en: "A connected service or account in one row: its mark lit on a brand tile the row's whole height, the name with its state as a badge at the top right, one quiet line on where it leads, and Test, Edit and Remove at the end. In a connection list every row is the same height.",
+          de: "Ein verbundener Dienst oder ein Konto in einer Zeile: sein Zeichen auf einer Markenkachel so hoch wie die Zeile, der Name mit dem Zustand als Badge oben rechts, eine leise Zeile dazu, wohin es geht, und Testen, Bearbeiten und Entfernen am Ende. In einer Verbindungsliste sind alle Zeilen gleich hoch.",
         },
+        also: [{ en: "Connection list", de: "Verbindungsliste", code: ".glim-connection-list", proposal: true }],
       },
       {
         id: "glyph-tile",
@@ -1287,9 +1288,10 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["Meter"],
         rules: [37, 41],
         text: {
-          en: "Shows a standing level, such as how full a disk is, and never moves. Past its threshold it turns red, and quiet is the slim grey form for footers.",
-          de: "Zeigt einen stehenden Stand, etwa den Füllstand einer Platte, und bewegt sich nie. Ab der Schwelle wird er rot, quiet ist die schmale graue Form für Fußzeilen.",
+          en: "Shows a standing level, such as how full a disk is, and never moves. Past its threshold it turns red, and quiet is the slim grey form for footers. Given the space of a disk, it is the space meter: a bar with what is used and what is free under it, whose end sloshes as every fill level does.",
+          de: "Zeigt einen stehenden Stand, etwa den Füllstand einer Platte, und bewegt sich nie. Ab der Schwelle wird er rot, quiet ist die schmale graue Form für Fußzeilen. Bekommt er den Platz einer Platte, wird er zur Platzanzeige: ein Balken, unter dem steht, was belegt und was frei ist. Sein Ende schwappt wie jeder Füllstand.",
         },
+        also: [{ en: "Space meter", de: "Platzanzeige", code: "Meter space", proposal: true }],
       },
       {
         id: "chart",

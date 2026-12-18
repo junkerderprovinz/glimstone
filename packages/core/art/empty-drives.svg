@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" class="glim-art glim-art-scene" aria-hidden="true">
+  <defs><clipPath id="empty-drives-lit-1"><path d="M157.5 27H166.5V35.5H175V44.5H166.5V53H157.5V44.5H149V35.5H157.5Z" /></clipPath></defs>
+  <g id="empty-drives-body" data-part="body" class="glim-art-l1"><rect x="34" y="62" width="132" height="70" rx="14" class="glim-art-fill-stone-shade" /><path d="M160.53 64.9A14 14 0 0 0 152 62H48A14 14 0 0 0 34 76V118A14 14 0 0 0 39.47 129.1Z" class="glim-art-fill-stone" /></g>
+  <g id="empty-drives-detail" data-part="detail" class="glim-art-l2"><rect x="50" y="82" width="74" height="16" rx="8" class="glim-art-fill-deep" /><rect x="58" y="87" width="28" height="6" rx="3" class="glim-art-fill-detail" /><circle cx="146" cy="90" r="6" class="glim-art-fill-detail" /><rect x="50" y="110" width="100" height="6" rx="3" class="glim-art-fill-detail" /></g>
+  <g id="empty-drives-add" data-part="add" class="glim-art-l3"><g class="glim-art-pop glim-art-idle"><path d="M157.5 27H166.5V35.5H175V44.5H166.5V53H157.5V44.5H149V35.5H157.5Z" class="glim-art-fill-accent-shade" /><path d="M149 27H175L149 53Z" clip-path="url(#empty-drives-lit-1)" class="glim-art-fill-accent" /></g></g>
+  <g id="empty-drives-mote" data-part="mote" class="glim-art-l4"><g class="glim-art-pop"><g class="glim-art-orbit"><circle cx="176" cy="18" r="4.5" class="glim-art-fill-accent" /><path d="M179.18 14.82A4.5 4.5 0 0 1 172.82 21.18Z" class="glim-art-fill-accent-shade" /></g></g></g>
+</svg>

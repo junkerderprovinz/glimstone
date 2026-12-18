@@ -101,6 +101,16 @@ export const sk: ComponentWords = {
     timetable: "Mení sa podľa dennej doby",
     plain: "Nastaviť jedno obmedzenie",
   },
+  connectionRow: {
+    ok: "Pripojené",
+    unchecked: "Neoverené",
+    fail: "Nepripojené",
+    warn: "Obmedzené",
+  },
+  spaceMeter: {
+    used: "{used} obsadené",
+    free: "{free} voľných z {total}",
+  },
   backupCard: {
     title: "Záloha nastavení",
     hint: "Jeden súbor obsahuje všetky nastavenia {app}. Ulož ho inam a nová inštalácia bude len jeden import ďaleko.",

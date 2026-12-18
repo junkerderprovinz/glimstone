@@ -2731,6 +2731,74 @@ import { VPN_MARKS } from "@glimstone/core/vpnMarks";
           as it needs (rule 1).
         </li>
       </ul>
+      <H2>Targets</H2>
+      <p>
+        A page of storage targets offers the ways to add one as tiles above a list of what is saved. Each row says
+        whether it is connected and where it leads, and a target that reports its space shows how full it is.
+      </p>
+      <Demo name="ConnectionRowTargets" stacked />
+      <Usage
+        code={`import { componentText, connectionPlace, EMPTY_ART } from "@glimstone/core";
+import { ConnectionRow, Meter } from "@glimstone/react";
+
+const words = componentText(lang);
+
+<div className="glim-choice-grid">
+  <button type="button" className="glim-choice glim-choice--stacked" onClick={addCloud}>
+    <span className="glim-choice-art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: EMPTY_ART["empty-cloud"] }} />
+    <span>
+      <span className="glim-choice-title">{t("cloud")}</span>
+      <span className="glim-choice-sub">{t("cloudSub")}</span>
+    </span>
+  </button>
+</div>
+
+<div className="glim-connection-list">
+  <ConnectionRow
+    name={target.name}
+    mark={STORAGE_MARKS[target.provider] ?? <IconServer />}
+    status={connectionPlace(target.url)}
+    state={check.ok ? "ok" : check.unchecked ? "unchecked" : "fail"}
+    stateText={words.connectionRow}
+    test={{ busy: checking, tone: check.ok ? "ok" : undefined }}
+    text={{ test: t("test"), edit: t("edit"), remove: t("remove") }}
+    onTest={test}
+    onEdit={edit}
+    onRemove={remove}
+  >
+    {usage && <Meter space={usage} label={t("spaceOn", { name: target.name })} text={words.spaceMeter} />}
+  </ConnectionRow>
+</div>`}
+      />
+      <ul>
+        <li>
+          <code>state</code> puts a badge at the top right: <code>ok</code> says Connected, <code>unchecked</code> Not
+          checked, <code>fail</code> Not connected, and <code>warn</code> a limit the app names in{" "}
+          <code>stateLabel</code>, such as Only through the relay. <code>stateText</code> takes the words from{" "}
+          <code>componentText(lang).connectionRow</code>. A badge of the app's own in <code>badges</code> stands before
+          it. Once a check has found the target, <code>test.tone</code> <code>"ok"</code> turns Test green as well.
+        </li>
+        <li>
+          <code>status</code> says only where the target leads. <code>connectionPlace()</code> cuts an address down to
+          its host and port, so two rows are told apart at a glance. Raw settings never go in a row. Why a check failed
+          goes in a quiet line of its own under it.
+        </li>
+        <li>
+          A target that knows its space passes a space <a href="#/components/meter">Meter</a> as a child, which says what
+          is used and what is free under the bar.
+        </li>
+        <li>
+          Rows in <code>.glim-connection-list</code> stand at least 7rem tall with their content in the middle, so a row
+          without a space meter is as tall as one with it and the colour bands at the start line up down the card.
+        </li>
+        <li>
+          The ways to add a target are stacked choice tiles in a <code>.glim-choice-grid</code>: a{" "}
+          <code>button.glim-choice.glim-choice--stacked</code> each, with its house picture from <code>EMPTY_ART</code>{" "}
+          (<code>empty-shares</code>, <code>empty-cloud</code>, <code>empty-storage</code>, <code>empty-protocol</code>{" "}
+          and <code>empty-drives</code>) over its title and one line. The drive's tile stands only where the app can
+          register a drive, as on Windows.
+        </li>
+      </ul>
       <H2>Behaviour</H2>
       <ContractTable of="ConnectionRow" />
       <H2>API</H2>
@@ -3029,7 +3097,7 @@ export function MeterPage() {
         <li>
           Nothing moves on a meter. It shows a level that stands, so it has no sheen, and without a value the track shows
           still stripes. A light that travels belongs to a <a href="#/components/progress-bar">ProgressBar</a>, where
-          something runs.
+          something runs. The space meter is the one exception, since a fill level sloshes at its end.
         </li>
         <li>In the active row of a rail it takes the row's contrast ink.</li>
         <li>The track is contained (rule 37), so a meter that changes all the time lays out nothing around it.</li>
@@ -3041,6 +3109,15 @@ export function MeterPage() {
         the button is reached, and the threshold still turns it red.
       </p>
       <Demo name="MeterQuiet" />
+      <H2>Space</H2>
+      <p>
+        <code>space</code> takes the bytes of a disk or a storage, its <code>total</code> with <code>used</code> or{" "}
+        <code>free</code>, and turns the meter into an 8px bar with what is used under its start and what is free of the
+        whole under its end, written in the page's language. It warns from three quarters, <code>warnAt</code> to move
+        that, and turns red from nine tenths. <code>text</code> takes the two lines from{" "}
+        <code>componentText(lang).spaceMeter</code>. Its end sloshes like every fill level, and it rests level at off.
+      </p>
+      <Demo name="MeterSpace" />
       <H2>Behaviour</H2>
       <ContractTable of="Meter" />
       <H2>API</H2>

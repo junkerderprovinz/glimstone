@@ -100,6 +100,16 @@ export const fr: ComponentWords = {
     timetable: "Change selon l'heure",
     plain: "Fixer une seule limite",
   },
+  connectionRow: {
+    ok: "Connecté",
+    unchecked: "Non vérifié",
+    fail: "Non connecté",
+    warn: "Limité",
+  },
+  spaceMeter: {
+    used: "{used} utilisés",
+    free: "{free} libres sur {total}",
+  },
   backupCard: {
     title: "Sauvegarde des réglages",
     hint: "Un seul fichier contient tous les réglages de {app}. Gardez-le ailleurs, et une nouvelle installation n'est plus qu'à un import.",

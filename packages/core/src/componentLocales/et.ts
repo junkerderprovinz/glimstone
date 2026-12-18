@@ -89,6 +89,16 @@ export const et: ComponentWords = {
     timetable: "Muutub kellaaja järgi",
     plain: "Sea üks piirang",
   },
+  connectionRow: {
+    ok: "Ühendatud",
+    unchecked: "Kontrollimata",
+    fail: "Ühendus puudub",
+    warn: "Piiratud",
+  },
+  spaceMeter: {
+    used: "{used} kasutusel",
+    free: "{free} vaba, kokku {total}",
+  },
   backupCard: {
     title: "Seadete varundus",
     hint: "Üks fail sisaldab kõiki rakenduse {app} seadeid. Hoia seda kusagil mujal, siis on uus paigaldus ühe impordi kaugusel.",

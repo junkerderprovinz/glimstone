@@ -105,6 +105,16 @@ export const it: ComponentWords = {
     timetable: "Cambia con l'ora del giorno",
     plain: "Imposta un solo limite",
   },
+  connectionRow: {
+    ok: "Connesso",
+    unchecked: "Non verificato",
+    fail: "Non connesso",
+    warn: "Limitato",
+  },
+  spaceMeter: {
+    used: "{used} usati",
+    free: "{free} liberi su {total}",
+  },
   backupCard: {
     title: "Backup delle impostazioni",
     hint: "Un solo file contiene tutte le impostazioni di {app}. Tienilo da un'altra parte e una nuova installazione è a un'importazione di distanza.",

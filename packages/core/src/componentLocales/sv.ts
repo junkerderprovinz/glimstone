@@ -89,6 +89,16 @@ export const sv: ComponentWords = {
     timetable: "Växlar med tiden på dygnet",
     plain: "Sätt en gräns",
   },
+  connectionRow: {
+    ok: "Ansluten",
+    unchecked: "Inte kontrollerad",
+    fail: "Inte ansluten",
+    warn: "Begränsad",
+  },
+  spaceMeter: {
+    used: "{used} använt",
+    free: "{free} ledigt av {total}",
+  },
   backupCard: {
     title: "Säkerhetskopia av inställningarna",
     hint: "En enda fil innehåller alla inställningar i {app}. Spara den någon annanstans, så är en ny installation bara en import bort.",

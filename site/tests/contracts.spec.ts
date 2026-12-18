@@ -5420,6 +5420,86 @@ test.describe("ConnectionRow", () => {
   });
 });
 
+test.describe("ConnectionRow targets", () => {
+  const demo = (page: Page) => stage(page, "ConnectionRowTargets");
+  const row = (page: Page, name: string) => demo(page).getByRole("group", { name, exact: true });
+  const box = (l: Locator) => l.evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
+  const NAMES = ["Nextcloud", "OpenCloud", "Offsite bucket", "Old NAS", "Maria's laptop", "NAS (SFTP)"];
+
+  test("[connection-state] a badge at the top right says how the last check went, each state on its own ground", async ({ page }) => {
+    await open(page, "/components/connection-row");
+    const badge = (name: string) => row(page, name).locator(".glim-connection-badges .glim-badge");
+    for (const [name, words, tone] of [
+      ["Nextcloud", "Connected", "ok"],
+      ["Offsite bucket", "Not checked", "neutral"],
+      ["Old NAS", "Not connected", "fail"],
+      ["Maria's laptop", "Only through the relay", "warn"],
+    ] as const) {
+      await expect(badge(name)).toHaveText(words);
+      await expect(badge(name)).toHaveClass(new RegExp(`glim-badge--${tone}`));
+      const head = await box(row(page, name).locator(".glim-connection-head"));
+      const at = await box(badge(name));
+      expect(Math.abs(head.right - at.right), name).toBeLessThan(1);
+      expect(at.top, name).toBeLessThan((await box(row(page, name).locator(".glim-connection-foot"))).top);
+    }
+    for (const [scheme, oled] of [["light", false], ["dark", false], ["dark", true]] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      await relook(page, { oled });
+      for (const name of ["Nextcloud", "Old NAS", "Maria's laptop"]) {
+        expect(await badge(name).evaluate((e) => getComputedStyle(e).backgroundImage), `${name} ${scheme}`).toContain("gradient");
+        expect(await contrast(badge(name)), `${name} ${scheme}${oled ? " OLED" : ""}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  test("[connection-place] the line under the name is the host and its port, without scheme, path or settings", async ({ page }) => {
+    await open(page, "/components/connection-row");
+    const status = (name: string) => row(page, name).locator(".glim-connection-status").first();
+    await expect(status("Nextcloud")).toHaveText("10.234.78.6");
+    await expect(status("OpenCloud")).toHaveText("10.234.78.7:9200");
+    await expect(status("NAS (SFTP)")).toHaveText("10.234.78.3");
+    for (const line of await demo(page).locator(".glim-connection-status").allTextContents()) {
+      expect(line).not.toMatch(/:\/\/|=/);
+    }
+  });
+
+  test("[connection-list] every row is one height, at least 7rem, with its content in the middle and its tile the row's height", async ({ page }) => {
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await open(page, "/components/connection-row");
+      const rows = await Promise.all(NAMES.map((n) => box(row(page, n))));
+      for (const [i, r] of rows.entries()) {
+        expect(r.height, `${NAMES[i]} at ${width}`).toBeGreaterThanOrEqual(112);
+        expect((await box(row(page, NAMES[i]!).locator(".glim-connection-tile"))).height, `${NAMES[i]} at ${width}`).toBeCloseTo(r.height, 0);
+      }
+      if (width === 1280) for (const r of rows) expect(r.height).toBeCloseTo(rows[0]!.height, 0);
+      const laptop = row(page, "Maria's laptop");
+      const head = await box(laptop.locator(".glim-connection-head"));
+      const foot = await box(laptop.locator(".glim-connection-foot"));
+      const whole = await box(laptop);
+      expect(Math.abs((head.top + foot.bottom) / 2 - (whole.top + whole.bottom) / 2), `centred at ${width}`).toBeLessThan(2);
+    }
+  });
+
+  test("[connection-add-tiles] stacked tiles with their picture over their words, as many to a line as fit at 9rem", async ({ page }) => {
+    await open(page, "/components/connection-row");
+    const tiles = demo(page).locator("button.glim-choice.glim-choice--stacked");
+    await expect(tiles).toHaveCount(5);
+    for (const tile of await tiles.all()) {
+      await expect(tile.locator(".glim-choice-art svg.glim-art")).toHaveCount(1);
+      expect((await box(tile.locator(".glim-choice-art"))).bottom).toBeLessThanOrEqual((await box(tile.locator(".glim-choice-title"))).top);
+    }
+    const tops = async () => Promise.all((await tiles.all()).map(async (t) => Math.round((await box(t)).top)));
+    expect(new Set(await tops()).size).toBe(1);
+    await tiles.filter({ hasText: "Cloud" }).first().click();
+    await expect(demo(page).locator("output")).toHaveText("Adding: Cloud");
+    await page.setViewportSize({ width: 390, height: 900 });
+    const grid = await box(demo(page).locator(".glim-choice-grid"));
+    const narrow = await tops();
+    expect(narrow.filter((top) => top === narrow[0]).length).toBe(Math.floor((grid.width + 12) / (144 + 12)));
+  });
+});
+
 test.describe("IconButton", () => {
   const demo = (page: Page) => stage(page, "IconButtonBasic");
   const copy = (page: Page) => demo(page).getByRole("button", { name: "Copy the path" });
@@ -5793,6 +5873,56 @@ test.describe("Meter", () => {
       );
       expect(moving).toBe(0);
     }
+  });
+
+  test("[meter-space] an 8px bar with what is used under its start and what is free under its end, heard once", async ({ page }) => {
+    await open(page, "/components/meter");
+    const media = stage(page, "MeterSpace").getByRole("meter", { name: "media" });
+    const space = media.locator("xpath=..");
+    const legend = space.locator(".glim-meter-space-legend > span");
+    const box = (l: Locator) => l.evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
+    const track = await box(media);
+    expect(track.height).toBe(8);
+    expect(track.width).toBeLessThanOrEqual(416);
+    await expect(legend).toHaveText(["1.6 TB used", "2.4 TB of 4 TB free"]);
+    await expect(media).toHaveAttribute("aria-valuetext", "1.6 TB used, 2.4 TB of 4 TB free");
+    await expect(media).toHaveAttribute("aria-valuenow", "40");
+    await expect(space.locator(".glim-meter-space-legend")).toHaveAttribute("aria-hidden", "true");
+    expect(await space.locator(".glim-meter-space-legend").evaluate((e) => getComputedStyle(e).fontVariantNumeric)).toContain("tabular-nums");
+    const [used, free] = [await box(legend.first()), await box(legend.last())];
+    expect(used.top).toBeGreaterThanOrEqual(track.bottom);
+    expect(Math.abs(used.left - track.left)).toBeLessThan(1);
+    expect(Math.abs(free.right - track.right)).toBeLessThan(1);
+  });
+
+  test("[meter-space-levels] the accent below three quarters, the warning colour from there, the fault colour from nine tenths", async ({ page }) => {
+    await open(page, "/components/meter");
+    const fill = (name: string) =>
+      stage(page, "MeterSpace")
+        .getByRole("meter", { name })
+        .locator(".glim-meter-fill")
+        .evaluate((e) => {
+          const probe = document.createElement("span");
+          probe.style.cssText = "position: absolute; background-color: var(--accent); color: var(--status-warn-solid); border-color: var(--status-fail-solid)";
+          e.append(probe);
+          const want = getComputedStyle(probe);
+          const colours = { accent: want.backgroundColor, warn: want.color, fail: want.borderTopColor };
+          probe.remove();
+          const got = getComputedStyle(e).backgroundColor;
+          return Object.entries(colours).find(([, c]) => c === got)?.[0];
+        });
+    expect(await fill("media")).toBe("accent");
+    expect(await fill("photos")).toBe("warn");
+    expect(await fill("backups")).toBe("fail");
+  });
+
+  test("[meter-space-slosh] the end of a space meter sloshes and rests level at off", async ({ page }) => {
+    await open(page, "/components/meter");
+    await relook(page, { motion: "wild" });
+    const end = () => stage(page, "MeterSpace").getByRole("meter", { name: "media" }).locator(".glim-meter-fill").evaluate((e) => getComputedStyle(e, "::after").animationName);
+    expect(await end()).toBe("glim-slosh-surge");
+    await relook(page, { motion: "off" });
+    expect(await end()).toBe("none");
   });
 
   test("[meter-quiet] slim and grey, the accent under the pointer, red from the threshold", async ({ page }) => {

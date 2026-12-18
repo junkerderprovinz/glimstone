@@ -124,6 +124,16 @@ export const ar: ComponentWords = {
     timetable: "يتغير مع الوقت من اليوم",
     plain: "تعيين حد واحد",
   },
+  connectionRow: {
+    ok: "متصل",
+    unchecked: "لم يُفحص",
+    fail: "غير متصل",
+    warn: "محدود",
+  },
+  spaceMeter: {
+    used: "{used} مستخدمة",
+    free: "{free} متاحة من {total}",
+  },
   backupCard: {
     title: "نسخة احتياطية من الإعدادات",
     hint: "ملف واحد يحمل كل إعدادات {app}. احفظه في مكان آخر، وسيكون التثبيت الجديد على بُعد استيراد واحد.",

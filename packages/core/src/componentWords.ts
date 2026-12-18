@@ -139,6 +139,10 @@ export interface ComponentWords {
   };
   /** The speed limit field: its two units, the empty field, and the timetable it cannot step. */
   rateField: { kb: string; mb: string; none: string; timetable: string; plain: string };
+  /** The badge of a connection row by how its last check went: reached, not checked yet, not reached, and reached with a limit. */
+  connectionRow: { ok: string; unchecked: string; fail: string; warn: string };
+  /** The two lines under a space meter: "{used}", and "{free}" of "{total}". */
+  spaceMeter: { used: string; free: string };
   backupCard: {
     title: string;
     /** "{app}". */

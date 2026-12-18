@@ -89,6 +89,16 @@ export const fa: ComponentWords = {
     timetable: "با ساعت روز عوض می‌شود",
     plain: "یک محدودیت ثابت",
   },
+  connectionRow: {
+    ok: "متصل",
+    unchecked: "بررسی‌نشده",
+    fail: "قطع",
+    warn: "محدود",
+  },
+  spaceMeter: {
+    used: "{used} استفاده‌شده",
+    free: "{free} آزاد از {total}",
+  },
   backupCard: {
     title: "پشتیبان تنظیمات",
     hint: "یک فایل همهٔ تنظیمات {app} را در خود دارد. آن را جای دیگری نگه دار تا نصب تازه فقط با یک درون‌بری آماده شود.",

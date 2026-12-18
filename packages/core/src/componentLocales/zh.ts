@@ -89,6 +89,16 @@ export const zh: ComponentWords = {
     timetable: "随一天中的时间变化",
     plain: "设为一个固定限速",
   },
+  connectionRow: {
+    ok: "已连接",
+    unchecked: "未检查",
+    fail: "未连接",
+    warn: "受限",
+  },
+  spaceMeter: {
+    used: "已用 {used}",
+    free: "{total} 中 {free} 可用",
+  },
   backupCard: {
     title: "设置备份",
     hint: "一个文件包含 {app} 的全部设置。把它存到别处，新安装只需导入一次即可。",

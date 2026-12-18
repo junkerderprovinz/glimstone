@@ -10,7 +10,7 @@ export { default as CoffeeDialog, type CoffeeDialogProps } from "./CoffeeDialog.
 export { default as ColorPicker, type ColorName, type ColorPickerPanelText, type ColorPickerProps } from "./ColorPicker.svelte";
 export { default as ConfirmButton, type ConfirmButtonProps } from "./ConfirmButton.svelte";
 export { default as ConfirmDialog, type ConfirmDialogProps } from "./ConfirmDialog.svelte";
-export { default as ConnectionRow, type ConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowProps, type ConnectionRowText, type ConnectionTest } from "./ConnectionRow.svelte";
+export { default as ConnectionRow, type ConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowProps, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest } from "./ConnectionRow.svelte";
 export { default as ContextMenu, type ContextMenuProps, type MenuEntry, type MenuHead, type MenuItem } from "./ContextMenu.svelte";
 export { default as CopyField, type CopyFieldProps } from "./CopyField.svelte";
 export { default as CryptoDonateDialog, type CryptoCoin, type CryptoDonateDialogProps, type CryptoNetwork } from "./CryptoDonateDialog.svelte";
@@ -53,7 +53,7 @@ export { default as MenuBar, type MenuBarHandle, type MenuBarMenu, type MenuBarP
 export { default as Chart, type ChartProps, type ChartKind, type ChartRow, type ChartSeries } from "./Chart.svelte";
 export { default as ChartLegend, type ChartLegendProps } from "./ChartLegend.svelte";
 export { default as Sparkline, type SparklineProps } from "./Sparkline.svelte";
-export { default as Meter, type MeterProps, type MeterSize } from "./Meter.svelte";
+export { default as Meter, type MeterProps, type MeterSize, type MeterSpace, type SpaceMeterText } from "./Meter.svelte";
 export { default as Notice, type NoticeProps, type NoticeText, type NoticeTone } from "./Notice.svelte";
 export { default as NumberField, type NumberFieldProps } from "./NumberField.svelte";
 export { default as RateField, type RateFieldProps, type RateFieldText, type RateUnit } from "./RateField.svelte";
