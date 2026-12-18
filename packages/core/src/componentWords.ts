@@ -139,6 +139,36 @@ export interface ComponentWords {
   };
   /** The speed limit field: its two units, the empty field, and the timetable it cannot step. */
   rateField: { kb: string; mb: string; none: string; timetable: string; plain: string };
+  /** The run strip, its legend, the band over a month of runs and the history by day. */
+  runs: {
+    /** Each kind of run as the legend names it, read after a count too. */
+    marks: { ok: string; fail: string; warn: string; stopped: string };
+    order: string;
+    /** A strip that holds no run yet. */
+    none: string;
+    /** One kind counted in the strip's name, with "{count}" and "{mark}". */
+    tally: string;
+    /** Counted by the days of the window, with "{runs}" for the runs worded by `runs`. */
+    window: Plural;
+    failedOf: Plural;
+    /** "{day}" and "{time}". */
+    last: string;
+    ran: string;
+    failed: string;
+    today: string;
+    yesterday: string;
+    runs: Plural;
+    nothingToday: string;
+    /** A time of day, with "{time}". */
+    clock: string;
+    unchanged: string;
+    /** The row a busy day folds its quiet runs into, with or without other runs above it. */
+    moreQuiet: Plural;
+    allQuiet: Plural;
+    show: string;
+    hide: string;
+    badges: { running: string; stopped: string };
+  };
   backupCard: {
     title: string;
     /** "{app}". */

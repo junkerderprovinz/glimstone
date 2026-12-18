@@ -27,6 +27,11 @@ const PLURALS: [keyof ComponentWords, string][] = [
   ['timer', 'hours'],
   ['timer', 'minutes'],
   ['timer', 'seconds'],
+  ['runs', 'window'],
+  ['runs', 'failedOf'],
+  ['runs', 'runs'],
+  ['runs', 'moreQuiet'],
+  ['runs', 'allQuiet'],
 ];
 const isPlural = (component: string, key: string) => PLURALS.some(([c, k]) => c === component && k === key);
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();

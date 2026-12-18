@@ -870,6 +870,137 @@ const [dismissed, setDismissed] = useDismissed("no-password");
   );
 }
 
+export function RunStripPage() {
+  return (
+    <>
+      <p className="lead">The last ten runs of a job as a row of small pills, oldest on the left, right before the row's More button.</p>
+      <Head file="react/RunStrip.tsx" />
+      <Demo name="RunStripBasic" />
+      <Usage
+        code={`import { ListRow, RunLegend, RunStrip } from "@glimstone/react";
+import { componentText } from "@glimstone/core";
+
+const words = componentText(lang).runs;
+
+{jobs.map((job) => (
+  <ListRow key={job.id} name={job.name} runs={<RunStrip runs={job.lastRuns} text={words} />} action={run} menu={more} />
+))}
+<RunLegend stopped={jobs.some((job) => job.lastRuns.includes("stopped"))} text={words} />`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>
+          It stands in the row's <code>runs</code> place, right before More, 16px from it. It sits at the end of the row
+          because it belongs to the job, as the buttons do.
+        </li>
+        <li>
+          A run is green when it worked, red when it failed, orange when it left a warning and grey when somebody stopped
+          it. The newest is on the right in every language.
+        </li>
+        <li>
+          A job that has run fewer than ten times fills the front with faint grey pills without a border. The strip keeps
+          its length, so the strips of a list line up.
+        </li>
+        <li>
+          One legend under the list says what the colours mean and in which order they read. It names the grey of a stopped
+          run only where a strip shows one.
+        </li>
+        <li>On a phone the strip steps aside and leaves its room to the name. The history page shows the runs there.</li>
+      </ul>
+      <H2>Accessibility</H2>
+      <ul>
+        <li>The strip is one image to a screen reader, named by what it counts, such as "the last ten runs, newest on the right: 8 worked, 2 failed".</li>
+        <li>The pills fill with the status colours in a Windows contrast theme too, since they carry the meaning.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="RunStrip" />
+      <H2>API</H2>
+      <PropsTable of="RunStrip" />
+      <PropsTable of="RunLegend" />
+    </>
+  );
+}
+
+export function RunsBandPage() {
+  return (
+    <>
+      <p className="lead">A month of runs at a glance at the top of a history, with a column a day and the failures on top in red.</p>
+      <Head file="react/RunsBand.tsx" />
+      <Demo name="RunsBandBasic" />
+      <Usage
+        code={`import { RunsBand } from "@glimstone/react";
+import { componentText } from "@glimstone/core";
+
+<RunsBand days={history.perDay(30)} latest={history.latest?.started} text={componentText(lang).runs} />`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>
+          Its head says how many runs the window holds, how many of them failed and when the last one ran. The failed
+          count is left out while nothing failed.
+        </li>
+        <li>
+          Each column is one day, scaled to the busiest day of the window. The failed runs sit on top in red, the rest
+          under them in the accent, and a day without runs keeps a short grey stub so the rhythm of the days stays
+          readable.
+        </li>
+        <li>Today stands in a frame of the accent and ends the dates. A date shows every seven days, and none so close to today that it would crowd its label.</li>
+        <li>Each column carries its day and its runs as a tip, for an app that shows it on hover.</li>
+      </ul>
+      <H2>Accessibility</H2>
+      <ul>
+        <li>The head says in words what the columns show, so the chart itself is hidden from screen readers.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="RunsBand" />
+      <H2>API</H2>
+      <PropsTable of="RunsBand" />
+    </>
+  );
+}
+
+export function RunDaysPage() {
+  return (
+    <>
+      <p className="lead">A history of runs as one list a day, newest first, where quiet runs fold away on a busy day.</p>
+      <Head file="react/RunDays.tsx" />
+      <Demo name="RunDaysBasic" />
+      <Usage
+        code={`import { RunDays } from "@glimstone/react";
+import { componentText } from "@glimstone/core";
+
+<RunDays runs={history.runs} withToday={!search} onOpen={(run) => openRun(run.id)} text={componentText(lang).runs} />`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>Each day has its name, its date and how many runs it holds. Today and yesterday go by name, the rest of the week by weekday.</li>
+        <li>
+          A run gets a row with a dot in its state's colour, the job's name, what it did, how long it took and when it
+          started. A warning in what it did is set in orange, and a failure says what went wrong in red.
+        </li>
+        <li>
+          With more than five quiet runs, a day folds them into one row. A quiet run worked and changed nothing. The row opens
+          them on a press, and the runs that changed something keep their own rows.
+        </li>
+        <li>
+          With <code>withToday</code> an empty today stands first and says nothing has run yet. A list narrowed by a search
+          leaves it off.
+        </li>
+        <li>On a phone what a run did moves under its name, and the row keeps its time at the end.</li>
+      </ul>
+      <H2>Accessibility</H2>
+      <ul>
+        <li>Each day is a heading of the third level, so a screen reader can jump from day to day.</li>
+        <li>Every run is a button that opens it, and the fold row says whether it is open.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="RunDays" />
+      <H2>API</H2>
+      <PropsTable of="RunDays" />
+    </>
+  );
+}
+
 export function StatusSummaryPage() {
   return (
     <>
@@ -909,6 +1040,22 @@ export function StatusSummaryPage() {
           counts take the state's wash, orange for what waits and red for what failed.
         </li>
         <li>The sentence carries no heading level, since a page has no heading (rule 30).</li>
+      </ul>
+      <H2>Tiles</H2>
+      <p>
+        With <code>tiles</code> the summary is one card, and each need is a large tile beside the sentence, for an
+        overview whose few counts are its point. While nothing waits, the <code>calm</code> tiles stand in their place,
+        such as the jobs in order and the last run.
+      </p>
+      <Demo name="StatusSummaryTiles" />
+      <ul>
+        <li>A tile is its figure, what it counts and its action, and the whole tile is the button. A calm tile without an action carries a note instead.</li>
+        <li>The tiles take the state's wash: red for what failed, orange for what waits, blue for a note, green for what is in order.</li>
+        <li>
+          The head draws no ring or meter. The mark beside the sentence already says how things stand, and the tiles
+          count, so a ring would say it a third time.
+        </li>
+        <li>On a narrow card the tiles move under the sentence and share its width.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="StatusSummary" />
@@ -2651,8 +2798,9 @@ export function ListRowPage() {
           view as a glyph between the action and the More button, in the same quiet fill.
         </li>
         <li>
-          How the row stands is a <code>status</code>: a small mark in the state colour with neutral words, never a strip
-          of past runs. A row that is fine shows nothing.
+          How the row stands is a <code>status</code>: a small mark in the state colour with neutral words. A row that is
+          fine shows nothing. A job's last runs go in <code>runs</code> as a <code>RunStrip</code>, just before the More
+          button.
         </li>
         <li>The whole row lights up under the pointer, and the tile fills with the accent ("Lists").</li>
         <li>A click handler makes the whole row the way into its object, with Enter and Space. A press on one of its buttons, its menu or its "(i)" stays there.</li>

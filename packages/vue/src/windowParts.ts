@@ -12,6 +12,7 @@ import type {
   MenuItem as CoreMenuItem,
   PickItem,
   StatusNeed as CoreStatusNeed,
+  StatusTile as CoreStatusTile,
   TreeNode as CoreTreeNode,
 } from "@glimstone/core";
 
@@ -24,6 +25,7 @@ export type ConnectionAction = CoreConnectionAction<Component>;
 export type ListRowAction = CoreListRowAction<Component>;
 export type ListRowMenu = CoreListRowMenu<Component>;
 export type StatusNeed = CoreStatusNeed<Component>;
+export type StatusTile = CoreStatusTile<Component>;
 
 export interface MenuBarMenu {
   label: string;

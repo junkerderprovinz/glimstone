@@ -36,6 +36,8 @@
     remove?: ListRowAction;
     /** Every other action, such as pause, edit and delete, in the menu of the More button before the action. */
     menu?: ListRowMenu;
+    /** The item's last runs as a RunStrip, just before the More button. A phone leaves it out for the name's room. */
+    runs?: Snippet;
     class?: string;
   }
 </script>
@@ -53,7 +55,7 @@
   // for the rest and one quiet action, both in view (rule 6). A click
   // handler makes the whole row a way into its object, by keyboard too. The
   // other props of a <div> go to the row.
-  let { name, tip, mono, meta, steady, tile, badges, status, value, actions, action, remove, menu, class: className, onclick, onkeydown, ...rest }: ListRowProps = $props();
+  let { name, tip, mono, meta, steady, tile, badges, status, value, actions, action, remove, menu, runs, class: className, onclick, onkeydown, ...rest }: ListRowProps = $props();
 
   // The row narrows its action to the glyph below this window width, as a connection row does.
   const NARROW = 640;
@@ -113,8 +115,9 @@
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   {#if actions}<span class="glim-list-row-actions" onclick={stay}>{@render actions()}</span>{/if}
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-  {#if action || remove || menu}
+  {#if action || remove || menu || runs}
     <span class="glim-list-row-end" onclick={stay}>
+      {#if runs}<span class="glim-list-row-runs">{@render runs()}</span>{/if}
       {#if menu}
         <IconTipButton
           tip={menu.label}

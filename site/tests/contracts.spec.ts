@@ -5,6 +5,7 @@ import { MARKS } from "../../packages/core/src/marks.ts";
 import { statusSummaryView } from "../../packages/core/src/statusSummary.ts";
 import { VPN_MARKS } from "../../packages/core/src/vpnMarks.ts";
 import { contrast, relook } from "./page";
+import { bandDays } from "../src/runsData";
 
 // Each test is named after its contract row, "[id] ...", which is how the site
 // finds its result.
@@ -8833,6 +8834,294 @@ test.describe("StatusSummary", () => {
     const need = { count: 1, label: "conflict waits", action: { label: "Resolve", labelKey: null, onClick: () => {} } };
     expect(statusSummaryView("ok", [need]).tone).toBe("warn");
     expect(statusSummaryView("ok", [{ ...need, count: 0 }]).tone).toBe("ok");
+  });
+});
+
+// Whether an element's fill is the colour a CSS expression gives in its place,
+// compared through a probe beside it, so a hue or a theme applies to both.
+function fills(el: Locator, css: string, side: "background-color" | "border-top-color" = "background-color") {
+  return el.evaluate(
+    (e, [css, side]) => {
+      const probe = document.createElement("span");
+      probe.style.cssText = `position: absolute; ${side}: ${css}; border-top-style: solid`;
+      e.parentElement!.append(probe);
+      const want = getComputedStyle(probe).getPropertyValue(side);
+      probe.remove();
+      return getComputedStyle(e).getPropertyValue(side) === want;
+    },
+    [css, side] as const,
+  );
+}
+
+const LOOKS: Record<string, unknown>[] = [{ theme: "light" }, { theme: "dark" }, { theme: "dark", oled: true }];
+
+const noSideScroll = (page: Page) => page.evaluate(() => document.scrollingElement!.scrollWidth <= document.scrollingElement!.clientWidth);
+
+test.describe("StatusSummary with tiles", () => {
+  const demo = (page: Page) => stage(page, "StatusSummaryTiles");
+  const head = (page: Page) => demo(page).locator(".glim-status-summary");
+  const tiles = (page: Page) => head(page).locator(".glim-status-tile");
+
+  test("[summary-tiles] one card with the sentence and a tile for each need that counts something", async ({ page }) => {
+    await open(page, "/components/status-summary");
+    for (const look of LOOKS) {
+      await relook(page, look);
+      await expect(head(page)).toHaveClass(/glim-card/);
+      await expect(tiles(page)).toHaveText(["1FailedShow", "3ConflictsResolve", "2AnomaliesReview"]);
+      for (const [i, tone] of [[0, "fail"], [1, "warn"], [2, "info"]] as const) {
+        const tile = tiles(page).nth(i);
+        expect(await fills(tile, `var(--status-${tone}-bg)`), `${tone} ${JSON.stringify(look)}`).toBe(true);
+        await expect(tile.locator(".glim-status-tile-figure")).toHaveCSS("font-size", "22px");
+        await expect(tile.locator(".glim-status-tile-figure")).toHaveCSS("font-weight", "600");
+        const ink = await tile.locator(".glim-status-tile-figure").evaluate((e) => getComputedStyle(e).color);
+        await expect(tile.locator(".glim-status-tile-action")).toHaveCSS("color", ink);
+        await expect(tile.locator(".glim-status-tile-action svg")).toHaveCount(1);
+      }
+    }
+  });
+
+  test("[summary-tiles-calm] with nothing waiting the calm tiles stand in the needs' place", async ({ page }) => {
+    await open(page, "/components/status-summary");
+    await demo(page).getByRole("switch", { name: "All good" }).click();
+    await expect(head(page)).toHaveAttribute("data-tone", "ok");
+    await expect(tiles(page)).toHaveText(["9Jobs in orderShow", "22:02Last runyesterday, no errors"]);
+    expect(await fills(tiles(page).first(), "var(--status-ok-bg)")).toBe(true);
+    expect(await fills(tiles(page).nth(1), "var(--status-neutral-bg)")).toBe(true);
+    await expect(tiles(page).first()).toHaveJSProperty("tagName", "BUTTON");
+    await expect(tiles(page).nth(1)).not.toHaveJSProperty("tagName", "BUTTON");
+  });
+
+  test("[summary-tiles-press] the whole tile runs its action once", async ({ page }) => {
+    await open(page, "/components/status-summary");
+    await tiles(page).nth(1).click({ position: { x: 12, y: 12 } });
+    await expect(demo(page).locator("output")).toHaveText("Resolve pressed 1 time.");
+  });
+
+  test("[summary-tiles-place] beside the sentence when wide, under it on a phone", async ({ page }) => {
+    await open(page, "/components/status-summary");
+    const line = head(page).locator(".glim-status-summary-line");
+    const [text, first] = [(await line.boundingBox())!, (await tiles(page).first().boundingBox())!];
+    expect(first.x).toBeGreaterThan(text.x + text.width - 1);
+    expect(Math.round(first.width)).toBe(168);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const [below, card] = [(await tiles(page).first().boundingBox())!, (await head(page).boundingBox())!];
+    expect(below.y).toBeGreaterThan((await line.boundingBox())!.y + 10);
+    expect(below.x + below.width).toBeLessThanOrEqual(card.x + card.width);
+    expect(await noSideScroll(page)).toBe(true);
+  });
+
+  test("[summary-tiles-ring] the head draws no ring of its own", async ({ page }) => {
+    await open(page, "/components/status-summary");
+    await expect(head(page).locator('[role="meter"], [role="progressbar"], .glim-meter, .glim-busy')).toHaveCount(0);
+    await expect(head(page).locator(".glim-status-summary-mark")).toHaveCount(1);
+  });
+});
+
+test.describe("RunStrip", () => {
+  const demo = (page: Page) => stage(page, "RunStripBasic");
+  const row = (page: Page, name: string) => demo(page).getByRole("group", { name, exact: true });
+  const strip = (page: Page, name: string) => row(page, name).getByRole("img");
+  const pills = (page: Page, name: string) => strip(page, name).locator(".glim-run-pill");
+
+  test("[strip-ten] ten pills of 6 by 18px, the newest on the right in every language", async ({ page }) => {
+    await open(page, "/components/run-strip");
+    await expect(pills(page, "Old NAS")).toHaveCount(10);
+    const box = (await pills(page, "Old NAS").first().boundingBox())!;
+    expect([Math.round(box.width), Math.round(box.height)]).toEqual([6, 18]);
+    const newestRight = async () => (await pills(page, "Old NAS").last().boundingBox())!.x > (await pills(page, "Old NAS").first().boundingBox())!.x;
+    expect(await newestRight()).toBe(true);
+    await expect(pills(page, "Old NAS").last()).toHaveAttribute("data-mark", "fail");
+    await page.evaluate(() => (document.documentElement.dir = "rtl"));
+    expect(await newestRight()).toBe(true);
+  });
+
+  test("[strip-colours] each run fills with its state's solid colour", async ({ page }) => {
+    await open(page, "/components/run-strip");
+    const solid = { ok: "ok", fail: "fail", warn: "warn", stopped: "neutral" };
+    for (const look of LOOKS) {
+      await relook(page, look);
+      for (const [mark, hue] of Object.entries(solid)) {
+        const pill = demo(page).locator(`.glim-run-strip .glim-run-pill[data-mark="${mark}"]`).first();
+        expect(await fills(pill, `var(--status-${hue}-solid)`), `${mark} ${JSON.stringify(look)}`).toBe(true);
+      }
+    }
+  });
+
+  test("[strip-empty] the pills before the first run are a faint grey fill without a border", async ({ page }) => {
+    await open(page, "/components/run-strip");
+    for (const look of LOOKS) {
+      await relook(page, look);
+      const none = pills(page, "Camera import").and(page.locator('[data-mark="none"]'));
+      await expect(none).toHaveCount(7);
+      expect(await fills(none.first(), "color-mix(in srgb, var(--stone-text-muted) 16%, transparent)"), JSON.stringify(look)).toBe(true);
+      await expect(none.first()).toHaveCSS("border-top-width", "0px");
+    }
+  });
+
+  test("[strip-name] a screen reader hears one image that counts the runs", async ({ page }) => {
+    await open(page, "/components/run-strip");
+    await expect(strip(page, "Old NAS")).toHaveAttribute("aria-label", "the last ten runs, newest on the right: 8 worked, 2 failed");
+    await expect(strip(page, "Scans")).toHaveAttribute("aria-label", "the last ten runs, newest on the right: 6 worked, 1 stopped");
+  });
+
+  test("[strip-legend] the legend names each colour and ends with the order", async ({ page }) => {
+    await open(page, "/components/run-strip");
+    const legend = demo(page).locator(".glim-run-legend");
+    await expect(legend.locator(".glim-run-legend-item")).toHaveText(["worked", "failed", "with warnings", "stopped"]);
+    const order = legend.locator(".glim-run-legend-order");
+    await expect(order).toHaveText("the last ten runs, newest on the right");
+    const [l, o] = [(await legend.boundingBox())!, (await order.boundingBox())!];
+    expect(o.x + o.width).toBeCloseTo(l.x + l.width, 0);
+  });
+
+  test("[list-row-runs] the strip stands directly before More, 16px from it", async ({ page }) => {
+    await open(page, "/components/run-strip");
+    const end = row(page, "Documents").locator(".glim-list-row-end");
+    await expect(end.locator("> *").first()).toHaveClass(/glim-list-row-runs/);
+    const [s, more] = [(await strip(page, "Documents").boundingBox())!, (await end.getByRole("button", { name: "More" }).boundingBox())!];
+    expect(Math.round(more.x - (s.x + s.width))).toBe(16);
+  });
+
+  test("[list-row-runs-phone] on a phone the strip steps aside", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/run-strip");
+    await expect(strip(page, "Documents")).toBeHidden();
+    await expect(row(page, "Documents").getByRole("button", { name: "More" })).toBeVisible();
+    await expect(row(page, "Documents").getByRole("button", { name: "Run now" })).toBeVisible();
+    expect(await noSideScroll(page)).toBe(true);
+  });
+});
+
+test.describe("RunsBand", () => {
+  const band = (page: Page) => stage(page, "RunsBandBasic").locator(".glim-runs-band");
+  const columns = (page: Page) => band(page).locator(".glim-runs-band-day");
+  const days = bandDays();
+  const total = days.reduce((n, d) => n + d.runs, 0);
+
+  test("[band-head] the window's runs, the failed ones and the last run, with a legend", async ({ page }) => {
+    await open(page, "/components/runs-band");
+    await expect(band(page).locator(".glim-runs-band-title")).toHaveText(`${total} runs in the last 30 days`);
+    await expect(band(page).locator(".glim-runs-band-sub")).toHaveText(/^5 of them failed · last run yesterday at /);
+    await expect(band(page).locator(".glim-runs-band-legend li")).toHaveText(["Ran", "Failed", "Today"]);
+  });
+
+  test("[band-columns] a column a day, the failures on top in red and the rest in the accent", async ({ page }) => {
+    await open(page, "/components/runs-band");
+    for (const look of [{ rainbow: "off", accent: "#22c55e" }, { rainbow: "on" }, { theme: "dark", oled: true }]) {
+      await relook(page, look);
+      await expect(columns(page)).toHaveCount(30);
+      const broken = columns(page).nth(18);
+      const [failed, fine] = [broken.locator(".glim-runs-band-failed"), broken.locator(".glim-runs-band-fine")];
+      expect((await failed.boundingBox())!.y).toBeLessThan((await fine.boundingBox())!.y);
+      expect(await fills(failed, "var(--status-fail-solid)"), JSON.stringify(look)).toBe(true);
+      expect(await fills(fine, "var(--accent)"), JSON.stringify(look)).toBe(true);
+      expect(Math.round((await fine.boundingBox())!.height + (await failed.boundingBox())!.height)).toBe(88);
+      const idle = columns(page).nth(3).locator(".glim-runs-band-none");
+      expect(Math.round((await idle.boundingBox())!.height)).toBe(3);
+    }
+  });
+
+  test("[band-today] today's column stands in a frame and ends the dates", async ({ page }) => {
+    await open(page, "/components/runs-band");
+    const today = columns(page).last();
+    await expect(today).toHaveAttribute("data-today", "");
+    expect(await fills(today, "var(--accent)", "border-top-color")).toBe(true);
+    expect(await fills(today, "var(--accent-soft)")).toBe(true);
+    const label = band(page).locator(".glim-runs-band-label").last();
+    await expect(label).toHaveText("Today");
+    await expect(label).toHaveCSS("font-weight", "600");
+    const [l, c] = [(await label.boundingBox())!, (await today.boundingBox())!];
+    expect(l.x + l.width).toBeCloseTo(c.x + c.width, 0);
+  });
+
+  test("[band-dates] a date every seven days, none just before today", async ({ page }) => {
+    await open(page, "/components/runs-band");
+    await expect(band(page).locator(".glim-runs-band-label")).toHaveCount(5);
+  });
+
+  test("[band-tip] a column's tip names its day and its runs", async ({ page }) => {
+    await open(page, "/components/runs-band");
+    await expect(columns(page).last()).toHaveAttribute("data-tip", `Today, ${days[29]!.runs} runs`);
+  });
+});
+
+test.describe("RunDays", () => {
+  const demo = (page: Page) => stage(page, "RunDaysBasic");
+  const list = (page: Page) => demo(page).locator(".glim-run-days");
+  const day = (page: Page, i: number) => list(page).locator(".glim-run-day").nth(i);
+
+  test("[days-groups] one list a day under its name and date, newest first", async ({ page }) => {
+    await open(page, "/components/run-days");
+    await expect(day(page, 0).locator(".glim-run-day-name")).toHaveText("Today");
+    await expect(day(page, 0).locator(".glim-run-day-total")).toHaveText("10 runs");
+    await expect(day(page, 1).locator(".glim-run-day-name")).toHaveText("Yesterday");
+    await expect(day(page, 1).locator(".glim-run-day-total")).toHaveText("3 runs");
+    await expect(day(page, 2).locator(".glim-run-day-name")).not.toHaveText(/Today|Yesterday/);
+    await expect(day(page, 0).getByRole("heading", { level: 3 })).toHaveCount(1);
+  });
+
+  test("[days-row] a dot in the state's colour, the name, what it did, how long and when", async ({ page }) => {
+    await open(page, "/components/run-days");
+    const conflict = list(page).getByRole("button", { name: /Documents.*1 conflict/ });
+    await expect(conflict.locator(".glim-run-row-summary")).toHaveText("3 copied· 1 conflict");
+    expect(await fills(conflict.locator(".glim-run-row-dot"), "var(--status-warn-solid)")).toBe(true);
+    const warn = conflict.locator(".glim-run-part--warn");
+    await expect(warn).toHaveCSS("font-weight", "600");
+    expect(await warn.evaluate((e) => getComputedStyle(e).color)).toBe(await page.evaluate(() => {
+      const p = document.createElement("span");
+      p.style.color = "var(--status-warn-text)";
+      document.body.append(p);
+      const c = getComputedStyle(p).color;
+      p.remove();
+      return c;
+    }));
+    const nas = list(page).getByRole("button", { name: /Old NAS/ });
+    await expect(nas.locator(".glim-run-row-failure")).toHaveText(/did not answer/);
+    expect(await fills(nas.locator(".glim-run-row-dot"), "var(--status-fail-solid)")).toBe(true);
+    await expect(nas.locator(".glim-run-row-took")).toHaveText("30 s");
+  });
+
+  test("[days-fold] a busy day folds its quiet runs into one row that opens", async ({ page }) => {
+    await open(page, "/components/run-days");
+    const fold = day(page, 0).locator(".glim-run-fold");
+    await expect(fold).toHaveText(/7 more runs without changes\s*Show/);
+    await expect(fold).toHaveAttribute("aria-expanded", "false");
+    await expect(day(page, 0).locator(".glim-run-row")).toHaveCount(3);
+    await fold.focus();
+    await page.keyboard.press("Enter");
+    await expect(fold).toHaveAttribute("aria-expanded", "true");
+    await expect(fold).toContainText("Hide");
+    await expect(day(page, 0).locator(".glim-run-row")).toHaveCount(10);
+  });
+
+  test("[days-today] today stands first and says nothing has run yet", async ({ page }) => {
+    await open(page, "/components/run-days");
+    await demo(page).getByRole("switch", { name: "Nothing today" }).click();
+    await expect(day(page, 0).locator(".glim-run-day-name")).toHaveText("Today");
+    await expect(day(page, 0)).toContainText("Nothing has run today yet.");
+    await expect(day(page, 1).locator(".glim-run-day-name")).toHaveText("Yesterday");
+  });
+
+  test("[days-open] a press on a run hands that run to onOpen once", async ({ page }) => {
+    await open(page, "/components/run-days");
+    await list(page).getByRole("button", { name: /Old NAS/ }).click();
+    await expect(demo(page).locator("output")).toHaveText("Opened nas, 1 time.");
+  });
+
+  test("[days-badges] a running and a stopped run say so in a badge", async ({ page }) => {
+    await open(page, "/components/run-days");
+    await expect(list(page).getByRole("button", { name: /Photos/ }).locator(".glim-badge")).toHaveText("Running");
+    await expect(list(page).getByRole("button", { name: /Photos/ }).locator(".glim-badge")).toHaveClass(/glim-live/);
+    await expect(list(page).getByRole("button", { name: /Scans/ }).locator(".glim-badge")).toHaveText("Stopped");
+  });
+
+  test("[days-phone] on a phone what a run did moves under its name", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/run-days");
+    const run = list(page).getByRole("button", { name: /Music mirror.*14 copied/ });
+    const [name, summary] = [(await run.locator(".glim-run-row-name").boundingBox())!, (await run.locator(".glim-run-row-summary").boundingBox())!];
+    expect(summary.y).toBeGreaterThan(name.y + name.height - 1);
+    expect(await noSideScroll(page)).toBe(true);
   });
 });
 

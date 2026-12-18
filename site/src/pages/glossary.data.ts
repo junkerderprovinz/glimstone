@@ -1246,6 +1246,42 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "run-strip",
+        en: "Run strip",
+        de: "Laufleiste",
+        proposal: true,
+        code: ["RunStrip", "RunLegend", "runs", ".glim-run-strip"],
+        components: ["RunStrip", "RunLegend"],
+        text: {
+          en: "The last ten runs of a job as small pills, oldest on the left, right before the row's More button. Green worked, red failed, orange left a warning, grey was stopped, and a faint pill has not run yet. One legend under the list says so.",
+          de: "Die letzten zehn Läufe eines Auftrags als kleine Striche, der älteste links, direkt vor dem Mehr-Knopf der Zeile. Grün hat geklappt, rot ist fehlgeschlagen, orange hat gewarnt, grau wurde gestoppt, und ein blasser Strich ist noch nicht gelaufen. Eine Legende unter der Liste sagt das.",
+        },
+      },
+      {
+        id: "runs-band",
+        en: "Runs band",
+        de: "Laufübersicht",
+        proposal: true,
+        code: ["RunsBand", ".glim-runs-band"],
+        components: ["RunsBand"],
+        text: {
+          en: "The top of a history: how many runs a month held, how many failed and when the last one ran, with a column a day. The failures sit on top in red, and today stands in a frame.",
+          de: "Der Kopf eines Verlaufs: wie viele Läufe ein Monat hatte, wie viele davon fehlschlugen und wann der letzte lief, mit einer Säule je Tag. Die Fehlschläge sitzen rot oben, und heute steht in einem Rahmen.",
+        },
+      },
+      {
+        id: "run-days",
+        en: "Run days",
+        de: "Lauftage",
+        proposal: true,
+        code: ["RunDays", ".glim-run-days"],
+        components: ["RunDays"],
+        text: {
+          en: "A history as one list a day, newest first. Each run gets a row with its dot, what it did and when, and on a busy day the runs that changed nothing fold into one row.",
+          de: "Ein Verlauf als eine Liste je Tag, der neueste oben. Jeder Lauf hat eine Zeile mit seinem Punkt, was er getan hat und wann, und an einem vollen Tag klappen die Läufe ohne Änderung in eine Zeile zusammen.",
+        },
+      },
+      {
         id: "toast",
         en: "Toast",
         de: "Toast",
@@ -1634,7 +1670,7 @@ export const GLOSSARY: GlossarySection[] = [
       {
         id: "marquee",
         en: "Marquee",
-        de: "Laufband",
+        de: "Laufbalken",
         proposal: true,
         code: ["Marquee", ".glim-marquee"],
         components: ["Marquee"],

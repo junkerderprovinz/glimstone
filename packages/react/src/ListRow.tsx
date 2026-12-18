@@ -44,6 +44,8 @@ export interface ListRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "chil
   remove?: ListRowAction;
   /** Every other action, such as pause, edit and delete, in the menu of the More button before the action. */
   menu?: ListRowMenu;
+  /** The item's last runs as a RunStrip, just before the More button. A phone leaves it out for the name's room. */
+  runs?: ReactNode;
   className?: string;
 }
 
@@ -67,7 +69,7 @@ function Status({ status }: { status: ListRowStatus }) {
 // The row narrows its action to the glyph below this window width, as a connection row does.
 const NARROW = 640;
 
-export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, value, actions, action, remove, menu, className, onClick, onKeyDown, ...rest }: ListRowProps) {
+export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, value, actions, action, remove, menu, runs, className, onClick, onKeyDown, ...rest }: ListRowProps) {
   const [menuAt, setMenuAt] = useState<{ x: number; y: number } | null>(null);
   const more = useRef<HTMLElement | null>(null);
   function keys(e: KeyboardEvent<HTMLDivElement>) {
@@ -111,8 +113,9 @@ export function ListRow({ name, tip, mono, meta, steady, tile, badges, status, v
         </span>
       )}
       {/* The menu's clicks pass up the component tree through its portal, so it stands in here, where they stop short of the row. */}
-      {(action || remove || menu) && (
+      {(action || remove || menu || runs) && (
         <span className="glim-list-row-end" onClick={stay}>
+          {runs && <span className="glim-list-row-runs">{runs}</span>}
           {menu && (
             <IconTipButton
               tip={menu.label}
