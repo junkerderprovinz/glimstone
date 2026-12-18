@@ -590,7 +590,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "picker-mark-hover", when: "A brand's mark brings a hover drawing or a class", then: "The class sits on the mark's box, and the lit tile shows the hover drawing instead of the mark." },
       { id: "picker-no-search", when: "The app turns the search off for a small picker", then: "No search field is drawn, and the focus lands on the first tile." },
       { id: "picker-no-search-keys", keys: ["ArrowRight", "Enter"], when: "A tile of a picker without a search has the focus", then: "A letter narrows nothing, the arrows move across the grid and Enter picks the tile." },
-      { id: "picker-tile-size", when: "A tile is shown", then: "It stands 4.375rem tall, with its mark 2.5rem wide and 2rem high at 1rem from its start and its words from 4rem." },
+      { id: "picker-tile-size", when: "A tile is shown", then: "It stands 4.375rem tall, with its mark 2.5rem wide and 2rem high at 1rem from its start, the picture in it drawn a quarter larger, and its name in 16px from 4.5rem." },
       { id: "picker-wide", when: "The screen is 68rem wide or more", then: "The window grows to 64rem and holds four tiles to a row, 8px apart." },
       { id: "picker-first-eyebrow", when: "The tiles stand in groups", then: "The first group's eyebrow is hidden, since it only repeats the notch, unless it carries a badge or an (i). The groups after it keep theirs." },
       { id: "picker-edges", when: "The tiles show", then: "24px lie everywhere around them: under the notch's badge, at both sides, above the buttons and under them." },
@@ -995,7 +995,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "backup-status", when: "Always", then: "A band at the top holds the switch, what the card is doing, how long ago the newest copy was made and when the next is due, and a bar with a pill per copy kept: filled for those there, dashed for the next." },
       { id: "backup-off", keys: ["Space"], when: "The switch is turned off", then: "The band reads Automatic backups are off and names no next copy, the bar dashes none, the tiles and the folder go, and the password band stays. Turned on again, they come back as they were." },
-      { id: "backup-tiles", when: "The switch is on", then: "Every … days, At and Keep stand in three tiles of one width, each with its bubble, and the folder follows in a row of its own." },
+      { id: "backup-tiles", when: "The switch is on", then: "Every … days, At and Keep stand in three tiles of one width and one line each, the name with its bubble at the start and the field at the end, and the folder follows in a row of its own." },
       { id: "backup-schedule", when: "A count is typed", then: "It saves once it is a whole number in range. The field can be emptied and typed again, and leaving it shows the saved count." },
       { id: "backup-folder", when: "The app hands in a folder picker", then: "The folder field gets its button, and the folder picked stands in the field. Empty, the field shows where the copies go instead." },
       { id: "backup-guard", when: "A password is set", then: "The band at the bottom, tinted with the accent, reads Protected by a password, says whether the credentials go in, and ends in Remove password." },

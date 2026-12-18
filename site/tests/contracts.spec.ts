@@ -7443,7 +7443,7 @@ test.describe("AutoBackupCard", () => {
     await expect(tile(page, "Keep").locator("input")).toHaveValue("14");
   });
 
-  test("[backup-tiles] the schedule stands in three tiles of one width, each with its bubble", async ({ page }) => {
+  test("[backup-tiles] the schedule stands in three one-line tiles of one width, the name at the start and the field at the end", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await open(page, "/components/auto-backup-card");
     await expect(demo(page).locator(".glim-backup-tile-label")).toHaveText(["Every … days", "At", "Keep"]);
@@ -7452,6 +7452,16 @@ test.describe("AutoBackupCard", () => {
     expect(new Set(widths).size).toBe(1);
     const tops = await demo(page).locator(".glim-backup-tile").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
     expect(new Set(tops).size).toBe(1);
+    const rows = await demo(page).locator(".glim-backup-tile").evaluateAll((els) =>
+      els.map((e) => {
+        const t = e.getBoundingClientRect();
+        const label = e.querySelector(".glim-backup-tile-label")!.getBoundingClientRect();
+        const field = e.lastElementChild!.getBoundingClientRect();
+        const start = getComputedStyle(e).direction === "rtl" ? t.right - label.right : label.left - t.left;
+        return { start: Math.round(start), end: Math.round(t.right - field.right), centred: Math.abs(label.top + label.height / 2 - (field.top + field.height / 2)) < 1, height: Math.round(t.height - field.height) };
+      }),
+    );
+    for (const row of rows) expect(row).toEqual({ start: 16, end: 16, centred: true, height: 24 });
     await expect(tile(page, "Every … days").getByRole("spinbutton", { name: "Days between backups" })).toHaveValue("1");
     await expect(demo(page).locator(".glim-backup-folder-label")).toHaveText("Folder");
     expect(await ground(demo(page).locator(".glim-backup-tile").first())).toBe(await ground(status(page)));

@@ -514,17 +514,22 @@ const drawn = (tile: Locator) =>
 test.describe("PickerWindow geometry", () => {
   const box = (l: Locator) => l.evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
 
-  test("[picker-tile-size] a tile stands 4.375rem tall, its mark 2.5 by 2rem at 1rem, its words from 4rem", async ({ page }) => {
+  test("[picker-tile-size] a tile stands 4.375rem tall, its mark 2.5 by 2rem at 1rem and drawn a quarter larger, its name 16px from 4.5rem", async ({ page }) => {
     await show(page);
     const look = await tiles(page)
       .first()
       .evaluate((b) => {
         const tile = b.getBoundingClientRect();
         const mark = b.querySelector(".glim-readme-btn-mark")!.getBoundingClientRect();
-        const text = b.querySelector(".glim-readme-btn-text")!.getBoundingClientRect();
-        return { height: tile.height, markW: mark.width, markH: mark.height, markAt: mark.left - tile.left, textAt: text.left - tile.left };
+        const words = b.querySelector(".glim-readme-btn-text")!;
+        const text = words.getBoundingClientRect();
+        const drawn = b.querySelector(".glim-readme-btn-mark > *")!;
+        return {
+          height: tile.height, markW: mark.width, markH: mark.height, markAt: mark.left - tile.left, textAt: text.left - tile.left,
+          scale: getComputedStyle(drawn).scale, name: getComputedStyle(words.querySelector(".glim-readme-btn-name")!).fontSize,
+        };
       });
-    expect(look).toEqual({ height: 70, markW: 40, markH: 32, markAt: 16, textAt: 64 });
+    expect(look).toEqual({ height: 70, markW: 40, markH: 32, markAt: 16, textAt: 72, scale: "1.25", name: "16px" });
   });
 
   test("[picker-wide] from 68rem on the window is 64rem wide with four tiles to a row, 8px apart", async ({ page }) => {
