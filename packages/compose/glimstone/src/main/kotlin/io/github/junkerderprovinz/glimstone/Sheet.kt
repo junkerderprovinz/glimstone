@@ -91,16 +91,6 @@ private val HANDLE_HEIGHT = 4.dp
 private const val LET_GO = 0.25f
 private const val FLING = 1200f
 
-// The slide's time, motion-sheet-dur, sits in the waiting block of tokens.css
-// and so outside the motion engine's own table.
-private val GlimMotion.sheetDur: Int
-    get() = when (this) {
-        GlimMotion.Off -> 0
-        GlimMotion.Subtle -> 160
-        GlimMotion.Wild -> 300
-        GlimMotion.Storm -> 460
-    }
-
 /**
  * A modal card that rises from the foot of the screen, as `Sheet` on a phone:
  * a grab handle to pull it down by, [title] in the heading notch and as its

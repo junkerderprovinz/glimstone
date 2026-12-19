@@ -253,12 +253,14 @@ ${SHEENS.map(([field, , note]) => `    /** ${note} */\n    val ${field}: Brush?,
 enum class GlimMotion(
 ${m.motionTokens.map((tok) => `    val ${tok.field}: ${KINDS[tok.kind]},`).join("\n")}
 ${m.motionNumbers.map((tok) => `    val ${tok.field}: Float,`).join("\n")}
+${m.layeredMotion.map((tok) => `    val ${tok.field}: ${tok.kind === "duration" ? "Int" : "Float"},`).join("\n")}
 ) {
 ${m.MOTION_STORED.map(
   (level) =>
     `    ${upper(level)}(\n${[
       ...m.motionTokens.map((tok) => `        ${tok.field} = ${motionValue(tok, level)},`),
       ...m.motionNumbers.map((tok) => `        ${tok.field} = ${fl(m.motionNumber(tok, level))},`),
+      ...m.layeredMotion.map((tok) => `        ${tok.field} = ${tok.kind === "duration" ? m.layeredValue(tok, level) : fl(m.layeredValue(tok, level))},`),
     ].join("\n")}\n    )`,
 ).join(",\n")};
 

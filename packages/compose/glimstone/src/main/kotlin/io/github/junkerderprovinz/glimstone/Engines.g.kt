@@ -362,6 +362,11 @@ enum class GlimMotion(
     val sloshSplashTilt: Float,
     val sloshSplashRun: Float,
     val sloshSplashRipple: Float,
+    val spinDur: Int,
+    val skeletonDur: Int,
+    val skeletonGlow: Float,
+    val sheetDur: Int,
+    val sheetShift: Float,
 ) {
     Off(
         spring = LinearEasing,
@@ -429,6 +434,11 @@ enum class GlimMotion(
         sloshSplashTilt = 0f,
         sloshSplashRun = 0f,
         sloshSplashRipple = 0f,
+        spinDur = 60000,
+        skeletonDur = 60000,
+        skeletonGlow = 0f,
+        sheetDur = 0,
+        sheetShift = 0f,
     ),
     Subtle(
         spring = GlimLinearEasing(0f, 0f, 0.025f, 0.06f, 0.06f, 0.22f, 0.11f, 0.45f, 0.17f, 0.67f, 0.24f, 0.83f, 0.32f, 0.93f, 0.42f, 0.985f, 0.53f, 1.006f, 0.64f, 1.008f, 0.8f, 1.002f, 1f, 1f),
@@ -496,6 +506,11 @@ enum class GlimMotion(
         sloshSplashTilt = 4f,
         sloshSplashRun = 2.2f,
         sloshSplashRipple = 1f,
+        spinDur = 2400,
+        skeletonDur = 2800,
+        skeletonGlow = 0.6f,
+        sheetDur = 160,
+        sheetShift = 0.25f,
     ),
     Wild(
         spring = GlimLinearEasing(0f, 0f, 0.02f, 0.08f, 0.06f, 0.31f, 0.12f, 0.65f, 0.18f, 0.95f, 0.24f, 1.08f, 0.28f, 1.1f, 0.34f, 1.07f, 0.44f, 1.01f, 0.52f, 0.99f, 0.7f, 1.003f, 1f, 1f),
@@ -563,6 +578,11 @@ enum class GlimMotion(
         sloshSplashTilt = 7f,
         sloshSplashRun = 3.4f,
         sloshSplashRipple = 1.5f,
+        spinDur = 1500,
+        skeletonDur = 1600,
+        skeletonGlow = 1f,
+        sheetDur = 300,
+        sheetShift = 1f,
     ),
     Storm(
         spring = CubicBezierEasing(0.22f, 1.94f, 0.45f, 1f),
@@ -630,6 +650,11 @@ enum class GlimMotion(
         sloshSplashTilt = 10f,
         sloshSplashRun = 4.8f,
         sloshSplashRipple = 2f,
+        spinDur = 900,
+        skeletonDur = 1000,
+        skeletonGlow = 1f,
+        sheetDur = 460,
+        sheetShift = 1f,
     );
 
     companion object {

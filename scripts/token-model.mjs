@@ -349,6 +349,22 @@ export const motionNumbers = tokensOf("motion").flatMap(([name, t]) =>
 );
 export const motionNumber = (tok, level) => Number(valueOf("motion", tok.name, { side: "dark", light: DEFAULT_LIGHT, motion: level }).replace(/deg$/, ""));
 
+/**
+ * The motion tokens tokens.css sets per level outside the engine's table, such
+ * as how long a sheet slides: each a duration or a plain number, a percentage
+ * as its fraction.
+ */
+export const layeredMotion = tokensOf("motion-layered").map(([name]) => {
+  const at = (level) => valueOf("motion-layered", name, { side: "dark", light: DEFAULT_LIGHT, motion: level });
+  const base = at(DEFAULT_MOTION);
+  const kind = /^[\d.]+m?s$/.test(base) ? "duration" : "number";
+  return { name, field: camel(name.replace(/^motion-/, "")), kind, at };
+});
+export const layeredValue = (tok, level) => {
+  const v = tok.at(level);
+  return tok.kind === "duration" ? duration(v) : v.endsWith("%") ? Number(v.slice(0, -1)) / 100 : Number(v);
+};
+
 /** The house pictures by name, from packages/core/art. */
 export const art = readdirSync(new URL("art/", core))
   .filter((f) => f.endsWith(".svg"))

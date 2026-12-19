@@ -41,6 +41,13 @@ class EnginesTest {
     }
 
     @Test
+    fun aSheetSlidesLongerTheWilderTheMotionAndNotAtAllWithItOff() {
+        assertEquals(listOf(0, 160, 300, 460), listOf(GlimMotion.Off, GlimMotion.Subtle, GlimMotion.Wild, GlimMotion.Storm).map { it.sheetDur })
+        assertEquals(0f, GlimMotion.Off.skeletonGlow)
+        assertEquals(0.6f, GlimMotion.Subtle.skeletonGlow)
+    }
+
+    @Test
     fun aWindowStandsHigherThanAMenuAndAMenuHigherThanACard() {
         fun reach(s: List<GlimShadow>) = s.filterNot { it.inset }.maxOf { it.dy + it.blur }
         val dark = GlimLight.Edge.dark
