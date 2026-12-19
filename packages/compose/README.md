@@ -105,6 +105,12 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   from `GlimPictures` or the page's glyph, a hint and an action. Inside a card
   it keeps one height. `GlimTextStep` names the six sizes of the type scale,
   and `GlimText` sets a line at one of them.
+- `GlimButton` takes `size = GlimButtonSize.Key` for the button a screen
+  exists for, and `GlimTone.Subtle` is the quiet button for a second choice.
+  `GlimBadge` is the status chip in three sizes, and `GlimStatusDot` is the
+  small light beside the words that name a state. `GlimCard` carries a `title`
+  in the accent notch on its top edge and an `action` at the end of that edge.
+  A `GlimSettingsPage` can bring a `sub` line and a `badge` such as "Open".
 
 The colours are written from the DTCG source in `packages/core/tokens` by
 `scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the

@@ -46,6 +46,13 @@ import androidx.compose.ui.unit.dp
 enum class GlimTone { Accent, Neutral, Subtle, Ok, Danger, Warn }
 
 /**
+ * The two button heights, as `ButtonSize` in the core. Key is the one step up,
+ * for the button a screen exists for: the control that creates what it lists,
+ * or one whose press is hard to undo (rule 19).
+ */
+enum class GlimButtonSize { Normal, Key }
+
+/**
  * How much of a control is shown, as `LabelMode` in the core. Reactive shows
  * the glyph at rest and the words under the pointer or the focus.
  */
@@ -79,7 +86,8 @@ fun glimStageWidth(label: String, glyph: Boolean = false): Dp {
  * where the mode shows only the glyph; then it is the tooltip too. A button
  * without a glyph shows its words in every mode, since a row of blank squares
  * cannot be identified. A null [onClick] disables it, and [busy] shows a
- * spinner in place of the glyph while the width stays.
+ * spinner in place of the glyph while the width stays. [GlimTone.Subtle] is
+ * the quiet button for the second choice.
  */
 @Composable
 fun GlimButton(
@@ -91,7 +99,8 @@ fun GlimButton(
     mode: GlimLabelMode = GlimLabelMode.TextGlyph,
     busy: Boolean = false,
     busyLabel: String = "Busy",
-) = GlimButtonBody(label, onClick, modifier, glyph, tone, mode, busy, busyLabel)
+    size: GlimButtonSize = GlimButtonSize.Normal,
+) = GlimButtonBody(label, onClick, modifier, glyph, tone, mode, busy, busyLabel, size = size)
 
 /**
  * [GlimButton] with the parts a button built on it changes: a [paint] of
@@ -115,6 +124,7 @@ internal fun GlimButtonBody(
     state: String? = null,
     keepLabel: Boolean = false,
     cover: Modifier = Modifier,
+    size: GlimButtonSize = GlimButtonSize.Normal,
 ) {
     val colors = GlimTheme.colors
     val lighting = GlimTheme.lighting
@@ -133,6 +143,13 @@ internal fun GlimButtonBody(
     // in the ground and all of it in the glyph.
     val lit = hovered || (focused && surface)
     val tinted = (hovered || focused) && surface
+    val key = size == GlimButtonSize.Key
+    // The mark grows with the box, or a text-sized glyph in a taller frame reads as a small symbol.
+    val mark = when {
+        !key -> 14.dp
+        hides -> 20.dp
+        else -> 16.dp
+    }
     val (rest, ink) = paint ?: fill(colors, tone, lit)
     val ground by animateColorAsState(rest, tween(motion.controlDur, easing = motion.ease), label = "ground")
 
@@ -165,16 +182,22 @@ internal fun GlimButtonBody(
                 )
                 .then(cover)
                 .clickable(interaction, indication = null, enabled = enabled, onClick = { onClick?.invoke() })
-                .height(GlimMetrics.btnH)
-                // The words take a width stage as a floor; the modes that hide them hug the glyph.
-                .then(if (hides && hasGlyph) Modifier else Modifier.defaultMinSize(minWidth = stage ?: glimStageWidth(label, hasGlyph)))
-                .padding(horizontal = GlimMetrics.btnPadX),
+                .height(if (key) GlimMetrics.btnHKey else GlimMetrics.btnH)
+                // The words take a width stage as a floor; the modes that hide them hug the glyph, a key button as a square.
+                .then(
+                    when {
+                        hides && hasGlyph && key -> Modifier.defaultMinSize(minWidth = GlimMetrics.btnHKey)
+                        hides && hasGlyph -> Modifier
+                        else -> Modifier.defaultMinSize(minWidth = stage ?: glimStageWidth(label, hasGlyph))
+                    },
+                )
+                .padding(horizontal = if (hides && hasGlyph && key) 0.dp else GlimMetrics.btnPadX),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (showGlyph) {
-                if (busy) CircularProgressIndicator(Modifier.size(14.dp), color = ink, strokeWidth = 2.dp)
-                else GlimGlyph(glyph!!, size = 14.dp, color = if (tinted) colors.accentInk else ink)
+                if (busy) CircularProgressIndicator(Modifier.size(mark), color = ink, strokeWidth = 2.dp)
+                else GlimGlyph(glyph!!, size = mark, color = if (tinted) colors.accentInk else ink)
             }
             if (showGlyph && showText) Spacer(Modifier.width(GlimMetrics.btnGap))
             if (showText) {

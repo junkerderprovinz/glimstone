@@ -34,9 +34,21 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** One page of a settings area: its tile's glyph and its name, which is also the tile's accessible name. */
+/**
+ * One page of a settings area: its tile's glyph and its name, which is also the
+ * tile's accessible name. A [sub] is a quiet line under the name, such as when
+ * the page last ran, and a [badge] in its [badgeTone] says what waits there,
+ * such as "Open".
+ */
 @Immutable
-data class GlimSettingsPage(val id: String, val label: String, val glyph: GlimGlyphData)
+data class GlimSettingsPage(
+    val id: String,
+    val label: String,
+    val glyph: GlimGlyphData,
+    val sub: String? = null,
+    val badge: String? = null,
+    val badgeTone: GlimBadgeTone = GlimBadgeTone.Neutral,
+)
 
 /** The test tag of a tile's chevron. */
 object GlimSettingsTags {
@@ -105,18 +117,28 @@ private fun SettingsTile(page: GlimSettingsPage, chosen: Boolean, lone: Boolean,
             .glimSurface(fill, pill, shadows, if (chosen) lighting.sheen else null)
             .then(if (lone) Modifier else Modifier.semantics { selected = chosen })
             .clickable(source, indication = null, role = Role.Button, onClick = onClick)
-            .padding(horizontal = GlimMetrics.space8),
+            .padding(horizontal = GlimMetrics.space8, vertical = if (page.sub != null) GlimMetrics.space4 else 0.dp),
         horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space6),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         GlimGlyph(page.glyph, size = 20.dp, color = mark)
-        Text(
-            page.label,
-            Modifier.weight(1f),
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, if (chosen) GlimType.strong else GlimType.medium, ink).copy(lineHeight = 20.sp),
-        )
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GlimMetrics.space1)) {
+            Text(
+                page.label,
+                maxLines = if (page.sub != null) 1 else 2,
+                overflow = TextOverflow.Ellipsis,
+                style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, if (chosen) GlimType.strong else GlimType.medium, ink).copy(lineHeight = 20.sp),
+            )
+            if (page.sub != null) {
+                Text(
+                    page.sub,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = if (chosen) colors.accentContrast.copy(alpha = 0.8f) else colors.stoneTextMuted),
+                )
+            }
+        }
+        if (page.badge != null) GlimBadge(page.badge, tone = page.badgeTone)
         if (lone) {
             GlimGlyph(
                 GlimGlyphs.forward,
