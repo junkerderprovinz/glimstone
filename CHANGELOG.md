@@ -8,6 +8,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **`ConfirmDialog` and `useConfirm` take `confirmAsk`** in React, Vue, Solid and Svelte. For an action that cannot be undone, the dialog's Confirm asks once more like a `ConfirmButton`, in the danger hue with its draining fill, and only the second press answers yes. Escape while it asks puts it back to rest and keeps the window open. Core adds the `ConfirmAsk` type.
 - **A menu item takes `ask`** in `ContextMenu` and `MenuBar`, in React, Vue, Solid and Svelte. For an action that cannot be undone, the first press turns the row into the question, such as Really delete?, in the danger hue and keeps the menu open, and the second press runs it. Escape, another row or four seconds put it back. Core adds `menuQuestion` and `asks` on the row's view.
+- **`ConfirmButton` passes `aria-label` and every other attribute on to its button** in React, Vue, Solid and Svelte, `data-*` included. While it asks, its name is the question followed by the app's own, such as *Really delete? Remove backup-1*, so a screen reader knows which row it removes. Core adds `confirmName`.
 
 ## 🎨 Design
 

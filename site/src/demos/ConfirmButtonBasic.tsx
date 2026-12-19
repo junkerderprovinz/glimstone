@@ -24,7 +24,7 @@ export default function ConfirmButtonBasic() {
         <ConfirmButton label="Remove location" labelKey="delete" verb="remove" question="Really remove the location?" onConfirm={() => done("location")} />
       ))}
       {scene("container", "Container nginx-proxy", "The container is deleted.", (
-        <ConfirmButton label="Delete container" labelKey="delete" variant="icon" compact onConfirm={() => done("container")} />
+        <ConfirmButton label="Delete container" labelKey="delete" aria-label="Delete container nginx-proxy" data-row="nginx-proxy" variant="icon" compact onConfirm={() => done("container")} />
       ))}
       {scene("disk", "Disk /dev/sdb, 2 TB", "The disk is wiped.", (
         <ConfirmButton label="Wipe disk" labelKey="delete" verb="wipe" onConfirm={() => done("disk")} />

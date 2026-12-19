@@ -39,6 +39,15 @@ export function confirmLabel(text: ConfirmButtonText, verb: ConfirmVerb = "delet
 }
 
 /**
+ * The accessible name an app gives the button, such as "Remove backup-1", which
+ * says which row it acts on. While it asks, the question comes first.
+ */
+export function confirmName(armed: boolean, asked: string, name?: string): string | undefined {
+  if (!name) return undefined;
+  return armed ? `${asked} ${name}` : name;
+}
+
+/**
  * Disarms a confirm button when its time runs out, Escape is pressed on it,
  * or focus or a press goes elsewhere, and returns what stops the watch.
  * Escape goes no further, so a window around the button stays open.

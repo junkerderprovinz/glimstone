@@ -24,7 +24,7 @@ const row = "display: flex; align-items: center; justify-content: space-between;
     </div>
     <div v-else :style="row">
       <span>Container nginx-proxy</span>
-      <ConfirmButton label="Delete container" label-key="delete" variant="icon" compact @confirm="done('container')" />
+      <ConfirmButton label="Delete container" label-key="delete" aria-label="Delete container nginx-proxy" data-row="nginx-proxy" variant="icon" compact @confirm="done('container')" />
     </div>
     <div v-if="gone.includes('disk')" :style="row">
       <span role="note">The disk is wiped.</span>

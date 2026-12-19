@@ -27,7 +27,7 @@
   {:else}
     <div style={row}>
       <span>Container nginx-proxy</span>
-      <ConfirmButton label="Delete container" labelKey="delete" variant="icon" compact onConfirm={() => done("container")} />
+      <ConfirmButton label="Delete container" labelKey="delete" aria-label="Delete container nginx-proxy" data-row="nginx-proxy" variant="icon" compact onConfirm={() => done("container")} />
     </div>
   {/if}
   {#if gone.includes("disk")}

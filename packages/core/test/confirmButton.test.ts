@@ -1,7 +1,7 @@
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CONFIRM_ARMED_MS, CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, watchArmed } from '../src/confirmButton.ts';
+import { CONFIRM_ARMED_MS, CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed } from '../src/confirmButton.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 const CSS = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -159,4 +159,10 @@ test('no twin hands its button a stage, so only the question widens it', () => {
     assert.doesNotMatch(source, /:?stage=/, file);
     assert.match(source, /@deprecated[^\n]*\n\s*fit\?: boolean;/, file);
   }
+});
+
+test('a named button keeps its name while it asks, after the question', () => {
+  assert.equal(confirmName(false, 'Really delete?', 'Delete container nginx-proxy'), 'Delete container nginx-proxy');
+  assert.equal(confirmName(true, 'Really delete?', 'Delete container nginx-proxy'), 'Really delete? Delete container nginx-proxy');
+  assert.equal(confirmName(true, 'Really delete?'), undefined);
 });

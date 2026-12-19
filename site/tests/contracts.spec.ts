@@ -6160,6 +6160,14 @@ test.describe("ConfirmButton", () => {
     expect((await nth(page, 1).boundingBox())!.width).toBeGreaterThan(rest + 40);
   });
 
+  test("[confirm-name] the button carries the name and data the app gives it, and keeps the name while it asks", async ({ page }) => {
+    await open(page, "/components/confirm-button");
+    await expect(nth(page, 1)).toHaveAccessibleName("Delete container nginx-proxy");
+    await expect(nth(page, 1)).toHaveAttribute("data-row", "nginx-proxy");
+    await nth(page, 1).click();
+    await expect(nth(page, 1)).toHaveAccessibleName("Really delete? Delete container nginx-proxy");
+  });
+
   test("[confirm-back] it rests again after four seconds", async ({ page }) => {
     await arm(page);
     await expect(nth(page, 0)).toHaveAccessibleName("Really remove the location?");
