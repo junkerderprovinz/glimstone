@@ -21,7 +21,7 @@
 </script>
 
 <script lang="ts">
-  import { conflictView, fill, formatFileSize, CONFLICT_SIDES_KEYS } from "@glimstone/core";
+  import { conflictSize, conflictView, fill, CONFLICT_SIDES_KEYS } from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
 
@@ -64,9 +64,10 @@
             <dt>{text.size}</dt>
             <dd>
               {#if view.differs.size}
-                <mark class="glim-conflict-differs"><span class="glim-num">{formatFileSize(v.size, lang)}</span></mark>
+                <mark class="glim-conflict-differs"><span class="glim-num">{conflictSize(v, text, lang).text}</span></mark>
               {:else}
-                <span class="glim-num">{formatFileSize(v.size, lang)}</span>
+                {@const size = conflictSize(v, text, lang)}
+                <span class={size.known ? "glim-num" : "glim-conflict-unknown"}>{size.text}</span>
               {/if}
             </dd>
             <dt>{text.changed}</dt>

@@ -134,6 +134,7 @@ export const th: ComponentWords = {
     right: "ด้านขวา",
     newer: "ใหม่กว่า",
     size: "ขนาด",
+    sizeUnknown: "ยังไม่ทราบ",
     changed: "แก้ไขเมื่อ",
     namedNow: "ชื่อปัจจุบัน",
     keep: "เก็บอันนี้",

@@ -144,6 +144,7 @@ export const gl: ComponentWords = {
     right: "Lado dereito",
     newer: "Máis recente",
     size: "Tamaño",
+    sizeUnknown: "Aínda non se sabe",
     changed: "Modificado",
     namedNow: "Agora chámase",
     keep: "Conservar este",

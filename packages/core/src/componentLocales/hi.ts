@@ -134,6 +134,7 @@ export const hi: ComponentWords = {
     right: "दाईं ओर",
     newer: "नया",
     size: "आकार",
+    sizeUnknown: "अभी पता नहीं",
     changed: "बदला गया",
     namedNow: "अब नाम",
     keep: "इसे रखें",

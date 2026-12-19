@@ -144,6 +144,7 @@ export const el: ComponentWords = {
     right: "Δεξιά πλευρά",
     newer: "Νεότερο",
     size: "Μέγεθος",
+    sizeUnknown: "Άγνωστο ακόμα",
     changed: "Τροποποιήθηκε",
     namedNow: "Τώρα λέγεται",
     keep: "Κράτα αυτό",

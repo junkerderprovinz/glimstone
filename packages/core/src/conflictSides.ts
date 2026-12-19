@@ -6,6 +6,7 @@
 
 import { en } from "./componentLocales/en.ts";
 import type { ComponentWords } from "./componentWords.ts";
+import { formatFileSize } from "./fileUpload.ts";
 
 export type ConflictSidesText = ComponentWords["conflictSides"];
 
@@ -15,8 +16,8 @@ export type ConflictSide = "left" | "right";
 
 /** One side's version of the file. */
 export interface ConflictVersion {
-  /** In bytes. */
-  size: number;
+  /** In bytes, left out while it is not known, such as for a download not fetched yet. */
+  size?: number;
   modified: Date;
   /** The file's name on that side now. */
   name: string;
@@ -30,8 +31,13 @@ export function conflictView(left: ConflictVersion, right: ConflictVersion): { n
   const r = right.modified.getTime();
   return {
     newer: l === r ? null : l > r ? "left" : "right",
-    differs: { size: left.size !== right.size, changed: l !== r },
+    differs: { size: left.size !== undefined && right.size !== undefined && left.size !== right.size, changed: l !== r },
   };
+}
+
+/** A side's size as the sides write it, and whether it is known, which a size not known yet shows in the quieter ink. */
+export function conflictSize(v: ConflictVersion, text: ConflictSidesText, lang: string): { text: string; known: boolean } {
+  return v.size === undefined ? { text: text.sizeUnknown, known: false } : { text: formatFileSize(v.size, lang), known: true };
 }
 
 /** The keys behind the buttons, which pick their glyphs (glyphFor). */

@@ -134,6 +134,7 @@ export const en: ComponentWords = {
     right: "Right side",
     newer: "Newer",
     size: "Size",
+    sizeUnknown: "Not known yet",
     changed: "Changed",
     namedNow: "Now named",
     keep: "Keep this one",

@@ -134,6 +134,7 @@ export const fa: ComponentWords = {
     right: "سمت راست",
     newer: "جدیدتر",
     size: "اندازه",
+    sizeUnknown: "هنوز معلوم نیست",
     changed: "آخرین تغییر",
     namedNow: "نام فعلی",
     keep: "همین را نگه دار",

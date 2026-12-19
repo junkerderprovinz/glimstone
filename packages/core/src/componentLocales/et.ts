@@ -134,6 +134,7 @@ export const et: ComponentWords = {
     right: "Parem pool",
     newer: "Uuem",
     size: "Suurus",
+    sizeUnknown: "Veel teadmata",
     changed: "Muudetud",
     namedNow: "Praegu nimega",
     keep: "Hoia see",

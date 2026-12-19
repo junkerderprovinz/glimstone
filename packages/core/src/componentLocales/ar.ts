@@ -169,6 +169,7 @@ export const ar: ComponentWords = {
     right: "الجانب الأيمن",
     newer: "أحدث",
     size: "الحجم",
+    sizeUnknown: "غير معروف بعد",
     changed: "عُدّل",
     namedNow: "الاسم الحالي",
     keep: "احتفظ بهذه",

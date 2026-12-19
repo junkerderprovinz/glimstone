@@ -134,6 +134,7 @@ export const fi: ComponentWords = {
     right: "Oikea puoli",
     newer: "Uudempi",
     size: "Koko",
+    sizeUnknown: "Ei vielä tiedossa",
     changed: "Muutettu",
     namedNow: "Nykyinen nimi",
     keep: "Säilytä tämä",

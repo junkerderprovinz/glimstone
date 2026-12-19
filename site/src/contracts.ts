@@ -1023,6 +1023,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "conflict-sides", when: "Always", then: "Each side shows its label, its place, the size, the date it changed and its name now, and ends in its own Keep this one, whose bubble names the side it keeps." },
       { id: "conflict-newer", when: "One side changed later", then: "Only that side wears the accent's tint and the Newer badge, and its Keep takes the accent. The other side's Keep stays neutral." },
       { id: "conflict-differs", when: "A value differs between the sides", then: "It is marked on both sides in the accent at 24%, without an underline. A value the two share stays plain." },
+      { id: "conflict-size-unknown", when: "The app does not know a side's size yet", then: "That side reads Not known yet in the quieter ink, and the size is not marked on either side." },
       { id: "conflict-keep", when: "Keep this one is pressed", then: "onKeep hears that side, and every button spins and takes no press until the app is done." },
       { id: "conflict-both", when: "Always", then: "Keep both files stands centred under the sides, with what happens to the other version under it. Pressed, onKeep hears both." },
       { id: "conflict-phone", when: "The window is a phone's, 390px wide", then: "The sides stand one under the other, a Keep whose words run long wraps instead of ending in an ellipsis, and the page does not scroll sideways." },

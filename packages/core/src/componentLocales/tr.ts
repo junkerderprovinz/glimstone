@@ -134,6 +134,7 @@ export const tr: ComponentWords = {
     right: "Sağ taraf",
     newer: "Daha yeni",
     size: "Boyut",
+    sizeUnknown: "Henüz bilinmiyor",
     changed: "Değiştirildi",
     namedNow: "Şimdiki adı",
     keep: "Bunu sakla",

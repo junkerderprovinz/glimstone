@@ -150,6 +150,7 @@ export const lt: ComponentWords = {
     right: "Dešinė pusė",
     newer: "Naujesnis",
     size: "Dydis",
+    sizeUnknown: "Dar nežinoma",
     changed: "Pakeista",
     namedNow: "Dabar vadinasi",
     keep: "Palikti šį",

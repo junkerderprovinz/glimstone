@@ -150,6 +150,7 @@ export const es: ComponentWords = {
     right: "Lado derecho",
     newer: "Más reciente",
     size: "Tamaño",
+    sizeUnknown: "Aún no se sabe",
     changed: "Modificado",
     namedNow: "Ahora se llama",
     keep: "Conservar este",

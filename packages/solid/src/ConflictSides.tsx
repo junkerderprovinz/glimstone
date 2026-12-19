@@ -1,8 +1,8 @@
 import { createUniqueId, For, mergeProps, Show, type JSX } from "solid-js";
 import {
+  conflictSize,
   conflictView,
   fill,
-  formatFileSize,
   CONFLICT_SIDES_KEYS,
   type ConflictSide,
   type ConflictSidesLabelKeys,
@@ -86,7 +86,7 @@ export function ConflictSides(props: ConflictSidesProps) {
                     <dt>{merged.text.size}</dt>
                     <dd>
                       <Differs on={view().differs.size}>
-                        <span class="glim-num">{formatFileSize(v().size, merged.lang)}</span>
+                        <span class={conflictSize(v(), merged.text, merged.lang).known ? "glim-num" : "glim-conflict-unknown"}>{conflictSize(v(), merged.text, merged.lang).text}</span>
                       </Differs>
                     </dd>
                     <dt>{merged.text.changed}</dt>

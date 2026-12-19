@@ -194,6 +194,8 @@ export interface ComponentWords {
     /** The badge on the side changed last. */
     newer: string;
     size: string;
+    /** Where the size stands while it is not known yet. */
+    sizeUnknown: string;
     changed: string;
     /** The file's name on that side now. */
     namedNow: string;

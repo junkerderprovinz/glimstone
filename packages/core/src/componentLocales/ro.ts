@@ -150,6 +150,7 @@ export const ro: ComponentWords = {
     right: "Partea dreaptă",
     newer: "Mai nou",
     size: "Mărime",
+    sizeUnknown: "Încă necunoscut",
     changed: "Modificat",
     namedNow: "Acum se numește",
     keep: "Păstrează-l pe acesta",

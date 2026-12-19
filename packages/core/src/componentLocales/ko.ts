@@ -134,6 +134,7 @@ export const ko: ComponentWords = {
     right: "오른쪽",
     newer: "최신",
     size: "크기",
+    sizeUnknown: "아직 모름",
     changed: "수정됨",
     namedNow: "현재 이름",
     keep: "이 파일 유지",

@@ -7750,6 +7750,20 @@ test.describe("ConflictSides", () => {
     await expect(side(page, "Left side").locator("dd").last().locator("mark")).toHaveCount(0);
   });
 
+  test("[conflict-size-unknown] a size not known yet stands quiet and is not marked", async ({ page }) => {
+    await open(page, "/components/conflict-sides");
+    const sides = stage(page, "ConflictSidesUnknown");
+    const size = (name: string) => sides.getByRole("region", { name }).locator("dd").first();
+    await expect(size("Right side")).toHaveText("Not known yet");
+    await expect(size("Left side")).toHaveText("700 MB");
+    await expect(sides.locator(".glim-conflict-values dd").first().locator("mark")).toHaveCount(0);
+    await expect(size("Right side").locator("mark")).toHaveCount(0);
+    const ink = (el: Locator) => el.evaluate((e) => getComputedStyle(e).color);
+    const muted = await ink(sides.locator("dt").first());
+    expect(await ink(size("Right side").locator("span"))).toBe(muted);
+    expect(await ink(size("Left side").locator("span"))).not.toBe(muted);
+  });
+
   test("[conflict-keep] a side's Keep hands that side on and waits for the app", async ({ page }) => {
     await page.clock.install();
     await open(page, "/components/conflict-sides");
