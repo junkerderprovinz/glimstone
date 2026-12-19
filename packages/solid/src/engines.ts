@@ -22,7 +22,7 @@ import {
   type Density,
   type GlyphStyle,
   type Layout,
-  type LabelAxis,
+  type ControlAxis,
   type LabelMode,
   type Light,
   type Motion,
@@ -39,7 +39,7 @@ import {
  * The current label mode for one axis. The first value is read synchronously
  * so the first paint is already right.
  */
-export function useLabelMode(axis: LabelAxis): Accessor<LabelMode> {
+export function useLabelMode(axis: ControlAxis): Accessor<LabelMode> {
   const [mode, setMode] = createSignal(getLabelMode(axis));
   onCleanup(subscribeLabelMode(() => setMode(getLabelMode(axis))));
   return mode;

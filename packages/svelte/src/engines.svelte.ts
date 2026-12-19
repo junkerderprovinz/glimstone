@@ -23,7 +23,7 @@ import {
   type Density,
   type GlyphStyle,
   type Layout,
-  type LabelAxis,
+  type ControlAxis,
   type LabelMode,
   type Light,
   type Motion,
@@ -53,7 +53,7 @@ function follow<T>(read: () => T, subscribe: (changed: () => void) => () => void
 }
 
 /** One axis of the label engine. Writing it stores the mode and tells every control. */
-export function useLabelMode(axis: LabelAxis): Box<LabelMode> {
+export function useLabelMode(axis: ControlAxis): Box<LabelMode> {
   return follow(() => getLabelMode(axis), subscribeLabelMode, (next) => {
     setLabelMode(axis, next);
     labelModeChanged();

@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🎨 Design
+
+- **The phone's bottom bar shows its glyphs alone in every app**, whatever the label mode says, with each page's name as its accessible name and in the tip bubble. Core drops the bar's label axis: `BOTTOM_BAR_AXIS`, `BarAxis` and `LabelAxis` are gone, the label functions take a `ControlAxis`, and `applyStoredLabelModes()` takes no axes.
+
 ## 5.2.3 - 2026-12-18
 
 GlimStone 5.2.3 adds what an app needs to show its storage targets, its runs and its history: run strips and run days, a space meter, connection rows with a state, conflict sides, a folder window and a rate field. The automatic backups card opens with a status band, file sizes count in steps of 1024, and instance cards get a glyph for each kind and toggles for their roles.
