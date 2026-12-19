@@ -72,6 +72,13 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   the chosen tab and the arrows choose, mirrored right to left. `GlimSheet`
   rises from the foot of the screen with a grab handle, its title in the notch
   and the foot of a window, which adds Cancel or Close beside its actions.
+- `GlimSettingsTiles` sets the pages of a settings area as a column of tiles
+  that always ends with Info, and `GlimSettingsBack` leads back to them on a
+  phone. `GlimFieldRow` and `GlimSwitchRow` put a name at the start and the
+  control at the end, `GlimFieldRowGroup` gives its rows one name column,
+  `GlimListRow` keeps a fixed column for its value, and `GlimListGroupHead`
+  folds a group. `GlimSelector` is the selector in its well, with an accent
+  thumb that glides to the choice.
 - `GlimTextField` is a filled field sunk into its ground, with a monospace
   and a few-lines form, and its `error` opens as a line under it.
   `GlimConfirmButton` asks before an action that cannot be undone: the first
