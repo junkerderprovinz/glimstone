@@ -60,6 +60,13 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   which sets as many tiles to a line as fit at 144dp. A lit or `selected`
   tile shows it by its surface alone, with no edge, ring or tick, and a
   selected tile reads as a radio choice.
+- `GlimStorageMarks` holds the storage providers' marks by the names the web
+  packages use, each with the colour its tile lights in and the ink on it.
+  `GlimMark` draws one in its own colours, or in the tile's ink with
+  `lit = true`, and keeps its proportions inside the box it is given. The
+  drawings ship as assets with their licences beside them, and
+  `packages/core/storage-marks/README.md` records where each came from. Every
+  mark is a trademark of its owner, shown only to name that provider.
 - `GlimTabs` sets tabs in a well, and `GlimBottomNav` is the bar of an app's
   main places with a glyph over each label. In both an accent thumb glides to
   the chosen tab and the arrows choose, mirrored right to left. `GlimSheet`

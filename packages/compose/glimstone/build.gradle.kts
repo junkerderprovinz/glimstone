@@ -32,6 +32,8 @@ dependencies {
     api("androidx.compose.ui:ui")
     api("androidx.compose.foundation:foundation")
     api("androidx.compose.material3:material3")
+    // Draws the storage marks, whose gradients, masks and styles a Compose vector cannot carry.
+    implementation("com.caverock:androidsvg-aar:1.4")
 
     testImplementation(bom)
     testImplementation("junit:junit:4.13.2")
