@@ -4228,6 +4228,8 @@ test.describe("PathField", () => {
     const id = await line.getAttribute("id");
     expect(id).toBeTruthy();
     expect((await input.getAttribute("aria-describedby"))!.split(" ")).toContain(id);
+    // The line slides in from 4px above, so it is measured once it has landed.
+    await line.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
     const path = (await folder.locator(".glim-path").boundingBox())!;
     const under = (await line.boundingBox())!;
     expect(under.y).toBeGreaterThanOrEqual(path.y + path.height - 1);
