@@ -78,7 +78,7 @@ export const ar: ComponentWords = {
     goTo: "الشريحة {index}",
   },
   marquee: { pause: "إيقاف مؤقت", resume: "متابعة" },
-  tour: { back: "رجوع", next: "التالي", close: "إغلاق", progress: "{step} من {steps}" },
+  tour: { back: "رجوع", next: "التالي", close: "إغلاق", skip: "تخطٍّ", progress: "{step} من {steps}" },
   floatingPanel: { minimize: "تصغير", maximize: "تكبير", restore: "استعادة", close: "إغلاق" },
   signaturePad: { area: "التوقيع", clear: "مسح" },
   passwordField: { show: "إظهار", hide: "إخفاء", confirm: "تأكيد كلمة المرور", mismatch: "كلمتا المرور غير متطابقتين", again: "مرة أخرى" },

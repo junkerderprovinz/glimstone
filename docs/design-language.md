@@ -1383,6 +1383,8 @@ Help pages, release notes and a list of frequent questions are read, not set, an
 
 - **The page behind is darkened and blurred** with the window's own scrim (rule 15), and the part a step points at is cut clear and ringed in the accent. A step without a target stands in the middle of the page.
 - **A step is a small window**: its title as the badge in the notch, its text, and its foot with where the tour stands at the start, a row of dots with the current one drawn long in the accent, and Back and Next at the end. The ring round the target stands 6px off it and glides to the next one, so the eye follows it rather than hunting for it. Next is the step's one filled button (rule 3). On the last step it is Close, since no window has a Done ("Saving").
+- **Skip stands quiet at the very start of the foot** on every step but the last, so ending the tour early never needs a key or a gesture nobody sees. On the last step Close does the same.
+- **A step can bring an action of its own**, such as Open, a quiet button before Back. The part a step points at still takes a press, so somebody can try it on the spot, and the tour stays on the step. `onStep` reports each step the tour walks to, so an app can change its screen along with the tour.
 - **Escape ends the tour from any step** and gives the focus back to what started it. Each step is a modal dialog named by its title and described by its text, so the focus stays in it.
 - **It is for the first start, once.** Somebody who closes it has seen it, and the app keeps that on the device. Anything a person needs again belongs on the page or behind its (i), not in a tour.
 

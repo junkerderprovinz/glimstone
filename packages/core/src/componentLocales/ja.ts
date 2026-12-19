@@ -43,7 +43,7 @@ export const ja: ComponentWords = {
   },
   carousel: { previous: "前のスライド", next: "次のスライド", slide: "{count} 枚中 {index} 枚目", goTo: "スライド {index}" },
   marquee: { pause: "一時停止", resume: "再開" },
-  tour: { back: "戻る", next: "次へ", close: "閉じる", progress: "{steps} 中 {step}" },
+  tour: { back: "戻る", next: "次へ", close: "閉じる", skip: "スキップ", progress: "{steps} 中 {step}" },
   floatingPanel: { minimize: "最小化", maximize: "最大化", restore: "元のサイズに戻す", close: "閉じる" },
   signaturePad: { area: "署名", clear: "消去" },
   passwordField: { show: "表示", hide: "非表示", confirm: "パスワードの確認", mismatch: "パスワードが一致しません", again: "もう一度" },

@@ -89,12 +89,23 @@ export function TourPage() {
       <Code
         code={`import { Tour } from "@glimstone/react/Tour";
 
-<Tour steps={steps} open={open} onOpenChange={setOpen} />`}
+const steps = [
+  { id: "open", target: () => tile.current, title: "Open a vault", description: "Press it to see what it holds.",
+    action: { label: "Open", onClick: openVault } },
+];
+
+<Tour steps={steps} open={open} onOpenChange={setOpen} onStep={(i) => track(i)} />`}
       />
       <H2>Rules</H2>
       <ul>
         <li>The page behind is darkened and blurred as behind a window, and the part a step points at is left clear and ringed in the accent.</li>
         <li>A step is a small window: its title in the notch, its text, and Back and Next in its foot, with where the tour stands at the start.</li>
+        <li>Skip stands quiet at the very start of the foot on every step but the last, so ending the tour early never needs a key.</li>
+        <li>
+          A step can bring an <code>action</code> of its own, such as Open, which stands quiet before Back. The part a step
+          points at still takes a press, so somebody can try it on the spot.
+        </li>
+        <li><code>onStep</code> reports each step the tour walks to, for an app that changes its screen along with the tour.</li>
         <li>Next is the step's one filled button. On the last step it is Close, since a tour has no Done.</li>
         <li>Escape ends the tour from any step and gives the focus back to what started it.</li>
         <li>It is for the first start, once. Somebody who closes it has seen it; the app keeps that per device.</li>

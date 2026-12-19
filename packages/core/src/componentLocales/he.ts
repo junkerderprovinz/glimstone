@@ -49,7 +49,7 @@ export const he: ComponentWords = {
   },
   carousel: { previous: "השקופית הקודמת", next: "השקופית הבאה", slide: "{index} מתוך {count}", goTo: "שקופית {index}" },
   marquee: { pause: "השהיה", resume: "המשך" },
-  tour: { back: "הקודם", next: "הבא", close: "סגירה", progress: "{step} מתוך {steps}" },
+  tour: { back: "הקודם", next: "הבא", close: "סגירה", skip: "דילוג", progress: "{step} מתוך {steps}" },
   floatingPanel: { minimize: "מזעור", maximize: "הגדלה", restore: "שחזור", close: "סגירה" },
   signaturePad: { area: "חתימה", clear: "ניקוי" },
   passwordField: { show: "הצגה", hide: "הסתרה", confirm: "אימות הסיסמה", mismatch: "הסיסמאות אינן תואמות", again: "שוב" },

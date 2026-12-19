@@ -43,7 +43,7 @@ export const fi: ComponentWords = {
   },
   carousel: { previous: "Edellinen dia", next: "Seuraava dia", slide: "{index}/{count}", goTo: "Dia {index}" },
   marquee: { pause: "Keskeytä", resume: "Jatka" },
-  tour: { back: "Takaisin", next: "Seuraava", close: "Sulje", progress: "{step}/{steps}" },
+  tour: { back: "Takaisin", next: "Seuraava", close: "Sulje", skip: "Ohita", progress: "{step}/{steps}" },
   floatingPanel: { minimize: "Pienennä", maximize: "Suurenna", restore: "Palauta", close: "Sulje" },
   signaturePad: { area: "Allekirjoitus", clear: "Tyhjennä" },
   passwordField: { show: "Näytä", hide: "Piilota", confirm: "Vahvista salasana", mismatch: "Salasanat eivät täsmää", again: "Vielä kerran" },

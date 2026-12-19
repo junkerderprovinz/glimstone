@@ -53,7 +53,7 @@ export const gl: ComponentWords = {
     goTo: "Diapositiva {index}",
   },
   marquee: { pause: "Pausar", resume: "Continuar" },
-  tour: { back: "Atrás", next: "Seguinte", close: "Pechar", progress: "{step} de {steps}" },
+  tour: { back: "Atrás", next: "Seguinte", close: "Pechar", skip: "Omitir", progress: "{step} de {steps}" },
   floatingPanel: { minimize: "Minimizar", maximize: "Maximizar", restore: "Restaurar", close: "Pechar" },
   signaturePad: { area: "Sinatura", clear: "Borrar" },
   passwordField: { show: "Amosar", hide: "Agochar", confirm: "Confirmar o contrasinal", mismatch: "Os contrasinais non coinciden", again: "Outra vez" },

@@ -48,7 +48,7 @@ export const hu: ComponentWords = {
   },
   carousel: { previous: "Előző dia", next: "Következő dia", slide: "{index}/{count}", goTo: "{index}. dia" },
   marquee: { pause: "Szünet", resume: "Folytatás" },
-  tour: { back: "Vissza", next: "Tovább", close: "Bezárás", progress: "{step}/{steps}" },
+  tour: { back: "Vissza", next: "Tovább", close: "Bezárás", skip: "Kihagyás", progress: "{step}/{steps}" },
   floatingPanel: { minimize: "Kis méret", maximize: "Teljes méret", restore: "Eredeti méret", close: "Bezárás" },
   signaturePad: { area: "Aláírás", clear: "Törlés" },
   passwordField: { show: "Megjelenítés", hide: "Elrejtés", confirm: "Jelszó megerősítése", mismatch: "A jelszavak nem egyeznek", again: "Még egyszer" },

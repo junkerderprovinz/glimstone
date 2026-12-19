@@ -15,6 +15,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 ## 🎨 Design
 
 - **`BusyRing` turns twice as fast:** a round takes 1.2s at subtle, 0.8s at wild and 0.5s at storm (`--motion-spin-dur`).
+- **`Tour` steps take an `action`, the tour takes `onStep`, and every step but the last shows Skip**, in React, Vue, Solid and Svelte (`@step` in Vue). A step's own action, such as Open, stands quiet before Back. Skip stands quiet at the start of the foot and ends the tour. The part a step points at still takes a press while the tour stays on the step. Core adds `TourAction`, and `componentText(lang).tour` gains `skip` in all 42 languages, so an app with its own table adds the word.
 
 ## 5.2.3 - 2026-12-18
 

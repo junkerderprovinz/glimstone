@@ -43,7 +43,7 @@ export const ko: ComponentWords = {
   },
   carousel: { previous: "이전 슬라이드", next: "다음 슬라이드", slide: "{count}개 중 {index}번째", goTo: "슬라이드 {index}" },
   marquee: { pause: "일시 정지", resume: "계속" },
-  tour: { back: "이전", next: "다음", close: "닫기", progress: "{steps}단계 중 {step}단계" },
+  tour: { back: "이전", next: "다음", close: "닫기", skip: "건너뛰기", progress: "{steps}단계 중 {step}단계" },
   floatingPanel: { minimize: "최소화", maximize: "최대화", restore: "이전 크기로", close: "닫기" },
   signaturePad: { area: "서명", clear: "지우기" },
   passwordField: { show: "보기", hide: "숨기기", confirm: "비밀번호 확인", mismatch: "비밀번호가 일치하지 않습니다", again: "한 번 더" },

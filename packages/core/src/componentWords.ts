@@ -81,6 +81,8 @@ export interface ComponentWords {
     back: string;
     next: string;
     close: string;
+    /** Ends the tour from any step but the last. */
+    skip: string;
     /** "{step}" and "{steps}". */
     progress: string;
   };
