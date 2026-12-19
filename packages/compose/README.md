@@ -1,0 +1,63 @@
+# GlimStone for Jetpack Compose
+
+[GlimStone](https://junkerderprovinz.github.io/glimstone/) for Android apps
+written with Jetpack Compose: the tokens as a theme, the light, glyph and
+motion engines beside them, the glyph assortment, and the composables built on
+them.
+
+The library lives in the `glimstone` module. Until it is published, an app
+includes it from a checkout of this repository in its `settings.gradle.kts`:
+
+```kotlin
+includeBuild("../glimstone/packages/compose")
+```
+
+and depends on it as `implementation("io.github.junkerderprovinz:glimstone")`.
+
+```kotlin
+import io.github.junkerderprovinz.glimstone.*
+
+GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
+    GlimCard {
+        GlimButton("Save", onClick = ::save, glyph = GlimGlyphs.save, tone = GlimTone.Accent)
+    }
+}
+```
+
+- `GlimColors.Dark`, `GlimColors.Light` and `GlimColors.Oled` carry every
+  colour of `tokens.css`. `GlimStoneTheme` picks one from `dark` and `oled`,
+  and `withAccent` and `withTone` work the stone steps out again for a picked
+  colour the way the browser does. Composables read the result as
+  `GlimTheme.colors`. `GlimMetrics` holds the type scale in sp and the button
+  heights and width stages in dp.
+- `GlimTheme.engines` holds the light (`Off`, `Edge`, `Glow` and the hidden
+  `Stone`), the glyph style (`Filled` or `Line`), the layout and the motion
+  level. `GlimTheme.lighting` is what the light level draws on the theme's
+  ramp. `GlimTheme.motion` turns every level but `Storm` off when the system
+  has animations off, as reduced motion does on the web.
+- IBM Plex Sans ships with the library under the SIL Open Font License
+  (`OFL.txt`) and is the face of the theme's typography. Noto Sans stands behind
+  it for the scripts Plex does not draw, and an app that needs them ships Noto
+  itself.
+- `GlimGlyphs` holds every glyph by meaning, and `GlimGlyph` draws one in the
+  ambient content colour, filled or as its Lucide line drawing (ISC,
+  `LICENSE-lucide.txt`).
+- `GlimCard` carries the raised step as the light engine lights it,
+  `GlimWell` nests its corner inside the card, and `GlimSwitch` keeps its knob
+  3dp inside the track, off, on and pressed. `Modifier.glimSurface` paints
+  any surface with the engine's shadows, outside the shape and never under it.
+- `GlimButton` follows the same contract as the web packages: the label stays
+  the accessible name when the mode shows only the glyph, busy keeps the width,
+  and a surface button takes the accent under the pointer and the keys.
+
+The colours are written from the DTCG source in `packages/core/tokens` by
+`scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the
+stone ramp, the type and the glyphs from the same source through
+`scripts/token-model.mjs`, which the Flutter generator reads too. Edit the
+source and run the scripts, never the `*.g.kt` files.
+
+```sh
+./gradlew :glimstone:testDebugUnitTest
+```
+
+The build needs JDK 17 and the Android 37.2 platform.

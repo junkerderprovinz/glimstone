@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## ✨ Added
+
+- **GlimStone for Jetpack Compose** in `packages/compose`, for Android apps written in Kotlin. `GlimStoneTheme` carries the colours of the light, dark and OLED themes, a picked accent and a ground tone, the light, glyph, layout and motion engines and a MaterialTheme for the Material parts an app still uses. Composables read them through `GlimTheme`. The 209 glyphs come filled or as their line drawings, and `GlimCard`, `GlimWell`, `GlimButton` and `GlimSwitch` follow the same rules as the web packages. The colours, the stone ramp, the lighting, the motion levels and the glyphs are written from the same source as the Flutter package, by `scripts/build-tokens.mjs` and `scripts/gen-compose.mjs`, so the two cannot drift.
+
 ## 5.2.3 - 2026-12-18
 
 GlimStone 5.2.3 adds what an app needs to show its storage targets, its runs and its history: run strips and run days, a space meter, connection rows with a state, conflict sides, a folder window and a rate field. The automatic backups card opens with a status band, file sizes count in steps of 1024, and instance cards get a glyph for each kind and toggles for their roles.
