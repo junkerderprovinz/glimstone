@@ -32,6 +32,8 @@ test("the panel and its snippet work while the site shows this framework", async
   await panel(page).locator('[data-axis="accent"]').getByRole("radio", { name: "Blue" }).click();
   await expect.poll(() => accentFill(page)).toBe("rgb(29, 153, 243)");
   await panel(page).locator('[data-look="copy"]').click();
+  // Firefox refuses a read while the write is still pending, and the button says Copied once it landed.
+  await expect(panel(page).locator('[data-look="copy"]')).toContainText("Copied");
   expect(await clipboard(page)).toContain('accent: "#1D99F3"');
 });
 
