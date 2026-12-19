@@ -5,7 +5,8 @@
 // A submenu opens beside its row as a menu of its own on the body, and a
 // submenu's row can open one in turn. A checkbox item leaves the menu open, so
 // several can be ticked in a row; the caller flips `checked` and the row
-// follows.
+// follows. A row with `ask` asks in place on its first press, as a
+// ConfirmButton does, and runs on the second.
 
 import { createEffect, createMemo, createSignal, Index, Match, mergeProps, onCleanup, onMount, Show, Switch, type JSX } from "solid-js";
 import {
@@ -20,10 +21,12 @@ import {
   menuLevels,
   menuMove,
   menuOpensSub,
+  menuQuestion,
   menuRowView,
   placeMenu,
   placeSubmenu,
   returnFocus,
+  watchArmed,
   type MenuEntry as CoreMenuEntry,
   type MenuHead as CoreMenuHead,
   type MenuItem as CoreMenuItem,
@@ -90,7 +93,7 @@ function HeadEdit(props: { tip: string; glyph?: JSX.Element; row: number; onPres
   );
 }
 
-function ItemRow(props: { entry: MenuItem; row: number; openAt?: number; onPick: () => void }) {
+function ItemRow(props: { entry: MenuItem; row: number; openAt?: number; asks: boolean; onPick: () => void }) {
   const view = createMemo(() => menuRowView(props.entry));
   return (
     <button
@@ -101,7 +104,7 @@ function ItemRow(props: { entry: MenuItem; row: number; openAt?: number; onPick:
       aria-haspopup={props.entry.sub ? "menu" : undefined}
       aria-expanded={props.entry.sub ? props.openAt === props.row : undefined}
       disabled={props.entry.disabled}
-      class={view().current ? "glim-menu-item glim-menu-item--current" : "glim-menu-item"}
+      class={["glim-menu-item", view().current && "glim-menu-item--current", props.asks && "glim-menu-item--asking"].filter(Boolean).join(" ")}
       data-row={props.row}
       onClick={() => props.onPick()}
     >
@@ -121,8 +124,8 @@ function ItemRow(props: { entry: MenuItem; row: number; openAt?: number; onPick:
           <span class="glim-menu-dot" style={{ "background-color": props.entry.color }} aria-hidden="true" />
         </Match>
       </Switch>
-      <span class="glim-menu-label">{props.entry.label}</span>
-      <Show when={view().detail}>
+      <span class="glim-menu-label">{props.asks ? menuQuestion(props.entry) : props.entry.label}</span>
+      <Show when={view().detail && !props.asks}>
         <span class="glim-menu-detail">{props.entry.detail}</span>
       </Show>
       <Show when={view().end === "submenu"}>
@@ -135,10 +138,10 @@ function ItemRow(props: { entry: MenuItem; row: number; openAt?: number; onPick:
           <IconCheck />
         </span>
       </Show>
-      <Show when={view().end === "shortcut"}>
+      <Show when={view().end === "shortcut" && !props.asks}>
         <Kbd class="glim-menu-end">{props.entry.shortcut}</Kbd>
       </Show>
-      <Show when={view().end === "count"}>
+      <Show when={view().end === "count" && !props.asks}>
         <span class="glim-menu-end glim-menu-count glim-num">{props.entry.count}</span>
       </Show>
     </button>
@@ -147,7 +150,7 @@ function ItemRow(props: { entry: MenuItem; row: number; openAt?: number; onPick:
 
 // Rows keep their elements while the entries change, so a ticked checkbox
 // keeps the focus.
-function Rows(props: { entries: MenuEntry[]; openAt?: number; onPick: (row: number) => void }) {
+function Rows(props: { entries: MenuEntry[]; openAt?: number; asking?: number; onPick: (row: number) => void }) {
   return (
     <Index each={props.entries}>
       {(entry, i) => {
@@ -169,7 +172,7 @@ function Rows(props: { entries: MenuEntry[]; openAt?: number; onPick: (row: numb
                 </div>
               )}
             </Match>
-            <Match when={item()}>{(it) => <ItemRow entry={it()} row={i} openAt={props.openAt} onPick={() => props.onPick(i)} />}</Match>
+            <Match when={item()}>{(it) => <ItemRow entry={it()} row={i} openAt={props.openAt} asks={props.asking === i} onPick={() => props.onPick(i)} />}</Match>
           </Switch>
         );
       }}
@@ -187,6 +190,7 @@ export function ContextMenu(props: ContextMenuProps) {
   // The open row of each level, the first menu's first.
   const [open, setOpen] = createSignal<Open[]>([]);
   const [subPos, setSubPos] = createSignal<{ left: number; top: number }[]>([]);
+  const [asking, setAsking] = createSignal<{ level: number; at: number } | null>(null);
   const placed: string[] = [];
 
   const levels = createMemo(() => menuLevels(merged.items, open().map((o) => o.at)));
@@ -237,6 +241,15 @@ export function ContextMenu(props: ContextMenuProps) {
     if (path[depth - 1]!.focus) focusFirstMenuRow(el);
   });
 
+  createEffect(() => {
+    const ask = asking();
+    if (!ask) return;
+    const row = panels[ask.level]?.querySelector<HTMLElement>(`[data-row="${ask.at}"]`);
+    if (!row) return;
+    row.focus();
+    onCleanup(watchArmed(row, () => setAsking(null)));
+  });
+
   function pick(level: number, at: number) {
     const entry = levels()[level]![at]!;
     if (entry === "-") return;
@@ -251,6 +264,11 @@ export function ContextMenu(props: ContextMenuProps) {
     }
     if (menuRowView(entry).staysOpen) {
       entry.onSelect?.();
+      return;
+    }
+    const ask = asking();
+    if (entry.ask && (ask?.level !== level || ask.at !== at)) {
+      setAsking({ level, at });
       return;
     }
     finish(true);
@@ -308,7 +326,7 @@ export function ContextMenu(props: ContextMenuProps) {
           onMouseOver={(e) => hover(e, level)}
           onContextMenu={(e) => e.preventDefault()}
         >
-          <Rows entries={levels()[level] ?? []} openAt={open()[level]?.at} onPick={(i) => pick(level, i)} />
+          <Rows entries={levels()[level] ?? []} openAt={open()[level]?.at} asking={asking()?.level === level ? asking()!.at : undefined} onPick={(i) => pick(level, i)} />
         </div>
       </Lift>
     );

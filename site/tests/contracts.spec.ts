@@ -3671,6 +3671,44 @@ test.describe("ContextMenu", () => {
     expect({ ink: remove.ink, glyph: remove.glyph }).toEqual({ ink: upload.ink, glyph: upload.glyph });
     expect(remove.after).toBe("menuitem");
   });
+
+  test("[menu-ask] a row that cannot be undone asks in place and runs on the second press", async ({ page }) => {
+    await open(page, "/components/menu-bar");
+    await stage(page, "MenuBarDemo").getByRole("menuitem", { name: "File" }).click();
+    const file = page.locator("#demo-bar-file");
+    await file.getByRole("menuitem", { name: "Delete" }).click();
+    const asking = file.getByRole("menuitem", { name: "Really delete?" });
+    await expect(asking).toBeVisible();
+    await expect(asking).toBeFocused();
+    expect(await asking.evaluate((row) => getComputedStyle(row).backgroundColor)).toBe(
+      await page.evaluate(() => {
+        const probe = document.body.appendChild(document.createElement("i"));
+        probe.style.backgroundColor = "var(--status-fail-solid)";
+        const colour = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return colour;
+      }),
+    );
+    await expect(stage(page, "MenuBarDemo").locator("[data-last]")).toContainText("nothing yet");
+    await asking.click();
+    await expect(file).toBeHidden();
+    await expect(stage(page, "MenuBarDemo").locator("[data-last]")).toContainText("Delete");
+  });
+
+  test("[menu-ask-rest] Escape or another row puts an asking row back and keeps the menu", async ({ page }) => {
+    await open(page, "/components/menu-bar");
+    await stage(page, "MenuBarDemo").getByRole("menuitem", { name: "File" }).click();
+    const file = page.locator("#demo-bar-file");
+    await file.getByRole("menuitem", { name: "Delete" }).click();
+    await expect(file.getByRole("menuitem", { name: "Really delete?" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(file).toBeVisible();
+    await expect(file.getByRole("menuitem", { name: "Delete" })).toBeVisible();
+    await file.getByRole("menuitem", { name: "Delete" }).click();
+    await page.keyboard.press("ArrowUp");
+    await expect(file.getByRole("menuitem", { name: "Delete" })).toBeVisible();
+    await expect(stage(page, "MenuBarDemo").locator("[data-last]")).toContainText("nothing yet");
+  });
 });
 
 test.describe("MenuBar", () => {

@@ -2,6 +2,7 @@
 // tidied, what each row shows, where a menu goes on the screen and which key
 // does what. The frameworks only draw it; the glyph type is theirs.
 
+import { CONFIRM_BUTTON_TEXT, confirmLabel, type ConfirmAsk } from "./confirmButton.ts";
 import { pointerWasLast, trackInputModality } from "./inputModality.ts";
 
 // Listening starts with the module rather than with the first menu, which
@@ -30,6 +31,8 @@ export interface MenuItem<G> {
   sub?: MenuEntry<G>[];
   /** The id of the menu `sub` opens, for a caller or a script that looks for it. */
   subId?: string;
+  /** For an action that cannot be undone: the first press turns the row into the question and the second runs it (rule 58). */
+  ask?: ConfirmAsk;
   onSelect?: () => void;
 }
 
@@ -71,6 +74,8 @@ export interface MenuRowView {
   current: boolean;
   /** A press leaves the menu open. */
   staysOpen: boolean;
+  /** The first press asks, as a ConfirmButton does, and only the second runs the row. */
+  asks: boolean;
 }
 
 /** What one row shows. A row without a glyph keeps the glyph's room, so every label starts at one edge. */
@@ -93,7 +98,13 @@ export function menuRowView<G>(item: MenuItem<G>): MenuRowView {
     detail: !!item.detail,
     current: !!item.radio && on,
     staysOpen: box,
+    asks: !!item.ask,
   };
+}
+
+/** The question an asking row shows in place of its words. */
+export function menuQuestion<G>(item: MenuItem<G>): string {
+  return confirmLabel(item.ask?.text ?? CONFIRM_BUTTON_TEXT, item.ask?.verb, item.ask?.question);
 }
 
 /** Whether pressing or resting on an entry opens a submenu. */

@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { menuLevels, menuOpensSub, menuRowView, type MenuEntry } from '../src/menu.ts';
 
@@ -46,4 +47,16 @@ test('the path stops at a row that opens nothing', () => {
   assert.equal(menuLevels(TREE, [0, 1]).length, 1);
   assert.equal(menuLevels(TREE, [2, 0, 5]).length, 2);
   assert.equal(menuLevels(TREE, [3]).length, 1);
+});
+
+test('a row that asks stays open on its first press and says so', () => {
+  const view = menuRowView({ label: 'Delete', ask: { verb: 'delete' } });
+  assert.equal(view.asks, true);
+  assert.equal(menuRowView({ label: 'Rename' }).asks, false);
+});
+
+test('an asking row wears the danger hue the way an armed confirm button does', () => {
+  const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rule = css.match(/\.glim-menu-item--asking[^{]*\{([^}]*)\}/)?.[1] ?? '';
+  assert.match(rule, /background-color:\s*var\(--status-fail-solid\)/);
 });

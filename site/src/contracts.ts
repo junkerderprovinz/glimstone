@@ -665,6 +665,8 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "menu-lit", when: "A row is under the pointer or reached with a key", then: "It fills with the accent, and its words, glyph, key, count and marks take the accent's ink. A disabled row stays unlit." },
       { id: "menu-lit-look", when: "A row is lit in the light, dark or OLED look, under rainbow, with more contrast or with a near-black accent", then: "Its fill stands at least 1.08:1 off the menu and its words keep 4.5:1." },
       { id: "menu-delete", when: "A row deletes", then: "It looks like every other row: no separator above it unless the app put one there, and the text colour, never red (rule 54)." },
+      { id: "menu-ask", when: "A row that cannot be undone is chosen", then: "Its words turn into the question, such as Really delete?, in the danger hue, the menu stays open with focus on it, and only a second press runs it (rule 58)." },
+      { id: "menu-ask-rest", keys: ["Escape", "ArrowUp"], when: "A row asks", then: "Escape, another row or four seconds put it back to rest, and the menu stays open." },
     ],
   },
   MenuBar: {
