@@ -1,8 +1,9 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
+  import type { HTMLButtonAttributes } from "svelte/elements";
   import type { ButtonSize, ButtonVariant, ConfirmButtonText, ConfirmVerb } from "@glimstone/core";
 
-  export interface ConfirmButtonProps {
+  export interface ConfirmButtonProps extends Omit<HTMLButtonAttributes, "children" | "class" | "disabled" | "onclick" | "title" | "type" | "autofocus"> {
     /** The verb at rest, such as "Delete". */
     label: string;
     /** The translation key behind `label`, which picks the glyph; see Button. */
@@ -28,7 +29,7 @@
 </script>
 
 <script lang="ts">
-  import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, watchArmed } from "@glimstone/core";
+  import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed } from "@glimstone/core";
   import Button from "./Button.svelte";
 
   // A button for an action that cannot be undone. The first press arms it and
@@ -48,7 +49,10 @@
     disabled = false,
     busy = false,
     compact = false,
+    fit,
     class: className,
+    "aria-label": name,
+    ...rest
   }: ConfirmButtonProps = $props();
 
   let armed = $state(false);
@@ -72,6 +76,8 @@
 
 <span bind:this={root} data-glim="ConfirmButton" class="glim-confirm-button-wrap">
   <Button
+    {...rest}
+    aria-label={confirmName(armed, asked, name ?? undefined)}
     label={armed ? asked : label}
     {labelKey}
     {glyph}

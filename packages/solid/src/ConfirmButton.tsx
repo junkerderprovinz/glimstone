@@ -1,5 +1,5 @@
-import { createEffect, createSignal, mergeProps, onCleanup, type JSX } from "solid-js";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
+import { createEffect, createSignal, mergeProps, onCleanup, splitProps, type JSX } from "solid-js";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
 // A button for an action that cannot be undone. The first press arms it and
@@ -7,7 +7,8 @@ import { Button } from "./Button.tsx";
 // by itself after a few seconds, on Escape, and when focus or a press goes
 // elsewhere, so a stray click never deletes anything.
 
-export interface ConfirmButtonProps {
+export interface ConfirmButtonProps
+  extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "children" | "class" | "disabled" | "onClick" | "title" | "type" | "autofocus"> {
   /** The verb at rest, such as "Delete". */
   label: string;
   /** The translation key behind `label`, which picks the glyph; see Button. */
@@ -33,6 +34,7 @@ export interface ConfirmButtonProps {
 
 export function ConfirmButton(props: ConfirmButtonProps) {
   const merged = mergeProps({ verb: "delete", text: CONFIRM_BUTTON_TEXT } as const, props);
+  const [, rest] = splitProps(merged, ["label", "labelKey", "verb", "question", "text", "onConfirm", "glyph", "variant", "size", "disabled", "busy", "compact", "fit", "class", "aria-label"]);
   const [armed, setArmed] = createSignal(false);
   let root!: HTMLSpanElement;
   const asked = () => confirmLabel(merged.text, merged.verb, merged.question);
@@ -54,6 +56,8 @@ export function ConfirmButton(props: ConfirmButtonProps) {
   return (
     <span ref={root} data-glim="ConfirmButton" class="glim-confirm-button-wrap">
       <Button
+        {...rest}
+        aria-label={confirmName(armed(), asked(), merged["aria-label"])}
         label={armed() ? asked() : merged.label}
         labelKey={merged.labelKey}
         glyph={merged.glyph}

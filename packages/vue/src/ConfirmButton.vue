@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, watch, watchEffect, type Component } from "vue";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
+import { computed, ref, shallowRef, useAttrs, watch, watchEffect, type Component } from "vue";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
 import Button from "./Button.vue";
 
 // A button for an action that cannot be undone. The first press arms it and
 // its words turn into the question, the second press does it. It falls back
 // by itself after a few seconds, on Escape, and when focus or a press goes
-// elsewhere, so a stray click never deletes anything.
+// elsewhere, so a stray click never deletes anything. Attributes such as
+// aria-label and data-* go on the button, not on the box around it.
+defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{
     /** The verb at rest, such as "Delete". */
@@ -36,6 +38,8 @@ const emit = defineEmits<{ confirm: [] }>();
 const armed = ref(false);
 const root = shallowRef<HTMLSpanElement | null>(null);
 const asked = computed(() => confirmLabel(props.text, props.verb, props.question));
+const attrs = useAttrs();
+const name = computed(() => confirmName(armed.value, asked.value, attrs["aria-label"] as string | undefined));
 
 watchEffect((onCleanup) => {
   if (!armed.value || !root.value) return;
@@ -58,6 +62,8 @@ function press() {
 <template>
   <span ref="root" data-glim="ConfirmButton" class="glim-confirm-button-wrap">
     <Button
+      v-bind="$attrs"
+      :aria-label="name"
       :label="armed ? asked : label"
       :label-key="labelKey"
       :glyph="glyph"
