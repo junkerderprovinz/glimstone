@@ -366,4 +366,17 @@ object GlimMetrics {
     val btnWSm = 128.dp
     val btnWMd = 184.dp
     val btnWLg = 240.dp
+    val space1 = 2.dp
+    val space2 = 4.dp
+    val space3 = 6.dp
+    val space4 = 8.dp
+    val space5 = 10.dp
+    val space6 = 12.dp
+    val space7 = 14.dp
+    val space8 = 16.dp
+    val space9 = 20.dp
+    val space10 = 24.dp
+    val space11 = 28.dp
+    val space12 = 32.dp
+    val space13 = 40.dp
 }

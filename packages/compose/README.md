@@ -28,8 +28,8 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   colour of `tokens.css`. `GlimStoneTheme` picks one from `dark` and `oled`,
   and `withAccent` and `withTone` work the stone steps out again for a picked
   colour the way the browser does. Composables read the result as
-  `GlimTheme.colors`. `GlimMetrics` holds the type scale in sp and the button
-  heights and width stages in dp.
+  `GlimTheme.colors`. `GlimMetrics` holds the type scale in sp and the spacing
+  steps, button heights and width stages in dp.
 - `GlimTheme.engines` holds the light (`Off`, `Edge`, `Glow` and the hidden
   `Stone`), the glyph style (`Filled` or `Line`), the layout and the motion
   level. `GlimTheme.lighting` is what the light level draws on the theme's
@@ -49,6 +49,17 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
 - `GlimButton` follows the same contract as the web packages: the label stays
   the accessible name when the mode shows only the glyph, busy keeps the width,
   and a surface button takes the accent under the pointer and the keys.
+- `GlimPictures` holds the house pictures of `packages/core/art`, and
+  `GlimArt` draws one in the theme's colours. Its parts arrive in their layer
+  order as on the web: from their own depth, then popping, turning, drawing
+  and idling, and a scene tilts back flat. At motion off a picture stands
+  whole. The travel picture and the seal move in ways only the web draws,
+  so they are not among them.
+- `GlimChoice` is a choice tile with a glyph on a chip or a picture, and
+  `stacked = true` puts the picture over the words for a `GlimChoiceGrid`,
+  which sets as many tiles to a line as fit at 144dp. A lit or `selected`
+  tile shows it by its surface alone, with no edge, ring or tick, and a
+  selected tile reads as a radio choice.
 
 The colours are written from the DTCG source in `packages/core/tokens` by
 `scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the

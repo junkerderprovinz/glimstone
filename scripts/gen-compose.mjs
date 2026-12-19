@@ -247,12 +247,19 @@ ${SHEENS.map(([field, , note]) => `    /** ${note} */\n    val ${field}: Brush?,
 /**
  * The motion engine's levels, as \`Motion\` in the core. Each is the same
  * animation with other numbers, and storm is the hidden one. Durations are in
- * milliseconds.
+ * milliseconds and angles in degrees.
  */
 enum class GlimMotion(
 ${m.motionTokens.map((tok) => `    val ${tok.field}: ${KINDS[tok.kind]},`).join("\n")}
+${m.motionNumbers.map((tok) => `    val ${tok.field}: Float,`).join("\n")}
 ) {
-${m.MOTION_STORED.map((level) => `    ${upper(level)}(\n${m.motionTokens.map((tok) => `        ${tok.field} = ${motionValue(tok, level)},`).join("\n")}\n    )`).join(",\n")};
+${m.MOTION_STORED.map(
+  (level) =>
+    `    ${upper(level)}(\n${[
+      ...m.motionTokens.map((tok) => `        ${tok.field} = ${motionValue(tok, level)},`),
+      ...m.motionNumbers.map((tok) => `        ${tok.field} = ${fl(m.motionNumber(tok, level))},`),
+    ].join("\n")}\n    )`,
+).join(",\n")};
 
     companion object {
         /** The levels a picker shows. */
@@ -319,7 +326,153 @@ val GlimFocusRingWidth: Dp = ${num(m.focusRingWidth)}.dp
 val GlimShape.nested: Float get() = if (card > ${fl(m.nestGap)}) card - ${fl(m.nestGap)} else 0f
 `;
 
+// The house pictures as a tree of groups and shapes. Classes give a shape its
+// colour role and a part its layer and motion; fill, stroke and the layer
+// inherit down the tree as in CSS. The travel picture and the seal ride on
+// motion of their own, which only the web draws.
+const ART_SKIPPED = new Set(["flow", "seal"]);
+const ROLES = { accent: "Accent", "accent-shade": "AccentShade", stone: "Stone", "stone-shade": "StoneShade", deep: "Deep", detail: "Detail", cut: "Cut", ok: "Ok", "ok-shade": "OkShade" };
+// The beat a glint waits, in art durations, by the place of its part among
+// the picture's children.
+const TWINKLE_BEATS = { 2: 1.1, 3: 2.3, 4: 3.1 };
+const MOTIONS = ["pop", "idle", "idle-x", "twinkle", "orbit", "turn", "draw", "burst"];
+
+function tree(svg) {
+  const root = { tag: "root", a: {}, children: [] };
+  const stack = [root];
+  for (const [, close, tag, rest, self] of svg.matchAll(/<(\/?)([\w:-]+)([^>]*?)(\/?)>/g)) {
+    if (close) {
+      stack.pop();
+      continue;
+    }
+    const node = { tag, a: attrs(rest), children: [] };
+    stack[stack.length - 1].children.push(node);
+    if (!self) stack.push(node);
+  }
+  return root.children[0];
+}
+
+const matrixOf = (t) => {
+  let mx = [1, 0, 0, 1, 0, 0];
+  const mul = (b) => {
+    const [a0, a1, a2, a3, a4, a5] = mx;
+    mx = [a0 * b[0] + a2 * b[1], a1 * b[0] + a3 * b[1], a0 * b[2] + a2 * b[3], a1 * b[2] + a3 * b[3], a0 * b[4] + a2 * b[5] + a4, a1 * b[4] + a3 * b[5] + a5];
+  };
+  for (const [, op, args] of t.matchAll(/(\w+)\(([^)]*)\)/g)) {
+    const v = args.split(/[\s,]+/).filter(Boolean).map(Number);
+    if (op === "translate") mul([1, 0, 0, 1, v[0], v[1] ?? 0]);
+    else if (op === "scale") mul([v[0], 0, 0, v[1] ?? v[0], 0, 0]);
+    else if (op === "rotate") {
+      const r = (v[0] * Math.PI) / 180;
+      const [cx = 0, cy = 0] = v.slice(1);
+      mul([1, 0, 0, 1, cx, cy]);
+      mul([Math.cos(r), Math.sin(r), -Math.sin(r), Math.cos(r), 0, 0]);
+      mul([1, 0, 0, 1, -cx, -cy]);
+    } else throw new Error(`a picture transforms by ${op}, which the Compose pictures cannot follow`);
+  }
+  return mx.map((x) => Number(x.toFixed(5)));
+};
+
+const paintOf = (a, kind, inherited) => {
+  for (const c of (a.class ?? "").split(/\s+/)) {
+    const m = c.match(new RegExp(`^glim-art-${kind}-(.+)$`));
+    if (m) {
+      if (!ROLES[m[1]]) throw new Error(`no colour role ${c}`);
+      return `ArtPaint.${ROLES[m[1]]}`;
+    }
+  }
+  const v = a[kind];
+  if (v === undefined) return inherited;
+  if (v === "none") return "null";
+  if (v === "currentColor") return "ArtPaint.Current";
+  throw new Error(`a picture paints ${kind}="${v}", which the Compose pictures cannot follow`);
+};
+
+function artKt(pic) {
+  const svgNode = tree(pic.svg);
+  const [x, y, w, h] = svgNode.a.viewBox.split(/\s+/).map(Number);
+  const clips = new Map();
+  const walkDefs = (n) => {
+    for (const c of n.children) {
+      if (c.tag === "clipPath") {
+        if (c.a.clipPathUnits === "objectBoundingBox") throw new Error(`${pic.name} clips in its object's box`);
+        clips.set(c.a.id, c.children.map((s) => pathOf(s.tag, s.a)).join(" "));
+      } else if (c.tag === "defs") walkDefs(c);
+    }
+  };
+  walkDefs(svgNode);
+  const node = (n, inh, index, parentPart) => {
+    if (n.tag === "defs" || n.tag === "clipPath" || n.tag === "title" || n.tag === "desc") return null;
+    const classes = (n.a.class ?? "").split(/\s+/);
+    const layer = classes.map((c) => c.match(/^glim-art-l(\d)$/)?.[1]).find(Boolean) ?? inh.layer;
+    const motion = MOTIONS.filter((mo) => classes.includes(`glim-art-${mo}`)).map((mo) => `ArtMotion.${mo === "idle-x" ? "IDLE_X" : mo.toUpperCase()}`);
+    const next = {
+      layer,
+      fill: paintOf(n.a, "fill", inh.fill),
+      stroke: paintOf(n.a, "stroke", inh.stroke),
+      width: n.a["stroke-width"] ?? inh.width,
+      cap: n.a["stroke-linecap"] ?? inh.cap,
+      join: n.a["stroke-linejoin"] ?? inh.join,
+    };
+    const part = n.a["data-part"] !== undefined ? index + 1 : 0;
+    const args = [];
+    if (n.tag !== "g") {
+      if (next.fill === undefined) throw new Error(`${pic.name} leaves a ${n.tag} to the default black fill`);
+      args.push(`"${pathOf(n.tag, n.a)}"`);
+      if (next.fill !== "null") args.push(`fill = ${next.fill}`);
+      if (next.stroke !== "null") {
+        args.push(`stroke = ${next.stroke}`, `width = ${fl(Number(next.width ?? 1))}`);
+        if (next.cap === "round") args.push("roundCap = true");
+        if (next.join === "round") args.push("roundJoin = true");
+      }
+      if (n.a["fill-rule"] === "evenodd") args.push("evenOdd = true");
+    }
+    if (part) args.push(`part = ${part}`);
+    if (layer !== "0") args.push(`layer = ${layer}`);
+    if (motion.length) args.push(`motion = ${motion.join(" or ")}`);
+    if (classes.includes("glim-art-twinkle") && TWINKLE_BEATS[parentPart]) args.push(`beat = ${fl(TWINKLE_BEATS[parentPart])}`);
+    const clip = n.a["clip-path"]?.match(/^url\(#(.+)\)$/)?.[1];
+    if (clip) args.push(`clip = "${clips.get(clip)}"`);
+    if (n.a.transform) args.push(`matrix = floatArrayOf(${matrixOf(n.a.transform).map(fl).join(", ")})`);
+    if (n.tag !== "g") return `ArtShape(${args.join(", ")})`;
+    const kids = n.children.map((c, i) => node(c, next, i, part)).filter(Boolean);
+    return `ArtGroup(listOf(\n${kids.map((k) => k.replace(/^/gm, "    ")).join(",\n")},\n)${args.length ? `, ${args.join(", ")}` : ""})`;
+  };
+  const top = {
+    layer: "0",
+    fill: paintOf(svgNode.a, "fill", undefined),
+    stroke: paintOf(svgNode.a, "stroke", "null"),
+    width: svgNode.a["stroke-width"],
+    cap: svgNode.a["stroke-linecap"],
+    join: svgNode.a["stroke-linejoin"],
+  };
+  const kids = svgNode.children.map((c, i) => node(c, top, i, 0)).filter(Boolean);
+  const scene = (svgNode.a.class ?? "").split(/\s+/).includes("glim-art-scene");
+  return `    val ${camelCase(pic.name)}: GlimArtData by lazy {\n        GlimArtData("${pic.name}", floatArrayOf(${[x, y, w, h].map(fl).join(", ")}), scene = ${scene}, listOf(\n${kids.map((k) => k.replace(/^/gm, "            ")).join(",\n")},\n        ))\n    }`;
+}
+const camelCase = (name) => name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
+const pictures = m.art.filter((p) => !ART_SKIPPED.has(p.name));
+
+const artKtFile = `// Generated by scripts/gen-compose.mjs from packages/core/art. Draw in
+// scripts/art and run the script; a change here is overwritten.
+
+package io.github.junkerderprovinz.glimstone
+
+/** The house pictures, by their names in packages/core/art. */
+object GlimPictures {
+${pictures.map(artKt).join("\n\n")}
+
+    /** Every picture by its file name, such as \`empty-backups\`. */
+    val byName: Map<String, GlimArtData> by lazy {
+        listOf(
+${pictures.map((p) => `            ${camelCase(p.name)},`).join("\n")}
+        ).associateBy { it.name }
+    }
+}
+`;
+
 const files = [
+  ["Pictures.g.kt", artKtFile],
   ["Glyphs.g.kt", glyphKt],
   ["Engines.g.kt", enginesKt],
 ];

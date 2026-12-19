@@ -342,3 +342,14 @@ export const toneFactor = (strength) => {
   const t = token("tone", "tone-strength");
   return Number(ext(t).modes?.[strength] ?? t.$value);
 };
+
+/** The motion tokens that are plain numbers or angles, such as how far a picture tilts as it lands, at one level each. */
+export const motionNumbers = tokensOf("motion").flatMap(([name, t]) =>
+  /^-?[\d.]+(deg)?$/.test(String(t.$value)) ? [{ name, field: camel(name.replace(/^(motion|glim)-/, "")) }] : [],
+);
+export const motionNumber = (tok, level) => Number(valueOf("motion", tok.name, { side: "dark", light: DEFAULT_LIGHT, motion: level }).replace(/deg$/, ""));
+
+/** The house pictures by name, from packages/core/art. */
+export const art = readdirSync(new URL("art/", core))
+  .filter((f) => f.endsWith(".svg"))
+  .map((f) => ({ name: f.replace(/\.svg$/, ""), svg: readFileSync(new URL(`art/${f}`, core), "utf8") }));

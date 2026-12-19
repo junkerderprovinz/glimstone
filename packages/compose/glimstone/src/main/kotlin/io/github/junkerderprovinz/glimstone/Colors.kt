@@ -194,3 +194,12 @@ private fun srgb(lightness: Double, a: Double, b: Double): Color {
         channel(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s),
     )
 }
+
+/** [a] and [b] mixed in Oklab, [share] of it [a], as color-mix(in oklab) does; [bLightness] scales the lightness of [b] first. */
+internal fun oklabMix(a: Color, b: Color, share: Float = 0.5f, bLightness: Float = 1f): Color {
+    val x = oklab(a)
+    val y = oklab(b)
+    y[0] *= bLightness
+    val s = share.toDouble()
+    return srgb(x[0] * s + y[0] * (1 - s), x[1] * s + y[1] * (1 - s), x[2] * s + y[2] * (1 - s))
+}

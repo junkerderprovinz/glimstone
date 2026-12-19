@@ -4,6 +4,7 @@ import android.provider.Settings
 import androidx.compose.animation.core.Easing
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -124,7 +125,10 @@ fun GlimStoneTheme(
         LocalGlimColors provides colors,
         LocalGlimEngines provides GlimEngines(light, glyphs, layout, motion),
     ) {
-        MaterialTheme(colorScheme = colors.scheme(dark), typography = glimTypography(colors), content = content)
+        MaterialTheme(colorScheme = colors.scheme(dark), typography = glimTypography(colors)) {
+            // The ink a glyph or a status picture takes when nothing sets its own.
+            CompositionLocalProvider(LocalContentColor provides colors.stoneText, content = content)
+        }
     }
 }
 

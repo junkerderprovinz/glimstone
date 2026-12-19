@@ -408,8 +408,8 @@ function kotlinTokens() {
     return `Color(0x${h(Math.round(c[3] * 255))}${h(c[0])}${h(c[1])}${h(c[2])})`;
   };
   const upper = (name) => name.charAt(0).toUpperCase() + name.slice(1);
-  const lengths = [...tokensOf("layout"), ...tokensOf("button")]
-    .filter(([k, t]) => /^(text|btn)-/.test(k) && px(t.$value) !== null)
+  const lengths = [...tokensOf("layout"), ...tokensOf("button"), ...tokensOf("space")]
+    .filter(([k, t]) => /^(text|btn|space)-/.test(k) && px(t.$value) !== null)
     .map(([k, t]) => `    val ${camel(k)} = ${px(t.$value)}.${k.startsWith("text-") ? "sp" : "dp"}`);
   const radius = Object.fromEntries(tokensOf("shape"));
   const shapeOf = (mode) => Object.fromEntries(Object.entries(radius).map(([k, t]) => [k, mode ? ext(t).modes[mode] : t.$value]));
