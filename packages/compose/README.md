@@ -60,6 +60,11 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   which sets as many tiles to a line as fit at 144dp. A lit or `selected`
   tile shows it by its surface alone, with no edge, ring or tick, and a
   selected tile reads as a radio choice.
+- `GlimTabs` sets tabs in a well, and `GlimBottomNav` is the bar of an app's
+  main places with a glyph over each label. In both an accent thumb glides to
+  the chosen tab and the arrows choose, mirrored right to left. `GlimSheet`
+  rises from the foot of the screen with a grab handle, its title in the notch
+  and the foot of a window, which adds Cancel or Close beside its actions.
 
 The colours are written from the DTCG source in `packages/core/tokens` by
 `scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the
