@@ -101,7 +101,7 @@ export const gl: ComponentWords = {
     credentialsUnlocked: "{app} non bloquea as copias, así que as credenciais quedan fóra.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Sen límite",
     timetable: "Cambia segundo a hora do día",

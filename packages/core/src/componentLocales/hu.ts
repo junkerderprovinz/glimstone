@@ -96,7 +96,7 @@ export const hu: ComponentWords = {
     credentialsUnlocked: "A(z) {app} nem zárja le a mentéseket, ezért a belépési adatok kimaradnak.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Nincs korlát",
     timetable: "Napszak szerint változik",

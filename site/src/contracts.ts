@@ -236,9 +236,10 @@ export const CONTRACTS: Record<string, Contract> = {
   RateField: {
     pattern: { name: "Spinbutton", url: `${APG}spinbutton/` },
     rows: [
-      { id: "rate-unit", when: "Always", then: "The unit stands inside the field in front of the arrows and is part of the field's description, KB/s below one megabyte and MB/s from there." },
-      { id: "rate-climb", keys: ["ArrowUp"], when: "The up arrow is pressed at 950 KB/s", then: "The field reads 1 MB/s, and the app hears 1024 KB/s." },
-      { id: "rate-down", keys: ["ArrowDown"], when: "The down arrow is pressed at 1 MB/s", then: "The field reads 950 KB/s again." },
+      { id: "rate-unit", when: "Always", then: "The unit stands inside the field in front of the arrows and is part of the field's description, kB/s below one megabyte and MB/s from there." },
+      { id: "rate-unit-room", when: "The page is in any of the 42 languages", then: "Its kB/s and MB/s fit between the amount and the arrows, so the unit never runs into the number." },
+      { id: "rate-climb", keys: ["ArrowUp"], when: "The up arrow is pressed at 950 kB/s", then: "The field reads 1 MB/s, and the app hears 1024 kB/s." },
+      { id: "rate-down", keys: ["ArrowDown"], when: "The down arrow is pressed at 1 MB/s", then: "The field reads 950 kB/s again." },
       { id: "rate-none", when: "The limit is 0", then: "The field is empty and says No limit where the unit stood, and the down arrow greys out." },
       { id: "rate-typed", when: "An amount is typed", then: "It counts in the unit shown and stays as typed until the field is left, then reads in the unit that fits." },
       { id: "rate-wheel", keys: ["Wheel"], when: "The field has focus", then: "The wheel climbs the same steps as the arrows, and the page does not scroll." },

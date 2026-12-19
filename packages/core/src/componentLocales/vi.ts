@@ -96,7 +96,7 @@ export const vi: ComponentWords = {
     credentialsUnlocked: "{app} không khóa bản sao lưu nên thông tin đăng nhập nằm ngoài.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Không giới hạn",
     timetable: "Thay đổi theo giờ trong ngày",

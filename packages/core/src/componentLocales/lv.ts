@@ -102,7 +102,7 @@ export const lv: ComponentWords = {
     credentialsUnlocked: "{app} neaizslēdz rezerves kopijas, tāpēc pieteikšanās dati paliek ārpusē.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Bez ierobežojuma",
     timetable: "Mainās atkarībā no diennakts laika",

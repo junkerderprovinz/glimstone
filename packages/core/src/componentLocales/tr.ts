@@ -91,7 +91,7 @@ export const tr: ComponentWords = {
     credentialsUnlocked: "{app} yedekleri kilitlemez, bu yüzden giriş bilgileri dışarıda kalır.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Sınır yok",
     timetable: "Günün saatine göre değişir",

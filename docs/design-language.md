@@ -908,13 +908,14 @@ An app that keeps copies of its settings on a schedule shows them in one card, "
 
 ## The rate field
 
-A speed limit is a number with a unit, and people think of it in KB/s for a slow line and in MB/s for anything faster. `RateField` draws it: a number field with its unit inside, where the arrows climb from KB/s into MB/s and back, so nobody picks a unit first.
+A speed limit is a number with a unit, and people think of it in kB/s for a slow line and in MB/s for anything faster. `RateField` draws it: a number field with its unit inside, where the arrows climb from kB/s into MB/s and back, so nobody picks a unit first.
 
-- **The value is whole KB/s, and 0 is no limit.** The app turns it into its own form, such as rclone's `750k` or `2M`. An empty field says "No limit" where the unit stood.
-- **The steps are fine where a few KB/s matter and coarse where only megabytes do**: 10 KB/s up to 100, then 50 up to 950, then 1 MB/s, half megabytes up to 10, whole ones up to 100 and tens from there. One step up from 950 KB/s is 1 MB/s, and one down from 1 MB/s is 950 KB/s again. The arrows, the arrow keys and the wheel go the same steps, through the stepper option of `attachNumberSteppers`.
-- **What is typed counts in the unit shown**, and it stays as typed until the field is left. Then it reads in the unit that fits, so 2048 typed in KB/s reads 2 MB/s.
+- **The value is whole kB/s, and 0 is no limit.** The app turns it into its own form, such as rclone's `750k` or `2M`. An empty field says "No limit" where the unit stood.
+- **The steps are fine where a few kB/s matter and coarse where only megabytes do**: 10 kB/s up to 100, then 50 up to 950, then 1 MB/s, half megabytes up to 10, whole ones up to 100 and tens from there. One step up from 950 kB/s is 1 MB/s, and one down from 1 MB/s is 950 kB/s again. The arrows, the arrow keys and the wheel go the same steps, through the stepper option of `attachNumberSteppers`.
+- **What is typed counts in the unit shown**, and it stays as typed until the field is left. Then it reads in the unit that fits, so 2048 typed in kB/s reads 2 MB/s.
 - **A limit that changes with the time of day stays as the app wrote it.** rclone takes a timetable such as `08:00,8M 23:00,off`, which no stepper can walk. The field shows it read-only in the mono face, with "Set one limit" beside it, and the app decides what that means.
 - **The unit stands inside the field**, as a number field's unit does, and it is part of the field's description, so a screen reader says the amount and then the unit.
+- **The field writes its units as the app writes every size and speed.** `componentText(lang).rateField` carries the unit `formatFileSize` writes in the page's language and "/s", so a field that says 750 kB/s stands beside a list that says 2.4 kB, and ko/s on a French page. A live speed reads through `formatRate`, in the same units and the same steps of 1024. Some languages spell the second out, such as kB/sek., which would not fit the unit's place, so "/s" stands for it everywhere.
 
 ## The conflict sides
 

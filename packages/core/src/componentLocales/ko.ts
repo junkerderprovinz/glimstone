@@ -91,7 +91,7 @@ export const ko: ComponentWords = {
     credentialsUnlocked: "{app}은(는) 백업을 잠그지 않으므로 로그인 정보는 빠집니다.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "제한 없음",
     timetable: "시간대에 따라 바뀜",

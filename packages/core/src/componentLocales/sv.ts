@@ -91,7 +91,7 @@ export const sv: ComponentWords = {
     credentialsUnlocked: "{app} låser inte säkerhetskopiorna, så inloggningsuppgifterna stannar utanför.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Ingen gräns",
     timetable: "Växlar med tiden på dygnet",

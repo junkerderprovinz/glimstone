@@ -91,7 +91,7 @@ export const de: ComponentWords = {
     credentialsUnlocked: "{app} sperrt die Sicherungen nicht, deshalb bleiben die Zugangsdaten draußen.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Kein Limit",
     timetable: "Wechselt mit der Uhrzeit",

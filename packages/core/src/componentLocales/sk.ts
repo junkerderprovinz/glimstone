@@ -103,7 +103,7 @@ export const sk: ComponentWords = {
     credentialsUnlocked: "{app} zálohy nezamyká, preto prihlasovacie údaje zostávajú vonku.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Bez obmedzenia",
     timetable: "Mení sa podľa dennej doby",

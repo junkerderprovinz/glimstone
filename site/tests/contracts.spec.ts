@@ -3,6 +3,7 @@ import GLYPHS from "../../packages/core/glyphs.json" with { type: "json" };
 import jsQR from "jsqr";
 import { MARKS } from "../../packages/core/src/marks.ts";
 import { statusSummaryView } from "../../packages/core/src/statusSummary.ts";
+import { COMPONENT_LANGUAGES, componentText } from "../../packages/core/src/componentTexts.ts";
 import { VPN_MARKS } from "../../packages/core/src/vpnMarks.ts";
 import { contrast, relook } from "./page";
 import { bandDays } from "../src/runsData";
@@ -2289,7 +2290,7 @@ test.describe("RateField", () => {
   test("[rate-unit] the unit stands inside the field in front of the arrows and describes it", async ({ page }) => {
     await open(page, "/components/rate-field");
     await expect(field(page)).toHaveValue("750");
-    await expect(unit(page)).toHaveText("KB/s");
+    await expect(unit(page)).toHaveText("kB/s");
     const id = await unit(page).getAttribute("id");
     await expect(field(page)).toHaveAttribute("aria-describedby", new RegExp(`(^| )${id}( |$)`));
     const f = (await field(page).boundingBox())!;
@@ -2299,7 +2300,35 @@ test.describe("RateField", () => {
     expect(u.x + u.width).toBeLessThanOrEqual(arrows.x + 1);
   });
 
-  test("[rate-climb] past 950 KB/s the field turns into MB/s", async ({ page }) => {
+  test("[rate-unit-room] every language's units fit between the amount and the arrows", async ({ page }) => {
+    await open(page, "/components/rate-field");
+    const units = COMPONENT_LANGUAGES.map((lang) => {
+      const { kb, mb } = componentText(lang).rateField;
+      return [lang, kb, mb].join("\t");
+    });
+    const overlaps = await demo(page)
+      .locator(".glim-num-wrap")
+      .first()
+      .evaluate((wrap, rows) => {
+        const input = wrap.querySelector<HTMLInputElement>(".glim-num-field")!;
+        const unit = wrap.querySelector<HTMLElement>(".glim-num-unit")!;
+        const bad: string[] = [];
+        for (const row of rows) {
+          const [lang, ...texts] = row.split("\t");
+          wrap.setAttribute("lang", lang);
+          for (const text of texts) {
+            unit.textContent = text;
+            const room = parseFloat(getComputedStyle(input).paddingInlineEnd);
+            const free = input.getBoundingClientRect().right - room;
+            if (unit.getBoundingClientRect().left < free - 0.5) bad.push(`${lang} ${text}`);
+          }
+        }
+        return bad;
+      }, units);
+    expect(overlaps).toEqual([]);
+  });
+
+  test("[rate-climb] past 950 kB/s the field turns into MB/s", async ({ page }) => {
     await open(page, "/components/rate-field");
     await field(page).focus();
     for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowUp");
@@ -2313,14 +2342,14 @@ test.describe("RateField", () => {
     await expect(said(page)).toHaveText("rclone: 1536k");
   });
 
-  test("[rate-down] down from 1 MB/s goes back to KB/s", async ({ page }) => {
+  test("[rate-down] down from 1 MB/s goes back to kB/s", async ({ page }) => {
     await open(page, "/components/rate-field");
     await field(page).focus();
     for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowUp");
     await expect(unit(page)).toHaveText("MB/s");
     await page.keyboard.press("ArrowDown");
     await expect(field(page)).toHaveValue("950");
-    await expect(unit(page)).toHaveText("KB/s");
+    await expect(unit(page)).toHaveText("kB/s");
   });
 
   test("[rate-none] no limit is an empty field, and nothing lies below it", async ({ page }) => {
@@ -2339,7 +2368,7 @@ test.describe("RateField", () => {
     await open(page, "/components/rate-field");
     await field(page).fill("2048");
     await expect(field(page)).toHaveValue("2048");
-    await expect(unit(page)).toHaveText("KB/s");
+    await expect(unit(page)).toHaveText("kB/s");
     await expect(said(page)).toHaveText("rclone: 2M");
     await field(page).blur();
     await expect(field(page)).toHaveValue("2");
@@ -2347,7 +2376,7 @@ test.describe("RateField", () => {
     await field(page).fill("0.5");
     await field(page).blur();
     await expect(field(page)).toHaveValue("512");
-    await expect(unit(page)).toHaveText("KB/s");
+    await expect(unit(page)).toHaveText("kB/s");
   });
 
   test("[rate-wheel] the wheel climbs the same steps, and the page stays", async ({ page }) => {

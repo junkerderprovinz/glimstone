@@ -102,8 +102,8 @@ export const sr: ComponentWords = {
     credentialsUnlocked: "{app} не закључава копије, па подаци за пријаву остају напољу.",
   },
   rateField: {
-    kb: "КБ/с",
-    mb: "МБ/с",
+    kb: "kB/s",
+    mb: "MB/s",
     none: "Без ограничења",
     timetable: "Мења се према добу дана",
     plain: "Постави једно ограничење",

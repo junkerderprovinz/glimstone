@@ -7173,6 +7173,8 @@
     --num-unit-end: var(--space-12);
     --num-unit-room: 2.75rem;
   }
+  /* Arabic writes the kilobyte out, and its kB/s needs nearly 4rem. */
+  .glim-num-wrap:has(> .glim-num-unit):lang(ar) { --num-unit-room: 4rem; }
   .glim-num-unit {
     position: absolute;
     inset-block-start: 50%;

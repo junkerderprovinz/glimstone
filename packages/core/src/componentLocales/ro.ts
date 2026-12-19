@@ -107,7 +107,7 @@ export const ro: ComponentWords = {
     credentialsUnlocked: "{app} nu blochează copiile, așa că datele de autentificare rămân pe dinafară.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Fără limită",
     timetable: "Se schimbă după ora din zi",

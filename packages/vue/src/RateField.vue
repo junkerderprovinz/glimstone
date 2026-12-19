@@ -6,8 +6,8 @@ import FieldErrorLine from "./FieldErrorLine.vue";
 import { useFieldName } from "./fieldName";
 
 // A speed limit with its unit inside the field ("The rate field" in the
-// design language), bound with v-model in whole KB/s, 0 for none. The
-// steppers climb from KB/s into MB/s and back, typing counts in the unit
+// design language), bound with v-model in whole kB/s, 0 for none. The
+// steppers climb from kB/s into MB/s and back, typing counts in the unit
 // shown, and an empty field is no limit. Inside a FieldRow the row names it.
 defineOptions({ inheritAttrs: false });
 const props = defineProps<{

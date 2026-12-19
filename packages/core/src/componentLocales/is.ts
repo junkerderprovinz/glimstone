@@ -91,7 +91,7 @@ export const is: ComponentWords = {
     credentialsUnlocked: "{app} læsir ekki afritunum, svo innskráningarupplýsingarnar verða eftir.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Engin takmörk",
     timetable: "Breytist eftir tíma dags",

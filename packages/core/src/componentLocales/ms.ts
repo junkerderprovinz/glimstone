@@ -101,7 +101,7 @@ export const ms: ComponentWords = {
     credentialsUnlocked: "{app} tidak mengunci sandaran, jadi kelayakan kekal di luar.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Tiada had",
     timetable: "Berubah mengikut waktu",

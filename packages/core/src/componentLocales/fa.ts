@@ -91,7 +91,7 @@ export const fa: ComponentWords = {
     credentialsUnlocked: "{app} پشتیبان‌ها را قفل نمی‌کند، برای همین اطلاعات ورود بیرون می‌مانند.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "بدون محدودیت",
     timetable: "با ساعت روز عوض می‌شود",

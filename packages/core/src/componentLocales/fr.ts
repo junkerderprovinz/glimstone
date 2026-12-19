@@ -102,7 +102,7 @@ export const fr: ComponentWords = {
     credentialsUnlocked: "{app} ne verrouille pas les sauvegardes, donc les identifiants restent dehors.",
   },
   rateField: {
-    kb: "Ko/s",
+    kb: "ko/s",
     mb: "Mo/s",
     none: "Sans limite",
     timetable: "Change selon l'heure",

@@ -4,7 +4,7 @@ import { componentText } from "@glimstone/core";
 import { FieldRow, RateField } from "@glimstone/vue";
 import { RATE_START, RATE_TIMETABLE, rcloneRate } from "../rateData";
 
-// A transfer limit that starts at 750 KB/s, and one that changes with the time
+// A transfer limit that starts at 750 kB/s, and one that changes with the time
 // of day, the way rclone writes it, until it is set to one limit.
 const text = componentText("en").rateField;
 const limit = ref(RATE_START);

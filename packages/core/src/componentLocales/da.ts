@@ -91,7 +91,7 @@ export const da: ComponentWords = {
     credentialsUnlocked: "{app} låser ikke sikkerhedskopierne, så loginoplysningerne bliver udenfor.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Ingen grænse",
     timetable: "Skifter med tidspunktet",

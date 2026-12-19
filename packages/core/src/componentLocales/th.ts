@@ -91,7 +91,7 @@ export const th: ComponentWords = {
     credentialsUnlocked: "{app} ไม่ล็อกข้อมูลสำรอง จึงไม่รวมข้อมูลเข้าสู่ระบบ",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "ไม่จำกัด",
     timetable: "เปลี่ยนตามเวลาของวัน",
