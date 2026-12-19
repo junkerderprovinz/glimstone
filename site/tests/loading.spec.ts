@@ -5,7 +5,7 @@ import { open, relook, stage } from "./page";
 const visibility = (el: Locator) => el.evaluate((e) => getComputedStyle(e).visibility);
 const spin = (el: Locator) => el.evaluate((e) => {
   const s = getComputedStyle(e);
-  return { name: s.animationName, dur: parseFloat(s.animationDuration), transform: s.transform };
+  return { name: s.animationName, dur: parseFloat(s.animationDuration), rotate: s.rotate };
 });
 
 test.describe("BusyRing", () => {
@@ -27,11 +27,32 @@ test.describe("BusyRing", () => {
     expect((await spin(arcs(page).outer)).dur).toBeGreaterThan(wild.outer.dur);
   });
 
+  test("[busy-ring-round] the inner arc ends a round where it began", async ({ page }) => {
+    await open(page, "/components/busy-ring");
+    await relook(page, { motion: "wild" });
+    const [start, end] = await arcs(page).inner.evaluate((e) => {
+      const turn = e.getAnimations()[0];
+      turn.pause();
+      const angle = () => {
+        const s = getComputedStyle(e);
+        const m = new DOMMatrix(s.transform === "none" ? undefined : s.transform);
+        const own = s.rotate === "none" ? 0 : parseFloat(s.rotate) * (s.rotate.endsWith("turn") ? 360 : 1);
+        return Math.atan2(m.b, m.a) * 180 / Math.PI + own;
+      };
+      turn.currentTime = 0;
+      const first = angle();
+      turn.currentTime = Number(turn.effect!.getTiming().duration) - 1;
+      return [first, angle()];
+    });
+    const gap = (((end - start) % 360) + 360) % 360;
+    expect(Math.min(gap, 360 - gap)).toBeLessThan(2);
+  });
+
   test("[busy-ring-still] nothing turns at off or under reduced motion", async ({ page }) => {
     await open(page, "/components/busy-ring");
     await relook(page, { motion: "off" });
     for (const arc of Object.values(arcs(page))) expect((await spin(arc)).name).toBe("none");
-    expect((await spin(arcs(page).inner)).transform).not.toBe("none");
+    expect((await spin(arcs(page).inner)).rotate).not.toBe("none");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await relook(page, { motion: "wild" });
     for (const arc of Object.values(arcs(page))) expect((await spin(arc)).name).toBe("none");
