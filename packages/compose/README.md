@@ -72,6 +72,18 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   the chosen tab and the arrows choose, mirrored right to left. `GlimSheet`
   rises from the foot of the screen with a grab handle, its title in the notch
   and the foot of a window, which adds Cancel or Close beside its actions.
+- `GlimTextField` is a filled field sunk into its ground, with a monospace
+  and a few-lines form, and its `error` opens as a line under it.
+  `GlimConfirmButton` asks before an action that cannot be undone: the first
+  press turns its words into the question, the second does it, and it falls
+  back by itself after four seconds.
+- `GlimTour` walks through a screen step by step: the screen goes dark around
+  the part each step points at, marked with `Modifier.glimTourTarget`, and the
+  step stands beside it as a small window with Back and Next.
+- `GlimWords` holds the words the components say themselves, such as the
+  confirm button's questions, in every language of the web packages.
+  `GlimStoneTheme` picks them from the system's language unless it is given
+  `words`.
 
 The colours are written from the DTCG source in `packages/core/tokens` by
 `scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the

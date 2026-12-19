@@ -13,8 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -57,6 +59,7 @@ class GlimLinearEasing(private vararg val points: Float) : Easing {
 
 val LocalGlimColors = staticCompositionLocalOf { GlimColors.Dark }
 val LocalGlimEngines = staticCompositionLocalOf { GlimEngines() }
+val LocalGlimWords = staticCompositionLocalOf { GlimWords.of("en") }
 
 /** What a composable inside [GlimStoneTheme] reads. */
 object GlimTheme {
@@ -65,6 +68,9 @@ object GlimTheme {
 
     val engines: GlimEngines
         @Composable @ReadOnlyComposable get() = LocalGlimEngines.current
+
+    val words: GlimWords
+        @Composable @ReadOnlyComposable get() = LocalGlimWords.current
 
     /** What the light level draws on the theme's ramp. */
     val lighting: GlimLighting
@@ -104,7 +110,8 @@ fun glimType(size: TextUnit, tracking: Float, weight: FontWeight = GlimType.regu
  * that carries them for the Material parts an app still uses. [oled] puts the
  * dark theme on true black and leaves the light one as it is. [accent] tints
  * the stone and the fills as a picked colour does on the web, and [tone] gives
- * the stone a hue of its own at [toneStrength].
+ * the stone a hue of its own at [toneStrength]. [words] are the ones the
+ * components say themselves, by default in the system's language.
  */
 @Composable
 fun GlimStoneTheme(
@@ -118,12 +125,15 @@ fun GlimStoneTheme(
     glyphs: GlimGlyphStyle = GlimGlyphStyle.Default,
     layout: GlimLayout = GlimLayout.Default,
     motion: GlimMotion = GlimMotion.Default,
+    words: GlimWords? = null,
     content: @Composable () -> Unit,
 ) {
     val colors = glimColors(dark, shape, oled, accent, tone, toneStrength)
+    val language = LocalConfiguration.current.locales[0].toLanguageTag()
     CompositionLocalProvider(
         LocalGlimColors provides colors,
         LocalGlimEngines provides GlimEngines(light, glyphs, layout, motion),
+        LocalGlimWords provides (words ?: remember(language) { GlimWords.of(language) }),
     ) {
         MaterialTheme(colorScheme = colors.scheme(dark), typography = glimTypography(colors)) {
             // The ink a glyph or a status picture takes when nothing sets its own.

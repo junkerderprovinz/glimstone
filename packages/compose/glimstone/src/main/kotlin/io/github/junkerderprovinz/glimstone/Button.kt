@@ -31,8 +31,10 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
@@ -79,7 +81,6 @@ fun glimStageWidth(label: String, glyph: Boolean = false): Dp {
  * cannot be identified. A null [onClick] disables it, and [busy] shows a
  * spinner in place of the glyph while the width stays.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GlimButton(
     label: String,
@@ -90,6 +91,30 @@ fun GlimButton(
     mode: GlimLabelMode = GlimLabelMode.TextGlyph,
     busy: Boolean = false,
     busyLabel: String = "Busy",
+) = GlimButtonBody(label, onClick, modifier, glyph, tone, mode, busy, busyLabel)
+
+/**
+ * [GlimButton] with the parts a button built on it changes: a [paint] of
+ * ground and ink in place of the tone's, a [stage] floor in place of its own
+ * words', a [state] the screen reader hears as it changes, words that stay
+ * out in every mode with [keepLabel], and a [cover] drawn over the ground.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun GlimButtonBody(
+    label: String,
+    onClick: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    glyph: GlimGlyphData? = null,
+    tone: GlimTone = GlimTone.Neutral,
+    mode: GlimLabelMode = GlimLabelMode.TextGlyph,
+    busy: Boolean = false,
+    busyLabel: String = "Busy",
+    paint: Pair<Color, Color>? = null,
+    stage: Dp? = null,
+    state: String? = null,
+    keepLabel: Boolean = false,
+    cover: Modifier = Modifier,
 ) {
     val colors = GlimTheme.colors
     val lighting = GlimTheme.lighting
@@ -99,7 +124,7 @@ fun GlimButton(
     val focused by interaction.collectIsFocusedAsState()
     val enabled = onClick != null
     val hasGlyph = glyph != null || busy
-    val hides = mode == GlimLabelMode.Glyph || (mode == GlimLabelMode.Reactive && !hovered && !focused)
+    val hides = !keepLabel && (mode == GlimLabelMode.Glyph || (mode == GlimLabelMode.Reactive && !hovered && !focused))
     val showText = !hasGlyph || !hides
     val showGlyph = hasGlyph && mode != GlimLabelMode.Text
     val surface = tone == GlimTone.Neutral || tone == GlimTone.Subtle
@@ -108,7 +133,7 @@ fun GlimButton(
     // in the ground and all of it in the glyph.
     val lit = hovered || (focused && surface)
     val tinted = (hovered || focused) && surface
-    val (rest, ink) = fill(colors, tone, lit)
+    val (rest, ink) = paint ?: fill(colors, tone, lit)
     val ground by animateColorAsState(rest, tween(motion.controlDur, easing = motion.ease), label = "ground")
 
     // On the outside, so a tooltip round the button cannot take its role away.
@@ -116,6 +141,10 @@ fun GlimButton(
         role = Role.Button
         contentDescription = label
         if (busy) stateDescription = busyLabel
+        else if (state != null) {
+            stateDescription = state
+            liveRegion = LiveRegionMode.Polite
+        }
         if (!enabled) disabled()
         onClick { onClick?.invoke(); enabled }
     }
@@ -132,12 +161,13 @@ fun GlimButton(
                         GlimTone.Neutral -> lighting.control
                         else -> emptyList()
                     },
-                    brush = if (tone == GlimTone.Accent) lighting.sheen else null,
+                    brush = if (tone == GlimTone.Accent && paint == null) lighting.sheen else null,
                 )
+                .then(cover)
                 .clickable(interaction, indication = null, enabled = enabled, onClick = { onClick?.invoke() })
                 .height(GlimMetrics.btnH)
                 // The words take a width stage as a floor; the modes that hide them hug the glyph.
-                .then(if (hides && hasGlyph) Modifier else Modifier.defaultMinSize(minWidth = glimStageWidth(label, hasGlyph)))
+                .then(if (hides && hasGlyph) Modifier else Modifier.defaultMinSize(minWidth = stage ?: glimStageWidth(label, hasGlyph)))
                 .padding(horizontal = GlimMetrics.btnPadX),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,

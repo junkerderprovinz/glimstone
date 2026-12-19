@@ -83,7 +83,7 @@ object GlimSheetTags {
 }
 
 private val HEAD = 20.dp
-private val NOTCH = 22.dp
+internal val NOTCH = 22.dp
 private val HANDLE_WIDTH = 36.dp
 private val HANDLE_HEIGHT = 4.dp
 
@@ -236,23 +236,30 @@ fun GlimSheet(
                         }
                     }
                 }
-                Box(
-                    Modifier
-                        .offset(x = 20.dp, y = -NOTCH / 2)
-                        .height(NOTCH)
-                        .glimSurface(colors.accent, glimOutline(colors.shape.pill), lighting.notch)
-                        .clearAndSetSemantics { heading(); contentDescription = title }
-                        .padding(horizontal = 12.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        title.uppercase(),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        style = glimType(GlimMetrics.textMeta, 0.1f, GlimType.medium, colors.accentContrast),
-                    )
-                }
+                GlimNotch(title)
             }
         }
+    }
+}
+
+/** A card's title in its notch, the accent pill that sits across the card's top edge, and its heading for the screen reader. */
+@Composable
+internal fun GlimNotch(title: String, modifier: Modifier = Modifier) {
+    val colors = GlimTheme.colors
+    Box(
+        modifier
+            .offset(x = 20.dp, y = -NOTCH / 2)
+            .height(NOTCH)
+            .glimSurface(colors.accent, glimOutline(colors.shape.pill), GlimTheme.lighting.notch)
+            .clearAndSetSemantics { heading(); contentDescription = title }
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            title.uppercase(),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            style = glimType(GlimMetrics.textMeta, 0.1f, GlimType.medium, colors.accentContrast),
+        )
     }
 }
