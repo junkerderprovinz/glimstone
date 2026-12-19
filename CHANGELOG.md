@@ -2,6 +2,16 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🐛 Fixed
+
+- **The inner arc of `BusyRing` turns a full round without jumping back.** Its resting offset stands in `rotate`, where the turning `transform` cannot overwrite it.
+
+## 🎨 Design
+
+- **`BusyRing` turns twice as fast:** a round takes 1.2s at subtle, 0.8s at wild and 0.5s at storm (`--motion-spin-dur`).
+
 ## 5.2.3 - 2026-12-18
 
 GlimStone 5.2.3 adds what an app needs to show its storage targets, its runs and its history: run strips and run days, a space meter, connection rows with a state, conflict sides, a folder window and a rate field. The automatic backups card opens with a status band, file sizes count in steps of 1024, and instance cards get a glyph for each kind and toggles for their roles.

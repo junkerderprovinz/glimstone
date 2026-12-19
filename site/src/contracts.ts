@@ -1090,6 +1090,7 @@ export const CONTRACTS: Record<string, Contract> = {
   BusyRing: {
     rows: [
       { id: "busy-ring-arcs", when: "Motion is wild or subtle", then: "Two arcs turn against each other in one period, slower at subtle." },
+      { id: "busy-ring-round", when: "The inner arc finishes a round", then: "It stands where the round began, so it turns on without a jump." },
       { id: "busy-ring-still", when: "Motion is off, or the system asks for reduced motion", then: "Nothing turns, and the inner arc stands turned off the outer one." },
       { id: "busy-ring-delay", when: "It appears", then: "It stays hidden for 400 ms and then shows; with delay 0 it shows at once." },
       { id: "busy-ring-label", when: "It has a label", then: "It is a status that says the label; without one it is hidden from assistive technology." },
