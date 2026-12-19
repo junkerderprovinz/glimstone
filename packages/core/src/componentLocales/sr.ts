@@ -54,7 +54,7 @@ export const sr: ComponentWords = {
   },
   carousel: { previous: "Претходни слајд", next: "Следећи слајд", slide: "{index} од {count}", goTo: "Слајд {index}" },
   marquee: { pause: "Паузирај", resume: "Настави" },
-  tour: { back: "Назад", next: "Даље", close: "Затвори", progress: "{step} од {steps}" },
+  tour: { back: "Назад", next: "Даље", close: "Затвори", skip: "Прескочи", progress: "{step} од {steps}" },
   floatingPanel: { minimize: "Умањи", maximize: "Увећај", restore: "Врати", close: "Затвори" },
   signaturePad: { area: "Потпис", clear: "Обриши" },
   passwordField: { show: "Прикажи", hide: "Сакриј", confirm: "Потврди лозинку", mismatch: "Лозинке се не поклапају", again: "Још једном" },

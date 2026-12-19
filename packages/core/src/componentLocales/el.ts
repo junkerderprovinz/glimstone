@@ -53,7 +53,7 @@ export const el: ComponentWords = {
     goTo: "Διαφάνεια {index}",
   },
   marquee: { pause: "Παύση", resume: "Συνέχεια" },
-  tour: { back: "Πίσω", next: "Επόμενο", close: "Κλείσιμο", progress: "{step} από {steps}" },
+  tour: { back: "Πίσω", next: "Επόμενο", close: "Κλείσιμο", skip: "Παράλειψη", progress: "{step} από {steps}" },
   floatingPanel: { minimize: "Ελαχιστοποίηση", maximize: "Μεγιστοποίηση", restore: "Επαναφορά", close: "Κλείσιμο" },
   signaturePad: { area: "Υπογραφή", clear: "Καθαρισμός" },
   passwordField: { show: "Εμφάνιση", hide: "Απόκρυψη", confirm: "Επιβεβαίωση κωδικού", mismatch: "Οι κωδικοί δεν ταιριάζουν", again: "Άλλη μία φορά" },

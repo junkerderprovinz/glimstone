@@ -48,7 +48,7 @@ export const bg: ComponentWords = {
   },
   carousel: { previous: "Предишен слайд", next: "Следващ слайд", slide: "{index} от {count}", goTo: "Слайд {index}" },
   marquee: { pause: "Пауза", resume: "Продължаване" },
-  tour: { back: "Назад", next: "Напред", close: "Затваряне", progress: "{step} от {steps}" },
+  tour: { back: "Назад", next: "Напред", close: "Затваряне", skip: "Пропускане", progress: "{step} от {steps}" },
   floatingPanel: { minimize: "Минимизиране", maximize: "Максимизиране", restore: "Възстановяване", close: "Затваряне" },
   signaturePad: { area: "Подпис", clear: "Изчистване" },
   passwordField: { show: "Показване", hide: "Скриване", confirm: "Потвърждаване на паролата", mismatch: "Паролите не съвпадат", again: "Още веднъж" },

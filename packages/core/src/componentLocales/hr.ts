@@ -54,7 +54,7 @@ export const hr: ComponentWords = {
   },
   carousel: { previous: "Prethodni slajd", next: "Sljedeći slajd", slide: "{index} od {count}", goTo: "Slajd {index}" },
   marquee: { pause: "Pauziraj", resume: "Nastavi" },
-  tour: { back: "Natrag", next: "Dalje", close: "Zatvori", progress: "{step} od {steps}" },
+  tour: { back: "Natrag", next: "Dalje", close: "Zatvori", skip: "Preskoči", progress: "{step} od {steps}" },
   floatingPanel: { minimize: "Smanji", maximize: "Povećaj", restore: "Vrati", close: "Zatvori" },
   signaturePad: { area: "Potpis", clear: "Očisti" },
   passwordField: { show: "Prikaži", hide: "Sakrij", confirm: "Potvrdi lozinku", mismatch: "Lozinke se ne podudaraju", again: "Još jednom" },

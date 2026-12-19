@@ -43,7 +43,7 @@ export const sv: ComponentWords = {
   },
   carousel: { previous: "Föregående bild", next: "Nästa bild", slide: "{index} av {count}", goTo: "Bild {index}" },
   marquee: { pause: "Pausa", resume: "Fortsätt" },
-  tour: { back: "Tillbaka", next: "Nästa", close: "Stäng", progress: "{step} av {steps}" },
+  tour: { back: "Tillbaka", next: "Nästa", close: "Stäng", skip: "Hoppa över", progress: "{step} av {steps}" },
   floatingPanel: { minimize: "Minimera", maximize: "Maximera", restore: "Återställ", close: "Stäng" },
   signaturePad: { area: "Underskrift", clear: "Rensa" },
   passwordField: { show: "Visa", hide: "Dölj", confirm: "Bekräfta lösenordet", mismatch: "Lösenorden stämmer inte överens", again: "En gång till" },

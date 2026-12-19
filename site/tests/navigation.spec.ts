@@ -255,7 +255,7 @@ test.describe("Tour", () => {
     await begin(page);
     const spot = page.locator(".glim-tour-spotlight");
     await expect(spot).toBeVisible();
-    const target = await stage(page, "TourFirstStart").getByText("Add", { exact: true }).boundingBox();
+    const target = await stage(page, "TourFirstStart").getByRole("button", { name: "Add" }).locator("..").boundingBox();
     const box = await spot.boundingBox();
     expect(Math.abs(box!.x - target!.x)).toBeLessThan(12);
     await expect(page.locator(".glim-tour-backdrop")).toBeVisible();
@@ -271,4 +271,44 @@ test.describe("Tour", () => {
     await expect.poll(widths).toEqual([6, 16, 6]);
     await expect(step(page).locator(".glim-tour-progress")).toHaveText("2 of 3");
   });
+  test("[tour-skip] Skip stands first in the foot of every step but the last, and ends the tour", async ({ page }) => {
+    await begin(page);
+    const first = step(page).locator(".glim-tour-foot > *").first();
+    await expect(first).toHaveAccessibleName("Skip");
+    await expect(first).not.toHaveClass(/glim-btn--accent/);
+    await step(page).getByRole("button", { name: "Next" }).click();
+    await step(page).getByRole("button", { name: "Next" }).click();
+    await expect(step(page).getByRole("button", { name: "Skip" })).toHaveCount(0);
+    await step(page).getByRole("button", { name: "Back" }).click();
+    await step(page).getByRole("button", { name: "Skip" }).click();
+    await expect(step(page)).toHaveCount(0);
+  });
+
+  test("[tour-action] a step's own action stands quiet before Back and keeps the tour on the step", async ({ page }) => {
+    await begin(page);
+    await expect(step(page).getByRole("button", { name: "Try it" })).toHaveCount(0);
+    await step(page).getByRole("button", { name: "Next" }).click();
+    const action = step(page).getByRole("button", { name: "Try it" });
+    await expect(action).not.toHaveClass(/glim-btn--accent/);
+    const back = step(page).getByRole("button", { name: "Back" });
+    expect((await action.boundingBox())!.x).toBeLessThan((await back.boundingBox())!.x);
+    await action.click();
+    await expect(stage(page, "TourFirstStart").getByRole("note")).toHaveText("Searching every backup.");
+    await expect(step(page)).toHaveAccessibleName("Find a file");
+  });
+
+  test("[tour-through] the part a step points at takes the press and the tour stays", async ({ page }) => {
+    await begin(page);
+    await stage(page, "TourFirstStart").getByRole("button", { name: "Add" }).click();
+    await expect(stage(page, "TourFirstStart").getByRole("note")).toHaveText("The add form opens.");
+    await expect(step(page)).toHaveAccessibleName("Add a backup");
+  });
+
+  test("[tour-step] onStep reports each step the tour walks to", async ({ page }) => {
+    await begin(page);
+    await expect(stage(page, "TourFirstStart").getByRole("note")).toHaveText("Step 1 is open.");
+    await step(page).getByRole("button", { name: "Next" }).click();
+    await expect(stage(page, "TourFirstStart").getByRole("note")).toHaveText("Step 2 is open.");
+  });
+
 });

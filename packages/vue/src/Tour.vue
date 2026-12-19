@@ -11,12 +11,17 @@ import { IconBack, IconCheck, IconForward } from "./glyphs";
 // it, such as the first start of a new page. The page behind is darkened and
 // blurred like the page behind a window, with the part the step points at
 // left clear, and the step is a small window beside it: its title in the
-// notch, Back and Next in its foot.
+// notch, Skip, the step's own action, Back and Next in its foot. The part a
+// step points at still takes a press.
 const props = defineProps<{
   steps: readonly TourStep[];
   text?: Partial<TourText>;
 }>();
 const open = defineModel<boolean>("open", { required: true });
+const emit = defineEmits<{
+  /** The place of each step the tour walks to, counted from 0. */
+  step: [index: number];
+}>();
 
 const words = computed(() => ({ ...TOUR_TEXT, ...props.text }));
 const id = useId();
@@ -28,7 +33,10 @@ const service = useMachine(
     dir: pageDir(),
     steps: tourSteps(props.steps),
     ...tourSpotlight(props.steps, at.value),
-    onStepChange: (d: { stepIndex: number }) => (at.value = d.stepIndex),
+    onStepChange: (d: { stepIndex: number }) => {
+      at.value = d.stepIndex;
+      emit("step", d.stepIndex);
+    },
     onStatusChange: (d: { status: string }) => {
       if (d.status === "dismissed" || d.status === "completed" || d.status === "skipped") {
         open.value = false;
@@ -37,6 +45,7 @@ const service = useMachine(
   })),
 );
 const api = computed(() => tour.connect(service, normalizeProps));
+const action = computed(() => props.steps[api.value.stepIndex]?.action);
 // The machine ends a tour through its close trigger. Next on the last step
 // would only stay where it is.
 const end = () => (api.value.getCloseTriggerProps().onClick as () => void)();
@@ -55,10 +64,12 @@ watch(open, (on) => on && !api.value.open && api.value.start(), { immediate: tru
           </h2>
           <p v-bind="api.getDescriptionProps()" class="glim-tour-text">{{ api.step.description }}</p>
           <div class="glim-tour-foot">
+            <Button v-if="!api.lastStep" :label="words.skip" :label-key="null" tone="subtle" @click="end" />
             <span v-bind="api.getProgressTextProps()" class="glim-tour-progress">
               <span class="glim-sr-only">{{ words.progress(api.stepIndex + 1, api.totalSteps) }}</span>
               <span v-for="(current, i) in tourDots(api.totalSteps, api.stepIndex)" :key="i" aria-hidden="true" class="glim-tour-dot" :data-current="current || undefined" />
             </span>
+            <Button v-if="action" :label="action.label" :label-key="null" tone="subtle" @click="action.onClick()" />
             <Button :label="words.back" :label-key="null" :glyph="IconBack" :disabled="!api.hasPrevStep" @click="api.prev()" />
             <Button v-if="api.lastStep" :label="words.close" :label-key="null" :glyph="IconCheck" tone="accent" @click="end" />
             <Button v-else :label="words.next" :label-key="null" :glyph="IconForward" tone="accent" @click="api.next()" />

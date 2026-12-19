@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { splitQuestion } from '../src/dialog.ts';
-import { TOUR_SPOTLIGHT_GAP, tourDots, tourSpotlightRadius } from '../src/tour.ts';
+import { TOUR_SPOTLIGHT_GAP, TOUR_TEXT, tourDots, tourSpotlightRadius, tourText } from '../src/tour.ts';
+import { de } from '../src/componentLocales/de.ts';
 import { restTimer, tooltipClosed, tooltipDelay, TOOLTIP_DELAY_MS, TOOLTIP_SKIP_MS } from '../src/tipBubble.ts';
 
 const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -175,4 +176,9 @@ test('a tour spotlight stands 6px off its target and rounds by the same', () => 
   assert.match(css, /\.glim-tour-spotlight \{[^}]*box-shadow: 0 0 0 2px var\(--accent\), 0 0 0 6px color-mix/);
   assert.equal(declared('.glim-tour-dot[data-current]', 'width'), 'var(--space-8)');
   assert.match(css, /\.glim-tour-spotlight \{[^}]*transition: left calc\(var\(--motion-page-dur\) \* 1\.6\)/);
+});
+
+test('a tour can be skipped, in its own words in every language', () => {
+  assert.equal(TOUR_TEXT.skip, 'Skip');
+  assert.equal(tourText(de.tour, 'de').skip, 'Überspringen');
 });

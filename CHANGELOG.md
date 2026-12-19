@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## ✨ Added
+
+- **`Tour` steps take an `action`, the tour takes `onStep`, and every step but the last shows Skip**, in React, Vue, Solid and Svelte (`@step` in Vue). A step's own action, such as Open, stands quiet before Back. Skip stands quiet at the start of the foot and ends the tour. The part a step points at still takes a press while the tour stays on the step. Core adds `TourAction`, and `componentText(lang).tour` gains `skip` in all 42 languages, so an app with its own table adds the word.
+
 ## 5.2.3 - 2026-12-18
 
 GlimStone 5.2.3 adds what an app needs to show its storage targets, its runs and its history: run strips and run days, a space meter, connection rows with a state, conflict sides, a folder window and a rate field. The automatic backups card opens with a status band, file sizes count in steps of 1024, and instance cards get a glyph for each kind and toggles for their roles.

@@ -43,7 +43,7 @@ export const hi: ComponentWords = {
   },
   carousel: { previous: "पिछली स्लाइड", next: "अगली स्लाइड", slide: "{count} में से {index}", goTo: "स्लाइड {index}" },
   marquee: { pause: "रोकें", resume: "फिर शुरू करें" },
-  tour: { back: "पीछे", next: "आगे", close: "बंद करें", progress: "{steps} में से {step}" },
+  tour: { back: "पीछे", next: "आगे", close: "बंद करें", skip: "छोड़ें", progress: "{steps} में से {step}" },
   floatingPanel: { minimize: "छोटा करें", maximize: "बड़ा करें", restore: "पहले जैसा करें", close: "बंद करें" },
   signaturePad: { area: "हस्ताक्षर", clear: "साफ़ करें" },
   passwordField: { show: "दिखाएँ", hide: "छिपाएँ", confirm: "पासवर्ड की पुष्टि करें", mismatch: "दोनों पासवर्ड मेल नहीं खाते", again: "एक बार फिर" },

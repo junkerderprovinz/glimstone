@@ -54,7 +54,7 @@ export const lv: ComponentWords = {
     goTo: "Slaids {index}",
   },
   marquee: { pause: "Pauzēt", resume: "Turpināt" },
-  tour: { back: "Atpakaļ", next: "Tālāk", close: "Aizvērt", progress: "{step} no {steps}" },
+  tour: { back: "Atpakaļ", next: "Tālāk", close: "Aizvērt", skip: "Izlaist", progress: "{step} no {steps}" },
   floatingPanel: { minimize: "Minimizēt", maximize: "Maksimizēt", restore: "Atjaunot", close: "Aizvērt" },
   signaturePad: { area: "Paraksts", clear: "Notīrīt" },
   passwordField: { show: "Rādīt", hide: "Slēpt", confirm: "Apstipriniet paroli", mismatch: "Paroles nesakrīt", again: "Vēlreiz" },

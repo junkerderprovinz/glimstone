@@ -48,7 +48,7 @@ export const nl: ComponentWords = {
   },
   carousel: { previous: "Vorige dia", next: "Volgende dia", slide: "{index} van {count}", goTo: "Dia {index}" },
   marquee: { pause: "Pauzeren", resume: "Hervatten" },
-  tour: { back: "Terug", next: "Volgende", close: "Sluiten", progress: "{step} van {steps}" },
+  tour: { back: "Terug", next: "Volgende", close: "Sluiten", skip: "Overslaan", progress: "{step} van {steps}" },
   floatingPanel: { minimize: "Minimaliseren", maximize: "Maximaliseren", restore: "Herstellen", close: "Sluiten" },
   signaturePad: { area: "Handtekening", clear: "Wissen" },
   passwordField: { show: "Tonen", hide: "Verbergen", confirm: "Wachtwoord bevestigen", mismatch: "De wachtwoorden komen niet overeen", again: "Nog een keer" },

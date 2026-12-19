@@ -6,12 +6,19 @@ import { en } from "./componentLocales/en.ts";
 import type { ComponentWords } from "./componentWords.ts";
 import { fill } from "./fortressText.ts";
 
+/** A step's own button, such as Open, which stands quiet before Back. */
+export interface TourAction {
+  label: string;
+  onClick: () => void;
+}
+
 export interface TourStep {
   id: string;
   /** The part the step points at: a CSS selector, or a function that finds it. A step without one stands in the middle of the page. */
   target?: string | (() => HTMLElement | null);
   title: string;
   description: string;
+  action?: TourAction;
 }
 
 export interface TourText {
@@ -19,6 +26,8 @@ export interface TourText {
   next: string;
   /** The forward button of the last step, which ends the tour. */
   close: string;
+  /** Ends the tour from any step but the last. */
+  skip: string;
   /** Where the tour stands, such as "2 of 4". */
   progress: (step: number, steps: number) => string;
 }
@@ -29,6 +38,7 @@ export function tourText(w: ComponentWords["tour"], lang: string): TourText {
     back: w.back,
     next: w.next,
     close: w.close,
+    skip: w.skip,
     progress: (step, steps) => fill(w.progress, { step: step.toLocaleString(lang), steps: steps.toLocaleString(lang) }),
   };
 }
