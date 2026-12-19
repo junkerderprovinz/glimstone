@@ -4,7 +4,6 @@ import {
   checkButton,
   componentRows,
   designRow,
-  licenseLink,
   mailHref,
   numberLink,
   offersDiscord,
@@ -253,7 +252,6 @@ export function InfoComponentsCard(props: InfoComponentsCardProps) {
                 </Show>
                 <span class="glim-version-tail">
                   <Show when={row.action}>{(a) => <Button label={a().label} labelKey={a().labelKey} onClick={() => a().onClick()} />}</Show>
-                  <LicenseName row={row} openUrl={merged.openUrl} />
                   <VersionNumber row={row} unreleased={merged.text.unreleased} openUrl={merged.openUrl} />
                 </span>
               </span>
@@ -272,33 +270,6 @@ export function InfoComponentsCard(props: InfoComponentsCardProps) {
         </div>
       </Show>
     </Card>
-  );
-}
-
-/** The licence's short name, opening its text where the row names one. */
-function LicenseName(props: { row: ComponentRow; openUrl: OpenUrl }) {
-  const license = createMemo(() => licenseLink(props.row));
-  return (
-    <Show when={license()}>
-      {(l) => (
-        <Show when={l().href} fallback={<span class="glim-version-license">{l().shown}</span>}>
-          {(href) => (
-            <a
-              href={href()}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => {
-                e.preventDefault();
-                props.openUrl(href());
-              }}
-              class="glim-version-license"
-            >
-              {l().shown}
-            </a>
-          )}
-        </Show>
-      )}
-    </Show>
   );
 }
 

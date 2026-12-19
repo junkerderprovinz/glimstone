@@ -2,6 +2,13 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🎨 Design
+
+- **The Components card names no licence**, in React, Vue, Solid and Svelte. Attributions live in the README. Core drops `licenseLink` and the `license` and `licenseUrl` fields of `ComponentRow`, and the stylesheet drops `.glim-version-license`, so an app that passes them takes them out.
+- **Every (i) in the Components card is a short sentence that says what the part is.** GlimStone's own rows read "The design system the screens are built from." and "Installs the app on this computer." in all 42 languages, where they said "Design system" and "Installer".
+
 ## 5.2.3 - 2026-12-18
 
 GlimStone 5.2.3 adds what an app needs to show its storage targets, its runs and its history: run strips and run days, a space meter, connection rows with a state, conflict sides, a folder window and a rate field. The automatic backups card opens with a status band, file sizes count in steps of 1024, and instance cards get a glyph for each kind and toggles for their roles.
