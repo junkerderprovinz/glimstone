@@ -572,6 +572,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "picker-groups", when: "The items name groups", then: "Each group stands under its eyebrow in the order given, its tiles in alphabetical order and the tile that takes anything last." },
       { id: "picker-tiles", when: "A tile is shown", then: "A button named by its label, with its mark, and its hint in an info bubble." },
       { id: "picker-lit", when: "The pointer is over a tile", then: "A brand's tile fills with the brand's colour, any other with the accent." },
+      { id: "picker-still", when: "The pointer is over a tile", then: "No sheen crosses it. The tiles are many and close together, and the colour alone shows which one the pointer is on." },
       { id: "picker-search", when: "Somebody types in the search", then: "Every group narrows at once, by name, id and the item's own words, and the window keeps its height." },
       { id: "picker-none", when: "Nothing matches", then: "One sentence says so, with the query in it." },
       { id: "picker-pick", keys: ["Enter"], when: "A tile is clicked, or Enter is pressed in a search that leaves one tile", then: "onPick receives that tile's id." },

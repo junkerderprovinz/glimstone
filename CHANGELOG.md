@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🎨 Design
+
+- **No sheen crosses a picker's tiles.** The tiles of `PickerWindow` and `FolderWindow` fill with their brand's colour under the pointer and stay still, since a sheen on each tile the pointer passes flickers across a window of dozens. README buttons on the Info tab and the About card keep theirs.
+
 ## 5.2.3 - 2026-12-18
 
 GlimStone 5.2.3 adds what an app needs to show its storage targets, its runs and its history: run strips and run days, a space meter, connection rows with a state, conflict sides, a folder window and a rate field. The automatic backups card opens with a status band, file sizes count in steps of 1024, and instance cards get a glyph for each kind and toggles for their roles.
