@@ -4,6 +4,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -48,6 +49,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -70,9 +72,8 @@ private val LocalNameColumn = compositionLocalOf<NameColumn?> { null }
 // Below this width a group's rows wrap on their own, as on a phone.
 private val GROUP_NARROW = 416.dp
 
-// --row-h at the normal density, --list-tile-w and --list-value-w in tokens.css.
+// --row-h at the normal density and --list-value-w in tokens.css.
 private val ROW_H = 41.6.dp
-private val LIST_TILE = 28.dp
 private val LIST_VALUE = 72.dp
 
 /**
@@ -198,22 +199,37 @@ enum class GlimRowTone { Ok, Warn, Fail, Active, Idle }
 @Immutable
 data class GlimRowStatus(val label: String, val tone: GlimRowTone)
 
+internal fun GlimColors.listRowFill(selected: Boolean, reached: Boolean): Color = when {
+    selected -> accentSoft
+    reached -> hover
+    else -> Color.Transparent
+}
+
+internal fun GlimColors.listRowInk(selected: Boolean): Color = if (selected) accentInk else stoneText
+
 /**
- * One row of a list. The [glyph]'s tile fills with the accent while the row
- * is reached. [meta] is a quiet line under the name, [status] stands before
- * the [value], and the value keeps a column of fixed width at the end, so a
- * status beside one row moves no figure. [end] holds a control of the row's
- * own, such as its switch. With [onClick] the whole row opens.
+ * One row of a list. [lead] stands at its start, such as a [GlimGlyphTile]
+ * or a [GlimAppTile], and [glyph] is the short way to a glyph tile there. The
+ * tile fills with the accent while the row is reached. [meta] is a quiet line
+ * under the name, [status] stands before the [value], and the value keeps a
+ * column of fixed width at the end, so a status beside one row moves no
+ * figure. [end] holds a control of the row's own, such as its switch. With
+ * [onClick] the whole row opens, [onLongClick] is what a long press does,
+ * named [longClickLabel], and a [selected] row lies on the accent wash.
  */
 @Composable
 fun GlimListRow(
     name: String,
     modifier: Modifier = Modifier,
     glyph: GlimGlyphData? = null,
+    lead: (@Composable () -> Unit)? = null,
     meta: String? = null,
     status: GlimRowStatus? = null,
     value: String? = null,
+    selected: Boolean = false,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
+    longClickLabel: String? = null,
     end: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val colors = GlimTheme.colors
@@ -224,10 +240,18 @@ fun GlimListRow(
     val focused by source.collectIsFocusedAsState()
     val lit = hovered || within
     val fade = tween<Color>(motion.controlDur, easing = motion.ease)
-    val ground by animateColorAsState(if (lit) colors.hover else Color.Transparent, fade, label = "ground")
-    val tile by animateColorAsState(if (lit) colors.accent else Color.Transparent, fade, label = "tile")
-    val tileInk by animateColorAsState(if (lit) colors.accentContrast else colors.accentInk, fade, label = "tileInk")
+    val ground by animateColorAsState(colors.listRowFill(selected, lit), fade, label = "ground")
+    val ink by animateColorAsState(colors.listRowInk(selected), fade, label = "ink")
+    val sub by animateColorAsState(if (selected) colors.accentInk else colors.stoneTextSub, fade, label = "sub")
     val shape = glimOutline(colors.shape.control)
+    val press = if (onClick == null && onLongClick == null) Modifier else Modifier.combinedClickable(
+        source,
+        indication = null,
+        role = Role.Button,
+        onLongClickLabel = longClickLabel,
+        onLongClick = onLongClick,
+        onClick = onClick ?: {},
+    )
     Row(
         modifier
             .fillMaxWidth()
@@ -235,24 +259,22 @@ fun GlimListRow(
             .onFocusChanged { within = it.hasFocus }
             .glimFocusRing(focused, colors.shape.control, colors.focusRing)
             .glimSurface(ground, shape)
-            .then(if (onClick != null) Modifier.clickable(source, indication = null, role = Role.Button, onClick = onClick) else Modifier)
+            .then(press)
+            .then(if (selected || onLongClick != null) Modifier.semantics { this.selected = selected } else Modifier)
             .padding(horizontal = GlimMetrics.space4, vertical = if (meta != null) GlimMetrics.space3 else 0.dp),
         horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space5),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (glyph != null) {
-            Box(Modifier.size(LIST_TILE).glimSurface(tile, shape), contentAlignment = Alignment.Center) {
-                GlimGlyph(glyph, size = 16.dp, color = tileInk)
-            }
-        }
+        val start = lead ?: glyph?.let { { GlimGlyphTile(it) } }
+        if (start != null) CompositionLocalProvider(LocalGlimTileLit provides lit, content = start)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GlimMetrics.space1)) {
-            Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = rowName(colors.stoneText))
-            if (meta != null) Text(meta, style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = colors.stoneTextSub))
+            Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = rowName(ink))
+            if (meta != null) Text(meta, style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = sub))
         }
         if (status != null) {
             Row(horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space3), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(6.dp).glimSurface(statusDot(colors, status.tone), glimOutline(3f)))
-                Text(status.label, maxLines = 1, style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = colors.stoneTextSub))
+                GlimStatusDot(status.tone)
+                Text(status.label, maxLines = 1, style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = sub))
             }
         }
         if (value != null) {
@@ -261,21 +283,46 @@ fun GlimListRow(
                 Modifier.width(LIST_VALUE),
                 maxLines = 1,
                 textAlign = TextAlign.End,
-                style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = colors.stoneText).copy(fontFeatureSettings = "tnum, lnum"),
+                style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = ink).copy(fontFeatureSettings = "tnum, lnum"),
             )
         }
         if (end != null) Row(horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space1), verticalAlignment = Alignment.CenterVertically, content = end)
     }
 }
 
-// Running is the accent rather than a fifth state hue, and resting stays quiet.
-private fun statusDot(c: GlimColors, tone: GlimRowTone): Color = when (tone) {
-    GlimRowTone.Ok -> c.statusOkSolid
-    GlimRowTone.Warn -> c.statusWarnSolid
-    GlimRowTone.Fail -> c.statusFailSolid
-    GlimRowTone.Active -> c.accent
-    GlimRowTone.Idle -> c.stoneTextMuted
-}
+/**
+ * A row of a list whose rows can be picked: [key] is the row's place in
+ * [selection]. A long press, named [selectLabel], picks it, and while
+ * anything is picked a press turns its pick on or off instead of [onClick].
+ */
+@Composable
+fun <K> GlimListRow(
+    name: String,
+    selection: GlimListSelection<K>,
+    key: K,
+    selectLabel: String,
+    modifier: Modifier = Modifier,
+    glyph: GlimGlyphData? = null,
+    lead: (@Composable () -> Unit)? = null,
+    meta: String? = null,
+    status: GlimRowStatus? = null,
+    value: String? = null,
+    onClick: (() -> Unit)? = null,
+    end: (@Composable RowScope.() -> Unit)? = null,
+) = GlimListRow(
+    name,
+    modifier,
+    glyph,
+    lead,
+    meta,
+    status,
+    value,
+    selected = key in selection,
+    onClick = if (selection.active) ({ selection.toggle(key) }) else onClick,
+    onLongClick = { selection.toggle(key) },
+    longClickLabel = selectLabel,
+    end = end,
+)
 
 /**
  * The heading of a group in a grouped list: the fold button, the group's

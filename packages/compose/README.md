@@ -111,6 +111,12 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   small light beside the words that name a state. `GlimCard` carries a `title`
   in the accent notch on its top edge and an `action` at the end of that edge.
   A `GlimSettingsPage` can bring a `sub` line and a `badge` such as "Open".
+- `GlimListRow` takes a `lead` at its start, such as a `GlimGlyphTile` or a
+  `GlimAppTile` with an app's own icon. With a `GlimListSelection`, a long
+  press picks a row, and from then on every press picks or unpicks one. A
+  picked row lies on the accent wash. `GlimListSelectionBar` stands over the
+  list while anything is picked, with a cross that clears the picks, their
+  count and the actions that work on them.
 
 The colours are written from the DTCG source in `packages/core/tokens` by
 `scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the
