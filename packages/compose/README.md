@@ -49,6 +49,11 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
 - `GlimButton` follows the same contract as the web packages: the label stays
   the accessible name when the mode shows only the glyph, busy keeps the width,
   and a surface button takes the accent under the pointer and the keys.
+- `GlimTabs` sets tabs in a well, and `GlimBottomNav` is the bar of an app's
+  main places with a glyph over each label. In both an accent thumb glides to
+  the chosen tab and the arrows choose, mirrored right to left. `GlimSheet`
+  rises from the foot of the screen with a grab handle, its title in the notch
+  and the foot of a window, which adds Cancel or Close beside its actions.
 
 The colours are written from the DTCG source in `packages/core/tokens` by
 `scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the
