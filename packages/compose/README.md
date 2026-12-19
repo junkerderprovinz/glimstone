@@ -5,14 +5,28 @@ written with Jetpack Compose: the tokens as a theme, the light, glyph and
 motion engines beside them, the glyph assortment, and the composables built on
 them.
 
-The library lives in the `glimstone` module. Until it is published, an app
-includes it from a checkout of this repository in its `settings.gradle.kts`:
+An app takes it from JitPack, which builds it from the release tag. In
+`settings.gradle.kts`:
 
 ```kotlin
-includeBuild("../glimstone/packages/compose")
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
 ```
 
-and depends on it as `implementation("io.github.junkerderprovinz:glimstone")`.
+and in the app's `build.gradle.kts`:
+
+```kotlin
+implementation("com.github.junkerderprovinz:glimstone:v5.2.4")
+```
+
+To work on the library and an app side by side, the app includes a checkout
+instead, with `includeBuild("../glimstone/packages/compose")`, and depends on
+`io.github.junkerderprovinz:glimstone`.
 
 ```kotlin
 import io.github.junkerderprovinz.glimstone.*

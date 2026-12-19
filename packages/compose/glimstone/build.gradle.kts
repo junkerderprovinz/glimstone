@@ -1,10 +1,12 @@
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("maven-publish")
 }
 
-// The coordinates an app names when it takes the library in through includeBuild.
-group = "io.github.junkerderprovinz"
+// JitPack hands in its own coordinates and the release tag. A build included from a checkout keeps these.
+group = System.getenv("GROUP") ?: "io.github.junkerderprovinz"
+version = System.getenv("VERSION") ?: "dev"
 
 android {
     namespace = "io.github.junkerderprovinz.glimstone"
@@ -23,6 +25,21 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+    }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
+    }
+}
+
+publishing {
+    publications {
+        register<MavenPublication>("release") {
+            artifactId = "glimstone"
+            afterEvaluate { from(components["release"]) }
+        }
     }
 }
 
