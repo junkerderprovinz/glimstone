@@ -17,6 +17,13 @@ export interface ConfirmButtonText {
 /** The verbs a confirm button asks about out of the box. */
 export type ConfirmVerb = "delete" | "remove" | "overwrite" | "wipe";
 
+/** What a confirm window's own Confirm asks on its first press, for an action that cannot be undone. */
+export interface ConfirmAsk {
+  verb?: ConfirmVerb;
+  question?: string;
+  text?: ConfirmButtonText;
+}
+
 export const CONFIRM_BUTTON_TEXT: ConfirmButtonText = en.confirmButton;
 
 /** How long an armed button waits for the second press, in ms. tokens.css draws the same time as --confirm-button-armed. */

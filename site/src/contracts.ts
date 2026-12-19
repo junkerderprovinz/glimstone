@@ -69,6 +69,8 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "dialog-backdrop", when: "A click lands outside the window", then: "It cancels." },
       { id: "dialog-leave", when: "The window closes", then: "It fades and sinks 4px in two thirds of the time it took to come, as an inert copy that takes no clicks, and at motion off it goes at once." },
       { id: "dialog-question", when: "The message opens with a question", then: "The question leads in the text colour at 16px, and what follows stands under it, smaller and quieter, in a window 400px wide." },
+      { id: "dialog-ask", when: "confirmAsk is given and Confirm is pressed once", then: "Confirm asks once more, as a ConfirmButton does, in the danger hue with its draining fill. Only the second press answers yes." },
+      { id: "dialog-ask-escape", keys: ["Escape"], when: "Confirm asks and has focus", then: "It rests again, and the window stays open. A second Escape cancels." },
     ],
   },
   Select: {

@@ -9,7 +9,7 @@
 // confirm() cannot be triggered while one is open.
 
 import { defineComponent, h, shallowRef, Teleport, watch, type Component, type Ref } from "vue";
-import { focusedAsker, returnFocus, trapDialogKeys, portalTarget } from "@glimstone/core";
+import { focusedAsker, returnFocus, trapDialogKeys, portalTarget, type ConfirmAsk } from "@glimstone/core";
 import ConfirmDialog from "./ConfirmDialog.vue";
 
 export interface ConfirmText {
@@ -26,6 +26,8 @@ export interface ConfirmOptions {
   confirmGlyph?: Component;
   /** A switch or two the answer needs, shown under the question. */
   extra?: Component;
+  /** For an action that cannot be undone: Confirm asks once more before it answers. */
+  confirmAsk?: ConfirmAsk;
 }
 
 export function useConfirm(text: ConfirmText) {
@@ -70,6 +72,7 @@ export function useConfirm(text: ConfirmText) {
           confirmLabel: p.confirmLabel ?? text.confirm,
           confirmLabelKey: p.confirmLabelKey,
           confirmGlyph: p.confirmGlyph,
+          confirmAsk: p.confirmAsk,
           cancelLabel: text.cancel,
           onConfirm: () => settle(true),
           onCancel: () => settle(false),

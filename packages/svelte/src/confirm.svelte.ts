@@ -13,7 +13,7 @@
 // confirm() cannot be triggered while one is open.
 
 import type { Component, Snippet } from "svelte";
-import { focusedAsker, returnFocus, trapDialogKeys } from "@glimstone/core";
+import { focusedAsker, returnFocus, trapDialogKeys, type ConfirmAsk } from "@glimstone/core";
 import ConfirmHost from "./ConfirmHost.svelte";
 
 export interface ConfirmText {
@@ -33,6 +33,8 @@ export interface ConfirmOptions {
   confirmGlyph?: Snippet;
   /** A switch or two the answer needs, shown under the question. */
   extra?: Snippet;
+  /** For an action that cannot be undone: Confirm asks once more before it answers. */
+  confirmAsk?: ConfirmAsk;
 }
 
 export interface PendingQuestion extends ConfirmOptions {

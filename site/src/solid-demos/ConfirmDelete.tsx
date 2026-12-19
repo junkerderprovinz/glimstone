@@ -27,6 +27,7 @@ export default function ConfirmDelete() {
     const yes = await confirm("Delete the snapshot from 14 October? The archive on the target stays.", {
       confirmLabel: "Delete",
       confirmLabelKey: "delete",
+      confirmAsk: { verb: "delete" },
       extra: runWithOwner(owner, () => <AlsoFiles onChange={(on) => (alsoFiles = on)} />),
     });
     if (yes) console.info(alsoFiles ? "snapshot and files deleted" : "snapshot deleted");

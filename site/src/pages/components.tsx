@@ -225,7 +225,7 @@ export function ConfirmDialogPage() {
 
 const { confirm, confirmDialog } = useConfirm({ title: "Confirm", cancel: "Cancel", confirm: "Confirm" });
 
-if (await confirm("Delete the snapshot from 14 October?", { confirmLabel: "Delete" })) remove();
+if (await confirm("Delete the snapshot from 14 October?", { confirmLabel: "Delete", confirmAsk: { verb: "delete" } })) remove();
 return <>... {confirmDialog}</>;`}
       />
       <p>
@@ -238,7 +238,10 @@ return <>... {confirmDialog}</>;`}
         <li>Reversible actions do not ask. A dialog in front of an undo teaches people to click through dialogs.</li>
         <li>An irreversible one states the stakes: the count and the size of what goes, not "Are you sure?".</li>
         <li>A destructive choice preselects the safe option.</li>
-        <li>Neither button is red and neither is recommended. The sentence is the warning.</li>
+        <li>
+          At rest neither button is red and neither is recommended, since the sentence is the warning. For what cannot be
+          undone, <code>confirmAsk</code> makes Confirm ask once more, red with its draining fill, like a ConfirmButton.
+        </li>
       </ul>
       <H2>Accessibility</H2>
       <ul>

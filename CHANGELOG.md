@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## ✨ Added
+
+- **`ConfirmDialog` and `useConfirm` take `confirmAsk`** in React, Vue, Solid and Svelte. For an action that cannot be undone, the dialog's Confirm asks once more like a `ConfirmButton`, in the danger hue with its draining fill, and only the second press answers yes. Escape while it asks puts it back to rest and keeps the window open. Core adds the `ConfirmAsk` type.
+
 ## 5.2.3 - 2026-12-18
 
 GlimStone 5.2.3 adds what an app needs to show its storage targets, its runs and its history: run strips and run days, a space meter, connection rows with a state, conflict sides, a folder window and a rate field. The automatic backups card opens with a status band, file sizes count in steps of 1024, and instance cards get a glyph for each kind and toggles for their roles.

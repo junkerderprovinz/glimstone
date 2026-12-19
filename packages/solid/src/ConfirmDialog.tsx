@@ -7,9 +7,10 @@
 // trap and returning focus on close, because Escape and the trap must work
 // after focus has left this subtree.
 import { children, onCleanup, onMount, Show, type JSX } from "solid-js";
-import { leaveBehind, splitQuestion } from "@glimstone/core";
+import { leaveBehind, splitQuestion, type ConfirmAsk } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
+import { ConfirmButton } from "./ConfirmButton.tsx";
 import { IconCancel, IconClose } from "./glyphs.tsx";
 
 export interface ConfirmDialogProps {
@@ -34,6 +35,8 @@ export interface ConfirmDialogProps {
    *  the two controls are not announced alike. Leave it out and the button is
    *  not drawn, since a corner close beside Cancel reads as a second choice. */
   closeLabel?: string;
+  /** Makes Confirm ask once more before it answers, as a ConfirmButton does. */
+  confirmAsk?: ConfirmAsk;
   onConfirm: () => void;
   onCancel: () => void;
   /** The dialog card's root DOM node, for useConfirm's focus trap. */
@@ -105,14 +108,32 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
             tone="neutral"
             onClick={() => props.onCancel()}
           />
-          {/* Not red: the dialog's sentence is the warning, and neither button is recommended. */}
-          <Button
-            label={props.confirmLabel}
-            labelKey={props.confirmLabelKey ?? null}
-            glyph={props.confirmGlyph}
-            tone="neutral"
-            onClick={() => props.onConfirm()}
-          />
+          <Show
+            when={props.confirmAsk}
+            fallback={
+              // Not red: the dialog's sentence is the warning, and neither button is recommended.
+              <Button
+                label={props.confirmLabel}
+                labelKey={props.confirmLabelKey ?? null}
+                glyph={props.confirmGlyph}
+                tone="neutral"
+                onClick={() => props.onConfirm()}
+              />
+            }
+          >
+            {(ask) => (
+              <ConfirmButton
+                label={props.confirmLabel}
+                labelKey={props.confirmLabelKey ?? null}
+                glyph={props.confirmGlyph}
+                verb={ask().verb}
+                question={ask().question}
+                text={ask().text}
+                fit
+                onConfirm={() => props.onConfirm()}
+              />
+            )}
+          </Show>
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
+  import type { ConfirmAsk } from "@glimstone/core";
 
   export interface ConfirmDialogProps {
     /** A generic title such as "Confirm"; the call site's own text is `message`. */
@@ -23,6 +24,8 @@
      *  the two controls are not announced alike. Leave it out and the button is
      *  not drawn, since a corner close beside Cancel reads as a second choice. */
     closeLabel?: string;
+    /** Makes Confirm ask once more before it answers, as a ConfirmButton does. */
+    confirmAsk?: ConfirmAsk;
     onConfirm: () => void;
     onCancel: () => void;
     /** The dialog card's root DOM node, bound with `bind:ref`, for useConfirm's focus trap. */
@@ -34,6 +37,7 @@
   import { leaveBehind, splitQuestion } from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
+  import ConfirmButton from "./ConfirmButton.svelte";
   import { IconCancel, IconClose } from "./glyphs.js";
 
   // The styled confirmation dialog that replaces window.confirm(): an anchored
@@ -53,6 +57,7 @@
     extra,
     cancelLabel,
     closeLabel,
+    confirmAsk,
     onConfirm,
     onCancel,
     ref = $bindable(null),
@@ -105,8 +110,21 @@
 
     <div class="glim-modal-foot">
       <Button bind:ref={cancel} label={cancelLabel} labelKey="common.cancel" glyph={IconCancel} tone="neutral" onClick={onCancel} />
-      <!-- Not red: the dialog's sentence is the warning, and neither button is recommended. -->
-      <Button label={confirmLabel} labelKey={confirmLabelKey ?? null} glyph={confirmGlyph} tone="neutral" onClick={onConfirm} />
+      {#if confirmAsk}
+        <ConfirmButton
+          label={confirmLabel}
+          labelKey={confirmLabelKey ?? null}
+          glyph={confirmGlyph}
+          verb={confirmAsk.verb}
+          question={confirmAsk.question}
+          text={confirmAsk.text}
+          fit
+          {onConfirm}
+        />
+      {:else}
+        <!-- Not red: the dialog's sentence is the warning, and neither button is recommended. -->
+        <Button label={confirmLabel} labelKey={confirmLabelKey ?? null} glyph={confirmGlyph} tone="neutral" onClick={onConfirm} />
+      {/if}
     </div>
   </div>
 </div>

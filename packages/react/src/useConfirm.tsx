@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { focusedAsker, returnFocus, trapDialogKeys, portalTarget } from "@glimstone/core";
+import { focusedAsker, returnFocus, trapDialogKeys, portalTarget, type ConfirmAsk } from "@glimstone/core";
 import { ConfirmDialog } from "./ConfirmDialog.tsx";
 
 // useConfirm replaces window.confirm() with ConfirmDialog, keeping the
@@ -35,6 +35,8 @@ export interface ConfirmOptions {
   confirmGlyph?: ReactNode;
   /** A switch or two the answer needs, shown under the question. */
   extra?: ReactNode;
+  /** For an action that cannot be undone: Confirm asks once more before it answers. */
+  confirmAsk?: ConfirmAsk;
 }
 
 interface Pending extends ConfirmOptions {
@@ -80,6 +82,7 @@ export function useConfirm(text: ConfirmText) {
           confirmGlyph={pending.confirmGlyph}
           cancelLabel={text.cancel}
           extra={pending.extra}
+          confirmAsk={pending.confirmAsk}
           onConfirm={() => settle(true)}
           onCancel={() => settle(false)}
         />,

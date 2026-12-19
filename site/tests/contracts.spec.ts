@@ -550,6 +550,31 @@ test.describe("ConfirmDialog", () => {
     expect(d.color).not.toBe(q.color);
     expect(await dialog.evaluate((e) => e.getBoundingClientRect().width)).toBeCloseTo(400, 0);
   });
+
+  test("[dialog-ask] Confirm asks once more before it answers", async ({ page }) => {
+    await openDialog(page);
+    const dialog = page.getByRole("dialog", { name: "Confirm" });
+    const yes = dialog.locator('[data-glim="ConfirmButton"] button');
+    await yes.click();
+    await expect(yes).toHaveClass(/glim-confirm-button--armed/);
+    await expect(yes).toHaveText(/Really delete\?/);
+    await expect(dialog).toBeVisible();
+    await yes.click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("[dialog-ask-escape] Escape on the asking Confirm keeps the window open", async ({ page }) => {
+    await openDialog(page);
+    const dialog = page.getByRole("dialog", { name: "Confirm" });
+    const yes = dialog.locator('[data-glim="ConfirmButton"] button');
+    await yes.click();
+    await expect(yes).toHaveClass(/glim-confirm-button--armed/);
+    await page.keyboard.press("Escape");
+    await expect(yes).not.toHaveClass(/glim-confirm-button--armed/);
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
 });
 
 test.describe("Select", () => {
