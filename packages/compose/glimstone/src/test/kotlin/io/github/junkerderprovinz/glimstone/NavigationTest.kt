@@ -25,6 +25,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -132,12 +133,26 @@ class NavigationTest {
     fun theBottomNavCentresItsPillOnTheChosenPlace() {
         var selected by mutableStateOf("files")
         show { GlimBottomNav(places, selected, { selected = it }) }
-        compose.onNodeWithText("Jobs").assert(role(Role.Tab)).performClick()
+        compose.onNodeWithContentDescription("Jobs").assert(role(Role.Tab)).performClick()
         assertEquals("jobs", selected)
         compose.waitForIdle()
         val pill = compose.onNodeWithTag(GlimTabTags.NAV_THUMB, useUnmergedTree = true).getBoundsInRoot()
-        val place = compose.onNodeWithText("Jobs").assertIsSelected().getBoundsInRoot()
+        val place = compose.onNodeWithContentDescription("Jobs").assertIsSelected().getBoundsInRoot()
         assertEquals(((place.left + place.right) / 2).value, ((pill.left + pill.right) / 2).value, 0.5f)
+    }
+
+    @Test
+    fun theBottomNavShowsEachPlaceAsItsGlyphAloneNamedByItsLabel() {
+        show { GlimBottomNav(places, "files", {}) }
+        compose.onNodeWithContentDescription("Jobs").assert(role(Role.Tab))
+        compose.onAllNodesWithText("Jobs", useUnmergedTree = true).assertCountEquals(0)
+    }
+
+    @Test
+    fun theBottomNavIs48Tall() {
+        show { GlimBottomNav(places, "files", {}) }
+        val place = compose.onNodeWithContentDescription("Files").getBoundsInRoot()
+        assertEquals(48f, (place.bottom - place.top).value, 0.5f)
     }
 
     @Test

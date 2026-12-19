@@ -267,9 +267,9 @@ class FeedbackTest {
 
     @Test
     fun theRingTurnsWithTheMotionEngine() {
-        assertEquals(2400, GlimMotion.Subtle.spinDur)
-        assertEquals(1500, GlimMotion.Wild.spinDur)
-        assertEquals(900, GlimMotion.Storm.spinDur)
+        assertEquals(1200, GlimMotion.Subtle.spinDur)
+        assertEquals(800, GlimMotion.Wild.spinDur)
+        assertEquals(500, GlimMotion.Storm.spinDur)
         assertEquals(0f, GlimMotion.Off.skeletonGlow)
     }
 

@@ -68,7 +68,8 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   `packages/core/storage-marks/README.md` records where each came from. Every
   mark is a trademark of its owner, shown only to name that provider.
 - `GlimTabs` sets tabs in a well, and `GlimBottomNav` is the bar of an app's
-  main places with a glyph over each label. In both an accent thumb glides to
+  main places, 48dp tall, with each place's glyph alone, its label read out
+  to a screen reader. In both an accent thumb glides to
   the chosen tab and the arrows choose, mirrored right to left. `GlimSheet`
   rises from the foot of the screen with a grab handle, its title in the notch
   and the foot of a window, which adds Cancel or Close beside its actions.

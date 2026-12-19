@@ -8,7 +8,6 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -45,11 +44,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
 /** One tab of [GlimTabs] or [GlimBottomNav]. Its label is its accessible name. */
@@ -63,10 +63,10 @@ object GlimTabTags {
 }
 
 private val WELL_INSET = 4.dp
-private val NAV_HEIGHT = 64.dp
+private val NAV_HEIGHT = 48.dp
 private val NAV_PILL_WIDTH = 56.dp
-private val NAV_PILL_HEIGHT = 28.dp
-private val NAV_PILL_TOP = 8.dp
+private val NAV_PILL_HEIGHT = 40.dp
+private val NAV_PILL_TOP = 4.dp
 
 /**
  * Tabs in a well, as `Selector` draws its well on the web: equal segments on
@@ -148,10 +148,11 @@ fun GlimTabs(tabs: List<GlimTab>, selected: String, onSelect: (String) -> Unit, 
 }
 
 /**
- * The bar of a phone app's main places, at the foot of the screen: a glyph
- * over each label, and an accent pill that glides to the chosen place. Every
- * tab needs a glyph. The bar keeps clear of the system's navigation bar and
- * takes the same keys as [GlimTabs].
+ * The bar of a phone app's main places, at the foot of the screen: each
+ * place's glyph alone, named by its label for a screen reader, and an accent
+ * pill that glides to the chosen place. A fifth of a phone holds no page name
+ * in many languages, so the bar shows no words. The bar keeps clear of the
+ * system's navigation bar and takes the same keys as [GlimTabs].
  */
 @Composable
 fun GlimBottomNav(tabs: List<GlimTab>, selected: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
@@ -197,16 +198,15 @@ fun GlimBottomNav(tabs: List<GlimTab>, selected: String, onSelect: (String) -> U
                 val focused by sources[i].collectIsFocusedAsState()
                 val lit = hovered[i] && !chosen && tab.enabled
                 val ink by animateColorAsState(tabInk(colors, tab.enabled, chosen, lit, colors.accentContrast), tween(motion.controlDur, easing = motion.ease), label = "ink")
-                val word by animateColorAsState(tabInk(colors, tab.enabled, chosen, lit, colors.accentInk), tween(motion.controlDur, easing = motion.ease), label = "word")
                 val ground by animateColorAsState(if (lit) colors.hover else Color.Transparent, tween(motion.controlDur, easing = motion.ease), label = "ground")
-                Column(
+                Box(
                     Modifier
                         .weight(1f)
                         .height(NAV_HEIGHT)
                         .focusRequester(focus[i])
                         .selectable(chosen, sources[i], indication = null, enabled = tab.enabled, role = Role.Tab) { onSelect(tab.id) }
-                        .padding(top = NAV_PILL_TOP),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                        .semantics { contentDescription = tab.label },
+                    contentAlignment = Alignment.Center,
                 ) {
                     Box(
                         Modifier
@@ -215,15 +215,8 @@ fun GlimBottomNav(tabs: List<GlimTab>, selected: String, onSelect: (String) -> U
                             .glimSurface(ground, glimOutline(colors.shape.pill)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        GlimGlyph(tab.glyph!!, size = 20.dp, color = ink)
+                        GlimGlyph(tab.glyph!!, size = 28.dp, color = ink)
                     }
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        tab.label,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        style = glimType(GlimMetrics.textMeta, GlimType.TRACKING_META, if (chosen) GlimType.strong else GlimType.medium, word).copy(lineHeight = 16.sp),
-                    )
                 }
             }
         }
