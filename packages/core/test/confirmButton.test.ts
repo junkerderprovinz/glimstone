@@ -1,7 +1,7 @@
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CONFIRM_ARMED_MS, CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, confirmStage, watchArmed } from '../src/confirmButton.ts';
+import { CONFIRM_ARMED_MS, CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, watchArmed } from '../src/confirmButton.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 const CSS = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -149,21 +149,14 @@ test('a confirm button rests in the accent like every button and turns red only 
   assert.match(css, /\.glim-confirm-button--armed,\s*\.glim-confirm-button--armed:not\(:disabled\):hover\s*\{\s*background-color: var\(--status-fail-solid\);/);
 });
 
-test('a button with words holds the width of its question at rest, one that fits takes only its own', () => {
-  assert.equal(confirmStage('Löschen', 'Wirklich löschen?'), 'md');
-  assert.equal(confirmStage('Löschen', 'Wirklich löschen?', { fit: true }), undefined);
-  assert.equal(confirmStage('Löschen', 'Wirklich löschen?', { compact: true }), undefined);
+test('a button rests as wide as its own words, down to the smallest floor, except where its words open on hover', () => {
+  assert.match(CSS, /\.glim-confirm-button:not\(\.glim-reactive\) \{\s*min-width: var\(--btn-w-xs\);\s*\}/);
 });
 
-test('a button that fits hugs its words below the floor of its stage, except where its words open on hover', () => {
-  assert.match(CSS, /\.glim-confirm-button--fit:not\(\.glim-reactive\) \{\s*min-width: var\(--btn-w-xs\);\s*\}/);
-});
-
-test('every twin takes fit and hands it to the stage and the class list', () => {
+test('no twin hands its button a stage, so only the question widens it', () => {
   for (const file of ['react/src/ConfirmButton.tsx', 'solid/src/ConfirmButton.tsx', 'vue/src/ConfirmButton.vue', 'svelte/src/ConfirmButton.svelte']) {
     const source = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
-    assert.match(source, /\bfit\?: boolean;/, file);
-    assert.match(source, /confirmStage\(/, file);
-    assert.match(source, /glim-confirm-button--fit/, file);
+    assert.doesNotMatch(source, /:?stage=/, file);
+    assert.match(source, /@deprecated[^\n]*\n\s*fit\?: boolean;/, file);
   }
 });

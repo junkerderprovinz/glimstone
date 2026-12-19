@@ -118,7 +118,6 @@
           verb={confirmAsk.verb}
           question={confirmAsk.question}
           text={confirmAsk.text}
-          fit
           {onConfirm}
         />
       {:else}

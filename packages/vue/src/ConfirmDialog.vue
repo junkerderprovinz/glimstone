@@ -76,7 +76,6 @@ defineExpose({ card });
           :verb="confirmAsk.verb"
           :question="confirmAsk.question"
           :text="confirmAsk.text"
-          fit
           @confirm="emit('confirm')"
         />
         <!-- Not red ("Destructive and confirmable actions"): the dialog's

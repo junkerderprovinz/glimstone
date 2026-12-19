@@ -6093,12 +6093,15 @@ test.describe("ConfirmButton", () => {
     await expect(demo(page).getByRole("note")).toHaveText("The location is removed.");
   });
 
-  test("[confirm-width] the question keeps the button's width", async ({ page }) => {
+  test("[confirm-width] it rests as wide as its words and grows only to ask", async ({ page }) => {
     await open(page, "/components/confirm-button");
-    const before = (await nth(page, 2).boundingBox())!.width;
+    const rest = (await nth(page, 2).boundingBox())!.width;
     await nth(page, 2).click();
     await expect(nth(page, 2)).toHaveAccessibleName("Really wipe it all?");
-    expect((await nth(page, 2).boundingBox())!.width).toBe(before);
+    expect((await nth(page, 2).boundingBox())!.width).toBeGreaterThan(rest + 20);
+    await page.keyboard.press("Escape");
+    await expect(nth(page, 2)).not.toHaveAccessibleName("Really wipe it all?");
+    expect((await nth(page, 2).boundingBox())!.width).toBe(rest);
   });
 
   test("[confirm-rest] at rest it wears the accent like every other button", async ({ page }) => {
@@ -6115,19 +6118,6 @@ test.describe("ConfirmButton", () => {
     await nth(page, 1).click();
     await expect(nth(page, 1).getByText("Really delete?")).toBeVisible();
     expect((await nth(page, 1).boundingBox())!.width).toBeGreaterThan(rest + 40);
-  });
-
-  test("[confirm-fit] a button that fits rests as wide as its words and grows to ask", async ({ page }) => {
-    await open(page, "/components/confirm-button");
-    const fit = stage(page, "ConfirmButtonFit").locator('[data-glim="ConfirmButton"]').getByRole("button");
-    const rest = (await fit.boundingBox())!.width;
-    expect(rest).toBeLessThan(128);
-    await fit.click();
-    await expect(fit).toHaveAccessibleName("Really delete?");
-    expect((await fit.boundingBox())!.width).toBeGreaterThan(rest + 20);
-    await page.keyboard.press("Escape");
-    await expect(fit).toHaveAccessibleName("Delete");
-    expect((await fit.boundingBox())!.width).toBe(rest);
   });
 
   test("[confirm-back] it rests again after four seconds", async ({ page }) => {

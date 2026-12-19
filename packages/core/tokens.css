@@ -9345,10 +9345,10 @@
     --confirm-button-armed: 4000ms;
     --confirm-button-drain: light-dark(color-mix(in oklab, var(--status-fail-solid), black 22%), color-mix(in oklab, var(--status-fail-solid), white 30%));
   }
-  /* One that fits its words (`fit`) hugs them down to the smallest floor, as
-     the answers in a foot do. Reactive words open inside the box on hover, so
-     there it keeps the floor of its stage. */
-  .glim-confirm-button--fit:not(.glim-reactive) {
+  /* At rest it hugs its own words down to the smallest floor, as the answers
+     in a foot do, and only the question widens it. Reactive words open inside
+     the box on hover, so there it keeps the floor of its stage. */
+  .glim-confirm-button:not(.glim-reactive) {
     min-width: var(--btn-w-xs);
   }
   .glim-confirm-button--armed,

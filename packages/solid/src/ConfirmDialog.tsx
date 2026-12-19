@@ -129,7 +129,6 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
                 verb={ask().verb}
                 question={ask().question}
                 text={ask().text}
-                fit
                 onConfirm={() => props.onConfirm()}
               />
             )}

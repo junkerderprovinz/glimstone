@@ -3,7 +3,6 @@
 // and the second one does it. Nobody types a name to confirm.
 
 import { en } from "./componentLocales/en.ts";
-import { groupStage, type WidthStage } from "./controls.ts";
 
 export interface ConfirmButtonText {
   delete: string;
@@ -37,15 +36,6 @@ export function confirmPress(armed: boolean): { armed: boolean; fire: boolean } 
 /** The words of an armed button: the caller's own question, or the one for its verb. */
 export function confirmLabel(text: ConfirmButtonText, verb: ConfirmVerb = "delete", question?: string): string {
   return question ?? text[verb];
-}
-
-/**
- * The width stage a confirm button holds: with words, the one its label and its
- * question share, so the question never moves the row. Shown as its glyph
- * alone, or fitting its own words, it holds none and grows to ask.
- */
-export function confirmStage(label: string, asked: string, { compact = false, fit = false } = {}): WidthStage | undefined {
-  return compact || fit ? undefined : groupStage([label, asked]);
 }
 
 /**

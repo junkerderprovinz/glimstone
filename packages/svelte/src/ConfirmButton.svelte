@@ -21,14 +21,14 @@
     disabled?: boolean;
     busy?: boolean;
     compact?: boolean;
-    /** Rests as wide as its own glyph and words instead of holding the width of its question, and grows to ask. */
+    /** @deprecated Every ConfirmButton rests as wide as its own words and grows to ask. */
     fit?: boolean;
     class?: string;
   }
 </script>
 
 <script lang="ts">
-  import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, confirmStage, watchArmed } from "@glimstone/core";
+  import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, watchArmed } from "@glimstone/core";
   import Button from "./Button.svelte";
 
   // A button for an action that cannot be undone. The first press arms it and
@@ -48,7 +48,6 @@
     disabled = false,
     busy = false,
     compact = false,
-    fit = false,
     class: className,
   }: ConfirmButtonProps = $props();
 
@@ -83,9 +82,8 @@
     {busy}
     compact={compact && !armed}
     keepLabel={armed}
-    stage={confirmStage(label, asked, { compact, fit })}
     onClick={press}
-    class={["glim-confirm-button", armed && "glim-confirm-button--armed", fit && "glim-confirm-button--fit", className].filter(Boolean).join(" ")}
+    class={["glim-confirm-button", armed && "glim-confirm-button--armed", className].filter(Boolean).join(" ")}
   />
   <span role="status" class="glim-sr-only">{armed ? `${asked} ${text.armed}` : ""}</span>
 </span>
