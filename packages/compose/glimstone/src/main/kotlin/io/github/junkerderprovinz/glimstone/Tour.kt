@@ -8,6 +8,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateRectAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,6 +29,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,9 +61,13 @@ import androidx.compose.ui.window.DialogProperties
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/** One step of a [GlimTour]: what it is called, what it says, and the key of the part it points at, if any. */
+/** A step's own button, such as Open, which stands quiet before Back. */
 @Immutable
-class GlimTourStep(val title: String, val text: String, val target: Any? = null)
+class GlimTourAction(val label: String, val onClick: () -> Unit)
+
+/** One step of a [GlimTour]: what it is called, what it says, the key of the part it points at and its own [action], if any. */
+@Immutable
+class GlimTourStep(val title: String, val text: String, val target: Any? = null, val action: GlimTourAction? = null)
 
 /** Where the parts a tour points at stand, as [glimTourTarget] reports them. */
 @Stable
@@ -102,17 +108,26 @@ internal fun glimTourPlace(hole: Rect?, window: Size, box: Size, gap: Float, mar
  * A short walk through a screen, as `Tour` on the web, such as the first start
  * of a page. The screen behind is darkened with the part a step points at left
  * clear and ringed in the accent, and the step is a small window beside it:
- * its title in the notch, a row of dots for where the tour stands, Back, and
- * Next or Close in its foot. Turning [open] on starts at the first step; the
- * last step's Close and Back on the device end it through [onClose].
+ * its title in the notch, and in its foot Skip, a row of dots for where the
+ * tour stands, the step's own action, Back, and Next or Close. A press on the
+ * part a step points at does that action too. Turning [open] on starts at the
+ * first step; Skip, the last step's Close and Back on the device end it
+ * through [onClose], and [onStep] hears the place of each step it walks to,
+ * counted from 0.
  */
 @Composable
-fun GlimTour(tour: GlimTourState, steps: List<GlimTourStep>, open: Boolean, onClose: () -> Unit) {
+fun GlimTour(tour: GlimTourState, steps: List<GlimTourStep>, open: Boolean, onClose: () -> Unit, onStep: (Int) -> Unit = {}) {
     var at by remember { mutableIntStateOf(0) }
-    LaunchedEffect(open) { if (open) at = 0 }
+    val report by rememberUpdatedState(onStep)
+    LaunchedEffect(open) {
+        if (open && steps.isNotEmpty()) {
+            at = 0
+            report(0)
+        }
+    }
     if (!open || steps.isEmpty()) return
     Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        TourLayer(tour, steps, at, { at = it }, onClose)
+        TourLayer(tour, steps, at, { at = it; report(it) }, onClose)
     }
 }
 
@@ -139,8 +154,12 @@ internal fun TourLayer(tour: GlimTourState, steps: List<GlimTourStep>, at: Int, 
         Canvas(
             Modifier
                 .fillMaxSize()
-                // Takes the presses on the dark part, so the screen behind stays out of reach.
-                .pointerInput(Unit) {},
+                // The screen behind sits in a window of its own, so a press on the marked part does the step's action here.
+                .pointerInput(hole, step) {
+                    detectTapGestures { at ->
+                        if (hole != null && RoundRect(hole.rect, CornerRadius(hole.corner)).contains(at)) step.action?.onClick?.invoke()
+                    }
+                },
         ) {
             val dark = Path().apply {
                 fillType = PathFillType.EvenOdd
@@ -185,6 +204,7 @@ private fun StepWindow(step: GlimTourStep, at: Int, count: Int, words: GlimTourT
             )
             Spacer(Modifier.height(GlimMetrics.space8))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space4)) {
+                if (at < count - 1) GlimButton(words.skip, onClose, tone = GlimTone.Subtle)
                 Row(
                     Modifier.weight(1f).clearAndSetSemantics { contentDescription = words.progress(at + 1, count) },
                     horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space3),
@@ -197,6 +217,7 @@ private fun StepWindow(step: GlimTourStep, at: Int, count: Int, words: GlimTourT
                         Box(Modifier.size(width, DOT).glimSurface(fill, glimOutline(colors.shape.pill)))
                     }
                 }
+                step.action?.let { GlimButton(it.label, it.onClick, tone = GlimTone.Subtle) }
                 GlimButton(words.back, if (at > 0) onBack else null, glyph = GlimGlyphs.back)
                 if (at == count - 1) GlimButton(words.close, onClose, glyph = GlimGlyphs.check, tone = GlimTone.Accent)
                 else GlimButton(words.next, onNext, glyph = GlimGlyphs.forward, tone = GlimTone.Accent)

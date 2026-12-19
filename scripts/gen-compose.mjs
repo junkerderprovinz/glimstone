@@ -538,7 +538,7 @@ ${words.map(([code, w]) => {
   return `    "${code}" to GlimWords(
         "${code}",
         GlimConfirmText(${[c.delete, c.remove, c.overwrite, c.wipe, c.armed].map(kt).join(", ")}),
-        GlimTourText(${[t.back, t.next, t.close, t.progress, code].map(kt).join(", ")}),
+        GlimTourText(${[t.back, t.next, t.close, t.skip, t.progress, code].map(kt).join(", ")}),
     ),`;
 }).join("\n")}
 )

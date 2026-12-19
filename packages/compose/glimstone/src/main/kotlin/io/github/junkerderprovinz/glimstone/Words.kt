@@ -10,7 +10,7 @@ data class GlimConfirmText(val delete: String, val remove: String, val overwrite
 
 /** The words in a tour's foot, as `TourText` in the core. */
 @Immutable
-class GlimTourText internal constructor(val back: String, val next: String, val close: String, private val count: String, private val language: String) {
+class GlimTourText internal constructor(val back: String, val next: String, val close: String, val skip: String, private val count: String, private val language: String) {
     /** Where the tour stands, such as "2 of 5", with the numbers written the language's way. */
     fun progress(step: Int, steps: Int): String {
         val digits = NumberFormat.getIntegerInstance(Locale.forLanguageTag(language))

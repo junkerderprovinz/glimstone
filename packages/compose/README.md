@@ -88,7 +88,8 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   back by itself after four seconds.
 - `GlimTour` walks through a screen step by step: the screen goes dark around
   the part each step points at, marked with `Modifier.glimTourTarget`, and the
-  step stands beside it as a small window with Back and Next.
+  step stands beside it as a small window with Skip, Back and Next. A step can
+  bring its own button, such as Open, which a press on its part does too.
 - `GlimWords` holds the words the components say themselves, such as the
   confirm button's questions, in every language of the web packages.
   `GlimStoneTheme` picks them from the system's language unless it is given
