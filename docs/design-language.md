@@ -925,7 +925,7 @@ A file that changed on both sides of a sync since the last run needs a person to
 - **What differs is marked.** A size or a date that is not the same on both sides wears the accent at 24% behind it, without an underline, on both sides. The eye lands on the difference first, and a value the two share stays plain.
 - **A size not known yet says so.** A download that has not started has no size, so the app leaves `size` out and the side reads Not known yet in the quieter ink. Nothing can be compared with it, so the size is not marked on either side.
 - **The sides have no border.** They are wells on the card, set apart by their ground, as every inset is.
-- **Keep both files stands centred under the two**, with what happens to the version not kept under it. It belongs to neither side, so it sits between them.
+- **What a Keep sends to the trash stands centred under the two, and Keep both files under it.** The line speaks for the two Keep buttons, so it sits next to them and not under Keep both, which sends nothing to the trash. Keep both belongs to neither side, so it stands centred too.
 - **On a phone the sides stand one under the other**, each still ending in its own Keep.
 
 ## The folder window

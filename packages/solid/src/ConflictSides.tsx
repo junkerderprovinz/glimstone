@@ -115,8 +115,8 @@ export function ConflictSides(props: ConflictSidesProps) {
         </For>
       </div>
       <div class="glim-conflict-both">
-        <Button label={merged.text.keepBoth} labelKey={keys().both} busy={merged.busy} disabled={merged.busy || merged.disabled} onClick={() => merged.onKeep("both")} />
         <span class="glim-conflict-trash">{merged.text.otherToTrash}</span>
+        <Button label={merged.text.keepBoth} labelKey={keys().both} busy={merged.busy} disabled={merged.busy || merged.disabled} onClick={() => merged.onKeep("both")} />
       </div>
     </div>
   );

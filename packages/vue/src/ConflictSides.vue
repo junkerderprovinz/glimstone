@@ -88,8 +88,8 @@ const sides = computed(() => (["left", "right"] as const).map((side) => ({ side,
       </section>
     </div>
     <div class="glim-conflict-both">
-      <Button :label="text.keepBoth" :label-key="keys.both" :busy="busy" :disabled="busy || disabled" @click="emit('keep', 'both')" />
       <span class="glim-conflict-trash">{{ text.otherToTrash }}</span>
+      <Button :label="text.keepBoth" :label-key="keys.both" :busy="busy" :disabled="busy || disabled" @click="emit('keep', 'both')" />
     </div>
   </div>
 </template>

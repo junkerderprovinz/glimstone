@@ -108,8 +108,8 @@ export function ConflictSides({ left, right, onKeep, busy = false, disabled = fa
         })}
       </div>
       <div className="glim-conflict-both">
-        <Button label={text.keepBoth} labelKey={keys.both} busy={busy} disabled={busy || disabled} onClick={() => onKeep("both")} />
         <span className="glim-conflict-trash">{text.otherToTrash}</span>
+        <Button label={text.keepBoth} labelKey={keys.both} busy={busy} disabled={busy || disabled} onClick={() => onKeep("both")} />
       </div>
     </div>
   );

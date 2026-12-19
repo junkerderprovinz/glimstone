@@ -7774,14 +7774,18 @@ test.describe("ConflictSides", () => {
     await expect(demo(page).getByRole("button", { name: "Keep both files" })).toBeEnabled();
   });
 
-  test("[conflict-both] Keep both files stands centred under the sides", async ({ page }) => {
+  test("[conflict-both] the trash line stands under the sides, and Keep both files centred under it", async ({ page }) => {
     await open(page, "/components/conflict-sides");
     const both = demo(page).getByRole("button", { name: "Keep both files" });
+    const trash = demo(page).locator(".glim-conflict-trash");
+    await expect(trash).toHaveText("The other version goes to the trash.");
     const sides = (await demo(page).locator(".glim-conflict-sides").boundingBox())!;
+    const t = (await trash.boundingBox())!;
     const b = (await both.boundingBox())!;
-    expect(b.y).toBeGreaterThan(sides.y + sides.height);
+    expect(t.y).toBeGreaterThan(sides.y + sides.height);
+    expect(b.y).toBeGreaterThanOrEqual(t.y + t.height);
+    expect(Math.abs(t.x + t.width / 2 - (sides.x + sides.width / 2))).toBeLessThanOrEqual(2);
     expect(Math.abs(b.x + b.width / 2 - (sides.x + sides.width / 2))).toBeLessThanOrEqual(2);
-    await expect(demo(page).locator(".glim-conflict-trash")).toHaveText("The other version goes to the trash.");
     await both.click();
     await expect(said(page)).toHaveText("Kept both files");
   });
