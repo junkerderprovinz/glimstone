@@ -148,6 +148,7 @@ fun GlimTextField(
                 horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space3),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                GlimStatusMark(GlimStatusKind.Fail, size = 14.dp, color = colors.statusFailText)
                 Text(shown.orEmpty(), style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = colors.statusFailText))
             }
         }

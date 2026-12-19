@@ -80,7 +80,8 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   folds a group. `GlimSelector` is the selector in its well, with an accent
   thumb that glides to the choice.
 - `GlimTextField` is a filled field sunk into its ground, with a monospace
-  and a few-lines form, and its `error` opens as a line under it.
+  and a few-lines form, and its `error` opens as a line under it,
+  led by the fault mark.
   `GlimConfirmButton` asks before an action that cannot be undone: the first
   press turns its words into the question, the second does it, and it falls
   back by itself after four seconds.
@@ -91,6 +92,13 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   confirm button's questions, in every language of the web packages.
   `GlimStoneTheme` picks them from the system's language unless it is given
   `words`.
+- `GlimNotice` is a sentence on the quiet wash of its tone, with an X that
+  folds it away. `GlimToastHost` stands in a corner of the screen, and
+  `GlimToastState.show` puts a toast there from anywhere, a click included.
+  Toasts stack and wait while you read them. `GlimProgressBar` follows work
+  from 0 to 1, or runs without a value, and has a paused and a failed tone.
+  `GlimBusyRing` and `GlimSkeletonRow` show only after a short wait, so a quick
+  answer never flashes a loader.
 
 The colours are written from the DTCG source in `packages/core/tokens` by
 `scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the
