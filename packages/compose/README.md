@@ -99,6 +99,12 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   from 0 to 1, or runs without a value, and has a paused and a failed tone.
   `GlimBusyRing` and `GlimSkeletonRow` show only after a short wait, so a quick
   answer never flashes a loader.
+- `GlimFold` is a row that opens the text under it, for reading matter such as
+  the answers on a help page. It keeps its own open state unless you hold it.
+  `GlimEmptyState` says what a list or panel is missing, with a house picture
+  from `GlimPictures` or the page's glyph, a hint and an action. Inside a card
+  it keeps one height. `GlimTextStep` names the six sizes of the type scale,
+  and `GlimText` sets a line at one of them.
 
 The colours are written from the DTCG source in `packages/core/tokens` by
 `scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the
