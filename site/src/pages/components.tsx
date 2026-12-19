@@ -217,7 +217,7 @@ export function CardPage() {
 export function ConfirmDialogPage() {
   return (
     <>
-      <p className="lead">The window in front of an action that cannot be undone.</p>
+      <p className="lead">The window for a question whose answer needs more than a yes, such as a switch under it.</p>
       <Head file="react/ConfirmDialog.tsx" />
       <Demo name="ConfirmDelete" />
       <Usage
@@ -225,7 +225,8 @@ export function ConfirmDialogPage() {
 
 const { confirm, confirmDialog } = useConfirm({ title: "Confirm", cancel: "Cancel", confirm: "Confirm" });
 
-if (await confirm("Delete the snapshot from 14 October?", { confirmLabel: "Delete", confirmAsk: { verb: "delete" } })) remove();
+const extra = <Toggle label="Also delete the files on the target" checked={alsoFiles} onChange={setAlsoFiles} />;
+if (await confirm("Delete the snapshot from 14 October?", { confirmLabel: "Delete", confirmAsk: { verb: "delete" }, extra })) remove();
 return <>... {confirmDialog}</>;`}
       />
       <p>
@@ -235,7 +236,11 @@ return <>... {confirmDialog}</>;`}
       </p>
       <H2>When to ask</H2>
       <ul>
-        <li>Reversible actions do not ask. A dialog in front of an undo teaches people to click through dialogs.</li>
+        <li>
+          A bare yes or no never opens a window: the button that starts the action asks on its second press
+          (ConfirmButton). The window is for a question that needs a choice of its own.
+        </li>
+        <li>Reversible actions do not ask. A question in front of an undo teaches people to press through questions.</li>
         <li>An irreversible one states the stakes: the count and the size of what goes, not "Are you sure?".</li>
         <li>A destructive choice preselects the safe option.</li>
         <li>
