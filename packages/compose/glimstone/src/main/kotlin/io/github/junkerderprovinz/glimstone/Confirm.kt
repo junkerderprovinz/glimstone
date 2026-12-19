@@ -24,7 +24,6 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.max
 import kotlinx.coroutines.delay
 
 /** Which question an armed [GlimConfirmButton] asks. */
@@ -38,8 +37,9 @@ const val GLIM_CONFIRM_ARMED_MS = 4000L
  * web. It rests in the accent; the first press turns its words into the
  * question in the danger hue and the second calls [onConfirm]. It falls back
  * by itself after four seconds, on Escape and when the keys move on, so a
- * stray press never deletes anything. With words it keeps one width for both,
- * and a bar drains across it while it waits. [question] replaces the [verb]'s.
+ * stray press never deletes anything. At rest it is as wide as its own words,
+ * it grows only to ask, and a bar drains across it while it waits.
+ * [question] replaces the [verb]'s.
  */
 @Composable
 fun GlimConfirmButton(
@@ -106,7 +106,8 @@ fun GlimConfirmButton(
         mode = mode,
         busy = busy,
         paint = if (armed) colors.statusFailSolid to colors.stoneSurface else null,
-        stage = if (mode == GlimLabelMode.Glyph && hasGlyph) null else max(glimStageWidth(label, hasGlyph), glimStageWidth(asked, hasGlyph)),
+        // Reactive words open inside a box that was always their size, so there it keeps its own floor.
+        stage = if (mode == GlimLabelMode.Reactive || (mode == GlimLabelMode.Glyph && hasGlyph)) null else GlimMetrics.btnWXs,
         state = if (armed) words.armed else null,
         keepLabel = armed,
         cover = if (armed && motion != GlimMotion.Off) {

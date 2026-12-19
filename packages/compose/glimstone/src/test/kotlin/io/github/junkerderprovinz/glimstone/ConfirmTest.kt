@@ -10,10 +10,12 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 class ConfirmTest {
@@ -53,12 +55,16 @@ class ConfirmTest {
     }
 
     @Test
-    fun itKeepsOneWidthForItsWordsAndItsQuestion() {
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun itRestsAsWideAsItsWordsAndGrowsOnlyToAsk() {
         show { GlimConfirmButton("Löschen", {}, glyph = GlimGlyphs.trash) }
         val rest = compose.onNodeWithContentDescription("Löschen").getBoundsInRoot()
         compose.onNodeWithContentDescription("Löschen").performClick()
         val armed = compose.onNodeWithContentDescription("Wirklich löschen?").getBoundsInRoot()
-        assertEquals(rest.right - rest.left, armed.right - armed.left)
+        assertTrue(armed.right - armed.left > rest.right - rest.left)
+        compose.mainClock.advanceTimeBy(4_100)
+        val again = compose.onNodeWithContentDescription("Löschen").getBoundsInRoot()
+        assertEquals(rest.right - rest.left, again.right - again.left)
     }
 
     @Test
