@@ -1,7 +1,7 @@
 // The rate field without a framework ("The rate field" in design-language.md):
-// a speed limit in KB/s that reads in MB/s from one megabyte on, so the
+// a speed limit in kB/s that reads in MB/s from one megabyte on, so the
 // steppers climb from kilobytes into megabytes and back without a unit to
-// pick. The value is whole KB/s and 0 is no limit; the app turns it into its
+// pick. The value is whole kB/s and 0 is no limit; the app turns it into its
 // own form, such as rclone's "750k".
 
 import { en } from "./componentLocales/en.ts";
@@ -22,7 +22,7 @@ export function rateShown(kb: number): { amount: string; unit: RateUnit } {
   return { amount: String(Math.round((kb / MB) * 100) / 100), unit: "mb" };
 }
 
-// The distance between two marks: fine where a few KB/s matter, coarse where
+// The distance between two marks: fine where a few kB/s matter, coarse where
 // only megabytes do.
 function gap(kb: number): number {
   if (kb < 100) return 10;
@@ -32,7 +32,7 @@ function gap(kb: number): number {
   return 10 * MB;
 }
 
-/** The next mark above or below a rate. Past 950 KB/s the next one up is 1 MB/s, and below 10 KB/s lies no limit. */
+/** The next mark above or below a rate. Past 950 kB/s the next one up is 1 MB/s, and below 10 kB/s lies no limit. */
 export function rateStep(kb: number, direction: 1 | -1): number {
   if (direction > 0) {
     if (kb >= 950 && kb < MB) return MB;
@@ -45,7 +45,7 @@ export function rateStep(kb: number, direction: 1 | -1): number {
   return Math.ceil(kb / g) * g - g;
 }
 
-/** A typed amount in the unit the field shows, as whole KB/s, or null while it is no amount. Empty is no limit. */
+/** A typed amount in the unit the field shows, as whole kB/s, or null while it is no amount. Empty is no limit. */
 export function rateTyped(raw: string, unit: RateUnit): number | null {
   const s = raw.trim().replace(",", ".");
   if (s === "") return 0;

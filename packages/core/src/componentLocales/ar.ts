@@ -126,8 +126,8 @@ export const ar: ComponentWords = {
     credentialsUnlocked: "لا يقفل {app} النسخ الاحتياطية، لذلك تبقى بيانات الدخول خارجها.",
   },
   rateField: {
-    kb: "KB/s",
-    mb: "MB/s",
+    kb: "كيلوبايت/s",
+    mb: "م.ب/s",
     none: "بلا حد",
     timetable: "يتغير مع الوقت من اليوم",
     plain: "تعيين حد واحد",

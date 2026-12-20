@@ -1,4 +1,4 @@
-// The rate field demos: a limit in whole KB/s as the field keeps it, and the
+// The rate field demos: a limit in whole kB/s as the field keeps it, and the
 // rclone form an app would hand on.
 export const RATE_START = 750;
 

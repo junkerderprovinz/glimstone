@@ -91,7 +91,7 @@ export const zh: ComponentWords = {
     credentialsUnlocked: "{app} 不锁定备份，因此不包含登录凭据。",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "不限速",
     timetable: "随一天中的时间变化",

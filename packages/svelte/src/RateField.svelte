@@ -4,9 +4,9 @@
   export type { RateFieldText, RateUnit } from "@glimstone/core";
 
   export interface RateFieldProps {
-    /** The limit in whole KB/s, 0 for none, bound with `bind:value`. */
+    /** The limit in whole kB/s, 0 for none, bound with `bind:value`. */
     value: number;
-    /** Called with the new limit in KB/s after each step and each amount typed. */
+    /** Called with the new limit in kB/s after each step and each amount typed. */
     onChange?: (kb: number) => void;
     /** A limit that changes with the time of day, in the app's own form such as rclone's "08:00,8M 23:00,off". The field shows it as it stands and offers one limit in its place. */
     timetable?: string;
@@ -28,7 +28,7 @@
   import { useFieldName } from "./fieldName.js";
 
   // A speed limit with its unit inside the field ("The rate field" in the
-  // design language). The steppers climb from KB/s into MB/s and back,
+  // design language). The steppers climb from kB/s into MB/s and back,
   // typing counts in the unit shown, and an empty field is no limit. Inside a
   // FieldRow the row names it.
   let { value = $bindable(), onChange, timetable, onPlain, text, error, disabled, "aria-label": ariaLabel }: RateFieldProps = $props();

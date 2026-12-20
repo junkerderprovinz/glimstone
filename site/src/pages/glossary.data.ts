@@ -648,8 +648,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["RateField"],
         rules: [14],
         text: {
-          en: "A speed limit with its unit inside the field. The arrows climb from KB/s into MB/s and back, and an empty field is no limit.",
-          de: "Ein Tempolimit mit seiner Einheit im Feld. Die Pfeile steigen von KB/s in MB/s und wieder zurück, und ein leeres Feld heißt kein Limit.",
+          en: "A speed limit with its unit inside the field. The arrows climb from kB/s into MB/s and back, and an empty field is no limit.",
+          de: "Ein Tempolimit mit seiner Einheit im Feld. Die Pfeile steigen von kB/s in MB/s und wieder zurück, und ein leeres Feld heißt kein Limit.",
         },
       },
       {

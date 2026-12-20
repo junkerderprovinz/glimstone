@@ -97,7 +97,7 @@ export const he: ComponentWords = {
     credentialsUnlocked: "{app} לא נועל את הגיבויים, ולכן פרטי ההתחברות נשארים בחוץ.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "ללא הגבלה",
     timetable: "משתנה לפי שעות היום",

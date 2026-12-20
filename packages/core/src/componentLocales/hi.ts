@@ -91,7 +91,7 @@ export const hi: ComponentWords = {
     credentialsUnlocked: "{app} बैकअप लॉक नहीं करता, इसलिए लॉगिन जानकारी बाहर रहती है।",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "कोई सीमा नहीं",
     timetable: "दिन के समय के साथ बदलती है",

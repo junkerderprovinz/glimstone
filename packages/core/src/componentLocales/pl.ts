@@ -103,7 +103,7 @@ export const pl: ComponentWords = {
     credentialsUnlocked: "{app} nie blokuje kopii, więc dane logowania zostają poza nimi.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Bez limitu",
     timetable: "Zmienia się z porą dnia",

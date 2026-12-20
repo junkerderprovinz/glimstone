@@ -51,6 +51,14 @@ export function formatFileSize(bytes: number, locale?: string): string {
   }).format(value);
 }
 
+/**
+ * A speed in bytes per second, such as "2.4 kB/s": the size formatFileSize
+ * writes, per second. "/s" stays short where a language spells the second out.
+ */
+export function formatRate(bytesPerSecond: number, locale?: string): string {
+  return `${formatFileSize(bytesPerSecond, locale)}/s`;
+}
+
 export interface UploadProgressView {
   /** "sending" while the file goes up, "done" once it is there, undefined while the app says nothing. */
   state: "sending" | "done" | undefined;

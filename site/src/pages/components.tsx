@@ -512,7 +512,7 @@ export function RateFieldPage() {
   return (
     <>
       <p className="lead">
-        A speed limit with its unit inside the field. The arrows climb from KB/s into MB/s and back, and an empty field
+        A speed limit with its unit inside the field. The arrows climb from kB/s into MB/s and back, and an empty field
         is no limit.
       </p>
       <Head file="react/RateField.tsx" />
@@ -532,11 +532,11 @@ import { componentText } from "@glimstone/core";
       <H2>Rules</H2>
       <ul>
         <li>
-          The value is whole KB/s, and 0 is no limit. The app turns it into its own form, such as rclone's{" "}
+          The value is whole kB/s, and 0 is no limit. The app turns it into its own form, such as rclone's{" "}
           <code>750k</code> or <code>2M</code>.
         </li>
         <li>
-          Below one megabyte the field reads in KB/s, from there in MB/s. Nobody picks a unit: the arrows go 10, 20 up to
+          Below one megabyte the field reads in kB/s, from there in MB/s. Nobody picks a unit: the arrows go 10, 20 up to
           100, then by 50 to 950, then 1 MB/s, 1.5, and so on, and back down the same way.
         </li>
         <li>An amount typed counts in the unit shown and stays as typed until the field is left. Then it reads in the unit that fits.</li>

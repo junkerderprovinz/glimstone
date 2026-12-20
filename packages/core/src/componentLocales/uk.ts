@@ -108,8 +108,8 @@ export const uk: ComponentWords = {
     credentialsUnlocked: "{app} не блокує копії, тому дані для входу лишаються ззовні.",
   },
   rateField: {
-    kb: "КБ/с",
-    mb: "МБ/с",
+    kb: "кБ/s",
+    mb: "МБ/s",
     none: "Без обмеження",
     timetable: "Змінюється за часом доби",
     plain: "Задати одне обмеження",

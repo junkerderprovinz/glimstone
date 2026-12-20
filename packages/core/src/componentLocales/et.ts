@@ -91,7 +91,7 @@ export const et: ComponentWords = {
     credentialsUnlocked: "{app} ei lukusta varukoopiaid, seega jäävad sisselogimisandmed välja.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Piiranguta",
     timetable: "Muutub kellaaja järgi",

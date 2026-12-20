@@ -2,6 +2,16 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## ✨ Added
+
+- **`formatRate`** in the core writes a speed such as a live download in the units and steps of `formatFileSize`: `formatRate(2458, "en")` is 2.4 kB/s.
+
+## 🐛 Fixed
+
+- **`RateField` writes its units as sizes are written.** The field said KB/s while `formatFileSize` wrote kB, so a limit and the list under it disagreed. In all 42 languages the field writes the unit of `formatFileSize` and /s, such as kB/s in English and ko/s in French.
+
 ## 5.2.3 - 2026-12-18
 
 GlimStone 5.2.3 adds what an app needs to show its storage targets, its runs and its history: run strips and run days, a space meter, connection rows with a state, conflict sides, a folder window and a rate field. The automatic backups card opens with a status band, file sizes count in steps of 1024, and instance cards get a glyph for each kind and toggles for their roles.

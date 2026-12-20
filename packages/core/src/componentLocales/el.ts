@@ -101,7 +101,7 @@ export const el: ComponentWords = {
     credentialsUnlocked: "Η εφαρμογή {app} δεν κλειδώνει τα αντίγραφα, οπότε τα στοιχεία σύνδεσης μένουν έξω.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Χωρίς όριο",
     timetable: "Αλλάζει με την ώρα της ημέρας",

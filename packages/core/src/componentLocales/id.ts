@@ -101,7 +101,7 @@ export const id: ComponentWords = {
     credentialsUnlocked: "{app} tidak mengunci cadangan, jadi kredensial tetap di luar.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Tanpa batas",
     timetable: "Berubah menurut jam",

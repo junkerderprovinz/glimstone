@@ -107,7 +107,7 @@ export const lt: ComponentWords = {
     credentialsUnlocked: "{app} neužrakina atsarginių kopijų, todėl prisijungimo duomenys į jas nepatenka.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Be ribos",
     timetable: "Keičiasi pagal paros laiką",

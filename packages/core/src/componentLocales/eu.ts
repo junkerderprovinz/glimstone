@@ -96,7 +96,7 @@ export const eu: ComponentWords = {
     credentialsUnlocked: "{app}(e)k ez ditu babeskopiak blokeatzen, beraz kredentzialak kanpoan geratzen dira.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Mugarik gabe",
     timetable: "Orduaren arabera aldatzen da",

@@ -102,7 +102,7 @@ export const ca: ComponentWords = {
     credentialsUnlocked: "{app} no bloqueja les còpies, així que les credencials en queden fora.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Sense límit",
     timetable: "Canvia segons l'hora del dia",

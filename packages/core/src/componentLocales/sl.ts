@@ -103,7 +103,7 @@ export const sl: ComponentWords = {
     credentialsUnlocked: "{app} kopij ne zaklene, zato podatki za prijavo ostanejo zunaj.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Brez omejitve",
     timetable: "Spreminja se glede na uro",

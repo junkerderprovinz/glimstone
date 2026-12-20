@@ -96,7 +96,7 @@ export const no: ComponentWords = {
     credentialsUnlocked: "{app} låser ikke sikkerhetskopiene, så påloggingsdetaljene blir utenfor.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Ingen grense",
     timetable: "Skifter med tiden på døgnet",

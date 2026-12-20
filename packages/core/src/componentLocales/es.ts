@@ -107,7 +107,7 @@ export const es: ComponentWords = {
     credentialsUnlocked: "{app} no bloquea las copias, así que las credenciales se quedan fuera.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Sin límite",
     timetable: "Cambia según la hora del día",

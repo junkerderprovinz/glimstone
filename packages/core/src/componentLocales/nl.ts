@@ -96,7 +96,7 @@ export const nl: ComponentWords = {
     credentialsUnlocked: "{app} vergrendelt de back-ups niet, dus de inloggegevens blijven erbuiten.",
   },
   rateField: {
-    kb: "KB/s",
+    kb: "kB/s",
     mb: "MB/s",
     none: "Geen limiet",
     timetable: "Wisselt met het tijdstip",

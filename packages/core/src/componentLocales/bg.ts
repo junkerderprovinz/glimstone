@@ -96,8 +96,8 @@ export const bg: ComponentWords = {
     credentialsUnlocked: "{app} не заключва архивите, затова данните за вход остават извън тях.",
   },
   rateField: {
-    kb: "КБ/с",
-    mb: "МБ/с",
+    kb: "kB/s",
+    mb: "MB/s",
     none: "Без ограничение",
     timetable: "Сменя се според часа",
     plain: "Задай едно ограничение",
