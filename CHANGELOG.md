@@ -7,6 +7,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 ## ✨ Added
 
 - **`RelayCard` takes `follows`** in React, Vue, Solid and Svelte, the name of the instance in the group that is the relay. The picture then puts the relay on that instance, the words and the window name it, and ParleyPort's limit is left out. Core adds `relayShown`, and `RelayCardText` gains `followedSentence`, `okFollowed`, `moreFollowed`, `setupFollowed` and `checkFollowedFilter`, all in 42 languages. An app that writes its own words has to add them.
+- **`RelayCard` asks for the address of this instance from outside** in React, Vue, Solid and Svelte, for an app that passes `onServeAddress` (`@update:serve-address` in Vue) with `serveAddress` and `serveAddressError`. The others can only switch to an instance at an address they can reach. While the field is empty, the card says so and shows the relay the group is on. Core adds `relayAddressField` and `RelayTold`, `relayShown` takes the address and returns the picked way as `way`, and `RelayCardText` gains `serveAddress` and `serveUnset`, all in 42 languages.
 - **`IconResume` and `IconViewList`** join the assortment, filled and as line drawings. Resume is the play triangle with a bar before it, so a paused thing that goes on wears another glyph than one that starts. The list view is three rows, each a dot and a line.
 - **`formatRate`** in the core writes a speed such as a live download in the units and steps of `formatFileSize`: `formatRate(2458, "en")` is 2.4 kB/s.
 - **`ConfirmDialog` and `useConfirm` take `confirmAsk`** in React, Vue, Solid and Svelte. For an action that cannot be undone, the dialog's Confirm asks once more like a `ConfirmButton`, in the danger hue with its draining fill, and only the second press answers yes. Escape while it asks puts it back to rest and keeps the window open. Core adds the `ConfirmAsk` type.
@@ -19,6 +20,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🎨 Design
 
+- **`RelayCard` gives today's traffic alone**, such as "Transferred today: 340 MB of 2 GB", without a sentence on why the project's relay has a limit. The design language says what an app's documentation explains in its place. `RelayCardText` drops `limitReason`, so an app with a table of its own takes it out.
 - **No sheen crosses a picker's tiles.** The tiles of `PickerWindow` and `FolderWindow` fill with their brand's colour under the pointer and stay still, since a sheen on each tile the pointer passes flickers across a window of dozens. README buttons on the Info tab and the About card keep theirs.
 - **`BusyRing` turns twice as fast:** a round takes 1.2s at subtle, 0.8s at wild and 0.5s at storm (`--motion-spin-dur`).
 - **The phone's bottom bar shows its glyphs alone in every app**, whatever the label mode says, with each page's name as its accessible name and in the tip bubble. Core drops the bar's label axis: `BOTTOM_BAR_AXIS`, `BarAxis` and `LabelAxis` are gone, the label functions take a `ControlAxis`, and `applyStoredLabelModes()` takes no axes.

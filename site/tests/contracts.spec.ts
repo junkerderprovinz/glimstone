@@ -8226,9 +8226,9 @@ test.describe("RelayCard", () => {
     expect((await demo(page).locator('.glim-relay-side > :not([data-relay="count"])').allTextContents()).join(" ")).not.toContain("Yggdrasil");
   });
 
-  test("[relay-usage] today's traffic against ParleyPort's limit and why while a member goes through it, else no data limit and why", async ({ page }) => {
+  test("[relay-usage] today's traffic against ParleyPort's limit while a member goes through it, else no data limit and why", async ({ page }) => {
     await open(page, "/components/relay-card");
-    await expect(count(page)).toHaveText("Transferred today: 340 MB of 2 GB. Everyone shares the project's relay, so what it passes on has a daily limit.");
+    await expect(count(page)).toHaveText("Transferred today: 340 MB of 2 GB");
     await expect(count(page).getByRole("meter")).toHaveAttribute("aria-valuenow", "17");
     await pick(page, "Self-hosted");
     await expect(count(page)).toHaveText("No data limit, your own relay has no limit.");
@@ -8280,6 +8280,36 @@ test.describe("RelayCard", () => {
     const line = demo(page).locator('[data-relay="address"] .glim-field-error');
     await line.evaluate((e) => Promise.all(e.getAnimations().map((a) => a.finished)));
     expect((await box(line.locator("svg"))).top - (await box(field)).bottom).toBeLessThan(16);
+  });
+
+  test("[relay-serve-address] This instance asks for its address from outside and stays off the picture until it has one", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    const serves = stage(page, "RelayCardServes");
+    const field = serves.getByLabel("Address of this instance from outside");
+    const way = serves.locator('.glim-relay-side [data-relay="way"] p');
+    const line = serves.locator('[data-relay="count"]');
+    await expect(field).toHaveAttribute("placeholder", "https://bravo.example.org");
+    await expect(field).toHaveAccessibleDescription("Address missing");
+    await expect(way).toHaveText(["This instance serves your group as its relay once you enter its address from outside. The others then switch to it on their own."]);
+    await expect(serves.locator('[data-relay="said"]')).toHaveText("Your instances reach each other through ParleyPort.");
+    await expect(line).toHaveText("Transferred today: 340 MB of 2 GB");
+    await serves.getByRole("button", { name: "Info & setup" }).click();
+    const window = page.getByRole("dialog", { name: "All about this instance's relay" });
+    await expect(window.locator('[data-relay="setup"] li').last()).toContainText("once you enter its address from outside");
+    await window.getByRole("button", { name: "Close" }).click();
+    await field.pressSequentially("https://nas.example.org");
+    await expect(field).toHaveValue("https://nas.example.org");
+    await expect(field).toBeFocused();
+    await expect(field).not.toHaveAttribute("aria-invalid", "true");
+    await expect(way).toHaveText(["This instance serves your group as its relay. The others switch to it on their own."]);
+    await expect(serves.locator('[data-relay="said"]')).toHaveText("Your instances reach each other through this instance.");
+    await expect(line).toHaveText("No data limit, your own relay has no limit.");
+    await field.fill("http://nas.example.org");
+    await expect(serves.locator('[data-relay="address"] [data-glim="Notice"]')).toContainText("crosses the network in plain text");
+    await serves.getByRole("radio", { name: "ParleyPort", exact: true }).click();
+    await expect(field).toHaveCount(0);
+    await pick(page, "This instance");
+    await expect(demo(page).locator('[data-relay="address"]')).toHaveCount(0);
   });
 
   test("[relay-plaintext] an address without TLS gets a warning that can be dismissed for that address", async ({ page }) => {

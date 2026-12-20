@@ -49,10 +49,12 @@ export interface RelayCardText {
   noLimitOwn: string;
   noLimitLan: string;
   noLimitYggdrasil: string;
-  /** Today's count against the project's limit, with `{usage}`, and why the relay has that limit. */
-  limitReason: string;
   address: string;
   addressExample: string;
+  /** The field on the instance way, for the address the others reach this instance at. */
+  serveAddress: string;
+  /** What the instance way is while that address is missing. */
+  serveUnset: string;
   plaintextWarning: string;
   /** The optional field under the address, for an app that dials its own relay through a SOCKS5 proxy. */
   proxy: string;
@@ -177,28 +179,39 @@ export function relayWayLines(form: RelayForm, text: RelayCardText): string[] {
   return [form === "own" ? text.ownSentence : text.instanceSentence];
 }
 
+/** A way with the words that tell it. */
+export interface RelayTold {
+  form: RelayForm;
+  text: RelayCardText;
+}
+
 /**
- * What the card shows. While another instance of the group serves the relay,
- * this one calls over it whichever ParleyPort is picked, so the card keeps the
- * picked way in its selector and tells the rest about the instance `follows` names.
+ * The relay the group is on, for the picture and the lines about it, and in
+ * `way` the picked way, for the sub-card and the window. The two differ while
+ * an instance that is to serve has an empty `serveAddress`, since the others
+ * cannot switch to it yet. While another instance serves the relay, this one
+ * calls over it whichever ParleyPort is picked, so both name that instance.
  */
-export function relayShown(form: RelayForm, text: RelayCardText, follows?: string): { form: RelayForm; text: RelayCardText; followed: boolean } {
-  if (!follows || form === "instance") return { form, text, followed: false };
-  const name = { name: follows };
+export function relayShown(form: RelayForm, text: RelayCardText, follows?: string, serveAddress?: string): RelayTold & { followed: boolean; way: RelayTold } {
+  if (form === "instance" && serveAddress !== undefined && !serveAddress.trim()) {
+    return { ...relayShown("project", text, follows), way: { form, text: { ...text, instanceSentence: text.serveUnset, setupInstanceDone: text.serveUnset } } };
+  }
+  const followed = !!follows && form !== "instance";
+  const way = followed ? { form: "project" as const, text: followedText(text, follows) } : { form, text };
+  return { ...way, followed, way };
+}
+
+function followedText(text: RelayCardText, name: string): RelayCardText {
   return {
-    form: "project",
-    followed: true,
-    text: {
-      ...text,
-      project: follows,
-      projectSentence: fill(text.followedSentence, name),
-      projectLimits: "",
-      okProject: fill(text.okFollowed, name),
-      moreProject: fill(text.moreFollowed, name),
-      routeYggdrasil: text.routeYggdrasilInstance,
-      setupProject: fill(text.setupFollowed, name),
-      checkProjectFilter: fill(text.checkFollowedFilter, name),
-    },
+    ...text,
+    project: name,
+    projectSentence: fill(text.followedSentence, { name }),
+    projectLimits: "",
+    okProject: fill(text.okFollowed, { name }),
+    moreProject: fill(text.moreFollowed, { name }),
+    routeYggdrasil: text.routeYggdrasilInstance,
+    setupProject: fill(text.setupFollowed, { name }),
+    checkProjectFilter: fill(text.checkFollowedFilter, { name }),
   };
 }
 
@@ -233,6 +246,35 @@ export function relayState(s: RelayStateInput, text: RelayCardText): { status: R
 /** The line under the address field: why the app refused the address, or that there is none yet. */
 export function relayAddressError(address: string, refused: string | undefined, text: RelayCardText): string | undefined {
   return refused ?? (address.trim() ? undefined : text.addressMissing);
+}
+
+export interface RelayAddresses {
+  /** The own ParleyPort's, as typed, and why it was refused. */
+  address: string;
+  addressError?: string;
+  /** This instance's from outside. Missing where the app takes none. */
+  serveAddress?: string;
+  serveAddressError?: string;
+}
+
+export interface RelayAddressField {
+  label: string;
+  value: string;
+  example: string;
+  /** The line under the field. */
+  note?: string;
+}
+
+/** The address the picked way asks for, or undefined where it asks for none. */
+export function relayAddressField(form: RelayForm, a: RelayAddresses, text: RelayCardText, app: string): RelayAddressField | undefined {
+  if (form === "own") return { label: text.address, value: a.address, example: text.addressExample, note: relayAddressError(a.address, a.addressError, text) };
+  if (form !== "instance" || a.serveAddress === undefined) return undefined;
+  return {
+    label: text.serveAddress,
+    value: a.serveAddress,
+    example: `https://${app.toLowerCase().replace(/[^a-z0-9]+/g, "")}.example.org`,
+    note: relayAddressError(a.serveAddress, a.serveAddressError, text),
+  };
 }
 
 const OK: Record<RelayForm, keyof RelayCardText> = { project: "okProject", own: "okOwn", instance: "okInstance" };
@@ -274,8 +316,7 @@ export function relayLimitLine(form: RelayForm, routes: readonly RelayRoute[], u
   if (routes.length > 0 && !routes.includes("relay")) return { text: routes.includes("yggdrasil") ? text.noLimitYggdrasil : text.noLimitLan };
   if (form !== "project") return { text: text.noLimitOwn };
   if (!usage) return { text: "" };
-  const counter = relayCounter(usage, text, lang);
-  return counter.value === undefined ? counter : { ...counter, text: fill(text.limitReason, { usage: counter.text }) };
+  return relayCounter(usage, text, lang);
 }
 
 /** Today's count, with the share of the limit for its meter where the relay has a limit. */

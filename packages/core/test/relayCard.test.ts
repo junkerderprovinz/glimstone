@@ -17,6 +17,7 @@ import {
   relayRouteSvg,
   relayRoutes,
   relayAddressError,
+  relayAddressField,
   relaySaid,
   relaySees,
   relaySetupSteps,
@@ -203,9 +204,9 @@ test('the ways the members take stand as badges, each once and in the order an i
   assert.deepEqual(relayViaBadges([], t), []);
 });
 
-test('a relay with a daily limit counts today against it, and why, while a member goes through it or nobody is reached yet', () => {
+test('a relay with a daily limit counts today against it while a member goes through it or nobody is reached yet', () => {
   const usage = { used: 340e6, daily: 2e9 };
-  const line = "Transferred today: 340 MB of 2 GB. Everyone shares the project's relay, so what it passes on has a daily limit.";
+  const line = 'Transferred today: 340 MB of 2 GB';
   assert.deepEqual(relayLimitLine('project', ['lan', 'relay'], usage, en, 'en'), { text: line, value: 0.17 });
   assert.deepEqual(relayLimitLine('project', [], usage, en, 'en'), { text: line, value: 0.17 });
   assert.deepEqual(relayLimitLine('project', ['relay'], { used: 45e6 }, en, 'en'), { text: 'Transferred today: 45 MB' });
@@ -311,8 +312,46 @@ test('while it follows, both ParleyPort ways say whose relay it is', () => {
 });
 
 test('an instance that serves the relay itself, or follows nobody, shows its own way', () => {
-  assert.deepEqual(relayShown('instance', en, 'Cellar'), { form: 'instance', text: en, followed: false });
-  assert.deepEqual(relayShown('own', en), { form: 'own', text: en, followed: false });
+  const served = relayShown('instance', en, 'Cellar', 'https://loop.example.org');
+  assert.deepEqual(served, { form: 'instance', text: en, followed: false, way: { form: 'instance', text: en } });
+  assert.deepEqual(relayShown('own', en), { form: 'own', text: en, followed: false, way: { form: 'own', text: en } });
+});
+
+test('an instance without its address from outside is no relay yet, so the card shows the relay the group is on', () => {
+  for (const address of ['', '  ']) {
+    const { form, text, followed, way } = relayShown('instance', en, undefined, address);
+    assert.equal(followed, false);
+    assert.equal(relaySaid(form, 'ok', '', text), 'Your instances reach each other through ParleyPort.');
+    assert.equal(relayWindowTitle(way.form, way.text), "All about this instance's relay");
+    assert.deepEqual(relayWayLines(way.form, way.text), [en.serveUnset]);
+    assert.equal(relaySetupSteps(way.form, way.text).at(-1)!.text, en.serveUnset);
+  }
+  const { form, text } = relayShown('instance', en, 'Cellar', '');
+  assert.equal(relaySaid(form, 'ok', '', text), 'Your instances reach each other through your instance Cellar.');
+});
+
+test('an app that takes no address for the instance way serves as soon as the way is picked', () => {
+  assert.equal(relayShown('instance', en).form, 'instance');
+});
+
+test('the address field belongs to the own way, and to the instance way where the app takes an address for it', () => {
+  const given = { address: 'relay.lan', serveAddress: 'http://nas.example.org' };
+  assert.equal(relayAddressField('project', given, en, 'ArrowLoop'), undefined);
+  assert.equal(relayAddressField('instance', { address: 'relay.lan' }, en, 'ArrowLoop'), undefined);
+  assert.deepEqual(relayAddressField('own', given, en, 'ArrowLoop'), { label: 'Address of your ParleyPort', value: 'relay.lan', example: 'relay.example.org:8760', note: undefined });
+  assert.deepEqual(relayAddressField('instance', given, en, 'ArrowLoop'), {
+    label: 'Address of this instance from outside',
+    value: 'http://nas.example.org',
+    example: 'https://arrowloop.example.org',
+    note: undefined,
+  });
+});
+
+test('the address field says why its own address was refused, or that it is missing', () => {
+  const given = { address: '', addressError: 'own refused', serveAddress: '', serveAddressError: undefined };
+  assert.equal(relayAddressField('own', given, en, 'ArrowLoop')!.note, 'own refused');
+  assert.equal(relayAddressField('instance', given, en, 'ArrowLoop')!.note, 'Address missing');
+  assert.equal(relayAddressField('instance', { ...given, serveAddressError: 'refused' }, en, 'ArrowLoop')!.note, 'refused');
 });
 
 test('the letters travel only while the picture moves and rest where it stands still', () => {

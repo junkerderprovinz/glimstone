@@ -23,7 +23,7 @@ import {
   relayWays,
   relayWindowTitle,
   RELAY_RUN_COMMAND,
-  relayAddressError,
+  relayAddressField,
   relayViaBadges,
   type RelayCardText,
   type RelayForm,
@@ -77,11 +77,17 @@ export interface RelayCardProps {
   usage?: RelayUsage;
   /** Whether the others can reach this instance, which is what offers the instance way. */
   canServe?: boolean;
+  /** This instance's address from outside, as typed. Empty keeps the group on the relay it was on. */
+  serveAddress?: string;
+  /** Why that address was refused. */
+  serveAddressError?: string;
   /** The instance of the group whose relay this one calls over, by name. The card then speaks of that one instead of ParleyPort, and leaves ParleyPort's limit out. */
   follows?: string;
   /** A way was picked. Picking the instance way means this instance serves. */
   onPick: (form: RelayForm) => void;
   onAddress: (address: string) => void;
+  /** Offers the address field on the instance way. Without it the app knows the address itself. */
+  onServeAddress?: (address: string) => void;
   /** Offers the proxy field on the self-hosted way. Without it the card asks for no proxy. */
   onProxy?: (proxy: string) => void;
   /** Check the relay again. Without it the card has no such button. */
@@ -95,16 +101,17 @@ export interface RelayCardProps {
 }
 
 export function RelayCard(props: RelayCardProps) {
-  const p = mergeProps({ proxy: "", routes: [], grouped: true, checking: false, canServe: false }, props);
-  const shown = createMemo(() => relayShown(p.form, p.text, p.follows));
+  const p = mergeProps({ proxy: "", routes: [], grouped: true, checking: false, canServe: false, serveAddress: "" }, props);
+  const served = () => p.onServeAddress && p.serveAddress;
+  const shown = createMemo(() => relayShown(p.form, p.text, p.follows, served()));
   const state = createMemo(() => relayState({ form: shown().form, connected: p.connected, grouped: p.grouped, address: p.address, checking: p.checking }, p.text));
   const said = createMemo(() => relaySaid(shown().form, state().status, p.address, shown().text));
   const counter = createMemo(() => relayLimitLine(shown().followed ? "instance" : shown().form, p.routes, p.usage, p.text, p.lang));
   const [open, setOpen] = createSignal(false);
   const field = createUniqueId();
   const proxyField = createUniqueId();
-  const addressNote = createMemo(() => relayAddressError(p.address, p.addressError, p.text));
-  const [plaintextHidden, setPlaintextHidden] = useDismissed(() => relayPlaintextNoticeKey(p.address));
+  const asked = createMemo(() => relayAddressField(p.form, { address: p.address, addressError: p.addressError, serveAddress: served(), serveAddressError: p.serveAddressError }, p.text, p.app));
+  const [plaintextHidden, setPlaintextHidden] = useDismissed(() => relayPlaintextNoticeKey(asked()?.value ?? ""));
   return (
     <div data-glim="RelayCard">
       <Card title={p.text.title} hueIndex={p.hueIndex}>
@@ -146,7 +153,7 @@ export function RelayCard(props: RelayCardProps) {
                 onChange={(f) => p.onPick(f)}
               />
               <div class="glim-relay-way" data-relay="way">
-                <For each={relayWayLines(shown().form, shown().text)}>{(line) => <p>{line}</p>}</For>
+                <For each={relayWayLines(shown().way.form, shown().way.text)}>{(line) => <p>{line}</p>}</For>
               </div>
               <Show when={counter().text}>
                 <div class="glim-relay-count" data-relay="count">
@@ -156,26 +163,28 @@ export function RelayCard(props: RelayCardProps) {
                   <span class="glim-num">{counter().text}</span>
                 </div>
               </Show>
-              <Show when={p.form === "own"}>
-                <div class="glim-relay-control" data-relay="address">
-                  <label for={field}>{p.text.address}</label>
-                  <TextField
-                    id={field}
-                    mono
-                    dir="ltr"
-                    spellcheck={false}
-                    autocomplete="off"
-                    value={p.address}
-                    placeholder={p.text.addressExample}
-                    error={addressNote()}
-                    onInput={(e) => p.onAddress(e.currentTarget.value)}
-                  />
-                  <Show when={!addressNote() && relayPlaintext(p.address) && !plaintextHidden()}>
-                    <Notice tone="warn" onDismiss={() => setPlaintextHidden(true)} text={componentText(p.lang).notice}>
-                      {p.text.plaintextWarning}
-                    </Notice>
-                  </Show>
-                </div>
+              <Show when={asked()}>
+                {(ask) => (
+                  <div class="glim-relay-control" data-relay="address">
+                    <label for={field}>{ask().label}</label>
+                    <TextField
+                      id={field}
+                      mono
+                      dir="ltr"
+                      spellcheck={false}
+                      autocomplete="off"
+                      value={ask().value}
+                      placeholder={ask().example}
+                      error={ask().note}
+                      onInput={(e) => (p.form === "own" ? p.onAddress(e.currentTarget.value) : p.onServeAddress?.(e.currentTarget.value))}
+                    />
+                    <Show when={!ask().note && relayPlaintext(ask().value) && !plaintextHidden()}>
+                      <Notice tone="warn" onDismiss={() => setPlaintextHidden(true)} text={componentText(p.lang).notice}>
+                        {p.text.plaintextWarning}
+                      </Notice>
+                    </Show>
+                  </div>
+                )}
               </Show>
               <Show when={p.form === "own" && p.onProxy}>
                 {(onProxy) => (
@@ -209,7 +218,7 @@ export function RelayCard(props: RelayCardProps) {
         </div>
       </Card>
       <Show when={open()}>
-        <RelayWindow text={shown().text} form={shown().form} markForm={shown().followed ? "instance" : p.form} mark={p.mark} command={p.ownRelay ?? RELAY_RUN_COMMAND} onClose={() => setOpen(false)} />
+        <RelayWindow text={shown().way.text} form={shown().way.form} markForm={shown().followed ? "instance" : p.form} mark={p.mark} command={p.ownRelay ?? RELAY_RUN_COMMAND} onClose={() => setOpen(false)} />
       </Show>
     </div>
   );

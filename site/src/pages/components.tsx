@@ -1589,12 +1589,13 @@ const form = computed(() => relayFormOf(relay));
           when the others can reach this instance. Under the picker the card says what the picked way is.
         </li>
         <li>
-          One line under that says whether a limit applies, and why. Members that reach each other directly have none on
-          any way. On ParleyPort, while files go through the relay, it is today's traffic with a short meter against the
-          daily limit and the reason, the relay everyone shares.
+          One line under that says whether a limit applies. Members that reach each other directly have none on any way.
+          On ParleyPort, while files go through the relay, it is today's traffic with a short meter against the daily
+          limit. Everyone shares that relay, so it carries up to 5 MB/s and 2 GB a day for each group, and the app's
+          documentation is the place to say so.
         </li>
         <li>
-          Only the self-hosted way asks for an address. Left empty, the field says Address missing and the badge No
+          The self-hosted way asks for an address. Left empty, the field says Address missing and the badge No
           connection. An address without TLS gets a warning notice, since the relay key then travels in the clear. Its
           cross dismisses it for that address, and another address without TLS shows it again.
         </li>
@@ -1622,6 +1623,14 @@ const form = computed(() => relayFormOf(relay));
         Here the others cannot reach the instance either, so the picker offers two ways.
       </p>
       <Demo name="RelayCardDirect" />
+      <H2>The address of this instance</H2>
+      <p>
+        The others can only switch to an instance whose address from outside they are told, and an app opened at home
+        knows none but its local one. Pass <code>onServeAddress</code>, and This instance asks for it. Pass the address
+        the page was opened at as <code>serveAddress</code> when it can be reached from outside, and an empty string
+        otherwise. Until there is one, the card shows the relay the group is on.
+      </p>
+      <Demo name="RelayCardServes" />
       <H2>While another instance is the relay</H2>
       <p>
         An instance whose group is served by another one calls over that one first, whichever ParleyPort is picked. Pass

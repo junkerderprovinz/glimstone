@@ -24,7 +24,7 @@ import {
   relayWays,
   relayWindowTitle,
   RELAY_RUN_COMMAND,
-  relayAddressError,
+  relayAddressField,
   relayViaBadges,
   type RelayCardText,
   type RelayForm,
@@ -76,10 +76,16 @@ const props = withDefaults(
     usage?: RelayUsage;
     /** Whether the others can reach this instance, which is what offers the instance way. */
     canServe?: boolean;
+    /** This instance's address from outside, as typed. Empty keeps the group on the relay it was on. */
+    serveAddress?: string;
+    /** Why that address was refused. */
+    serveAddressError?: string;
     /** The instance of the group whose relay this one calls over, by name. The card then speaks of that one instead of ParleyPort, and leaves ParleyPort's limit out. */
     follows?: string;
     /** A way was picked. Picking the instance way means this instance serves. */
     onPick: (form: RelayForm) => void;
+    /** Offers the address field on the instance way. Without a listener the app knows the address itself. */
+    "onUpdate:serveAddress"?: (address: string) => void;
     /** Offers the proxy field on the self-hosted way. Without a listener the card asks for no proxy. */
     "onUpdate:proxy"?: (proxy: string) => void;
     /** Check the relay again. Without it the card has no such button. */
@@ -91,23 +97,28 @@ const props = withDefaults(
     /** The card's rainbow position. */
     hueIndex?: number;
   }>(),
-  { proxy: "", routes: () => [], grouped: true, checking: false, canServe: false },
+  { proxy: "", routes: () => [], grouped: true, checking: false, canServe: false, serveAddress: "" },
 );
 const emit = defineEmits<{ "update:address": [address: string] }>();
 
-const shown = computed(() => relayShown(props.form, props.text, props.follows));
+const served = computed(() => props["onUpdate:serveAddress"] && props.serveAddress);
+const shown = computed(() => relayShown(props.form, props.text, props.follows, served.value));
 const markForm = computed(() => (shown.value.followed ? "instance" : props.form));
 const state = computed(() => relayState({ ...props, form: shown.value.form }, props.text));
 const said = computed(() => relaySaid(shown.value.form, state.value.status, props.address, shown.value.text));
-const counter = computed(() => relayLimitLine(markForm.value, props.routes, props.usage, props.text, props.lang));
+const counter = computed(() => relayLimitLine(shown.value.followed ? "instance" : shown.value.form, props.routes, props.usage, props.text, props.lang));
 const ways = computed(() => relayWays(props.text, props.app, relayFormsFor(props.canServe)).map((w) => ({ id: w.form, label: w.label, glyph: glyph(w.form) })));
 const command = computed(() => props.ownRelay ?? RELAY_RUN_COMMAND);
 const field = useId();
 const proxyField = useId();
-const addressNote = computed(() => relayAddressError(props.address, props.addressError, props.text));
-const plaintextHidden = useDismissed(() => relayPlaintextNoticeKey(props.address));
+const asked = computed(() => relayAddressField(props.form, { ...props, serveAddress: served.value }, props.text, props.app));
+const plaintextHidden = useDismissed(() => relayPlaintextNoticeKey(asked.value?.value ?? ""));
 const noticeText = computed(() => componentText(props.lang).notice);
 const open = ref(false);
+function typed(address: string) {
+  if (props.form === "own") emit("update:address", address);
+  else props["onUpdate:serveAddress"]?.(address);
+}
 const close = computed(() => [{ label: props.text.close, labelKey: "common.close", glyph: IconCheck, primary: true, wayOut: true }]);
 
 const copied = ref(false);
@@ -147,16 +158,16 @@ const InfoGlyph = glyph("info");
           <div class="glim-relay-side">
             <Selector class="glim-relay-ways" activation="manual" equal-width button-height :label="text.title" :model-value="form" :items="ways" @update:model-value="onPick($event as RelayForm)" />
             <div class="glim-relay-way" data-relay="way">
-              <p v-for="line in relayWayLines(shown.form, shown.text)" :key="line">{{ line }}</p>
+              <p v-for="line in relayWayLines(shown.way.form, shown.way.text)" :key="line">{{ line }}</p>
             </div>
             <div v-if="counter.text" class="glim-relay-count" data-relay="count">
               <Meter v-if="counter.value !== undefined" size="small" :value="counter.value" :label="counter.text" :value-text="counter.text" />
               <span class="glim-num">{{ counter.text }}</span>
             </div>
-            <div v-if="form === 'own'" class="glim-relay-control" data-relay="address">
-              <label :for="field">{{ text.address }}</label>
-              <TextField :id="field" mono dir="ltr" spellcheck="false" autocomplete="off" :model-value="address" :placeholder="text.addressExample" :error="addressNote" @update:model-value="emit('update:address', $event)" />
-              <Notice v-if="!addressNote && relayPlaintext(address) && !plaintextHidden" tone="warn" :text="noticeText" @dismiss="plaintextHidden = true">{{ text.plaintextWarning }}</Notice>
+            <div v-if="asked" :key="form" class="glim-relay-control" data-relay="address">
+              <label :for="field">{{ asked.label }}</label>
+              <TextField :id="field" mono dir="ltr" spellcheck="false" autocomplete="off" :model-value="asked.value" :placeholder="asked.example" :error="asked.note" @update:model-value="typed" />
+              <Notice v-if="!asked.note && relayPlaintext(asked.value) && !plaintextHidden" tone="warn" :text="noticeText" @dismiss="plaintextHidden = true">{{ text.plaintextWarning }}</Notice>
             </div>
             <div v-if="form === 'own' && props['onUpdate:proxy']" class="glim-relay-control" data-relay="proxy">
               <span class="glim-relay-label">
@@ -183,13 +194,13 @@ const InfoGlyph = glyph("info");
         </div>
       </div>
     </Card>
-    <Window v-if="open" class="glim-relay-window" :title="relayWindowTitle(shown.form, shown.text)" :text="{ cancel: text.close, close: text.close }" :actions="close" @close="open = false">
+    <Window v-if="open" class="glim-relay-window" :title="relayWindowTitle(shown.way.form, shown.way.text)" :text="{ cancel: text.close, close: text.close }" :actions="close" @close="open = false">
       <section class="glim-relay-way" data-relay="way">
         <h4 class="glim-relay-way-head">
           <span :class="['glim-relay-way-mark', markForm === 'instance' && !mark && 'glim-relay-way-mark--glyph']" v-html="relayWayMark(markForm, mark)" />
-          {{ relayWayTitle(shown.form, shown.text) }}
+          {{ relayWayTitle(shown.way.form, shown.way.text) }}
         </h4>
-        <p v-for="line in relayWayLines(shown.form, shown.text)" :key="line">{{ line }}</p>
+        <p v-for="line in relayWayLines(shown.way.form, shown.way.text)" :key="line">{{ line }}</p>
       </section>
       <div class="glim-relay-groups">
         <section class="glim-relay-group" data-relay-group="info">
@@ -197,7 +208,7 @@ const InfoGlyph = glyph("info");
           <section class="glim-relay-routes" data-relay="routes">
             <p>{{ text.routesLead }}</p>
             <ol class="glim-relay-steps">
-              <li v-for="(route, i) in relayRoutes(shown.form, shown.text)" :key="route">
+              <li v-for="(route, i) in relayRoutes(shown.way.form, shown.way.text)" :key="route">
                 <span class="glim-relay-step-num">{{ i + 1 }}</span>
                 <div class="glim-relay-step"><p>{{ route }}</p></div>
               </li>
@@ -228,7 +239,7 @@ const InfoGlyph = glyph("info");
           <section class="glim-relay-box" data-relay="setup">
             <h4 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('settings', 18)" />{{ text.setupTitle }}</h4>
             <ol class="glim-relay-steps">
-              <li v-for="(step, i) in relaySetupSteps(shown.form, shown.text)" :key="step.text">
+              <li v-for="(step, i) in relaySetupSteps(shown.way.form, shown.way.text)" :key="step.text">
                 <span class="glim-relay-step-num">{{ i + 1 }}</span>
                 <div class="glim-relay-step">
                   <p>{{ step.text }}</p>
@@ -244,7 +255,7 @@ const InfoGlyph = glyph("info");
             <h4 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('check', 18)" />{{ text.checkTitle }}</h4>
             <p>{{ text.checkLead }}</p>
             <ul class="glim-relay-list">
-              <li v-for="item in relayChecks(shown.form, shown.text)" :key="item"><span class="glim-relay-dot" v-html="relayGlyph('tick', 14)" />{{ item }}</li>
+              <li v-for="item in relayChecks(shown.way.form, shown.way.text)" :key="item"><span class="glim-relay-dot" v-html="relayGlyph('tick', 14)" />{{ item }}</li>
             </ul>
           </section>
         </section>
