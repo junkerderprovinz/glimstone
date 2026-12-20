@@ -79,6 +79,7 @@ Two meanings never share a drawing. `IconCloud` and `IconTabOffsite` are the one
 | `IconSearch` | Search | Streamline `interface-essential/magnifying-glass.svg` |
 | `IconPlay` | Start, run now, play | Streamline `entertainment/button-play.svg` |
 | `IconPause` | Pause | Streamline `entertainment/button-pause-2.svg` |
+| `IconResume` | Resume after a pause | Drawn for GlimStone |
 | `IconStop` | Stop, abort | Streamline `entertainment/button-stop.svg` |
 | `IconPower` | Power on and off | Streamline `entertainment/button-power-1.svg` |
 | `IconSleep` | Sleep, spin down, rest, hibernate | Streamline `interface-essential/sleep.svg` |
@@ -205,6 +206,7 @@ Two meanings never share a drawing. `IconCloud` and `IconTabOffsite` are the one
 | `IconConfig` | Configuration self-backup | Streamline `computer-devices/database-setting.svg` |
 | `IconViewSimple` | Simple view | Streamline `interface-essential/layout-window-11.svg` |
 | `IconViewAdvanced` | Advanced view | Streamline `interface-essential/layout-window-8.svg` |
+| `IconViewList` | List view | Drawn for GlimStone |
 | `IconFlash` | Boot flash drive | Streamline `computer-devices/usb-drive.svg` |
 | `IconCloud` | Off-site, cloud | Font Awesome Free `cloud` (CC BY 4.0) |
 | `IconLocal` | Local storage | Streamline `computer-devices/hard-disk.svg` |

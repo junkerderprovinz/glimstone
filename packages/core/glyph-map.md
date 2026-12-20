@@ -20,6 +20,7 @@
 | Search | `IconSearch` |
 | Start, run now, play | `IconPlay` |
 | Pause | `IconPause` |
+| Resume after a pause | `IconResume` |
 | Stop, abort | `IconStop` |
 | Power on and off | `IconPower` |
 | Sleep, spin down, rest, hibernate | `IconSleep` |
@@ -167,6 +168,7 @@
 | Configuration self-backup | `IconConfig` |
 | Simple view | `IconViewSimple` |
 | Advanced view | `IconViewAdvanced` |
+| List view | `IconViewList` |
 | Boot flash drive | `IconFlash` |
 | Off-site, cloud | `IconCloud` |
 | Local storage | `IconLocal` |

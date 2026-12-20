@@ -71,3 +71,18 @@ test('an NVMe drive is a filled M.2 stick beside the hard disk, with a line draw
   const line = lines.find((x) => x.name === 'IconNvme');
   assert.equal(line?.source, 'Drawn for GlimStone');
 });
+
+test('resume and the list view stand beside their neighbours, in both styles and in the caption table', () => {
+  for (const [name, after, line, row] of [
+    ['IconResume', 'IconPause', 'Lucide step-forward', '| `IconResume` | resume, resume all | fortsetzen, alle fortsetzen |'],
+    ['IconViewList', 'IconViewAdvanced', 'Lucide list', '| `IconViewList` | jobs | aufträge |'],
+  ]) {
+    const i = glyphs.findIndex((x) => x.name === name);
+    assert.ok(i > 0, name);
+    assert.equal(glyphs[i - 1].name, after);
+    assert.ok(listed.includes(`| \`${name}\` | ${glyphs[i].means} | Drawn for GlimStone |`), `${name} in glyphs.md`);
+    assert.ok(mapped.includes(`| ${glyphs[i].means} | \`${name}\` |`), `${name} in glyph-map.md`);
+    assert.equal(lines.find((x) => x.name === name)?.source, line);
+    assert.ok(language.includes(row), `${name} in the caption table`);
+  }
+});

@@ -2169,7 +2169,7 @@ The table matches a caption in lower case, with trailing spaces, colons, dots an
 | `IconRetry` | refresh, restart | neu laden, neustart |
 | `IconSearch` | search, find, browse, rescan | suche, suchen, durchsuchen, neu prüfen, erneut scannen |
 | `IconPlay` | start, start all, spin up, run script | starten, alle starten, platten anlaufen lassen |
-| Resume | resume, resume all | fortsetzen, alle fortsetzen |
+| `IconResume` | resume, resume all | fortsetzen, alle fortsetzen |
 | `IconPause` | pause, pause all | pausieren, alle pausieren |
 | `IconStop` | stop, stop all | stopp, stoppen, alle stoppen |
 | `IconSleep` | spin down | platten anhalten |
@@ -2187,9 +2187,9 @@ The table matches a caption in lower case, with trailing spaces, colons, dots an
 | `IconBackupNow` | boot device backup | |
 | `IconAccounts` | owner | eigentümer |
 | `IconKey` | permission, set password, install key | berechtigung, passwort festlegen, lizenz installieren |
-| ViewList | jobs | aufträge |
+| `IconViewList` | jobs | aufträge |
 
-Resume and ViewList are drawings the assortment does not hold yet. A plugin picks the mode for the host's own buttons on a Labels card in its settings, its four choices wearing `IconLabelText`, `IconLabelTextGlyph`, `IconLabelGlyph` and `IconLabelReactive`.
+A plugin picks the mode for the host's own buttons on a Labels card in its settings, its four choices wearing `IconLabelText`, `IconLabelTextGlyph`, `IconLabelGlyph` and `IconLabelReactive`.
 
 ## Behaviour contracts
 

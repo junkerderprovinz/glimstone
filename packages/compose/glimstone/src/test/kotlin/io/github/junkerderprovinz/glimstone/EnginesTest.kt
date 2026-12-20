@@ -122,7 +122,7 @@ class GlyphTest {
         }
         val mark = GlimGlyphs.byName.values.first { !it.hasLine }
         assertEquals(mark.vector(GlimGlyphStyle.Filled).viewportWidth, mark.vector(GlimGlyphStyle.Line).viewportWidth)
-        assertEquals(209, GlimGlyphs.byName.size)
+        assertEquals(211, GlimGlyphs.byName.size)
         assertNull(GlimGlyphs.byName["IconNothing"])
     }
 }

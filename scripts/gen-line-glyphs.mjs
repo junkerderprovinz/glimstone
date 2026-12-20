@@ -21,7 +21,7 @@ const glyphs = JSON.parse(readFileSync(join(root, "packages/core/glyphs.json"), 
 // solid under the line style, or the two tiles would look alike there.
 const LINE = {
   Eye: "eye", EyeOff: "eye-off", Refresh: "rotate-ccw", Retry: "refresh-cw", Upload: "upload", Import: "import", Download: "download",
-  Export: "file-output", Search: "search", Play: "play", Pause: "pause", Stop: "square", Power: "power", Sleep: "moon-star",
+  Export: "file-output", Search: "search", Play: "play", Pause: "pause", Resume: "step-forward", Stop: "square", Power: "power", Sleep: "moon-star",
   Trash: "trash-2", TrashFiles: "file-x", Empty: "list-x", Add: "plus", Close: "x", WindowMinimise: "minus", WindowMaximise: "square",
   WindowRestore: "copy", Pencil: "pencil", Note: "sticky-note", Copy: "copy", Check: "check", Confirm: "circle-check", Reject: "circle-x", Apply: "check-check",
   Undo: "undo-2", Link: "link", Unlink: "unlink", Key: "key-round", KeyRevoke: "key-square", ForgotPassword: "key-round", SignIn: "log-in",
@@ -43,7 +43,7 @@ const LINE = {
   FileSubtitles: "captions", FileText: "file-text", File: "file", Fleet: "boxes", Collector: "inbox", Accounts: "users", Network: "network",
   Phone: "smartphone", Server: "server", Laptop: "laptop", Browser: "app-window", App: "app-window-mac", Modules: "blocks", Captcha: "bot",
   Containers: "container", VM: "monitor", Files: "files", Receiver: "cloud-download", BackupNow: "hard-drive-upload", Restore: "rotate-ccw",
-  Sync: "refresh-ccw", Recovery: "life-buoy", Live: "radio", Config: "file-cog", ViewSimple: "layout-list", ViewAdvanced: "layout-grid",
+  Sync: "refresh-ccw", Recovery: "life-buoy", Live: "radio", Config: "file-cog", ViewSimple: "layout-list", ViewAdvanced: "layout-grid", ViewList: "list",
   Flash: "usb", Cloud: "cloud", Local: "hard-drive", Database: "database", ZFS: "layers", Anomalies: "activity",
   TabGeneral: "sliders-horizontal", TabLook: "palette", TabSecurity: "shield", TabAdvanced: "wrench", TabApp: "smartphone",
   TabApps: "layout-grid", TabSystem: "cpu", TabStorage: "hard-drive", TabRetention: "history", TabIntegrity: "badge-check",
