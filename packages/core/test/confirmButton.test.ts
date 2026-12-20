@@ -139,14 +139,21 @@ test('the draining fill of an armed button moves away from its words in either l
   assert.match(css, /linear-gradient\(var\(--confirm-button-drain\), var\(--confirm-button-drain\)\)/);
 });
 
-test('a confirm button rests in the accent like every button and turns red only when it asks', () => {
+test('a confirm button rests like the buttons around it and turns red only when it asks', () => {
   for (const file of ['react/src/ConfirmButton.tsx', 'solid/src/ConfirmButton.tsx', 'vue/src/ConfirmButton.vue', 'svelte/src/ConfirmButton.svelte']) {
     const source = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
-    assert.match(source, /tone="accent"/, file);
+    assert.match(source, /tone(?: =|:) "neutral"/, file);
     assert.doesNotMatch(source, /tone="danger"/, file);
   }
   const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
   assert.match(css, /\.glim-confirm-button--armed,\s*\.glim-confirm-button--armed:not\(:disabled\):hover\s*\{\s*background-color: var\(--status-fail-solid\);/);
+});
+
+test('a confirm window gives its Confirm the accent of a main button', () => {
+  for (const file of ['react/src/ConfirmDialog.tsx', 'solid/src/ConfirmDialog.tsx', 'vue/src/ConfirmDialog.vue', 'svelte/src/ConfirmDialog.svelte']) {
+    const source = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+    assert.match(source, /<ConfirmButton[^/]*?tone="accent"/, file);
+  }
 });
 
 test('a button rests as wide as its own words, down to the smallest floor, except where its words open on hover', () => {

@@ -16,6 +16,12 @@ export interface ConfirmButtonText {
 /** The verbs a confirm button asks about out of the box. */
 export type ConfirmVerb = "delete" | "remove" | "overwrite" | "wipe";
 
+/**
+ * How a confirm button looks at rest: "neutral" or "subtle" like the buttons
+ * around it, "accent" for the main button of a window.
+ */
+export type ConfirmTone = "neutral" | "subtle" | "accent";
+
 /** What a confirm window's own Confirm asks on its first press, for an action that cannot be undone. */
 export interface ConfirmAsk {
   verb?: ConfirmVerb;

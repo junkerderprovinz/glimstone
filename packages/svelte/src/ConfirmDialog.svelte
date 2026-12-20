@@ -115,6 +115,7 @@
           label={confirmLabel}
           labelKey={confirmLabelKey ?? null}
           glyph={confirmGlyph}
+          tone="accent"
           verb={confirmAsk.verb}
           question={confirmAsk.question}
           text={confirmAsk.text}

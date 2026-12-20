@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, useAttrs, watch, watchEffect, type Component } from "vue";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
 import Button from "./Button.vue";
 
 // A button for an action that cannot be undone. The first press arms it and
@@ -22,6 +22,8 @@ const props = withDefaults(
     /** The questions and the screen reader line, in the app's language; componentText(lang).confirmButton. */
     text?: ConfirmButtonText;
     glyph?: Component;
+    /** How it looks at rest; "accent" only for a window's main button. */
+    tone?: ConfirmTone;
     variant?: ButtonVariant;
     size?: ButtonSize;
     disabled?: boolean;
@@ -30,7 +32,7 @@ const props = withDefaults(
     /** @deprecated Every ConfirmButton rests as wide as its own words and grows to ask. */
     fit?: boolean;
   }>(),
-  { verb: "delete", text: () => CONFIRM_BUTTON_TEXT, disabled: false, busy: false, compact: false },
+  { verb: "delete", text: () => CONFIRM_BUTTON_TEXT, tone: "neutral", disabled: false, busy: false, compact: false },
 );
 /** `confirm` on the second press. */
 const emit = defineEmits<{ confirm: [] }>();
@@ -61,13 +63,14 @@ function press() {
 
 <template>
   <span ref="root" data-glim="ConfirmButton" class="glim-confirm-button-wrap">
+    <!-- Asking, it takes the accent tone: the surface tones tint their glyph on hover, which would vanish into the red. -->
     <Button
       v-bind="$attrs"
       :aria-label="name"
       :label="armed ? asked : label"
       :label-key="labelKey"
       :glyph="glyph"
-      tone="accent"
+      :tone="armed ? 'accent' : tone"
       :variant="variant"
       :size="size"
       :disabled="disabled"

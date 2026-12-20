@@ -245,7 +245,8 @@ return <>... {confirmDialog}</>;`}
         <li>A destructive choice preselects the safe option.</li>
         <li>
           At rest neither button is red and neither is recommended, since the sentence is the warning. For what cannot be
-          undone, <code>confirmAsk</code> makes Confirm ask once more, red with its draining fill, like a ConfirmButton.
+          undone, <code>confirmAsk</code> makes Confirm the window&apos;s main button in the accent, and it asks once more,
+          red with its draining fill, like a ConfirmButton.
         </li>
       </ul>
       <H2>Accessibility</H2>
@@ -3325,8 +3326,13 @@ import { ConfirmButton } from "@glimstone/react";
       <H2>Rules</H2>
       <ul>
         <li>
-          Nobody types a name to confirm. At rest the button wears the accent like any other. The first press turns the words
-          into the question, &quot;Really delete?&quot;, in the danger hue, and the second press does it.
+          Nobody types a name to confirm. At rest the button looks like the buttons around it and takes colour only under
+          the pointer. The first press turns the words into the question, &quot;Really delete?&quot;, in the danger hue,
+          and the second press does it.
+        </li>
+        <li>
+          <code>tone=&quot;accent&quot;</code> is for the main button of a window, such as the commit of an import preview.
+          Among quiet buttons it takes <code>subtle</code>.
         </li>
         <li>
           Only an action that cannot be undone asks: deleting, removing what holds data, overwriting, wiping a disk. What

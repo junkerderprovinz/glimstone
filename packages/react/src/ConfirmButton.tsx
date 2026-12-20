@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
-// A button for an action that cannot be undone. It rests in the accent like
-// every button, and the first press turns its words into the question in the
+// A button for an action that cannot be undone. It rests like the buttons
+// around it, and the first press turns its words into the question in the
 // danger hue, the second press does it. It falls back by itself after a few
 // seconds, on Escape, and when focus or a press goes elsewhere, so a stray
 // click never deletes anything. At rest it is as wide as its own words or
@@ -24,6 +24,8 @@ export interface ConfirmButtonProps
   /** Called on the second press. */
   onConfirm: () => void;
   glyph?: ReactNode;
+  /** How it looks at rest; "accent" only for a window's main button. */
+  tone?: ConfirmTone;
   variant?: ButtonVariant;
   size?: ButtonSize;
   disabled?: boolean;
@@ -42,6 +44,7 @@ export function ConfirmButton({
   text = CONFIRM_BUTTON_TEXT,
   onConfirm,
   glyph,
+  tone = "neutral",
   variant,
   size,
   disabled,
@@ -78,7 +81,8 @@ export function ConfirmButton({
         label={armed ? asked : label}
         labelKey={labelKey}
         glyph={glyph}
-        tone="accent"
+        // The surface tones tint their glyph on hover, which would vanish into the red.
+        tone={armed ? "accent" : tone}
         variant={variant}
         size={size}
         disabled={disabled}

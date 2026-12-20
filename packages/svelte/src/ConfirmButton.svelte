@@ -1,7 +1,7 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
   import type { HTMLButtonAttributes } from "svelte/elements";
-  import type { ButtonSize, ButtonVariant, ConfirmButtonText, ConfirmVerb } from "@glimstone/core";
+  import type { ButtonSize, ButtonVariant, ConfirmButtonText, ConfirmTone, ConfirmVerb } from "@glimstone/core";
 
   export interface ConfirmButtonProps extends Omit<HTMLButtonAttributes, "children" | "class" | "disabled" | "onclick" | "title" | "type" | "autofocus"> {
     /** The verb at rest, such as "Delete". */
@@ -17,6 +17,8 @@
     /** Called on the second press. */
     onConfirm: () => void;
     glyph?: Snippet;
+    /** How it looks at rest; "accent" only for a window's main button. */
+    tone?: ConfirmTone;
     variant?: ButtonVariant;
     size?: ButtonSize;
     disabled?: boolean;
@@ -44,6 +46,7 @@
     text = CONFIRM_BUTTON_TEXT,
     onConfirm,
     glyph,
+    tone = "neutral",
     variant,
     size,
     disabled = false,
@@ -74,6 +77,7 @@
   }
 </script>
 
+<!-- Asking, it takes the accent tone: the surface tones tint their glyph on hover, which would vanish into the red. -->
 <span bind:this={root} data-glim="ConfirmButton" class="glim-confirm-button-wrap">
   <Button
     {...rest}
@@ -81,7 +85,7 @@
     label={armed ? asked : label}
     {labelKey}
     {glyph}
-    tone="accent"
+    tone={armed ? "accent" : tone}
     {variant}
     {size}
     {disabled}
