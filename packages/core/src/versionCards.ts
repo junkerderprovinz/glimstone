@@ -232,10 +232,6 @@ export interface ComponentRow extends VersionRow {
   /** Where the newest release is told about, for a project that publishes no
    *  releases in its repository, such as a download page. */
   releasePage?: string;
-  /** The licence's short name, an SPDX identifier where there is one, such as "MIT". */
-  license?: string;
-  /** The licence text the name opens. */
-  licenseUrl?: string;
   /** A short state at the row's end, such as "Updated" or "Missing". */
   status?: string;
   tone?: UpdateTone;
@@ -286,16 +282,8 @@ export function designRow(text: ComponentsCardText): ComponentRow {
     hint: text.design,
     version: GLIMSTONE_VERSION,
     repoUrl: GLIMSTONE_REPO,
-    license: "AGPL-3.0",
-    licenseUrl: `${GLIMSTONE_REPO}/blob/main/LICENSE`,
     kind: "design",
   };
-}
-
-/** The licence a row names, and the text it opens where the app knows one. */
-export function licenseLink(row: ComponentRow): { shown: string; href?: string } | null {
-  if (!row.license) return null;
-  return row.licenseUrl ? { shown: row.license, href: row.licenseUrl } : { shown: row.license };
 }
 
 /**

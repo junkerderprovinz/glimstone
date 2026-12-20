@@ -99,12 +99,8 @@ test('a card speaks in one row style: the name 14/500 and what explains it 13px 
   assert.equal(declared('.glim-list-row-meta', 'font-size'), 'var(--text-subline)');
 });
 
-test('a licence stands smaller than its number and opens its text the way the number opens its release', () => {
-  assert.equal(declared('.glim-version-license', 'font-size'), 'var(--text-meta)');
-  assert.equal(declared('.glim-version-license', 'color'), 'var(--stone-text-sub)');
-  assert.equal(declared('.glim-version-license', 'text-decoration'), 'none');
-  assert.equal(declared('a.glim-version-license:hover', 'color'), 'var(--accent-ink)');
-  assert.equal(declared('a.glim-version-license:focus-visible', 'color'), 'var(--accent-ink)');
+test('the stylesheet styles no licence on a version row', () => {
+  assert.doesNotMatch(css, /glim-version-license/);
 });
 
 test('an update waiting is news, not a fault: its line stays neutral', () => {

@@ -20,6 +20,8 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **`ConfirmButton` rests like the buttons around it** and takes colour only under the pointer, in React, Vue, Solid and Svelte. It takes `tone`: `neutral` when missing, `subtle` among quiet buttons and `accent` for the main button of a window, which `ConfirmDialog` sets for `confirmAsk`. While it asks it is red as before. Core adds the `ConfirmTone` type.
 - **`ConfirmButton` rests as wide as its own words and grows only to ask**, in React, Vue, Solid and Svelte, and in `ConfirmDialog` with `confirmAsk`, so a short verb never stands in a box made for its question. `fit` does nothing and is deprecated, and core drops `confirmStage`.
 - **A confirmation never opens a window of its own.** Rule 58 and "Destructive and confirmable actions" now say the same thing: a bare yes or no asks on the button that starts the action, a `ConfirmButton` whose question carries the stakes, and a delete in a menu asks in place. `ConfirmDialog` is for a question that needs a choice of its own, such as a switch under it, with its commit asking through `confirmAsk`.
+- **The Components card names no licence**, in React, Vue, Solid and Svelte. Attributions live in the README. Core drops `licenseLink` and the `license` and `licenseUrl` fields of `ComponentRow`, and the stylesheet drops `.glim-version-license`, so an app that passes them takes them out.
+- **Every (i) in the Components card is a short sentence that says what the part is.** GlimStone's own rows read "The design system the screens are built from." and "Installs the app on this computer." in all 42 languages, where they said "Design system" and "Installer".
 
 ## 🐛 Fixed
 
