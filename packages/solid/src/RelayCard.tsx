@@ -15,6 +15,7 @@ import {
   relaySaid,
   relaySees,
   relaySetupSteps,
+  relayShown,
   relayState,
   relayWayLines,
   relayWayMark,
@@ -76,6 +77,8 @@ export interface RelayCardProps {
   usage?: RelayUsage;
   /** Whether the others can reach this instance, which is what offers the instance way. */
   canServe?: boolean;
+  /** The instance of the group whose relay this one calls over, by name. The card then speaks of that one instead of ParleyPort, and leaves ParleyPort's limit out. */
+  follows?: string;
   /** A way was picked. Picking the instance way means this instance serves. */
   onPick: (form: RelayForm) => void;
   onAddress: (address: string) => void;
@@ -93,9 +96,10 @@ export interface RelayCardProps {
 
 export function RelayCard(props: RelayCardProps) {
   const p = mergeProps({ proxy: "", routes: [], grouped: true, checking: false, canServe: false }, props);
-  const state = createMemo(() => relayState({ form: p.form, connected: p.connected, grouped: p.grouped, address: p.address, checking: p.checking }, p.text));
-  const said = createMemo(() => relaySaid(p.form, state().status, p.address, p.text));
-  const counter = createMemo(() => relayLimitLine(p.form, p.routes, p.usage, p.text, p.lang));
+  const shown = createMemo(() => relayShown(p.form, p.text, p.follows));
+  const state = createMemo(() => relayState({ form: shown().form, connected: p.connected, grouped: p.grouped, address: p.address, checking: p.checking }, p.text));
+  const said = createMemo(() => relaySaid(shown().form, state().status, p.address, shown().text));
+  const counter = createMemo(() => relayLimitLine(shown().form, p.routes, shown().followed ? undefined : p.usage, p.text, p.lang));
   const [open, setOpen] = createSignal(false);
   const field = createUniqueId();
   const proxyField = createUniqueId();
@@ -123,7 +127,7 @@ export function RelayCard(props: RelayCardProps) {
                   </Badge>
                 </span>
               </span>
-              <span class="glim-relay-art" innerHTML={relayRouteSvg(p.form, p.text, p.app, p.mark)} />
+              <span class="glim-relay-art" innerHTML={relayRouteSvg(shown().form, shown().text, p.app, p.mark, shown().followed)} />
               <Show when={said()}>
                 <p class="glim-relay-said" data-relay="said" role="status">
                   {said()}
@@ -142,7 +146,7 @@ export function RelayCard(props: RelayCardProps) {
                 onChange={(f) => p.onPick(f)}
               />
               <div class="glim-relay-way" data-relay="way">
-                <For each={relayWayLines(p.form, p.text)}>{(line) => <p>{line}</p>}</For>
+                <For each={relayWayLines(shown().form, shown().text)}>{(line) => <p>{line}</p>}</For>
               </div>
               <div class="glim-relay-count" data-relay="count">
                 <Show when={counter().value !== undefined}>
@@ -203,19 +207,19 @@ export function RelayCard(props: RelayCardProps) {
         </div>
       </Card>
       <Show when={open()}>
-        <RelayWindow text={p.text} form={p.form} mark={p.mark} command={p.ownRelay ?? RELAY_RUN_COMMAND} onClose={() => setOpen(false)} />
+        <RelayWindow text={shown().text} form={shown().form} markForm={shown().followed ? "instance" : p.form} mark={p.mark} command={p.ownRelay ?? RELAY_RUN_COMMAND} onClose={() => setOpen(false)} />
       </Show>
     </div>
   );
 }
 
-function RelayWindow(props: { text: RelayCardText; form: RelayForm; mark?: string; command: string; onClose: () => void }) {
+function RelayWindow(props: { text: RelayCardText; form: RelayForm; markForm: RelayForm; mark?: string; command: string; onClose: () => void }) {
   const close = () => [{ label: props.text.close, labelKey: "common.close", glyph: <IconCheck />, primary: true, wayOut: true }];
   return (
     <Window title={relayWindowTitle(props.form, props.text)} class="glim-relay-window" text={{ cancel: props.text.close, close: props.text.close }} actions={close()} onClose={props.onClose}>
       <section class="glim-relay-way" data-relay="way">
         <h4 class="glim-relay-way-head">
-          <span class={props.form === "instance" && !props.mark ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} innerHTML={relayWayMark(props.form, props.mark)} />
+          <span class={props.markForm === "instance" && !props.mark ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} innerHTML={relayWayMark(props.markForm, props.mark)} />
           {relayWayTitle(props.form, props.text)}
         </h4>
         <For each={relayWayLines(props.form, props.text)}>{(line) => <p>{line}</p>}</For>

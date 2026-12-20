@@ -14,6 +14,7 @@ import {
   relaySaid,
   relaySees,
   relaySetupSteps,
+  relayShown,
   relayState,
   relayWayLines,
   relayWayMark,
@@ -76,6 +77,8 @@ export interface RelayCardProps {
   usage?: RelayUsage;
   /** Whether the others can reach this instance, which is what offers the instance way. */
   canServe?: boolean;
+  /** The instance of the group whose relay this one calls over, by name. The card then speaks of that one instead of ParleyPort, and leaves ParleyPort's limit out. */
+  follows?: string;
   /** A way was picked. Picking the instance way means this instance serves. */
   onPick: (form: RelayForm) => void;
   onAddress: (address: string) => void;
@@ -106,6 +109,7 @@ export function RelayCard({
   checking = false,
   usage,
   canServe = false,
+  follows,
   onPick,
   onAddress,
   onProxy,
@@ -114,9 +118,10 @@ export function RelayCard({
   mark,
   hueIndex,
 }: RelayCardProps) {
-  const state = relayState({ form, connected, grouped, address, checking }, text);
-  const said = relaySaid(form, state.status, address, text);
-  const counter = relayLimitLine(form, routes, usage, text, lang);
+  const shown = relayShown(form, text, follows);
+  const state = relayState({ form: shown.form, connected, grouped, address, checking }, text);
+  const said = relaySaid(shown.form, state.status, address, shown.text);
+  const counter = relayLimitLine(shown.form, routes, shown.followed ? undefined : usage, text, lang);
   const [open, setOpen] = useState(false);
   const field = useId();
   const proxyField = useId();
@@ -142,7 +147,7 @@ export function RelayCard({
                   </Badge>
                 </span>
               </span>
-              <Raw html={relayRouteSvg(form, text, app, mark)} className="glim-relay-art" />
+              <Raw html={relayRouteSvg(shown.form, shown.text, app, mark, shown.followed)} className="glim-relay-art" />
               {said && (
                 <p className="glim-relay-said" data-relay="said" role="status">
                   {said}
@@ -161,7 +166,7 @@ export function RelayCard({
                 onChange={onPick}
               />
               <div className="glim-relay-way" data-relay="way">
-                {relayWayLines(form, text).map((line) => (
+                {relayWayLines(shown.form, shown.text).map((line) => (
                   <p key={line}>{line}</p>
                 ))}
               </div>
@@ -207,18 +212,18 @@ export function RelayCard({
           </div>
         </div>
       </Card>
-      {open && <RelayWindow text={text} form={form} mark={mark} command={ownRelay ?? RELAY_RUN_COMMAND} onClose={() => setOpen(false)} />}
+      {open && <RelayWindow text={shown.text} form={shown.form} markForm={shown.followed ? "instance" : form} mark={mark} command={ownRelay ?? RELAY_RUN_COMMAND} onClose={() => setOpen(false)} />}
     </div>
   );
 }
 
-function RelayWindow({ text, form, mark, command, onClose }: { text: RelayCardText; form: RelayForm; mark?: string; command: string; onClose: () => void }) {
+function RelayWindow({ text, form, markForm, mark, command, onClose }: { text: RelayCardText; form: RelayForm; markForm: RelayForm; mark?: string; command: string; onClose: () => void }) {
   const close = [{ label: text.close, labelKey: "common.close", glyph: <IconCheck />, primary: true, wayOut: true }];
   return (
     <Window title={relayWindowTitle(form, text)} className="glim-relay-window" text={{ cancel: text.close, close: text.close }} actions={close} onClose={onClose}>
       <section className="glim-relay-way" data-relay="way">
         <h4 className="glim-relay-way-head">
-          <Raw html={relayWayMark(form, mark)} className={form === "instance" && !mark ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} />
+          <Raw html={relayWayMark(markForm, mark)} className={markForm === "instance" && !mark ? "glim-relay-way-mark glim-relay-way-mark--glyph" : "glim-relay-way-mark"} />
           {relayWayTitle(form, text)}
         </h4>
         {relayWayLines(form, text).map((line) => (

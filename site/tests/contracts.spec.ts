@@ -8428,6 +8428,32 @@ test.describe("RelayCard", () => {
     await expect(picture.locator('[data-relay-node="relay"]')).toHaveCount(0);
   });
 
+  test("[relay-follows] while another instance serves the relay the card speaks of that one", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    const card = stage(page, "RelayCardFollows");
+    const home = (side: string) => card.locator(`.glim-relay-home [data-relay-node="${side}"]`);
+    for (const name of ["ParleyPort", "Self-hosted"]) {
+      await card.getByRole("radio", { name, exact: true }).click();
+      await expect(card.getByRole("radio", { name, exact: true })).toHaveAttribute("aria-checked", "true");
+      await expect(home("there")).toHaveCount(1);
+      await expect(card.locator('[data-relay-node="relay"]')).toHaveCount(0);
+      await expect(card.locator('[data-relay="said"]')).toHaveText("Your instances reach each other through your instance Cellar.");
+      await expect(card.locator('.glim-relay-side [data-relay="way"] p')).toHaveText(["Your instance Cellar serves your group as its relay. The others switch to it on their own."]);
+      await expect(card.locator('[data-relay="count"]')).toHaveText("No data limit, your own relay has no limit.");
+    }
+    await card.getByLabel("Address of your ParleyPort").fill("");
+    await expect(card.locator('[data-relay="state"]')).toHaveText("Connected");
+    await card.getByRole("button", { name: "Info & setup" }).click();
+    const more = page.getByRole("dialog", { name: "All about the relay of Cellar" });
+    await expect(more.locator(".glim-relay-way-head")).toHaveText("Cellar");
+    await expect(more.locator(".glim-relay-way-mark img")).toHaveCount(1);
+    await expect(more.locator('[data-relay="setup"] li')).toHaveCount(1);
+    await more.getByRole("button", { name: "Close" }).click();
+    await card.getByRole("radio", { name: "This instance", exact: true }).click();
+    await expect(home("here")).toHaveCount(1);
+    await expect(card.locator('[data-relay="said"]')).toHaveText("Your instances reach each other through this instance.");
+  });
+
   test("[relay-mark] the picture draws the app's own mark for both instances", async ({ page }) => {
     await open(page, "/components/relay-card");
     for (const side of ["here", "there"]) {

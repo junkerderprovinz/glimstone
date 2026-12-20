@@ -16,6 +16,7 @@ import {
   relaySaid,
   relaySees,
   relaySetupSteps,
+  relayShown,
   relayState,
   relayWayLines,
   relayWayMark,
@@ -75,6 +76,8 @@ const props = withDefaults(
     usage?: RelayUsage;
     /** Whether the others can reach this instance, which is what offers the instance way. */
     canServe?: boolean;
+    /** The instance of the group whose relay this one calls over, by name. The card then speaks of that one instead of ParleyPort, and leaves ParleyPort's limit out. */
+    follows?: string;
     /** A way was picked. Picking the instance way means this instance serves. */
     onPick: (form: RelayForm) => void;
     /** Offers the proxy field on the self-hosted way. Without a listener the card asks for no proxy. */
@@ -92,9 +95,11 @@ const props = withDefaults(
 );
 const emit = defineEmits<{ "update:address": [address: string] }>();
 
-const state = computed(() => relayState(props, props.text));
-const said = computed(() => relaySaid(props.form, state.value.status, props.address, props.text));
-const counter = computed(() => relayLimitLine(props.form, props.routes, props.usage, props.text, props.lang));
+const shown = computed(() => relayShown(props.form, props.text, props.follows));
+const markForm = computed(() => (shown.value.followed ? "instance" : props.form));
+const state = computed(() => relayState({ ...props, form: shown.value.form }, props.text));
+const said = computed(() => relaySaid(shown.value.form, state.value.status, props.address, shown.value.text));
+const counter = computed(() => relayLimitLine(shown.value.form, props.routes, shown.value.followed ? undefined : props.usage, props.text, props.lang));
 const ways = computed(() => relayWays(props.text, props.app, relayFormsFor(props.canServe)).map((w) => ({ id: w.form, label: w.label, glyph: glyph(w.form) })));
 const command = computed(() => props.ownRelay ?? RELAY_RUN_COMMAND);
 const field = useId();
@@ -136,13 +141,13 @@ const InfoGlyph = glyph("info");
                 <Badge :tone="state.tone" size="large">{{ state.word }}</Badge>
               </span>
             </span>
-            <span class="glim-relay-art" v-html="relayRouteSvg(form, text, app, mark)" />
+            <span class="glim-relay-art" v-html="relayRouteSvg(shown.form, shown.text, app, mark, shown.followed)" />
             <p v-if="said" class="glim-relay-said" data-relay="said" role="status">{{ said }}</p>
           </div>
           <div class="glim-relay-side">
             <Selector class="glim-relay-ways" activation="manual" equal-width button-height :label="text.title" :model-value="form" :items="ways" @update:model-value="onPick($event as RelayForm)" />
             <div class="glim-relay-way" data-relay="way">
-              <p v-for="line in relayWayLines(form, text)" :key="line">{{ line }}</p>
+              <p v-for="line in relayWayLines(shown.form, shown.text)" :key="line">{{ line }}</p>
             </div>
             <div class="glim-relay-count" data-relay="count">
               <Meter v-if="counter.value !== undefined" size="small" :value="counter.value" :label="counter.text" :value-text="counter.text" />
@@ -178,13 +183,13 @@ const InfoGlyph = glyph("info");
         </div>
       </div>
     </Card>
-    <Window v-if="open" class="glim-relay-window" :title="relayWindowTitle(form, text)" :text="{ cancel: text.close, close: text.close }" :actions="close" @close="open = false">
+    <Window v-if="open" class="glim-relay-window" :title="relayWindowTitle(shown.form, shown.text)" :text="{ cancel: text.close, close: text.close }" :actions="close" @close="open = false">
       <section class="glim-relay-way" data-relay="way">
         <h4 class="glim-relay-way-head">
-          <span :class="['glim-relay-way-mark', form === 'instance' && !mark && 'glim-relay-way-mark--glyph']" v-html="relayWayMark(form, mark)" />
-          {{ relayWayTitle(form, text) }}
+          <span :class="['glim-relay-way-mark', markForm === 'instance' && !mark && 'glim-relay-way-mark--glyph']" v-html="relayWayMark(markForm, mark)" />
+          {{ relayWayTitle(shown.form, shown.text) }}
         </h4>
-        <p v-for="line in relayWayLines(form, text)" :key="line">{{ line }}</p>
+        <p v-for="line in relayWayLines(shown.form, shown.text)" :key="line">{{ line }}</p>
       </section>
       <div class="glim-relay-groups">
         <section class="glim-relay-group" data-relay-group="info">
@@ -192,7 +197,7 @@ const InfoGlyph = glyph("info");
           <section class="glim-relay-routes" data-relay="routes">
             <p>{{ text.routesLead }}</p>
             <ol class="glim-relay-steps">
-              <li v-for="(route, i) in relayRoutes(form, text)" :key="route">
+              <li v-for="(route, i) in relayRoutes(shown.form, shown.text)" :key="route">
                 <span class="glim-relay-step-num">{{ i + 1 }}</span>
                 <div class="glim-relay-step"><p>{{ route }}</p></div>
               </li>
@@ -223,7 +228,7 @@ const InfoGlyph = glyph("info");
           <section class="glim-relay-box" data-relay="setup">
             <h4 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('settings', 18)" />{{ text.setupTitle }}</h4>
             <ol class="glim-relay-steps">
-              <li v-for="(step, i) in relaySetupSteps(form, text)" :key="step.text">
+              <li v-for="(step, i) in relaySetupSteps(shown.form, shown.text)" :key="step.text">
                 <span class="glim-relay-step-num">{{ i + 1 }}</span>
                 <div class="glim-relay-step">
                   <p>{{ step.text }}</p>
@@ -239,7 +244,7 @@ const InfoGlyph = glyph("info");
             <h4 class="glim-relay-box-head"><span class="glim-relay-glyph" v-html="relayGlyph('check', 18)" />{{ text.checkTitle }}</h4>
             <p>{{ text.checkLead }}</p>
             <ul class="glim-relay-list">
-              <li v-for="item in relayChecks(form, text)" :key="item"><span class="glim-relay-dot" v-html="relayGlyph('tick', 14)" />{{ item }}</li>
+              <li v-for="item in relayChecks(shown.form, shown.text)" :key="item"><span class="glim-relay-dot" v-html="relayGlyph('tick', 14)" />{{ item }}</li>
             </ul>
           </section>
         </section>

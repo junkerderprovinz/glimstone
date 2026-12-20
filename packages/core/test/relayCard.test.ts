@@ -20,6 +20,7 @@ import {
   relaySaid,
   relaySees,
   relaySetupSteps,
+  relayShown,
   relayState,
   relayUsageLine,
   relayLimitLine,
@@ -286,6 +287,32 @@ test('both ParleyPort ways show ParleyPort in the middle, the own one tagged sel
   assert.match(relayRouteSvg('own', de), /<text class="glim-relay-pill-text"[^>]*>selbstgehostet<\/text>/);
   assert.doesNotMatch(relayRouteSvg('instance', en), /ParleyPort/);
   assert.match(relayRouteSvg('instance', en), /glim-relay-home/);
+});
+
+test('an app that follows the relay of another instance shows that instance as the relay', () => {
+  const svg = relayRouteSvg('project', en, 'ArrowLoop', undefined, true);
+  assert.doesNotMatch(svg, /ParleyPort/);
+  assert.match(svg, /<g data-part="there" class="glim-art-l3"><g class="glim-relay-hop glim-relay-home"><g data-relay-node="there">.*?<g transform="translate\(300 114\)"><rect class="glim-relay-pill"/);
+  assert.match(svg, /<g data-part="here" class="glim-art-l2"><g data-relay-node="here">/);
+});
+
+test('while it follows, both ParleyPort ways say whose relay it is', () => {
+  for (const form of ['project', 'own'] as const) {
+    const { form: shown, text, followed } = relayShown(form, en, 'Cellar');
+    assert.equal(followed, true);
+    assert.equal(relaySaid(shown, 'ok', 'relay.lan', text), 'Your instances reach each other through your instance Cellar.');
+    assert.equal(relayWindowTitle(shown, text), 'All about the relay of Cellar');
+    assert.equal(relayWayTitle(shown, text), 'Cellar');
+    assert.deepEqual(relayWayLines(shown, text), ['Your instance Cellar serves your group as its relay. The others switch to it on their own.']);
+    assert.deepEqual(relaySetupSteps(shown, text), [{ text: 'There is nothing to set up. Your instance Cellar serves the group as its relay, and this one switches to it on its own.' }]);
+    assert.ok(relayRoutes(shown, text).includes(en.routeYggdrasilInstance));
+    assert.ok(relayChecks(shown, text).includes('Does a firewall or DNS filter block the address of Cellar?'));
+  }
+});
+
+test('an instance that serves the relay itself, or follows nobody, shows its own way', () => {
+  assert.deepEqual(relayShown('instance', en, 'Cellar'), { form: 'instance', text: en, followed: false });
+  assert.deepEqual(relayShown('own', en), { form: 'own', text: en, followed: false });
 });
 
 test('the letters travel only while the picture moves and rest where it stands still', () => {

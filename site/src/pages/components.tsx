@@ -1622,6 +1622,13 @@ const form = computed(() => relayFormOf(relay));
         Here the others cannot reach the instance either, so the picker offers two ways.
       </p>
       <Demo name="RelayCardDirect" />
+      <H2>While another instance is the relay</H2>
+      <p>
+        An instance whose group is served by another one calls over that one first, whichever ParleyPort is picked. Pass
+        its name as <code>follows</code>, and the picture, the words and the window speak of it instead of ParleyPort and
+        its limit. The picker keeps the picked way, and This instance always speaks for itself.
+      </p>
+      <Demo name="RelayCardFollows" />
       <H2>Behaviour</H2>
       <ContractTable of="RelayCard" />
       <H2>API</H2>

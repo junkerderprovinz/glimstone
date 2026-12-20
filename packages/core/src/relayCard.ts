@@ -39,6 +39,8 @@ export interface RelayCardText {
   projectLimits: string;
   ownSentence: string;
   instanceSentence: string;
+  /** What the way is while another instance serves the relay, with `{name}`. */
+  followedSentence: string;
   /** With `{used}` and `{daily}`. */
   usedToday: string;
   /** Today's traffic on a relay without a limit, with `{used}`. */
@@ -66,6 +68,8 @@ export interface RelayCardText {
   /** With `{host}`. */
   okOwn: string;
   okInstance: string;
+  /** With `{name}`. */
+  okFollowed: string;
   failProject: string;
   /** With `{host}`. */
   failOwn: string;
@@ -79,6 +83,8 @@ export interface RelayCardText {
   moreProject: string;
   moreOwn: string;
   moreInstance: string;
+  /** With `{name}`. */
+  moreFollowed: string;
   /** The window's two groups: what the way is, and how to set it up. */
   groupInfo: string;
   groupSetup: string;
@@ -105,6 +111,8 @@ export interface RelayCardText {
   setupInstanceReach: string;
   setupInstancePath: string;
   setupInstanceDone: string;
+  /** With `{name}`. */
+  setupFollowed: string;
   e2eTitle: string;
   e2e: string;
   seesTitle: string;
@@ -125,6 +133,8 @@ export interface RelayCardText {
   checkInstanceReach: string;
   checkInstanceProxy: string;
   checkInstanceFirewall: string;
+  /** With `{name}`. */
+  checkFollowedFilter: string;
   close: string;
   yourNetwork: string;
   otherNetwork: string;
@@ -165,6 +175,31 @@ export function relayWays(text: RelayCardText, app: string, forms: readonly Rela
 export function relayWayLines(form: RelayForm, text: RelayCardText): string[] {
   if (form === "project") return [text.projectSentence, text.projectLimits].filter(Boolean);
   return [form === "own" ? text.ownSentence : text.instanceSentence];
+}
+
+/**
+ * What the card shows. While another instance of the group serves the relay,
+ * this one calls over it whichever ParleyPort is picked, so the card keeps the
+ * picked way in its selector and tells the rest about the instance `follows` names.
+ */
+export function relayShown(form: RelayForm, text: RelayCardText, follows?: string): { form: RelayForm; text: RelayCardText; followed: boolean } {
+  if (!follows || form === "instance") return { form, text, followed: false };
+  const name = { name: follows };
+  return {
+    form: "project",
+    followed: true,
+    text: {
+      ...text,
+      project: follows,
+      projectSentence: fill(text.followedSentence, name),
+      projectLimits: "",
+      okProject: fill(text.okFollowed, name),
+      moreProject: fill(text.moreFollowed, name),
+      routeYggdrasil: text.routeYggdrasilInstance,
+      setupProject: fill(text.setupFollowed, name),
+      checkProjectFilter: fill(text.checkFollowedFilter, name),
+    },
+  };
 }
 
 /** How the relay is doing, as the badge at the card's top right says. Without a group nothing is dialled. */
@@ -424,16 +459,22 @@ const part = (name: string, layer: number, inner: string) => `<g data-part="${na
  * the theme's tokens through its classes, takes the hue of the card it sits
  * in, comes together from its depths like every picture and moves only where
  * the motion engine lets it. `mark` is the app's own logo as a URL or data URI.
+ * With `followed` the instance in the other network is the relay.
  */
-export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", mark?: string): string {
+export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", mark?: string, followed = false): string {
+  const relay = form === "instance" ? "here" : followed ? "there" : undefined;
   const areas = part("networks", 0, area(8, text.yourNetwork) + area(248, text.otherNetwork));
   let body: string;
-  if (form === "instance") {
+  if (relay) {
+    const node = (side: "here" | "there", x: number) => {
+      const drawn = instance(x - 28, 42, side, mark);
+      return side === relay ? part(side, 3, `<g class="glim-relay-hop glim-relay-home">${drawn}</g>` + pill(x, 114, text.relay)) : part(side, 2, drawn);
+    };
     body =
       areas +
-      part("way", 1, way("M90 70 Q180 46 270 70") + at(60, 70, '<circle class="glim-relay-ring glim-relay-home" r="34"/>')) +
-      part("here", 3, `<g class="glim-relay-hop glim-relay-home">${instance(32, 42, "here", mark)}</g>` + pill(60, 114, text.relay)) +
-      part("there", 2, instance(272, 42, "there", mark)) +
+      part("way", 1, way("M90 70 Q180 46 270 70") + at(relay === "here" ? 60 : 300, 70, '<circle class="glim-relay-ring glim-relay-home" r="34"/>')) +
+      node("here", 60) +
+      node("there", 300) +
       part("letters", 4, travel("M90 70 Q180 46 270 70", "arc") + travel("M270 70 Q180 46 90 70", "arc", true) + parked(180, 58));
   } else {
     body =
@@ -459,6 +500,6 @@ export function relayRouteSvg(form: RelayForm, text: RelayCardText, app = "", ma
           parked(231, 75),
       );
   }
-  const label = esc(fill(text[PIC[form]], { app }));
+  const label = esc(fill(text[PIC[relay ? "instance" : form]], { app }));
   return `<svg class="glim-relay-picture glim-art glim-art-scene" viewBox="0 0 360 166" role="img" aria-label="${label}">${body}</svg>`;
 }
