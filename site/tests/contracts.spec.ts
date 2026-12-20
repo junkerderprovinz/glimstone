@@ -8270,6 +8270,18 @@ test.describe("RelayCard", () => {
     await expect(field).toHaveCount(0);
   });
 
+  test("[relay-address] Address missing stands right under the field in a wide card", async ({ page }) => {
+    await page.setViewportSize({ width: 1983, height: 1000 });
+    await open(page, "/components/relay-card");
+    await pick(page, "Self-hosted");
+    const field = demo(page).getByLabel("Address of your ParleyPort");
+    await field.fill("");
+    const box = (l: Locator) => l.evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
+    const line = demo(page).locator('[data-relay="address"] .glim-field-error');
+    await line.evaluate((e) => Promise.all(e.getAnimations().map((a) => a.finished)));
+    expect((await box(line.locator("svg"))).top - (await box(field)).bottom).toBeLessThan(16);
+  });
+
   test("[relay-plaintext] an address without TLS gets a warning that can be dismissed for that address", async ({ page }) => {
     await open(page, "/components/relay-card");
     await pick(page, "Self-hosted");

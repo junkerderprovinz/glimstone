@@ -5521,6 +5521,9 @@
   /* A grid row can be sized while a line under a field still wraps, and the
      field would then give up the height the line takes. */
   .glim-relay-control > * { flex: none; }
+  /* The error line's basis asks for a row's full width, which in this column
+     would be its full height. */
+  .glim-relay-control > .glim-field-error { flex-basis: auto; }
   .glim-relay-control > label,
   .glim-relay-label {
     font-size: var(--text-subline);
