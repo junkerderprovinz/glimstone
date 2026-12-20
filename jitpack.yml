@@ -1,0 +1,5 @@
+# The Compose library sits in packages/compose, so JitPack builds it there.
+jdk:
+  - openjdk21
+install:
+  - cd packages/compose && ./gradlew --no-daemon :glimstone:publishToMavenLocal
