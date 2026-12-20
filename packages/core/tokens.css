@@ -9276,6 +9276,9 @@
     .glim-connection-tile { width: 4.5rem; }
     .glim-connection-mark { width: 2rem; height: 2rem; }
     .glim-connection-main { padding-inline: var(--space-6); }
+    /* One or two buttons leave the status enough room to stand beside it. A
+       third would break an address in two, and a space meter needs the width. */
+    .glim-connection-foot:not(:has(.glim-connection-actions > :nth-child(3), .glim-meter-space)) > .glim-connection-about { flex-basis: 5rem; }
   }
   /* A contrast theme forces the ground and the glyphs but not a mark's inline
      fills, which would stay white on its white. */

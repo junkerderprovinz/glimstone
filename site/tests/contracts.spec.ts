@@ -5848,6 +5848,26 @@ test.describe("ConnectionRow", () => {
       expect(await b.evaluate((e) => Math.abs(e.getBoundingClientRect().width - e.getBoundingClientRect().height) < 1)).toBe(true);
     }
   });
+
+  test("[connection-phone] on a phone a row with two buttons keeps them beside its status", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/connection-row");
+    const registry = row(page, "GitHub Container Registry");
+    const box = (part: string) => registry.locator(part).evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
+    const about = await box(".glim-connection-about");
+    const actions = await box(".glim-connection-actions");
+    expect(actions.top).toBeLessThan(about.bottom);
+    expect(actions.left).toBeGreaterThanOrEqual(about.right);
+  });
+
+  test("[connection-phone] on a phone three buttons stand under the status, which keeps the row's width", async ({ page }) => {
+    await page.setViewportSize({ width: 430, height: 932 });
+    await open(page, "/components/connection-row");
+    const box = (part: string) => row(page, "Nextcloud").locator(part).evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
+    const about = await box(".glim-connection-about");
+    expect((await box(".glim-connection-actions")).top).toBeGreaterThanOrEqual(about.bottom);
+    expect(about.width).toBeCloseTo((await box(".glim-connection-foot")).width, 0);
+  });
 });
 
 test.describe("ConnectionRow targets", () => {

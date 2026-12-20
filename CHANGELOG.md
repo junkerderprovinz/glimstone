@@ -37,6 +37,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **`ConflictSides` says what goes to the trash above Keep both.** The line belongs to the two Keep buttons, so it stands centred under the sides and Keep both files under it, since keeping both sends nothing to the trash.
 - **The inner arc of `BusyRing` turns a full round without jumping back.** Its resting offset stands in `rotate`, where the turning `transform` cannot overwrite it.
 - **`RelayCard` without `usage` no longer claims that the relay has no limit.** On ParleyPort the line is left out until the app passes today's traffic. An app that left `usage` out because an instance of its group is the relay passes that instance's name as `follows`.
+- **A `ConnectionRow` with one or two buttons keeps them beside its status on a phone.** They dropped onto a line of their own. Rows with three buttons or a space meter still set them under the status.
 
 ## 5.2.3 - 2026-12-18
 
