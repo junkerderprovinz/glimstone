@@ -211,9 +211,9 @@ test('a relay with a daily limit counts today against it, and why, while a membe
   assert.deepEqual(relayLimitLine('project', ['relay'], { used: 45e6 }, en, 'en'), { text: 'Transferred today: 45 MB' });
 });
 
-test('a ParleyPort way without usage follows a relay of the group, which has no limit', () => {
-  assert.deepEqual(relayLimitLine('project', ['relay'], undefined, en, 'en'), { text: 'No data limit, your own relay has no limit.' });
-  assert.deepEqual(relayLimitLine('project', [], undefined, en, 'en'), { text: 'No data limit, your own relay has no limit.' });
+test('ParleyPort without usage says nothing about a limit', () => {
+  assert.deepEqual(relayLimitLine('project', ['relay'], undefined, en, 'en'), { text: '' });
+  assert.deepEqual(relayLimitLine('project', [], undefined, en, 'en'), { text: '' });
 });
 
 test('without a member on the relay, or on a relay without a limit, the line says there is no data limit and why', () => {

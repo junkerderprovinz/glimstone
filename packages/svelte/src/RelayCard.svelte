@@ -27,7 +27,7 @@
     grouped?: boolean;
     /** A check runs right now, started by onRefresh or by the app itself. */
     checking?: boolean;
-    /** What went through the relay today, both directions, with the daily limit where there is one. */
+    /** What went through the relay today, both directions, with the daily limit where there is one. Without it ParleyPort shows no limit line. */
     usage?: RelayUsage;
     /** Whether the others can reach this instance, which is what offers the instance way. */
     canServe?: boolean;
@@ -127,7 +127,7 @@
   const markForm = $derived(shown.followed ? "instance" : form);
   const relay = $derived(relayState({ form: shown.form, connected, grouped, address, checking }, text));
   const said = $derived(relaySaid(shown.form, relay.status, address, shown.text));
-  const counter = $derived(relayLimitLine(shown.form, routes, shown.followed ? undefined : usage, text, lang));
+  const counter = $derived(relayLimitLine(markForm, routes, usage, text, lang));
   const ways = $derived(relayWays(text, app, relayFormsFor(canServe)).map((w) => ({ id: w.form, label: w.label, glyph: glyph(w.form) })));
   const command = $derived(ownRelay ?? RELAY_RUN_COMMAND);
   const field = $props.id();
@@ -171,10 +171,12 @@
           <div class="glim-relay-way" data-relay="way">
             {#each relayWayLines(shown.form, shown.text) as line (line)}<p>{line}</p>{/each}
           </div>
-          <div class="glim-relay-count" data-relay="count">
-            {#if counter.value !== undefined}<Meter size="small" value={counter.value} label={counter.text} valueText={counter.text} />{/if}
-            <span class="glim-num">{counter.text}</span>
-          </div>
+          {#if counter.text}
+            <div class="glim-relay-count" data-relay="count">
+              {#if counter.value !== undefined}<Meter size="small" value={counter.value} label={counter.text} valueText={counter.text} />{/if}
+              <span class="glim-num">{counter.text}</span>
+            </div>
+          {/if}
           {#if form === "own"}
             <div class="glim-relay-control" data-relay="address">
               <label for={field}>{text.address}</label>

@@ -73,7 +73,7 @@ export interface RelayCardProps {
   grouped?: boolean;
   /** A check runs right now, started by onRefresh or by the app itself. */
   checking?: boolean;
-  /** What went through the relay today, both directions, with the daily limit where there is one. */
+  /** What went through the relay today, both directions, with the daily limit where there is one. Without it ParleyPort shows no limit line. */
   usage?: RelayUsage;
   /** Whether the others can reach this instance, which is what offers the instance way. */
   canServe?: boolean;
@@ -121,7 +121,7 @@ export function RelayCard({
   const shown = relayShown(form, text, follows);
   const state = relayState({ form: shown.form, connected, grouped, address, checking }, text);
   const said = relaySaid(shown.form, state.status, address, shown.text);
-  const counter = relayLimitLine(shown.form, routes, shown.followed ? undefined : usage, text, lang);
+  const counter = relayLimitLine(shown.followed ? "instance" : shown.form, routes, usage, text, lang);
   const [open, setOpen] = useState(false);
   const field = useId();
   const proxyField = useId();
@@ -170,10 +170,12 @@ export function RelayCard({
                   <p key={line}>{line}</p>
                 ))}
               </div>
-              <div className="glim-relay-count" data-relay="count">
-                {counter.value !== undefined && <Meter size="small" value={counter.value} label={counter.text} valueText={counter.text} />}
-                <span className="glim-num">{counter.text}</span>
-              </div>
+              {counter.text && (
+                <div className="glim-relay-count" data-relay="count">
+                  {counter.value !== undefined && <Meter size="small" value={counter.value} label={counter.text} valueText={counter.text} />}
+                  <span className="glim-num">{counter.text}</span>
+                </div>
+              )}
               {form === "own" && (
                 <div className="glim-relay-control" data-relay="address">
                   <label htmlFor={field}>{text.address}</label>

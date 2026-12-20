@@ -8221,6 +8221,16 @@ test.describe("RelayCard", () => {
     expect(line.y).toBeGreaterThan(way.y + way.height - 1);
   });
 
+  test("[relay-usage-unknown] ParleyPort without today's traffic draws no limit line, and an own relay keeps its line", async ({ page }) => {
+    await open(page, "/components/relay-card");
+    const direct = stage(page, "RelayCardDirect");
+    const line = direct.locator('[data-relay="count"]');
+    await expect(line).toHaveText("No data limit, your own relay has no limit.");
+    await direct.getByRole("radio", { name: "ParleyPort", exact: true }).click();
+    await expect(direct.getByRole("radio", { name: "ParleyPort", exact: true })).toHaveAttribute("aria-checked", "true");
+    await expect(line).toHaveCount(0);
+  });
+
   test("[relay-address] only the self-hosted way asks for an address", async ({ page }) => {
     await open(page, "/components/relay-card");
     const field = demo(page).getByLabel("Address of your ParleyPort");

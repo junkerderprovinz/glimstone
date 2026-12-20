@@ -73,7 +73,7 @@ export interface RelayCardProps {
   grouped?: boolean;
   /** A check runs right now, started by onRefresh or by the app itself. */
   checking?: boolean;
-  /** What went through the relay today, both directions, with the daily limit where there is one. */
+  /** What went through the relay today, both directions, with the daily limit where there is one. Without it ParleyPort shows no limit line. */
   usage?: RelayUsage;
   /** Whether the others can reach this instance, which is what offers the instance way. */
   canServe?: boolean;
@@ -99,7 +99,7 @@ export function RelayCard(props: RelayCardProps) {
   const shown = createMemo(() => relayShown(p.form, p.text, p.follows));
   const state = createMemo(() => relayState({ form: shown().form, connected: p.connected, grouped: p.grouped, address: p.address, checking: p.checking }, p.text));
   const said = createMemo(() => relaySaid(shown().form, state().status, p.address, shown().text));
-  const counter = createMemo(() => relayLimitLine(shown().form, p.routes, shown().followed ? undefined : p.usage, p.text, p.lang));
+  const counter = createMemo(() => relayLimitLine(shown().followed ? "instance" : shown().form, p.routes, p.usage, p.text, p.lang));
   const [open, setOpen] = createSignal(false);
   const field = createUniqueId();
   const proxyField = createUniqueId();
@@ -148,12 +148,14 @@ export function RelayCard(props: RelayCardProps) {
               <div class="glim-relay-way" data-relay="way">
                 <For each={relayWayLines(shown().form, shown().text)}>{(line) => <p>{line}</p>}</For>
               </div>
-              <div class="glim-relay-count" data-relay="count">
-                <Show when={counter().value !== undefined}>
-                  <Meter size="small" value={counter().value ?? 0} label={counter().text} valueText={counter().text} />
-                </Show>
-                <span class="glim-num">{counter().text}</span>
-              </div>
+              <Show when={counter().text}>
+                <div class="glim-relay-count" data-relay="count">
+                  <Show when={counter().value !== undefined}>
+                    <Meter size="small" value={counter().value ?? 0} label={counter().text} valueText={counter().text} />
+                  </Show>
+                  <span class="glim-num">{counter().text}</span>
+                </div>
+              </Show>
               <Show when={p.form === "own"}>
                 <div class="glim-relay-control" data-relay="address">
                   <label for={field}>{p.text.address}</label>

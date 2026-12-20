@@ -36,6 +36,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **`ConflictSides` takes a size it does not know yet.** `size` in `ConflictVersion` is optional, and a side without one reads Not known yet in the quieter ink instead of 0 B, and the size is not marked as differing. Core adds `conflictSize` and `componentText(lang).conflictSides.sizeUnknown` in all 42 languages.
 - **`ConflictSides` says what goes to the trash above Keep both.** The line belongs to the two Keep buttons, so it stands centred under the sides and Keep both files under it, since keeping both sends nothing to the trash.
 - **The inner arc of `BusyRing` turns a full round without jumping back.** Its resting offset stands in `rotate`, where the turning `transform` cannot overwrite it.
+- **`RelayCard` without `usage` no longer claims that the relay has no limit.** On ParleyPort the line is left out until the app passes today's traffic. An app that left `usage` out because an instance of its group is the relay passes that instance's name as `follows`.
 
 ## 5.2.3 - 2026-12-18
 

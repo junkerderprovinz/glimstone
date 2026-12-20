@@ -72,7 +72,7 @@ const props = withDefaults(
     grouped?: boolean;
     /** A check runs right now, started by onRefresh or by the app itself. */
     checking?: boolean;
-    /** What went through the relay today, both directions, with the daily limit where there is one. */
+    /** What went through the relay today, both directions, with the daily limit where there is one. Without it ParleyPort shows no limit line. */
     usage?: RelayUsage;
     /** Whether the others can reach this instance, which is what offers the instance way. */
     canServe?: boolean;
@@ -99,7 +99,7 @@ const shown = computed(() => relayShown(props.form, props.text, props.follows));
 const markForm = computed(() => (shown.value.followed ? "instance" : props.form));
 const state = computed(() => relayState({ ...props, form: shown.value.form }, props.text));
 const said = computed(() => relaySaid(shown.value.form, state.value.status, props.address, shown.value.text));
-const counter = computed(() => relayLimitLine(shown.value.form, props.routes, shown.value.followed ? undefined : props.usage, props.text, props.lang));
+const counter = computed(() => relayLimitLine(markForm.value, props.routes, props.usage, props.text, props.lang));
 const ways = computed(() => relayWays(props.text, props.app, relayFormsFor(props.canServe)).map((w) => ({ id: w.form, label: w.label, glyph: glyph(w.form) })));
 const command = computed(() => props.ownRelay ?? RELAY_RUN_COMMAND);
 const field = useId();
@@ -149,7 +149,7 @@ const InfoGlyph = glyph("info");
             <div class="glim-relay-way" data-relay="way">
               <p v-for="line in relayWayLines(shown.form, shown.text)" :key="line">{{ line }}</p>
             </div>
-            <div class="glim-relay-count" data-relay="count">
+            <div v-if="counter.text" class="glim-relay-count" data-relay="count">
               <Meter v-if="counter.value !== undefined" size="small" :value="counter.value" :label="counter.text" :value-text="counter.text" />
               <span class="glim-num">{{ counter.text }}</span>
             </div>

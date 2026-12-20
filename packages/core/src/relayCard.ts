@@ -267,12 +267,13 @@ export function relayUsageLine(usage: RelayUsage, text: RelayCardText, lang: str
 /**
  * The line under the way. Members that reach each other without a relay have no
  * limit, whichever relay the app follows. Once traffic crosses a relay, only
- * ParleyPort's own relay counts it against a daily limit, and without usage the
- * app follows a relay of the group instead.
+ * ParleyPort's own relay counts it against a daily limit. The text is empty on
+ * ParleyPort without usage, where the way's own line names the limits already.
  */
 export function relayLimitLine(form: RelayForm, routes: readonly RelayRoute[], usage: RelayUsage | undefined, text: RelayCardText, lang: string): { text: string; value?: number } {
   if (routes.length > 0 && !routes.includes("relay")) return { text: routes.includes("yggdrasil") ? text.noLimitYggdrasil : text.noLimitLan };
-  if (form !== "project" || !usage) return { text: text.noLimitOwn };
+  if (form !== "project") return { text: text.noLimitOwn };
+  if (!usage) return { text: "" };
   const counter = relayCounter(usage, text, lang);
   return counter.value === undefined ? counter : { ...counter, text: fill(text.limitReason, { usage: counter.text }) };
 }
