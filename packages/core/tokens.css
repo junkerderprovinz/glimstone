@@ -9334,7 +9334,7 @@
   }
   .glim-copy > .glim-input { flex: 1; }
 
-  /* A confirm button (ConfirmButton) rests in the accent like every button.
+  /* A confirm button (ConfirmButton) rests in the tone of the buttons around it.
      Armed by its first press it takes the solid danger hue, so the next
      press plainly does it, and a deeper fill drains
      over the time it waits before it falls back. The deeper fill moves away

@@ -1,5 +1,5 @@
 import { createEffect, createSignal, mergeProps, onCleanup, splitProps, type JSX } from "solid-js";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
 // A button for an action that cannot be undone. The first press arms it and
@@ -22,6 +22,8 @@ export interface ConfirmButtonProps
   /** Called on the second press. */
   onConfirm: () => void;
   glyph?: JSX.Element;
+  /** How it looks at rest; "accent" only for a window's main button. */
+  tone?: ConfirmTone;
   variant?: ButtonVariant;
   size?: ButtonSize;
   disabled?: boolean;
@@ -33,8 +35,8 @@ export interface ConfirmButtonProps
 }
 
 export function ConfirmButton(props: ConfirmButtonProps) {
-  const merged = mergeProps({ verb: "delete", text: CONFIRM_BUTTON_TEXT } as const, props);
-  const [, rest] = splitProps(merged, ["label", "labelKey", "verb", "question", "text", "onConfirm", "glyph", "variant", "size", "disabled", "busy", "compact", "fit", "class", "aria-label"]);
+  const merged = mergeProps({ verb: "delete", text: CONFIRM_BUTTON_TEXT, tone: "neutral" } as const, props);
+  const [, rest] = splitProps(merged, ["label", "labelKey", "verb", "question", "text", "onConfirm", "glyph", "tone", "variant", "size", "disabled", "busy", "compact", "fit", "class", "aria-label"]);
   const [armed, setArmed] = createSignal(false);
   let root!: HTMLSpanElement;
   const asked = () => confirmLabel(merged.text, merged.verb, merged.question);
@@ -61,7 +63,8 @@ export function ConfirmButton(props: ConfirmButtonProps) {
         label={armed() ? asked() : merged.label}
         labelKey={merged.labelKey}
         glyph={merged.glyph}
-        tone="accent"
+        // The surface tones tint their glyph on hover, which would vanish into the red.
+        tone={armed() ? "accent" : merged.tone}
         variant={merged.variant}
         size={merged.size}
         disabled={merged.disabled}

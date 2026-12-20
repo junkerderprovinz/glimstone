@@ -555,6 +555,7 @@ test.describe("ConfirmDialog", () => {
     await openDialog(page);
     const dialog = page.getByRole("dialog", { name: "Confirm" });
     const yes = dialog.locator('[data-glim="ConfirmButton"] button');
+    await expect(yes).toHaveClass(/glim-btn--accent/);
     await yes.click();
     await expect(yes).toHaveClass(/glim-confirm-button--armed/);
     await expect(yes).toHaveText(/Really delete\?/);
@@ -6106,12 +6107,32 @@ test.describe("ConfirmButton", () => {
     expect((await nth(page, 2).boundingBox())!.width).toBe(rest);
   });
 
-  test("[confirm-rest] at rest it wears the accent like every other button", async ({ page }) => {
-    await open(page, "/components/confirm-button");
+  test("[confirm-rest] it rests like the buttons around it and takes colour under the pointer", async ({ page }) => {
+    await open(page, "/components/confirm-button", { labels: "textGlyph" });
+    const accent = await token(demo(page), "--accent");
+    const ground = (i: number) => nth(page, i).evaluate((b) => getComputedStyle(b).backgroundColor);
+    const ink = (i: number) => nth(page, i).locator(".glim-btn-glyph").evaluate((g) => getComputedStyle(g).color);
     for (const i of [0, 1, 2]) {
-      await expect(nth(page, i)).toHaveClass(/glim-btn--accent/);
-      await expect(nth(page, i)).not.toHaveClass(/glim-btn--danger/);
+      await page.mouse.move(0, 0);
+      const [rest, mark] = [await ground(i), await ink(i)];
+      expect(rest).toBe(await token(demo(page), "--stone-surface3"));
+      expect(rest).not.toBe(accent);
+      await nth(page, i).hover();
+      await expect.poll(() => ground(i)).not.toBe(rest);
+      await expect.poll(() => ink(i)).not.toBe(mark);
     }
+  });
+
+  test("[confirm-ask-ink] the glyph of an asking button takes the ink of its words, under the pointer too", async ({ page }) => {
+    await open(page, "/components/confirm-button", { labels: "textGlyph" });
+    await nth(page, 0).hover();
+    await nth(page, 0).click();
+    await expect(nth(page, 0)).toHaveClass(/glim-confirm-button--armed/);
+    const fault = await token(demo(page), "--status-fail-solid");
+    await expect.poll(() => nth(page, 0).evaluate((b) => getComputedStyle(b).backgroundColor)).toBe(fault);
+    await expect
+      .poll(() => nth(page, 0).evaluate((b) => getComputedStyle(b.querySelector(".glim-btn-glyph")!).color === getComputedStyle(b).color))
+      .toBe(true);
   });
 
   test("[confirm-glyph] a glyph-only button rests narrow and grows to ask in words", async ({ page }) => {

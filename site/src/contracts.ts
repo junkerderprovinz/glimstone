@@ -69,7 +69,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "dialog-backdrop", when: "A click lands outside the window", then: "It cancels." },
       { id: "dialog-leave", when: "The window closes", then: "It fades and sinks 4px in two thirds of the time it took to come, as an inert copy that takes no clicks, and at motion off it goes at once." },
       { id: "dialog-question", when: "The message opens with a question", then: "The question leads in the text colour at 16px, and what follows stands under it, smaller and quieter, in a window 400px wide." },
-      { id: "dialog-ask", when: "confirmAsk is given and Confirm is pressed once", then: "Confirm asks once more, as a ConfirmButton does, in the danger hue with its draining fill. Only the second press answers yes." },
+      { id: "dialog-ask", when: "confirmAsk is given and Confirm is pressed once", then: "Confirm, the window's main button in the accent, asks once more, as a ConfirmButton does, in the danger hue with its draining fill. Only the second press answers yes." },
       { id: "dialog-ask-escape", keys: ["Escape"], when: "Confirm asks and has focus", then: "It rests again, and the window stays open. A second Escape cancels." },
     ],
   },
@@ -719,7 +719,8 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "confirm-arm", keys: ["Enter", "Space"], when: "It is pressed once", then: "Its words turn into the question, such as \"Really delete?\", it takes the solid danger hue, and a status line reads the question and \"Press again to confirm.\"" },
       { id: "confirm-fire", when: "It is pressed again while it asks", then: "The action happens, and the button rests again." },
-      { id: "confirm-rest", when: "It rests", then: "It wears the accent like every other button. Only the question turns it red." },
+      { id: "confirm-rest", when: "It rests", then: "It looks like the buttons around it: a surface fill with a grey glyph, which takes the accent under the pointer. Only the question turns it red." },
+      { id: "confirm-ask-ink", when: "It asks, under the pointer or not", then: "Its glyph wears the ink of its words on the danger fill." },
       { id: "confirm-width", when: "Its words turn into the question", then: "It rests as wide as its own words and glyph, grows to show the question while it asks, and shrinks back once it rests." },
       { id: "confirm-name", when: "The app names the button with aria-label or gives it data attributes", then: "The button itself carries them, so a screen reader hears which row it removes. While it asks, its name is the question followed by that name." },
       { id: "confirm-glyph", when: "It shows its glyph alone", then: "It rests as narrow as any glyph button and grows to show the question in words while it asks." },

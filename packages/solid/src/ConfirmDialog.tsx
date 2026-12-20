@@ -126,6 +126,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
                 label={props.confirmLabel}
                 labelKey={props.confirmLabelKey ?? null}
                 glyph={props.confirmGlyph}
+                tone="accent"
                 verb={ask().verb}
                 question={ask().question}
                 text={ask().text}

@@ -925,3 +925,7 @@ A button with words held the width of its question even at rest, so pressing it 
 ## Confirmations: the second press, never a window
 
 Rule 58 had a ConfirmButton ask on a second press, while "Destructive and confirmable actions" still called for a card window that states the stakes. An app that followed the section put a ConfirmButton inside a confirm window, and Junker turned it down on 2026-12-19 in KnightLoader: „wieso kommt hier ein fenster zur nachfrage? das geht anders!“ A bare yes or no asks on the button that starts the action, and the question carries the stakes. A window stays only when it holds something of its own, such as an import preview, a form or a choice, and its commit is then a ConfirmButton. A delete in a menu asks in place the same way.
+
+## ConfirmButton: no colour at rest
+
+A ConfirmButton rested in the accent, so a Remove on every card put a filled yellow button on each of them, louder than the card's own actions. Junker turned that down on 2026-12-20 on KnightLoader's Instances page: „nein der button soll nicht immer gelb sein. der soll sich verhalten wie die andern button und nur bei hover farbig werden“ It replaces the choice of 2026-12-14 that a delete button always wears the accent. The button takes `tone`, neutral unless the app says otherwise, and `ConfirmDialog` passes the accent for its Confirm, which is the one main button of that window. The red of the question stays.
