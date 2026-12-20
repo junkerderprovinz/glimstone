@@ -48,7 +48,7 @@ export const vi: ComponentWords = {
     goTo: "Trang chiếu {index}",
   },
   marquee: { pause: "Tạm dừng", resume: "Tiếp tục" },
-  tour: { back: "Quay lại", next: "Tiếp", close: "Đóng", progress: "{step} trên {steps}" },
+  tour: { back: "Quay lại", next: "Tiếp", close: "Đóng", skip: "Bỏ qua", progress: "{step} trên {steps}" },
   floatingPanel: { minimize: "Thu nhỏ", maximize: "Phóng to", restore: "Khôi phục", close: "Đóng" },
   signaturePad: { area: "Chữ ký", clear: "Xóa sạch" },
   passwordField: { show: "Hiện", hide: "Ẩn", confirm: "Xác nhận mật khẩu", mismatch: "Mật khẩu không khớp", again: "Nhập lại" },

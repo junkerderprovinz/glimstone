@@ -43,7 +43,7 @@ export const is: ComponentWords = {
   },
   carousel: { previous: "Fyrri glæra", next: "Næsta glæra", slide: "{index} af {count}", goTo: "Glæra {index}" },
   marquee: { pause: "Gera hlé", resume: "Halda áfram" },
-  tour: { back: "Til baka", next: "Áfram", close: "Loka", progress: "{step} af {steps}" },
+  tour: { back: "Til baka", next: "Áfram", close: "Loka", skip: "Sleppa", progress: "{step} af {steps}" },
   floatingPanel: { minimize: "Lágmarka", maximize: "Hámarka", restore: "Endurheimta", close: "Loka" },
   signaturePad: { area: "Undirskrift", clear: "Hreinsa" },
   passwordField: { show: "Sýna", hide: "Fela", confirm: "Staðfesta lykilorð", mismatch: "Lykilorðin stemma ekki", again: "Einu sinni enn" },

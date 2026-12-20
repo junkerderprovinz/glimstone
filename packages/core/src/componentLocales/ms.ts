@@ -53,7 +53,7 @@ export const ms: ComponentWords = {
     goTo: "Slaid {index}",
   },
   marquee: { pause: "Jeda", resume: "Sambung" },
-  tour: { back: "Kembali", next: "Seterusnya", close: "Tutup", progress: "{step} daripada {steps}" },
+  tour: { back: "Kembali", next: "Seterusnya", close: "Tutup", skip: "Langkau", progress: "{step} daripada {steps}" },
   floatingPanel: { minimize: "Kecilkan", maximize: "Besarkan", restore: "Pulihkan", close: "Tutup" },
   signaturePad: { area: "Tandatangan", clear: "Kosongkan" },
   passwordField: { show: "Tunjukkan", hide: "Sembunyikan", confirm: "Sahkan kata laluan", mismatch: "Kata laluan tidak sepadan", again: "Sekali lagi" },

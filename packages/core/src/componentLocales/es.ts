@@ -59,7 +59,7 @@ export const es: ComponentWords = {
     goTo: "Diapositiva {index}",
   },
   marquee: { pause: "Pausar", resume: "Reanudar" },
-  tour: { back: "Atrás", next: "Siguiente", close: "Cerrar", progress: "{step} de {steps}" },
+  tour: { back: "Atrás", next: "Siguiente", close: "Cerrar", skip: "Omitir", progress: "{step} de {steps}" },
   floatingPanel: { minimize: "Minimizar", maximize: "Maximizar", restore: "Restaurar", close: "Cerrar" },
   signaturePad: { area: "Firma", clear: "Borrar" },
   passwordField: { show: "Mostrar", hide: "Ocultar", confirm: "Confirmar contraseña", mismatch: "Las contraseñas no coinciden", again: "Otra vez" },

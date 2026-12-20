@@ -7,6 +7,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 ## ✨ Added
 
 - **`formatRate`** in the core writes a speed such as a live download in the units and steps of `formatFileSize`: `formatRate(2458, "en")` is 2.4 kB/s.
+- **`Tour` steps take an `action`, the tour takes `onStep`, and every step but the last shows Skip**, in React, Vue, Solid and Svelte (`@step` in Vue). A step's own action, such as Open, stands quiet before Back. Skip stands quiet at the start of the foot and ends the tour. The part a step points at still takes a press while the tour stays on the step. Core adds `TourAction`, and `componentText(lang).tour` gains `skip` in all 42 languages, so an app with its own table adds the word.
 
 ## 🎨 Design
 

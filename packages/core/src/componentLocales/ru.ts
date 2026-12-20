@@ -60,7 +60,7 @@ export const ru: ComponentWords = {
     goTo: "Слайд {index}",
   },
   marquee: { pause: "Приостановить", resume: "Продолжить" },
-  tour: { back: "Назад", next: "Далее", close: "Закрыть", progress: "{step} из {steps}" },
+  tour: { back: "Назад", next: "Далее", close: "Закрыть", skip: "Пропустить", progress: "{step} из {steps}" },
   floatingPanel: { minimize: "Свернуть", maximize: "Развернуть", restore: "Восстановить", close: "Закрыть" },
   signaturePad: { area: "Подпись", clear: "Очистить" },
   passwordField: { show: "Показать", hide: "Скрыть", confirm: "Подтвердите пароль", mismatch: "Пароли не совпадают", again: "Ещё раз" },

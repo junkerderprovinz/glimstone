@@ -48,7 +48,7 @@ export const eu: ComponentWords = {
     goTo: "{index}. diapositiba",
   },
   marquee: { pause: "Pausatu", resume: "Jarraitu" },
-  tour: { back: "Atzera", next: "Hurrengoa", close: "Itxi", progress: "{step}/{steps}" },
+  tour: { back: "Atzera", next: "Hurrengoa", close: "Itxi", skip: "Saltatu", progress: "{step}/{steps}" },
   floatingPanel: { minimize: "Minimizatu", maximize: "Maximizatu", restore: "Leheneratu", close: "Itxi" },
   signaturePad: { area: "Sinadura", clear: "Garbitu" },
   passwordField: { show: "Erakutsi", hide: "Ezkutatu", confirm: "Berretsi pasahitza", mismatch: "Pasahitzak ez datoz bat", again: "Berriro" },

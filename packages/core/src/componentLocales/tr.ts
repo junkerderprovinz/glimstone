@@ -43,7 +43,7 @@ export const tr: ComponentWords = {
   },
   carousel: { previous: "Önceki slayt", next: "Sonraki slayt", slide: "{index}/{count}", goTo: "Slayt {index}" },
   marquee: { pause: "Duraklat", resume: "Sürdür" },
-  tour: { back: "Geri", next: "İleri", close: "Kapat", progress: "{step}/{steps}" },
+  tour: { back: "Geri", next: "İleri", close: "Kapat", skip: "Atla", progress: "{step}/{steps}" },
   floatingPanel: { minimize: "Simge durumuna küçült", maximize: "Ekranı kapla", restore: "Önceki boyut", close: "Kapat" },
   signaturePad: { area: "İmza", clear: "Temizle" },
   passwordField: { show: "Göster", hide: "Gizle", confirm: "Parolayı onayla", mismatch: "Parolalar eşleşmiyor", again: "Bir kez daha" },

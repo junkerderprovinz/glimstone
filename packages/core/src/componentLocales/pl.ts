@@ -55,7 +55,7 @@ export const pl: ComponentWords = {
   },
   carousel: { previous: "Poprzedni slajd", next: "Następny slajd", slide: "{index} z {count}", goTo: "Slajd {index}" },
   marquee: { pause: "Wstrzymaj", resume: "Wznów" },
-  tour: { back: "Wstecz", next: "Dalej", close: "Zamknij", progress: "{step} z {steps}" },
+  tour: { back: "Wstecz", next: "Dalej", close: "Zamknij", skip: "Pomiń", progress: "{step} z {steps}" },
   floatingPanel: { minimize: "Minimalizuj", maximize: "Maksymalizuj", restore: "Przywróć", close: "Zamknij" },
   signaturePad: { area: "Podpis", clear: "Wyczyść" },
   passwordField: { show: "Pokaż", hide: "Ukryj", confirm: "Potwierdź hasło", mismatch: "Hasła nie są zgodne", again: "Jeszcze raz" },

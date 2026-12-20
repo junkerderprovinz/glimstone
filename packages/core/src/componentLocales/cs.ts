@@ -50,7 +50,7 @@ export const cs: ComponentWords = {
   },
   carousel: { previous: "Předchozí snímek", next: "Další snímek", slide: "{index} z {count}", goTo: "Snímek {index}" },
   marquee: { pause: "Pozastavit", resume: "Pokračovat" },
-  tour: { back: "Zpět", next: "Další", close: "Zavřít", progress: "{step} z {steps}" },
+  tour: { back: "Zpět", next: "Další", close: "Zavřít", skip: "Přeskočit", progress: "{step} z {steps}" },
   floatingPanel: { minimize: "Minimalizovat", maximize: "Maximalizovat", restore: "Obnovit", close: "Zavřít" },
   signaturePad: { area: "Podpis", clear: "Vymazat" },
   passwordField: { show: "Zobrazit", hide: "Skrýt", confirm: "Potvrzení hesla", mismatch: "Hesla se neshodují", again: "Ještě jednou" },

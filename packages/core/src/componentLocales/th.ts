@@ -43,7 +43,7 @@ export const th: ComponentWords = {
   },
   carousel: { previous: "สไลด์ก่อนหน้า", next: "สไลด์ถัดไป", slide: "{index} จาก {count}", goTo: "สไลด์ {index}" },
   marquee: { pause: "หยุดชั่วคราว", resume: "ทำต่อ" },
-  tour: { back: "ย้อนกลับ", next: "ถัดไป", close: "ปิด", progress: "{step} จาก {steps}" },
+  tour: { back: "ย้อนกลับ", next: "ถัดไป", close: "ปิด", skip: "ข้าม", progress: "{step} จาก {steps}" },
   floatingPanel: { minimize: "ย่อ", maximize: "ขยาย", restore: "คืนขนาด", close: "ปิด" },
   signaturePad: { area: "ลายเซ็น", clear: "ล้าง" },
   passwordField: { show: "แสดง", hide: "ซ่อน", confirm: "ยืนยันรหัสผ่าน", mismatch: "รหัสผ่านไม่ตรงกัน", again: "อีกครั้ง" },

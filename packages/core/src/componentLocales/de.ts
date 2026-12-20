@@ -43,7 +43,7 @@ export const de: ComponentWords = {
   },
   carousel: { previous: "Vorige Folie", next: "Nächste Folie", slide: "{index} von {count}", goTo: "Folie {index}" },
   marquee: { pause: "Anhalten", resume: "Fortsetzen" },
-  tour: { back: "Zurück", next: "Weiter", close: "Schließen", progress: "{step} von {steps}" },
+  tour: { back: "Zurück", next: "Weiter", close: "Schließen", skip: "Überspringen", progress: "{step} von {steps}" },
   floatingPanel: { minimize: "Minimieren", maximize: "Maximieren", restore: "Wiederherstellen", close: "Schließen" },
   signaturePad: { area: "Unterschrift", clear: "Leeren" },
   passwordField: { show: "Zeigen", hide: "Verbergen", confirm: "Passwort bestätigen", mismatch: "Die Passwörter stimmen nicht überein", again: "Noch einmal" },

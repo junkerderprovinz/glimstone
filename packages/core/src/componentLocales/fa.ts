@@ -43,7 +43,7 @@ export const fa: ComponentWords = {
   },
   carousel: { previous: "اسلاید قبلی", next: "اسلاید بعدی", slide: "{index} از {count}", goTo: "اسلاید {index}" },
   marquee: { pause: "مکث", resume: "ادامه" },
-  tour: { back: "قبلی", next: "بعدی", close: "بستن", progress: "{step} از {steps}" },
+  tour: { back: "قبلی", next: "بعدی", close: "بستن", skip: "رد شدن", progress: "{step} از {steps}" },
   floatingPanel: { minimize: "کوچک کردن", maximize: "بزرگ کردن", restore: "بازگردانی", close: "بستن" },
   signaturePad: { area: "امضا", clear: "پاک کردن" },
   passwordField: { show: "نمایش", hide: "پنهان کردن", confirm: "تأیید رمز عبور", mismatch: "رمزهای عبور یکسان نیستند", again: "یک بار دیگر" },

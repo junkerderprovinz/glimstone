@@ -55,7 +55,7 @@ export const sk: ComponentWords = {
     goTo: "Snímka {index}",
   },
   marquee: { pause: "Pozastaviť", resume: "Pokračovať" },
-  tour: { back: "Späť", next: "Ďalej", close: "Zavrieť", progress: "{step} z {steps}" },
+  tour: { back: "Späť", next: "Ďalej", close: "Zavrieť", skip: "Preskočiť", progress: "{step} z {steps}" },
   floatingPanel: { minimize: "Minimalizovať", maximize: "Maximalizovať", restore: "Obnoviť", close: "Zavrieť" },
   signaturePad: { area: "Podpis", clear: "Vymazať" },
   passwordField: { show: "Zobraziť", hide: "Skryť", confirm: "Potvrdenie hesla", mismatch: "Heslá sa nezhodujú", again: "Ešte raz" },

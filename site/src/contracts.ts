@@ -1397,6 +1397,10 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "tour-escape", keys: ["Escape"], when: "A step is open", then: "The tour ends and the focus goes back to what started it." },
       { id: "tour-spotlight", when: "A step points at a part of the page", then: "The page behind is darkened, and that part stays clear with the accent's ring 6px off it, which glides to the next part with the step." },
       { id: "tour-dots", when: "A step is open", then: "Where the tour stands is a row of dots, the current one drawn long in the accent, and read out as \"2 of 3\"." },
+      { id: "tour-skip", when: "A step other than the last is open", then: "Skip stands quiet at the start of its foot, and pressing it ends the tour." },
+      { id: "tour-action", when: "A step brings an action of its own", then: "It stands quiet before Back, and pressing it does the action while the tour stays on the step." },
+      { id: "tour-through", when: "The part a step points at is pressed", then: "The part takes the press as it would without the tour, and the tour stays on the step." },
+      { id: "tour-step", when: "The tour walks to a step", then: "onStep reports the step's place, so the app can follow along." },
     ],
   },
   FloatingPanel: {

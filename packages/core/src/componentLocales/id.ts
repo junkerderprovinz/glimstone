@@ -53,7 +53,7 @@ export const id: ComponentWords = {
     goTo: "Slide {index}",
   },
   marquee: { pause: "Jeda", resume: "Lanjutkan" },
-  tour: { back: "Kembali", next: "Berikutnya", close: "Tutup", progress: "{step} dari {steps}" },
+  tour: { back: "Kembali", next: "Berikutnya", close: "Tutup", skip: "Lewati", progress: "{step} dari {steps}" },
   floatingPanel: { minimize: "Perkecil", maximize: "Perbesar", restore: "Pulihkan", close: "Tutup" },
   signaturePad: { area: "Tanda tangan", clear: "Bersihkan" },
   passwordField: { show: "Tampilkan", hide: "Sembunyikan", confirm: "Konfirmasi kata sandi", mismatch: "Kata sandi tidak cocok", again: "Sekali lagi" },

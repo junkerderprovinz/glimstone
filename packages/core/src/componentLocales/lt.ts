@@ -59,7 +59,7 @@ export const lt: ComponentWords = {
     goTo: "Skaidrė {index}",
   },
   marquee: { pause: "Pristabdyti", resume: "Tęsti" },
-  tour: { back: "Atgal", next: "Toliau", close: "Uždaryti", progress: "{step} iš {steps}" },
+  tour: { back: "Atgal", next: "Toliau", close: "Uždaryti", skip: "Praleisti", progress: "{step} iš {steps}" },
   floatingPanel: { minimize: "Sumažinti", maximize: "Padidinti", restore: "Atkurti", close: "Uždaryti" },
   signaturePad: { area: "Parašas", clear: "Išvalyti" },
   passwordField: { show: "Rodyti", hide: "Slėpti", confirm: "Patvirtinkite slaptažodį", mismatch: "Slaptažodžiai nesutampa", again: "Dar kartą" },

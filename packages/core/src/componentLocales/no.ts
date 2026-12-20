@@ -48,7 +48,7 @@ export const no: ComponentWords = {
     goTo: "Lysbilde {index}",
   },
   marquee: { pause: "Pause", resume: "Fortsett" },
-  tour: { back: "Tilbake", next: "Neste", close: "Lukk", progress: "{step} av {steps}" },
+  tour: { back: "Tilbake", next: "Neste", close: "Lukk", skip: "Hopp over", progress: "{step} av {steps}" },
   floatingPanel: { minimize: "Minimer", maximize: "Maksimer", restore: "Gjenopprett", close: "Lukk" },
   signaturePad: { area: "Signatur", clear: "Tøm" },
   passwordField: { show: "Vis", hide: "Skjul", confirm: "Bekreft passordet", mismatch: "Passordene er ikke like", again: "En gang til" },

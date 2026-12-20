@@ -59,7 +59,7 @@ export const ro: ComponentWords = {
     goTo: "Diapozitivul {index}",
   },
   marquee: { pause: "Pauză", resume: "Continuă" },
-  tour: { back: "Înapoi", next: "Înainte", close: "Închide", progress: "{step} din {steps}" },
+  tour: { back: "Înapoi", next: "Înainte", close: "Închide", skip: "Omite", progress: "{step} din {steps}" },
   floatingPanel: { minimize: "Minimizează", maximize: "Maximizează", restore: "Restaurează", close: "Închide" },
   signaturePad: { area: "Semnătură", clear: "Șterge" },
   passwordField: { show: "Arată", hide: "Ascunde", confirm: "Confirmă parola", mismatch: "Parolele nu coincid", again: "Încă o dată" },

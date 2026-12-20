@@ -43,7 +43,7 @@ export const et: ComponentWords = {
   },
   carousel: { previous: "Eelmine slaid", next: "Järgmine slaid", slide: "{index}/{count}", goTo: "Slaid {index}" },
   marquee: { pause: "Peata", resume: "Jätka" },
-  tour: { back: "Tagasi", next: "Edasi", close: "Sulge", progress: "{step}/{steps}" },
+  tour: { back: "Tagasi", next: "Edasi", close: "Sulge", skip: "Jäta vahele", progress: "{step}/{steps}" },
   floatingPanel: { minimize: "Minimeeri", maximize: "Maksimeeri", restore: "Taasta", close: "Sulge" },
   signaturePad: { area: "Allkiri", clear: "Tühjenda" },
   passwordField: { show: "Näita", hide: "Peida", confirm: "Kinnita parool", mismatch: "Paroolid ei kattu", again: "Veel kord" },

@@ -11,17 +11,20 @@ export type { TourStep, TourText } from "@glimstone/core";
 // A short walk through a screen, one step a part of it, such as the first
 // start of a new page. The page behind is darkened and blurred like the page
 // behind a window, with the part the step points at left clear, and the step
-// is a small window beside it: its title in the notch, Back and Next in its foot.
+// is a small window beside it: its title in the notch, Skip, the step's own
+// action, Back and Next in its foot. The part a step points at still takes a press.
 
 export interface TourProps {
   steps: readonly TourStep[];
   /** Turning it on starts the tour at its first step. It turns off once the tour ends. */
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Called with the place of each step the tour walks to, counted from 0. */
+  onStep?: (index: number) => void;
   text?: Partial<TourText>;
 }
 
-export function Tour({ steps, open, onOpenChange, text }: TourProps) {
+export function Tour({ steps, open, onOpenChange, onStep, text }: TourProps) {
   const words = { ...TOUR_TEXT, ...text };
   const [at, setAt] = useState(0);
   const service = useMachine(tour.machine, {
@@ -29,7 +32,10 @@ export function Tour({ steps, open, onOpenChange, text }: TourProps) {
     dir: pageDir(),
     steps: tourSteps(steps),
     ...tourSpotlight(steps, at),
-    onStepChange: (d) => setAt(d.stepIndex),
+    onStepChange: (d) => {
+      setAt(d.stepIndex);
+      onStep?.(d.stepIndex);
+    },
     onStatusChange: (d) => {
       if (d.status === "dismissed" || d.status === "completed" || d.status === "skipped") {
         onOpenChange(false);
@@ -40,6 +46,7 @@ export function Tour({ steps, open, onOpenChange, text }: TourProps) {
   // The machine ends a tour through its close trigger. Next on the last step
   // would only stay where it is.
   const end = () => (api.getCloseTriggerProps().onClick as () => void)();
+  const action = steps[api.stepIndex]?.action;
   useEffect(() => {
     if (open && !api.open) api.start();
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -60,12 +67,14 @@ export function Tour({ steps, open, onOpenChange, text }: TourProps) {
                 {api.step.description}
               </p>
               <div className="glim-tour-foot">
+                {!api.lastStep && <Button label={words.skip} labelKey={null} tone="subtle" onClick={end} />}
                 <span {...api.getProgressTextProps()} className="glim-tour-progress">
                   <span className="glim-sr-only">{words.progress(api.stepIndex + 1, api.totalSteps)}</span>
                   {tourDots(api.totalSteps, api.stepIndex).map((current, i) => (
                     <span key={i} aria-hidden="true" className="glim-tour-dot" data-current={current || undefined} />
                   ))}
                 </span>
+                {action && <Button label={action.label} labelKey={null} tone="subtle" onClick={action.onClick} />}
                 <Button label={words.back} labelKey={null} glyph={<IconBack />} disabled={!api.hasPrevStep} onClick={api.prev} />
                 {api.lastStep ? (
                   <Button label={words.close} labelKey={null} glyph={<IconCheck />} tone="accent" onClick={end} />

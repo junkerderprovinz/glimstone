@@ -8,6 +8,8 @@
     /** Bound with `bind:open`. Turning it on starts the tour at its first step. It turns off once the tour ends. */
     open: boolean;
     onOpenChange?: (open: boolean) => void;
+    /** Called with the place of each step the tour walks to, counted from 0. */
+    onStep?: (index: number) => void;
     text?: Partial<TourText>;
   }
 </script>
@@ -25,8 +27,9 @@
   // A short walk through a screen, one step a part of it, such as the first
   // start of a new page. The page behind is darkened and blurred like the page
   // behind a window, with the part the step points at left clear, and the step
-  // is a small window beside it: its title in the notch, Back and Next in its foot.
-  let { steps, open = $bindable(), onOpenChange, text }: TourProps = $props();
+  // is a small window beside it: its title in the notch, Skip, the step's own
+  // action, Back and Next in its foot. The part a step points at still takes a press.
+  let { steps, open = $bindable(), onOpenChange, onStep, text }: TourProps = $props();
 
   const words = $derived({ ...TOUR_TEXT, ...text });
   const id = $props.id();
@@ -36,7 +39,10 @@
     dir: pageDir(),
     steps: tourSteps(steps),
     ...tourSpotlight(steps, at),
-    onStepChange: (d: { stepIndex: number }) => (at = d.stepIndex),
+    onStepChange: (d: { stepIndex: number }) => {
+      at = d.stepIndex;
+      onStep?.(d.stepIndex);
+    },
     onStatusChange: (d: { status: string }) => {
       if (d.status === "dismissed" || d.status === "completed" || d.status === "skipped") {
         open = false;
@@ -64,10 +70,17 @@
         </h2>
         <p {...api.getDescriptionProps()} class="glim-tour-text">{api.step.description}</p>
         <div class="glim-tour-foot">
+          {#if !api.lastStep}
+            <Button label={words.skip} labelKey={null} tone="subtle" onClick={end} />
+          {/if}
           <span {...api.getProgressTextProps()} class="glim-tour-progress">
             <span class="glim-sr-only">{words.progress(api.stepIndex + 1, api.totalSteps)}</span>
             {#each tourDots(api.totalSteps, api.stepIndex) as current, i (i)}<span aria-hidden="true" class="glim-tour-dot" data-current={current || undefined}></span>{/each}
           </span>
+          {#if steps[api.stepIndex]?.action}
+            {@const action = steps[api.stepIndex].action!}
+            <Button label={action.label} labelKey={null} tone="subtle" onClick={action.onClick} />
+          {/if}
           <Button label={words.back} labelKey={null} glyph={IconBack} disabled={!api.hasPrevStep} onClick={() => api.prev()} />
           {#if api.lastStep}
             <Button label={words.close} labelKey={null} glyph={IconCheck} tone="accent" onClick={end} />
