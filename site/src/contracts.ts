@@ -164,6 +164,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "bubble-hover", when: "The pointer rests on the (i)", then: "The bubble opens." },
       { id: "bubble-escape", keys: ["Escape"], when: "The bubble is open", then: "It closes and focus stays on the (i)." },
       { id: "bubble-described", when: "The bubble is open", then: "role=\"tooltip\", and the (i) points at it with aria-describedby." },
+      { id: "bubble-lines", when: "The text has a line break", then: "A new line starts there, so a bubble can hold a short list." },
       { id: "bubble-viewport", when: "The (i) sits at the window edge", then: "The bubble stays fully inside the window." },
     ],
   },

@@ -67,7 +67,12 @@ test('a button gives way under the press, and stands still at off and under redu
   assert.equal(block(":root[data-motion='off']")['--motion-press-scale'], '1');
   // Storm's tokens stand outside the gate, so one here would reach a system that asked for less motion.
   assert.equal(block(":root[data-motion='storm']")['--motion-press-scale'], undefined);
-  assert.match(css, /\.glim-btn:active:not\(:disabled\) \{\s*scale: var\(--motion-press-scale, 1\);\s*\}/);
+  assert.match(css, /:is\(\.glim-btn, \.glim-press\):active:not\(:disabled\) \{\s*scale: var\(--motion-press-scale, 1\);\s*\}/);
   const button = css.slice(css.indexOf('  .glim-btn {'), css.indexOf('}', css.indexOf('  .glim-btn {')));
   assert.match(button, /transition:[^;]*\bscale var\(--motion-control-dur\) var\(--motion-spring\)/);
+});
+
+test('anything else a person presses gives way with glim-press, on the same time and spring', () => {
+  const press = css.match(/\n  \.glim-press \{([^}]*)\}/)?.[1] ?? '';
+  assert.match(press, /transition: scale var\(--motion-control-dur\) var\(--motion-spring\);/);
 });

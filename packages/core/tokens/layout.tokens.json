@@ -39,7 +39,8 @@
       "$extensions": {
         "org.glimstone": {
           "tailwind": "text-status",
-          "tailwindNote": "The type scale as text-status, text-title, text-section, text-body, text-subline and text-meta. Each key names its own runtime property, which works because @theme compiles into a cascade layer that the unlayered :root in tokens.css outranks.",
+          "tailwindLine": "1.75rem",
+          "tailwindNote": "The type scale as text-status, text-title, text-section, text-body, text-subline and text-meta. Each key names its own runtime property, which works because @theme compiles into a cascade layer that the unlayered :root in tokens.css outranks. Each size brings its line height, so text never takes the line its parent happened to have.",
           "note": "22px, the status head and a tile's one figure"
         }
       }
@@ -50,6 +51,7 @@
       "$extensions": {
         "org.glimstone": {
           "tailwind": "text-title",
+          "tailwindLine": "1.5rem",
           "note": "16px, an emphasised row title, a window's title"
         }
       }
@@ -60,6 +62,7 @@
       "$extensions": {
         "org.glimstone": {
           "tailwind": "text-section",
+          "tailwindLine": "1.25rem",
           "note": "15px, the title of a group inside a card"
         }
       }
@@ -70,6 +73,7 @@
       "$extensions": {
         "org.glimstone": {
           "tailwind": "text-body",
+          "tailwindLine": "1.25rem",
           "note": "14px"
         }
       }
@@ -80,6 +84,7 @@
       "$extensions": {
         "org.glimstone": {
           "tailwind": "text-subline",
+          "tailwindLine": "1.125rem",
           "note": "13px, the text beside or under a name, a hint, a time"
         }
       }
@@ -90,6 +95,7 @@
       "$extensions": {
         "org.glimstone": {
           "tailwind": "text-meta",
+          "tailwindLine": "1rem",
           "note": "12px"
         }
       }
@@ -99,7 +105,8 @@
       "$description": "Aliases for apps that read the four-step names.",
       "$extensions": {
         "org.glimstone": {
-          "tailwind": "text-heading"
+          "tailwind": "text-heading",
+          "tailwindLine": "1.75rem"
         }
       }
     },
@@ -107,7 +114,8 @@
       "$value": "{layout.text-meta}",
       "$extensions": {
         "org.glimstone": {
-          "tailwind": "text-dense"
+          "tailwind": "text-dense",
+          "tailwindLine": "1rem"
         }
       }
     },
@@ -115,7 +123,8 @@
       "$value": "{layout.text-meta}",
       "$extensions": {
         "org.glimstone": {
-          "tailwind": "text-caption"
+          "tailwind": "text-caption",
+          "tailwindLine": "1rem"
         }
       }
     },

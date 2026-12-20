@@ -266,14 +266,16 @@
 
   /* Stacking, lowest first. Raised and its top sit over neighbours inside the
      same box; docked sticks to an edge of a card or the page; chrome is the
-     desktop title bar; window, menu, toast and bubble open over everything
-     below them in that order. The bubble is the highest a browser allows, so no
-     app's own layer can cover a tip. */
+     desktop title bar; marks holds the dots of what is new, over a window and
+     under its menus; window, menu, toast and bubble open over everything below
+     them in that order. The bubble is the highest a browser allows, so no app's
+     own layer can cover a tip. */
   --z-raised: 1;
   --z-raised-top: 2;
   --z-docked: 10;
   --z-chrome: 45;
   --z-window: 50;
+  --z-marks: 55;
   --z-menu: 60;
   --z-toast: 70;
   --z-bubble: 2147483647;
@@ -950,7 +952,7 @@
     text-transform: none;
     font-weight: 400;
     text-align: start;
-    white-space: normal;
+    white-space: pre-line;
   }
   .glim-bubble::before {
     content: '';
@@ -3083,7 +3085,8 @@
     box-sizing: border-box;
     transition: opacity var(--motion-control-dur) var(--motion-ease), background-color var(--motion-control-dur) var(--motion-ease), scale var(--motion-control-dur) var(--motion-spring);
   }
-  .glim-btn:active:not(:disabled) {
+  .glim-press { transition: scale var(--motion-control-dur) var(--motion-spring); }
+  :is(.glim-btn, .glim-press):active:not(:disabled) {
     scale: var(--motion-press-scale, 1);
   }
 
@@ -6535,6 +6538,69 @@
   .glim-version-dot[data-unseen] {
     background: var(--status-ok-solid);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-ok-solid) 25%, transparent);
+  }
+
+  /* What an update changed ("First start and what's new"): a dot on each
+     changed element and on every link that leads to one. The dots stand in one
+     layer, placed from where the marked elements are, so marking a change costs
+     a component no layout. The ring in the page's ground keeps the green
+     legible on any surface. */
+  .glim-new-layer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-marks);
+    pointer-events: none;
+  }
+  .glim-new-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--status-ok-solid);
+    box-shadow:
+      0 0 0 2px var(--stone-ground),
+      0 0 10px 3px color-mix(in srgb, var(--status-ok-solid) 80%, transparent);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .glim-new-dot:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+  @media (pointer: coarse) {
+    .glim-new-dot::before {
+      content: '';
+      position: absolute;
+      inset: -14px;
+    }
+  }
+  /* The same dot in the list of changes, where it marks a line and is nothing
+     to press. */
+  .glim-new-dot-still {
+    position: static;
+    flex: none;
+    margin: 0;
+    pointer-events: none;
+  }
+  .glim-new-dot-seen {
+    background-color: var(--stone-text-muted);
+    box-shadow: none;
+  }
+  @keyframes glim-new-glow {
+    50% {
+      box-shadow:
+        0 0 0 2px var(--stone-ground),
+        0 0 18px 7px color-mix(in srgb, var(--status-ok-solid) 50%, transparent);
+    }
+  }
+  /* The glow never ends, so storm is not exempt from reduced motion here. */
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='off']) .glim-new-dot:not(.glim-new-dot-still) {
+      animation: glim-new-glow var(--motion-pulse-dur) ease-in-out infinite;
+    }
   }
 
   /* A brand mark's SVG stands in its parent's box as if it were the parent's

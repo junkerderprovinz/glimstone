@@ -28,7 +28,7 @@
     "z-raised": {
       "$value": 1,
       "$type": "number",
-      "$description": "Stacking, lowest first. Raised and its top sit over neighbours inside the same box; docked sticks to an edge of a card or the page; chrome is the desktop title bar; window, menu, toast and bubble open over everything below them in that order. The bubble is the highest a browser allows, so no app's own layer can cover a tip."
+      "$description": "Stacking, lowest first. Raised and its top sit over neighbours inside the same box; docked sticks to an edge of a card or the page; chrome is the desktop title bar; marks holds the dots of what is new, over a window and under its menus; window, menu, toast and bubble open over everything below them in that order. The bubble is the highest a browser allows, so no app's own layer can cover a tip."
     },
     "z-raised-top": {
       "$value": 2,
@@ -44,6 +44,10 @@
     },
     "z-window": {
       "$value": 50,
+      "$type": "number"
+    },
+    "z-marks": {
+      "$value": 55,
       "$type": "number"
     },
     "z-menu": {

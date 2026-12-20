@@ -30,7 +30,9 @@ test('a select list stacks with the windows it may open from', () => {
 });
 
 test('every surface shadow is an elevation step', () => {
-  const surfaces = [...css.matchAll(/box-shadow:\s*([^;]+);/g)].map((m) => m[1]!.trim()).filter((v) => /\d+px \d+px/.test(v) && !v.startsWith('inset'));
+  const surfaces = [...css.matchAll(/box-shadow:\s*([^;]+);/g)].map((m) => m[1]!.trim()).filter((v) => /\d+px \d+px/.test(v) && !v.startsWith('inset'))
+    // The glow of a new dot is light in its state colour and lifts nothing.
+    .filter((v) => !/^0 0 0 2px var\(--stone-ground\),\s*0 0 \d+px \d+px color-mix\(in srgb, var\(--status-ok-solid\)/.test(v));
   for (const shadow of surfaces) assert.fail(`a shadow of its own: ${shadow}`);
 });
 

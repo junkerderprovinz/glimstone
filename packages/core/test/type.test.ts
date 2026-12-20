@@ -38,3 +38,13 @@ test('headings balance their lines and paragraphs avoid a lone last word', () =>
   assert.match(rule('p'), /text-wrap: pretty;/);
   assert.match(rule(':is(b, strong)'), /font-weight: var\(--font-weight-strong\);/);
 });
+
+test('each Tailwind text size brings the line height it is set on', () => {
+  const theme = readFileSync(new URL('../tailwind-theme.css', import.meta.url), 'utf8');
+  const line = (size: string) => theme.match(new RegExp(`--text-${size}--line-height:\\s*([^;]+);`))?.[1];
+  assert.deepEqual(
+    ['status', 'title', 'section', 'body', 'subline', 'meta'].map(line),
+    ['1.75rem', '1.5rem', '1.25rem', '1.25rem', '1.125rem', '1rem'],
+  );
+  assert.deepEqual(['heading', 'dense', 'caption'].map(line), ['1.75rem', '1rem', '1rem']);
+});

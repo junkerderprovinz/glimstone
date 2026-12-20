@@ -157,6 +157,7 @@ function tailwindTheme() {
       if ((last && last !== id) || note) lines.push("");
       if (note) lines.push(comment(note, 78));
       lines.push(`--${tw}: ${css(aliasOf(id, t) ?? `{${id}.${name}}`)};`);
+      if (ext(t).tailwindLine) lines.push(`--${tw}--line-height: ${ext(t).tailwindLine};`);
       last = id;
     }
   }

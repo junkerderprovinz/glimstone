@@ -1515,6 +1515,20 @@ test.describe("InfoBubble", () => {
     await expect(info(page)).toHaveAttribute("aria-describedby", id!);
   });
 
+  test("[bubble-lines] a line break starts a new line", async ({ page }) => {
+    await open(page, "/components/info-bubble");
+    const bubble = page.getByRole("tooltip");
+    await info(page).hover();
+    await expect(bubble).toBeVisible();
+    const rows = await bubble.evaluate((el) => {
+      el.textContent = "Two changes\nHistory\nFilters";
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+    });
+    expect(rows).toBe(3);
+  });
+
   test("[bubble-viewport] stays inside the window at the edge", async ({ page }) => {
     await open(page, "/components/info-bubble");
     await info(page).evaluate((el) => {

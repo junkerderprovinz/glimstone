@@ -405,6 +405,13 @@
   },
   {
    "action": "CREATE",
+   "id": "variable:focus.z-marks",
+   "name": "focus/z-marks",
+   "variableCollectionId": "collection:Size",
+   "resolvedType": "FLOAT"
+  },
+  {
+   "action": "CREATE",
    "id": "variable:focus.z-menu",
    "name": "focus/z-menu",
    "variableCollectionId": "collection:Size",
@@ -1261,6 +1268,11 @@
    "variableId": "variable:focus.z-window",
    "modeId": "mode:Size:Value",
    "value": 50
+  },
+  {
+   "variableId": "variable:focus.z-marks",
+   "modeId": "mode:Size:Value",
+   "value": 55
   },
   {
    "variableId": "variable:focus.z-menu",
