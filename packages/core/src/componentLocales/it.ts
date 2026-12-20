@@ -150,6 +150,7 @@ export const it: ComponentWords = {
     right: "Lato destro",
     newer: "Più recente",
     size: "Dimensione",
+    sizeUnknown: "Non ancora nota",
     changed: "Modificato",
     namedNow: "Ora si chiama",
     keep: "Tieni questo",

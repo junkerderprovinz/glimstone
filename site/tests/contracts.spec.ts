@@ -7781,6 +7781,20 @@ test.describe("ConflictSides", () => {
     await expect(side(page, "Left side").locator("dd").last().locator("mark")).toHaveCount(0);
   });
 
+  test("[conflict-size-unknown] a size not known yet stands quiet and is not marked", async ({ page }) => {
+    await open(page, "/components/conflict-sides");
+    const sides = stage(page, "ConflictSidesUnknown");
+    const size = (name: string) => sides.getByRole("region", { name }).locator("dd").first();
+    await expect(size("Right side")).toHaveText("Not known yet");
+    await expect(size("Left side")).toHaveText("700 MB");
+    await expect(sides.locator(".glim-conflict-values dd").first().locator("mark")).toHaveCount(0);
+    await expect(size("Right side").locator("mark")).toHaveCount(0);
+    const ink = (el: Locator) => el.evaluate((e) => getComputedStyle(e).color);
+    const muted = await ink(sides.locator("dt").first());
+    expect(await ink(size("Right side").locator("span"))).toBe(muted);
+    expect(await ink(size("Left side").locator("span"))).not.toBe(muted);
+  });
+
   test("[conflict-keep] a side's Keep hands that side on and waits for the app", async ({ page }) => {
     await page.clock.install();
     await open(page, "/components/conflict-sides");
@@ -7791,14 +7805,18 @@ test.describe("ConflictSides", () => {
     await expect(demo(page).getByRole("button", { name: "Keep both files" })).toBeEnabled();
   });
 
-  test("[conflict-both] Keep both files stands centred under the sides", async ({ page }) => {
+  test("[conflict-both] the trash line stands under the sides, and Keep both files centred under it", async ({ page }) => {
     await open(page, "/components/conflict-sides");
     const both = demo(page).getByRole("button", { name: "Keep both files" });
+    const trash = demo(page).locator(".glim-conflict-trash");
+    await expect(trash).toHaveText("The other version goes to the trash.");
     const sides = (await demo(page).locator(".glim-conflict-sides").boundingBox())!;
+    const t = (await trash.boundingBox())!;
     const b = (await both.boundingBox())!;
-    expect(b.y).toBeGreaterThan(sides.y + sides.height);
+    expect(t.y).toBeGreaterThan(sides.y + sides.height);
+    expect(b.y).toBeGreaterThanOrEqual(t.y + t.height);
+    expect(Math.abs(t.x + t.width / 2 - (sides.x + sides.width / 2))).toBeLessThanOrEqual(2);
     expect(Math.abs(b.x + b.width / 2 - (sides.x + sides.width / 2))).toBeLessThanOrEqual(2);
-    await expect(demo(page).locator(".glim-conflict-trash")).toHaveText("The other version goes to the trash.");
     await both.click();
     await expect(said(page)).toHaveText("Kept both files");
   });

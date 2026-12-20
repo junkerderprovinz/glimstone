@@ -11,6 +11,8 @@ All notable changes to the GlimStone design language are documented here. Versio
 ## 🐛 Fixed
 
 - **`RateField` writes its units as sizes are written.** The field said KB/s while `formatFileSize` wrote kB, so a limit and the list under it disagreed. In all 42 languages the field writes the unit of `formatFileSize` and /s, such as kB/s in English and ko/s in French.
+- **`ConflictSides` takes a size it does not know yet.** `size` in `ConflictVersion` is optional, and a side without one reads Not known yet in the quieter ink instead of 0 B, and the size is not marked as differing. Core adds `conflictSize` and `componentText(lang).conflictSides.sizeUnknown` in all 42 languages.
+- **`ConflictSides` says what goes to the trash above Keep both.** The line belongs to the two Keep buttons, so it stands centred under the sides and Keep both files under it, since keeping both sends nothing to the trash.
 
 ## 5.2.3 - 2026-12-18
 

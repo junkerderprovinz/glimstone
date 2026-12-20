@@ -139,6 +139,7 @@ export const eu: ComponentWords = {
     right: "Eskuineko aldea",
     newer: "Berriagoa",
     size: "Tamaina",
+    sizeUnknown: "Oraindik ez da ezagutzen",
     changed: "Aldatua",
     namedNow: "Izena orain",
     keep: "Gorde hau",

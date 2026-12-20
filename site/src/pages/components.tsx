@@ -1429,6 +1429,7 @@ export function ConflictSidesPage() {
       </p>
       <Head file="react/ConflictSides.tsx" />
       <Demo name="ConflictSidesBasic" />
+      <Demo name="ConflictSidesUnknown" />
       <Usage
         code={`import { ConflictSides } from "@glimstone/react";
 import { componentText } from "@glimstone/core";
@@ -1449,7 +1450,8 @@ import { componentText } from "@glimstone/core";
         <li>Each side ends in its own Keep this one, and the bubble names the side it keeps. The newer side's button takes the accent, the other one stays neutral.</li>
         <li>Only the newer side wears the accent's soft tint and the Newer badge. Two sides changed at the same moment have neither.</li>
         <li>A size or a date that differs from the other side's is marked in the accent at 24%, without an underline, so the eye lands on the difference first.</li>
-        <li>Keep both files stands centred under the two, with what happens to the other version under it.</li>
+        <li>A size the app does not know yet, such as a download's before it starts, reads Not known yet in the quieter ink and is never marked as differing. The app leaves <code>size</code> out for it.</li>
+        <li>What a Keep sends to the trash stands centred under the two, and Keep both files under it, since it sends nothing there.</li>
         <li>Side by side from a tablet's width on, one under the other on a phone.</li>
       </ul>
       <H2>Accessibility</H2>

@@ -139,6 +139,7 @@ export const no: ComponentWords = {
     right: "Høyre side",
     newer: "Nyere",
     size: "Størrelse",
+    sizeUnknown: "Ikke kjent ennå",
     changed: "Endret",
     namedNow: "Heter nå",
     keep: "Behold denne",

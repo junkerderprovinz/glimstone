@@ -140,6 +140,7 @@ export const he: ComponentWords = {
     right: "צד ימין",
     newer: "חדש יותר",
     size: "גודל",
+    sizeUnknown: "עוד לא ידוע",
     changed: "שונה",
     namedNow: "השם כעת",
     keep: "שמור את זה",

@@ -1,8 +1,8 @@
 import { useId, type ReactNode } from "react";
 import {
+  conflictSize,
   conflictView,
   fill,
-  formatFileSize,
   CONFLICT_SIDES_KEYS,
   type ConflictSide,
   type ConflictSidesLabelKeys,
@@ -52,6 +52,7 @@ export function ConflictSides({ left, right, onKeep, busy = false, disabled = fa
         {(["left", "right"] as const).map((side) => {
           const v = versions[side];
           const name = text[side];
+          const size = conflictSize(v, text, lang);
           return (
             <section
               key={side}
@@ -79,7 +80,7 @@ export function ConflictSides({ left, right, onKeep, busy = false, disabled = fa
                   <dt>{text.size}</dt>
                   <dd>
                     <Differs on={differs.size}>
-                      <span className="glim-num">{formatFileSize(v.size, lang)}</span>
+                      <span className={size.known ? "glim-num" : "glim-conflict-unknown"}>{size.text}</span>
                     </Differs>
                   </dd>
                   <dt>{text.changed}</dt>
@@ -107,8 +108,8 @@ export function ConflictSides({ left, right, onKeep, busy = false, disabled = fa
         })}
       </div>
       <div className="glim-conflict-both">
-        <Button label={text.keepBoth} labelKey={keys.both} busy={busy} disabled={busy || disabled} onClick={() => onKeep("both")} />
         <span className="glim-conflict-trash">{text.otherToTrash}</span>
+        <Button label={text.keepBoth} labelKey={keys.both} busy={busy} disabled={busy || disabled} onClick={() => onKeep("both")} />
       </div>
     </div>
   );

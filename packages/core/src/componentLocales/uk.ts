@@ -151,6 +151,7 @@ export const uk: ComponentWords = {
     right: "Права сторона",
     newer: "Новіший",
     size: "Розмір",
+    sizeUnknown: "Поки невідомо",
     changed: "Змінено",
     namedNow: "Тепер називається",
     keep: "Залишити цей",

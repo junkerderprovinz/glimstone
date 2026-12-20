@@ -144,6 +144,7 @@ export const id: ComponentWords = {
     right: "Sisi kanan",
     newer: "Lebih baru",
     size: "Ukuran",
+    sizeUnknown: "Belum diketahui",
     changed: "Diubah",
     namedNow: "Sekarang bernama",
     keep: "Simpan yang ini",

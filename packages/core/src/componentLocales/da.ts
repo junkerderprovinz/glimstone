@@ -134,6 +134,7 @@ export const da: ComponentWords = {
     right: "Højre side",
     newer: "Nyere",
     size: "Størrelse",
+    sizeUnknown: "Endnu ukendt",
     changed: "Ændret",
     namedNow: "Hedder nu",
     keep: "Behold denne",

@@ -145,6 +145,7 @@ export const fr: ComponentWords = {
     right: "Côté droit",
     newer: "Plus récent",
     size: "Taille",
+    sizeUnknown: "Pas encore connue",
     changed: "Modifié",
     namedNow: "Nom actuel",
     keep: "Garder celui-ci",

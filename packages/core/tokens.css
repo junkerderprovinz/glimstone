@@ -5360,8 +5360,9 @@
   /* The two versions of a file in conflict (ConflictSides): side by side from
      a tablet's width on, each with its values and its own Keep, the newer one
      lit with the accent's soft tint. A value that differs from the other side
-     wears a mark of the accent, so the eye finds the difference first. Keeping
-     both stands centred under the two. */
+     wears a mark of the accent, so the eye finds the difference first. Under
+     the two stands what a Keep sends to the trash, and under that Keep both,
+     which sends nothing there. */
   .glim-conflict {
     display: flex;
     flex-direction: column;
@@ -5427,6 +5428,7 @@
     text-align: start;
     overflow-wrap: anywhere;
   }
+  .glim-conflict-unknown { color: var(--stone-text-sub); }
   .glim-conflict-differs {
     padding-inline: var(--space-3);
     border-radius: 4px;

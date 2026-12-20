@@ -145,6 +145,7 @@ export const lv: ComponentWords = {
     right: "Labā puse",
     newer: "Jaunāks",
     size: "Izmērs",
+    sizeUnknown: "Vēl nav zināms",
     changed: "Mainīts",
     namedNow: "Tagad saucas",
     keep: "Paturēt šo",

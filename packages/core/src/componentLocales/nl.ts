@@ -139,6 +139,7 @@ export const nl: ComponentWords = {
     right: "Rechterkant",
     newer: "Nieuwer",
     size: "Grootte",
+    sizeUnknown: "Nog niet bekend",
     changed: "Gewijzigd",
     namedNow: "Heet nu",
     keep: "Deze houden",

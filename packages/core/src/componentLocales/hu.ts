@@ -139,6 +139,7 @@ export const hu: ComponentWords = {
     right: "Jobb oldal",
     newer: "Újabb",
     size: "Méret",
+    sizeUnknown: "Még nem ismert",
     changed: "Módosítva",
     namedNow: "Jelenlegi neve",
     keep: "Ezt tartsd meg",

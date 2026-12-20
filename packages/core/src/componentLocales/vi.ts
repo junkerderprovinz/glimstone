@@ -139,6 +139,7 @@ export const vi: ComponentWords = {
     right: "Bên phải",
     newer: "Mới hơn",
     size: "Kích thước",
+    sizeUnknown: "Chưa biết",
     changed: "Sửa đổi",
     namedNow: "Tên hiện tại",
     keep: "Giữ bản này",

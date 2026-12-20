@@ -144,6 +144,7 @@ export const ms: ComponentWords = {
     right: "Sebelah kanan",
     newer: "Lebih baharu",
     size: "Saiz",
+    sizeUnknown: "Belum diketahui",
     changed: "Diubah",
     namedNow: "Kini bernama",
     keep: "Simpan yang ini",

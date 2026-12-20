@@ -145,6 +145,7 @@ export const sr: ComponentWords = {
     right: "Десна страна",
     newer: "Новије",
     size: "Величина",
+    sizeUnknown: "Још непознато",
     changed: "Измењено",
     namedNow: "Сада се зове",
     keep: "Задржи ову",

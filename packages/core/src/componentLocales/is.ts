@@ -134,6 +134,7 @@ export const is: ComponentWords = {
     right: "Hægri hlið",
     newer: "Nýrri",
     size: "Stærð",
+    sizeUnknown: "Ekki vitað enn",
     changed: "Breytt",
     namedNow: "Heitir nú",
     keep: "Halda þessari",

@@ -151,6 +151,7 @@ export const ru: ComponentWords = {
     right: "Правая сторона",
     newer: "Новее",
     size: "Размер",
+    sizeUnknown: "Пока неизвестен",
     changed: "Изменён",
     namedNow: "Теперь называется",
     keep: "Оставить этот",

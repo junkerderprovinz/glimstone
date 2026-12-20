@@ -134,6 +134,7 @@ export const zh: ComponentWords = {
     right: "右侧",
     newer: "较新",
     size: "大小",
+    sizeUnknown: "尚不清楚",
     changed: "修改时间",
     namedNow: "现名",
     keep: "保留这个",

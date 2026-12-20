@@ -141,6 +141,7 @@ export const cs: ComponentWords = {
     right: "Pravá strana",
     newer: "Novější",
     size: "Velikost",
+    sizeUnknown: "Zatím neznámá",
     changed: "Změněno",
     namedNow: "Nyní se jmenuje",
     keep: "Ponechat tento",

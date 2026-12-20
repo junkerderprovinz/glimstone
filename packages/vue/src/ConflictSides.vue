@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, useId } from "vue";
 import {
+  conflictSize,
   conflictView,
   fill,
-  formatFileSize,
   CONFLICT_SIDES_KEYS,
   type ConflictSide,
   type ConflictSidesLabelKeys,
@@ -63,8 +63,8 @@ const sides = computed(() => (["left", "right"] as const).map((side) => ({ side,
           <dl class="glim-conflict-values">
             <dt>{{ text.size }}</dt>
             <dd>
-              <mark v-if="view.differs.size" class="glim-conflict-differs"><span class="glim-num">{{ formatFileSize(v.size, lang) }}</span></mark>
-              <span v-else class="glim-num">{{ formatFileSize(v.size, lang) }}</span>
+              <mark v-if="view.differs.size" class="glim-conflict-differs"><span class="glim-num">{{ conflictSize(v, text, lang).text }}</span></mark>
+              <span v-else :class="conflictSize(v, text, lang).known ? 'glim-num' : 'glim-conflict-unknown'">{{ conflictSize(v, text, lang).text }}</span>
             </dd>
             <dt>{{ text.changed }}</dt>
             <dd>
@@ -88,8 +88,8 @@ const sides = computed(() => (["left", "right"] as const).map((side) => ({ side,
       </section>
     </div>
     <div class="glim-conflict-both">
-      <Button :label="text.keepBoth" :label-key="keys.both" :busy="busy" :disabled="busy || disabled" @click="emit('keep', 'both')" />
       <span class="glim-conflict-trash">{{ text.otherToTrash }}</span>
+      <Button :label="text.keepBoth" :label-key="keys.both" :busy="busy" :disabled="busy || disabled" @click="emit('keep', 'both')" />
     </div>
   </div>
 </template>

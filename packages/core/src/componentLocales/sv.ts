@@ -134,6 +134,7 @@ export const sv: ComponentWords = {
     right: "Höger sida",
     newer: "Nyare",
     size: "Storlek",
+    sizeUnknown: "Inte känt än",
     changed: "Ändrad",
     namedNow: "Heter nu",
     keep: "Behåll den här",

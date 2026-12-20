@@ -139,6 +139,7 @@ export const bg: ComponentWords = {
     right: "Дясна страна",
     newer: "По-нов",
     size: "Размер",
+    sizeUnknown: "Още не е известен",
     changed: "Променен",
     namedNow: "Сега се казва",
     keep: "Запази този",

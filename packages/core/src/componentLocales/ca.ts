@@ -145,6 +145,7 @@ export const ca: ComponentWords = {
     right: "Costat dret",
     newer: "Més nou",
     size: "Mida",
+    sizeUnknown: "Encara no se sap",
     changed: "Modificat",
     namedNow: "Ara es diu",
     keep: "Conserva aquest",

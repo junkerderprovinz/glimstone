@@ -134,6 +134,7 @@ export const ja: ComponentWords = {
     right: "右側",
     newer: "新しい",
     size: "サイズ",
+    sizeUnknown: "まだ不明",
     changed: "更新日時",
     namedNow: "現在の名前",
     keep: "こちらを残す",
