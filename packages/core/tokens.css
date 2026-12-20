@@ -3310,6 +3310,9 @@
     outline: 2px solid var(--tile);
     outline-offset: 2px;
   }
+  /* A window holds dozens of tiles close together, and a sheen on each one the
+     pointer passes would flicker across them. The brand's colour says enough. */
+  .glim-provider-pick .glim-readme-btn-sheen { display: none; }
 
   /* The picker window (PickerWindow): 48rem wide, the search at its top end
      from the moment it opens, and only the tiles scrolling under it, so the

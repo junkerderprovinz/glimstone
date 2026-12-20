@@ -72,6 +72,14 @@ test.describe("PickerWindow", () => {
     expect(await fill("Email SMTP")).toBe(accent);
   });
 
+  test("[picker-still] no sheen crosses a lit tile", async ({ page }) => {
+    await show(page);
+    const tile = picker(page).getByRole("button", { name: "Discord", exact: true });
+    await tile.hover();
+    const sheen = tile.locator("xpath=..").locator(".glim-readme-btn-sheen");
+    await expect(sheen).toHaveCSS("display", "none");
+  });
+
   test("[picker-search] the search narrows every group at once, by name, id and own words, and the window keeps its height", async ({ page }) => {
     await show(page);
     const height = await picker(page).evaluate((card) => card.getBoundingClientRect().height);

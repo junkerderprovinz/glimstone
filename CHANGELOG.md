@@ -8,6 +8,10 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **`formatRate`** in the core writes a speed such as a live download in the units and steps of `formatFileSize`: `formatRate(2458, "en")` is 2.4 kB/s.
 
+## 🎨 Design
+
+- **No sheen crosses a picker's tiles.** The tiles of `PickerWindow` and `FolderWindow` fill with their brand's colour under the pointer and stay still, since a sheen on each tile the pointer passes flickers across a window of dozens. README buttons on the Info tab and the About card keep theirs.
+
 ## 🐛 Fixed
 
 - **`RateField` writes its units as sizes are written.** The field said KB/s while `formatFileSize` wrote kB, so a limit and the list under it disagreed. In all 42 languages the field writes the unit of `formatFileSize` and /s, such as kB/s in English and ko/s in French.
