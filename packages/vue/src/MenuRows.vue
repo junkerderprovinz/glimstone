@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { isMenuHead, menuRowView } from "@glimstone/core";
+import { isMenuHead, menuQuestion, menuRowView } from "@glimstone/core";
 import { IconCheck, IconExpand, IconPencil } from "./glyphs";
 import IconTipButton from "./IconTipButton.vue";
 import Kbd from "./Kbd.vue";
@@ -8,7 +8,7 @@ import type { MenuEntry } from "./windowParts";
 
 // The rows of one menu, the first or a submenu. ContextMenu decides what a
 // pick does; every row carries its index as `data-row` for that.
-const props = defineProps<{ entries: MenuEntry[]; openAt?: number }>();
+const props = defineProps<{ entries: MenuEntry[]; openAt?: number; asking?: number }>();
 const emit = defineEmits<{ pick: [row: number] }>();
 
 const rows = computed(() =>
@@ -48,7 +48,7 @@ const rows = computed(() =>
       :aria-haspopup="row.item.sub ? 'menu' : undefined"
       :aria-expanded="row.item.sub ? openAt === i : undefined"
       :disabled="row.item.disabled"
-      :class="['glim-menu-item', { 'glim-menu-item--current': row.view.current }]"
+      :class="['glim-menu-item', { 'glim-menu-item--current': row.view.current, 'glim-menu-item--asking': asking === i }]"
       :data-row="i"
       @click="emit('pick', i)"
     >
@@ -62,12 +62,12 @@ const rows = computed(() =>
       <span v-else class="glim-menu-glyph" aria-hidden="true">
         <component :is="row.item.glyph" v-if="row.view.lead === 'glyph'" />
       </span>
-      <span class="glim-menu-label">{{ row.item.label }}</span>
-      <span v-if="row.view.detail" class="glim-menu-detail">{{ row.item.detail }}</span>
+      <span class="glim-menu-label">{{ asking === i ? menuQuestion(row.item) : row.item.label }}</span>
+      <span v-if="row.view.detail && asking !== i" class="glim-menu-detail">{{ row.item.detail }}</span>
       <span v-if="row.view.end === 'submenu'" class="glim-menu-end glim-menu-caret" aria-hidden="true"><IconExpand /></span>
       <span v-else-if="row.view.end === 'tick'" class="glim-menu-end glim-menu-tick" aria-hidden="true"><IconCheck /></span>
-      <Kbd v-else-if="row.view.end === 'shortcut'" class="glim-menu-end">{{ row.item.shortcut }}</Kbd>
-      <span v-else-if="row.view.end === 'count'" class="glim-menu-end glim-menu-count glim-num">{{ row.item.count }}</span>
+      <Kbd v-else-if="row.view.end === 'shortcut' && asking !== i" class="glim-menu-end">{{ row.item.shortcut }}</Kbd>
+      <span v-else-if="row.view.end === 'count' && asking !== i" class="glim-menu-end glim-menu-count glim-num">{{ row.item.count }}</span>
     </button>
   </template>
 </template>

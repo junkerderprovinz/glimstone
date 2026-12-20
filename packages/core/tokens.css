@@ -8129,6 +8129,22 @@
     background-color: var(--accent-raised);
     color: var(--accent-contrast);
   }
+  /* A row that cannot be undone asks in place, as a ConfirmButton does. The
+     class is doubled so the question outranks the lit row it also is. */
+  .glim-menu .glim-menu-item.glim-menu-item--asking.glim-menu-item--asking:not(:disabled) {
+    background-color: var(--status-fail-solid);
+    color: var(--stone-surface);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='off']) .glim-menu-item--asking {
+      --confirm-button-drain: light-dark(color-mix(in oklab, var(--status-fail-solid), black 22%), color-mix(in oklab, var(--status-fail-solid), white 30%));
+      background-image: linear-gradient(var(--confirm-button-drain), var(--confirm-button-drain));
+      background-repeat: no-repeat;
+      background-position: left center;
+      animation: glim-confirm-button-drain 4000ms linear forwards;
+    }
+    :root:not([data-motion='off']) [dir='rtl'] .glim-menu-item--asking { background-position: right center; }
+  }
   .glim-menu-item:disabled {
     color: color-mix(in oklab, var(--stone-text) 38%, transparent);
     cursor: default;
@@ -9341,7 +9357,7 @@
   }
   .glim-copy > .glim-input { flex: 1; }
 
-  /* A confirm button (ConfirmButton) rests in the accent like every button.
+  /* A confirm button (ConfirmButton) rests in the tone of the buttons around it.
      Armed by its first press it takes the solid danger hue, so the next
      press plainly does it, and a deeper fill drains
      over the time it waits before it falls back. The deeper fill moves away
@@ -9352,10 +9368,10 @@
     --confirm-button-armed: 4000ms;
     --confirm-button-drain: light-dark(color-mix(in oklab, var(--status-fail-solid), black 22%), color-mix(in oklab, var(--status-fail-solid), white 30%));
   }
-  /* One that fits its words (`fit`) hugs them down to the smallest floor, as
-     the answers in a foot do. Reactive words open inside the box on hover, so
-     there it keeps the floor of its stage. */
-  .glim-confirm-button--fit:not(.glim-reactive) {
+  /* At rest it hugs its own words down to the smallest floor, as the answers
+     in a foot do, and only the question widens it. Reactive words open inside
+     the box on hover, so there it keeps the floor of its stage. */
+  .glim-confirm-button:not(.glim-reactive) {
     min-width: var(--btn-w-xs);
   }
   .glim-confirm-button--armed,

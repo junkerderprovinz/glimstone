@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, shallowRef, type Component } from "vue";
-import { leavingRef, splitQuestion } from "@glimstone/core";
+import { leavingRef, splitQuestion, type ConfirmAsk } from "@glimstone/core";
 import Badge from "./Badge.vue";
 import Button from "./Button.vue";
+import ConfirmButton from "./ConfirmButton.vue";
 import { IconCancel, IconClose } from "./glyphs";
 
 // The confirm surface for a destructive action (rule 15). It holds no state;
@@ -20,6 +21,8 @@ const props = defineProps<{
   cancelLabel: string;
   /** A close button in the head, for a window that is more than a question. */
   closeLabel?: string;
+  /** Makes Confirm ask once more before it answers, as a ConfirmButton does. */
+  confirmAsk?: ConfirmAsk;
 }>();
 const emit = defineEmits<{ confirm: []; cancel: [] }>();
 const split = computed(() => splitQuestion(props.message));
@@ -65,9 +68,20 @@ defineExpose({ card });
       </div>
       <div class="glim-modal-foot">
         <Button ref="cancel" :label="cancelLabel" label-key="common.cancel" :glyph="IconCancel" @click="emit('cancel')" />
+        <ConfirmButton
+          v-if="confirmAsk"
+          :label="confirmLabel"
+          :label-key="confirmLabelKey ?? null"
+          :glyph="confirmGlyph"
+          tone="accent"
+          :verb="confirmAsk.verb"
+          :question="confirmAsk.question"
+          :text="confirmAsk.text"
+          @confirm="emit('confirm')"
+        />
         <!-- Not red ("Destructive and confirmable actions"): the dialog's
              sentence is the warning, and neither button is recommended. -->
-        <Button :label="confirmLabel" :label-key="confirmLabelKey ?? null" :glyph="confirmGlyph" @click="emit('confirm')" />
+        <Button v-else :label="confirmLabel" :label-key="confirmLabelKey ?? null" :glyph="confirmGlyph" @click="emit('confirm')" />
       </div>
     </div>
   </div>

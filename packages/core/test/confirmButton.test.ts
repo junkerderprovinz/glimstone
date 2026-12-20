@@ -1,7 +1,7 @@
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CONFIRM_ARMED_MS, CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, confirmStage, watchArmed } from '../src/confirmButton.ts';
+import { CONFIRM_ARMED_MS, CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed } from '../src/confirmButton.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 const CSS = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -139,31 +139,37 @@ test('the draining fill of an armed button moves away from its words in either l
   assert.match(css, /linear-gradient\(var\(--confirm-button-drain\), var\(--confirm-button-drain\)\)/);
 });
 
-test('a confirm button rests in the accent like every button and turns red only when it asks', () => {
+test('a confirm button rests like the buttons around it and turns red only when it asks', () => {
   for (const file of ['react/src/ConfirmButton.tsx', 'solid/src/ConfirmButton.tsx', 'vue/src/ConfirmButton.vue', 'svelte/src/ConfirmButton.svelte']) {
     const source = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
-    assert.match(source, /tone="accent"/, file);
+    assert.match(source, /tone(?: =|:) "neutral"/, file);
     assert.doesNotMatch(source, /tone="danger"/, file);
   }
   const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
   assert.match(css, /\.glim-confirm-button--armed,\s*\.glim-confirm-button--armed:not\(:disabled\):hover\s*\{\s*background-color: var\(--status-fail-solid\);/);
 });
 
-test('a button with words holds the width of its question at rest, one that fits takes only its own', () => {
-  assert.equal(confirmStage('Löschen', 'Wirklich löschen?'), 'md');
-  assert.equal(confirmStage('Löschen', 'Wirklich löschen?', { fit: true }), undefined);
-  assert.equal(confirmStage('Löschen', 'Wirklich löschen?', { compact: true }), undefined);
+test('a confirm window gives its Confirm the accent of a main button', () => {
+  for (const file of ['react/src/ConfirmDialog.tsx', 'solid/src/ConfirmDialog.tsx', 'vue/src/ConfirmDialog.vue', 'svelte/src/ConfirmDialog.svelte']) {
+    const source = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+    assert.match(source, /<ConfirmButton[^/]*?tone="accent"/, file);
+  }
 });
 
-test('a button that fits hugs its words below the floor of its stage, except where its words open on hover', () => {
-  assert.match(CSS, /\.glim-confirm-button--fit:not\(\.glim-reactive\) \{\s*min-width: var\(--btn-w-xs\);\s*\}/);
+test('a button rests as wide as its own words, down to the smallest floor, except where its words open on hover', () => {
+  assert.match(CSS, /\.glim-confirm-button:not\(\.glim-reactive\) \{\s*min-width: var\(--btn-w-xs\);\s*\}/);
 });
 
-test('every twin takes fit and hands it to the stage and the class list', () => {
+test('no twin hands its button a stage, so only the question widens it', () => {
   for (const file of ['react/src/ConfirmButton.tsx', 'solid/src/ConfirmButton.tsx', 'vue/src/ConfirmButton.vue', 'svelte/src/ConfirmButton.svelte']) {
     const source = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
-    assert.match(source, /\bfit\?: boolean;/, file);
-    assert.match(source, /confirmStage\(/, file);
-    assert.match(source, /glim-confirm-button--fit/, file);
+    assert.doesNotMatch(source, /:?stage=/, file);
+    assert.match(source, /@deprecated[^\n]*\n\s*fit\?: boolean;/, file);
   }
+});
+
+test('a named button keeps its name while it asks, after the question', () => {
+  assert.equal(confirmName(false, 'Really delete?', 'Delete container nginx-proxy'), 'Delete container nginx-proxy');
+  assert.equal(confirmName(true, 'Really delete?', 'Delete container nginx-proxy'), 'Really delete? Delete container nginx-proxy');
+  assert.equal(confirmName(true, 'Really delete?'), undefined);
 });

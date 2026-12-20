@@ -551,6 +551,32 @@ test.describe("ConfirmDialog", () => {
     expect(d.color).not.toBe(q.color);
     expect(await dialog.evaluate((e) => e.getBoundingClientRect().width)).toBeCloseTo(400, 0);
   });
+
+  test("[dialog-ask] Confirm asks once more before it answers", async ({ page }) => {
+    await openDialog(page);
+    const dialog = page.getByRole("dialog", { name: "Confirm" });
+    const yes = dialog.locator('[data-glim="ConfirmButton"] button');
+    await expect(yes).toHaveClass(/glim-btn--accent/);
+    await yes.click();
+    await expect(yes).toHaveClass(/glim-confirm-button--armed/);
+    await expect(yes).toHaveText(/Really delete\?/);
+    await expect(dialog).toBeVisible();
+    await yes.click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("[dialog-ask-escape] Escape on the asking Confirm keeps the window open", async ({ page }) => {
+    await openDialog(page);
+    const dialog = page.getByRole("dialog", { name: "Confirm" });
+    const yes = dialog.locator('[data-glim="ConfirmButton"] button');
+    await yes.click();
+    await expect(yes).toHaveClass(/glim-confirm-button--armed/);
+    await page.keyboard.press("Escape");
+    await expect(yes).not.toHaveClass(/glim-confirm-button--armed/);
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
 });
 
 test.describe("Select", () => {
@@ -3675,6 +3701,44 @@ test.describe("ContextMenu", () => {
     expect({ ink: remove.ink, glyph: remove.glyph }).toEqual({ ink: upload.ink, glyph: upload.glyph });
     expect(remove.after).toBe("menuitem");
   });
+
+  test("[menu-ask] a row that cannot be undone asks in place and runs on the second press", async ({ page }) => {
+    await open(page, "/components/menu-bar");
+    await stage(page, "MenuBarDemo").getByRole("menuitem", { name: "File" }).click();
+    const file = page.locator("#demo-bar-file");
+    await file.getByRole("menuitem", { name: "Delete" }).click();
+    const asking = file.getByRole("menuitem", { name: "Really delete?" });
+    await expect(asking).toBeVisible();
+    await expect(asking).toBeFocused();
+    expect(await asking.evaluate((row) => getComputedStyle(row).backgroundColor)).toBe(
+      await page.evaluate(() => {
+        const probe = document.body.appendChild(document.createElement("i"));
+        probe.style.backgroundColor = "var(--status-fail-solid)";
+        const colour = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return colour;
+      }),
+    );
+    await expect(stage(page, "MenuBarDemo").locator("[data-last]")).toContainText("nothing yet");
+    await asking.click();
+    await expect(file).toBeHidden();
+    await expect(stage(page, "MenuBarDemo").locator("[data-last]")).toContainText("Delete");
+  });
+
+  test("[menu-ask-rest] Escape or another row puts an asking row back and keeps the menu", async ({ page }) => {
+    await open(page, "/components/menu-bar");
+    await stage(page, "MenuBarDemo").getByRole("menuitem", { name: "File" }).click();
+    const file = page.locator("#demo-bar-file");
+    await file.getByRole("menuitem", { name: "Delete" }).click();
+    await expect(file.getByRole("menuitem", { name: "Really delete?" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(file).toBeVisible();
+    await expect(file.getByRole("menuitem", { name: "Delete" })).toBeVisible();
+    await file.getByRole("menuitem", { name: "Delete" }).click();
+    await page.keyboard.press("ArrowUp");
+    await expect(file.getByRole("menuitem", { name: "Delete" })).toBeVisible();
+    await expect(stage(page, "MenuBarDemo").locator("[data-last]")).toContainText("nothing yet");
+  });
 });
 
 test.describe("MenuBar", () => {
@@ -6099,20 +6163,43 @@ test.describe("ConfirmButton", () => {
     await expect(demo(page).getByRole("note")).toHaveText("The location is removed.");
   });
 
-  test("[confirm-width] the question keeps the button's width", async ({ page }) => {
+  test("[confirm-width] it rests as wide as its words and grows only to ask", async ({ page }) => {
     await open(page, "/components/confirm-button");
-    const before = (await nth(page, 2).boundingBox())!.width;
+    const rest = (await nth(page, 2).boundingBox())!.width;
     await nth(page, 2).click();
     await expect(nth(page, 2)).toHaveAccessibleName("Really wipe it all?");
-    expect((await nth(page, 2).boundingBox())!.width).toBe(before);
+    expect((await nth(page, 2).boundingBox())!.width).toBeGreaterThan(rest + 20);
+    await page.keyboard.press("Escape");
+    await expect(nth(page, 2)).not.toHaveAccessibleName("Really wipe it all?");
+    expect((await nth(page, 2).boundingBox())!.width).toBe(rest);
   });
 
-  test("[confirm-rest] at rest it wears the accent like every other button", async ({ page }) => {
-    await open(page, "/components/confirm-button");
+  test("[confirm-rest] it rests like the buttons around it and takes colour under the pointer", async ({ page }) => {
+    await open(page, "/components/confirm-button", { labels: "textGlyph" });
+    const accent = await token(demo(page), "--accent");
+    const ground = (i: number) => nth(page, i).evaluate((b) => getComputedStyle(b).backgroundColor);
+    const ink = (i: number) => nth(page, i).locator(".glim-btn-glyph").evaluate((g) => getComputedStyle(g).color);
     for (const i of [0, 1, 2]) {
-      await expect(nth(page, i)).toHaveClass(/glim-btn--accent/);
-      await expect(nth(page, i)).not.toHaveClass(/glim-btn--danger/);
+      await page.mouse.move(0, 0);
+      const [rest, mark] = [await ground(i), await ink(i)];
+      expect(rest).toBe(await token(demo(page), "--stone-surface3"));
+      expect(rest).not.toBe(accent);
+      await nth(page, i).hover();
+      await expect.poll(() => ground(i)).not.toBe(rest);
+      await expect.poll(() => ink(i)).not.toBe(mark);
     }
+  });
+
+  test("[confirm-ask-ink] the glyph of an asking button takes the ink of its words, under the pointer too", async ({ page }) => {
+    await open(page, "/components/confirm-button", { labels: "textGlyph" });
+    await nth(page, 0).hover();
+    await nth(page, 0).click();
+    await expect(nth(page, 0)).toHaveClass(/glim-confirm-button--armed/);
+    const fault = await token(demo(page), "--status-fail-solid");
+    await expect.poll(() => nth(page, 0).evaluate((b) => getComputedStyle(b).backgroundColor)).toBe(fault);
+    await expect
+      .poll(() => nth(page, 0).evaluate((b) => getComputedStyle(b.querySelector(".glim-btn-glyph")!).color === getComputedStyle(b).color))
+      .toBe(true);
   });
 
   test("[confirm-glyph] a glyph-only button rests narrow and grows to ask in words", async ({ page }) => {
@@ -6123,17 +6210,12 @@ test.describe("ConfirmButton", () => {
     expect((await nth(page, 1).boundingBox())!.width).toBeGreaterThan(rest + 40);
   });
 
-  test("[confirm-fit] a button that fits rests as wide as its words and grows to ask", async ({ page }) => {
+  test("[confirm-name] the button carries the name and data the app gives it, and keeps the name while it asks", async ({ page }) => {
     await open(page, "/components/confirm-button");
-    const fit = stage(page, "ConfirmButtonFit").locator('[data-glim="ConfirmButton"]').getByRole("button");
-    const rest = (await fit.boundingBox())!.width;
-    expect(rest).toBeLessThan(128);
-    await fit.click();
-    await expect(fit).toHaveAccessibleName("Really delete?");
-    expect((await fit.boundingBox())!.width).toBeGreaterThan(rest + 20);
-    await page.keyboard.press("Escape");
-    await expect(fit).toHaveAccessibleName("Delete");
-    expect((await fit.boundingBox())!.width).toBe(rest);
+    await expect(nth(page, 1)).toHaveAccessibleName("Delete container nginx-proxy");
+    await expect(nth(page, 1)).toHaveAttribute("data-row", "nginx-proxy");
+    await nth(page, 1).click();
+    await expect(nth(page, 1)).toHaveAccessibleName("Really delete? Delete container nginx-proxy");
   });
 
   test("[confirm-back] it rests again after four seconds", async ({ page }) => {

@@ -25,6 +25,7 @@
           confirmGlyph: p.confirmGlyph,
           cancelLabel: host.text.cancel,
           extra: p.extra,
+          confirmAsk: p.confirmAsk,
           onConfirm: () => host.settle(true),
           onCancel: () => host.settle(false),
           get ref() {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { isMenuHead, menuRowView } from "@glimstone/core";
+  import { isMenuHead, menuQuestion, menuRowView } from "@glimstone/core";
   import type { MenuEntry } from "./ContextMenu.svelte";
   import { IconCheck, IconExpand } from "./glyphs.js";
   import Kbd from "./Kbd.svelte";
@@ -7,7 +7,7 @@
 
   // The rows of one menu, the first or a submenu. ContextMenu decides what a
   // pick does; every row carries its index as `data-row` for that.
-  let { entries, openAt, onPick }: { entries: MenuEntry[]; openAt?: number; onPick: (row: number) => void } = $props();
+  let { entries, openAt, asking, onPick }: { entries: MenuEntry[]; openAt?: number; asking?: number; onPick: (row: number) => void } = $props();
 </script>
 
 {#each entries as entry, i}
@@ -31,7 +31,7 @@
       aria-haspopup={entry.sub ? "menu" : undefined}
       aria-expanded={entry.sub ? openAt === i : undefined}
       disabled={entry.disabled}
-      class={view.current ? "glim-menu-item glim-menu-item--current" : "glim-menu-item"}
+      class={["glim-menu-item", view.current && "glim-menu-item--current", asking === i && "glim-menu-item--asking"].filter(Boolean).join(" ")}
       data-row={i}
       onclick={() => onPick(i)}
     >
@@ -42,17 +42,17 @@
       {:else}
         <span class="glim-menu-glyph" aria-hidden="true">{#if view.lead === "glyph"}{@render entry.glyph?.()}{/if}</span>
       {/if}
-      <span class="glim-menu-label">{entry.label}</span>
-      {#if view.detail}
+      <span class="glim-menu-label">{asking === i ? menuQuestion(entry) : entry.label}</span>
+      {#if view.detail && asking !== i}
         <span class="glim-menu-detail">{entry.detail}</span>
       {/if}
       {#if view.end === "submenu"}
         <span class="glim-menu-end glim-menu-caret" aria-hidden="true">{@render IconExpand()}</span>
       {:else if view.end === "tick"}
         <span class="glim-menu-end glim-menu-tick" aria-hidden="true">{@render IconCheck()}</span>
-      {:else if view.end === "shortcut"}
+      {:else if view.end === "shortcut" && asking !== i}
         <Kbd class="glim-menu-end">{entry.shortcut}</Kbd>
-      {:else if view.end === "count"}
+      {:else if view.end === "count" && asking !== i}
         <span class="glim-menu-end glim-menu-count glim-num">{entry.count}</span>
       {/if}
     </button>

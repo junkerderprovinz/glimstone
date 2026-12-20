@@ -3,7 +3,6 @@
 // and the second one does it. Nobody types a name to confirm.
 
 import { en } from "./componentLocales/en.ts";
-import { groupStage, type WidthStage } from "./controls.ts";
 
 export interface ConfirmButtonText {
   delete: string;
@@ -16,6 +15,19 @@ export interface ConfirmButtonText {
 
 /** The verbs a confirm button asks about out of the box. */
 export type ConfirmVerb = "delete" | "remove" | "overwrite" | "wipe";
+
+/**
+ * How a confirm button looks at rest: "neutral" or "subtle" like the buttons
+ * around it, "accent" for the main button of a window.
+ */
+export type ConfirmTone = "neutral" | "subtle" | "accent";
+
+/** What a confirm window's own Confirm asks on its first press, for an action that cannot be undone. */
+export interface ConfirmAsk {
+  verb?: ConfirmVerb;
+  question?: string;
+  text?: ConfirmButtonText;
+}
 
 export const CONFIRM_BUTTON_TEXT: ConfirmButtonText = en.confirmButton;
 
@@ -33,12 +45,12 @@ export function confirmLabel(text: ConfirmButtonText, verb: ConfirmVerb = "delet
 }
 
 /**
- * The width stage a confirm button holds: with words, the one its label and its
- * question share, so the question never moves the row. Shown as its glyph
- * alone, or fitting its own words, it holds none and grows to ask.
+ * The accessible name an app gives the button, such as "Remove backup-1", which
+ * says which row it acts on. While it asks, the question comes first.
  */
-export function confirmStage(label: string, asked: string, { compact = false, fit = false } = {}): WidthStage | undefined {
-  return compact || fit ? undefined : groupStage([label, asked]);
+export function confirmName(armed: boolean, asked: string, name?: string): string | undefined {
+  if (!name) return undefined;
+  return armed ? `${asked} ${name}` : name;
 }
 
 /**

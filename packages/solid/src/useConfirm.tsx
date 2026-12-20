@@ -1,5 +1,5 @@
 import { createEffect, createSignal, onCleanup, Show, type JSX } from "solid-js";
-import { focusedAsker, returnFocus, trapDialogKeys } from "@glimstone/core";
+import { focusedAsker, returnFocus, trapDialogKeys, type ConfirmAsk } from "@glimstone/core";
 import { ConfirmDialog } from "./ConfirmDialog.tsx";
 import { Lift } from "./Lift.tsx";
 
@@ -34,6 +34,8 @@ export interface ConfirmOptions {
   confirmGlyph?: JSX.Element;
   /** A switch or two the answer needs, shown under the question. */
   extra?: JSX.Element;
+  /** For an action that cannot be undone: Confirm asks once more before it answers. */
+  confirmAsk?: ConfirmAsk;
 }
 
 interface Pending extends ConfirmOptions {
@@ -81,6 +83,7 @@ export function useConfirm(text: ConfirmText) {
             confirmGlyph={p().confirmGlyph}
             cancelLabel={text.cancel}
             extra={p().extra}
+            confirmAsk={p().confirmAsk}
             onConfirm={() => settle(true)}
             onCancel={() => settle(false)}
           />

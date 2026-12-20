@@ -1,15 +1,16 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, confirmStage, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
+import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
-// A button for an action that cannot be undone. It rests in the accent like
-// every button, and the first press turns its words into the question in the
+// A button for an action that cannot be undone. It rests like the buttons
+// around it, and the first press turns its words into the question in the
 // danger hue, the second press does it. It falls back by itself after a few
 // seconds, on Escape, and when focus or a press goes elsewhere, so a stray
-// click never deletes anything. With words it keeps one width for both; shown
-// as its glyph alone, or fitting its words, it grows to ask.
+// click never deletes anything. At rest it is as wide as its own words or
+// glyph, and it grows to ask.
 
-export interface ConfirmButtonProps {
+export interface ConfirmButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "className" | "disabled" | "onClick" | "title" | "type" | "autoFocus"> {
   /** The verb at rest, such as "Delete". */
   label: string;
   /** The translation key behind `label`, which picks the glyph; see Button. */
@@ -23,17 +24,37 @@ export interface ConfirmButtonProps {
   /** Called on the second press. */
   onConfirm: () => void;
   glyph?: ReactNode;
+  /** How it looks at rest; "accent" only for a window's main button. */
+  tone?: ConfirmTone;
   variant?: ButtonVariant;
   size?: ButtonSize;
   disabled?: boolean;
   busy?: boolean;
   compact?: boolean;
-  /** Rests as wide as its own glyph and words instead of holding the width of its question, and grows to ask. */
+  /** @deprecated Every ConfirmButton rests as wide as its own words and grows to ask. */
   fit?: boolean;
   className?: string;
 }
 
-export function ConfirmButton({ label, labelKey, verb = "delete", question, text = CONFIRM_BUTTON_TEXT, onConfirm, glyph, variant, size, disabled, busy, compact, fit, className }: ConfirmButtonProps) {
+export function ConfirmButton({
+  label,
+  labelKey,
+  verb = "delete",
+  question,
+  text = CONFIRM_BUTTON_TEXT,
+  onConfirm,
+  glyph,
+  tone = "neutral",
+  variant,
+  size,
+  disabled,
+  busy,
+  compact,
+  fit,
+  className,
+  "aria-label": name,
+  ...rest
+}: ConfirmButtonProps) {
   const [armed, setArmed] = useState(false);
   const root = useRef<HTMLSpanElement>(null);
   const asked = confirmLabel(text, verb, question);
@@ -55,19 +76,21 @@ export function ConfirmButton({ label, labelKey, verb = "delete", question, text
   return (
     <span ref={root} data-glim="ConfirmButton" className="glim-confirm-button-wrap">
       <Button
+        {...rest}
+        aria-label={confirmName(armed, asked, name)}
         label={armed ? asked : label}
         labelKey={labelKey}
         glyph={glyph}
-        tone="accent"
+        // The surface tones tint their glyph on hover, which would vanish into the red.
+        tone={armed ? "accent" : tone}
         variant={variant}
         size={size}
         disabled={disabled}
         busy={busy}
         compact={compact && !armed}
         keepLabel={armed}
-        stage={confirmStage(label, asked, { compact, fit })}
         onClick={press}
-        className={["glim-confirm-button", armed && "glim-confirm-button--armed", fit && "glim-confirm-button--fit", className].filter(Boolean).join(" ")}
+        className={["glim-confirm-button", armed && "glim-confirm-button--armed", className].filter(Boolean).join(" ")}
       />
       <span role="status" className="glim-sr-only">
         {armed ? `${asked} ${text.armed}` : ""}

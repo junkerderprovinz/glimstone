@@ -919,3 +919,15 @@ A KnightLoader preview built from GlimStone alone came out different from ArrowL
 ## Relay card: the limit line and the window in two groups
 
 The card named ParleyPort's limit even when every member reached the others directly, and the window stacked seven boxes, so the one answer people looked for, whether a limit applies to them, was hard to find. One line under the way now answers it, from the ways the members actually take, and the window shows Info beside Setup under two headings with nothing hidden behind tabs, so one look answers everything. An app that follows a relay of its own group passes no `usage`, and the card reads that as an own relay without a limit, so the app needs no extra prop. The ways the members take decide before the kind of relay, since a group that reaches itself on the same network moves nothing through any relay, and the counter says why ParleyPort has a limit, so the line explains itself in both directions. The badges moved into the picture's corner, since they describe what the picture shows.
+
+## ConfirmButton: as wide as its own words at rest
+
+A button with words held the width of its question even at rest, so pressing it never moved the row, and `fit` was the way out for a short verb in a wide box. In practice that left a button far too wide for its word standing on the page all the time, while the question shows for four seconds at most. Junker settled it on 2026-12-19 in BombVault: „der button soll erst mit dem zweiten schritt wachsen. Das haben wir eigentlich so abgemacht. sonst steht da dauerhaft ein button der viel zu groß ist.“ Every `ConfirmButton` rests as wide as its own glyph and words and grows only to ask, and `fit` stays only so that code passing it still builds.
+
+## Confirmations: the second press, never a window
+
+Rule 58 had a ConfirmButton ask on a second press, while "Destructive and confirmable actions" still called for a card window that states the stakes. An app that followed the section put a ConfirmButton inside a confirm window, and Junker turned it down on 2026-12-19 in KnightLoader: „wieso kommt hier ein fenster zur nachfrage? das geht anders!“ A bare yes or no asks on the button that starts the action, and the question carries the stakes. A window stays only when it holds something of its own, such as an import preview, a form or a choice, and its commit is then a ConfirmButton. A delete in a menu asks in place the same way.
+
+## ConfirmButton: no colour at rest
+
+A ConfirmButton rested in the accent, so a Remove on every card put a filled yellow button on each of them, louder than the card's own actions. Junker turned that down on 2026-12-20 on KnightLoader's Instances page: „nein der button soll nicht immer gelb sein. der soll sich verhalten wie die andern button und nur bei hover farbig werden“ It replaces the choice of 2026-12-14 that a delete button always wears the accent. The button takes `tone`, neutral unless the app says otherwise, and `ConfirmDialog` passes the accent for its Confirm, which is the one main button of that window. The red of the question stays.

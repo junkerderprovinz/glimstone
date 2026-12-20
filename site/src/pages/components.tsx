@@ -217,7 +217,7 @@ export function CardPage() {
 export function ConfirmDialogPage() {
   return (
     <>
-      <p className="lead">The window in front of an action that cannot be undone.</p>
+      <p className="lead">The window for a question whose answer needs more than a yes, such as a switch under it.</p>
       <Head file="react/ConfirmDialog.tsx" />
       <Demo name="ConfirmDelete" />
       <Usage
@@ -225,7 +225,8 @@ export function ConfirmDialogPage() {
 
 const { confirm, confirmDialog } = useConfirm({ title: "Confirm", cancel: "Cancel", confirm: "Confirm" });
 
-if (await confirm("Delete the snapshot from 14 October?", { confirmLabel: "Delete" })) remove();
+const extra = <Toggle label="Also delete the files on the target" checked={alsoFiles} onChange={setAlsoFiles} />;
+if (await confirm("Delete the snapshot from 14 October?", { confirmLabel: "Delete", confirmAsk: { verb: "delete" }, extra })) remove();
 return <>... {confirmDialog}</>;`}
       />
       <p>
@@ -235,10 +236,18 @@ return <>... {confirmDialog}</>;`}
       </p>
       <H2>When to ask</H2>
       <ul>
-        <li>Reversible actions do not ask. A dialog in front of an undo teaches people to click through dialogs.</li>
+        <li>
+          A bare yes or no never opens a window: the button that starts the action asks on its second press
+          (ConfirmButton). The window is for a question that needs a choice of its own.
+        </li>
+        <li>Reversible actions do not ask. A question in front of an undo teaches people to press through questions.</li>
         <li>An irreversible one states the stakes: the count and the size of what goes, not "Are you sure?".</li>
         <li>A destructive choice preselects the safe option.</li>
-        <li>Neither button is red and neither is recommended. The sentence is the warning.</li>
+        <li>
+          At rest neither button is red and neither is recommended, since the sentence is the warning. For what cannot be
+          undone, <code>confirmAsk</code> makes Confirm the window&apos;s main button in the accent, and it asks once more,
+          red with its draining fill, like a ConfirmButton.
+        </li>
       </ul>
       <H2>Accessibility</H2>
       <ul>
@@ -3319,8 +3328,13 @@ import { ConfirmButton } from "@glimstone/react";
       <H2>Rules</H2>
       <ul>
         <li>
-          Nobody types a name to confirm. At rest the button wears the accent like any other. The first press turns the words
-          into the question, &quot;Really delete?&quot;, in the danger hue, and the second press does it.
+          Nobody types a name to confirm. At rest the button looks like the buttons around it and takes colour only under
+          the pointer. The first press turns the words into the question, &quot;Really delete?&quot;, in the danger hue,
+          and the second press does it.
+        </li>
+        <li>
+          <code>tone=&quot;accent&quot;</code> is for the main button of a window, such as the commit of an import preview.
+          Among quiet buttons it takes <code>subtle</code>.
         </li>
         <li>
           Only an action that cannot be undone asks: deleting, removing what holds data, overwriting, wiping a disk. What
@@ -3336,15 +3350,13 @@ import { ConfirmButton } from "@glimstone/react";
         </li>
         <li>It replaces a confirm window with a typed name, and a switch that asks the same thing a second time.</li>
       </ul>
-      <H2>Fitting its words</H2>
+      <H2>Its width</H2>
       <p>
-        With words a confirm button holds the width of its question even at rest, so pressing it never moves the row.
-        Where that leaves a short verb in a wide box, pass <code>fit</code>: the button rests as wide as its own glyph and
-        words, grows to show the question while it asks, and shrinks back once it rests. It drops the floor of its width
-        stage down to the smallest one, as the answers in a window&apos;s foot do. In the reactive mode it keeps the floor,
-        so its words still open inside a box that was always their size.
+        At rest a confirm button is as wide as its own glyph and words, so a short verb never stands in a wide box. It
+        grows to show the question while it asks and shrinks back once it rests. It drops the floor of its width stage
+        down to the smallest one, as the answers in a window&apos;s foot do. In the reactive mode it keeps the floor, so
+        its words still open inside a box that was always their size.
       </p>
-      <Demo name="ConfirmButtonFit" />
       <H2>Behaviour</H2>
       <ContractTable of="ConfirmButton" />
       <H2>API</H2>

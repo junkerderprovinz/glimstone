@@ -17,6 +17,7 @@ import {
   placeSubmenu,
   returnFocus,
   portalTarget,
+  watchArmed,
 } from "@glimstone/core";
 import MenuRows from "./MenuRows.vue";
 import type { MenuEntry, MenuItem } from "./windowParts";
@@ -28,7 +29,8 @@ import type { MenuEntry, MenuItem } from "./windowParts";
 // A submenu opens beside its row as a menu of its own on the body, and a
 // submenu's row can open one in turn. A checkbox item leaves the menu open, so
 // several can be ticked in a row; the caller flips `checked` and the row
-// follows.
+// follows. A row with `ask` asks in place on its first press, as a
+// ConfirmButton does, and runs on the second.
 const props = withDefaults(
   defineProps<{
     /** The point the menu hangs from, in viewport pixels, such as the pointer's. */
@@ -61,6 +63,7 @@ const pos = ref({ left: props.x, top: props.y });
 // The open row of each level, the first menu's first.
 const open = shallowRef<{ at: number; focus: boolean }[]>([]);
 const subPos = ref<{ left: number; top: number }[]>([]);
+const asking = shallowRef<{ level: number; at: number } | null>(null);
 const placed: string[] = [];
 
 const levels = computed(() => menuLevels<Component>(props.items, open.value.map((o) => o.at)));
@@ -122,6 +125,18 @@ watch(
   { flush: "post" },
 );
 
+watch(
+  asking,
+  (ask, _, onCleanup) => {
+    if (!ask) return;
+    const row = panel(ask.level)?.querySelector<HTMLElement>(`[data-row="${ask.at}"]`);
+    if (!row) return;
+    row.focus();
+    onCleanup(watchArmed(row, () => (asking.value = null)));
+  },
+  { flush: "post" },
+);
+
 function pick(level: number, at: number) {
   const entry = levels.value[level]![at]!;
   if (entry === "-") return;
@@ -136,6 +151,10 @@ function pick(level: number, at: number) {
   }
   if (menuRowView(entry).staysOpen) {
     entry.onSelect?.();
+    return;
+  }
+  if (entry.ask && (asking.value?.level !== level || asking.value.at !== at)) {
+    asking.value = { level, at };
     return;
   }
   finish(true);
@@ -186,7 +205,7 @@ function hover(e: MouseEvent, level: number) {
       @mouseover="hover($event, 0)"
       @contextmenu.prevent
     >
-      <MenuRows :entries="levels[0]!" :open-at="open[0]?.at" @pick="pick(0, $event)" />
+      <MenuRows :entries="levels[0]!" :open-at="open[0]?.at" :asking="asking?.level === 0 ? asking.at : undefined" @pick="pick(0, $event)" />
     </div>
     <div
       v-for="(entries, i) in levels.slice(1)"
@@ -201,7 +220,7 @@ function hover(e: MouseEvent, level: number) {
       @mouseover="hover($event, i + 1)"
       @contextmenu.prevent
     >
-      <MenuRows :entries="entries" :open-at="open[i + 1]?.at" @pick="pick(i + 1, $event)" />
+      <MenuRows :entries="entries" :open-at="open[i + 1]?.at" :asking="asking?.level === i + 1 ? asking.at : undefined" @pick="pick(i + 1, $event)" />
     </div>
   </Teleport>
 </template>

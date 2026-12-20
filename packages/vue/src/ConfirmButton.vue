@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, watch, watchEffect, type Component } from "vue";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmPress, confirmStage, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmVerb } from "@glimstone/core";
+import { computed, ref, shallowRef, useAttrs, watch, watchEffect, type Component } from "vue";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
 import Button from "./Button.vue";
 
 // A button for an action that cannot be undone. The first press arms it and
 // its words turn into the question, the second press does it. It falls back
 // by itself after a few seconds, on Escape, and when focus or a press goes
-// elsewhere, so a stray click never deletes anything.
+// elsewhere, so a stray click never deletes anything. Attributes such as
+// aria-label and data-* go on the button, not on the box around it.
+defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{
     /** The verb at rest, such as "Delete". */
@@ -20,15 +22,17 @@ const props = withDefaults(
     /** The questions and the screen reader line, in the app's language; componentText(lang).confirmButton. */
     text?: ConfirmButtonText;
     glyph?: Component;
+    /** How it looks at rest; "accent" only for a window's main button. */
+    tone?: ConfirmTone;
     variant?: ButtonVariant;
     size?: ButtonSize;
     disabled?: boolean;
     busy?: boolean;
     compact?: boolean;
-    /** Rests as wide as its own glyph and words instead of holding the width of its question, and grows to ask. */
+    /** @deprecated Every ConfirmButton rests as wide as its own words and grows to ask. */
     fit?: boolean;
   }>(),
-  { verb: "delete", text: () => CONFIRM_BUTTON_TEXT, disabled: false, busy: false, compact: false, fit: false },
+  { verb: "delete", text: () => CONFIRM_BUTTON_TEXT, tone: "neutral", disabled: false, busy: false, compact: false },
 );
 /** `confirm` on the second press. */
 const emit = defineEmits<{ confirm: [] }>();
@@ -36,6 +40,8 @@ const emit = defineEmits<{ confirm: [] }>();
 const armed = ref(false);
 const root = shallowRef<HTMLSpanElement | null>(null);
 const asked = computed(() => confirmLabel(props.text, props.verb, props.question));
+const attrs = useAttrs();
+const name = computed(() => confirmName(armed.value, asked.value, attrs["aria-label"] as string | undefined));
 
 watchEffect((onCleanup) => {
   if (!armed.value || !root.value) return;
@@ -57,19 +63,21 @@ function press() {
 
 <template>
   <span ref="root" data-glim="ConfirmButton" class="glim-confirm-button-wrap">
+    <!-- Asking, it takes the accent tone: the surface tones tint their glyph on hover, which would vanish into the red. -->
     <Button
+      v-bind="$attrs"
+      :aria-label="name"
       :label="armed ? asked : label"
       :label-key="labelKey"
       :glyph="glyph"
-      tone="accent"
+      :tone="armed ? 'accent' : tone"
       :variant="variant"
       :size="size"
       :disabled="disabled"
       :busy="busy"
       :compact="compact && !armed"
       :keep-label="armed"
-      :stage="confirmStage(label, asked, { compact, fit })"
-      :class="['glim-confirm-button', armed && 'glim-confirm-button--armed', fit && 'glim-confirm-button--fit']"
+      :class="['glim-confirm-button', armed && 'glim-confirm-button--armed']"
       @click="press"
     />
     <span role="status" class="glim-sr-only">{{ armed ? `${asked} ${text.armed}` : "" }}</span>

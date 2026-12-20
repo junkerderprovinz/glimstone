@@ -49,6 +49,7 @@
     placeMenu,
     placeSubmenu,
     returnFocus,
+    watchArmed,
   } from "@glimstone/core";
   import { lift } from "./lift.js";
   import MenuRows from "./MenuRows.svelte";
@@ -60,7 +61,8 @@
   // A submenu opens beside its row as a menu of its own on the body, and a
   // submenu's row can open one in turn. A checkbox item leaves the menu open,
   // so several can be ticked in a row; the caller flips `checked` and the row
-  // follows.
+  // follows. A row with `ask` asks in place on its first press, as a
+  // ConfirmButton does, and runs on the second.
   let { x, y, items, above = false, end = false, label, id, opener, onClose, onStep, fromEnd = false }: ContextMenuProps = $props();
 
   const panels = $state<(HTMLElement | null)[]>([]);
@@ -69,6 +71,7 @@
   // The open row of each level, the first menu's first.
   let open = $state.raw<{ at: number; focus: boolean }[]>([]);
   let subPos = $state.raw<{ left: number; top: number }[]>([]);
+  let asking = $state.raw<{ level: number; at: number } | null>(null);
   const placed: string[] = [];
 
   const viewport = () => ({ width: innerWidth, height: innerHeight });
@@ -127,6 +130,17 @@
     });
   });
 
+  $effect(() => {
+    const ask = asking;
+    if (!ask) return;
+    return untrack(() => {
+      const row = panels[ask.level]?.querySelector<HTMLElement>(`[data-row="${ask.at}"]`);
+      if (!row) return;
+      row.focus();
+      return watchArmed(row, () => (asking = null));
+    });
+  });
+
   function pick(level: number, at: number) {
     const entry = levels[level]![at]!;
     if (entry === "-") return;
@@ -141,6 +155,10 @@
     }
     if (menuRowView(entry).staysOpen) {
       entry.onSelect?.();
+      return;
+    }
+    if (entry.ask && (asking?.level !== level || asking.at !== at)) {
+      asking = { level, at };
       return;
     }
     finish(true);
@@ -194,7 +212,7 @@
     onmouseover={(e) => hover(e, 0)}
     oncontextmenu={(e) => e.preventDefault()}
   >
-    <MenuRows entries={levels[0]!} openAt={open[0]?.at} onPick={(i) => pick(0, i)} />
+    <MenuRows entries={levels[0]!} openAt={open[0]?.at} asking={asking?.level === 0 ? asking.at : undefined} onPick={(i) => pick(0, i)} />
   </div>
 {/snippet}
 {@render first()}
@@ -213,6 +231,6 @@
     onmouseover={(e) => hover(e, level)}
     oncontextmenu={(e) => e.preventDefault()}
   >
-    <MenuRows {entries} openAt={open[level]?.at} onPick={(row) => pick(level, row)} />
+    <MenuRows {entries} openAt={open[level]?.at} asking={asking?.level === level ? asking.at : undefined} onPick={(row) => pick(level, row)} />
   </div>
 {/each}

@@ -8,12 +8,18 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **`formatRate`** in the core writes a speed such as a live download in the units and steps of `formatFileSize`: `formatRate(2458, "en")` is 2.4 kB/s.
 - **`Tour` steps take an `action`, the tour takes `onStep`, and every step but the last shows Skip**, in React, Vue, Solid and Svelte (`@step` in Vue). A step's own action, such as Open, stands quiet before Back. Skip stands quiet at the start of the foot and ends the tour. The part a step points at still takes a press while the tour stays on the step. Core adds `TourAction`, and `componentText(lang).tour` gains `skip` in all 42 languages, so an app with its own table adds the word.
+- **`ConfirmDialog` and `useConfirm` take `confirmAsk`** in React, Vue, Solid and Svelte. For an action that cannot be undone, the dialog's Confirm asks once more like a `ConfirmButton`, in the danger hue with its draining fill, and only the second press answers yes. Escape while it asks puts it back to rest and keeps the window open. Core adds the `ConfirmAsk` type.
+- **A menu item takes `ask`** in `ContextMenu` and `MenuBar`, in React, Vue, Solid and Svelte. For an action that cannot be undone, the first press turns the row into the question, such as Really delete?, in the danger hue and keeps the menu open, and the second press runs it. Escape, another row or four seconds put it back. Core adds `menuQuestion` and `asks` on the row's view.
+- **`ConfirmButton` passes `aria-label` and every other attribute on to its button** in React, Vue, Solid and Svelte, `data-*` included. While it asks, its name is the question followed by the app's own, such as *Really delete? Remove backup-1*, so a screen reader knows which row it removes. Core adds `confirmName`.
 
 ## 🎨 Design
 
 - **No sheen crosses a picker's tiles.** The tiles of `PickerWindow` and `FolderWindow` fill with their brand's colour under the pointer and stay still, since a sheen on each tile the pointer passes flickers across a window of dozens. README buttons on the Info tab and the About card keep theirs.
 - **`BusyRing` turns twice as fast:** a round takes 1.2s at subtle, 0.8s at wild and 0.5s at storm (`--motion-spin-dur`).
 - **The phone's bottom bar shows its glyphs alone in every app**, whatever the label mode says, with each page's name as its accessible name and in the tip bubble. Core drops the bar's label axis: `BOTTOM_BAR_AXIS`, `BarAxis` and `LabelAxis` are gone, the label functions take a `ControlAxis`, and `applyStoredLabelModes()` takes no axes.
+- **`ConfirmButton` rests like the buttons around it** and takes colour only under the pointer, in React, Vue, Solid and Svelte. It takes `tone`: `neutral` when missing, `subtle` among quiet buttons and `accent` for the main button of a window, which `ConfirmDialog` sets for `confirmAsk`. While it asks it is red as before. Core adds the `ConfirmTone` type.
+- **`ConfirmButton` rests as wide as its own words and grows only to ask**, in React, Vue, Solid and Svelte, and in `ConfirmDialog` with `confirmAsk`, so a short verb never stands in a box made for its question. `fit` does nothing and is deprecated, and core drops `confirmStage`.
+- **A confirmation never opens a window of its own.** Rule 58 and "Destructive and confirmable actions" now say the same thing: a bare yes or no asks on the button that starts the action, a `ConfirmButton` whose question carries the stakes, and a delete in a menu asks in place. `ConfirmDialog` is for a question that needs a choice of its own, such as a switch under it, with its commit asking through `confirmAsk`.
 
 ## 🐛 Fixed
 

@@ -5,7 +5,8 @@
 // A submenu opens beside its row as a menu of its own on the body, and a
 // submenu's row can open one in turn. A checkbox item leaves the menu open, so
 // several can be ticked in a row; the caller flips `checked` and the row
-// follows.
+// follows. A row with `ask` asks in place on its first press, as a
+// ConfirmButton does, and runs on the second.
 
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -21,10 +22,12 @@ import {
   menuLevels,
   menuMove,
   menuOpensSub,
+  menuQuestion,
   menuRowView,
   placeMenu,
   placeSubmenu,
   returnFocus,
+  watchArmed,
   type MenuEntry as CoreMenuEntry,
   type MenuHead as CoreMenuHead,
   type MenuItem as CoreMenuItem,
@@ -90,10 +93,12 @@ function HeadEdit({ tip, glyph, row, onPress }: { tip: string; glyph?: ReactNode
 function Rows({
   entries,
   openAt,
+  asking,
   onPick,
 }: {
   entries: MenuEntry[];
   openAt?: number;
+  asking?: number;
   onPick: (row: number) => void;
 }) {
   return entries.map((entry, i) => {
@@ -107,6 +112,7 @@ function Rows({
       );
     }
     const view = menuRowView(entry);
+    const asks = asking === i;
     return (
       <button
         key={i}
@@ -117,7 +123,7 @@ function Rows({
         aria-haspopup={entry.sub ? "menu" : undefined}
         aria-expanded={entry.sub ? openAt === i : undefined}
         disabled={entry.disabled}
-        className={view.current ? "glim-menu-item glim-menu-item--current" : "glim-menu-item"}
+        className={["glim-menu-item", view.current && "glim-menu-item--current", asks && "glim-menu-item--asking"].filter(Boolean).join(" ")}
         data-row={i}
         onClick={() => onPick(i)}
       >
@@ -132,8 +138,8 @@ function Rows({
             {view.lead === "glyph" && entry.glyph}
           </span>
         )}
-        <span className="glim-menu-label">{entry.label}</span>
-        {view.detail && <span className="glim-menu-detail">{entry.detail}</span>}
+        <span className="glim-menu-label">{asks ? menuQuestion(entry) : entry.label}</span>
+        {view.detail && !asks && <span className="glim-menu-detail">{entry.detail}</span>}
         {view.end === "submenu" && (
           <span className="glim-menu-end glim-menu-caret" aria-hidden="true">
             <IconExpand />
@@ -144,8 +150,8 @@ function Rows({
             <IconCheck />
           </span>
         )}
-        {view.end === "shortcut" && <Kbd className="glim-menu-end">{entry.shortcut}</Kbd>}
-        {view.end === "count" && <span className="glim-menu-end glim-menu-count glim-num">{entry.count}</span>}
+        {view.end === "shortcut" && !asks && <Kbd className="glim-menu-end">{entry.shortcut}</Kbd>}
+        {view.end === "count" && !asks && <span className="glim-menu-end glim-menu-count glim-num">{entry.count}</span>}
       </button>
     );
   });
@@ -160,6 +166,7 @@ export function ContextMenu({ x, y, items, above = false, end = false, label, id
   // The open row of each level, the first menu's first.
   const [open, setOpen] = useState<Open[]>([]);
   const [subPos, setSubPos] = useState<{ left: number; top: number }[]>([]);
+  const [asking, setAsking] = useState<{ level: number; at: number } | null>(null);
   const placed = useRef<string[]>([]);
   const latest = useRef({ onClose, onStep, opener });
   useLayoutEffect(() => {
@@ -213,6 +220,14 @@ export function ContextMenu({ x, y, items, above = false, end = false, label, id
     if (open[depth - 1]!.focus) focusFirstMenuRow(el);
   }, [open, levels.length]);
 
+  useLayoutEffect(() => {
+    if (!asking) return;
+    const row = panels.current[asking.level]?.querySelector<HTMLElement>(`[data-row="${asking.at}"]`);
+    if (!row) return;
+    row.focus();
+    return watchArmed(row, () => setAsking(null));
+  }, [asking]);
+
   function pick(level: number, at: number) {
     const entry = levels[level]![at]!;
     if (entry === "-") return;
@@ -227,6 +242,10 @@ export function ContextMenu({ x, y, items, above = false, end = false, label, id
     }
     if (menuRowView(entry).staysOpen) {
       entry.onSelect?.();
+      return;
+    }
+    if (entry.ask && (asking?.level !== level || asking.at !== at)) {
+      setAsking({ level, at });
       return;
     }
     finish(true);
@@ -276,7 +295,7 @@ export function ContextMenu({ x, y, items, above = false, end = false, label, id
       onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => keys(e, level),
       onMouseOver: (e: MouseEvent<HTMLDivElement>) => hover(e, level),
       onContextMenu: (e: MouseEvent) => e.preventDefault(),
-      children: <Rows entries={levels[level]!} openAt={open[level]?.at} onPick={(i) => pick(level, i)} />,
+      children: <Rows entries={levels[level]!} openAt={open[level]?.at} asking={asking?.level === level ? asking.at : undefined} onPick={(i) => pick(level, i)} />,
     };
   };
 
