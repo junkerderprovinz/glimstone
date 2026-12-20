@@ -28,14 +28,14 @@
       }
     },
     "motion-spin-dur": {
-      "$value": "2.4s",
+      "$value": "1.2s",
       "$type": "duration",
       "$extensions": {
         "org.glimstone": {
           "modes": {
-            "wild": "1.5s",
+            "wild": "0.8s",
             "off": "60s",
-            "storm": "0.9s"
+            "storm": "0.5s"
           }
         }
       }

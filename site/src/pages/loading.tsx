@@ -29,7 +29,7 @@ export function BusyRingPage() {
           its content.
         </li>
         <li>
-          The turn reads <code>--motion-spin-dur</code>: 1.5 s at wild, 2.4 s at subtle. At "off" and under reduced motion
+          The turn reads <code>--motion-spin-dur</code>: 0.8 s at wild, 1.2 s at subtle. At "off" and under reduced motion
           it stands still with the inner arc turned off the outer one, so it never reads as a frozen frame.
         </li>
         <li>

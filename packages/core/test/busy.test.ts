@@ -51,3 +51,17 @@ test('the ring turns slower at subtle than at wild, and storm is the fastest', (
 test('the light on a placeholder is out at motion off', () => {
   assert.equal(dial(":root[data-motion='off']", '--motion-skeleton-glow'), '0%');
 });
+
+test('the inner arc keeps its offset on its own property, so a round ends where the next begins', () => {
+  const at = CSS.indexOf('.glim-busy-ring-arc--inner {');
+  const block = CSS.slice(at, CSS.indexOf('}', at));
+  assert.doesNotMatch(block, /\btransform:/);
+  assert.equal(dial('.glim-busy-ring-arc--inner', 'rotate'), '-0.4turn');
+});
+
+test('the ring turns a round in 1.2s at subtle, 0.8s at wild and 0.5s at storm', () => {
+  assert.equal(dial(':root', '--motion-spin-dur'), '1.2s');
+  assert.equal(dial(":root[data-motion='wild']", '--motion-spin-dur'), '0.8s');
+  assert.equal(dial(":root[data-motion='storm']", '--motion-spin-dur'), '0.5s');
+  assert.equal(dial(":root[data-motion='off']", '--motion-spin-dur'), '60s');
+});

@@ -10167,7 +10167,7 @@
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
     :root {
-      --motion-spin-dur: 2.4s;
+      --motion-spin-dur: 1.2s;
       --motion-skeleton-dur: 2.8s;
       --motion-skeleton-glow: 60%;
       --motion-sheet-dur: 160ms;
@@ -10179,7 +10179,7 @@
 @layer components {
   @media (prefers-reduced-motion: no-preference) {
     :root[data-motion='wild'] {
-      --motion-spin-dur: 1.5s;
+      --motion-spin-dur: 0.8s;
       --motion-skeleton-dur: 1.6s;
       --motion-skeleton-glow: 100%;
       --motion-sheet-dur: 300ms;
@@ -10203,7 +10203,7 @@
 
 @layer components {
   :root[data-motion='storm'] {
-    --motion-spin-dur: 0.9s;
+    --motion-spin-dur: 0.5s;
     --motion-skeleton-dur: 1s;
     --motion-skeleton-glow: 100%;
     --motion-sheet-dur: 460ms;
@@ -10254,7 +10254,7 @@
   }
   .glim-busy-ring-arc--inner {
     inset: calc(var(--ring-th) * 2.6);
-    transform: rotate(-0.4turn);
+    rotate: -0.4turn;
   }
   .glim-busy-ring-arc::before {
     content: "";
