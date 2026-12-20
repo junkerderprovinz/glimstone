@@ -29,7 +29,7 @@ import {
   type Density,
   type GlyphStyle,
   type Layout,
-  type LabelAxis,
+  type ControlAxis,
   type LabelMode,
   type Light,
   type Motion,
@@ -38,7 +38,7 @@ import {
 } from "@glimstone/core";
 
 /** One axis of the label engine. Writing it stores the mode and tells every control. */
-export function useLabelMode(axis: LabelAxis): WritableComputedRef<LabelMode> {
+export function useLabelMode(axis: ControlAxis): WritableComputedRef<LabelMode> {
   const mode = shallowRef(getLabelMode(axis));
   onScopeDispose(subscribeLabelMode(() => (mode.value = getLabelMode(axis))));
   return computed({

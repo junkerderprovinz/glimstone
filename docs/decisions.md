@@ -336,6 +336,8 @@ The bar's height started as `min-height: 44`. Every label mode cleared it except
 
 Short captions written for the bar were tried below 45rem and gave two pages the same word, and a German name such as Wiederherstellung ran into its neighbour. The bar was also the first place where borrowed glyphs showed as imports.
 
+The bar had its own label axis, `bottombar`, and showed glyphs alone only below 45rem. On 2026-12-19 it went to glyphs alone everywhere and the axis was dropped, after the question "sollen wir in der bottom bar nicht einfach den text immer ausblenden?" was answered yes for every app.
+
 The copy trap was found live: one app caps its settings cards to the measured width of its own seven-tab strip, and copied literally into an app whose bar has three tabs, that gave a 230px column with every selector inside it standing vertical.
 
 ## Navigation and modules: pinning a module's page
