@@ -6,7 +6,8 @@ import { TOAST_MARKS } from '../src/marks.ts';
 import { meterFigure } from '../src/meter.ts';
 import { skeletonRowView } from '../src/busy.ts';
 
-const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+// The plain values at the end are for browsers without relative colours (relativeColour.test.ts).
+const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').split('@supports not (color: oklch(from')[0]!.replace(/\/\*[\s\S]*?\*\//g, '');
 
 /** A selector list split at its top-level commas. */
 function list(selector: string): string[] {

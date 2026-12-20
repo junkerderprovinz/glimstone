@@ -8,7 +8,8 @@ import { matchesStems } from '../../terms/check.mjs';
 
 const glossary = JSON.parse(readFileSync(new URL('../../terms/terms.json', import.meta.url), 'utf8'));
 
-const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+// The plain values at the end are for browsers without relative colours (relativeColour.test.ts).
+const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').split('@supports not (color: oklch(from')[0]!.replace(/\/\*[\s\S]*?\*\//g, '');
 const CARDS = ':where(:root:not([data-layout="flat"]))';
 const FLAT = ':where(:root[data-layout="flat"])';
 
