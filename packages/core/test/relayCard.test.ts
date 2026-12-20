@@ -212,6 +212,13 @@ test('a relay with a daily limit counts today against it while a member goes thr
   assert.deepEqual(relayLimitLine('project', ['relay'], { used: 45e6 }, en, 'en'), { text: 'Transferred today: 45 MB' });
 });
 
+test('a self-hosted relay whose owner set a daily limit counts today against it', () => {
+  const usage = { used: 340e6, daily: 1e9 };
+  assert.deepEqual(relayLimitLine('own', ['relay'], usage, en, 'en'), { text: 'Transferred today: 340 MB of 1 GB', value: 0.34 });
+  assert.deepEqual(relayLimitLine('own', [], usage, en, 'en'), { text: 'Transferred today: 340 MB of 1 GB', value: 0.34 });
+  assert.deepEqual(relayLimitLine('own', ['lan'], usage, en, 'en'), { text: en.noLimitLan });
+});
+
 test('ParleyPort without usage says nothing about a limit', () => {
   assert.deepEqual(relayLimitLine('project', ['relay'], undefined, en, 'en'), { text: '' });
   assert.deepEqual(relayLimitLine('project', [], undefined, en, 'en'), { text: '' });

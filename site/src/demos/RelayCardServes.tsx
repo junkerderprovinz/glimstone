@@ -19,7 +19,7 @@ export default function RelayCardServes() {
         serveAddress={serveAddress}
         connected
         routes={["relay"]}
-        usage={relayUsage("project")}
+        usage={relayUsage(form === "own" ? "own" : "project")}
         canServe
         onPick={setForm}
         onAddress={setAddress}

@@ -1591,8 +1591,9 @@ const form = computed(() => relayFormOf(relay));
         <li>
           One line under that says whether a limit applies. Members that reach each other directly have none on any way.
           On ParleyPort, while files go through the relay, it is today's traffic with a short meter against the daily
-          limit. Everyone shares that relay, so it carries up to 5 MB/s and 2 GB a day for each group, and the app's
-          documentation is the place to say so.
+          limit. A self-hosted one shows the same once its owner sets a limit there. Everyone shares the project's
+          relay, so it carries up to 5 MB/s and 2 GB a day for each group and 15 TB a month for all groups together.
+          The app's documentation is the place to say so.
         </li>
         <li>
           The self-hosted way asks for an address. Left empty, the field says Address missing and the badge No

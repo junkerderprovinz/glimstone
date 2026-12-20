@@ -19,7 +19,7 @@
     {serveAddress}
     connected
     routes={["relay"]}
-    usage={relayUsage("project")}
+    usage={relayUsage(form === "own" ? "own" : "project")}
     canServe
     onPick={(f) => (form = f)}
     onAddress={(a) => (address = a)}

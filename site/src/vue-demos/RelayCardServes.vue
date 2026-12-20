@@ -21,7 +21,7 @@ const serveAddress = ref("");
       v-model:serve-address="serveAddress"
       connected
       :routes="['relay']"
-      :usage="relayUsage('project')"
+      :usage="relayUsage(form === 'own' ? 'own' : 'project')"
       can-serve
       :on-pick="(f: RelayForm) => (form = f)"
       :mark="RELAY_MARK"
