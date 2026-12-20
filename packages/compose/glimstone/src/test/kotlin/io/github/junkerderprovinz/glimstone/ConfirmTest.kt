@@ -2,14 +2,20 @@ package io.github.junkerderprovinz.glimstone
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performMouseInput
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -87,5 +93,44 @@ class ConfirmTest {
         compose.onNodeWithContentDescription("Löschen").performClick()
         compose.onNodeWithContentDescription("Wirklich löschen?")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Zum Bestätigen noch einmal drücken."))
+    }
+
+    private fun pixels(name: String) = compose.onNodeWithContentDescription(name).captureToImage().toPixelMap()
+
+    private fun ground(name: String) = pixels(name).let { it[it.width / 2, 4] }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun itRestsLikeTheButtonsAroundItAndTakesTheAccentOnlyAsAMainButton() {
+        show {
+            Column {
+                GlimButton("Öffnen", {})
+                GlimConfirmButton("Löschen", {})
+                GlimButton("Sichern", {}, tone = GlimTone.Accent)
+                GlimConfirmButton("Überschreiben", {}, tone = GlimTone.Accent)
+            }
+        }
+        assertEquals(ground("Öffnen"), ground("Löschen"))
+        assertEquals(ground("Sichern"), ground("Überschreiben"))
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun theGlyphOfAnAskingButtonKeepsTheInkOfItsWordsUnderThePointer() {
+        var tint = Color.Unspecified
+        show {
+            tint = GlimTheme.colors.accentInk
+            GlimConfirmButton("Löschen", {}, glyph = GlimGlyphs.trash)
+        }
+        fun tinted(name: String) = pixels(name).let { map ->
+            (0 until map.width).any { x -> (0 until map.height).any { y -> map[x, y].toArgb() == tint.toArgb() } }
+        }
+        compose.onNodeWithContentDescription("Löschen").performMouseInput { moveTo(center) }
+        compose.waitForIdle()
+        assertTrue(tinted("Löschen"))
+        compose.onNodeWithContentDescription("Löschen").performClick()
+        compose.onNodeWithContentDescription("Wirklich löschen?").performMouseInput { moveTo(center) }
+        compose.waitForIdle()
+        assertFalse(tinted("Wirklich löschen?"))
     }
 }

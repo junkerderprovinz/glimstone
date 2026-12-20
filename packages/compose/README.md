@@ -99,7 +99,7 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   led by the fault mark.
   `GlimConfirmButton` asks before an action that cannot be undone: the first
   press turns its words into the question, the second does it, and it falls
-  back by itself after four seconds.
+  back by itself after four seconds. It rests like the buttons around it.
 - `GlimTour` walks through a screen step by step: the screen goes dark around
   the part each step points at, marked with `Modifier.glimTourTarget`, and the
   step stands beside it as a small window with Skip, Back and Next. A step can

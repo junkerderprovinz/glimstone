@@ -34,12 +34,13 @@ const val GLIM_CONFIRM_ARMED_MS = 4000L
 
 /**
  * A button for an action that cannot be undone, as `ConfirmButton` on the
- * web. It rests in the accent; the first press turns its words into the
- * question in the danger hue and the second calls [onConfirm]. It falls back
+ * web. It rests like the buttons around it; the first press turns its words
+ * into the question in the danger hue and the second calls [onConfirm]. It falls back
  * by itself after four seconds, on Escape and when the keys move on, so a
  * stray press never deletes anything. At rest it is as wide as its own words,
  * it grows only to ask, and a bar drains across it while it waits.
- * [question] replaces the [verb]'s.
+ * [question] replaces the [verb]'s, and [tone] is the accent only for the main
+ * button of a window.
  */
 @Composable
 fun GlimConfirmButton(
@@ -52,6 +53,7 @@ fun GlimConfirmButton(
     mode: GlimLabelMode = GlimLabelMode.TextGlyph,
     enabled: Boolean = true,
     busy: Boolean = false,
+    tone: GlimTone = GlimTone.Neutral,
 ) {
     val colors = GlimTheme.colors
     val motion = GlimTheme.motion
@@ -102,7 +104,8 @@ fun GlimConfirmButton(
                 escape
             },
         glyph = glyph,
-        tone = GlimTone.Accent,
+        // The surface tones tint their glyph under the pointer, which would vanish into the red.
+        tone = if (armed) GlimTone.Accent else tone,
         mode = mode,
         busy = busy,
         paint = if (armed) colors.statusFailSolid to colors.stoneSurface else null,
