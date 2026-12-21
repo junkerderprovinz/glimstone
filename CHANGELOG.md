@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🎨 Design
+
+- **The About card tells the workshop in the knight's own words.** `about.body` tells that {{APP}} is forged by one knight in spare hours and earns no coin, and `about.coffee` asks for a coin that keeps the forge burning and pays for the coffee or the cola. Neither names a phone or a computer, so the same copy fits every app on every screen.
+
 ## 5.3.0 - 2026-12-21
 
 GlimStone 5.3.0 adds what an app needs to show its storage targets, its runs and its history: run strips and run days, a space meter, connection rows with a state, conflict sides, a folder window and a rate field. An app that pairing put in a fortress can step out and rejoin, the instance card is built as a connected service is, and GlimStone comes for Jetpack Compose. A confirmation asks on its own button, `RelayCard` can follow a relay of its group and ask for this instance's address, the automatic backups card opens with a status band, file sizes count in steps of 1024, and `IconResume`, `IconViewList` and `IconConflict` join the glyphs.
