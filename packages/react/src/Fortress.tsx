@@ -27,8 +27,10 @@ import {
   type ToastSeverity,
   windowFocusTarget,
 } from "@glimstone/core";
+import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
+import { ConfirmButton } from "./ConfirmButton.tsx";
 import { EmptyState } from "./EmptyState.tsx";
 import { FieldRow } from "./FieldRow.tsx";
 import { FortressAppCard } from "./FortressAppCard.tsx";
@@ -44,6 +46,7 @@ export type { ChangeAnswer, FortressAnswer, FortressLabelKeys, FortressText, Phr
 const LABEL_KEYS: FortressLabelKeys = {
   join: "fortressJoin",
   leave: "fortressLeave",
+  rejoin: "fortressRejoin",
   showPhrase: "fortressShowPhrase",
   changePhrase: "fortressChangePhrase",
   remove: "delete",
@@ -59,6 +62,9 @@ export interface FortressProps {
   /** The app showing the page. */
   app: { id: string; name: string; logo?: string };
   joined: boolean;
+  /** This app stepped out of the fortress that pairing put it in, so the empty place offers Rejoin. */
+  steppedOut?: boolean;
+  onRejoin?: () => Promise<FortressAnswer>;
   /** The other apps of the fortress, each with its instances. */
   apps: FortressApp[];
   permissions: FortressPermission[];
@@ -109,7 +115,9 @@ export interface FortressProps {
  * (FortressPairing).
  */
 export function Fortress(props: FortressProps) {
-  const { text, lang, app, joined, apps, permissions, onPermission, found, removed = [], hueStart = 0, children } = props;
+  const { text, lang, app, apps, permissions, onPermission, found, removed = [], hueStart = 0, children } = props;
+  const out = !!props.steppedOut;
+  const joined = props.joined && !out;
   const latest = useRef(props);
   latest.current = props;
   const flow = useMemo(
@@ -118,6 +126,7 @@ export function Fortress(props: FortressProps) {
   );
   const s = useSyncExternalStore(flow.subscribe, flow.state, flow.state);
   const keys = { ...LABEL_KEYS, ...props.labelKeys };
+  const root = useRefused(s);
 
   const [ownShow, setOwnShow] = useState(storedShowOthers);
   const showOthers = props.showOthers ?? ownShow;
@@ -145,10 +154,21 @@ export function Fortress(props: FortressProps) {
     );
 
   return (
-    <div data-glim="Fortress" className="glim-fortress">
+    <div ref={root} data-glim="Fortress" className="glim-fortress">
       <div className="glim-fortress-grid">
         {typeof children === "function" ? children(flow.openRemove) : children}
-        {!joined && (
+        {out && (
+          <Card data-fortress="out" title={text.fortress} hint={fill(text.steppedOutHint, { app: app.name })}>
+            <EmptyState nested art="empty-fortress" title={text.steppedOutTitle} />
+            {!s.window && <FortressError state={s} />}
+            {props.onRejoin && (
+              <div className="glim-empty-foot">
+                <Button label={text.rejoin} labelKey={keys.rejoin} busy={s.busy === "rejoin"} onClick={() => void flow.rejoin()} data-fortress="rejoin" />
+              </div>
+            )}
+          </Card>
+        )}
+        {!joined && !out && (
           <Card data-fortress="out" title={text.fortress} hint={fill(props.removedHere ? text.removedHereHint : text.outHint, { app: app.name })}>
             <EmptyState nested art="empty-fortress" title={props.removedHere ? text.removedHereTitle : text.outTitle} />
             {found && (
@@ -225,6 +245,24 @@ export function Fortress(props: FortressProps) {
       {s.window && <FortressWindow flow={flow} state={s} props={props} keys={keys} />}
     </div>
   );
+}
+
+/** Shakes the button the app refused outside a window, whose window would shake it otherwise. */
+function useRefused(s: FortressState) {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const refused = !s.window && s.refusal && root.current?.querySelector<HTMLElement>(`[data-fortress="${s.refusal.button}"]`);
+    return refused ? shake(refused) : undefined;
+  }, [s.refusal]);
+  return root;
+}
+
+function FortressError({ state }: { state: FortressState }) {
+  return state.error ? (
+    <p className="glim-fortress-error" role="alert">
+      {state.error}
+    </p>
+  ) : null;
 }
 
 interface WindowContext {
@@ -566,7 +604,12 @@ export interface FortressPairingProps {
   text: FortressText;
   lang: string;
   app: { id: string; name: string };
-  onLeave: () => Promise<FortressAnswer>;
+  /** Leaves for good, behind a window. An app that pairing put in the fortress passes `onStepOut` and `onRejoin` instead. */
+  onLeave?: () => Promise<FortressAnswer>;
+  /** Steps out and keeps the place, asking on the button's second press. */
+  onStepOut?: () => Promise<FortressAnswer>;
+  onRejoin?: () => Promise<FortressAnswer>;
+  steppedOut?: boolean;
   /** `password` is set where `phrasePassword` asks for it first. Without it there is no Show phrase here. */
   onShowPhrase?: (password?: string) => Promise<PhraseAnswer>;
   /** Asks for the app's password before the phrase shows. */
@@ -588,9 +631,10 @@ export interface FortressPairingProps {
 }
 
 /**
- * The fortress card in the app's pairing settings: leaving, behind a window
- * that says what it does, and the rows an app adds. Without a phrase card of
- * its own, the card also holds Show phrase and Change.
+ * The fortress card in the app's pairing settings: whether the app is in, with
+ * stepping out and back, or leaving behind a window that says what it does,
+ * and the rows an app adds. Without a phrase card of its own, the card also
+ * holds Show phrase and Change.
  */
 export function FortressPairing(props: FortressPairingProps) {
   const { text, app, hueIndex, children } = props;
@@ -599,13 +643,38 @@ export function FortressPairing(props: FortressPairingProps) {
   const flow = useMemo(() => createFortressFlow(() => ({ ...latest.current, failed: latest.current.text.failed })), []);
   const s = useSyncExternalStore(flow.subscribe, flow.state, flow.state);
   const keys = { ...LABEL_KEYS, ...props.labelKeys };
+  const root = useRefused(s);
+  const out = !!props.steppedOut;
   return (
     <Card data-glim="FortressPairing" title={text.pairing} hueIndex={hueIndex}>
       {children}
-      <FortressPhraseRow {...props} />
-      <FieldRow label={text.leaveRow} hint={fill(text.leaveAbout, { app: app.name })}>
-        <Button label={text.leaveConfirm} labelKey={keys.leave} onClick={flow.openLeave} data-fortress="open-leave" />
-      </FieldRow>
+      {!out && <FortressPhraseRow {...props} />}
+      {props.onStepOut || props.onRejoin ? (
+        <div ref={root} className="glim-fortress-membership">
+          <FieldRow label={text.yourFortress} hint={fill(text.byDefault, { app: app.name })}>
+            <Badge tone={out ? "neutral" : "ok"}>{out ? text.steppedOut : text.inFortress}</Badge>
+            {out
+              ? props.onRejoin && (
+                  <Button label={text.rejoin} labelKey={keys.rejoin} busy={s.busy === "rejoin"} onClick={() => void flow.rejoin()} data-fortress="rejoin" />
+                )
+              : props.onStepOut && (
+                  <ConfirmButton
+                    label={text.leave}
+                    labelKey={keys.leave}
+                    question={text.stepOutAsk}
+                    busy={s.busy === "stepOut"}
+                    onConfirm={() => void flow.stepOut()}
+                    data-fortress="stepOut"
+                  />
+                )}
+          </FieldRow>
+          {!s.window && <FortressError state={s} />}
+        </div>
+      ) : (
+        <FieldRow label={text.leaveRow} hint={fill(text.leaveAbout, { app: app.name })}>
+          <Button label={text.leaveConfirm} labelKey={keys.leave} onClick={flow.openLeave} data-fortress="open-leave" />
+        </FieldRow>
+      )}
       {props.after}
       {s.window && <FortressWindow flow={flow} state={s} props={props} keys={keys} />}
     </Card>

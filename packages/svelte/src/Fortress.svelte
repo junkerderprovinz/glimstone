@@ -21,6 +21,9 @@
     /** The app showing the page. */
     app: { id: string; name: string; logo?: string };
     joined: boolean;
+    /** This app stepped out of the fortress that pairing put it in, so the empty place offers Rejoin. */
+    steppedOut?: boolean;
+    onRejoin?: () => Promise<FortressAnswer>;
     /** The other apps of the fortress, each with its instances. */
     apps: FortressApp[];
     permissions: FortressPermission[];
@@ -65,7 +68,8 @@
 </script>
 
 <script lang="ts">
-  import { createFortressFlow, fill, hueVars, joinRefusalText, listOf, othersLine, storedShowOthers, storeShowOthers } from "@glimstone/core";
+  import { untrack } from "svelte";
+  import { createFortressFlow, fill, hueVars, joinRefusalText, listOf, othersLine, shake, storedShowOthers, storeShowOthers } from "@glimstone/core";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import EmptyState from "./EmptyState.svelte";
@@ -88,6 +92,8 @@
     lang,
     app,
     joined,
+    steppedOut,
+    onRejoin,
     apps,
     permissions,
     onPermission,
@@ -115,6 +121,7 @@
 
   const flow = createFortressFlow(() => ({
     onJoin,
+    onRejoin,
     onRemove,
     onShowPhrase,
     onChangePhrase,
@@ -125,6 +132,16 @@
   let s = $state.raw(flow.state());
   $effect(() => flow.subscribe(() => (s = flow.state())));
   const keys = $derived({ ...LABEL_KEYS, ...labelKeys });
+  const member = $derived(joined && !steppedOut);
+
+  let root = $state<HTMLElement>();
+  const refusal = $derived(s.refusal);
+  // Shakes the button the app refused outside a window, whose window would shake it otherwise.
+  $effect(() => {
+    if (!refusal) return;
+    const button = untrack(() => !s.window && root?.querySelector<HTMLElement>(`[data-fortress="${refusal.button}"]`));
+    if (button) return shake(button);
+  });
 
   let ownShow = $state(storedShowOthers());
   const others = $derived(showOthers ?? ownShow);
@@ -139,10 +156,22 @@
   const remove = $derived(onRemove && flow.openRemove);
 </script>
 
-<div data-glim="Fortress" class="glim-fortress">
+<div bind:this={root} data-glim="Fortress" class="glim-fortress">
   <div class="glim-fortress-grid">
     {@render children?.(flow.openRemove)}
-    {#if !joined}
+    {#if steppedOut}
+      <Card data-fortress="out" title={text.fortress} hint={fill(text.steppedOutHint, { app: app.name })}>
+        <EmptyState nested art="empty-fortress" title={text.steppedOutTitle} />
+        {#if !s.window && s.error}
+          <p class="glim-fortress-error" role="alert">{s.error}</p>
+        {/if}
+        {#if onRejoin}
+          <div class="glim-empty-foot">
+            <Button label={text.rejoin} labelKey={keys.rejoin} busy={s.busy === "rejoin"} onClick={() => void flow.rejoin()} data-fortress="rejoin" />
+          </div>
+        {/if}
+      </Card>
+    {:else if !joined}
       <Card data-fortress="out" title={text.fortress} hint={fill(removedHere ? text.removedHereHint : text.outHint, { app: app.name })}>
         <EmptyState nested art="empty-fortress" title={removedHere ? text.removedHereTitle : text.outTitle} />
         {#if found}
@@ -158,7 +187,7 @@
     {/if}
   </div>
 
-  {#if joined && !hideSwitch}
+  {#if member && !hideSwitch}
     <div class="glim-card glim-fortress-switch glim-hue" style={css(hueVars(hueStart))}>
       <span class="glim-fortress-switch-text">
         <span class="glim-fortress-switch-name">{text.showOthers}<InfoBubble tip={text.about} /></span>
@@ -169,7 +198,7 @@
     </div>
   {/if}
 
-  {#if joined && removed.length > 0}
+  {#if member && removed.length > 0}
     <div class="glim-fortress-removed" data-fortress="removed" role="status">
       {#if info}{@render info()}{/if}
       <span>{fill(text.removedNote, { devices: listOf(lang, removed) })}</span>
@@ -179,7 +208,7 @@
     </div>
   {/if}
 
-  {#if joined && others}
+  {#if member && others}
     <div class="glim-fortress-grid">
       {#each apps as a, i (a.id)}
         {#if renderApp}
@@ -202,7 +231,7 @@
   {/if}
 
   <!-- An app that shows the phrase in its pairing settings leaves the corner out. -->
-  {#if joined && onShowPhrase}
+  {#if member && onShowPhrase}
     <div class="glim-fortress-actions">
       <Button
         label={text.showPhrase}

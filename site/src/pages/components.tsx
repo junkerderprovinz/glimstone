@@ -1133,6 +1133,26 @@ import { fortressText } from "@glimstone/core";
   onChangePhrase={() => api.changePhrase()}
 />`}
       />
+      <H2>In the fortress by pairing</H2>
+      <p>
+        Where pairing puts every device in the fortress, the app steps out instead of leaving and keeps its place.
+        With <code>onStepOut</code> the card's row says whether it is in and offers Leave fortress, which asks once more
+        on the second press. While <code>steppedOut</code>, the row and the empty place in the Instances tab offer
+        Rejoin, which brings it back without the phrase.
+      </p>
+      <Demo name="FortressStepOut" />
+      <Usage
+        code={`<FortressPairing
+  text={fortressText(lang)}
+  lang={lang}
+  app={{ id: "alpha", name: "Alpha" }}
+  steppedOut={status.steppedOut}
+  onStepOut={() => api.stepOut()}
+  onRejoin={() => api.rejoin()}
+/>
+
+<Fortress {...props} joined={status.joined} steppedOut={status.steppedOut} onRejoin={() => api.rejoin()} />`}
+      />
       <H2>A pairing page of its own</H2>
       <p>
         An app whose pairing page carries the fortress shows the phrase once, on a phrase card at the top, where{" "}

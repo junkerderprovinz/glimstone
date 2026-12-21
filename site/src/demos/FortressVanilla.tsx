@@ -32,6 +32,8 @@ export default function FortressVanilla() {
             ? Promise.reject({ code: "closedUntilNewPhrase" })
             : later((state = { joined: true, device: "Atlas", members, removed: [], hints })),
       leave: () => later((state = { joined: false })),
+      stepOut: () => later((state = { ...state, steppedOut: true, members: [] })),
+      rejoin: () => later((state = { joined: true, device: "Atlas", members, removed: [], hints })),
       remove: (id: string) => {
         const gone = members.find((m) => m.id === id)!;
         state = { ...state, members: (state.members as typeof members).filter((m) => m.id !== id), removed: [gone] };

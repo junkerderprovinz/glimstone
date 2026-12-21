@@ -24,6 +24,7 @@ import EmptyState from "./EmptyState.vue";
 import FortressAppCard from "./FortressAppCard.vue";
 import FortressPermissions from "./FortressPermissions.vue";
 import FortressWindow from "./FortressWindow.vue";
+import { useRefused } from "./fortressParts";
 import { glyphFor } from "./glyphs";
 import InfoBubble from "./InfoBubble.vue";
 import Toggle from "./Toggle.vue";
@@ -45,6 +46,9 @@ const props = withDefaults(
     /** The app showing the page. */
     app: { id: string; name: string; logo?: string };
     joined: boolean;
+    /** This app stepped out of the fortress that pairing put it in, so the empty place offers Rejoin. */
+    steppedOut?: boolean;
+    onRejoin?: () => Promise<FortressAnswer>;
     /** The other apps of the fortress, each with its instances. */
     apps: FortressApp[];
     permissions: FortressPermission[];
@@ -75,11 +79,11 @@ const props = withDefaults(
     onOpen?: (app: FortressApp, instance: FortressInstance) => void;
     /** What the QR code beside the words carries, the words alone without it. */
     phraseQr?: (words: string[]) => string;
-    labelKeys?: Partial<Record<"join" | "leave" | "showPhrase" | "changePhrase" | "remove" | "later" | "unlock" | "copy", string>>;
+    labelKeys?: Partial<Record<"join" | "leave" | "rejoin" | "showPhrase" | "changePhrase" | "remove" | "later" | "unlock" | "copy", string>>;
     /** The rainbow position the fortress's first card takes, after the app's own cards. */
     hueStart?: number;
   }>(),
-  { showOthers: undefined, phrasePassword: false, removed: () => [], removedHere: false, hueStart: 0 },
+  { steppedOut: false, showOthers: undefined, phrasePassword: false, removed: () => [], removedHere: false, hueStart: 0 },
 );
 const emit = defineEmits<{ "update:showOthers": [on: boolean] }>();
 
@@ -87,10 +91,13 @@ const flow = createFortressFlow(() => ({ ...props, failed: props.text.failed, jo
 const s = shallowRef(flow.state());
 const stop = flow.subscribe(() => (s.value = flow.state()));
 onBeforeUnmount(stop);
+const root = useRefused(() => s.value);
+const member = computed(() => props.joined && !props.steppedOut);
 
 const keys = computed(() => ({
   join: "fortressJoin",
   leave: "fortressLeave",
+  rejoin: "fortressRejoin",
   showPhrase: "fortressShowPhrase",
   changePhrase: "fortressChangePhrase",
   remove: "delete",
@@ -114,10 +121,17 @@ const line = computed(() => othersLine(props.text, props.lang, props.apps));
 </script>
 
 <template>
-  <div data-glim="Fortress" class="glim-fortress">
+  <div ref="root" data-glim="Fortress" class="glim-fortress">
     <div class="glim-fortress-grid">
       <slot :remove="flow.openRemove" />
-      <Card v-if="!joined" data-fortress="out" :title="text.fortress" :hint="fill(removedHere ? text.removedHereHint : text.outHint, { app: app.name })">
+      <Card v-if="steppedOut" data-fortress="out" :title="text.fortress" :hint="fill(text.steppedOutHint, { app: app.name })">
+        <EmptyState nested art="empty-fortress" :title="text.steppedOutTitle" />
+        <p v-if="!s.window && s.error" class="glim-fortress-error" role="alert">{{ s.error }}</p>
+        <div v-if="onRejoin" class="glim-empty-foot">
+          <Button :label="text.rejoin" :label-key="keys.rejoin" :busy="s.busy === 'rejoin'" data-fortress="rejoin" @click="flow.rejoin()" />
+        </div>
+      </Card>
+      <Card v-else-if="!joined" data-fortress="out" :title="text.fortress" :hint="fill(removedHere ? text.removedHereHint : text.outHint, { app: app.name })">
         <EmptyState nested art="empty-fortress" :title="removedHere ? text.removedHereTitle : text.outTitle" />
         <p v-if="found" class="glim-instance-found">
           <img v-if="found.logo" :src="found.logo" alt="" />
@@ -129,7 +143,7 @@ const line = computed(() => othersLine(props.text, props.lang, props.apps));
       </Card>
     </div>
 
-    <div v-if="joined && !hideSwitch" class="glim-card glim-fortress-switch glim-hue" :style="hueVars(hueStart)">
+    <div v-if="member && !hideSwitch" class="glim-card glim-fortress-switch glim-hue" :style="hueVars(hueStart)">
       <span class="glim-fortress-switch-text">
         <span class="glim-fortress-switch-name">{{ text.showOthers }}<InfoBubble :tip="text.about" /></span>
         <span class="glim-fortress-sub">{{ line }}</span>
@@ -137,7 +151,7 @@ const line = computed(() => othersLine(props.text, props.lang, props.apps));
       <Toggle :model-value="others" :label="text.showOthers" hide-label data-fortress="others" @update:model-value="setOthers" />
     </div>
 
-    <div v-if="joined && removed.length" class="glim-fortress-removed" data-fortress="removed" role="status">
+    <div v-if="member && removed.length" class="glim-fortress-removed" data-fortress="removed" role="status">
       <component :is="glyphFor('info')" v-if="glyphFor('info')" />
       <span>{{ removedNote }}</span>
       <Button
@@ -150,7 +164,7 @@ const line = computed(() => othersLine(props.text, props.lang, props.apps));
       />
     </div>
 
-    <template v-if="joined && others">
+    <template v-if="member && others">
       <div class="glim-fortress-grid">
         <template v-for="(a, i) in apps" :key="a.id">
           <slot v-if="$slots.app" name="app" :app="a" :hue-index="hueStart + 1 + i" :remove="onRemove && flow.openRemove" />
@@ -179,7 +193,7 @@ const line = computed(() => othersLine(props.text, props.lang, props.apps));
       </FortressPermissions>
     </template>
 
-    <div v-if="joined && onShowPhrase" class="glim-fortress-actions">
+    <div v-if="member && onShowPhrase" class="glim-fortress-actions">
       <Button
         :label="text.showPhrase"
         :label-key="keys.showPhrase"

@@ -337,6 +337,9 @@ export interface ChangeAnswer {
 export interface FortressHandlers {
   onJoin?: (words: string[]) => Promise<FortressAnswer>;
   onLeave?: () => Promise<FortressAnswer>;
+  /** Takes this app out of the fortress it joined by pairing, keeping its place, so `onRejoin` brings it back without the phrase. */
+  onStepOut?: () => Promise<FortressAnswer>;
+  onRejoin?: () => Promise<FortressAnswer>;
   onRemove?: (id: string) => Promise<FortressAnswer>;
   /** `password` is set where `phrasePassword` asks for it first. */
   onShowPhrase?: (password?: string) => Promise<PhraseAnswer>;
@@ -363,7 +366,7 @@ export type FortressWindow =
   | { kind: "changed"; words: string[]; left: string[] };
 
 /** The buttons that send something, by their `data-fortress` hook. */
-export type FortressButton = "join" | "leave" | "remove" | "unlock" | "show" | "change";
+export type FortressButton = "join" | "leave" | "stepOut" | "rejoin" | "remove" | "unlock" | "show" | "change";
 
 export interface FortressState {
   window: FortressWindow | null;
@@ -381,6 +384,9 @@ export interface FortressFlow {
   join(): Promise<void>;
   openLeave(): void;
   leave(): Promise<void>;
+  /** Asks no window, since the button itself asks once more before it calls. */
+  stepOut(): Promise<void>;
+  rejoin(): Promise<void>;
   openRemove(id: string, device: string): void;
   remove(): Promise<void>;
   openPhrase(): Promise<void>;
@@ -458,6 +464,14 @@ export function createFortressFlow(options: () => FortressFlowOptions): Fortress
     async leave() {
       const ask = options().onLeave;
       if (state.window?.kind === "leave" && ask) await run("leave", () => ask(), shut);
+    },
+    async stepOut() {
+      const ask = options().onStepOut;
+      if (ask) await run("stepOut", () => ask(), shut);
+    },
+    async rejoin() {
+      const ask = options().onRejoin;
+      if (ask) await run("rejoin", () => ask(), shut);
     },
     openRemove: (id, device) => open({ kind: "remove", id, device }),
     async remove() {
