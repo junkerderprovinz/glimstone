@@ -17,8 +17,9 @@ export const KEYS = [
   "leaveBack", "leaveConfirm", "removeTitle", "removeBody", "removeBack", "removedTitle", "removedBody", "removedNote",
   "phraseTitle", "leaveRow", "leaveAbout", "changedTitle", "changeElsewhere", "changeNowhere", "phraseMoved", "failed",
   "statusWhere", "statusLoading", "statusQuiet", "statusNeedsYou", "statusWork", "statusNext", "statusLog", "states", "levels",
+  "leave", "yourFortress", "inFortress", "steppedOut", "stepOutAsk", "rejoin", "byDefault",
 ];
-const GLYPHS = ["IconInfo", "IconSignIn", "IconSignOut", "IconTrash", "IconClose", "IconCheck", "IconExternalLink"];
+const GLYPHS = ["IconInfo", "IconSignIn", "IconSignOut", "IconTrash", "IconClose", "IconCheck", "IconExternalLink", "IconLink"];
 
 function svg(name) {
   const g = glyphs.find((x) => x.name === name);

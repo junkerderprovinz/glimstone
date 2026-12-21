@@ -117,6 +117,18 @@ export interface FortressText {
   /** The row in the pairing settings that leaves the fortress. */
   leaveRow: string;
   leaveAbout: string;
+  /** The row in the pairing settings for an app that pairing put into the fortress. */
+  yourFortress: string;
+  /** Its badges, in the fortress or stepped out of it. */
+  inFortress: string;
+  steppedOut: string;
+  /** What "Leave fortress" asks on its second press. */
+  stepOutAsk: string;
+  rejoin: string;
+  /** Says that pairing puts every device in the fortress, under that row. */
+  byDefault: string;
+  steppedOutTitle: string;
+  steppedOutHint: string;
   changeTitle: string;
   changeBody: string;
   changeAway: string;
@@ -175,6 +187,7 @@ export function listOf(lang: string, items: string[]): string {
 export interface FortressLabelKeys {
   join: string;
   leave: string;
+  rejoin: string;
   showPhrase: string;
   changePhrase: string;
   remove: string;

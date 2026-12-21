@@ -10080,6 +10080,10 @@
     color: var(--status-fail-text);
     font-size: var(--text-subline);
   }
+  /* The membership row and its error line sit on the card like its other rows. */
+  .glim-fortress-membership {
+    display: contents;
+  }
   /* The status window of a member without pages of its own: its mark in the
      notch, the state, a short list per section and where its settings are. */
   .glim-status-title {

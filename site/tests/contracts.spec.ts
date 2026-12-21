@@ -9260,6 +9260,33 @@ test.describe("Fortress", () => {
     await expect(rows.nth(1).locator(".glim-info-icon")).toHaveAttribute("aria-label", "Takes Alpha out of the fortress. The current phrase brings it back.");
   });
 
+  test("[fortress-step-out] an app that pairing put in the fortress steps out on the second press and rejoins from either card", async ({ page }) => {
+    await open(page, "/components/fortress");
+    const box = stage(page, "FortressStepOut");
+    const card = box.locator('[data-glim="FortressPairing"]');
+    const row = card.locator(".glim-field-row");
+    await expect(row).toHaveCount(1);
+    await expect(row).toContainText("Your fortress");
+    await expect(row.locator(".glim-badge")).toHaveText("In");
+    await expect(row.locator(".glim-info-icon")).toHaveAttribute("aria-label", /^Every device Alpha is paired with is in your fortress/);
+    const leave = row.locator('[data-fortress="stepOut"]');
+    await expect(leave).toHaveText("Leave fortress");
+    await leave.click();
+    await expect(leave).toHaveText("Really leave?");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await leave.click();
+    await expect(row.locator(".glim-badge")).toHaveText("Stepped out");
+    const empty = box.locator('[data-glim="Fortress"] [data-fortress="out"]');
+    await expect(empty).toContainText("Stepped out of the fortress");
+    await empty.getByRole("button", { name: "Rejoin" }).click();
+    await expect(row.locator(".glim-badge")).toHaveText("In");
+    await expect(empty).toHaveCount(0);
+    await leave.click();
+    await leave.click();
+    await row.getByRole("button", { name: "Rejoin" }).click();
+    await expect(row.locator(".glim-badge")).toHaveText("In");
+  });
+
   test("[fortress-qr] a camera reads the twelve words from the code", async ({ page }) => {
     await open(page, "/components/fortress");
     await inside(page).getByRole("button", { name: "Show phrase" }).click();
@@ -9592,6 +9619,81 @@ test.describe("The fortress without a framework", () => {
     const [box, button] = [(await out.boundingBox())!, (await join.boundingBox())!];
     expect(box.x + box.width - (button.x + button.width)).toBeLessThan(40);
     expect(box.y + box.height - (button.y + button.height)).toBeLessThan(40);
+  });
+
+  test("[fortress-vanilla-look] the docs show the card in GlimStone's look: its heading inset like a card's, its buttons filled", async ({ page }) => {
+    await open(page, "/components/fortress");
+    const box = card(page).locator('[data-fortress="card"]');
+    const inset = () => box.evaluate((c) => c.querySelector(".glim-fc-h")!.getBoundingClientRect().left - c.getBoundingClientRect().left);
+    expect(await inset()).toBe(18);
+    const join = box.getByRole("button", { name: "Enter phrase" });
+    expect(await join.evaluate((b) => getComputedStyle(b).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
+    await join.click();
+    const win = page.getByRole("dialog", { name: "Join a fortress" });
+    await win.getByRole("textbox", { name: "Word 1", exact: true }).fill("one two three four five six seven eight nine ten eleven twelve");
+    await win.getByRole("button", { name: "Join" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
+    await expect(box.locator('[data-fortress="membership"]')).toBeVisible();
+    expect(await inset()).toBe(18);
+  });
+
+  test("[fortress-vanilla-step-out] an app in the fortress steps out on the second press and comes back with Rejoin", async ({ page }) => {
+    await open(page, "/components/fortress");
+    await join(page);
+    const box = card(page).locator('[data-fortress="card"]');
+    const row = box.locator('[data-fortress="membership"]');
+    await expect(row.locator(".glim-fc-name")).toHaveText("Your fortress");
+    await expect(row.locator(".glim-fc-badge")).toHaveText("In");
+    await expect(row.locator(".glim-fc-info")).toHaveAttribute("aria-label", /^Every device Alpha is paired with is in your fortress/);
+    await expect(box.locator('[data-fortress="open-leave"]')).toHaveCount(0);
+    const leave = row.locator('[data-fortress="stepOut"]');
+    await leave.click();
+    await expect(leave).toHaveText("Really leave?");
+    await expect(row.locator(".glim-fc-badge")).toHaveText("In");
+    await leave.click();
+    await expect(row.locator(".glim-fc-badge")).toHaveText("Stepped out");
+    await expect(box.locator('[data-fortress="others"]')).toHaveCount(0);
+    await row.getByRole("button", { name: "Rejoin" }).click();
+    await expect(row.locator(".glim-fc-badge")).toHaveText("In");
+    await expect(row.locator('[data-fortress="stepOut"]')).toHaveText("Leave fortress");
+  });
+
+  test("[fortress-vanilla-step-out-wait] the step out button asks only for a while, and Escape takes the question back", async ({ page }) => {
+    await page.clock.install();
+    await open(page, "/components/fortress");
+    await join(page);
+    const leave = card(page).locator('[data-fortress="stepOut"]');
+    await leave.click();
+    await expect(leave).toHaveText("Really leave?");
+    await page.clock.runFor(4100);
+    await expect(leave).toHaveText("Leave fortress");
+    await leave.click();
+    await leave.press("Escape");
+    await expect(leave).toHaveText("Leave fortress");
+  });
+
+  test("[fortress-vanilla-step-out-armed] the asking step out button turns red, in Unraid's look and the theme plugin's", async ({ page }) => {
+    await open(page, "/components/fortress");
+    await join(page);
+    const leave = card(page).locator('[data-fortress="stepOut"]');
+    const fill = () =>
+      leave.evaluate((b) => {
+        const probe = document.createElement("i");
+        probe.style.color = getComputedStyle(b).getPropertyValue("--fc-err-fill");
+        b.append(probe);
+        const want = getComputedStyle(probe).color;
+        probe.remove();
+        return { bg: getComputedStyle(b).backgroundColor, want };
+      });
+    for (const themed of [false, true]) {
+      await page.evaluate((on) => document.documentElement.classList.toggle("tt-popups-on", on), themed);
+      const rest = await fill();
+      expect(rest.bg).not.toBe(rest.want);
+      await leave.click();
+      const armed = await fill();
+      expect(armed.bg).toBe(armed.want);
+      await leave.press("Escape");
+    }
   });
 
   test("[fortress-vanilla-join] a pasted phrase fills the fields and a wrong one is refused", async ({ page }) => {

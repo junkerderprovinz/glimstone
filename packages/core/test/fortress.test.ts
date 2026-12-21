@@ -277,6 +277,41 @@ test('changing the phrase shows the new words and the instances still on the old
   assert.deepEqual(flow.state().window, { kind: 'changed', words: TWELVE.split(' ').reverse(), left: ['Pocket'] });
 });
 
+test('stepping out and rejoining go straight to the app, without a window', async () => {
+  const calls: string[] = [];
+  const flow = createFortressFlow(() => ({
+    failed,
+    onStepOut: async () => (calls.push('out'), { ok: true }),
+    onRejoin: async () => (calls.push('back'), { ok: true }),
+  }));
+  await flow.stepOut();
+  await flow.rejoin();
+  assert.deepEqual(calls, ['out', 'back']);
+  assert.equal(flow.state().window, null);
+  assert.equal(flow.state().error, null);
+});
+
+test('a refused step out shakes its button and says why', async () => {
+  const flow = createFortressFlow(() => ({ failed, onStepOut: async () => ({ error: 'Not today.' }) }));
+  await flow.stepOut();
+  assert.equal(flow.state().error, 'Not today.');
+  assert.deepEqual(flow.state().refusal, { button: 'stepOut', count: 1 });
+  const again = createFortressFlow(() => ({ failed, onRejoin: async () => { throw new Error('offline'); } }));
+  await again.rejoin();
+  assert.equal(again.state().error, failed);
+  assert.deepEqual(again.state().refusal, { button: 'rejoin', count: 1 });
+});
+
+test('stepping out shows as busy until the app answers', async () => {
+  let release = () => {};
+  const flow = createFortressFlow(() => ({ failed, onStepOut: () => new Promise((done) => (release = () => done({ ok: true }))) }));
+  const first = flow.stepOut();
+  assert.equal(flow.state().busy, 'stepOut');
+  release();
+  await first;
+  assert.equal(flow.state().busy, null);
+});
+
 test('a second press while the app answers sends nothing more', async () => {
   let release = () => {};
   const h = handlers({ onLeave: () => new Promise((done) => (release = () => done({ ok: true }))) });

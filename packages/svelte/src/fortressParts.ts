@@ -4,6 +4,7 @@ import { glyphFor } from "./glyphs.js";
 export const LABEL_KEYS: FortressLabelKeys = {
   join: "fortressJoin",
   leave: "fortressLeave",
+  rejoin: "fortressRejoin",
   showPhrase: "fortressShowPhrase",
   changePhrase: "fortressChangePhrase",
   remove: "delete",
