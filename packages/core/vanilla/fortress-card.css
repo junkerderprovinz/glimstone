@@ -133,20 +133,22 @@ html:is(.Theme--white, .Theme--azure) .glim-fc { --fc-ok: #0e6027; --fc-err: #da
 .glim-fc-badge-fail { background: color-mix(in srgb, var(--fc-err) 16%, transparent); color: var(--fc-err); }
 .glim-fc-badge-active { background: color-mix(in srgb, var(--fc-active) 16%, transparent); color: var(--fc-active); }
 
-/* The other apps, a card each: the logo, the name with its badges, the form,
-   where it runs, and its buttons at the end. */
+/* The other apps, a card each, built as a connected service is: the logo on a
+   tile the card's whole height at its start, tinted with the heading's colour,
+   then the name with its badges, the form, where it runs, and its buttons. */
 .glim-fc-grid { display: flex; flex-direction: column; gap: 16px; }
-.glim-fc-app { display: flex; gap: 24px; padding: 18px; border-radius: var(--fc-r-card); background: var(--fc-card); box-shadow: var(--fc-shadow); }
+.glim-fc-app { display: flex; overflow: hidden; border-radius: var(--fc-r-card); background: var(--fc-card); box-shadow: var(--fc-shadow); }
 .glim-fc-logo {
-  flex: none; display: flex; align-items: center; justify-content: center; width: 104px; height: 104px;
-  border-radius: var(--fc-r-ctl); overflow: hidden;
+  --fc-logo: 48px;
+  flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center; width: 88px; min-height: 88px;
+  background: color-mix(in srgb, var(--fc-head) 18%, transparent);
 }
-.glim-fc-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.glim-fc-logo img { display: block; width: var(--fc-logo); height: var(--fc-logo); object-fit: contain; }
 .glim-fc-initial {
-  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
-  background: var(--fc-head); color: var(--fc-head-ink); font-size: 44px; font-weight: 700; line-height: 1;
+  display: flex; align-items: center; justify-content: center; width: var(--fc-logo); height: var(--fc-logo); border-radius: var(--fc-r-ctl);
+  background: var(--fc-head); color: var(--fc-head-ink); font-size: 22px; font-weight: 700; line-height: 1;
 }
-.glim-fc-app-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.glim-fc-app-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 18px; }
 .glim-fc-app-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 12px; }
 .glim-fc .glim-fc-app-name { margin: 0; overflow: hidden; text-overflow: ellipsis; font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: normal; text-transform: none; }
 .glim-fc-badges { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-inline-start: auto; }
@@ -159,9 +161,9 @@ html:is(.Theme--white, .Theme--azure) .glim-fc { --fc-ok: #0e6027; --fc-err: #da
 .glim-fc-inst-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
 .glim-fc-inst-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 8px; margin-inline-start: auto; }
 @media (max-width: 599px) {
-  .glim-fc-app { gap: 16px; padding: 16px; }
-  .glim-fc-logo { width: 64px; height: 64px; }
-  .glim-fc-initial { font-size: 28px; }
+  .glim-fc-app-body { padding: 16px; }
+  .glim-fc-logo { --fc-logo: 40px; width: 72px; min-height: 72px; }
+  .glim-fc-initial { font-size: 18px; }
 }
 
 @keyframes glim-fc-shake {

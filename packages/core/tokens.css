@@ -9623,30 +9623,55 @@
     display: none;
   }
 
-  /* One instance, or one app with a row per instance. The mark stands at the
-     start, the name with its badges, the facts and the actions beside it. */
+  /* One instance, or one app with a row per instance, built as a connected
+     service is (ConnectionRow): the app's logo on a tile the card's whole
+     height at its start, the name with its badges, the facts, the rows and the
+     actions beside it. The head's wrapper steps aside, so the tile, the head,
+     the rows and the foot share one grid. The tile takes the card's hue over
+     the raised surface, so a logo in any colour stands off it. */
   .glim-instance {
-    --instance-mark: 5.5rem;
+    --instance-tile: 5.5rem;
+    --instance-logo: 3rem;
     container: instance / inline-size;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
     min-width: 0;
     overflow: hidden;
   }
-  .glim-instance-top {
-    display: flex;
-    align-items: flex-start;
-  }
-  /* A card in a taller row grows below its body, so the rows stay under the
-     head and only the foot moves down. */
-  .glim-instance-top:last-child { flex: 1; }
+  .glim-instance-top { display: contents; }
   .glim-instance-mark {
-    flex: none;
-    width: var(--instance-mark);
-    height: var(--instance-mark);
-    margin-block: var(--space-8) var(--space-7);
-    margin-inline-start: var(--space-8);
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: stretch;
+    box-sizing: border-box;
+    width: var(--instance-tile);
+    height: auto;
+    min-height: calc(var(--instance-logo) + 2 * var(--space-6));
+    margin: 0;
+    padding: var(--space-6) calc((var(--instance-tile) - var(--instance-logo)) / 2);
+    background: linear-gradient(var(--item-hue-soft, var(--accent-soft)), var(--item-hue-soft, var(--accent-soft))) var(--stone-surface2);
     object-fit: contain;
+  }
+  span.glim-instance-mark {
+    display: grid;
+    place-items: center;
+  }
+  span.glim-instance-mark > svg {
+    width: var(--instance-logo);
+    height: var(--instance-logo);
+  }
+  .glim-instance-main,
+  .glim-instance-body,
+  .glim-instance > .glim-instance-acts { grid-column: 2; }
+  /* Without rows the head fills the card, so its foot stands at the bottom
+     of a card a taller neighbour stretches. With rows only the foot moves down. */
+  .glim-instance-top:last-child > .glim-instance-main { grid-row: 1 / -1; }
+  .glim-instance > .glim-instance-acts { align-self: end; }
+  /* A badge stays a size below the buttons, as on a connected service. */
+  .glim-instance-badges .glim-badge {
+    --badge-h: 1.5rem;
+    --badge-px: 0.625rem;
   }
   /* The glyph of a kind of instance (KindGlyph). */
   .glim-kind-glyph {
@@ -10165,10 +10190,8 @@
      width rather than the window's. */
   @container instance (max-width: 30rem) {
     .glim-instance-mark {
-      width: 3.75rem;
-      height: 3.75rem;
-      margin-block: var(--space-7) var(--space-6);
-      margin-inline-start: var(--space-7);
+      --instance-tile: 4.5rem;
+      --instance-logo: 2.5rem;
     }
     .glim-instance-main { padding: var(--space-7) var(--space-7) var(--space-6); }
   }
