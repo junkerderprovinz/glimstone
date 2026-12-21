@@ -96,6 +96,7 @@ export const nl: FortressText = {
   stepOutAsk: "Echt verlaten?",
   rejoin: "Weer aansluiten",
   byDefault: "Elk apparaat waarmee {app} gekoppeld is, zit vanzelf in je vesting, ook een dat je later koppelt. Daar staan de andere apps en wat ze in {app} mogen doen. Wil je dat niet, stap dan hier uit.",
+  byPhrase: "{app} is met de frase je vesting binnengekomen. Daar staan de andere apps en wat ze in {app} mogen doen. Wil je dat niet, stap dan hier uit.",
   steppedOutTitle: "Uit de vesting getreden",
   steppedOutHint: "{app} is uit de vesting getreden en houdt zijn plek. Met ‘Weer aansluiten’ komt die terug zonder de frase.",
   changeTitle: "Frase wijzigen?",

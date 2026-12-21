@@ -111,6 +111,7 @@ export const sk: FortressText = {
   stepOutAsk: "Naozaj opustiť?",
   rejoin: "Znova vstúpiť",
   byDefault: "Každé zariadenie spárované s aplikáciou {app} je samo v tvojej pevnosti, aj to, ktoré spáruješ neskôr. Tam sa zobrazujú ostatné aplikácie a čo smú v aplikácii {app} robiť. Ak to nechceš, vystúp tu.",
+  byPhrase: "Aplikácia {app} vstúpila do tvojej pevnosti pomocou frázy. Tam sa zobrazujú ostatné aplikácie a čo smú v aplikácii {app} robiť. Ak to nechceš, vystúp tu.",
   steppedOutTitle: "Vystúpené z pevnosti",
   steppedOutHint: "Aplikácia {app} vystúpila z pevnosti a drží si svoje miesto. Tlačidlo „Znova vstúpiť“ ju vráti bez frázy.",
   changeTitle: "Zmeniť frázu?",

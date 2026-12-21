@@ -96,6 +96,7 @@ export const eu: FortressText = {
   stepOutAsk: "Benetan irten nahi duzu?",
   rejoin: "Sartu berriro",
   byDefault: "{app}(r)ekin parekatutako gailu oro bere kabuz dago zure gotorlekuan, baita geroago parekatzen duzuna ere. Han agertzen dira beste aplikazioak eta {app}(e)n zer egin dezaketen. Ez baduzu hori nahi, irten hemen.",
+  byPhrase: "{app} esaldiarekin sartu da zure gotorlekuan. Han agertzen dira beste aplikazioak eta {app}(e)n zer egin dezaketen. Ez baduzu hori nahi, irten hemen.",
   steppedOutTitle: "Gotorlekutik irtenda",
   steppedOutHint: "{app} gotorlekutik irten da eta bere lekua gordetzen du. «Sartu berriro» aukerarekin esaldirik gabe itzultzen da.",
   changeTitle: "Esaldia aldatu?",

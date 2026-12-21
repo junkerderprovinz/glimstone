@@ -96,6 +96,7 @@ export const is: FortressText = {
   stepOutAsk: "Viltu örugglega fara?",
   rejoin: "Ganga aftur í",
   byDefault: "Hvert tæki sem {app} er parað við er sjálfkrafa í víginu þínu, líka tæki sem þú parar seinna. Þar birtast hin forritin og hvað þau mega gera í {app}. Viljir þú það ekki skaltu stíga út hér.",
+  byPhrase: "{app} komst inn í vígið þitt með setningunni. Þar birtast hin forritin og hvað þau mega gera í {app}. Viljir þú það ekki skaltu stíga út hér.",
   steppedOutTitle: "Stigið út úr víginu",
   steppedOutHint: "{app} steig út úr víginu og heldur sínum stað. „Ganga aftur í“ færir það til baka án setningarinnar.",
   changeTitle: "Breyta setningunni?",

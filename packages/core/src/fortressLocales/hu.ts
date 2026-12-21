@@ -96,6 +96,7 @@ export const hu: FortressText = {
   stepOutAsk: "Biztosan kilépsz?",
   rejoin: "Újra belépés",
   byDefault: "Minden eszköz, amellyel {app} párosítva van, magától az erődödben van, egy később párosított is. Ott látszanak a többi appok, és hogy mit tehetnek {app} alkalmazásban. Ha ezt nem szeretnéd, itt lépj ki.",
+  byPhrase: "{app} a jelmondattal jutott be az erődödbe. Ott látszanak a többi appok, és hogy mit tehetnek {app} alkalmazásban. Ha ezt nem szeretnéd, itt lépj ki.",
   steppedOutTitle: "Kilépett az erődből",
   steppedOutHint: "{app} kilépett az erődből, de megtartja a helyét. Az „Újra belépés” jelmondat nélkül hozza vissza.",
   changeTitle: "Módosítod a jelmondatot?",

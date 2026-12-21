@@ -96,6 +96,7 @@ export const ko: FortressText = {
   stepOutAsk: "정말 나갈까요?",
   rejoin: "다시 참여",
   byDefault: "{app} 앱과 페어링된 기기는 나중에 페어링하는 기기까지 모두 자동으로 요새에 들어가요. 그곳에 다른 앱과 그 앱이 {app}에서 할 수 있는 일이 보여요. 원하지 않으면 여기서 나가세요.",
+  byPhrase: "{app} 앱은 문구로 요새에 들어왔어요. 그곳에 다른 앱과 그 앱이 {app}에서 할 수 있는 일이 보여요. 원하지 않으면 여기서 나가세요.",
   steppedOutTitle: "요새에서 나감",
   steppedOutHint: "{app} 앱이 요새에서 나갔지만 자리는 그대로예요. '다시 참여'를 누르면 문구 없이 돌아와요.",
   changeTitle: "문구를 바꿀까요?",

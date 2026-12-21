@@ -9644,7 +9644,7 @@ test.describe("The fortress without a framework", () => {
     const row = box.locator('[data-fortress="membership"]');
     await expect(row.locator(".glim-fc-name")).toHaveText("Your fortress");
     await expect(row.locator(".glim-fc-badge")).toHaveText("In");
-    await expect(row.locator(".glim-fc-info")).toHaveAttribute("aria-label", /^Every device Alpha is paired with is in your fortress/);
+    await expect(row.locator(".glim-fc-info")).toHaveAttribute("aria-label", /^Alpha joined your fortress with the phrase\./);
     await expect(box.locator('[data-fortress="open-leave"]')).toHaveCount(0);
     const leave = row.locator('[data-fortress="stepOut"]');
     await leave.click();

@@ -96,6 +96,7 @@ export const et: FortressText = {
   stepOutAsk: "Kas tõesti lahkuda?",
   rejoin: "Liitu uuesti",
   byDefault: "Iga seade, millega {app} on seotud, on ise sinu kindluses, ka see, mille seod hiljem. Seal on näha teised rakendused ja mida nad rakenduses {app} teha tohivad. Kui sa seda ei soovi, astu siin välja.",
+  byPhrase: "Rakendus {app} pääses sinu kindlusesse fraasiga. Seal on näha teised rakendused ja mida nad rakenduses {app} teha tohivad. Kui sa seda ei soovi, astu siin välja.",
   steppedOutTitle: "Kindlusest välja astunud",
   steppedOutHint: "Rakendus {app} astus kindlusest välja ja hoiab oma kohta alles. „Liitu uuesti“ toob selle tagasi ilma fraasita.",
   changeTitle: "Kas muudad fraasi?",

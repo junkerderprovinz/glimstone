@@ -111,6 +111,7 @@ export const pl: FortressText = {
   stepOutAsk: "Na pewno opuścić?",
   rejoin: "Dołącz ponownie",
   byDefault: "Każde urządzenie sparowane z aplikacją {app} samo jest w twojej twierdzy, także to, które sparujesz później. Tam widać inne aplikacje i to, co mogą robić w aplikacji {app}. Jeśli tego nie chcesz, wyjdź tutaj.",
+  byPhrase: "Aplikacja {app} dołączyła do twojej twierdzy dzięki frazie. Tam widać inne aplikacje i to, co mogą robić w aplikacji {app}. Jeśli tego nie chcesz, wyjdź tutaj.",
   steppedOutTitle: "Poza twierdzą",
   steppedOutHint: "Aplikacja {app} wyszła z twierdzy i zachowuje swoje miejsce. „Dołącz ponownie” przywraca ją bez frazy.",
   changeTitle: "Zmienić frazę?",

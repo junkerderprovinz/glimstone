@@ -96,6 +96,7 @@ export const fi: FortressText = {
   stepOutAsk: "Haluatko varmasti poistua?",
   rejoin: "Liity takaisin",
   byDefault: "Jokainen laite, joka on pariutettu sovelluksen {app} kanssa, on itsestään linnoituksessasi, myös myöhemmin pariuttamasi. Siellä näkyvät muut sovellukset ja mitä ne saavat tehdä sovelluksessa {app}. Jos et halua sitä, poistu tästä.",
+  byPhrase: "{app} pääsi linnoitukseesi lauseella. Siellä näkyvät muut sovellukset ja mitä ne saavat tehdä sovelluksessa {app}. Jos et halua sitä, poistu tästä.",
   steppedOutTitle: "Poistunut linnoituksesta",
   steppedOutHint: "{app} poistui linnoituksesta ja pitää paikkansa. ”Liity takaisin” tuo sen takaisin ilman lausetta.",
   changeTitle: "Vaihdetaanko lause?",

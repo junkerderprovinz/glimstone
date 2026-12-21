@@ -96,6 +96,7 @@ export const lv: FortressText = {
   stepOutAsk: "Vai tiešām pamest?",
   rejoin: "Atgriezties",
   byDefault: "Katra ierīce, kas sapārota ar {app}, pati par sevi ir tavā cietoksnī, arī tā, ko sapārosi vēlāk. Tur redzamas citas lietotnes un tas, ko tās drīkst darīt lietotnē {app}. Ja to nevēlies, izstājies šeit.",
+  byPhrase: "{app} pievienojās tavam cietoksnim ar frāzi. Tur redzamas citas lietotnes un tas, ko tās drīkst darīt lietotnē {app}. Ja to nevēlies, izstājies šeit.",
   steppedOutTitle: "Izstājies no cietokšņa",
   steppedOutHint: "{app} izstājās no cietokšņa un patur savu vietu. “Atgriezties” to atved atpakaļ bez frāzes.",
   changeTitle: "Mainīt frāzi?",

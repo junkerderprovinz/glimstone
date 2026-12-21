@@ -55,3 +55,9 @@ test('the instances of one app share a card', () => {
   ] as never) as { id: string; icon: string; members: unknown[] }[];
   assert.deepEqual(apps.map((a) => [a.id, a.members.length, a.icon]), [['bravo', 2, 'data:,b'], ['delta', 1, 'data:,d']]);
 });
+
+test('the card says an app joined with the phrase under Your fortress', () => {
+  assert.ok(KEYS.includes('byPhrase'));
+  assert.ok(src.includes('fill(t.byPhrase, { app: app.name })'));
+  assert.ok(!src.includes('fill(t.byDefault'));
+});

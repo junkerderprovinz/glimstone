@@ -96,6 +96,7 @@ export const sv: FortressText = {
   stepOutAsk: "Vill du verkligen lämna?",
   rejoin: "Gå med igen",
   byDefault: "Varje enhet som {app} är parkopplad med är av sig själv i din fästning, även en du parkopplar senare. Där syns de andra apparna och vad de får göra i {app}. Vill du inte det, gå ur här.",
+  byPhrase: "{app} kom in i din fästning med frasen. Där syns de andra apparna och vad de får göra i {app}. Vill du inte det, gå ur här.",
   steppedOutTitle: "Utträdd ur fästningen",
   steppedOutHint: "{app} har gått ur fästningen och behåller sin plats. ”Gå med igen” tar tillbaka den utan frasen.",
   changeTitle: "Byta fras?",

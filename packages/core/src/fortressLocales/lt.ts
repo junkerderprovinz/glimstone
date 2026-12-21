@@ -111,6 +111,7 @@ export const lt: FortressText = {
   stepOutAsk: "Tikrai palikti?",
   rejoin: "Grįžti",
   byDefault: "Kiekvienas įrenginys, susietas su programėle {app}, savaime yra tavo tvirtovėje, net ir tas, kurį susiesi vėliau. Ten matyti kitos programėlės ir ką jos gali daryti programėlėje {app}. Jei to nenori, išeik čia.",
+  byPhrase: "Programėlė {app} prisijungė prie tavo tvirtovės su fraze. Ten matyti kitos programėlės ir ką jos gali daryti programėlėje {app}. Jei to nenori, išeik čia.",
   steppedOutTitle: "Išėjo iš tvirtovės",
   steppedOutHint: "Programėlė {app} išėjo iš tvirtovės, bet išlaiko savo vietą. „Grįžti“ ją sugrąžina be frazės.",
   changeTitle: "Keisti frazę?",

@@ -17,7 +17,7 @@ export const KEYS = [
   "leaveBack", "leaveConfirm", "removeTitle", "removeBody", "removeBack", "removedTitle", "removedBody", "removedNote",
   "phraseTitle", "leaveRow", "leaveAbout", "changedTitle", "changeElsewhere", "changeNowhere", "phraseMoved", "failed",
   "statusWhere", "statusLoading", "statusQuiet", "statusNeedsYou", "statusWork", "statusNext", "statusLog", "states", "levels",
-  "leave", "yourFortress", "inFortress", "steppedOut", "stepOutAsk", "rejoin", "byDefault",
+  "leave", "yourFortress", "inFortress", "steppedOut", "stepOutAsk", "rejoin", "byDefault", "byPhrase",
 ];
 const GLYPHS = ["IconInfo", "IconSignIn", "IconSignOut", "IconTrash", "IconClose", "IconCheck", "IconExternalLink", "IconLink"];
 

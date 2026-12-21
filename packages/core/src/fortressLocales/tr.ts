@@ -96,6 +96,7 @@ export const tr: FortressText = {
   stepOutAsk: "Gerçekten ayrılsın mı?",
   rejoin: "Yeniden katıl",
   byDefault: "{app} ile eşleşen her cihaz, sonradan eşleştirdiğin de dahil, kendiliğinden kalende yer alır. Orada diğer uygulamalar ve {app} içinde neler yapabilecekleri görünür. Bunu istemiyorsan buradan ayrıl.",
+  byPhrase: "{app} kalene ifadeyle girdi. Orada diğer uygulamalar ve {app} içinde neler yapabilecekleri görünür. Bunu istemiyorsan buradan ayrıl.",
   steppedOutTitle: "Kaleden ayrıldı",
   steppedOutHint: "{app} kaleden ayrıldı ama yerini koruyor. \"Yeniden katıl\" onu ifade olmadan geri getirir.",
   changeTitle: "İfade değiştirilsin mi?",

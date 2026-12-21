@@ -107,3 +107,20 @@ test('a regional language takes its base table, and an unknown one English', () 
   assert.equal(fortressText('de-AT').leave, 'Festung verlassen');
   assert.equal(fortressText('xx').leave, en.leave);
 });
+
+test('an app that joined with the phrase is told so, and the rest of the hint stays as for a paired one', async () => {
+  for (const lang of languages) {
+    const t = await table(lang);
+    assert.ok(firstSentence(t.byPhrase).includes('{app}'), lang);
+    assert.notEqual(firstSentence(t.byPhrase), firstSentence(t.byDefault), lang);
+    assert.equal(afterFirst(t.byPhrase), afterFirst(t.byDefault), lang);
+  }
+});
+
+function firstSentence(s: string): string {
+  return s.match(/^.*?(?:[.。।]\s*|ภายหลัง\s+|ด้วยวลี\s+)/u)?.[0] ?? s;
+}
+
+function afterFirst(s: string): string {
+  return s.slice(firstSentence(s).length);
+}

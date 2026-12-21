@@ -96,6 +96,7 @@ export const no: FortressText = {
   stepOutAsk: "Vil du virkelig forlate den?",
   rejoin: "Bli med igjen",
   byDefault: "Hver enhet {app} er paret med, er av seg selv i festningen din, også en du parer senere. Der vises de andre appene og hva de kan gjøre i {app}. Vil du ikke det, trer du ut her.",
+  byPhrase: "{app} kom inn i festningen din med frasen. Der vises de andre appene og hva de kan gjøre i {app}. Vil du ikke det, trer du ut her.",
   steppedOutTitle: "Trådt ut av festningen",
   steppedOutHint: "{app} har trådt ut av festningen og beholder plassen sin. «Bli med igjen» tar den tilbake uten frasen.",
   changeTitle: "Bytte frase?",

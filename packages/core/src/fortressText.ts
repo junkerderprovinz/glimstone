@@ -127,6 +127,8 @@ export interface FortressText {
   rejoin: string;
   /** Says that pairing puts every device in the fortress, under that row. */
   byDefault: string;
+  /** Says that the app joined with the phrase, under that row on a page without a framework. */
+  byPhrase: string;
   steppedOutTitle: string;
   steppedOutHint: string;
   changeTitle: string;

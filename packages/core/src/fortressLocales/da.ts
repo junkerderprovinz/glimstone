@@ -96,6 +96,7 @@ export const da: FortressText = {
   stepOutAsk: "Vil du virkelig forlade den?",
   rejoin: "Gå ind igen",
   byDefault: "Hver enhed, som {app} er parret med, er af sig selv i din fæstning, også en, du parrer senere. Dér vises de andre apps, og hvad de må gøre i {app}. Vil du ikke det, så træd ud her.",
+  byPhrase: "{app} er kommet ind i din fæstning med sætningen. Dér vises de andre apps, og hvad de må gøre i {app}. Vil du ikke det, så træd ud her.",
   steppedOutTitle: "Trådt ud af fæstningen",
   steppedOutHint: "{app} er trådt ud af fæstningen og beholder sin plads. Med „Gå ind igen“ kommer den tilbage uden sætningen.",
   changeTitle: "Skift sætningen?",

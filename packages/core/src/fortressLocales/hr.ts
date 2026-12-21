@@ -108,6 +108,7 @@ export const hr: FortressText = {
   stepOutAsk: "Stvarno napustiti?",
   rejoin: "Ponovno se pridruži",
   byDefault: "Svaki uređaj uparen s aplikacijom {app} sam je u tvojoj utvrdi, i onaj koji upariš kasnije. Ondje se vide ostale aplikacije i što smiju raditi u aplikaciji {app}. Ako to ne želiš, izađi ovdje.",
+  byPhrase: "Aplikacija {app} ušla je u tvoju utvrdu s frazom. Ondje se vide ostale aplikacije i što smiju raditi u aplikaciji {app}. Ako to ne želiš, izađi ovdje.",
   steppedOutTitle: "Izašlo iz utvrde",
   steppedOutHint: "Aplikacija {app} izašla je iz utvrde i zadržava svoje mjesto. „Ponovno se pridruži” vraća je bez fraze.",
   changeTitle: "Promijeniti frazu?",

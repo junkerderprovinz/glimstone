@@ -96,6 +96,7 @@ export const es: FortressText = {
   stepOutAsk: "¿Seguro que quieres salir?",
   rejoin: "Volver a entrar",
   byDefault: "Cada dispositivo emparejado con {app} está en tu fortaleza por sí solo, también los que emparejes más adelante. Allí aparecen las demás apps y lo que pueden hacer en {app}. Si no lo quieres, sal aquí.",
+  byPhrase: "{app} entró en tu fortaleza con la frase. Allí aparecen las demás apps y lo que pueden hacer en {app}. Si no lo quieres, sal aquí.",
   steppedOutTitle: "Fuera de la fortaleza",
   steppedOutHint: "{app} salió de la fortaleza y conserva su sitio. Con «Volver a entrar» regresa sin la frase.",
   changeTitle: "¿Cambiar la frase?",

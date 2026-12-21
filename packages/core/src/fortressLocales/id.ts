@@ -96,6 +96,7 @@ export const id: FortressText = {
   stepOutAsk: "Yakin mau keluar?",
   rejoin: "Gabung lagi",
   byDefault: "Setiap perangkat yang dipasangkan dengan {app} otomatis ada di benteng kamu, termasuk yang kamu pasangkan nanti. Di sana muncul aplikasi lain dan apa yang boleh mereka lakukan di {app}. Kalau tidak mau, keluar di sini.",
+  byPhrase: "{app} masuk ke benteng kamu dengan frasa. Di sana muncul aplikasi lain dan apa yang boleh mereka lakukan di {app}. Kalau tidak mau, keluar di sini.",
   steppedOutTitle: "Keluar dari benteng",
   steppedOutHint: "{app} keluar dari benteng dan tetap punya tempatnya. „Gabung lagi“ mengembalikannya tanpa frasa.",
   changeTitle: "Ubah frasa?",

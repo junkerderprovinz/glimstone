@@ -96,6 +96,7 @@ export const en: FortressText = {
   stepOutAsk: "Really leave?",
   rejoin: "Rejoin",
   byDefault: "Every device {app} is paired with is in your fortress by itself, including one you pair later. That is where the other apps show up and what they may do in {app}. If you don't want that, step out here.",
+  byPhrase: "{app} joined your fortress with the phrase. That is where the other apps show up and what they may do in {app}. If you don't want that, step out here.",
   steppedOutTitle: "Stepped out of the fortress",
   steppedOutHint: "{app} stepped out of the fortress and keeps its place. Rejoin brings it back without the phrase.",
   changeTitle: "Change the phrase?",

@@ -96,6 +96,7 @@ export const ro: FortressText = {
   stepOutAsk: "Sigur părăsești?",
   rejoin: "Intră din nou",
   byDefault: "Fiecare dispozitiv împerecheat cu {app} este de la sine în fortăreața ta, inclusiv cel pe care îl împerechezi mai târziu. Acolo apar celelalte aplicații și ce au voie să facă în {app}. Dacă nu vrei asta, ieși de aici.",
+  byPhrase: "{app} a intrat în fortăreața ta cu fraza. Acolo apar celelalte aplicații și ce au voie să facă în {app}. Dacă nu vrei asta, ieși de aici.",
   steppedOutTitle: "Ieșit din fortăreață",
   steppedOutHint: "{app} a ieșit din fortăreață și își păstrează locul. „Intră din nou” o aduce înapoi fără frază.",
   changeTitle: "Schimbi fraza?",

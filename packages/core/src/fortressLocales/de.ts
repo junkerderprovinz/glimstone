@@ -96,6 +96,7 @@ export const de: FortressText = {
   stepOutAsk: "Wirklich verlassen?",
   rejoin: "Wieder beitreten",
   byDefault: "Jedes Gerät, mit dem {app} gekoppelt ist, ist von selbst in deiner Festung, auch eines, das du später koppelst. Dort erscheinen die anderen Apps und was sie bei {app} tun dürfen. Willst du das nicht, tritt hier aus.",
+  byPhrase: "{app} ist mit der Phrase in deine Festung gekommen. Dort erscheinen die anderen Apps und was sie bei {app} tun dürfen. Willst du das nicht, tritt hier aus.",
   steppedOutTitle: "Aus der Festung ausgetreten",
   steppedOutHint: "{app} ist aus der Festung ausgetreten und behält ihren Platz. Mit „Wieder beitreten“ kommt sie ohne Phrase zurück.",
   changeTitle: "Phrase ändern?",

@@ -96,6 +96,7 @@ export const vi: FortressText = {
   stepOutAsk: "Thật sự rời đi?",
   rejoin: "Tham gia lại",
   byDefault: "Mọi thiết bị ghép đôi với {app} đều tự động ở trong pháo đài của bạn, kể cả thiết bị bạn ghép đôi sau này. Ở đó hiện các ứng dụng khác và những gì chúng được làm trong {app}. Nếu không muốn, hãy rời đi tại đây.",
+  byPhrase: "{app} đã vào pháo đài của bạn bằng cụm từ. Ở đó hiện các ứng dụng khác và những gì chúng được làm trong {app}. Nếu không muốn, hãy rời đi tại đây.",
   steppedOutTitle: "Đã rời pháo đài",
   steppedOutHint: "{app} đã rời pháo đài nhưng vẫn giữ chỗ. \"Tham gia lại\" đưa ứng dụng quay lại mà không cần cụm từ.",
   changeTitle: "Đổi cụm từ?",

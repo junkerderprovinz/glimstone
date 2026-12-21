@@ -96,6 +96,7 @@ export const ca: FortressText = {
   stepOutAsk: "Segur que vols sortir?",
   rejoin: "Torna-hi",
   byDefault: "Tots els dispositius aparellats amb {app} són a la teva fortalesa per si sols, també els que aparellis més endavant. Allà apareixen les altres apps i què poden fer a {app}. Si no ho vols, surt-ne aquí.",
+  byPhrase: "{app} ha entrat a la teva fortalesa amb la frase. Allà apareixen les altres apps i què poden fer a {app}. Si no ho vols, surt-ne aquí.",
   steppedOutTitle: "Fora de la fortalesa",
   steppedOutHint: "{app} ha sortit de la fortalesa i conserva el seu lloc. Amb «Torna-hi» hi torna sense la frase.",
   changeTitle: "Vols canviar la frase?",

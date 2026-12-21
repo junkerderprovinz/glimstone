@@ -96,6 +96,7 @@ export const zh: FortressText = {
   stepOutAsk: "确定退出？",
   rejoin: "重新加入",
   byDefault: "与 {app} 配对的每台设备都会自动进入你的堡垒，之后配对的设备也一样。在那里会显示其他应用以及它们在 {app} 中可以做什么。如果你不想这样，就在这里退出。",
+  byPhrase: "{app} 凭口令加入了你的堡垒。在那里会显示其他应用以及它们在 {app} 中可以做什么。如果你不想这样，就在这里退出。",
   steppedOutTitle: "已退出堡垒",
   steppedOutHint: "{app} 已退出堡垒，但仍保留位置。点“重新加入”无需口令即可回来。",
   changeTitle: "要更改口令吗？",

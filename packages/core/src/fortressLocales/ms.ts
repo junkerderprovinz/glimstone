@@ -96,6 +96,7 @@ export const ms: FortressText = {
   stepOutAsk: "Betul-betul mahu keluar?",
   rejoin: "Sertai semula",
   byDefault: "Setiap peranti yang digandingkan dengan {app} berada dalam kubu anda dengan sendirinya, termasuk yang anda gandingkan kemudian. Di situ muncul apl lain dan apa yang boleh dilakukan dalam {app}. Jika anda tidak mahu, keluar di sini.",
+  byPhrase: "{app} masuk ke kubu anda dengan frasa. Di situ muncul apl lain dan apa yang boleh dilakukan dalam {app}. Jika anda tidak mahu, keluar di sini.",
   steppedOutTitle: "Keluar dari kubu",
   steppedOutHint: "{app} telah keluar dari kubu dan mengekalkan tempatnya. “Sertai semula” membawanya kembali tanpa frasa.",
   changeTitle: "Tukar frasa?",

@@ -111,6 +111,7 @@ export const sl: FortressText = {
   stepOutAsk: "Res zapustiš?",
   rejoin: "Znova se pridruži",
   byDefault: "Vsaka naprava, seznanjena z aplikacijo {app}, je sama po sebi v tvoji trdnjavi, tudi tista, ki jo seznaniš pozneje. Tam so vidne druge aplikacije in kaj smejo početi v aplikaciji {app}. Če tega nočeš, izstopi tukaj.",
+  byPhrase: "Aplikacija {app} je prišla v tvojo trdnjavo s frazo. Tam so vidne druge aplikacije in kaj smejo početi v aplikaciji {app}. Če tega nočeš, izstopi tukaj.",
   steppedOutTitle: "Izstopljeno iz trdnjave",
   steppedOutHint: "Aplikacija {app} je izstopila iz trdnjave in obdrži svoje mesto. „Znova se pridruži“ jo vrne brez fraze.",
   changeTitle: "Želiš spremeniti frazo?",
