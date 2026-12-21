@@ -2,7 +2,9 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## Unreleased
+## 5.2.4 - 2026-12-21
+
+GlimStone 5.2.4 lets an app that pairing put in a fortress step out and rejoin, builds the instance card as a connected service is, and brings GlimStone for Jetpack Compose. A confirmation asks on its own button, `RelayCard` can follow a relay of its group and ask for this instance's address, and `IconResume`, `IconViewList` and `IconConflict` join the glyphs.
 
 ## ✨ Added
 

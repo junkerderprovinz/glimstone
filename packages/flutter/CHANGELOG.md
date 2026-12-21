@@ -1,3 +1,7 @@
+## 5.2.4
+
+- `IconResume`, `IconViewList` and `IconConflict` join the glyphs, filled and as line drawings. The web packages let an app step out of its fortress and rejoin, and build the instance card as a connected service is.
+
 ## 5.2.3
 
 - No changes for Flutter. The web packages gain run strips, a space meter, conflict sides, a folder window and a rate field, and count file sizes in steps of 1024.
