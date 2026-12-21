@@ -7,6 +7,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 ## 🎨 Design
 
 - **The About card tells the workshop in the knight's own words.** `about.body` tells that {{APP}} is forged by one knight in spare hours and earns no coin, and `about.coffee` asks for a coin that keeps the forge burning and pays for the coffee or the cola. Neither names a phone or a computer, so the same copy fits every app on every screen.
+- **Every giving window asks in the same voice as the card.** `about.donateAppeal` reads "Toss a coin to your knight. It really helps and keeps the fire in the forge burning. Everything I build costs nothing and shows no ads."
 
 ## 5.3.0 - 2026-12-21
 

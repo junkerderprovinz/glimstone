@@ -1515,7 +1515,7 @@ about.reportDiscord: Problems, wishes or suggestions? You're welcome to open an 
 
 about.discord: Discord
 
-about.donateAppeal: Toss a coin to your knight: it covers part of the costs and keeps the project alive. Everything I build costs nothing and shows no ads.
+about.donateAppeal: Toss a coin to your knight. It really helps and keeps the fire in the forge burning. Everything I build costs nothing and shows no ads.
 ```
 
 **Every giving window opens with the appeal**, a paragraph of its own above the window's sentence about how that route pays. Somebody who opens a window has already decided to give, so the appeal says what the coin keeps going rather than asking a second time. It is one string per language, shared by all three windows. Beside it the crypto window asks for a currency rather than a coin, so the word keeps one meaning on one screen.
