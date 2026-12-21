@@ -1,18 +1,6 @@
-## 5.2.4
+## 5.3.0
 
-- `IconResume`, `IconViewList` and `IconConflict` join the glyphs, filled and as line drawings. The web packages let an app step out of its fortress and rejoin, and build the instance card as a connected service is.
-
-## 5.2.3
-
-- No changes for Flutter. The web packages gain run strips, a space meter, conflict sides, a folder window and a rate field, and count file sizes in steps of 1024.
-
-## 5.2.2
-
-- No changes for Flutter. Rule 56 keeps the ground tone's colours under the accent and moves only its strength to the Look page's first card.
-
-## 5.2.1
-
-- No changes for Flutter. The picker without a search field, the centred buttons of an empty card on a phone and the bare picker form are in the web packages.
+- `IconResume`, `IconViewList` and `IconConflict` join the glyphs, filled and as line drawings. The web packages gain run strips, a space meter, conflict sides, a folder window and a rate field, count file sizes in steps of 1024, let an app step out of its fortress and rejoin, and build the instance card as a connected service is.
 
 ## 5.2.0
 
