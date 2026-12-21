@@ -9629,6 +9629,19 @@ test.describe("The fortress without a framework", () => {
     await expect(page.getByRole("dialog", { name: "Delta on Atlas" })).toContainText("Checking images");
   });
 
+  test("[fortress-vanilla-strip] each other app's logo stands on a tile the card's whole height at its start", async ({ page }) => {
+    await open(page, "/components/fortress");
+    await join(page);
+    await card(page).getByRole("switch").check();
+    for (const id of ["bravo", "delta"]) {
+      const app = card(page).locator(`[data-fortress-app="${id}"]`);
+      const [c, tile] = [(await app.boundingBox())!, (await app.locator(".glim-fc-logo").boundingBox())!];
+      expect(Math.abs(tile.x - c.x)).toBeLessThan(1);
+      expect(Math.abs(tile.y - c.y)).toBeLessThan(1);
+      expect(Math.abs(tile.height - c.height)).toBeLessThan(1);
+    }
+  });
+
   test("[fortress-vanilla-hint] a line of the app's own opens the window for the phrase", async ({ page }) => {
     await open(page, "/components/fortress");
     await join(page);
@@ -10153,6 +10166,23 @@ test.describe("InstanceCard", () => {
     }
   });
 
+  test("[instance-strip] the logo stands on a tile the card's whole height at its start, as a connected service's mark does", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    for (const id of ["tower", "atlas"]) {
+      const c = await box(card(page, id));
+      const tile = await box(card(page, id).locator(".glim-instance-mark"));
+      expect(Math.abs(tile.x - c.x)).toBeLessThan(1);
+      expect(Math.abs(tile.y - c.y)).toBeLessThan(1);
+      expect(Math.abs(tile.height - c.height)).toBeLessThan(1);
+      const main = await box(card(page, id).locator(".glim-instance-main"));
+      expect(main.x).toBeGreaterThanOrEqual(tile.x + tile.width - 1);
+    }
+    const ground = await card(page, "tower").locator(".glim-instance-mark").evaluate((m) => getComputedStyle(m).backgroundColor);
+    expect(ground).not.toBe("rgba(0, 0, 0, 0)");
+    const rows = card(page, "atlas").locator(".glim-instance-body");
+    if (await rows.count()) expect((await box(rows)).x).toBeGreaterThan((await box(card(page, "atlas").locator(".glim-instance-mark"))).x + 40);
+  });
+
   test("[instance-eyebrow] the kind and the system, and the kind alone without a system", async ({ page }) => {
     await open(page, "/components/instance-card");
     await expect(card(page, "tower").locator(".glim-eyebrow")).toHaveText("Container · Unraid");
@@ -10214,7 +10244,7 @@ test.describe("InstanceCard", () => {
     const [tower, atlas] = [await box(card(page, "tower")), await box(card(page, "atlas"))];
     expect(atlas.height - tower.height).toBeGreaterThan(30);
     const content = await card(page, "tower").evaluate((el) => {
-      const kids = [...el.children].map((k) => k.getBoundingClientRect());
+      const kids = [...el.querySelectorAll(":scope > :not(.glim-instance-top), .glim-instance-main")].map((k) => k.getBoundingClientRect());
       return Math.max(...kids.map((k) => k.bottom)) - el.getBoundingClientRect().top;
     });
     expect(tower.height - content).toBeLessThan(2);

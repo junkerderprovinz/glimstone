@@ -20,6 +20,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🎨 Design
 
+- **`InstanceCard` is built as a connected service is.** The app's logo stands on a tile the card's whole height at its start, tinted with the card's hue, and the name with its badges, the facts, the rows and the foot stand beside it, as in `ConnectionRow`. Its badges take the connected service's smaller size. The other apps in the fortress card without a framework take the same strip. It is CSS alone, so React, Vue, Solid and Svelte change together.
 - **`RelayCard` gives today's traffic alone**, such as "Transferred today: 340 MB of 2 GB", without a sentence on why the project's relay has a limit. The design language says what an app's documentation explains in its place. `RelayCardText` drops `limitReason`, so an app with a table of its own takes it out.
 - **No sheen crosses a picker's tiles.** The tiles of `PickerWindow` and `FolderWindow` fill with their brand's colour under the pointer and stay still, since a sheen on each tile the pointer passes flickers across a window of dozens. README buttons on the Info tab and the About card keep theirs.
 - **`BusyRing` turns twice as fast:** a round takes 1.2s at subtle, 0.8s at wild and 0.5s at storm (`--motion-spin-dur`).
