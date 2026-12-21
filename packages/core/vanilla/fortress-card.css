@@ -36,10 +36,11 @@ html:is(.Theme--white, .Theme--azure) .glim-fc { --fc-ok: #0e6027; --fc-err: #da
 .glim-fc *, .glim-fc *::before, .glim-fc *::after { box-sizing: border-box; }
 .glim-fc[hidden], .glim-fc [hidden], .glim-fc-wins [hidden] { display: none !important; }
 
-/* The card, and its heading as a badge across the card's top edge. */
+/* The card, and its heading as a badge across the card's top edge, set in
+   by the card's padding even where the empty card lays itself out as a grid. */
 .glim-fc-card { position: relative; padding: 22px 18px 12px; border-radius: var(--fc-r-card); background: var(--fc-card); box-shadow: var(--fc-shadow); }
 .glim-fc .glim-fc-h {
-  position: absolute; top: 0; transform: translateY(-50%); z-index: 1;
+  position: absolute; top: 0; inset-inline-start: 18px; transform: translateY(-50%); z-index: 1;
   display: inline-flex; align-items: center; max-width: calc(100% - 36px); min-height: 22px; margin: 0; padding: 0 12px;
   border-radius: var(--fc-r-pill); background: var(--fc-head); color: var(--fc-head-ink);
   font-size: 12px; font-weight: 500; line-height: 1.2; letter-spacing: 1.2px; text-transform: uppercase;

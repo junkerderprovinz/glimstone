@@ -9621,6 +9621,22 @@ test.describe("The fortress without a framework", () => {
     expect(box.y + box.height - (button.y + button.height)).toBeLessThan(40);
   });
 
+  test("[fortress-vanilla-look] the docs show the card in GlimStone's look: its heading inset like a card's, its buttons filled", async ({ page }) => {
+    await open(page, "/components/fortress");
+    const box = card(page).locator('[data-fortress="card"]');
+    const inset = () => box.evaluate((c) => c.querySelector(".glim-fc-h")!.getBoundingClientRect().left - c.getBoundingClientRect().left);
+    expect(await inset()).toBe(18);
+    const join = box.getByRole("button", { name: "Enter phrase" });
+    expect(await join.evaluate((b) => getComputedStyle(b).backgroundColor)).not.toBe("rgba(0, 0, 0, 0)");
+    await join.click();
+    const win = page.getByRole("dialog", { name: "Join a fortress" });
+    await win.getByRole("textbox", { name: "Word 1", exact: true }).fill("one two three four five six seven eight nine ten eleven twelve");
+    await win.getByRole("button", { name: "Join" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
+    await expect(box.locator('[data-fortress="membership"]')).toBeVisible();
+    expect(await inset()).toBe(18);
+  });
+
   test("[fortress-vanilla-step-out] an app in the fortress steps out on the second press and comes back with Rejoin", async ({ page }) => {
     await open(page, "/components/fortress");
     await join(page);

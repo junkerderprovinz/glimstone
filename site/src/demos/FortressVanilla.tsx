@@ -15,12 +15,38 @@ const members = [
   { id: "m-delta", app: "delta", name: "Delta", device: "Atlas", form: "plugin", version: "1.0.0", online: true, relay: true },
 ];
 
+// The docs have no Unraid to style the card's buttons, so the card shows the
+// theme plugin's look, which is GlimStone's, its tokens taken from the page.
+const THEME: Record<string, string> = {
+  "--tt-accent": "var(--accent)",
+  "--tt-accent-text": "var(--accent-contrast)",
+  "--tt-accent-ink": "var(--accent-ink)",
+  "--tt-text": "var(--stone-text)",
+  "--tt-text-dim": "var(--stone-text-sub)",
+  "--tt-text-chip": "var(--stone-text)",
+  "--tt-fm-card": "var(--stone-surface)",
+  "--tt-fm-btn": "var(--stone-surface2)",
+  "--tt-chip": "var(--stone-surface2)",
+  "--tt-ok-ink": "var(--status-ok-text)",
+  "--tt-warn-ink": "var(--status-warn-text)",
+  "--tt-err-ink": "var(--status-fail-text)",
+  "--tt-err": "var(--status-fail-solid)",
+  "--tt-err-fg": "var(--stone-surface)",
+  "--tt-radius-card": "var(--radius-card)",
+  "--tt-radius-control": "var(--radius-control)",
+  "--tt-radius-pill": "var(--radius-pill)",
+  "--tt-elev-1": "var(--elevation-raised)",
+};
+
 // A line of the app's own, as a plugin keeps one for what its own work does while it is out.
 const hints = [{ text: "Alpha keeps its own keys only. If the fortress has a new phrase, enter it here.", tone: "quiet", action: { label: "Enter phrase again", join: true } }];
 
 export default function FortressVanilla() {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("tt-popups-on");
+    for (const [name, value] of Object.entries(THEME)) root.style.setProperty(name, value);
     let state: Record<string, unknown> = { joined: false };
     const later = <T,>(v: T) => new Promise<T>((done) => setTimeout(() => done(v), 120));
     const adapter = {
@@ -49,6 +75,8 @@ export default function FortressVanilla() {
     return () => {
       card.destroy();
       localStorage.removeItem("glim-fortress-others-demo-alpha");
+      root.classList.remove("tt-popups-on");
+      for (const name of Object.keys(THEME)) root.style.removeProperty(name);
     };
   }, []);
   return <div ref={box} style={{ maxWidth: 760 }} />;
