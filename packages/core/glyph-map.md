@@ -69,6 +69,7 @@
 | Select all | `IconSelectAll` |
 | Clear the selection | `IconClearSelection` |
 | Compare | `IconCompare` |
+| A conflict between two versions | `IconConflict` |
 | Keep both versions | `IconKeepBoth` |
 | Keep the left version | `IconKeepLeft` |
 | Keep the right version | `IconKeepRight` |

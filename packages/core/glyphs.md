@@ -127,6 +127,7 @@ Two meanings never share a drawing. `IconCloud` and `IconTabOffsite` are the one
 | `IconSelectAll` | Select all | Streamline `interface-essential/check-square.svg` |
 | `IconClearSelection` | Clear the selection | Streamline `interface-essential/subtract-square.svg` |
 | `IconCompare` | Compare | Streamline `interface-essential/layers-2.svg` |
+| `IconConflict` | A conflict between two versions | Drawn for GlimStone |
 | `IconKeepBoth` | Keep both versions | Streamline `interface-essential/layers-1.svg` |
 | `IconKeepLeft` | Keep the left version | Streamline `interface-essential/align-left.svg` |
 | `IconKeepRight` | Keep the right version | Streamline `interface-essential/align-right.svg` |

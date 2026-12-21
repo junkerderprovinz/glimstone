@@ -86,3 +86,15 @@ test('resume and the list view stand beside their neighbours, in both styles and
     assert.ok(language.includes(row), `${name} in the caption table`);
   }
 });
+
+test('a conflict wears its own glyph beside compare, apart from keeping both', () => {
+  const i = glyphs.findIndex((x) => x.name === 'IconConflict');
+  assert.ok(i > 0);
+  assert.equal(glyphs[i - 1].name, 'IconCompare');
+  assert.equal(glyphs[i + 1].name, 'IconKeepBoth');
+  assert.notEqual(glyphs[i].svg, glyphs[i + 1].svg);
+  assert.ok(listed.includes(`| \`IconConflict\` | ${glyphs[i].means} | Drawn for GlimStone |`));
+  assert.ok(mapped.includes(`| ${glyphs[i].means} | \`IconConflict\` |`));
+  assert.equal(lines.find((x) => x.name === 'IconConflict')?.source, 'Drawn for GlimStone');
+  assert.ok(language.includes('**A conflict wears `IconConflict`.**'));
+});
