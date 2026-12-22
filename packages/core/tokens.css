@@ -8553,6 +8553,10 @@
     min-width: 0;
     margin-inline-end: auto;
   }
+  /* An error or a note under a field in a group makes the controls taller than
+     one line, so the name keeps to the first of them. */
+  .glim-field-row-group > .glim-field-row:has(> .glim-field-row-controls > :is(.glim-field-error, .glim-field-note)) { align-items: flex-start; }
+  .glim-field-row-group > .glim-field-row:not([data-stacked]) > .glim-field-row-name { min-height: var(--btn-h); }
   .glim-field-row-label small {
     font-size: var(--text-meta);
     color: var(--stone-text-muted);
@@ -8647,8 +8651,21 @@
     }
     .glim-field-row-controls { flex: 1 1 13rem; }
     /* A switch, a value or a number keeps its own width, so it stays beside
-       its name wherever the two fit (rule 35). */
-    .glim-field-row-controls:has(> :is([data-glim="Toggle"], .glim-pill, [data-glim="NumberField"], [data-glim="TimePicker"]):only-child) { flex: 0 0 auto; }
+       its name wherever the two fit (rule 35). An error under it takes that
+       width too, so the row does not break as the line opens. */
+    .glim-field-row-controls:has(> :is([data-glim="Toggle"], .glim-pill, .glim-num-wrap, [data-glim="TimePicker"])):not(:has(> :not(.glim-field-error) ~ :not(.glim-field-error))) {
+      flex: 0 0 auto;
+      column-gap: 0;
+    }
+    .glim-field-row-controls > .glim-num-wrap ~ .glim-field-error {
+      width: 0;
+      min-width: 100%;
+    }
+    /* Once one field of the group drops under its name they all do, each over
+       the whole line (watchRowStack). */
+    .glim-field-row-group > .glim-field-row[data-stacked] > .glim-field-row-controls { flex: 1 1 100%; }
+    .glim-field-row-group > .glim-field-row[data-stacked] > .glim-field-row-controls > .glim-num-wrap { flex: 1 1 var(--field-row-min); }
+    .glim-field-row-group > .glim-field-row[data-stacked] > .glim-field-row-controls > .glim-num-wrap > .glim-num-field { width: 100%; }
   }
   @container field-row (max-width: 26rem) {
     .glim-field-row-controls { flex: 1 1 13rem; }

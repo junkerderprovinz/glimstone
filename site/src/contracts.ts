@@ -394,7 +394,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "row-gone", when: "A control in the row takes the row away", then: "The row goes and the press ends there, with no error." },
       { id: "row-many", when: "The row holds more than one control", then: "They stand together at the row's end." },
       { id: "row-group", when: "Rows stand in a FieldRowGroup", then: "Their names share one column as wide as the longest, so growing fields start at one edge." },
-      { id: "row-group-phone", when: "A FieldRowGroup stands in a window narrower than 600px", then: "The rows go back to wrapping on their own." },
+      { id: "row-group-phone", when: "A FieldRowGroup stands in a window narrower than 600px", then: "The rows wrap. Once one field has no room beside its name, every field of the group moves under its own and takes the whole line. Switches and values stay beside theirs." },
       { id: "row-group-columns", when: "A FieldRowGroup has two columns", then: "Each column lines up its own names, and a wide row spans both." },
       { id: "row-narrow", when: "The row has no room for both", then: "The control moves under the label and takes the whole line." },
     ],

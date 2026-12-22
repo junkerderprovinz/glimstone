@@ -2557,6 +2557,7 @@ export function FieldRowPage() {
         <li>Only where a name and the smallest field do not fit side by side does the field drop under the name, and there it takes the whole line.</li>
         <li>A row with a switch is one target: a press anywhere on it flips the switch.</li>
         <li>Several controls stand together at the row's end, and in a FieldRowGroup one with <code>width="grow"</code> takes all the room the names leave.</li>
+        <li>On a phone the fields of a group stand either all beside their names or all under them.</li>
         <li>A click on the label focuses a field and flips a switch, as a real label does. A selector stays as it is.</li>
         <li>
           <code>hint</code> is the "(i)" beside the name (rule 8). Words in other markup, such as a quiet "optional", go

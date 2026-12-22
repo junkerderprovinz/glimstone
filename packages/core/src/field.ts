@@ -48,16 +48,31 @@ export function pressRowSwitch(row: HTMLElement, target: EventTarget | null): vo
   if (sw && !(own && row.contains(own))) sw.click();
 }
 
+const ROW_FIELD = `${FIELD}, [role="slider"], .glim-select-trigger`;
+
+function dropped(row: HTMLElement): boolean {
+  const name = row.firstElementChild;
+  const next = name?.nextElementSibling;
+  return !!name && !!next && next.getBoundingClientRect().top >= name.getBoundingClientRect().bottom;
+}
+
 /**
  * Keeps data-stacked on a row while its control has dropped under its name,
  * so the stylesheet lets the control take the whole line there instead of the
- * width it has beside the name. Returns the teardown.
+ * width it has beside the name. In a group the longest name decides for every
+ * row with a field, so the fields of a card stand either all beside their
+ * names or all under them. Returns the teardown.
  */
 export function watchRowStack(row: HTMLElement): () => void {
   const check = () => {
-    const name = row.firstElementChild;
-    const next = name?.nextElementSibling;
-    row.toggleAttribute("data-stacked", !!name && !!next && next.getBoundingClientRect().top >= name.getBoundingClientRect().bottom);
+    const group = row.parentElement?.matches(".glim-field-row-group") ? row.parentElement : null;
+    const rows = group ? [...group.querySelectorAll<HTMLElement>(":scope > .glim-field-row")] : [row];
+    // A stacked row fills its line, so each is measured as it would fall by itself.
+    if (group) for (const r of rows) r.removeAttribute("data-stacked");
+    const down = rows.map(dropped);
+    const field = rows.map((r) => r.querySelector(ROW_FIELD) !== null);
+    const together = !!group && down.some((d, i) => d && field[i]);
+    rows.forEach((r, i) => r.toggleAttribute("data-stacked", down[i] || (together && field[i])));
   };
   const watch = new ResizeObserver(check);
   watch.observe(row);

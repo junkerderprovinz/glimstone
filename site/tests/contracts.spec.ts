@@ -4191,7 +4191,7 @@ test.describe("FieldRow", () => {
     expect(look.wide).toEqual([look.first[0], 0]);
   });
 
-  test("[row-group-phone] on a phone the rows wrap on their own", async ({ page }) => {
+  test("[row-group-phone] on a phone the fields break together and a switch stays", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await open(page, "/components/field-row");
     const row = stage(page, "FieldRowGroup").locator(".glim-field-row", { hasText: /^Replace with/ });
@@ -4201,6 +4201,12 @@ test.describe("FieldRow", () => {
       return { display: getComputedStyle(r).display, inside: field.right <= box.right + 0.5 && field.left >= box.left - 0.5 };
     });
     expect(look).toEqual({ display: "flex", inside: true });
+    const under = (name: string, control: string) =>
+      stage(page, "FieldRowGroup").locator(".glim-field-row", { hasText: new RegExp(`^${name}`) }).evaluate((r, c) => r.querySelector(c)!.getBoundingClientRect().top >= r.querySelector(".glim-field-row-name")!.getBoundingClientRect().bottom, control);
+    await expect.poll(() => under("Find", "input")).toBe(true);
+    expect(await under("Replace with", "input")).toBe(true);
+    expect(await under("Password", "input")).toBe(true);
+    expect(await under("Notify", '[role="switch"]')).toBe(false);
   });
 
   test("[row-narrow] without room the control moves under the label", async ({ page }) => {
