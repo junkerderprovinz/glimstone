@@ -9422,6 +9422,20 @@
     width: max(min(var(--field-row-max), 100% - var(--field-row-name)), min(var(--field-row-min), 100%));
   }
   .glim-field-row-controls:has(> .glim-secret-confirm) { flex-wrap: wrap; }
+  /* In a group both labels stand in the name column and both fields in the next. */
+  @container field-rows (width > 26rem) {
+    .glim-field-row-controls:has(> .glim-secret-confirm),
+    .glim-field-row-controls > .glim-secret-confirm { display: contents; }
+    .glim-field-row-controls > .glim-secret-confirm > .glim-secret-confirm-label {
+      grid-column: 1;
+      align-self: start;
+      display: flex;
+      align-items: center;
+      min-height: var(--btn-h);
+    }
+    .glim-field-row-controls:has(> .glim-secret-confirm) > :not(.glim-secret-confirm),
+    .glim-field-row-controls > .glim-secret-confirm > .glim-secret-confirm-box { grid-column: 2 / -1; }
+  }
 
   /* A value to copy (CopyField): the value in monospace, read-only so it can
      still be selected and scrolled, and its button beside it. */

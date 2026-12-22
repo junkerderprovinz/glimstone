@@ -57,8 +57,9 @@ export interface SignInTileText {
   /** The reveal eye's name while the secret is hidden, and once it shows. */
   show: string;
   hide: string;
-  /** A new password's second field and its mismatch, as `componentText(lang).passwordField` says them. */
+  /** A new password's second field, the placeholder in it and its mismatch, as `componentText(lang).passwordField` says them. */
   confirmPassword: string;
+  again: string;
   mismatch: string;
   /** Said when the kit refuses without a code the app has words for. */
   failed: string;
@@ -349,6 +350,7 @@ export const signInTileTextEn: SignInTileText = {
   show: "Show password",
   hide: "Hide password",
   confirmPassword: "Confirm password",
+  again: "Once more",
   mismatch: "The passwords do not match",
   failed: "That didn’t work. Please try again.",
   needsPassword: { title: "Ready once there’s a password" },

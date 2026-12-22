@@ -111,7 +111,7 @@ interface Ctx {
   scopes: string[];
   keys: SignInTileLabelKeys;
   when: (iso: string) => string;
-  eye: { show: string; hide: string; confirm: string; mismatch: string };
+  eye: { show: string; hide: string; confirm: string; again: string; mismatch: string };
   err: (field: SignInTileField) => string | undefined;
   ask: (what: SignInTileRemoval, id: string, name: string) => void;
 }
@@ -147,7 +147,7 @@ export function SignInTile(props: SignInTileProps) {
     scopes,
     keys: { ...SIGN_IN_TILE_KEYS, ...props.labelKeys },
     when: time ?? signInWhen(lang),
-    eye: { show: text.show, hide: text.hide, confirm: text.confirmPassword, mismatch: text.mismatch },
+    eye: { show: text.show, hide: text.hide, confirm: text.confirmPassword, again: text.again, mismatch: text.mismatch },
     err: (field) => (s.invalid?.field === field ? s.invalid.message : undefined),
     ask: (what, id, name) => {
       const q = removalQuestion(text, what, name);

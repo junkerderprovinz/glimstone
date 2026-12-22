@@ -125,7 +125,7 @@
 
   const keys = $derived({ ...SIGN_IN_TILE_KEYS, ...labelKeys });
   const when = $derived(time ?? signInWhen(lang));
-  const eye = $derived({ show: text.show, hide: text.hide, confirm: text.confirmPassword, mismatch: text.mismatch });
+  const eye = $derived({ show: text.show, hide: text.hide, confirm: text.confirmPassword, again: text.again, mismatch: text.mismatch });
   const err = (field: SignInTileField) => (s.invalid?.field === field ? s.invalid.message : undefined);
   const shown = $derived(signInTileCards(s, cards));
   const notice = (card: Exclude<SignInTileCard, "password">) => signInCardNotice(text, s, card);

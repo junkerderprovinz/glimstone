@@ -108,7 +108,7 @@ watch(
 
 const keys = computed<SignInTileLabelKeys>(() => ({ ...SIGN_IN_TILE_KEYS, ...props.labelKeys }));
 const when = computed(() => props.time ?? signInWhen(props.lang));
-const eye = computed(() => ({ show: props.text.show, hide: props.text.hide, confirm: props.text.confirmPassword, mismatch: props.text.mismatch }));
+const eye = computed(() => ({ show: props.text.show, hide: props.text.hide, confirm: props.text.confirmPassword, again: props.text.again, mismatch: props.text.mismatch }));
 const err = (field: SignInTileField) => (s.value.invalid?.field === field ? s.value.invalid.message : undefined);
 const shown = computed(() => signInTileCards(s.value, props.cards));
 // A card that waits for a password draws the empty state its list would, with its picture of the card waiting.

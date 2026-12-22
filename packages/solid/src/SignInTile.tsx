@@ -112,7 +112,7 @@ interface Ctx {
   own: Own;
   keys: Accessor<SignInTileLabelKeys>;
   when: (iso: string) => string;
-  eye: Accessor<{ show: string; hide: string; confirm: string; mismatch: string }>;
+  eye: Accessor<{ show: string; hide: string; confirm: string; again: string; mismatch: string }>;
   err: (field: SignInTileField) => string | undefined;
   ask: (what: SignInTileRemoval, id: string, name: string) => void;
 }
@@ -149,7 +149,7 @@ export function SignInTile(props: SignInTileProps) {
     own,
     keys,
     when: (iso) => when()(iso),
-    eye: () => ({ show: own.text.show, hide: own.text.hide, confirm: own.text.confirmPassword, mismatch: own.text.mismatch }),
+    eye: () => ({ show: own.text.show, hide: own.text.hide, confirm: own.text.confirmPassword, again: own.text.again, mismatch: own.text.mismatch }),
     err: (field) => {
       const invalid = s().invalid;
       return invalid?.field === field ? invalid.message : undefined;
