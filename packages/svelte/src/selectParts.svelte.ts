@@ -9,6 +9,7 @@ import {
   type SelectChoice,
   type SelectEntry as Entry,
   type SelectRows,
+  type SelectSize,
   type SelectRun,
   type SelectSubmenu as Submenu,
   type SelectWidth,
@@ -30,6 +31,7 @@ export interface InnerProps<T extends string> {
   onChange: (value: T) => void;
   placeholder?: string;
   width: SelectWidth;
+  size: SelectSize;
   rows: SelectRows;
   triggerClass: string;
   id?: string;

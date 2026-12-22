@@ -58,6 +58,7 @@ const shared = computed(() => ({
   value: model.value,
   placeholder: props.placeholder,
   width: props.width ?? (fromRow.value ? "steady" : defaultWidth(props.size)),
+  size: props.size,
   rows: props.rows,
   triggerClass: selectTriggerClass(props.size, props.wrap),
   id: props.id,

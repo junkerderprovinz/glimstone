@@ -14,7 +14,7 @@ import {
   homeRow,
   isSubmenu,
   pageDir,
-  SELECT_POSITIONING,
+  selectPositioning,
   selectRootClass,
   selectRowParts,
   selectTriggerClass,
@@ -106,7 +106,7 @@ export function Select<T extends string = string>({
 }: SelectProps<T>) {
   const name = useFieldName(label);
   const fromRow = label === undefined;
-  const shared = { label: name ?? "", hideLabel: hideLabel || fromRow, width: width ?? (fromRow ? "steady" : defaultWidth(size)), rows };
+  const shared = { label: name ?? "", hideLabel: hideLabel || fromRow, width: width ?? (fromRow ? "steady" : defaultWidth(size)), size, rows };
   const runs = groups ?? [{ entries: options ?? [] }];
   const look = `${selectTriggerClass(size, wrap)} ${className}`.trim();
   return hasSubmenu(runs) ? (
@@ -121,6 +121,7 @@ type Inner<T extends string> = Omit<SelectProps<T>, "groups" | "options" | "labe
   label: string;
   groups: SelectGroup<T>[];
   width: SelectWidth;
+  size: SelectSize;
   rows: SelectRows;
 };
 
@@ -133,6 +134,7 @@ function ListSelect<T extends string>({
   onChange,
   placeholder,
   width,
+  size,
   rows,
   disabled,
   busy,
@@ -164,7 +166,7 @@ function ListSelect<T extends string>({
       const next = d.value[0];
       if (next !== undefined && next !== value) onChange(next as T);
     },
-    positioning: SELECT_POSITIONING,
+    positioning: selectPositioning(size, () => trigger.ref.current),
   });
   const api = select.connect(service, normalizeProps);
   const trigger = useTrigger({ all, value, onChange, inert: !!(disabled || busy), tip, disabled, shake, outer: ref });
@@ -253,6 +255,7 @@ function MenuSelect<T extends string>({
   onChange,
   placeholder,
   width,
+  size,
   rows,
   disabled,
   busy,
@@ -270,7 +273,7 @@ function MenuSelect<T extends string>({
     ids: { trigger: id, content: listId },
     dir: pageDir(),
     "aria-label": label,
-    positioning: SELECT_POSITIONING,
+    positioning: selectPositioning(size, () => trigger.ref.current),
   });
   const api = menu.connect(service, normalizeProps);
   const all = flattenRuns(groups);

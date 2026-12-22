@@ -2,7 +2,7 @@
   import { untrack } from "svelte";
   import * as select from "@zag-js/select";
   import { mergeProps, normalizeProps, useMachine } from "@zag-js/svelte";
-  import { alignOverTrigger, closeOnPageMove, endOption, flattenRuns, pageDir, SELECT_POSITIONING, selectRootClass, selectRowParts } from "@glimstone/core";
+  import { alignOverTrigger, closeOnPageMove, endOption, flattenRuns, pageDir, selectPositioning, selectRootClass, selectRowParts } from "@glimstone/core";
   import { useTipBubble } from "./bubble.svelte.js";
   import { IconCheck, IconExpand } from "./glyphs.js";
   import { lift } from "./lift.js";
@@ -22,6 +22,7 @@
     onChange,
     placeholder,
     width,
+    size,
     rows,
     triggerClass,
     id,
@@ -55,7 +56,7 @@
       const next = d.value[0];
       if (next !== undefined && next !== value) onChange(next as T);
     },
-    positioning: SELECT_POSITIONING,
+    positioning: selectPositioning(size, () => ref),
   }));
   const api = $derived(select.connect(service, normalizeProps));
   const open = $derived(api.open);

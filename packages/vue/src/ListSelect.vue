@@ -8,10 +8,11 @@ import {
   endOption,
   flattenRuns,
   pageDir,
-  SELECT_POSITIONING,
+  selectPositioning,
   selectRootClass,
   selectRowParts,
   type SelectRows,
+  type SelectSize,
   type SelectWidth,
   portalTarget,
 } from "@glimstone/core";
@@ -30,6 +31,7 @@ const props = defineProps<{
   value: T | null;
   placeholder?: string;
   width: SelectWidth;
+  size: SelectSize;
   rows: SelectRows;
   triggerClass: string;
   id?: string;
@@ -68,7 +70,7 @@ const service = useMachine(
       const next = d.value[0];
       if (next !== undefined && next !== props.value) emit("change", next as T);
     },
-    positioning: SELECT_POSITIONING,
+    positioning: selectPositioning(props.size, () => trigger.value),
   })),
 );
 const api = computed(() => select.connect(service, normalizeProps));

@@ -844,6 +844,20 @@ test.describe("Select sizes and labels", () => {
     for (const t of [row, inset]) await expect(t.locator("xpath=../..")).toHaveClass(/glim-select--steady/);
   });
 
+  test("[select-inset-list] the list of an inset trigger hangs from its field", async ({ page }) => {
+    await open(page, "/components/select");
+    const field = stage(page, "SelectSizes").locator('[data-size="inset"]');
+    await centre(field);
+    await field.locator(".glim-select-trigger").click();
+    const list = page.getByRole("listbox", { name: "Search in" });
+    await expect(list).toBeVisible();
+    await settled(list);
+    const l = (await list.boundingBox())!;
+    const f = (await field.boundingBox())!;
+    expect(l.y).toBeGreaterThanOrEqual(f.y + f.height);
+    expect(Math.abs(l.x + l.width - (f.x + f.width))).toBeLessThanOrEqual(1);
+  });
+
   test("[select-min-width] a small trigger opens a full list", async ({ page }) => {
     await open(page, "/components/select");
     const row = stage(page, "SelectSizes").locator('[data-size="row"] .glim-select-trigger');

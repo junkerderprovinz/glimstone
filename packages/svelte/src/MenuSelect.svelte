@@ -2,7 +2,7 @@
   import { untrack } from "svelte";
   import * as menu from "@zag-js/menu";
   import { mergeProps, normalizeProps, useMachine } from "@zag-js/svelte";
-  import { alignOverTrigger, closeOnPageMove, faceLabels, flattenRuns, homeRow, isSubmenu, pageDir, SELECT_POSITIONING, selectRootClass, selectRowParts } from "@glimstone/core";
+  import { alignOverTrigger, closeOnPageMove, faceLabels, flattenRuns, homeRow, isSubmenu, pageDir, selectPositioning, selectRootClass, selectRowParts } from "@glimstone/core";
   import { useTipBubble } from "./bubble.svelte.js";
   import { IconExpand } from "./glyphs.js";
   import { lift } from "./lift.js";
@@ -25,6 +25,7 @@
     onChange,
     placeholder,
     width,
+    size,
     rows,
     triggerClass,
     id,
@@ -43,7 +44,7 @@
     ids: { trigger: id, content: listId },
     dir: pageDir(),
     "aria-label": label,
-    positioning: SELECT_POSITIONING,
+    positioning: selectPositioning(size, () => ref),
   }));
   const api = $derived(menu.connect(service, normalizeProps));
   const open = $derived(api.open);

@@ -10,10 +10,11 @@ import {
   homeRow,
   isSubmenu,
   pageDir,
-  SELECT_POSITIONING,
+  selectPositioning,
   selectRootClass,
   selectRowParts,
   type SelectRows,
+  type SelectSize,
   type SelectWidth,
   portalTarget,
 } from "@glimstone/core";
@@ -35,6 +36,7 @@ const props = defineProps<{
   value: T | null;
   placeholder?: string;
   width: SelectWidth;
+  size: SelectSize;
   rows: SelectRows;
   triggerClass: string;
   id?: string;
@@ -55,7 +57,7 @@ const service = useMachine(
     ids: { trigger: props.id, content: props.listId },
     dir: pageDir(),
     "aria-label": props.label,
-    positioning: SELECT_POSITIONING,
+    positioning: selectPositioning(props.size, () => trigger.value),
   })),
 );
 const api = computed(() => menu.connect(service, normalizeProps));

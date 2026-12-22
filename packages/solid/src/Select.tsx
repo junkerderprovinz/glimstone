@@ -14,7 +14,7 @@ import {
   homeRow,
   isSubmenu,
   pageDir,
-  SELECT_POSITIONING,
+  selectPositioning,
   selectRootClass,
   selectRowParts,
   selectTriggerClass,
@@ -114,6 +114,9 @@ export function Select<T extends string = string>(props: SelectProps<T>) {
     get width() {
       return own.width ?? (fromRow() ? "steady" : defaultWidth(own.size));
     },
+    get size() {
+      return own.size;
+    },
     get rows() {
       return own.rows;
     },
@@ -136,6 +139,7 @@ type Inner<T extends string> = Omit<SelectProps<T>, "groups" | "options" | "labe
   label: string;
   groups: SelectGroup<T>[];
   width: SelectWidth;
+  size: SelectSize;
   rows: SelectRows;
 };
 
@@ -159,7 +163,7 @@ function ListSelect<T extends string>(props: Inner<T>) {
       const next = d.value[0];
       if (next !== undefined && next !== props.value) props.onChange(next as T);
     },
-    positioning: SELECT_POSITIONING,
+    positioning: selectPositioning(props.size, () => trigger.el()),
   }));
   const api = createMemo(() => select.connect(service, normalizeProps));
   const trigger = useTrigger(props, all);
@@ -253,7 +257,7 @@ function MenuSelect<T extends string>(props: Inner<T>) {
     ids: { trigger: props.id, content: props.listId },
     dir: pageDir(),
     "aria-label": props.label,
-    positioning: SELECT_POSITIONING,
+    positioning: selectPositioning(props.size, () => trigger.el()),
   }));
   const api = createMemo(() => menu.connect(service, normalizeProps));
   const all = createMemo(() => flattenRuns(props.groups));

@@ -81,6 +81,7 @@
     label: name() ?? "",
     hideLabel: !!hideLabel || fromRow,
     width: width ?? (fromRow ? "steady" : defaultWidth(size)),
+    size,
     rows,
     groups: runs,
     triggerClass: `${selectTriggerClass(size, wrap)} ${className}`.trim(),
