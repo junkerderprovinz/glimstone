@@ -67,7 +67,7 @@ export const he: ComponentWords = {
     nextOn: "הבא ב־{day} בשעה {at}",
     kept: "{count} מתוך {keep} נשמרו",
     everyDays: "ימים בין גיבויים",
-    everyDaysShort: "כל … ימים",
+    everyDaysShort: "מרווח",
     everyDaysHint: "{app} בודק פעם במספר הימים הזה ויוצר עותק אם משהו השתנה מאז העותק הקודם.",
     at: "שעה",
     atShort: "בשעה",

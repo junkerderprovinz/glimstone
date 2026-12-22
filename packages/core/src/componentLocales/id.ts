@@ -71,7 +71,7 @@ export const id: ComponentWords = {
     nextOn: "berikutnya {day} pukul {at}",
     kept: "{count} dari {keep} disimpan",
     everyDays: "Hari di antara cadangan",
-    everyDaysShort: "Setiap … hari",
+    everyDaysShort: "Interval",
     everyDaysHint: "{app} memeriksa sekali dalam sekian hari ini dan membuat salinan kalau ada yang berubah sejak salinan terakhir.",
     at: "Jam",
     atShort: "Pukul",

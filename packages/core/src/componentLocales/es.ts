@@ -77,7 +77,7 @@ export const es: ComponentWords = {
     nextOn: "la siguiente el {day} a las {at}",
     kept: "{count} de {keep} guardadas",
     everyDays: "Días entre copias",
-    everyDaysShort: "Cada … días",
+    everyDaysShort: "Intervalo",
     everyDaysHint: "{app} mira cada tantos días y hace una copia si algo ha cambiado desde la última.",
     at: "Hora",
     atShort: "A las",

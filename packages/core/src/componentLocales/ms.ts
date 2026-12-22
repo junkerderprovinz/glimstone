@@ -71,7 +71,7 @@ export const ms: ComponentWords = {
     nextOn: "seterusnya {day} pada {at}",
     kept: "{count} daripada {keep} disimpan",
     everyDays: "Hari antara sandaran",
-    everyDaysShort: "Setiap … hari",
+    everyDaysShort: "Selang",
     everyDaysHint: "{app} menyemak sekali setiap sekian hari dan membuat salinan jika ada yang berubah sejak salinan terakhir.",
     at: "Masa",
     atShort: "Masa",

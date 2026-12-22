@@ -5254,9 +5254,10 @@
     outline: 2px dashed var(--accent);
     outline-offset: -2px;
   }
-  /* Three tiles of one width on a card, one under the other where a phone
-     has no room. A tile is one line, its name at the start and its field at
-     the end, and breaks in two only where a translation runs long. */
+  /* Three tiles of one width on a card, or one under the other where the
+     three do not fit side by side. A tile is one line, its name at the start
+     and its field at the end. The basis is zero in a row of 47rem or more
+     and wider than the row below that, so the three change together. */
   .glim-backup-tiles {
     display: flex;
     flex-wrap: wrap;
@@ -5264,12 +5265,12 @@
   }
   .glim-backup-tiles > .glim-backup-tile {
     display: flex;
-    flex: 1 1 12rem;
-    flex-wrap: wrap;
+    flex: 1 1 calc((47rem - 100%) * 999);
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    min-width: 0;
+    min-width: fit-content;
+    max-width: 100%;
     padding: var(--space-6) var(--space-8);
   }
   .glim-backup-tile > :last-child { flex: none; }
@@ -5332,6 +5333,8 @@
     font-size: var(--text-subline);
     color: var(--stone-text);
   }
+  /* The band's own line already says why the switch refuses. */
+  .glim-backup-carry .glim-toggle-refusal { display: none; }
   /* The field and Set password: as wide as a password needs, on a line of
      their own where the band has no room beside the text, with an error
      under both. */
@@ -7254,14 +7257,14 @@
     pointer-events: none;
   }
   .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field,
-  .glim-field-row-group:has(.glim-num-unit) .glim-num-field { width: 9rem; }
+  :is(.glim-field-row-group, .glim-backup-tiles):has(.glim-num-unit) .glim-num-field { width: 9rem; }
   .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field:not(:placeholder-shown) { padding-inline-end: calc(var(--num-unit-end) + var(--num-unit-room)); }
   .glim-num-wrap > .glim-num-field:placeholder-shown + .glim-num-unit { display: none; }
   /* Under a coarse pointer the two arrows stand side by side, each 2rem wide. */
   @media (pointer: coarse) {
     .glim-num-wrap:has(> .glim-num-unit) { --num-unit-end: calc(4rem + var(--space-4)); }
     .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field,
-    .glim-field-row-group:has(.glim-num-unit) .glim-num-field { width: 11.5rem; }
+    :is(.glim-field-row-group, .glim-backup-tiles):has(.glim-num-unit) .glim-num-field { width: 11.5rem; }
   }
 
   /* The rate field (RateField) is such a field with KB/s or MB/s inside. A
@@ -7354,7 +7357,8 @@
      stays as tall as the next. The title and the buttons share that height
      only in a card of 40rem or more. A narrower one, also beside a rail on a
      wide window, would run them into each other, so there the buttons take a
-     line of their own under the title. */
+     line of their own under the title, still at the end. On a phone they stand
+     in the middle of it. */
   .glim-empty-foot {
     display: flex;
     flex-wrap: wrap;
@@ -7364,6 +7368,7 @@
   .glim-empty:not(.glim-card) + .glim-empty-foot { justify-content: center; }
   .glim-panel:has(.glim-empty:not(.glim-card) + .glim-empty-foot:last-child) { container: empty-card / inline-size; }
   @media (min-width: 40rem) {
+    .glim-empty:not(.glim-card) + .glim-empty-foot { justify-content: flex-end; }
     :is(.glim-panel, .glim-panel > *):has(> .glim-empty:not(.glim-card):first-child + .glim-empty-foot:last-child),
     .glim-panel:has(> .glim-panel-heading:first-child + .glim-empty:not(.glim-card):last-child),
     .glim-panel:has(> .glim-panel-heading:first-child + .glim-empty:not(.glim-card) + .glim-empty-foot:last-child),
@@ -7385,9 +7390,6 @@
     .glim-panel > .glim-panel-heading:first-child { align-self: start; }
     :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card):is(:last-child, :has(+ .glim-empty-foot:last-child)) { min-height: 7.5rem; }
     :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card) + .glim-empty-foot:last-child { align-self: end; }
-  }
-  @container empty-card (width >= 40rem) {
-    .glim-empty:not(.glim-card) + .glim-empty-foot:last-child { justify-content: flex-end; }
   }
   @media (min-width: 40rem) {
     @container empty-card (width < 40rem) {

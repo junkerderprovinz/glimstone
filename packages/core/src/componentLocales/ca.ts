@@ -72,7 +72,7 @@ export const ca: ComponentWords = {
     nextOn: "la següent el {day} a les {at}",
     kept: "{count} de {keep} conservades",
     everyDays: "Dies entre còpies",
-    everyDaysShort: "Cada … dies",
+    everyDaysShort: "Interval",
     everyDaysHint: "{app} hi mira cada tants dies i fa una còpia si alguna cosa ha canviat des de l'última.",
     at: "Hora",
     atShort: "A les",

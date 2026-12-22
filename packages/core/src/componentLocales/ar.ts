@@ -96,7 +96,7 @@ export const ar: ComponentWords = {
     nextOn: "التالية في {day} الساعة {at}",
     kept: "{count} من {keep} محفوظة",
     everyDays: "الأيام بين النسخ",
-    everyDaysShort: "كل … أيام",
+    everyDaysShort: "الفاصل",
     everyDaysHint: "يتفقد {app} الأمر مرة كل هذا العدد من الأيام، وينشئ نسخة إن تغيّر شيء منذ النسخة الأخيرة.",
     at: "وقت النسخ",
     atShort: "الساعة",

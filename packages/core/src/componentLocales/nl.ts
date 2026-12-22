@@ -66,7 +66,7 @@ export const nl: ComponentWords = {
     nextOn: "volgende op {day} om {at}",
     kept: "{count} van {keep} bewaard",
     everyDays: "Dagen tussen back-ups",
-    everyDaysShort: "Elke … dagen",
+    everyDaysShort: "Interval",
     everyDaysHint: "{app} kijkt eens in zoveel dagen en maakt een kopie als er sinds de vorige iets veranderd is.",
     at: "Tijdstip",
     atShort: "Om",

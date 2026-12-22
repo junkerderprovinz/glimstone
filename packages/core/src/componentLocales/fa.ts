@@ -61,7 +61,7 @@ export const fa: ComponentWords = {
     nextOn: "بعدی {day} ساعت {at}",
     kept: "{count} از {keep} نگه داشته شده",
     everyDays: "روزهای بین پشتیبان‌ها",
-    everyDaysShort: "هر … روز",
+    everyDaysShort: "فاصله",
     everyDaysHint: "{app} هر بار پس از این تعداد روز سر می‌زند و اگر از نسخه‌ی قبلی چیزی تغییر کرده باشد، نسخه‌ی تازه‌ای می‌سازد.",
     at: "ساعت پشتیبان‌گیری",
     atShort: "ساعت",

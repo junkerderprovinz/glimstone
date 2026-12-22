@@ -61,7 +61,7 @@ export const ja: ComponentWords = {
     nextOn: "次回は {day} {at}",
     kept: "{keep} 件中 {count} 件を保持",
     everyDays: "バックアップの間隔（日）",
-    everyDaysShort: "… 日ごと",
+    everyDaysShort: "間隔",
     everyDaysHint: "{app} はこの日数ごとに確認し、前回から何か変わっていればコピーを作ります。",
     at: "時刻",
     atShort: "時刻",

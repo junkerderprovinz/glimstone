@@ -61,7 +61,7 @@ export const et: ComponentWords = {
     nextOn: "järgmine {day} kell {at}",
     kept: "{count} / {keep} alles",
     everyDays: "Päevi varukoopiate vahel",
-    everyDaysShort: "Iga … päeva tagant",
+    everyDaysShort: "Intervall",
     everyDaysHint: "{app} vaatab kord nii mitme päeva tagant järele ja teeb koopia, kui midagi on pärast eelmist muutunud.",
     at: "Kellaaeg",
     atShort: "Kell",

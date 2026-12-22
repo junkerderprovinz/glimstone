@@ -5,8 +5,10 @@ import {
   backupGuard,
   backupKept,
   backupPasswordRow,
+  backupShackle,
   backupSlots,
   backupStatusLine,
+  dayUnit,
   withApp,
   AUTO_BACKUP_CARD_KEYS,
   type AutoBackupCardLabelKeys,
@@ -72,10 +74,10 @@ export interface AutoBackupCardProps {
   children?: ReactNode;
 }
 
-function Lock() {
+function Lock({ shackle }: { shackle: string }) {
   return (
     <svg className="glim-backup-lock" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path d={shackle} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
       <rect x="4" y="10" width="16" height="12" rx="2.5" fill="currentColor" />
     </svg>
   );
@@ -168,6 +170,7 @@ export function AutoBackupCard({
             <Tile label={text.everyDaysShort} hint={withApp(text.everyDaysHint, app)}>
               <NumberField
                 aria-label={text.everyDays}
+                unit={dayUnit(value.everyDays, lang)}
                 min={1}
                 max={365}
                 value={days ?? String(value.everyDays)}
@@ -217,7 +220,7 @@ export function AutoBackupCard({
       )}
 
       <div className={guard.tone === "warn" ? "glim-backup-guard glim-backup-guard--warn" : "glim-backup-guard"}>
-        <Lock />
+        <Lock shackle={backupShackle(lockedBy)} />
         <div className="glim-backup-guard-text">
           <p className="glim-backup-guard-title">{guard.title}</p>
           {guard.line && <p className="glim-backup-guard-line">{guard.line}</p>}

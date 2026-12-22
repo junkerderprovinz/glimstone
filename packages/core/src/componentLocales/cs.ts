@@ -68,7 +68,7 @@ export const cs: ComponentWords = {
     nextOn: "další {day} v {at}",
     kept: "{count} z {keep} uchováno",
     everyDays: "Dní mezi zálohami",
-    everyDaysShort: "Každých … dní",
+    everyDaysShort: "Interval",
     everyDaysHint: "{app} se jednou za tolik dní podívá a vytvoří kopii, pokud se od té poslední něco změnilo.",
     at: "Čas",
     atShort: "Čas",

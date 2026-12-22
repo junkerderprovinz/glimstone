@@ -61,7 +61,7 @@ export const is: ComponentWords = {
     nextOn: "næsta {day} kl. {at}",
     kept: "{count} af {keep} geymd",
     everyDays: "Dagar milli afrita",
-    everyDaysShort: "Á … daga fresti",
+    everyDaysShort: "Millibil",
     everyDaysHint: "{app} athugar einu sinni á þessum dagafjölda og tekur afrit ef eitthvað hefur breyst frá því síðasta.",
     at: "Tími dags",
     atShort: "Kl.",

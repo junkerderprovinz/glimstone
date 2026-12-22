@@ -61,7 +61,7 @@ export const ko: ComponentWords = {
     nextOn: "다음은 {day} {at}",
     kept: "{keep}개 중 {count}개 보관",
     everyDays: "백업 간격(일)",
-    everyDaysShort: "… 일마다",
+    everyDaysShort: "간격",
     everyDaysHint: "{app}이(가) 이 일수마다 한 번 확인하고, 지난 사본 이후 바뀐 것이 있으면 사본을 만듭니다.",
     at: "시각",
     atShort: "시각",

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AUTO_BACKUP_CARD_KEYS, AUTO_BACKUP_CARD_TEXT, AUTO_BACKUP_DEFAULTS, backupCount, backupCredentialsRow, backupGuard, backupKept, backupPasswordRow, backupSlots, backupStatusLine, nextBackup } from '../src/autoBackupCard.ts';
+import { AUTO_BACKUP_CARD_KEYS, AUTO_BACKUP_CARD_TEXT, AUTO_BACKUP_DEFAULTS, backupCount, backupCredentialsRow, backupGuard, backupKept, backupPasswordRow, backupShackle, backupSlots, backupStatusLine, dayUnit, nextBackup } from '../src/autoBackupCard.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 test('a typed password can be set, and a set password can go', () => {
@@ -24,7 +24,7 @@ test('the English words are the English table, with the field and the clock besi
 test('the card speaks the language it is given', () => {
   const t = componentText('de').autoBackupCard;
   assert.equal(t.running, 'Sichert automatisch');
-  assert.equal(t.everyDaysShort, 'Alle … Tage');
+  assert.equal(t.everyDaysShort, 'Abstand');
   assert.equal(t.passwordSave, 'Passwort setzen');
   assert.equal(t.passwordRemove, 'Passwort entfernen');
   assert.match(t.hint, /\{app\}/);
@@ -35,6 +35,12 @@ const at = (day: number, hour: number, minute = 0) => new Date(2026, 11, day, ho
 test('the next copy is due the set number of days after the newest, at the set time', () => {
   assert.deepEqual(nextBackup(at(8, 3), 3, '03:00', at(8, 12)), at(11, 3));
   assert.deepEqual(nextBackup(at(8, 3), 1, '15:10', at(8, 12)), at(9, 15, 10));
+});
+
+test('the days field says one day and several days in the language of the interface', () => {
+  assert.deepEqual([1, 7].map((n) => dayUnit(n, 'en')), ['day', 'days']);
+  assert.deepEqual([1, 7].map((n) => dayUnit(n, 'de')), ['Tag', 'Tage']);
+  assert.deepEqual([1, 3, 7].map((n) => dayUnit(n, 'ru')), ['день', 'дня', 'дней']);
 });
 
 test('without a copy, or with one overdue, the next is the next time the clock passes the set time', () => {
@@ -117,6 +123,14 @@ test('an app that leaves the copies unlocked says so and warns about the folder'
   assert.equal(g.title, 'Not locked');
   assert.match(g.line!, /^Vault leaves the backups unlocked/);
   assert.equal(g.tone, 'warn');
+});
+
+test('the padlock stands open until something locks the copies', () => {
+  const open = backupShackle({ locked: false, passwordCall: true, sealed: true });
+  const shut = backupShackle({ locked: true, passwordCall: true, sealed: true });
+  assert.notEqual(open, shut);
+  assert.equal(backupShackle({ locked: false, passwordCall: false, sealed: false }), open);
+  assert.equal(backupShackle({ locked: false, passwordCall: false, sealed: true }), shut);
 });
 
 test('the credentials go along only once the copies are locked', () => {

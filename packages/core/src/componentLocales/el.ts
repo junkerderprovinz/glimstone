@@ -71,7 +71,7 @@ export const el: ComponentWords = {
     nextOn: "επόμενο {day} στις {at}",
     kept: "{count} από {keep} φυλαγμένα",
     everyDays: "Μέρες ανάμεσα στα αντίγραφα",
-    everyDaysShort: "Κάθε … μέρες",
+    everyDaysShort: "Διάστημα",
     everyDaysHint: "Το {app} κοιτάζει μία φορά κάθε τόσες μέρες και φτιάχνει αντίγραφο, αν κάτι άλλαξε από το τελευταίο.",
     at: "Ώρα",
     atShort: "Στις",

@@ -71,7 +71,7 @@ export const gl: ComponentWords = {
     nextOn: "a seguinte o {day} ás {at}",
     kept: "{count} de {keep} gardadas",
     everyDays: "Días entre copias",
-    everyDaysShort: "Cada … días",
+    everyDaysShort: "Intervalo",
     everyDaysHint: "{app} mira unha vez cada tantos días e fai unha copia se algo cambiou desde a última.",
     at: "Hora",
     atShort: "Ás",

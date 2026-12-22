@@ -61,7 +61,7 @@ export const tr: ComponentWords = {
     nextOn: "sonraki {day} {at}",
     kept: "{keep} yedekten {count} saklı",
     everyDays: "Yedekler arası gün",
-    everyDaysShort: "… günde bir",
+    everyDaysShort: "Aralık",
     everyDaysHint: "{app} bu kadar günde bir bakar ve sonuncusundan beri bir şey değiştiyse bir kopya alır.",
     at: "Saat",
     atShort: "Saat",

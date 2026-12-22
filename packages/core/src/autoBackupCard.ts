@@ -67,6 +67,15 @@ export function backupGuard(lock: CopiesLock, carry: boolean | undefined, text: 
   return { title: text.guarded, line: carry === undefined ? undefined : carry ? text.carried : text.leftOut, tone: "accent" };
 }
 
+function copiesLocked(lock: CopiesLock): boolean {
+  return lock.passwordCall ? lock.locked : lock.sealed;
+}
+
+/** The shackle of the band's padlock, which stands open until something locks the copies. */
+export function backupShackle(lock: CopiesLock): string {
+  return copiesLocked(lock) ? "M7 10V7a5 5 0 0 1 10 0v3" : "M7 10V6a5 5 0 0 1 9.6-2";
+}
+
 /**
  * When the next copy is due: `everyDays` after the newest at the set time, or
  * the next time the clock passes it when there is none yet or it is overdue.
@@ -135,6 +144,12 @@ export function backupCount(raw: string, max: number): number | null {
   return raw.trim() !== "" && Number.isInteger(n) && n >= 1 && n <= max ? n : null;
 }
 
+/** The word for that many days, "day" or "days", which stands inside the days field. */
+export function dayUnit(count: number, lang: string): string {
+  const parts = new Intl.NumberFormat(lang, { style: "unit", unit: "day", unitDisplay: "long" }).formatToParts(count);
+  return parts.find((p) => p.type === "unit")?.value ?? "";
+}
+
 /**
  * The switch that takes the stored credentials into backups and exports. It
  * only turns on once the copies are locked, by the backup password or by the
@@ -145,7 +160,6 @@ export function backupCredentialsRow(
   lock: CopiesLock,
   text: AutoBackupCardText,
 ): { checked: boolean; refused: string | undefined } {
-  const locked = lock.passwordCall ? lock.locked : lock.sealed;
-  if (locked) return { checked: on, refused: undefined };
+  if (copiesLocked(lock)) return { checked: on, refused: undefined };
   return { checked: false, refused: lock.passwordCall ? text.credentialsWaiting : text.credentialsUnlocked };
 }

@@ -77,7 +77,7 @@ export const lt: ComponentWords = {
     nextOn: "kita {day} {at}",
     kept: "{count} iš {keep} laikoma",
     everyDays: "Dienos tarp kopijų",
-    everyDaysShort: "Kas … dienas",
+    everyDaysShort: "Intervalas",
     everyDaysHint: "{app} patikrina kartą per tiek dienų ir padaro kopiją, jei nuo paskutinės kas nors pasikeitė.",
     at: "Laikas",
     atShort: "Laikas",

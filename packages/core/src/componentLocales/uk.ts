@@ -78,7 +78,7 @@ export const uk: ComponentWords = {
     nextOn: "наступна {day} о {at}",
     kept: "{count} з {keep} збережено",
     everyDays: "Днів між копіями",
-    everyDaysShort: "Кожні … дн.",
+    everyDaysShort: "Інтервал",
     everyDaysHint: "{app} перевіряє раз на стільки днів і робить копію, якщо з минулої щось змінилося.",
     at: "Час",
     atShort: "Час",

@@ -72,7 +72,7 @@ export const lv: ComponentWords = {
     nextOn: "nākamais {day} {at}",
     kept: "{count} no {keep} glabāti",
     everyDays: "Dienas starp dublējumiem",
-    everyDaysShort: "Ik pēc … dienām",
+    everyDaysShort: "Intervāls",
     everyDaysHint: "{app} pārbauda reizi tik dienās un izveido kopiju, ja kopš pēdējās kaut kas ir mainījies.",
     at: "Laiks",
     atShort: "Laiks",

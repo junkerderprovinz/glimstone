@@ -66,7 +66,7 @@ export const eu: ComponentWords = {
     nextOn: "hurrengoa {day}, {at}",
     kept: "{count} / {keep} gordeta",
     everyDays: "Babeskopien arteko egunak",
-    everyDaysShort: "… egunean behin",
+    everyDaysShort: "Tartea",
     everyDaysHint: "{app}-ek hainbeste egunean behin begiratzen du, eta kopia bat egiten du azkenetik zerbait aldatu bada.",
     at: "Ordua",
     atShort: "Ordua",

@@ -66,7 +66,7 @@ export const bg: ComponentWords = {
     nextOn: "следващо на {day} в {at}",
     kept: "{count} от {keep} запазени",
     everyDays: "Дни между копията",
-    everyDaysShort: "На всеки … дни",
+    everyDaysShort: "Интервал",
     everyDaysHint: "{app} проверява веднъж на толкова дни и прави копие, ако нещо се е променило от последното.",
     at: "Час",
     atShort: "Час",

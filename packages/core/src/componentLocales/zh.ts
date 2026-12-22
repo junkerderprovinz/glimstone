@@ -61,7 +61,7 @@ export const zh: ComponentWords = {
     nextOn: "下次 {day} {at}",
     kept: "已保留 {count} / {keep} 份",
     everyDays: "备份间隔天数",
-    everyDaysShort: "每 … 天",
+    everyDaysShort: "间隔",
     everyDaysHint: "{app} 每隔这么多天检查一次，如果自上一份以来有变化，就生成一份副本。",
     at: "时间",
     atShort: "时间",

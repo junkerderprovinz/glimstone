@@ -77,7 +77,7 @@ export const it: ComponentWords = {
     nextOn: "il prossimo {day} alle {at}",
     kept: "{count} di {keep} conservati",
     everyDays: "Giorni tra un backup e l'altro",
-    everyDaysShort: "Ogni … giorni",
+    everyDaysShort: "Intervallo",
     everyDaysHint: "{app} controlla una volta ogni tot giorni e fa una copia se qualcosa è cambiato dall'ultima.",
     at: "Orario",
     atShort: "Alle",

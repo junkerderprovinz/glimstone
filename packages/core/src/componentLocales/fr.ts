@@ -72,7 +72,7 @@ export const fr: ComponentWords = {
     nextOn: "prochaine le {day} à {at}",
     kept: "{count} sur {keep} conservées",
     everyDays: "Jours entre deux sauvegardes",
-    everyDaysShort: "Tous les … jours",
+    everyDaysShort: "Intervalle",
     everyDaysHint: "{app} vérifie une fois tous les tant de jours et fait une copie si quelque chose a changé depuis la dernière.",
     at: "Heure",
     atShort: "À",

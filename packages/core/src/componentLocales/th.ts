@@ -61,7 +61,7 @@ export const th: ComponentWords = {
     nextOn: "ครั้งถัดไป {day} เวลา {at}",
     kept: "เก็บไว้ {count} จาก {keep}",
     everyDays: "จำนวนวันระหว่างการสำรอง",
-    everyDaysShort: "ทุก … วัน",
+    everyDaysShort: "ระยะห่าง",
     everyDaysHint: "{app} จะตรวจดูทุก ๆ จำนวนวันนี้ และสร้างสำเนาหากมีอะไรเปลี่ยนไปตั้งแต่ครั้งล่าสุด",
     at: "เวลา",
     atShort: "เวลา",

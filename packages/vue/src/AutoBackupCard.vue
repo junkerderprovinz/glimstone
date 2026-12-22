@@ -6,8 +6,10 @@ import {
   backupGuard,
   backupKept,
   backupPasswordRow,
+  backupShackle,
   backupSlots,
   backupStatusLine,
+  dayUnit,
   withApp,
   AUTO_BACKUP_CARD_KEYS,
   type AutoBackupCardLabelKeys,
@@ -126,6 +128,7 @@ function lock(password: string) {
           <div>
             <NumberField
               :aria-label="text.everyDays"
+              :unit="dayUnit(value.everyDays, lang)"
               :min="1"
               :max="365"
               :model-value="days === undefined ? value.everyDays : days"
@@ -185,7 +188,7 @@ function lock(password: string) {
 
     <div :class="guard.tone === 'warn' ? 'glim-backup-guard glim-backup-guard--warn' : 'glim-backup-guard'">
       <svg class="glim-backup-lock" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        <path :d="backupShackle(lockedBy)" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
         <rect x="4" y="10" width="16" height="12" rx="2.5" fill="currentColor" />
       </svg>
       <div class="glim-backup-guard-text">

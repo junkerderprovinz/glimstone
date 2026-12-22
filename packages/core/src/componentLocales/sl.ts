@@ -73,7 +73,7 @@ export const sl: ComponentWords = {
     nextOn: "naslednja {day} ob {at}",
     kept: "{count} od {keep} shranjenih",
     everyDays: "Dni med kopijami",
-    everyDaysShort: "Vsakih … dni",
+    everyDaysShort: "Interval",
     everyDaysHint: "{app} enkrat na toliko dni pogleda in naredi kopijo, če se je od zadnje kaj spremenilo.",
     at: "Čas",
     atShort: "Čas",

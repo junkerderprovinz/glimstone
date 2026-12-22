@@ -77,7 +77,7 @@ export const ro: ComponentWords = {
     nextOn: "următoarea pe {day} la {at}",
     kept: "{count} din {keep} păstrate",
     everyDays: "Zile între copii",
-    everyDaysShort: "La fiecare … zile",
+    everyDaysShort: "Interval",
     everyDaysHint: "{app} verifică o dată la atâtea zile și face o copie dacă s-a schimbat ceva de la ultima.",
     at: "Ora",
     atShort: "La ora",

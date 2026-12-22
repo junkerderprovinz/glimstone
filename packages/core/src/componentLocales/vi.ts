@@ -66,7 +66,7 @@ export const vi: ComponentWords = {
     nextOn: "lần tới {day} lúc {at}",
     kept: "Giữ {count} trên {keep} bản",
     everyDays: "Số ngày giữa các lần sao lưu",
-    everyDaysShort: "Mỗi … ngày",
+    everyDaysShort: "Khoảng cách",
     everyDaysHint: "{app} kiểm tra mỗi chừng ấy ngày một lần và tạo bản sao nếu có gì thay đổi kể từ bản trước.",
     at: "Giờ",
     atShort: "Lúc",

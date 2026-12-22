@@ -61,7 +61,7 @@ export const de: ComponentWords = {
     nextOn: "nächste am {day} um {at}",
     kept: "{count} von {keep} aufbewahrt",
     everyDays: "Tage zwischen Sicherungen",
-    everyDaysShort: "Alle … Tage",
+    everyDaysShort: "Abstand",
     everyDaysHint: "{app} schaut alle so viele Tage nach und legt eine Kopie an, wenn sich seit der letzten etwas geändert hat.",
     at: "Uhrzeit",
     atShort: "Um",

@@ -61,7 +61,7 @@ export const hi: ComponentWords = {
     nextOn: "अगला {day} को {at} बजे",
     kept: "{keep} में से {count} रखे गए",
     everyDays: "बैकअप के बीच के दिन",
-    everyDaysShort: "हर … दिन",
+    everyDaysShort: "अंतराल",
     everyDaysHint: "{app} इतने दिनों में एक बार देखता है और पिछली कॉपी के बाद कुछ बदला हो, तो नई कॉपी बनाता है।",
     at: "समय",
     atShort: "समय",

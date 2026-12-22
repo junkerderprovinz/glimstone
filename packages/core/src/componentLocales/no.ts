@@ -66,7 +66,7 @@ export const no: ComponentWords = {
     nextOn: "neste {day} kl. {at}",
     kept: "{count} av {keep} beholdt",
     everyDays: "Dager mellom sikkerhetskopier",
-    everyDaysShort: "Hver … dag",
+    everyDaysShort: "Intervall",
     everyDaysHint: "{app} ser etter én gang hver så mange dager og lager en kopi hvis noe er endret siden forrige.",
     at: "Klokkeslett",
     atShort: "Kl.",

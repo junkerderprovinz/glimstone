@@ -61,7 +61,7 @@ export const fi: ComponentWords = {
     nextOn: "seuraava {day} klo {at}",
     kept: "{count}/{keep} tallessa",
     everyDays: "Päiviä varmuuskopioiden välillä",
-    everyDaysShort: "… päivän välein",
+    everyDaysShort: "Väli",
     everyDaysHint: "{app} tarkistaa näin monen päivän välein ja tekee kopion, jos jokin on muuttunut edellisen jälkeen.",
     at: "Kellonaika",
     atShort: "Klo",

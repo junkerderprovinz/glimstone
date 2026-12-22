@@ -66,7 +66,7 @@ export const hu: ComponentWords = {
     nextOn: "következő {day} {at}",
     kept: "{count} / {keep} megőrizve",
     everyDays: "Napok két mentés között",
-    everyDaysShort: "… naponta",
+    everyDaysShort: "Időköz",
     everyDaysHint: "A(z) {app} ennyi naponta egyszer megnézi, és másolatot készít, ha az előző óta valami változott.",
     at: "Időpont",
     atShort: "Időpont",
