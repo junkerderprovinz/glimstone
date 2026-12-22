@@ -2,6 +2,24 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.3.2 - 2026-12-22
+
+Discord's mark on Android had been through the wars, and the coffee cup came out looking like it had been dropped. Both are back in one piece.
+
+## 🧩 Adopting apps
+
+- **An Android app only has to move up.** The repaired glyphs keep their names, so nothing in the app changes.
+- **An Android app that built its own (i) or its own link buttons can drop them.** `GlimInfoIcon` is the (i), and `GlimReadmeButtons` with `GlimReadmeButton` sets the links of an Info page.
+
+## ✨ Added
+
+- **`GlimInfoIcon` draws the (i) for Jetpack Compose**, the same ring, dot and bar as on the web.
+- **`GlimReadmeButton` brings the README buttons to Jetpack Compose.** `GlimReadmeButtons` gives them all one width, as many to a line as fit. A brand's button fills with its colour under a finger, the manual opens its book, and `GlimCoffeeMark` carries Buy Me a Coffee's own lettering.
+
+## 🐛 Fixed
+
+- **Eleven glyphs are whole again in Jetpack Compose.** Discord, the coffee cup, containers, accounts, notes, the manual, NVMe, compact rows and the two window buttons were drawn with torn or missing curves. The web packages always had them right.
+
 ## 5.3.1 - 2026-12-22
 
 On the light theme, half of every picture was playing hide and seek with the card behind it. Found it.

@@ -21,7 +21,7 @@ dependencyResolutionManagement {
 and in the app's `build.gradle.kts`:
 
 ```kotlin
-implementation("com.github.junkerderprovinz:glimstone:v5.3.1")
+implementation("com.github.junkerderprovinz:glimstone:v5.3.2")
 ```
 
 To work on the library and an app side by side, the app includes a checkout
@@ -55,7 +55,8 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   itself.
 - `GlimGlyphs` holds every glyph by meaning, and `GlimGlyph` draws one in the
   ambient content colour, filled or as its Lucide line drawing (ISC,
-  `LICENSE-lucide.txt`).
+  `LICENSE-lucide.txt`). `GlimInfoIcon` is the (i) beside a label, the same ring
+  in both styles. The control around it opens the text.
 - `GlimCard` carries the raised step as the light engine lights it,
   `GlimWell` nests its corner inside the card, and `GlimSwitch` keeps its knob
   3dp inside the track, off, on and pressed. `Modifier.glimSurface` paints
@@ -81,6 +82,10 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   drawings ship as assets with their licences beside them, and
   `packages/core/storage-marks/README.md` records where each came from. Every
   mark is a trademark of its owner, shown only to name that provider.
+- `GlimReadmeButton` is a link in the shape of a README button: a brand's glyph
+  and name, filled with the brand's colour under a finger. `GlimReadmeButtons`
+  sets them side by side at one width. `GlimCoffeeMark` is Buy Me a Coffee's own
+  artwork for it, with the lettering in place of a name.
 - `GlimTabs` sets tabs in a well, and `GlimBottomNav` is the bar of an app's
   main places, 48dp tall, with each place's glyph alone, its label read out
   to a screen reader. In both an accent thumb glides to

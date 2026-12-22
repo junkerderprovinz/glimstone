@@ -1,3 +1,7 @@
+## 5.3.2
+
+- No changes for Flutter. Eleven glyphs of the Jetpack Compose library are drawn whole again.
+
 ## 5.3.1
 
 - No changes for Flutter. The house pictures of the web packages and of Jetpack Compose are darker on the light theme.
