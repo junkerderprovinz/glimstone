@@ -5254,24 +5254,35 @@
     outline: 2px dashed var(--accent);
     outline-offset: -2px;
   }
-  /* Three tiles of one width on a card, or one under the other where the
-     three do not fit side by side. A tile is one line, its name at the start
-     and its field at the end. The basis is zero in a row of 47rem or more
-     and wider than the row below that, so the three change together. */
+  /* The three tiles stand in one row, each a single line with its name at the
+     start and its field at the end. The fields are as wide as their longest
+     count, so the row holds in every language from --backup-row on. Below
+     that, on a phone, the basis is wider than the row and the three go under
+     each other together. */
   .glim-backup-tiles {
+    --backup-row: 37rem;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-6);
+    gap: var(--space-4);
+  }
+  .glim-backup-tiles .glim-num-field { width: 5rem; }
+  .glim-backup-tiles .glim-num-wrap:has(> .glim-num-unit) { --num-unit-end: var(--space-11); }
+  .glim-backup-tiles .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field { width: 7.5rem; }
+  @media (pointer: coarse) {
+    .glim-backup-tiles { --backup-row: 42rem; }
+    .glim-backup-tiles .glim-num-field { width: 7.25rem; }
+    .glim-backup-tiles .glim-num-wrap:has(> .glim-num-unit) { --num-unit-end: calc(4rem + var(--space-2)); }
+    .glim-backup-tiles .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field { width: 10rem; }
   }
   .glim-backup-tiles > .glim-backup-tile {
     display: flex;
-    flex: 1 1 calc((47rem - 100%) * 999);
+    flex: 1 1 calc((var(--backup-row) - 100%) * 999);
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
     min-width: fit-content;
     max-width: 100%;
-    padding: var(--space-6) var(--space-8);
+    padding: var(--space-6);
   }
   .glim-backup-tile > :last-child { flex: none; }
   .glim-backup-tile-label,
@@ -7257,14 +7268,14 @@
     pointer-events: none;
   }
   .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field,
-  :is(.glim-field-row-group, .glim-backup-tiles):has(.glim-num-unit) .glim-num-field { width: 9rem; }
+  .glim-field-row-group:has(.glim-num-unit) .glim-num-field { width: 9rem; }
   .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field:not(:placeholder-shown) { padding-inline-end: calc(var(--num-unit-end) + var(--num-unit-room)); }
   .glim-num-wrap > .glim-num-field:placeholder-shown + .glim-num-unit { display: none; }
   /* Under a coarse pointer the two arrows stand side by side, each 2rem wide. */
   @media (pointer: coarse) {
     .glim-num-wrap:has(> .glim-num-unit) { --num-unit-end: calc(4rem + var(--space-4)); }
     .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field,
-    :is(.glim-field-row-group, .glim-backup-tiles):has(.glim-num-unit) .glim-num-field { width: 11.5rem; }
+    .glim-field-row-group:has(.glim-num-unit) .glim-num-field { width: 11.5rem; }
   }
 
   /* The rate field (RateField) is such a field with KB/s or MB/s inside. A
