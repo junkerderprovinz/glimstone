@@ -22,6 +22,9 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
+// The arrows that point along the reading direction, so they turn round right to left.
+private val DIRECTIONAL = setOf("IconBack", "IconForward")
+
 /**
  * One glyph of the assortment: its name in glyphs.json, its box and its
  * drawing, and its line drawing where it has one. A brand mark has none and
@@ -40,7 +43,7 @@ class GlimGlyphData(
     fun vector(style: GlimGlyphStyle): ImageVector {
         val lined = style == GlimGlyphStyle.Line && line != null
         val (x, y, w, h) = (if (lined) GLIM_LINE_VIEW_BOX else viewBox).split(" ").map(String::toFloat)
-        val builder = ImageVector.Builder(name, w.dp, h.dp, w, h).addGroup(translationX = -x, translationY = -y)
+        val builder = ImageVector.Builder(name, w.dp, h.dp, w, h, autoMirror = name in DIRECTIONAL).addGroup(translationX = -x, translationY = -y)
         // Each part is its kind, the scale and offset of its group if it has one, then the path.
         for (part in (if (lined) line else body).split('|')) {
             val semi = part.indexOf(';')

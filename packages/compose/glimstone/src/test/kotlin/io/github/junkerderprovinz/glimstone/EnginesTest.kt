@@ -150,6 +150,14 @@ class GlyphTest {
     }
 
     @Test
+    fun backAndForwardFollowTheReadingDirection() {
+        for (style in GlimGlyphStyle.entries) {
+            val mirrored = GlimGlyphs.byName.values.filter { it.vector(style).autoMirror }.map { it.name }
+            assertEquals(setOf("IconBack", "IconForward"), mirrored.toSet())
+        }
+    }
+
+    @Test
     fun aGlyphIsDrawnFilledByDefaultInItsOwnBox() {
         assertEquals(GlimGlyphStyle.Filled, GlimEngines().glyphs)
         val eye = GlimGlyphs.eye.vector(GlimGlyphStyle.Filled)

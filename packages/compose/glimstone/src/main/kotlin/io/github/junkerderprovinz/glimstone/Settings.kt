@@ -23,14 +23,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -83,7 +80,6 @@ private fun SettingsTile(page: GlimSettingsPage, chosen: Boolean, lone: Boolean,
     val colors = GlimTheme.colors
     val lighting = GlimTheme.lighting
     val motion = GlimTheme.motion
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     val focused by source.collectIsFocusedAsState()
@@ -142,7 +138,7 @@ private fun SettingsTile(page: GlimSettingsPage, chosen: Boolean, lone: Boolean,
         if (lone) {
             GlimGlyph(
                 GlimGlyphs.forward,
-                Modifier.testTag(GlimSettingsTags.CHEVRON).graphicsLayer { scaleX = if (rtl) -1f else 1f },
+                Modifier.testTag(GlimSettingsTags.CHEVRON),
                 size = 12.dp,
                 color = colors.stoneTextMuted,
             )
@@ -159,7 +155,6 @@ private fun SettingsTile(page: GlimSettingsPage, chosen: Boolean, lone: Boolean,
 fun GlimSettingsBack(label: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
     val colors = GlimTheme.colors
     val motion = GlimTheme.motion
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val source = remember { MutableInteractionSource() }
     val hovered by source.collectIsHoveredAsState()
     val focused by source.collectIsFocusedAsState()
@@ -179,7 +174,7 @@ fun GlimSettingsBack(label: String, onBack: () -> Unit, modifier: Modifier = Mod
             horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space2),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            GlimGlyph(GlimGlyphs.back, Modifier.graphicsLayer { scaleX = if (rtl) -1f else 1f }, size = 14.dp, color = ink)
+            GlimGlyph(GlimGlyphs.back, size = 14.dp, color = ink)
             Text(label, style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, GlimType.medium, ink).copy(lineHeight = 20.sp))
         }
     }

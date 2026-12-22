@@ -10,6 +10,7 @@ Discord's mark on Android had been through the wars, and the coffee cup came out
 
 - **An Android app only has to move up.** The repaired glyphs keep their names, so nothing in the app changes.
 - **An Android app that built its own (i) or its own link buttons can drop them.** `GlimInfoIcon` is the (i), and `GlimReadmeButtons` with `GlimReadmeButton` sets the links of an Info page.
+- **An Android app that turns the back or next arrow round itself for Arabic, Hebrew or Persian drops that.** `IconBack` and `IconForward` do it on their own, and a second turn would undo it.
 
 ## ✨ Added
 
@@ -19,6 +20,7 @@ Discord's mark on Android had been through the wars, and the coffee cup came out
 ## 🐛 Fixed
 
 - **Eleven glyphs are whole again in Jetpack Compose.** Discord, the coffee cup, containers, accounts, notes, the manual, NVMe, compact rows and the two window buttons were drawn with torn or missing curves. The web packages always had them right.
+- **Back and next arrows point the right way in Arabic, Hebrew and Persian** everywhere in Jetpack Compose, as they do on the web.
 
 ## 5.3.1 - 2026-12-22
 
