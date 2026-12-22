@@ -73,6 +73,7 @@
     "style-dictionary": "^5.7.1"
   },
   "overrides": {
-    "glob": "15.0.8"
+    "glob": "15.0.8",
+    "parse5": "8.1.1"
   }
 }
