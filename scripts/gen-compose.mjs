@@ -40,8 +40,17 @@ const glyphName = (name) => {
 // then the path.
 const attrs = (s) => Object.fromEntries([...s.matchAll(/([\w-]+)="([^"]*)"/g)].map((a) => [a[1], a[2]]));
 const n = (v) => Number(v ?? 0);
+// An optimised path may write an arc's two flags without a space after them, as
+// in "0 00-4.8", which Compose reads as one number. The arcs are written out.
+const ARC = /\s*,?\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)\s*,?\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)\s*,?\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)\s*,?\s*([01])\s*,?\s*([01])\s*,?\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)\s*,?\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)/gy;
+const spacedArcs = (d) =>
+  d.replace(/([aA])([^a-df-zA-DF-Z]*)/g, (all, letter, args) => {
+    const arcs = [...args.matchAll(ARC)];
+    if (arcs.map((arc) => arc[0]).join("") !== args.trimEnd()) throw new Error(`cannot read the arc ${all}`);
+    return letter + arcs.map((arc) => arc.slice(1).join(" ")).join(" ");
+  });
 function pathOf(tag, a) {
-  if (tag === "path") return a.d.replace(/\s+/g, " ").trim();
+  if (tag === "path") return spacedArcs(a.d.replace(/\s+/g, " ").trim());
   if (tag === "line") return `M${a.x1} ${a.y1}L${a.x2} ${a.y2}`;
   if (tag === "polyline" || tag === "polygon") {
     const p = a.points.trim().split(/[\s,]+/);
@@ -512,6 +521,16 @@ ${marks.map((k) => `            ${k.name},`).join("\n")}
     }
 }
 `;
+
+// Buy Me a Coffee's own button artwork, whose lettering stands for the name.
+// Its colours come from the stylesheet on the web, so they are written in.
+const { COFFEE_BUTTON_SVG } = await import("../packages/core/src/appMarks.ts");
+const themeColor = (name) => [...tokensKt.matchAll(new RegExp(`^ {12}${name} = Color\\(0xFF([0-9A-F]{6})\\)`, "gm"))].map((x) => `#${x[1]}`);
+const lightDark = (name) => {
+  const [dark, , light] = themeColor(name);
+  return `var(--mark-ink, light-dark(${light}, ${dark}))`;
+};
+const coffee = COFFEE_BUTTON_SVG.replaceAll("var(--mark-ink, var(--brand-coffee))", lightDark("brandCoffee")).replaceAll("currentColor", lightDark("stoneText"));
 const markLicences = ["LICENSE-apache-2.0.txt", "LICENSE-cc-by-4.0.txt"].map((f) => [
   `storage-marks/${f}`,
   readFileSync(new URL(`../packages/core/storage-marks/${f}`, import.meta.url), "utf8"),
@@ -519,6 +538,7 @@ const markLicences = ["LICENSE-apache-2.0.txt", "LICENSE-cc-by-4.0.txt"].map((f)
 const markAssets = [
   ...marks.flatMap((k) => [[`storage-marks/${k.name}.svg`, k.svg], ...(k.hover ? [[`storage-marks/${k.name}-lit.svg`, k.hover]] : [])]),
   ...markLicences,
+  ["app-marks/coffee.svg", coffee],
 ];
 
 // The words a component says itself, in every language of the core's
@@ -570,7 +590,7 @@ if (process.argv.includes("--check")) {
     process.exit(1);
   }
 } else {
-  mkdirSync(new URL("storage-marks/", assets), { recursive: true });
+  for (const dir of ["storage-marks/", "app-marks/"]) mkdirSync(new URL(dir, assets), { recursive: true });
   for (const [url, text] of outputs) writeFileSync(url, text);
   for (const url of strays) rmSync(url);
 }

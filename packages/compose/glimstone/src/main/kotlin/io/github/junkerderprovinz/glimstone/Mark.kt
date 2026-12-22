@@ -30,10 +30,10 @@ import com.caverock.androidsvg.SVG
  * its own for the lit tile.
  */
 @Immutable
-data class GlimBrandMark(val name: String, val tile: Color, val ink: Color, val litDrawing: Boolean = false) {
+data class GlimBrandMark(val name: String, val tile: Color, val ink: Color, val litDrawing: Boolean = false, private val folder: String = "storage-marks") {
     /** The mark's SVG as it ships, its colours still to be worked out by [markPaint]. */
     fun drawing(context: Context, lit: Boolean): String =
-        context.assets.open("glimstone/storage-marks/$name${if (lit && litDrawing) "-lit" else ""}.svg").bufferedReader().use { it.readText() }
+        context.assets.open("glimstone/$folder/$name${if (lit && litDrawing) "-lit" else ""}.svg").bufferedReader().use { it.readText() }
 }
 
 private fun hex(c: Color) = "#%06X".format(c.toArgb() and 0xFFFFFF)

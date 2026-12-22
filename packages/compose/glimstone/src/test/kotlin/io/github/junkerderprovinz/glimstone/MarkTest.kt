@@ -51,6 +51,21 @@ class MarkTest {
     }
 
     @Test
+    fun theCoffeeArtworkTakesTheThemesTextAndTheTilesInk() {
+        val drawing = GlimCoffeeMark.drawing(ApplicationProvider.getApplicationContext(), lit = false)
+        assertTrue(markPaint(drawing, dark = true, lit = null).contains("#F0EEEB"))
+        assertTrue(markPaint(drawing, dark = false, lit = null).contains("#8A6D00"))
+        val lit = markPaint(drawing, dark = true, lit = GlimCoffeeMark)
+        assertEquals(setOf("#0D0C22"), Regex("fill=\"(#\\w+)\"").findAll(lit).map { it.groupValues[1] }.toSet())
+    }
+
+    @Test
+    fun readmeButtonsShareTheLineEvenly() {
+        assertEquals(167.dp, readmeWidth(347.dp))
+        assertEquals(150.dp, readmeWidth(150.dp))
+    }
+
+    @Test
     fun aTallMarkFitsInsideTheBoxItIsGiven() {
         compose.setContent {
             GlimStoneTheme(dark = true, motion = GlimMotion.Off) {

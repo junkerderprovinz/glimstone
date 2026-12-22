@@ -63,7 +63,7 @@ object GlimPictures {
             ArtGroup(listOf(
                 ArtGroup(listOf(
                     ArtShape("M62 50A5 5 0 1 0 72 50A5 5 0 1 0 62 50Z", fill = ArtPaint.Accent, layer = 3),
-                    ArtShape("M 70.54 46.46 A 5 5 0 0 1 63.46 53.54 Z", fill = ArtPaint.AccentShade, layer = 3),
+                    ArtShape("M 70.54 46.46 A5 5 0 0 1 63.46 53.54Z", fill = ArtPaint.AccentShade, layer = 3),
                 ), layer = 3, motion = ArtMotion.POP or ArtMotion.IDLE or ArtMotion.IDLE_X),
             ), part = 5, layer = 3),
         ))
@@ -92,7 +92,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M71.5 84A4.5 4.5 0 1 0 80.5 84A4.5 4.5 0 1 0 71.5 84Z", fill = ArtPaint.Accent, layer = 4),
-                        ArtShape("M 79.18 80.82 A 4.5 4.5 0 0 1 72.82 87.18 Z", fill = ArtPaint.AccentShade, layer = 4),
+                        ArtShape("M 79.18 80.82 A4.5 4.5 0 0 1 72.82 87.18Z", fill = ArtPaint.AccentShade, layer = 4),
                     ), layer = 4, motion = ArtMotion.ORBIT),
                 ), layer = 4, motion = ArtMotion.POP),
             ), part = 4, layer = 4),
@@ -100,7 +100,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M118.5 80A5.5 5.5 0 1 0 129.5 80A5.5 5.5 0 1 0 118.5 80Z", fill = ArtPaint.Accent, layer = 6),
-                        ArtShape("M 127.89 76.11 A 5.5 5.5 0 0 1 120.11 83.89 Z", fill = ArtPaint.AccentShade, layer = 6),
+                        ArtShape("M 127.89 76.11 A5.5 5.5 0 0 1 120.11 83.89Z", fill = ArtPaint.AccentShade, layer = 6),
                     ), layer = 6, motion = ArtMotion.ORBIT),
                 ), layer = 6, motion = ArtMotion.POP),
             ), part = 5, layer = 6),
@@ -165,7 +165,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M102 40A6 6 0 1 0 114 40A6 6 0 1 0 102 40Z", fill = ArtPaint.Accent, layer = 3),
-                        ArtShape("M 112.24 35.76 A 6 6 0 0 1 103.76 44.24 Z", fill = ArtPaint.AccentShade, layer = 3),
+                        ArtShape("M 112.24 35.76 A6 6 0 0 1 103.76 44.24Z", fill = ArtPaint.AccentShade, layer = 3),
                     ), layer = 3, motion = ArtMotion.ORBIT),
                 ), layer = 3, motion = ArtMotion.POP),
             ), part = 4, layer = 3),
@@ -173,7 +173,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M90 24A4 4 0 1 0 98 24A4 4 0 1 0 90 24Z", fill = ArtPaint.Accent, layer = 5),
-                        ArtShape("M 96.83 21.17 A 4 4 0 0 1 91.17 26.83 Z", fill = ArtPaint.AccentShade, layer = 5),
+                        ArtShape("M 96.83 21.17 A4 4 0 0 1 91.17 26.83Z", fill = ArtPaint.AccentShade, layer = 5),
                     ), layer = 5, motion = ArtMotion.ORBIT),
                 ), layer = 5, motion = ArtMotion.POP),
             ), part = 5, layer = 5),
@@ -220,7 +220,7 @@ object GlimPictures {
                     ArtShape("M66 30L134 30L59 136L66 136Z", fill = ArtPaint.Stone, layer = 1),
                 ), layer = 1, clip = "M76 44H124A10 10 0 0 1 134 54V126A10 10 0 0 1 124 136H76A10 10 0 0 1 66 126V54A10 10 0 0 1 76 44Z M70 30H78A4 4 0 0 1 82 34V48A4 4 0 0 1 78 52H70A4 4 0 0 1 66 48V34A4 4 0 0 1 70 30Z M96 30H104A4 4 0 0 1 108 34V48A4 4 0 0 1 104 52H96A4 4 0 0 1 92 48V34A4 4 0 0 1 96 30Z M122 30H130A4 4 0 0 1 134 34V48A4 4 0 0 1 130 52H122A4 4 0 0 1 118 48V34A4 4 0 0 1 122 30Z"),
                 ArtShape("M100 60H100A7 7 0 0 1 107 67V71A7 7 0 0 1 100 78H100A7 7 0 0 1 93 71V67A7 7 0 0 1 100 60Z", fill = ArtPaint.Deep, layer = 1),
-                ArtShape("M 86 136 V 112 A 14 14 0 0 1 114 112 V 136 Z", fill = ArtPaint.Deep, layer = 1),
+                ArtShape("M 86 136 V 112 A14 14 0 0 1 114 112V 136 Z", fill = ArtPaint.Deep, layer = 1),
             ), part = 2, layer = 1),
             ArtGroup(listOf(
                 ArtGroup(listOf(
@@ -235,7 +235,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M41.5 60A4.5 4.5 0 1 0 50.5 60A4.5 4.5 0 1 0 41.5 60Z", fill = ArtPaint.Accent, layer = 4),
-                        ArtShape("M 49.18 56.82 A 4.5 4.5 0 0 1 42.82 63.18 Z", fill = ArtPaint.AccentShade, layer = 4),
+                        ArtShape("M 49.18 56.82 A4.5 4.5 0 0 1 42.82 63.18Z", fill = ArtPaint.AccentShade, layer = 4),
                     ), layer = 4, motion = ArtMotion.ORBIT),
                 ), layer = 4, motion = ArtMotion.POP),
             ), part = 4, layer = 4),
@@ -243,7 +243,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M148.5 96A5.5 5.5 0 1 0 159.5 96A5.5 5.5 0 1 0 148.5 96Z", fill = ArtPaint.Accent, layer = 6),
-                        ArtShape("M 157.89 92.11 A 5.5 5.5 0 0 1 150.11 99.89 Z", fill = ArtPaint.AccentShade, layer = 6),
+                        ArtShape("M 157.89 92.11 A5.5 5.5 0 0 1 150.11 99.89Z", fill = ArtPaint.AccentShade, layer = 6),
                     ), layer = 6, motion = ArtMotion.ORBIT),
                 ), layer = 6, motion = ArtMotion.POP),
             ), part = 5, layer = 6),
@@ -257,9 +257,9 @@ object GlimPictures {
             ), part = 2, layer = 2),
             ArtGroup(listOf(
                 ArtGroup(listOf(
-                    ArtShape("M 60 108 V 80 A 40 40 0 0 1 140 80 V 108 L 150 120 H 50 Z", fill = ArtPaint.StoneShade, layer = 1),
+                    ArtShape("M 60 108 V 80 A40 40 0 0 1 140 80V 108 L 150 120 H 50 Z", fill = ArtPaint.StoneShade, layer = 1),
                     ArtShape("M50 40L150 40L40 120L50 120Z", fill = ArtPaint.Stone, layer = 1),
-                ), layer = 1, clip = "M 60 108 V 80 A 40 40 0 0 1 140 80 V 108 L 150 120 H 50 Z"),
+                ), layer = 1, clip = "M 60 108 V 80 A40 40 0 0 1 140 80V 108 L 150 120 H 50 Z"),
                 ArtShape("M99 30H101A7 7 0 0 1 108 37V37A7 7 0 0 1 101 44H99A7 7 0 0 1 92 37V37A7 7 0 0 1 99 30Z", fill = ArtPaint.StoneShade, layer = 1),
                 ArtShape("M73 104H127A3 3 0 0 1 130 107V107A3 3 0 0 1 127 110H73A3 3 0 0 1 70 107V107A3 3 0 0 1 73 104Z", fill = ArtPaint.Deep, layer = 1),
             ), part = 3, layer = 1),
@@ -267,7 +267,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M33.5 52A4.5 4.5 0 1 0 42.5 52A4.5 4.5 0 1 0 33.5 52Z", fill = ArtPaint.Accent, layer = 4),
-                        ArtShape("M 41.18 48.82 A 4.5 4.5 0 0 1 34.82 55.18 Z", fill = ArtPaint.AccentShade, layer = 4),
+                        ArtShape("M 41.18 48.82 A4.5 4.5 0 0 1 34.82 55.18Z", fill = ArtPaint.AccentShade, layer = 4),
                     ), layer = 4, motion = ArtMotion.ORBIT),
                 ), layer = 4, motion = ArtMotion.POP),
             ), part = 4, layer = 4),
@@ -275,7 +275,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M158.5 60A5.5 5.5 0 1 0 169.5 60A5.5 5.5 0 1 0 158.5 60Z", fill = ArtPaint.Accent, layer = 6),
-                        ArtShape("M 167.89 56.11 A 5.5 5.5 0 0 1 160.11 63.89 Z", fill = ArtPaint.AccentShade, layer = 6),
+                        ArtShape("M 167.89 56.11 A5.5 5.5 0 0 1 160.11 63.89Z", fill = ArtPaint.AccentShade, layer = 6),
                     ), layer = 6, motion = ArtMotion.ORBIT),
                 ), layer = 6, motion = ArtMotion.POP),
             ), part = 5, layer = 6),
@@ -302,7 +302,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M35.5 44A4.5 4.5 0 1 0 44.5 44A4.5 4.5 0 1 0 35.5 44Z", fill = ArtPaint.Accent, layer = 4),
-                        ArtShape("M 43.18 40.82 A 4.5 4.5 0 0 1 36.82 47.18 Z", fill = ArtPaint.AccentShade, layer = 4),
+                        ArtShape("M 43.18 40.82 A4.5 4.5 0 0 1 36.82 47.18Z", fill = ArtPaint.AccentShade, layer = 4),
                     ), layer = 4, motion = ArtMotion.ORBIT),
                 ), layer = 4, motion = ArtMotion.POP),
             ), part = 3, layer = 4),
@@ -310,7 +310,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M154.5 100A5.5 5.5 0 1 0 165.5 100A5.5 5.5 0 1 0 154.5 100Z", fill = ArtPaint.Accent, layer = 6),
-                        ArtShape("M 163.89 96.11 A 5.5 5.5 0 0 1 156.11 103.89 Z", fill = ArtPaint.AccentShade, layer = 6),
+                        ArtShape("M 163.89 96.11 A5.5 5.5 0 0 1 156.11 103.89Z", fill = ArtPaint.AccentShade, layer = 6),
                     ), layer = 6, motion = ArtMotion.ORBIT),
                 ), layer = 6, motion = ArtMotion.POP),
             ), part = 4, layer = 6),
@@ -500,7 +500,7 @@ object GlimPictures {
                     ArtGroup(listOf(
                         ArtGroup(listOf(
                             ArtShape("M212 168A6 6 0 1 0 224 168A6 6 0 1 0 212 168Z", fill = ArtPaint.Accent, layer = 3),
-                            ArtShape("M 222.24 163.76 A 6 6 0 0 1 213.76 172.24 Z", fill = ArtPaint.AccentShade, layer = 3),
+                            ArtShape("M 222.24 163.76 A6 6 0 0 1 213.76 172.24Z", fill = ArtPaint.AccentShade, layer = 3),
                         ), layer = 3, motion = ArtMotion.ORBIT),
                     ), layer = 3, motion = ArtMotion.POP),
                 ), part = 1, layer = 3),
@@ -508,7 +508,7 @@ object GlimPictures {
                     ArtGroup(listOf(
                         ArtGroup(listOf(
                             ArtShape("M256.5 132A7.5 7.5 0 1 0 271.5 132A7.5 7.5 0 1 0 256.5 132Z", fill = ArtPaint.Accent, layer = 4),
-                            ArtShape("M 269.30 126.70 A 7.5 7.5 0 0 1 258.70 137.30 Z", fill = ArtPaint.AccentShade, layer = 4),
+                            ArtShape("M 269.30 126.70 A7.5 7.5 0 0 1 258.70 137.30Z", fill = ArtPaint.AccentShade, layer = 4),
                         ), layer = 4, motion = ArtMotion.ORBIT),
                     ), layer = 4, motion = ArtMotion.POP),
                 ), part = 2, layer = 4),
@@ -516,7 +516,7 @@ object GlimPictures {
                     ArtGroup(listOf(
                         ArtGroup(listOf(
                             ArtShape("M293 160A5 5 0 1 0 303 160A5 5 0 1 0 293 160Z", fill = ArtPaint.Accent, layer = 5),
-                            ArtShape("M 301.54 156.46 A 5 5 0 0 1 294.46 163.54 Z", fill = ArtPaint.AccentShade, layer = 5),
+                            ArtShape("M 301.54 156.46 A5 5 0 0 1 294.46 163.54Z", fill = ArtPaint.AccentShade, layer = 5),
                         ), layer = 5, motion = ArtMotion.ORBIT),
                     ), layer = 5, motion = ArtMotion.POP),
                 ), part = 3, layer = 5),
@@ -536,7 +536,7 @@ object GlimPictures {
             ), part = 3, layer = 1),
             ArtGroup(listOf(
                 ArtShape("M316 512A196 196 0 1 0 708 512A196 196 0 1 0 316 512Z", fill = ArtPaint.StoneShade, layer = 2),
-                ArtShape("M 373.41,650.59 A 196,196 0 0,1 650.59,373.41 Z", fill = ArtPaint.Stone, layer = 2),
+                ArtShape("M 373.41,650.59 A196 196 0 0 1 650.59 373.41Z", fill = ArtPaint.Stone, layer = 2),
             ), part = 4, layer = 2),
             ArtGroup(listOf(
                 ArtGroup(listOf(
@@ -583,14 +583,14 @@ object GlimPictures {
             ArtGroup(listOf(
                 ArtGroup(listOf(
                     ArtShape("M474 512A38 38 0 1 0 550 512A38 38 0 1 0 474 512Z", fill = ArtPaint.AccentShade, layer = 5),
-                    ArtShape("M 485.13,538.87 A 38,38 0 0,1 538.87,485.13 Z", fill = ArtPaint.Accent, layer = 5),
+                    ArtShape("M 485.13,538.87 A38 38 0 0 1 538.87 485.13Z", fill = ArtPaint.Accent, layer = 5),
                 ), layer = 5, motion = ArtMotion.POP),
             ), part = 7, layer = 5),
             ArtGroup(listOf(
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M584 668A84 84 0 1 0 752 668A84 84 0 1 0 584 668Z", fill = ArtPaint.OkShade, layer = 6),
-                        ArtShape("M 608.60,727.40 A 84,84 0 0,1 727.40,608.60 Z", fill = ArtPaint.Ok, layer = 6),
+                        ArtShape("M 608.60,727.40 A84 84 0 0 1 727.40 608.60Z", fill = ArtPaint.Ok, layer = 6),
                     ), layer = 6, motion = ArtMotion.POP),
                 ), part = 1, layer = 6),
                 ArtGroup(listOf(
@@ -633,7 +633,7 @@ object GlimPictures {
                 ), layer = 1, clip = "M48 36H152A14 14 0 0 1 166 50V104A14 14 0 0 1 152 118H48A14 14 0 0 1 34 104V50A14 14 0 0 1 48 36Z"),
                 ArtShape("M52 77A20 20 0 1 0 92 77A20 20 0 1 0 52 77Z", fill = ArtPaint.Deep, layer = 1),
                 ArtShape("M65 71A7 7 0 1 0 79 71A7 7 0 1 0 65 71Z", fill = ArtPaint.Detail, layer = 1),
-                ArtShape("M 59 90 A 13 11 0 0 1 85 90 Z", fill = ArtPaint.Detail, layer = 1),
+                ArtShape("M 59 90 A13 11 0 0 1 85 90Z", fill = ArtPaint.Detail, layer = 1),
                 ArtShape("M107.5 60H146.5A3.5 3.5 0 0 1 150 63.5V63.5A3.5 3.5 0 0 1 146.5 67H107.5A3.5 3.5 0 0 1 104 63.5V63.5A3.5 3.5 0 0 1 107.5 60Z", fill = ArtPaint.Detail, layer = 1),
                 ArtShape("M107.5 74H132.5A3.5 3.5 0 0 1 136 77.5V77.5A3.5 3.5 0 0 1 132.5 81H107.5A3.5 3.5 0 0 1 104 77.5V77.5A3.5 3.5 0 0 1 107.5 74Z", fill = ArtPaint.Detail, layer = 1),
                 ArtShape("M107.5 88H140.5A3.5 3.5 0 0 1 144 91.5V91.5A3.5 3.5 0 0 1 140.5 95H107.5A3.5 3.5 0 0 1 104 91.5V91.5A3.5 3.5 0 0 1 107.5 88Z", fill = ArtPaint.Detail, layer = 1),
@@ -641,10 +641,10 @@ object GlimPictures {
             ArtGroup(listOf(
                 ArtGroup(listOf(
                     ArtGroup(listOf(
-                        ArtShape("M 155 32 V 25 A 9 9 0 0 1 173 25 V 32 H 168 V 25 A 4 4 0 0 0 160 25 V 32 Z", fill = ArtPaint.AccentShade, layer = 5),
+                        ArtShape("M 155 32 V 25 A9 9 0 0 1 173 25V 32 H 168 V 25 A4 4 0 0 0 160 25V 32 Z", fill = ArtPaint.AccentShade, layer = 5),
                         ArtShape("M156 31H172A5 5 0 0 1 177 36V46A5 5 0 0 1 172 51H156A5 5 0 0 1 151 46V36A5 5 0 0 1 156 31Z", fill = ArtPaint.AccentShade, layer = 5),
                         ArtShape("M151 14L177 14L149 51L151 51Z", fill = ArtPaint.Accent, layer = 5),
-                    ), layer = 5, clip = "M 155 32 V 25 A 9 9 0 0 1 173 25 V 32 H 168 V 25 A 4 4 0 0 0 160 25 V 32 Z M156 31H172A5 5 0 0 1 177 36V46A5 5 0 0 1 172 51H156A5 5 0 0 1 151 46V36A5 5 0 0 1 156 31Z"),
+                    ), layer = 5, clip = "M 155 32 V 25 A9 9 0 0 1 173 25V 32 H 168 V 25 A4 4 0 0 0 160 25V 32 Z M156 31H172A5 5 0 0 1 177 36V46A5 5 0 0 1 172 51H156A5 5 0 0 1 151 46V36A5 5 0 0 1 156 31Z"),
                     ArtShape("M161 39A3 3 0 1 0 167 39A3 3 0 1 0 161 39Z", fill = ArtPaint.Deep, layer = 5),
                     ArtShape("M164 40H164A1.5 1.5 0 0 1 165.5 41.5V44.5A1.5 1.5 0 0 1 164 46H164A1.5 1.5 0 0 1 162.5 44.5V41.5A1.5 1.5 0 0 1 164 40Z", fill = ArtPaint.Deep, layer = 5),
                 ), layer = 5, motion = ArtMotion.POP or ArtMotion.IDLE),
@@ -661,7 +661,7 @@ object GlimPictures {
                 ), layer = 1, clip = "M48 36H152A14 14 0 0 1 166 50V104A14 14 0 0 1 152 118H48A14 14 0 0 1 34 104V50A14 14 0 0 1 48 36Z"),
                 ArtShape("M52 77A20 20 0 1 0 92 77A20 20 0 1 0 52 77Z", fill = ArtPaint.Deep, layer = 1),
                 ArtShape("M65 71A7 7 0 1 0 79 71A7 7 0 1 0 65 71Z", fill = ArtPaint.Detail, layer = 1),
-                ArtShape("M 59 90 A 13 11 0 0 1 85 90 Z", fill = ArtPaint.Detail, layer = 1),
+                ArtShape("M 59 90 A13 11 0 0 1 85 90Z", fill = ArtPaint.Detail, layer = 1),
                 ArtShape("M107.5 60H146.5A3.5 3.5 0 0 1 150 63.5V63.5A3.5 3.5 0 0 1 146.5 67H107.5A3.5 3.5 0 0 1 104 63.5V63.5A3.5 3.5 0 0 1 107.5 60Z", fill = ArtPaint.Detail, layer = 1),
                 ArtShape("M107.5 74H132.5A3.5 3.5 0 0 1 136 77.5V77.5A3.5 3.5 0 0 1 132.5 81H107.5A3.5 3.5 0 0 1 104 77.5V77.5A3.5 3.5 0 0 1 107.5 74Z", fill = ArtPaint.Detail, layer = 1),
                 ArtShape("M107.5 88H140.5A3.5 3.5 0 0 1 144 91.5V91.5A3.5 3.5 0 0 1 140.5 95H107.5A3.5 3.5 0 0 1 104 91.5V91.5A3.5 3.5 0 0 1 107.5 88Z", fill = ArtPaint.Detail, layer = 1),
@@ -693,7 +693,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M113.5 46A4.5 4.5 0 1 0 122.5 46A4.5 4.5 0 1 0 113.5 46Z", fill = ArtPaint.Accent, layer = 4),
-                        ArtShape("M 121.18 42.82 A 4.5 4.5 0 0 1 114.82 49.18 Z", fill = ArtPaint.AccentShade, layer = 4),
+                        ArtShape("M 121.18 42.82 A4.5 4.5 0 0 1 114.82 49.18Z", fill = ArtPaint.AccentShade, layer = 4),
                     ), layer = 4, motion = ArtMotion.ORBIT),
                 ), layer = 4, motion = ArtMotion.POP),
             ), part = 3, layer = 4),
@@ -701,7 +701,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M106.5 118A5.5 5.5 0 1 0 117.5 118A5.5 5.5 0 1 0 106.5 118Z", fill = ArtPaint.Accent, layer = 6),
-                        ArtShape("M 115.89 114.11 A 5.5 5.5 0 0 1 108.11 121.89 Z", fill = ArtPaint.AccentShade, layer = 6),
+                        ArtShape("M 115.89 114.11 A5.5 5.5 0 0 1 108.11 121.89Z", fill = ArtPaint.AccentShade, layer = 6),
                     ), layer = 6, motion = ArtMotion.ORBIT),
                 ), layer = 6, motion = ArtMotion.POP),
             ), part = 4, layer = 6),
@@ -723,10 +723,10 @@ object GlimPictures {
             ArtGroup(listOf(
                 ArtGroup(listOf(
                     ArtGroup(listOf(
-                        ArtShape("M 141 40 V 33 A 9 9 0 0 1 159 33 V 40 H 154 V 33 A 4 4 0 0 0 146 33 V 40 Z", fill = ArtPaint.AccentShade, layer = 5),
+                        ArtShape("M 141 40 V 33 A9 9 0 0 1 159 33V 40 H 154 V 33 A4 4 0 0 0 146 33V 40 Z", fill = ArtPaint.AccentShade, layer = 5),
                         ArtShape("M142 39H158A5 5 0 0 1 163 44V54A5 5 0 0 1 158 59H142A5 5 0 0 1 137 54V44A5 5 0 0 1 142 39Z", fill = ArtPaint.AccentShade, layer = 5),
                         ArtShape("M137 22L163 22L135 59L137 59Z", fill = ArtPaint.Accent, layer = 5),
-                    ), layer = 5, clip = "M 141 40 V 33 A 9 9 0 0 1 159 33 V 40 H 154 V 33 A 4 4 0 0 0 146 33 V 40 Z M142 39H158A5 5 0 0 1 163 44V54A5 5 0 0 1 158 59H142A5 5 0 0 1 137 54V44A5 5 0 0 1 142 39Z"),
+                    ), layer = 5, clip = "M 141 40 V 33 A9 9 0 0 1 159 33V 40 H 154 V 33 A4 4 0 0 0 146 33V 40 Z M142 39H158A5 5 0 0 1 163 44V54A5 5 0 0 1 158 59H142A5 5 0 0 1 137 54V44A5 5 0 0 1 142 39Z"),
                     ArtShape("M147 47A3 3 0 1 0 153 47A3 3 0 1 0 147 47Z", fill = ArtPaint.Deep, layer = 5),
                     ArtShape("M150 48H150A1.5 1.5 0 0 1 151.5 49.5V52.5A1.5 1.5 0 0 1 150 54H150A1.5 1.5 0 0 1 148.5 52.5V49.5A1.5 1.5 0 0 1 150 48Z", fill = ArtPaint.Deep, layer = 5),
                 ), layer = 5, motion = ArtMotion.POP or ArtMotion.IDLE),
@@ -774,10 +774,10 @@ object GlimPictures {
             ArtGroup(listOf(
                 ArtGroup(listOf(
                     ArtGroup(listOf(
-                        ArtShape("M 151 42 V 35 A 9 9 0 0 1 169 35 V 42 H 164 V 35 A 4 4 0 0 0 156 35 V 42 Z", fill = ArtPaint.AccentShade, layer = 5),
+                        ArtShape("M 151 42 V 35 A9 9 0 0 1 169 35V 42 H 164 V 35 A4 4 0 0 0 156 35V 42 Z", fill = ArtPaint.AccentShade, layer = 5),
                         ArtShape("M152 41H168A5 5 0 0 1 173 46V56A5 5 0 0 1 168 61H152A5 5 0 0 1 147 56V46A5 5 0 0 1 152 41Z", fill = ArtPaint.AccentShade, layer = 5),
                         ArtShape("M147 24L173 24L145 61L147 61Z", fill = ArtPaint.Accent, layer = 5),
-                    ), layer = 5, clip = "M 151 42 V 35 A 9 9 0 0 1 169 35 V 42 H 164 V 35 A 4 4 0 0 0 156 35 V 42 Z M152 41H168A5 5 0 0 1 173 46V56A5 5 0 0 1 168 61H152A5 5 0 0 1 147 56V46A5 5 0 0 1 152 41Z"),
+                    ), layer = 5, clip = "M 151 42 V 35 A9 9 0 0 1 169 35V 42 H 164 V 35 A4 4 0 0 0 156 35V 42 Z M152 41H168A5 5 0 0 1 173 46V56A5 5 0 0 1 168 61H152A5 5 0 0 1 147 56V46A5 5 0 0 1 152 41Z"),
                     ArtShape("M157 49A3 3 0 1 0 163 49A3 3 0 1 0 157 49Z", fill = ArtPaint.Deep, layer = 5),
                     ArtShape("M160 50H160A1.5 1.5 0 0 1 161.5 51.5V54.5A1.5 1.5 0 0 1 160 56H160A1.5 1.5 0 0 1 158.5 54.5V51.5A1.5 1.5 0 0 1 160 50Z", fill = ArtPaint.Deep, layer = 5),
                 ), layer = 5, motion = ArtMotion.POP or ArtMotion.IDLE),
@@ -868,10 +868,10 @@ object GlimPictures {
             ArtGroup(listOf(
                 ArtGroup(listOf(
                     ArtGroup(listOf(
-                        ArtShape("M 155 32 V 25 A 9 9 0 0 1 173 25 V 32 H 168 V 25 A 4 4 0 0 0 160 25 V 32 Z", fill = ArtPaint.AccentShade, layer = 5),
+                        ArtShape("M 155 32 V 25 A9 9 0 0 1 173 25V 32 H 168 V 25 A4 4 0 0 0 160 25V 32 Z", fill = ArtPaint.AccentShade, layer = 5),
                         ArtShape("M156 31H172A5 5 0 0 1 177 36V46A5 5 0 0 1 172 51H156A5 5 0 0 1 151 46V36A5 5 0 0 1 156 31Z", fill = ArtPaint.AccentShade, layer = 5),
                         ArtShape("M151 14L177 14L149 51L151 51Z", fill = ArtPaint.Accent, layer = 5),
-                    ), layer = 5, clip = "M 155 32 V 25 A 9 9 0 0 1 173 25 V 32 H 168 V 25 A 4 4 0 0 0 160 25 V 32 Z M156 31H172A5 5 0 0 1 177 36V46A5 5 0 0 1 172 51H156A5 5 0 0 1 151 46V36A5 5 0 0 1 156 31Z"),
+                    ), layer = 5, clip = "M 155 32 V 25 A9 9 0 0 1 173 25V 32 H 168 V 25 A4 4 0 0 0 160 25V 32 Z M156 31H172A5 5 0 0 1 177 36V46A5 5 0 0 1 172 51H156A5 5 0 0 1 151 46V36A5 5 0 0 1 156 31Z"),
                     ArtShape("M161 39A3 3 0 1 0 167 39A3 3 0 1 0 161 39Z", fill = ArtPaint.Deep, layer = 5),
                     ArtShape("M164 40H164A1.5 1.5 0 0 1 165.5 41.5V44.5A1.5 1.5 0 0 1 164 46H164A1.5 1.5 0 0 1 162.5 44.5V41.5A1.5 1.5 0 0 1 164 40Z", fill = ArtPaint.Deep, layer = 5),
                 ), layer = 5, motion = ArtMotion.POP or ArtMotion.IDLE),
@@ -957,7 +957,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M51.5 50A4.5 4.5 0 1 0 60.5 50A4.5 4.5 0 1 0 51.5 50Z", fill = ArtPaint.Accent, layer = 4),
-                        ArtShape("M 59.18 46.82 A 4.5 4.5 0 0 1 52.82 53.18 Z", fill = ArtPaint.AccentShade, layer = 4),
+                        ArtShape("M 59.18 46.82 A4.5 4.5 0 0 1 52.82 53.18Z", fill = ArtPaint.AccentShade, layer = 4),
                     ), layer = 4, motion = ArtMotion.ORBIT),
                 ), layer = 4, motion = ArtMotion.POP),
             ), part = 3, layer = 4),
@@ -965,7 +965,7 @@ object GlimPictures {
                 ArtGroup(listOf(
                     ArtGroup(listOf(
                         ArtShape("M140.5 104A5.5 5.5 0 1 0 151.5 104A5.5 5.5 0 1 0 140.5 104Z", fill = ArtPaint.Accent, layer = 6),
-                        ArtShape("M 149.89 100.11 A 5.5 5.5 0 0 1 142.11 107.89 Z", fill = ArtPaint.AccentShade, layer = 6),
+                        ArtShape("M 149.89 100.11 A5.5 5.5 0 0 1 142.11 107.89Z", fill = ArtPaint.AccentShade, layer = 6),
                     ), layer = 6, motion = ArtMotion.ORBIT),
                 ), layer = 6, motion = ArtMotion.POP),
             ), part = 4, layer = 6),
@@ -991,10 +991,10 @@ object GlimPictures {
             ArtGroup(listOf(
                 ArtGroup(listOf(
                     ArtGroup(listOf(
-                        ArtShape("M 135 32 V 25 A 9 9 0 0 1 153 25 V 32 H 148 V 25 A 4 4 0 0 0 140 25 V 32 Z", fill = ArtPaint.AccentShade, layer = 5),
+                        ArtShape("M 135 32 V 25 A9 9 0 0 1 153 25V 32 H 148 V 25 A4 4 0 0 0 140 25V 32 Z", fill = ArtPaint.AccentShade, layer = 5),
                         ArtShape("M136 31H152A5 5 0 0 1 157 36V46A5 5 0 0 1 152 51H136A5 5 0 0 1 131 46V36A5 5 0 0 1 136 31Z", fill = ArtPaint.AccentShade, layer = 5),
                         ArtShape("M131 14L157 14L129 51L131 51Z", fill = ArtPaint.Accent, layer = 5),
-                    ), layer = 5, clip = "M 135 32 V 25 A 9 9 0 0 1 153 25 V 32 H 148 V 25 A 4 4 0 0 0 140 25 V 32 Z M136 31H152A5 5 0 0 1 157 36V46A5 5 0 0 1 152 51H136A5 5 0 0 1 131 46V36A5 5 0 0 1 136 31Z"),
+                    ), layer = 5, clip = "M 135 32 V 25 A9 9 0 0 1 153 25V 32 H 148 V 25 A4 4 0 0 0 140 25V 32 Z M136 31H152A5 5 0 0 1 157 36V46A5 5 0 0 1 152 51H136A5 5 0 0 1 131 46V36A5 5 0 0 1 136 31Z"),
                     ArtShape("M141 39A3 3 0 1 0 147 39A3 3 0 1 0 141 39Z", fill = ArtPaint.Deep, layer = 5),
                     ArtShape("M144 40H144A1.5 1.5 0 0 1 145.5 41.5V44.5A1.5 1.5 0 0 1 144 46H144A1.5 1.5 0 0 1 142.5 44.5V41.5A1.5 1.5 0 0 1 144 40Z", fill = ArtPaint.Deep, layer = 5),
                 ), layer = 5, motion = ArtMotion.POP or ArtMotion.IDLE),
@@ -1046,7 +1046,7 @@ object GlimPictures {
 
     val statusWarn: GlimArtData by lazy {
         GlimArtData("status-warn", floatArrayOf(0f, 0f, 24f, 24f), scene = false, listOf(
-            ArtShape("M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z", stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, part = 1),
+            ArtShape("M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7 -3L13.7 4.2a2 2 0 0 0 -3.4 0Z", stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, part = 1),
             ArtShape("M12 9.5v4", stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, layer = 2, motion = ArtMotion.DRAW),
             ArtShape("M11.4 17A0.6 0.6 0 1 0 12.6 17A0.6 0.6 0 1 0 11.4 17Z", fill = ArtPaint.Current, stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, layer = 3, motion = ArtMotion.POP),
         ))

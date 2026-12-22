@@ -1,6 +1,9 @@
 package io.github.junkerderprovinz.glimstone
 
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.PathNode
+import androidx.compose.ui.graphics.vector.VectorGroup
+import androidx.compose.ui.graphics.vector.VectorPath
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -100,6 +103,52 @@ class EnginesTest {
 }
 
 class GlyphTest {
+    /** The least and greatest coordinate a segment of [nodes] ends on. */
+    private fun ends(nodes: List<PathNode>): Pair<Float, Float> {
+        var (x, y) = 0f to 0f
+        var (startX, startY) = 0f to 0f
+        var (far, near) = 0f to 0f
+        for (node in nodes) {
+            when (node) {
+                is PathNode.MoveTo -> { x = node.x; y = node.y; startX = x; startY = y }
+                is PathNode.RelativeMoveTo -> { x += node.dx; y += node.dy; startX = x; startY = y }
+                is PathNode.LineTo -> { x = node.x; y = node.y }
+                is PathNode.RelativeLineTo -> { x += node.dx; y += node.dy }
+                is PathNode.HorizontalTo -> x = node.x
+                is PathNode.RelativeHorizontalTo -> x += node.dx
+                is PathNode.VerticalTo -> y = node.y
+                is PathNode.RelativeVerticalTo -> y += node.dy
+                is PathNode.CurveTo -> { x = node.x3; y = node.y3 }
+                is PathNode.RelativeCurveTo -> { x += node.dx3; y += node.dy3 }
+                is PathNode.ReflectiveCurveTo -> { x = node.x2; y = node.y2 }
+                is PathNode.RelativeReflectiveCurveTo -> { x += node.dx2; y += node.dy2 }
+                is PathNode.QuadTo -> { x = node.x2; y = node.y2 }
+                is PathNode.RelativeQuadTo -> { x += node.dx2; y += node.dy2 }
+                is PathNode.ReflectiveQuadTo -> { x = node.x; y = node.y }
+                is PathNode.RelativeReflectiveQuadTo -> { x += node.dx; y += node.dy }
+                is PathNode.ArcTo -> { x = node.arcStartX; y = node.arcStartY }
+                is PathNode.RelativeArcTo -> { x += node.arcStartDx; y += node.arcStartDy }
+                PathNode.Close -> { x = startX; y = startY }
+            }
+            near = minOf(near, x, y)
+            far = maxOf(far, x, y)
+        }
+        return near to far
+    }
+
+    @Test
+    fun everyFilledGlyphStaysInsideItsOwnBox() {
+        for (glyph in GlimGlyphs.byName.values) {
+            val (x, y, w, h) = glyph.viewBox.split(" ").map(String::toFloat)
+            val whole = glyph.vector(GlimGlyphStyle.Filled).root.first() as VectorGroup
+            for (path in whole.filterIsInstance<VectorPath>()) {
+                val (near, far) = ends(path.pathData)
+                assertTrue("${glyph.name} reaches $near", near >= minOf(x, y, 0f) - 0.1f)
+                assertTrue("${glyph.name} reaches $far", far <= maxOf(x + w, y + h) + 0.1f)
+            }
+        }
+    }
+
     @Test
     fun aGlyphIsDrawnFilledByDefaultInItsOwnBox() {
         assertEquals(GlimGlyphStyle.Filled, GlimEngines().glyphs)

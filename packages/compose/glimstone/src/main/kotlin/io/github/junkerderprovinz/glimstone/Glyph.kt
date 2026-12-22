@@ -1,5 +1,6 @@
 package io.github.junkerderprovinz.glimstone
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.LocalContentColor
@@ -7,12 +8,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -71,4 +74,20 @@ fun GlimGlyph(glyph: GlimGlyphData, modifier: Modifier = Modifier, size: Dp = 16
     val style = GlimTheme.engines.glyphs
     val vector = remember(glyph, style) { glyph.vector(style) }
     Image(rememberVectorPainter(vector), contentDescription = null, modifier = modifier.size(size), colorFilter = ColorFilter.tint(color))
+}
+
+/**
+ * The (i) that opens an explanation: a ring, a dot and a bar in the muted text
+ * colour, or in [color] on a filled ground such as a card's notch. It keeps
+ * this outline in every glyph style. The control around it opens the text.
+ */
+@Composable
+fun GlimInfoIcon(modifier: Modifier = Modifier, size: Dp = 15.dp, color: Color = GlimTheme.colors.stoneTextMuted) {
+    Canvas(modifier.size(size)) {
+        val unit = this.size.minDimension / 16f
+        val line = 1.3f * unit
+        drawCircle(color, radius = 7f * unit, style = Stroke(line))
+        drawCircle(color, radius = 0.9f * unit, center = Offset(8f * unit, 4.6f * unit))
+        drawLine(color, Offset(8f * unit, 7f * unit), Offset(8f * unit, 11.4f * unit), line, StrokeCap.Round)
+    }
 }
