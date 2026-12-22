@@ -83,12 +83,12 @@ function Lock({ shackle }: { shackle: string }) {
   );
 }
 
-function Tile({ label, hint, children }: { label: string; hint: string; children: ReactNode }) {
+function Tile({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <div className="glim-backup-tile">
       <span className="glim-backup-tile-label">
         {label}
-        <InfoBubble tip={hint} />
+        {hint && <InfoBubble tip={hint} />}
       </span>
       <div>{children}</div>
     </div>

@@ -112,15 +112,14 @@ export interface ComponentWords {
     /** The fields' names for a screen reader, and the short labels the tiles and the folder row show. */
     everyDays: string;
     everyDaysShort: string;
-    /** "{app}". */
-    everyDaysHint: string;
+    /** An (i) beside a tile's label, for an app with something to add to it, with "{app}" in the first two. */
+    everyDaysHint?: string;
     at: string;
     atShort: string;
-    /** "{app}". */
-    atHint: string;
+    atHint?: string;
     keep: string;
     keepShort: string;
-    keepHint: string;
+    keepHint?: string;
     folder: string;
     folderShort: string;
     /** "{app}". */
@@ -258,8 +257,8 @@ export interface ComponentWords {
   };
   versionCard: {
     title: string;
-    /** "{app}". */
-    hint: string;
+    /** An (i) beside the title, for an app with something to add to it, with "{app}". */
+    hint?: string;
     whatsNew: string;
     check: string;
     checking: string;
@@ -291,8 +290,8 @@ export interface ComponentWords {
   };
   componentsCard: {
     title: string;
-    /** "{app}". */
-    hint: string;
+    /** An (i) beside the title, for an app with something to add to it, with "{app}". */
+    hint?: string;
     auto: string;
     /** "{app}". */
     autoHint: string;

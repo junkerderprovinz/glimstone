@@ -172,7 +172,7 @@ export interface SignInTileText {
   };
   sessions: {
     title: string;
-    hint: string;
+    hint?: string;
     current: string;
     end: string;
     endOthers: string;
@@ -448,7 +448,6 @@ export const signInTileTextEn: SignInTileText = {
   },
   sessions: {
     title: "Sessions",
-    hint: "Every device and browser you’re signed in on right now.",
     current: "This session",
     end: "End",
     endOthers: "Sign out everywhere else",

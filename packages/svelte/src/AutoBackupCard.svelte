@@ -117,9 +117,9 @@
   }
 </script>
 
-{#snippet tile(label: string, hint: string, control: Snippet)}
+{#snippet tile(label: string, hint: string | undefined, control: Snippet)}
   <div class="glim-backup-tile">
-    <span class="glim-backup-tile-label">{label}<InfoBubble tip={hint} /></span>
+    <span class="glim-backup-tile-label">{label}{#if hint}<InfoBubble tip={hint} />{/if}</span>
     <div>{@render control()}</div>
   </div>
 {/snippet}

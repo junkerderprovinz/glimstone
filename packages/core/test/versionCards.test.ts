@@ -93,7 +93,7 @@ test("what's new counts what is unseen and drops the count once nothing is", () 
 });
 
 test('a sentence takes the app name from the card, never from the table', () => {
-  assert.equal(withApp(T.hint, 'Example'), 'The version of Example, where its updates stand and what this version brought.');
+  assert.equal(withApp(T.autoHint, 'Example'), 'Once a day Example looks for a new version and downloads it in the background. It starts the next time you open it, so running work notices nothing.');
 });
 
 test('the words come in the language with its own digits and relative time', () => {

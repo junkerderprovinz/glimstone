@@ -83,12 +83,12 @@ function Lock(props: { shackle: string }) {
   );
 }
 
-function Tile(props: { label: string; hint: string; children: JSX.Element }) {
+function Tile(props: { label: string; hint?: string; children: JSX.Element }) {
   return (
     <div class="glim-backup-tile">
       <span class="glim-backup-tile-label">
         {props.label}
-        <InfoBubble tip={props.hint} />
+        <Show when={props.hint}>{(hint) => <InfoBubble tip={hint()} />}</Show>
       </span>
       <div>{props.children}</div>
     </div>

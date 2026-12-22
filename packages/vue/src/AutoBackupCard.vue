@@ -124,7 +124,7 @@ function lock(password: string) {
     <template v-if="value.on">
       <div class="glim-backup-tiles">
         <div class="glim-backup-tile">
-          <span class="glim-backup-tile-label">{{ text.everyDaysShort }}<InfoBubble :tip="withApp(text.everyDaysHint, app)" /></span>
+          <span class="glim-backup-tile-label">{{ text.everyDaysShort }}<InfoBubble v-if="text.everyDaysHint" :tip="withApp(text.everyDaysHint, app)" /></span>
           <div>
             <NumberField
               :aria-label="text.everyDays"
@@ -138,13 +138,13 @@ function lock(password: string) {
           </div>
         </div>
         <div v-if="value.at !== undefined" class="glim-backup-tile">
-          <span class="glim-backup-tile-label">{{ text.atShort }}<InfoBubble :tip="withApp(text.atHint, app)" /></span>
+          <span class="glim-backup-tile-label">{{ text.atShort }}<InfoBubble v-if="text.atHint" :tip="withApp(text.atHint, app)" /></span>
           <div>
             <TimePicker :label="text.at" :model-value="value.at" :text="text.timePicker" @update:model-value="$event && set({ at: $event })" />
           </div>
         </div>
         <div class="glim-backup-tile">
-          <span class="glim-backup-tile-label">{{ text.keepShort }}<InfoBubble :tip="text.keepHint" /></span>
+          <span class="glim-backup-tile-label">{{ text.keepShort }}<InfoBubble v-if="text.keepHint" :tip="text.keepHint" /></span>
           <div>
             <NumberField
               :aria-label="text.keep"

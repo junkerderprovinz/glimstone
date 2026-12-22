@@ -40,7 +40,7 @@ export type UpdateTone = "neutral" | "ok" | "warn" | "fail";
 export interface VersionCardText {
   title: string;
   /** May carry "{app}", which the card fills with the app's name. */
-  hint: string;
+  hint?: string;
   whatsNew: string;
   /** A count in the language's digits, for "What's new · 5". */
   count: (n: number) => string;
@@ -68,7 +68,7 @@ export interface VersionCardText {
 
 export interface ComponentsCardText {
   title: string;
-  hint: string;
+  hint?: string;
   auto: string;
   autoHint: string;
   update: string;
@@ -139,8 +139,8 @@ export const VERSION_CARD_TEXT: VersionCardText = versionCardText(en.versionCard
 export const COMPONENTS_CARD_TEXT: ComponentsCardText = componentsCardText(en.componentsCard);
 
 /** Puts the app's name where a sentence says "{app}". */
-export function withApp(sentence: string, app: string): string {
-  return fill(sentence, { app });
+export function withApp<T extends string | undefined>(sentence: T, app: string): T {
+  return (sentence && fill(sentence, { app })) as T;
 }
 
 /** The line at the start of the card's last row: what the state says, in which tone, and a quieter note after it. */
