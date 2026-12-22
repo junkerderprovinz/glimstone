@@ -653,6 +653,19 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "unit-field",
+        en: "Unit field",
+        de: "Einheitenfeld",
+        proposal: true,
+        code: ["UnitField", ".glim-unit-field"],
+        components: ["UnitField"],
+        rules: [14],
+        text: {
+          en: "A number with the unit it counts in, both set inside one field, such as 30 seconds or 5 minutes. Picking another unit keeps the number.",
+          de: "Eine Zahl mit ihrer Einheit, beide in einem Feld einstellbar, zum Beispiel 30 Sekunden oder 5 Minuten. Beim Wechsel der Einheit bleibt die Zahl stehen.",
+        },
+      },
+      {
         id: "field-error",
         en: "Field error",
         de: "Feldfehler",

@@ -568,6 +568,63 @@ import { componentText } from "@glimstone/core";
   );
 }
 
+export function UnitFieldPage() {
+  return (
+    <>
+      <p className="lead">
+        A number with the unit it counts in, both set inside one field, for a duration such as 30 seconds or 5
+        minutes.
+      </p>
+      <Head file="react/UnitField.tsx" />
+      <Demo name="UnitFieldBasic" />
+      <Usage
+        code={`import { FieldRow, UnitField } from "@glimstone/react";
+
+<FieldRow label={t("limits.time")}>
+  <UnitField
+    value={limit.amount}
+    onChange={(amount) => save({ ...limit, amount })}
+    unit={limit.unit}
+    onUnitChange={(unit) => save({ ...limit, unit })}
+    units={["s", "m", "h"].map((value) => ({ value, label: t("units." + value) }))}
+    unitLabel={t("units.label")}
+    min={1}
+  />
+</FieldRow>`}
+      />
+      <H2>In a group</H2>
+      <p>
+        The number fields of a group share one width, with a unit to pick or without. On a phone they stand either all
+        beside their names or all under them.
+      </p>
+      <Demo name="UnitFieldGroup" />
+      <H2>Rules</H2>
+      <ul>
+        <li>
+          Use it where a person thinks in more than one unit. A number that always counts the same thing is a
+          NumberField with a <code>unit</code>, and a transfer limit is a RateField.
+        </li>
+        <li>The app hands in the units and their labels, so they can follow the number: 1 minute, 5 minutes.</li>
+        <li>Picking a unit keeps the number, so 5 seconds become 5 minutes. The app converts to whatever it stores.</li>
+        <li>
+          The field is as wide with seconds as with days. In a group of rows the plain number fields take its width, so
+          their ends line up.
+        </li>
+      </ul>
+      <H2>Accessibility</H2>
+      <ul>
+        <li>The number is a native spinbutton named by its row, and the unit picked is part of its description.</li>
+        <li>The unit is a Select with a name of its own from <code>unitLabel</code>. It is one Tab after the number and opens and picks by keyboard as every Select does.</li>
+        <li>The arrows are hidden from screen readers and out of the tab order, as on a NumberField.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="UnitField" />
+      <H2>API</H2>
+      <PropsTable of="UnitField" />
+    </>
+  );
+}
+
 export function NumberFieldPage() {
   return (
     <>

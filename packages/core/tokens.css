@@ -7278,6 +7278,45 @@
     .glim-field-row-group:has(.glim-num-unit) .glim-num-field { width: 11.5rem; }
   }
 
+  /* The unit field (UnitField) puts a quiet picker in the unit's place. It is
+     as wide as its longest unit in every state, so a change of unit moves
+     nothing, and in a group every number field takes its width. */
+  .glim-unit-field {
+    --unit-field-width: 13rem;
+    --unit-field-arrows: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--unit-field-width);
+    padding-inline-end: var(--unit-field-arrows);
+  }
+  .glim-unit-field > .glim-num-field,
+  .glim-field-row-group .glim-unit-field > .glim-num-field {
+    flex: 1;
+    width: 4rem;
+    min-width: 0;
+    padding-inline-end: var(--space-2);
+  }
+  .glim-field-row-group:has(.glim-unit-field) :not(.glim-unit-field) > .glim-num-field { width: 13rem; }
+  .glim-unit-field .glim-select-trigger {
+    background: transparent;
+    box-shadow: none;
+    font-size: var(--text-body);
+    text-align: end;
+  }
+  .glim-unit-field .glim-select-trigger[data-disabled] { opacity: 1; }
+  .glim-unit-field .glim-select-trigger:is(:focus-visible, [data-state="open"]) {
+    background: var(--field-part-strong);
+    color: var(--stone-text);
+  }
+  @media (pointer: coarse) {
+    .glim-unit-field {
+      --unit-field-width: 15.5rem;
+      --unit-field-arrows: 4rem;
+    }
+    .glim-field-row-group:has(.glim-unit-field) :not(.glim-unit-field) > .glim-num-field { width: 15.5rem; }
+    .glim-unit-field .glim-select-trigger { height: var(--btn-h); }
+  }
+
   /* The rate field (RateField) is such a field with KB/s or MB/s inside. A
      timetable stands as the app wrote it, in the mono face, beside the button
      that sets one limit. */
@@ -11280,6 +11319,19 @@
     outline: 1px solid var(--stone-border);
     outline-offset: -1px;
   }
+  /* The unit field is one box, so its edge goes around both parts. */
+  @media (prefers-contrast: more) {
+    .glim-unit-field {
+      outline: 1px solid var(--stone-border);
+      outline-offset: -1px;
+    }
+    .glim-unit-field :is(.glim-num-field, .glim-select-trigger):not(:focus-visible) { outline: 0; }
+  }
+  :root[data-contrast="more"] .glim-unit-field {
+    outline: 1px solid var(--stone-border);
+    outline-offset: -1px;
+  }
+  :root[data-contrast="more"] .glim-unit-field :is(.glim-num-field, .glim-select-trigger):not(:focus-visible) { outline: 0; }
 
   /* Windows' contrast themes (forced-colors) swap every author colour for a
      system one and drop every shadow and gradient. GlimStone draws its edges
@@ -11303,6 +11355,8 @@
       border: 1px solid ButtonText;
     }
     .glim-glyph-field .glim-glyph-field-input { border: 0; }
+    .glim-unit-field { border: 1px solid ButtonText; }
+    .glim-unit-field :is(.glim-num-field, .glim-select-trigger) { border: 0; }
     :is(.glim-btn, .glim-sel-seg, .glim-sel-tile, .glim-icon-btn, .glim-menu-item, .glim-select-item):disabled,
     :is(.glim-btn, .glim-sel-seg, .glim-sel-tile)[aria-disabled="true"] {
       border-color: GrayText;

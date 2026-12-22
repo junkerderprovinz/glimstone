@@ -2346,6 +2346,151 @@ test.describe("Selector", () => {
   });
 });
 
+test.describe("UnitField", () => {
+  const demo = (page: Page) => stage(page, "UnitFieldBasic");
+  const box = (page: Page) => demo(page).locator(".glim-unit-field").first();
+  const amount = (page: Page) => demo(page).getByRole("spinbutton", { name: "Time limit" });
+  const unit = (page: Page) => box(page).getByRole("combobox");
+  const shown = (page: Page) => box(page).locator(".glim-select-value > *").first();
+  const said = (page: Page) => demo(page).locator(".rate-field-said");
+
+  async function pick(page: Page, name: string) {
+    await unit(page).click();
+    await page.getByRole("option", { name }).click();
+  }
+
+  test("[unit-inside] the unit stands between the number and the arrows and describes the number", async ({ page }) => {
+    await open(page, "/components/unit-field");
+    await expect(amount(page)).toHaveValue("5");
+    await expect(shown(page)).toHaveText("minutes");
+    await expect(amount(page)).toHaveAccessibleDescription("minutes");
+    const whole = (await box(page).boundingBox())!;
+    const n = (await amount(page).boundingBox())!;
+    const u = (await unit(page).boundingBox())!;
+    const arrows = (await box(page).locator(".glim-num-steppers").boundingBox())!;
+    expect(n.x + n.width).toBeLessThanOrEqual(u.x + 1);
+    expect(u.x + u.width).toBeLessThanOrEqual(arrows.x + 1);
+    expect(arrows.x + arrows.width).toBeLessThanOrEqual(whole.x + whole.width + 1);
+  });
+
+  test("[unit-pick] another unit keeps the number and the width", async ({ page }) => {
+    await open(page, "/components/unit-field");
+    const width = (await box(page).boundingBox())!.width;
+    await unit(page).focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => listHasFocus(page)).toBe(true);
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(said(page)).toHaveText("5 hour");
+    await expect(amount(page)).toHaveValue("5");
+    expect((await box(page).boundingBox())!.width).toBeCloseTo(width, 0);
+    await pick(page, "days");
+    expect((await box(page).boundingBox())!.width).toBeCloseTo(width, 0);
+  });
+
+  for (const dir of ["ltr", "rtl"] as const) {
+    test(`[unit-list] the units hang below the field and end where it ends, ${dir}`, async ({ page }) => {
+      if (dir === "rtl") await rightToLeft(page);
+      await open(page, "/components/unit-field");
+      const group = stage(page, "UnitFieldGroup");
+      for (const width of [1620, 800, 390]) {
+        await page.setViewportSize({ width, height: 900 });
+        const field = group.locator(".glim-unit-field").first();
+        await centre(field);
+        await field.getByRole("combobox").click();
+        const list = page.getByRole("listbox");
+        await expect(list).toBeVisible();
+        await settled(list);
+        const l = (await list.boundingBox())!;
+        const f = (await field.boundingBox())!;
+        const around = (await group.boundingBox())!;
+        expect(Math.abs(dir === "ltr" ? l.x + l.width - (f.x + f.width) : l.x - f.x), `${width}`).toBeLessThanOrEqual(1);
+        expect(l.y).toBeGreaterThanOrEqual(f.y + f.height);
+        expect(l.x).toBeGreaterThanOrEqual(around.x);
+        expect(l.x + l.width).toBeLessThanOrEqual(around.x + around.width);
+        await page.keyboard.press("Escape");
+        await expect(list).toBeHidden();
+      }
+    });
+  }
+
+  test("[unit-group] the number fields of a group share one width and break together", async ({ page }) => {
+    await open(page, "/components/unit-field");
+    const rows = stage(page, "UnitFieldGroup").locator(".glim-field-row");
+    const look = () =>
+      rows.evaluateAll((all) =>
+        all.map((r) => {
+          const name = r.querySelector(".glim-field-row-name")!.getBoundingClientRect();
+          const field = r.querySelector(".glim-num-wrap")!.getBoundingClientRect();
+          return { under: field.top >= name.bottom, width: Math.round(field.width) };
+        }),
+      );
+    const seen = new Set<boolean>();
+    for (const width of [1620, 480, 430, 410, 390, 360, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(async () => new Set((await look()).map((r) => JSON.stringify(r))).size, `${width}`).toBe(1);
+      seen.add((await look())[0]!.under);
+    }
+    expect([...seen]).toEqual([false, true]);
+  });
+
+  test("[unit-tab] Tab goes from the number to the unit", async ({ page }) => {
+    await open(page, "/components/unit-field");
+    await amount(page).focus();
+    await page.keyboard.press("Tab");
+    await expect(unit(page)).toBeFocused();
+    await expect(unit(page)).toHaveAccessibleName(/Unit/);
+  });
+
+  test("[unit-typed] the app hears whole numbers, and an emptied field comes back", async ({ page }) => {
+    await open(page, "/components/unit-field");
+    await amount(page).fill("45");
+    await expect(said(page)).toHaveText("45 minute");
+    await amount(page).fill("");
+    await expect(amount(page)).toHaveValue("");
+    await expect(said(page)).toHaveText("0 minute");
+    await amount(page).blur();
+    await expect(amount(page)).toHaveValue("0");
+    await amount(page).focus();
+    await page.keyboard.press("ArrowUp");
+    await expect(said(page)).toHaveText("1 minute");
+    await expect(shown(page)).toHaveText("minute");
+  });
+
+  test("[unit-error] the app's reason stands under the field", async ({ page }) => {
+    await open(page, "/components/unit-field");
+    await amount(page).fill("8");
+    await expect(amount(page)).not.toHaveAttribute("aria-invalid", "true");
+    await pick(page, "days");
+    const error = demo(page).locator(".glim-field-error");
+    await expect(error).toHaveText("A run ends after seven days at the latest.");
+    await expect(amount(page)).toHaveAttribute("aria-invalid", "true");
+    expect(await amount(page).getAttribute("aria-describedby")).toContain((await error.getAttribute("id"))!);
+    expect((await error.boundingBox())!.y).toBeGreaterThanOrEqual((await box(page).boundingBox())!.y + (await box(page).boundingBox())!.height);
+  });
+
+  test("[unit-disabled] a disabled field refuses both", async ({ page }) => {
+    await open(page, "/components/unit-field");
+    const field = demo(page).locator(".glim-unit-field").nth(1);
+    await expect(field.getByRole("spinbutton")).toBeDisabled();
+    await expect(field.getByRole("combobox")).toBeDisabled();
+    await expect(field.locator(".glim-select-value > *").first()).toHaveText("seconds");
+  });
+
+  test("[unit-touch] under a finger the unit is as tall as a button", async ({ browser, browserName }) => {
+    test.skip(browserName === "firefox", "Firefox has no touch emulation");
+    const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    await open(page, "/components/unit-field");
+    const u = (await unit(page).boundingBox())!;
+    const arrows = (await box(page).locator(".glim-num-steppers").boundingBox())!;
+    expect(u.height).toBe((await amount(page).boundingBox())!.height);
+    expect(u.x + u.width).toBeLessThanOrEqual(arrows.x + 1);
+    expect(await unit(page).evaluate((e) => [...e.children].every((c) => c.scrollWidth <= c.clientWidth + 1))).toBe(true);
+    await context.close();
+  });
+});
+
 test.describe("RateField", () => {
   const demo = (page: Page) => stage(page, "RateFieldBasic");
   const field = (page: Page) => demo(page).getByRole("spinbutton", { name: "Bandwidth limit" });
@@ -4189,6 +4334,22 @@ test.describe("FieldRow", () => {
     expect(look.second[0]).toBe(look.second[1]);
     expect(look.second[0]).toBeGreaterThan(look.first[0] + 100);
     expect(look.wide).toEqual([look.first[0], 0]);
+  });
+
+  test("[row-group-error] an error under a field leaves the name on the field's line", async ({ page }) => {
+    await open(page, "/components/unit-field");
+    const row = stage(page, "UnitFieldGroup").locator(".glim-field-row").first();
+    const off = () =>
+      row.evaluate((r) => {
+        const middle = (el: Element) => el.getBoundingClientRect().top + el.getBoundingClientRect().height / 2;
+        return Math.abs(middle(r.querySelector(".glim-field-row-label")!) - middle(r.querySelector(".glim-num-wrap")!));
+      });
+    expect(await off()).toBeLessThanOrEqual(1);
+    await row.getByRole("combobox").click();
+    await page.getByRole("option", { name: "days" }).click();
+    await expect(row.locator(".glim-field-error")).toBeVisible();
+    await settled(row.locator(".glim-field-error"));
+    expect(await off()).toBeLessThanOrEqual(1);
   });
 
   test("[row-group-phone] on a phone the fields break together and a switch stays", async ({ page }) => {

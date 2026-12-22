@@ -50,6 +50,7 @@ export * from "./Meter.tsx";
 export * from "./Notice.tsx";
 export * from "./NumberField.tsx";
 export * from "./RateField.tsx";
+export * from "./UnitField.tsx";
 export * from "./RunDays.tsx";
 export * from "./RunLegend.tsx";
 export * from "./RunStrip.tsx";

@@ -60,6 +60,7 @@ export { default as Meter, type MeterProps, type MeterSize, type MeterSpace, typ
 export { default as Notice, type NoticeProps, type NoticeText, type NoticeTone } from "./Notice.svelte";
 export { default as NumberField, type NumberFieldProps } from "./NumberField.svelte";
 export { default as RateField, type RateFieldProps, type RateFieldText, type RateUnit } from "./RateField.svelte";
+export { default as UnitField, type UnitChoice, type UnitFieldProps } from "./UnitField.svelte";
 export { default as RunDays, type RunDaysProps, type RunEntry, type RunPart, type RunState } from "./RunDays.svelte";
 export { default as RunLegend, type RunLegendProps } from "./RunLegend.svelte";
 export { default as RunStrip, type RunMark, type RunStripProps } from "./RunStrip.svelte";

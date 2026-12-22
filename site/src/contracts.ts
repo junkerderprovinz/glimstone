@@ -250,6 +250,20 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "rate-timetable", when: "The app hands in a timetable", then: "It stands as written, read-only, with Set one limit beside it, which hands the field back to one limit." },
     ],
   },
+  UnitField: {
+    pattern: { name: "Spinbutton", url: `${APG}spinbutton/` },
+    rows: [
+      { id: "unit-inside", when: "Always", then: "The unit stands inside the field between the number and the arrows and is part of the number's description." },
+      { id: "unit-pick", keys: ["ArrowDown", "Enter"], when: "Another unit is picked", then: "The number stays, so 5 minutes become 5 hours, and the field keeps its width." },
+      { id: "unit-list", when: "The units are open", then: "The list hangs below the field and ends where the field ends, on the left in a right-to-left language. It stays inside the card and leaves the number in sight." },
+      { id: "unit-group", when: "Number fields with and without a unit to pick stand in a FieldRowGroup", then: "They are all as wide as the widest, and on a phone they stand all beside their names or all under them." },
+      { id: "unit-tab", keys: ["Tab"], when: "Tab is pressed in the number", then: "Focus goes to the unit, which has a name of its own." },
+      { id: "unit-typed", when: "A number is typed", then: "The app hears every whole number in range. The field can be emptied and typed again, and leaving it shows the value in force." },
+      { id: "unit-error", when: "The app hands in an error", then: "It stands under the field, and the number turns invalid and is described by it." },
+      { id: "unit-disabled", when: "The field is disabled", then: "Neither the number nor the unit can be changed, and both stay readable." },
+      { id: "unit-touch", when: "The pointer is a finger", then: "The unit is as tall as a button, and its text and the arrows fit side by side." },
+    ],
+  },
   NumberField: {
     pattern: { name: "Spinbutton", url: `${APG}spinbutton/` },
     rows: [
@@ -395,6 +409,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "row-many", when: "The row holds more than one control", then: "They stand together at the row's end." },
       { id: "row-group", when: "Rows stand in a FieldRowGroup", then: "Their names share one column as wide as the longest, so growing fields start at one edge." },
       { id: "row-group-phone", when: "A FieldRowGroup stands in a window narrower than 600px", then: "The rows wrap. Once one field has no room beside its name, every field of the group moves under its own and takes the whole line. Switches and values stay beside theirs." },
+      { id: "row-group-error", when: "A field in a FieldRowGroup shows an error under it", then: "The name stays on the field's line." },
       { id: "row-group-columns", when: "A FieldRowGroup has two columns", then: "Each column lines up its own names, and a wide row spans both." },
       { id: "row-narrow", when: "The row has no room for both", then: "The control moves under the label and takes the whole line." },
     ],
