@@ -54,6 +54,19 @@ async function centre(el: Locator) {
   await el.page().evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
 }
 
+// Chromium runs the script before <html> exists and Firefox after, so it sets
+// the direction at once where it can and waits for <html> otherwise.
+function rightToLeft(page: Page) {
+  return page.addInitScript(() => {
+    const rtl = () => {
+      if (!document.documentElement) return false;
+      document.documentElement.dir = "rtl";
+      return true;
+    };
+    if (!rtl()) new MutationObserver((_, watch) => rtl() && watch.disconnect()).observe(document, { childList: true });
+  });
+}
+
 // For a demo built without a framework, which the React runs cover for all four.
 function noFramework() {
   test.beforeEach(({}, info) => test.skip(info.project.metadata.fw !== "react", "Built without a framework"));
@@ -1028,18 +1041,7 @@ test.describe("Select with submenus", () => {
 });
 
 test.describe("Select right to left", () => {
-  test.beforeEach(async ({ page }) => {
-    // Chromium runs the script before <html> exists and Firefox after, so it
-    // sets the direction at once where it can and waits for <html> otherwise.
-    await page.addInitScript(() => {
-      const rtl = () => {
-        if (!document.documentElement) return false;
-        document.documentElement.dir = "rtl";
-        return true;
-      };
-      if (!rtl()) new MutationObserver((_, watch) => rtl() && watch.disconnect()).observe(document, { childList: true });
-    });
-  });
+  test.beforeEach(({ page }) => rightToLeft(page));
 
   test("[select-rtl] lines up on the right and opens submenus to the left", async ({ page }) => {
     await open(page, "/components/select");
@@ -7686,8 +7688,8 @@ test.describe("AutoBackupCard", () => {
   test("[backup-tiles] the schedule stands in three one-line tiles of one width, the name at the start and the field at the end", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await open(page, "/components/auto-backup-card");
-    await expect(demo(page).locator(".glim-backup-tile-label")).toHaveText(["Every … days", "At", "Keep"]);
-    await expect(demo(page).locator(".glim-backup-tile .glim-info-icon")).toHaveCount(3);
+    await expect(demo(page).locator(".glim-backup-tile-label")).toHaveText(["Interval", "At", "Keep"]);
+    await expect(demo(page).locator(".glim-backup-tile .glim-info-icon")).toHaveCount(0);
     const widths = await demo(page).locator(".glim-backup-tile").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
     expect(new Set(widths).size).toBe(1);
     const tops = await demo(page).locator(".glim-backup-tile").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
@@ -7701,15 +7703,15 @@ test.describe("AutoBackupCard", () => {
         return { start: Math.round(start), end: Math.round(t.right - field.right), centred: Math.abs(label.top + label.height / 2 - (field.top + field.height / 2)) < 1, height: Math.round(t.height - field.height) };
       }),
     );
-    for (const row of rows) expect(row).toEqual({ start: 16, end: 16, centred: true, height: 24 });
-    await expect(tile(page, "Every … days").getByRole("spinbutton", { name: "Days between backups" })).toHaveValue("1");
+    for (const row of rows) expect(row).toEqual({ start: 12, end: 12, centred: true, height: 24 });
+    await expect(tile(page, "Interval").getByRole("spinbutton", { name: "Days between backups" })).toHaveValue("1");
     await expect(demo(page).locator(".glim-backup-folder-label")).toHaveText("Folder");
     expect(await ground(demo(page).locator(".glim-backup-tile").first())).toBe(await ground(status(page)));
   });
 
   test("[backup-schedule] a count saves once it is whole and in range, and can be emptied on the way", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    const days = tile(page, "Every … days").locator("input");
+    const days = tile(page, "Interval").locator("input");
     await days.fill("");
     await expect(days).toHaveValue("");
     await days.fill("14");
@@ -7834,7 +7836,7 @@ test.describe("AutoBackupCard", () => {
   test("[backup-no-time] a schedule without a time of day has no At tile and names no next copy", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
     const sealed = stage(page, "AutoBackupCardSealed");
-    await expect(sealed.locator(".glim-backup-tile-label")).toHaveText(["Every … days", "Keep"]);
+    await expect(sealed.locator(".glim-backup-tile-label")).toHaveText(["Interval", "Keep"]);
     await expect(sealed.locator(".glim-backup-line")).toHaveText("Backed up 3 hours ago");
     await expect(tile(page, "At")).toHaveCount(1);
   });
