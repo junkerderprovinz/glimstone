@@ -522,11 +522,21 @@ test.describe("ConfirmDialog", () => {
 
   test("[dialog-leave] the window leaves softly and the page is free at once", async ({ page }) => {
     await openDialog(page);
-    await page.keyboard.press("Escape");
     const copy = page.locator(".glim-modal-backdrop[data-leaving]");
-    await expect(copy).toHaveCount(1);
-    await expect(copy).toHaveAttribute("aria-hidden", "true");
-    expect(await copy.evaluate((c) => (c as HTMLElement).inert && c.getAnimations({ subtree: true }).some((a) => (a as CSSAnimation).animationName === "glim-leave-drop"))).toBe(true);
+    // The copy lives for a few frames, so the page itself looks at it as it appears.
+    const leaving = await page.evaluateHandle(() => ({
+      seen: new Promise((resolve) => {
+        new MutationObserver((_, observer) => {
+          const c = document.querySelector<HTMLElement>(".glim-modal-backdrop[data-leaving]");
+          if (!c) return;
+          observer.disconnect();
+          const drops = c.getAnimations({ subtree: true }).some((a) => (a as CSSAnimation).animationName === "glim-leave-drop");
+          resolve({ hidden: c.ariaHidden, inert: c.inert, drops });
+        }).observe(document.body, { childList: true, subtree: true, attributes: true });
+      }),
+    }));
+    await page.keyboard.press("Escape");
+    expect(await leaving.evaluate((l) => l.seen)).toEqual({ hidden: "true", inert: true, drops: true });
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(copy).toHaveCount(0);
     await relook(page, { motion: "off" });
