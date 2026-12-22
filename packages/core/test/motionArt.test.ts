@@ -210,6 +210,28 @@ test("a picture's stone shade stands off a window on the dark ramps", () => {
   }
 });
 
+/** The light half of a stone step, as its oklch lightness. */
+function lightL(body: string, name: string): number {
+  return Number(body.match(new RegExp(`--${name}: light-dark\\(oklch\\(from var\\(--tone\\) ([\\d.]+)`))![1]);
+}
+
+/** The lightness of a picture role on the light ramp, a stone step mixed with the text. */
+function lightMix(art: string, stones: string, role: string, step: string): number {
+  const share = Number(art.match(new RegExp(`--art-${role}: light-dark\\(color-mix\\(in oklab, var\\(--${step}\\) (\\d+)%, var\\(--stone-text\\)\\), var\\(--${step}\\)\\);`))![1]) / 100;
+  return share * lightL(stones, step) + (1 - share) * lightL(stones, 'stone-text');
+}
+
+test("a picture's stone stands well off a card and a tile on the light ramp", () => {
+  const art = rule('.glim-art').body;
+  const stones = ruleSetting('[data-theme]', '--stone-surface3');
+  const tile = lightL(stones, 'stone-surface2');
+  const stone = lightMix(art, stones, 'stone', 'stone-surface3');
+  const deep = lightMix(art, stones, 'deep', 'stone-ground');
+  assert.ok(tile - stone >= 0.2, `stone ${stone.toFixed(3)} against tile ${tile}`);
+  assert.ok(tile - deep >= 0.05, `opening ${deep.toFixed(3)} against tile ${tile}`);
+  assert.ok(deep - stone >= 0.15, `opening ${deep.toFixed(3)} against stone ${stone.toFixed(3)}`);
+});
+
 test('every picture colour role can colour a gradient stop', () => {
   for (const role of ['accent', 'accent-shade', 'stone', 'stone-shade', 'deep', 'detail', 'cut', 'ok', 'ok-shade']) {
     assert.match(rule(`.glim-art-stop-${role}`).body, new RegExp(`stop-color: var\\(--art-${role}\\);`), role);

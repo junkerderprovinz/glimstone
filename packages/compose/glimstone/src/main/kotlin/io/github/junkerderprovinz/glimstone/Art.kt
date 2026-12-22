@@ -236,15 +236,17 @@ fun artScenePose(t: Float, motion: GlimMotion): ArtScenePose {
 internal class ArtPalette(colors: GlimColors, current: Color) {
     private val light = colors.isLight
     private val accent = if (light) colors.accent else oklabMix(colors.accent, colors.accentInk)
-    private val stoneShade = oklabMix(colors.stoneSurface3, colors.stoneGround, if (colors.ramp == GlimRamp.Dark) 0.75f else 0.55f)
+    private val stone = if (light) oklabMix(colors.stoneSurface3, colors.stoneText, 0.72f) else colors.stoneSurface3
+    private val deep = if (light) oklabMix(colors.stoneGround, colors.stoneText, 0.88f) else colors.stoneGround
+    private val stoneShade = oklabMix(stone, deep, if (colors.ramp == GlimRamp.Dark) 0.75f else 0.55f)
     private val values = ArtPaint.entries.associateWith {
         when (it) {
             ArtPaint.Accent -> accent
             ArtPaint.AccentShade ->
                 if (light) oklabMix(colors.accent, colors.accentInk, bLightness = 0.8f) else oklabMix(accent, Color.Black, 0.76f)
-            ArtPaint.Stone -> colors.stoneSurface3
+            ArtPaint.Stone -> stone
             ArtPaint.StoneShade -> stoneShade
-            ArtPaint.Deep -> colors.stoneGround
+            ArtPaint.Deep -> deep
             ArtPaint.Detail -> colors.stoneTextMuted
             ArtPaint.Cut -> colors.stoneText
             ArtPaint.Ok -> colors.statusOkSolid

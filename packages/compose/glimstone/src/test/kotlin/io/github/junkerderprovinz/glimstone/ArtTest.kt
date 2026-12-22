@@ -1,5 +1,7 @@
 package io.github.junkerderprovinz.glimstone
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -99,6 +101,26 @@ class ArtTest {
         assertEquals(-1.25f * calm.artTilt, start.rotateY, 1e-4f)
         assertEquals(ArtScenePose.Rest, artScenePose(dur * 2.4f, calm))
     }
+
+    @Test
+    fun aPicturesStoneStandsWellOffATileOnTheLightRamp() {
+        val palette = ArtPalette(GlimColors.Light, GlimColors.Light.stoneText)
+        val tile = lightness(GlimColors.Light.stoneSurface2)
+        val stone = lightness(palette[ArtPaint.Stone])
+        val deep = lightness(palette[ArtPaint.Deep])
+        assertTrue("stone $stone against tile $tile", tile - stone >= 0.2)
+        assertTrue("opening $deep against tile $tile", tile - deep >= 0.05)
+        assertTrue("opening $deep against stone $stone", deep - stone >= 0.15)
+    }
+
+    @Test
+    fun theDarkRampDrawsInItsOwnStone() {
+        val palette = ArtPalette(GlimColors.Dark, GlimColors.Dark.stoneText)
+        assertEquals(GlimColors.Dark.stoneSurface3, palette[ArtPaint.Stone])
+        assertEquals(GlimColors.Dark.stoneGround, palette[ArtPaint.Deep])
+    }
+
+    private fun lightness(color: Color) = color.convert(ColorSpaces.Oklab).red.toDouble()
 
     @Test
     fun theHousePicturesAreAllThere() {

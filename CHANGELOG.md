@@ -2,6 +2,18 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.3.1 - Unreleased
+
+The house pictures stand out on the light theme.
+
+## 🧩 Adopting apps
+
+- **An app that darkened the light pictures itself drops its own values.** `--art-stone` and `--art-deep` carry the darker tones now, and so does `GlimArt` for Jetpack Compose. An app with its own copy of `tokens.css` takes it again.
+
+## 🎨 Design
+
+- **The pictures are darker on the light theme.** Their grey parts and openings lay so close to the card behind them that half a picture faded away. They stand well off it now, on the web and in Jetpack Compose. The dark and OLED themes look as before.
+
 ## 5.3.0 - 2026-12-21
 
 GlimStone 5.3.0 adds what an app needs to show its storage targets, its runs and its history: run strips and run days, a space meter, connection rows with a state, conflict sides, a folder window and a rate field. An app that pairing put in a fortress can step out and rejoin, the instance card is built as a connected service is, and GlimStone comes for Jetpack Compose. A confirmation asks on its own button, `RelayCard` can follow a relay of its group and ask for this instance's address, the automatic backups card opens with a status band, file sizes count in steps of 1024, and `IconResume`, `IconViewList` and `IconConflict` join the glyphs.
