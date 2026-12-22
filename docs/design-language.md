@@ -913,6 +913,16 @@ An app that keeps copies of its settings on a schedule shows them in one card, "
 - **The app words its own failures.** Each one it hands in stands as a red line under the status band, next to what it is about.
 - **The app's own buttons stand alone at the card's end**, on the right, with no heading and no line above them, such as Export and Import. They are actions on the same settings, and a heading over two buttons only makes the card longer.
 
+## The encryption card
+
+An app that encrypts what it keeps says so in one card, "Encryption". `EncryptionCard` draws it. The app hands in how its key is kept, its name and the call that makes new codes.
+
+- **A band comes first**, in the shape of the backups card's: a padlock, a heading and a line. "Everything is encrypted" wears the accent and a closed padlock. "Not encrypted" takes the warning tint and an open one, and its line says what turns the encryption on: a password, or one sign-in where a password is set but nobody has signed in with it since. "The key is not protected" takes the warning tint and the open padlock too. The app encrypts by then, but found nothing on the machine to lock its own key with, so a copy of the folder still opens.
+- **A row says how many recovery codes are left**, or that there are none yet, and its (i) says what a code is for. Without encryption the row and its button are gone, since a code would have nothing to open.
+- **New codes end the old ones.** While some are left, the button asks for a second press (`ConfirmButton`). The first codes are made on one press.
+- **The codes show once, one to a line**, in a window with Copy all, Download and "I've saved them". A press beside the window does nothing, because the codes cannot be shown again. The file is named after the app, such as `bravo-codes.txt`, and an app in a desktop window can ask where to save it (`onDownload`).
+- **While the sign-in is off nobody can make codes** (`signedOff`). The button stays, disabled and at the same width, and its bubble says to turn the sign-in on first.
+
 ## The unit field
 
 Some durations are seconds in one app and hours in the next, and a field that counts everything in seconds makes people multiply. `UnitField` is a number field whose unit can be picked in the place where a fixed unit would stand.

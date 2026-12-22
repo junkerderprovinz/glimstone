@@ -1190,6 +1190,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "encryption-card",
+        en: "Encryption card",
+        de: "Verschlüsselungskarte",
+        proposal: true,
+        code: ["EncryptionCard", "encryptionBand", ".glim-backup-guard"],
+        components: ["EncryptionCard"],
+        text: {
+          en: "The settings card that says whether an app encrypts what it keeps, how many recovery codes are left, and makes new ones.",
+          de: "Die Einstellungskarte, die sagt, ob eine App ihre Daten verschlüsselt und wie viele Wiederherstellungscodes übrig sind. Neue Codes macht sie auch.",
+        },
+      },
+      {
         id: "conflict-sides",
         en: "Conflict sides",
         de: "Konfliktseiten",

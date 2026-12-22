@@ -1724,6 +1724,60 @@ const form = computed(() => relayFormOf(relay));
   );
 }
 
+export function EncryptionCardPage() {
+  return (
+    <>
+      <p className="lead">
+        The settings card "Encryption" of an app that encrypts what it keeps: a band that says whether it does, and the
+        recovery codes that open the settings when the password is gone.
+      </p>
+      <Head file="react/EncryptionCard.tsx" />
+      <Demo name="EncryptionCardBasic" />
+      <Usage
+        code={`import { EncryptionCard } from "@glimstone/react";
+import { componentText } from "@glimstone/core";
+
+<EncryptionCard
+  encryption={{ sealed: key.sealed, readable: key.readable, codes: key.codes }}
+  passwordSet={me.password}
+  signedOff={me.via === "noSignIn"}
+  onNewCodes={async () => (await post("/api/key/codes")).codes}
+  notify={toast}
+  text={componentText(lang).encryptionCard}
+  app="Bravo"
+/>`}
+      />
+      <H2>The band</H2>
+      <p>
+        <code>encryption.sealed</code> says that a password encrypts what the app keeps, and <code>readable</code> that
+        the app's key still lies in the settings folder in clear. The band wears the accent only when both are as they
+        should be. <code>passwordSet</code> tells an app whose password has not encrypted anything yet, because nobody
+        has signed in with it since, from one without a password. The line then asks for one sign-in.
+      </p>
+      <Demo name="EncryptionCardStates" />
+      <H2>The recovery codes</H2>
+      <p>
+        <code>onNewCodes</code> makes the codes and hands them over, and the window shows them once. It answers{" "}
+        <code>null</code> when nothing was made and the app has already said why, such as a password question that was
+        cancelled. A rejection's message goes to <code>notify</code> and shakes the button. The download saves{" "}
+        <code>bravo-codes.txt</code> with one code a line. A desktop window that asks where to save hands in{" "}
+        <code>onDownload</code>.
+      </p>
+      <H2>Rules</H2>
+      <ul>
+        <li>New codes end the old ones, so the button asks for a second press as long as there are any.</li>
+        <li>The codes' window closes only through "I've saved them" and its X, never by a press beside it.</li>
+        <li>Without encryption the codes are gone, since there is nothing for them to open.</li>
+        <li>While the sign-in is off (<code>signedOff</code>) the button waits, and its bubble says to turn the sign-in on first.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="EncryptionCard" />
+      <H2>API</H2>
+      <PropsTable of="EncryptionCard" />
+    </>
+  );
+}
+
 export function SignInTilePage() {
   return (
     <>

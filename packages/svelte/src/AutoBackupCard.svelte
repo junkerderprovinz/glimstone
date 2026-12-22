@@ -50,6 +50,7 @@
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import ConfirmButton from "./ConfirmButton.svelte";
+  import GuardLock from "./GuardLock.svelte";
   import InfoBubble from "./InfoBubble.svelte";
   import NumberField from "./NumberField.svelte";
   import PasswordField from "./PasswordField.svelte";
@@ -204,10 +205,7 @@
   {/if}
 
   <div class={guard.tone === "warn" ? "glim-backup-guard glim-backup-guard--warn" : "glim-backup-guard"}>
-    <svg class="glim-backup-lock" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-      <path d={backupShackle(lockedBy)} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-      <rect x="4" y="10" width="16" height="12" rx="2.5" fill="currentColor" />
-    </svg>
+    <GuardLock shackle={backupShackle(lockedBy)} />
     <div class="glim-backup-guard-text">
       <p class="glim-backup-guard-title">{guard.title}</p>
       {#if guard.line}

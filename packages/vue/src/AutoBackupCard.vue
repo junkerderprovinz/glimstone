@@ -19,6 +19,7 @@ import {
 import Button from "./Button.vue";
 import Card from "./Card.vue";
 import ConfirmButton from "./ConfirmButton.vue";
+import GuardLock from "./GuardLock.vue";
 import InfoBubble from "./InfoBubble.vue";
 import NumberField from "./NumberField.vue";
 import PasswordField from "./PasswordField.vue";
@@ -187,10 +188,7 @@ function lock(password: string) {
     </template>
 
     <div :class="guard.tone === 'warn' ? 'glim-backup-guard glim-backup-guard--warn' : 'glim-backup-guard'">
-      <svg class="glim-backup-lock" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-        <path :d="backupShackle(lockedBy)" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-        <rect x="4" y="10" width="16" height="12" rx="2.5" fill="currentColor" />
-      </svg>
+      <GuardLock :shackle="backupShackle(lockedBy)" />
       <div class="glim-backup-guard-text">
         <p class="glim-backup-guard-title">{{ guard.title }}</p>
         <p v-if="guard.line" class="glim-backup-guard-line">{{ guard.line }}</p>

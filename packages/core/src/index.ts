@@ -1,6 +1,7 @@
 export * from "./accordion.ts";
 export * from "./autoBackupCard.ts";
 export * from "./backupCard.ts";
+export * from "./encryptionCard.ts";
 export * from "./announce.ts";
 export * from "./angleSlider.ts";
 export * from "./appearance.ts";

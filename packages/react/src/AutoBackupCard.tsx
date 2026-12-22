@@ -18,6 +18,7 @@ import {
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
+import { GuardLock } from "./guardLock.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
 import { NumberField } from "./NumberField.tsx";
 import { PasswordField } from "./PasswordField.tsx";
@@ -72,15 +73,6 @@ export interface AutoBackupCardProps {
   labelKeys?: Partial<AutoBackupCardLabelKeys>;
   /** Buttons of the app's own, such as Export and Import, alone at the card's end. */
   children?: ReactNode;
-}
-
-function Lock({ shackle }: { shackle: string }) {
-  return (
-    <svg className="glim-backup-lock" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-      <path d={shackle} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-      <rect x="4" y="10" width="16" height="12" rx="2.5" fill="currentColor" />
-    </svg>
-  );
 }
 
 function Tile({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
@@ -220,7 +212,7 @@ export function AutoBackupCard({
       )}
 
       <div className={guard.tone === "warn" ? "glim-backup-guard glim-backup-guard--warn" : "glim-backup-guard"}>
-        <Lock shackle={backupShackle(lockedBy)} />
+        <GuardLock shackle={backupShackle(lockedBy)} />
         <div className="glim-backup-guard-text">
           <p className="glim-backup-guard-title">{guard.title}</p>
           {guard.line && <p className="glim-backup-guard-line">{guard.line}</p>}

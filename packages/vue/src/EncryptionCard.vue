@@ -1,0 +1,118 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, shallowRef, watch } from "vue";
+import {
+  createEncryptionCardFlow,
+  encryptionBand,
+  encryptionCodesLeft,
+  ENCRYPTION_CARD_KEYS,
+  showTileRefusal,
+  withApp,
+  type EncryptionCardLabelKeys,
+  type EncryptionCardText,
+  type EncryptionKey,
+  type ToastSeverity,
+} from "@glimstone/core";
+import Button from "./Button.vue";
+import Card from "./Card.vue";
+import ConfirmButton from "./ConfirmButton.vue";
+import FieldRow from "./FieldRow.vue";
+import FieldRowGroup from "./FieldRowGroup.vue";
+import GuardLock from "./GuardLock.vue";
+import Window from "./Window.vue";
+import type { WindowAction } from "./windowParts";
+
+// The settings card "Encryption" ("The encryption card" in the design
+// language): a band that says whether what the app keeps is encrypted, and the
+// recovery codes with the window that shows new ones once.
+const props = withDefaults(
+  defineProps<{
+    /** How the app's key is kept, as the app read it. */
+    encryption: EncryptionKey;
+    /** Whether a password is set, which tells one nobody has signed in with yet from none at all. */
+    passwordSet?: boolean;
+    /** Nobody is signed in, since the sign-in is turned off, so new codes wait for it. */
+    signedOff?: boolean;
+    /** Makes new recovery codes and hands them over, or null when nothing was made and the app has said why. A rejection's message goes to `notify`. */
+    onNewCodes: () => Promise<readonly string[] | null>;
+    /** Saves the codes as a file in place of the browser's download, for a desktop window that asks where. */
+    onDownload?: (name: string, content: string) => void;
+    /** Puts what was copied, or why no codes were made, into the app's toasts. */
+    notify?: (message: string, severity: ToastSeverity) => void;
+    /** The card's words, `componentText(lang).encryptionCard` or the app's own. */
+    text: EncryptionCardText;
+    /** The app's name, for the sentences that say it and the file of codes. */
+    app: string;
+    /** The card's rainbow position. */
+    hueIndex?: number;
+    labelKeys?: Partial<EncryptionCardLabelKeys>;
+  }>(),
+  { passwordSet: false, signedOff: false },
+);
+
+const flow = createEncryptionCardFlow(() => props);
+const s = shallowRef(flow.state());
+onBeforeUnmount(flow.subscribe(() => (s.value = flow.state())));
+watch(
+  () => s.value.refusal?.count,
+  (_, __, onCleanup) => onCleanup(showTileRefusal(s.value.refusal)),
+  { flush: "post" },
+);
+const keys = computed<EncryptionCardLabelKeys>(() => ({ ...ENCRYPTION_CARD_KEYS, ...props.labelKeys }));
+const band = computed(() => encryptionBand(props.encryption, props.passwordSet, props.text, props.app));
+const actions = computed<WindowAction[]>(() => [
+  { label: props.text.copy, labelKey: keys.value.copy, onClick: () => (void flow.copy(), false) },
+  { label: props.text.download, labelKey: keys.value.download, onClick: () => (flow.download(), false) },
+  { label: props.text.saved, labelKey: keys.value.saved, primary: true, wayOut: true },
+]);
+</script>
+
+<template>
+  <Card data-glim="EncryptionCard" :title="text.title" :hint="withApp(text.hint, app)" :hue-index="hueIndex" data-signin-card="encryption">
+    <div class="glim-signin-tile-body">
+      <div :class="band.tone === 'warn' ? 'glim-backup-guard glim-backup-guard--warn' : 'glim-backup-guard'">
+        <GuardLock :shackle="band.shackle" />
+        <div class="glim-backup-guard-text">
+          <p class="glim-backup-guard-title">{{ band.title }}</p>
+          <p class="glim-backup-guard-line">{{ band.line }}</p>
+        </div>
+      </div>
+      <template v-if="encryption.sealed">
+        <FieldRowGroup>
+          <FieldRow :label="text.codes" :hint="text.codesHint" :value="encryptionCodesLeft(encryption.codes, text)" />
+        </FieldRowGroup>
+        <div class="glim-signin-tile-foot glim-empty-foot">
+          <ConfirmButton
+            v-if="encryption.codes > 0"
+            :label="text.codesAgain"
+            :label-key="keys.again"
+            verb="overwrite"
+            :text="text.confirmButton"
+            :busy="s.busy"
+            :disabled="signedOff"
+            :title="signedOff ? text.codesSignIn : undefined"
+            data-signin-tile="encryption-codes"
+            @confirm="flow.make()"
+          />
+          <Button
+            v-else
+            :label="text.codesNew"
+            :label-key="keys.create"
+            :busy="s.busy"
+            :disabled="signedOff"
+            :title="signedOff ? text.codesSignIn : undefined"
+            data-signin-tile="encryption-codes"
+            @click="flow.make()"
+          />
+        </div>
+      </template>
+    </div>
+    <Window v-if="s.codes" :title="text.codes" :text="{ cancel: text.saved, close: text.saved }" :close-on-backdrop="false" :actions="actions" @close="flow.close()">
+      <div class="glim-signin-tile-body">
+        <p class="glim-signin-tile-text">{{ text.codesText }}</p>
+        <ul class="glim-signin-tile-codes glim-signin-tile-codes--long">
+          <li v-for="code in s.codes" :key="code">{{ code }}</li>
+        </ul>
+      </div>
+    </Window>
+  </Card>
+</template>

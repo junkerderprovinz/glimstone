@@ -1022,6 +1022,18 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "notify-phone", when: "The window is a phone's, 390px wide", then: "The card and a channel's form fit without a sideways scroll." },
     ],
   },
+  EncryptionCard: {
+    rows: [
+      { id: "encryption-band", when: "Always", then: "A band at the top says whether everything is encrypted. It wears the accent when it is, and the warning tint while the key lies open or nothing is encrypted, with its padlock standing open." },
+      { id: "encryption-codes", when: "Everything is encrypted", then: "A row says how many recovery codes are left, and the button for new ones stands at the end of the card's foot." },
+      { id: "encryption-off", when: "Nothing is encrypted", then: "The band says what turns the encryption on, a password or one sign-in, and the codes are gone." },
+      { id: "encryption-again", when: "New codes are asked for while old ones are left", then: "The button asks once more, since the old ones stop working." },
+      { id: "encryption-window", when: "The codes are made", then: "A window shows them once, one to a line. It stays open through Copy all, Download and a press beside it, and closes through I've saved them." },
+      { id: "encryption-signed-off", when: "The sign-in is off", then: "The button is disabled, and its bubble says to turn the sign-in on first." },
+      { id: "encryption-one-width", when: "The button for new codes is disabled", then: "It is as wide as while it can be pressed." },
+      { id: "encryption-phone", when: "The window is a phone's, 390px wide", then: "The card and the codes' window fit without a sideways scroll." },
+    ],
+  },
   AutoBackupCard: {
     rows: [
       { id: "backup-status", when: "Always", then: "A band at the top holds the switch, what the card is doing, how long ago the newest copy was made and when the next is due, and a bar with a pill per copy kept: filled for those there, dashed for the next." },

@@ -37,6 +37,7 @@ import type { ConflictSidesText } from "./conflictSides.ts";
 import type { FolderWindowText } from "./folderWindow.ts";
 import { autoBackupCardText, type AutoBackupCardText } from "./autoBackupCard.ts";
 import { backupCardText, type BackupCardText } from "./backupCard.ts";
+import { encryptionCardText, type EncryptionCardText } from "./encryptionCard.ts";
 import type { SignInSwitchText } from "./signInTile.ts";
 import { settingsNavText, type SettingsNavText } from "./settingsNav.ts";
 import { listGroupText, type ListGroupText } from "./listGroup.ts";
@@ -126,6 +127,7 @@ export interface ComponentText {
   folderWindow: FolderWindowText;
   autoBackupCard: AutoBackupCardText;
   backupCard: BackupCardText;
+  encryptionCard: EncryptionCardText;
   /** The words of the sign-in tile's switch that turns the sign-in off. */
   signInSwitch: SignInSwitchText;
   versionCard: VersionCardText;
@@ -181,6 +183,7 @@ export function componentText(lang: string): ComponentText {
     folderWindow: w.folderWindow,
     autoBackupCard: autoBackupCardText(w),
     backupCard: backupCardText(w),
+    encryptionCard: encryptionCardText(w),
     signInSwitch: w.signInSwitch,
     versionCard: versionCardText(w.versionCard, code),
     componentsCard: componentsCardText(w.componentsCard),

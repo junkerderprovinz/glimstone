@@ -7821,6 +7821,102 @@ test.describe("NotifyCard", () => {
   });
 });
 
+test.describe("EncryptionCard", () => {
+  const demo = (page: Page) => stage(page, "EncryptionCardBasic");
+  const state = (page: Page, n: number) => stage(page, "EncryptionCardStates").locator('[data-glim="EncryptionCard"]').nth(n);
+  const title = (card: Locator) => card.locator(".glim-backup-guard-title");
+  const line = (card: Locator) => card.locator(".glim-backup-guard-line");
+  const codes = (page: Page) => page.getByRole("dialog", { name: "Recovery codes" });
+
+  async function make(page: Page) {
+    await demo(page).getByRole("button", { name: "Make new ones" }).click();
+    await demo(page).locator('[data-glim="ConfirmButton"] button').click();
+    await expect(codes(page)).toBeVisible();
+  }
+
+  test("[encryption-band] the band wears the accent only while everything is encrypted", async ({ page }) => {
+    await open(page, "/components/encryption-card");
+    await expect(title(demo(page))).toHaveText("Everything is encrypted");
+    await expect(demo(page).locator(".glim-backup-guard--warn")).toHaveCount(0);
+    await expect(title(state(page, 2))).toHaveText("The key is not protected");
+    await expect(state(page, 2).locator(".glim-backup-guard--warn")).toHaveCount(1);
+    await expect(title(state(page, 0))).toHaveText("Not encrypted");
+    await expect(state(page, 0).locator(".glim-backup-guard--warn")).toHaveCount(1);
+    const shackle = (card: Locator) => card.locator(".glim-backup-lock path").getAttribute("d");
+    expect(await shackle(state(page, 2))).toBe(await shackle(state(page, 0)));
+    expect(await shackle(state(page, 2))).not.toBe(await shackle(demo(page)));
+  });
+
+  test("[encryption-codes] the codes left stand in a row over the button at the end", async ({ page }) => {
+    await open(page, "/components/encryption-card");
+    await expect(demo(page).locator('[data-glim="FieldRow"]')).toContainText("Unused: 4");
+    const foot = (await demo(page).locator(".glim-signin-tile-foot").boundingBox())!;
+    const button = (await demo(page).getByRole("button", { name: "Make new ones" }).boundingBox())!;
+    expect(Math.abs(foot.x + foot.width - (button.x + button.width))).toBeLessThanOrEqual(1);
+    await expect(state(page, 2).locator('[data-glim="FieldRow"]')).toContainText("None yet");
+    await expect(state(page, 2).getByRole("button", { name: "Create codes" })).toBeEnabled();
+  });
+
+  test("[encryption-off] without encryption the band says what turns it on, and the codes are gone", async ({ page }) => {
+    await open(page, "/components/encryption-card");
+    await expect(line(state(page, 0))).toContainText("password");
+    await expect(line(state(page, 1))).toContainText(/sign out/i);
+    for (const n of [0, 1]) {
+      await expect(state(page, n).locator('[data-glim="FieldRow"]')).toHaveCount(0);
+      await expect(state(page, n).locator(".glim-btn")).toHaveCount(0);
+    }
+  });
+
+  test("[encryption-again] new codes ask once more while old ones are left", async ({ page }) => {
+    await open(page, "/components/encryption-card");
+    await demo(page).getByRole("button", { name: "Make new ones" }).click();
+    await page.waitForTimeout(500);
+    await expect(codes(page)).toHaveCount(0);
+    await demo(page).locator('[data-glim="ConfirmButton"] button').click();
+    await expect(codes(page)).toBeVisible();
+    await expect(demo(page).locator('[data-glim="FieldRow"]')).toContainText("Unused: 5");
+  });
+
+  test("[encryption-window] the codes stay until they are saved", async ({ page }) => {
+    await open(page, "/components/encryption-card");
+    await make(page);
+    await expect(codes(page).locator("li")).toHaveCount(5);
+    const tops = await codes(page).locator("li").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(5);
+    await codes(page).getByRole("button", { name: "Download" }).click();
+    await expect(demo(page).locator('[data-hook="said"]')).toHaveText("Saved bravo-codes.txt");
+    await codes(page).getByRole("button", { name: "Copy all" }).click();
+    await page.mouse.click(5, 5);
+    await expect(codes(page)).toBeVisible();
+    await codes(page).getByRole("button", { name: "I've saved them" }).last().click();
+    await expect(codes(page)).toHaveCount(0);
+  });
+
+  test("[encryption-signed-off] with the sign-in off the button says to turn it on first", async ({ page }) => {
+    await open(page, "/components/encryption-card");
+    const button = state(page, 3).getByRole("button", { name: "Make new ones" });
+    await expect(button).toBeDisabled();
+    await centre(button);
+    await button.hover({ force: true });
+    await expect(page.locator(".glim-bubble", { hasText: "Turn the sign-in on first" })).toBeVisible();
+  });
+
+  test("[encryption-one-width] the button is as wide while it is disabled", async ({ page }) => {
+    await open(page, "/components/encryption-card");
+    const width = async (card: Locator) => (await card.getByRole("button", { name: "Make new ones" }).boundingBox())!.width;
+    expect(await width(state(page, 3))).toBeCloseTo(await width(demo(page)), 0);
+  });
+
+  test("[encryption-phone] the card and its window fit a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/encryption-card");
+    const fits = (el: Locator) => el.evaluate((e) => e.scrollWidth <= e.clientWidth + 1);
+    expect(await fits(demo(page).locator('[data-glim="EncryptionCard"]'))).toBe(true);
+    await make(page);
+    expect(await fits(codes(page))).toBe(true);
+  });
+});
+
 test.describe("AutoBackupCard", () => {
   const demo = (page: Page) => stage(page, "AutoBackupCardBasic");
   const status = (page: Page) => demo(page).locator(".glim-backup-status");

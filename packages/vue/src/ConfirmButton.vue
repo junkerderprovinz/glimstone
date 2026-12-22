@@ -29,6 +29,8 @@ const props = withDefaults(
     disabled?: boolean;
     busy?: boolean;
     compact?: boolean;
+    /** Extra explanation, or why it is unavailable; see Button. */
+    title?: string;
     /** @deprecated Every ConfirmButton rests as wide as its own words and grows to ask. */
     fit?: boolean;
   }>(),
@@ -74,6 +76,7 @@ function press() {
       :variant="variant"
       :size="size"
       :disabled="disabled"
+      :title="title"
       :busy="busy"
       :compact="compact && !armed"
       :keep-label="armed"

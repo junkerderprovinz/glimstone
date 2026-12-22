@@ -5158,6 +5158,11 @@
     font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
     font-variant-numeric: tabular-nums;
   }
+  /* The encryption card's codes are too long for two in a row. */
+  .glim-signin-tile-codes--long {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
 
   /* The notification card (NotifyCard): the channels as rows over the card's
      foot, and each channel's form in a window. */

@@ -71,9 +71,14 @@ function copiesLocked(lock: CopiesLock): boolean {
   return lock.passwordCall ? lock.locked : lock.sealed;
 }
 
+/** The shackle of a protection band's padlock, shut or standing open. */
+export function lockShackle(shut: boolean): string {
+  return shut ? "M7 10V7a5 5 0 0 1 10 0v3" : "M7 10V6a5 5 0 0 1 9.6-2";
+}
+
 /** The shackle of the band's padlock, which stands open until something locks the copies. */
 export function backupShackle(lock: CopiesLock): string {
-  return copiesLocked(lock) ? "M7 10V7a5 5 0 0 1 10 0v3" : "M7 10V6a5 5 0 0 1 9.6-2";
+  return lockShackle(copiesLocked(lock));
 }
 
 /**

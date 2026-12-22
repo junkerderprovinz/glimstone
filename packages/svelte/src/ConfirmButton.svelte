@@ -24,6 +24,8 @@
     disabled?: boolean;
     busy?: boolean;
     compact?: boolean;
+    /** Extra explanation, or why it is unavailable; see Button. */
+    title?: string;
     /** @deprecated Every ConfirmButton rests as wide as its own words and grows to ask. */
     fit?: boolean;
     class?: string;

@@ -255,6 +255,37 @@ export interface ComponentWords {
     /** The question over the app's check of a picked file, with "{file}". */
     reportAsk: string;
   };
+  encryptionCard: {
+    title: string;
+    /** "{app}". */
+    hint: string;
+    /** The band's heading and line while everything is encrypted. */
+    on: string;
+    onLine: string;
+    /** The heading without encryption, with the line for no password and for one nobody has signed in with yet. Both lines take "{app}". */
+    off: string;
+    offLine: string;
+    signInLine: string;
+    /** Encrypted, but with the key in clear beside it. The line takes "{app}". */
+    readable: string;
+    readableLine: string;
+    codes: string;
+    codesHint: string;
+    /** "{count}". */
+    codesLeft: string;
+    codesNone: string;
+    /** The button without codes, and with some that new ones replace. */
+    codesNew: string;
+    codesAgain: string;
+    /** On the greyed button while the sign-in is off. */
+    codesSignIn: string;
+    /** Above the new codes in their window. */
+    codesText: string;
+    copy: string;
+    copied: string;
+    download: string;
+    saved: string;
+  };
   signInSwitch: {
     title: string;
     label: string;
