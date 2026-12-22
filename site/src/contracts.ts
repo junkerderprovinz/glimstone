@@ -1034,6 +1034,16 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "encryption-phone", when: "The window is a phone's, 390px wide", then: "The card and the codes' window fit without a sideways scroll." },
     ],
   },
+  AppPasswordCard: {
+    rows: [
+      { id: "app-password-none", when: "No password is set", then: "The card shows the empty state, with Set a password at the end of its foot." },
+      { id: "app-password-set", when: "Set a password is pressed", then: "The new password is typed twice, and Save password waits until both agree." },
+      { id: "app-password-short", when: "The new password is shorter than the app suggests", then: "A quiet line says it works and that a longer one is harder to guess, and it saves." },
+      { id: "app-password-change", when: "A password is set", then: "The card says so and offers Change and Remove password, and both ask for the current one." },
+      { id: "app-password-wrong", when: "The current password is wrong", then: "The reason stands under its field, the button shakes, and the form stays open." },
+      { id: "app-password-remove", when: "Remove password is pressed", then: "The card says what can be read again without it and asks for the current password before it goes." },
+    ],
+  },
   AutoBackupCard: {
     rows: [
       { id: "backup-status", when: "Always", then: "A band at the top holds the switch, what the card is doing, how long ago the newest copy was made and when the next is due, and a bar with a pill per copy kept: filled for those there, dashed for the next." },

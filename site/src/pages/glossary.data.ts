@@ -1202,6 +1202,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "app-password-card",
+        en: "App password card",
+        de: "App-Passwort-Karte",
+        proposal: true,
+        code: ["AppPasswordCard", "createAppPasswordCardFlow"],
+        components: ["AppPasswordCard"],
+        text: {
+          en: "The settings card with the password of an app that nobody signs in to, such as a desktop window. The password encrypts what the app keeps.",
+          de: "Die Einstellungskarte mit dem Passwort einer App ohne Anmeldung, zum Beispiel eines Programms auf dem Desktop. Mit dem Passwort verschlüsselt die App ihre Daten.",
+        },
+      },
+      {
         id: "conflict-sides",
         en: "Conflict sides",
         de: "Konfliktseiten",

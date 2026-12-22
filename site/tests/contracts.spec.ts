@@ -7917,6 +7917,80 @@ test.describe("EncryptionCard", () => {
   });
 });
 
+test.describe("AppPasswordCard", () => {
+  const demo = (page: Page) => stage(page, "AppPasswordCardBasic");
+  const save = (page: Page) => demo(page).getByRole("button", { name: "Save password" });
+  const field = (page: Page, name: string) => demo(page).getByLabel(name, { exact: true });
+
+  async function set(page: Page, password: string) {
+    await open(page, "/components/app-password-card");
+    await demo(page).getByRole("button", { name: "Set a password" }).click();
+    await field(page, "New password").fill(password);
+    await field(page, "Confirm password").fill(password);
+  }
+
+  async function saved(page: Page) {
+    await set(page, "letmein");
+    await save(page).click();
+    await expect(demo(page).locator('[data-glim="FieldRow"]')).toHaveText(/Set$/);
+  }
+
+  test("[app-password-none] without a password the card is an empty state", async ({ page }) => {
+    await open(page, "/components/app-password-card");
+    await expect(demo(page).locator(".glim-empty-title")).toHaveText("No password yet");
+    const foot = (await demo(page).locator(".glim-signin-tile-foot").boundingBox())!;
+    const button = (await demo(page).getByRole("button", { name: "Set a password" }).boundingBox())!;
+    expect(Math.abs(foot.x + foot.width - (button.x + button.width))).toBeLessThanOrEqual(1);
+  });
+
+  test("[app-password-set] saving waits until both fields agree", async ({ page }) => {
+    await open(page, "/components/app-password-card");
+    await demo(page).getByRole("button", { name: "Set a password" }).click();
+    await expect(save(page)).toBeDisabled();
+    await field(page, "New password").fill("letmein");
+    await expect(save(page)).toBeDisabled();
+    await field(page, "Confirm password").fill("letmein");
+    await save(page).click();
+    await expect(demo(page).getByRole("button", { name: "Change", exact: true })).toBeVisible();
+  });
+
+  test("[app-password-short] a short password gets a quiet line and is taken", async ({ page }) => {
+    await set(page, "short");
+    await expect(demo(page).locator(".glim-field-note")).toContainText("a longer one is harder to guess");
+    await expect(demo(page).locator(".glim-field-error")).toHaveCount(0);
+    await expect(save(page)).toBeEnabled();
+  });
+
+  test("[app-password-change] a set password offers Change and Remove, which ask for it", async ({ page }) => {
+    await saved(page);
+    await demo(page).getByRole("button", { name: "Change", exact: true }).click();
+    await expect(field(page, "Current password")).toBeVisible();
+    await expect(field(page, "New password")).toBeVisible();
+    await demo(page).getByRole("button", { name: "Cancel" }).click();
+    await demo(page).getByRole("button", { name: "Remove password" }).click();
+    await expect(field(page, "Current password")).toBeVisible();
+    await expect(demo(page).getByLabel("New password", { exact: true })).toHaveCount(0);
+  });
+
+  test("[app-password-wrong] a wrong current password keeps the form with the reason under the field", async ({ page }) => {
+    await saved(page);
+    await demo(page).getByRole("button", { name: "Remove password" }).click();
+    await field(page, "Current password").fill("nope");
+    await demo(page).getByRole("button", { name: "Remove password" }).click();
+    await expect(demo(page).locator(".glim-field-error")).toBeVisible();
+    await expect(field(page, "Current password")).toHaveValue("nope");
+  });
+
+  test("[app-password-remove] removing says what can be read again and goes with the current password", async ({ page }) => {
+    await saved(page);
+    await demo(page).getByRole("button", { name: "Remove password" }).click();
+    await expect(demo(page).locator(".glim-signin-tile-text")).toContainText("Bravo");
+    await field(page, "Current password").fill("letmein");
+    await demo(page).getByRole("button", { name: "Remove password" }).click();
+    await expect(demo(page).locator(".glim-empty-title")).toHaveText("No password yet");
+  });
+});
+
 test.describe("AutoBackupCard", () => {
   const demo = (page: Page) => stage(page, "AutoBackupCardBasic");
   const status = (page: Page) => demo(page).locator(".glim-backup-status");

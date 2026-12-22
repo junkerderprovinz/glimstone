@@ -73,6 +73,7 @@ const COMPONENTS = {
   NotifyCard: "react/NotifyCard.tsx",
   AutoBackupCard: "react/AutoBackupCard.tsx",
   EncryptionCard: "react/EncryptionCard.tsx",
+  AppPasswordCard: "react/AppPasswordCard.tsx",
   ConflictSides: "react/ConflictSides.tsx",
   BackupCard: "react/BackupCard.tsx",
   RelayCard: "react/RelayCard.tsx",

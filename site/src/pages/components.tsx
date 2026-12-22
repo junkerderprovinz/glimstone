@@ -1778,6 +1778,53 @@ import { componentText } from "@glimstone/core";
   );
 }
 
+export function AppPasswordCardPage() {
+  return (
+    <>
+      <p className="lead">
+        The settings card "Password" of an app without a sign-in, such as a desktop window. The password encrypts what
+        the app keeps, and the card sets, changes and removes it.
+      </p>
+      <Head file="react/AppPasswordCard.tsx" />
+      <Demo name="AppPasswordCardBasic" />
+      <Usage
+        code={`import { AppPasswordCard } from "@glimstone/react";
+import { componentText } from "@glimstone/core";
+
+<AppPasswordCard
+  passwordSet={key.sealed}
+  onPassword={async (current, next) => {
+    const r = await put("/api/key/password", { current, next });
+    if (r.error === "wrongPassword") return "wrongPassword";
+    if (r.error) throw new Error(t("errors." + r.error));
+  }}
+  notify={toast}
+  text={componentText(lang).appPasswordCard}
+  app="Bravo"
+/>`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>An app with a sign-in takes the password card of SignInTile. This one is for an app that nobody signs in to.</li>
+        <li>
+          <code>onPassword</code> gets the current password and the new one. The current one is empty while there is
+          none, and the new one is empty to remove it.
+        </li>
+        <li>
+          It answers <code>"wrongPassword"</code> when the current password does not match, which stands under that field.
+          Any other refusal is a rejection, and its message goes to <code>notify</code>.
+        </li>
+        <li>A new password is typed twice. A short one is taken, with a quiet line that a longer one is harder to guess.</li>
+        <li>Removing it says what is readable again afterwards and asks for the current password.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="AppPasswordCard" />
+      <H2>API</H2>
+      <PropsTable of="AppPasswordCard" />
+    </>
+  );
+}
+
 export function SignInTilePage() {
   return (
     <>

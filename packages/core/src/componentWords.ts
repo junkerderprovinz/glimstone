@@ -294,6 +294,26 @@ export interface ComponentWords {
     /** Under the switch while it is off, with "{app}". */
     off: string;
   };
+  appPasswordCard: {
+    title: string;
+    /** "{app}". */
+    hint: string;
+    /** The empty state without a password, and the row's value with one. */
+    none: string;
+    set: string;
+    add: string;
+    change: string;
+    remove: string;
+    current: string;
+    next: string;
+    save: string;
+    /** Under a new password shorter than the app suggests, with "{min}". */
+    short: string;
+    wrong: string;
+    /** What goes with the password, with "{app}". */
+    removeText: string;
+    cancel: string;
+  };
   versionCard: {
     title: string;
     /** An (i) beside the title, for an app with something to add to it, with "{app}". */

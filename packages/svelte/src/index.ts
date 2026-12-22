@@ -1,5 +1,6 @@
 export { default as AutoBackupCard, type AutoBackupCardLabelKeys, type AutoBackupCardProps, type AutoBackupCardText, type AutoBackupSettings } from "./AutoBackupCard.svelte";
 export { default as EncryptionCard, type EncryptionCardLabelKeys, type EncryptionCardProps, type EncryptionCardText, type EncryptionKey } from "./EncryptionCard.svelte";
+export { default as AppPasswordCard, type AppPasswordAnswer, type AppPasswordCardLabelKeys, type AppPasswordCardProps, type AppPasswordCardText } from "./AppPasswordCard.svelte";
 export { default as BackupCard, type BackupCardLabelKeys, type BackupCardProps, type BackupCardText, type BackupExportOptions, type BackupFile, type BackupLock, type BackupSecretText } from "./BackupCard.svelte";
 export { default as Badge, type BadgeForm, type BadgeProps, type BadgeSize, type BadgeTone, type NotchInset } from "./Badge.svelte";
 export { default as BrandMark, type BrandMarkProps } from "./BrandMark.svelte";

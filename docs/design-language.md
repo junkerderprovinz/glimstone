@@ -923,6 +923,16 @@ An app that encrypts what it keeps says so in one card, "Encryption". `Encryptio
 - **The codes show once, one to a line**, in a window with Copy all, Download and "I've saved them". A press beside the window does nothing, because the codes cannot be shown again. The file is named after the app, such as `bravo-codes.txt`, and an app in a desktop window can ask where to save it (`onDownload`).
 - **While the sign-in is off nobody can make codes** (`signedOff`). The button stays, disabled and at the same width, and its bubble says to turn the sign-in on first.
 
+## The app password card
+
+An app nobody signs in to, such as a desktop window, can still have a password that encrypts what it keeps. `AppPasswordCard` sets it, changes it and removes it. An app with a sign-in takes the password card of `SignInTile` instead.
+
+- **Without a password the card is an empty state** over "Set a password", as the password card of the sign-in tile is.
+- **With one it is a single row, "Set"**, over Remove password and Change. The password never comes back to the interface.
+- **The forms open in the card**, in place of the row. A change asks for the current password and for the new one twice. Removing asks for the current one and says in a sentence what can be read again afterwards. Neither button is red ("Destructive and confirmable actions").
+- **A short password is taken.** A quiet line says that a longer one is harder to guess (`minPassword`, 12 characters unless the app says otherwise).
+- **A wrong current password stays under its field**, and the button shakes. Every other refusal goes to the app's toasts, and what was typed stays.
+
 ## The unit field
 
 Some durations are seconds in one app and hours in the next, and a field that counts everything in seconds makes people multiply. `UnitField` is a number field whose unit can be picked in the place where a fixed unit would stand.
