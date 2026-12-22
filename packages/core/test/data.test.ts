@@ -166,6 +166,14 @@ test('an empty state is quiet: its glyph stands bare, and the glyph and the titl
   assert.equal(declared('.glim-empty-title', 'color'), 'var(--stone-text-muted)');
 });
 
+test('the buttons of an empty card share its height only where the card itself is wide enough, and stand under the title in a narrower one', () => {
+  const card = '.glim-panel:has(.glim-empty:not(.glim-card) + .glim-empty-foot:last-child)';
+  assert.equal(declared(card, 'container'), 'empty-card / inline-size');
+  const narrow = css.match(/@container empty-card \(width < 40rem\) \{([\s\S]*?)\n    \}/)![1]!;
+  assert.match(narrow, /\.glim-empty-foot:last-child \{ grid-row: 2; \}/);
+  assert.match(css, /@container empty-card \(width >= 40rem\) \{\s*\.glim-empty:not\(\.glim-card\) \+ \.glim-empty-foot:last-child \{ justify-content: flex-end; \}/);
+});
+
 test('an (i) takes the shape engine\'s corner, filled in the filled set and a ring in the line set', () => {
   assert.equal(declared('.glim-info-icon', 'border-radius'), 'calc(var(--radius-control) / 2)');
   assert.equal(declared('.glim-info-icon', 'overflow'), 'hidden');
