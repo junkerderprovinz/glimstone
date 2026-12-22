@@ -186,6 +186,12 @@ export const sk: ComponentWords = {
     sealHint: "Súbor otvorí len inštancia aplikácie {app} s rovnakým kľúčom, takže nepotrebuje heslo.",
     reportAsk: "Toto obsahuje súbor {file}. Importovať tieto nastavenia namiesto súčasných?",
   },
+  signInSwitch: {
+    title: "Prihlásenie",
+    label: "Vyžadovať prihlásenie",
+    hint: "Keď je to vypnuté, {app} sa otvorí každému v tvojej sieti bez hesla. Všetko, čo ukladá, zostáva zašifrované.",
+    off: "{app} môže otvoriť každý v tvojej sieti. Ak chceš zmeniť heslo, prístupové kľúče alebo prihlasovacie služby, zapni prihlásenie.",
+  },
   versionCard: {
     title: "Verzia",
     whatsNew: "Novinky",

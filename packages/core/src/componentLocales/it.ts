@@ -190,6 +190,12 @@ export const it: ComponentWords = {
     sealHint: "Solo un'istanza di {app} con la stessa chiave può aprire il file, quindi non serve una password.",
     reportAsk: "Ecco cosa contiene {file}. Importare queste impostazioni al posto di quelle attuali?",
   },
+  signInSwitch: {
+    title: "Accesso",
+    label: "Richiedi l'accesso",
+    hint: "Se è disattivato, {app} si apre senza password per chiunque sia nella tua rete. Ciò che conserva resta cifrato.",
+    off: "Chiunque sia nella tua rete può aprire {app}. Attiva l'accesso per cambiare la password, le passkey o i servizi.",
+  },
   versionCard: {
     title: "Versione",
     whatsNew: "Novità",

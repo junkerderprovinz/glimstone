@@ -190,6 +190,12 @@ export const lt: ComponentWords = {
     sealHint: "Failą gali atidaryti tik {app} egzempliorius su tuo pačiu raktu, todėl slaptažodžio nereikia.",
     reportAsk: "Štai kas yra faile {file}. Importuoti šiuos nustatymus vietoj dabartinių?",
   },
+  signInSwitch: {
+    title: "Prisijungimas",
+    label: "Reikalauti prisijungimo",
+    hint: "Kai išjungta, {app} be slaptažodžio atsidaro visiems tavo tinkle. Tai, ką jis saugo, lieka užšifruota.",
+    off: "{app} gali atidaryti visi tavo tinkle. Įjunk prisijungimą, jei nori keisti slaptažodį, prieigos raktus ar paslaugas.",
+  },
   versionCard: {
     title: "Versija",
     whatsNew: "Naujienos",

@@ -174,6 +174,12 @@ export const et: ComponentWords = {
     sealHint: "Faili saab avada ainult sama võtmega rakenduse {app} eksemplar, nii et parooli pole vaja.",
     reportAsk: "Selline on faili {file} sisu. Kas importida need seaded praeguste asemele?",
   },
+  signInSwitch: {
+    title: "Sisselogimine",
+    label: "Nõua sisselogimist",
+    hint: "Kui see on väljas, avaneb {app} kõigile sinu võrgus ilma paroolita. See, mida ta hoiab, jääb krüptituks.",
+    off: "Kõik sinu võrgus saavad rakenduse {app} avada. Parooli, pääsuvõtmete või teenuste muutmiseks lülita sisselogimine sisse.",
+  },
   versionCard: {
     title: "Versioon",
     whatsNew: "Uudised",

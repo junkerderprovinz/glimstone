@@ -179,6 +179,12 @@ export const hu: ComponentWords = {
     sealHint: "A fájlt csak a(z) {app} azonos kulccsal rendelkező példánya nyithatja meg, ezért nem kell hozzá jelszó.",
     reportAsk: "Ez van a(z) {file} fájlban. Importálod ezeket a beállításokat a mostaniak helyett?",
   },
+  signInSwitch: {
+    title: "Bejelentkezés",
+    label: "Bejelentkezés megkövetelése",
+    hint: "Ha ez ki van kapcsolva, a(z) {app} a hálózatodon mindenkinek jelszó nélkül megnyílik. Amit tárol, az titkosítva marad.",
+    off: "A hálózatodon bárki megnyithatja a(z) {app} alkalmazást. Kapcsold be a bejelentkezést, ha módosítani szeretnéd a jelszót, az azonosítókulcsokat vagy a szolgáltatásokat.",
+  },
   versionCard: {
     title: "Verzió",
     whatsNew: "Újdonságok",

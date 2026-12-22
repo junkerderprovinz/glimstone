@@ -186,6 +186,12 @@ export const sl: ComponentWords = {
     sealHint: "Datoteko lahko odpre samo instanca aplikacije {app} z istim ključem, zato ne potrebuje gesla.",
     reportAsk: "To je v {file}. Uvozim te nastavitve namesto trenutnih?",
   },
+  signInSwitch: {
+    title: "Prijava",
+    label: "Zahtevaj prijavo",
+    hint: "Ko je to izklopljeno, se {app} odpre vsem v tvojem omrežju brez gesla. Vse, kar hrani, ostane šifrirano.",
+    off: "{app} lahko odpre vsak v tvojem omrežju. Če želiš spremeniti geslo, ključe za dostop ali storitve za prijavo, vklopi prijavo.",
+  },
   versionCard: {
     title: "Različica",
     whatsNew: "Novosti",

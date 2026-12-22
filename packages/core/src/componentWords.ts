@@ -255,6 +255,14 @@ export interface ComponentWords {
     /** The question over the app's check of a picked file, with "{file}". */
     reportAsk: string;
   };
+  signInSwitch: {
+    title: string;
+    label: string;
+    /** "{app}". */
+    hint: string;
+    /** Under the switch while it is off, with "{app}". */
+    off: string;
+  };
   versionCard: {
     title: string;
     /** An (i) beside the title, for an app with something to add to it, with "{app}". */

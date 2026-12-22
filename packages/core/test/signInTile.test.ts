@@ -149,7 +149,7 @@ test('a tile reads only what its cards show', async () => {
   assert.deepEqual(calls.sort(), ['me', 'options']);
 });
 
-const WITHOUT_QUESTION = SIGN_IN_TILE_CARDS.filter((c) => c !== 'askPassword');
+const WITHOUT_QUESTION = SIGN_IN_TILE_CARDS.filter((c) => c !== 'askPassword' && c !== 'signIn');
 
 test('an open app shows every card but the question, which waits for a password', async () => {
   const { api } = kit({ me: async () => ok({ ...ME, via: 'open', password: false, account: undefined }), settings: async () => no('setPasswordFirst', 409) });
@@ -175,6 +175,53 @@ test('the question before changes stands in the password card, and in a card of 
   assert.equal(signInPasswordAsks(s, ['password', 'twoFactor']), false);
   assert.deepEqual(signInTileCards(s, ['askPassword', 'twoFactor']), ['askPassword', 'twoFactor']);
   assert.equal(signInPasswordAsks(s, ['askPassword', 'twoFactor']), false);
+});
+
+test('the switch for the sign-in shows where the kit has the setting and the app names itself', async () => {
+  const { flow: old } = tile(kit().api);
+  await old.refresh();
+  assert.ok(!signInTileCards(old.state(), SIGN_IN_TILE_CARDS, 'Bravo').includes('signIn'));
+  const { flow } = tile(kit({ settings: async () => ok({ askPassword: true, signIn: true }) }).api);
+  await flow.refresh();
+  assert.ok(signInTileCards(flow.state(), SIGN_IN_TILE_CARDS, 'Bravo').includes('signIn'));
+  assert.ok(!signInTileCards(flow.state(), SIGN_IN_TILE_CARDS).includes('signIn'));
+});
+
+test('with the sign-in off its switch is the only card', async () => {
+  const { api } = kit({ me: async () => ok({ ...ME, via: 'noSignIn', fresh: false }), settings: async () => ok({ askPassword: true, signIn: false }) });
+  const { flow } = tile(api);
+  await flow.refresh();
+  assert.deepEqual(signInTileCards(flow.state(), SIGN_IN_TILE_CARDS, 'Bravo'), ['signIn']);
+});
+
+test('the switch for the sign-in stays on until the kit has turned it off', async () => {
+  let on = true;
+  let answer!: () => void;
+  const asked = new Promise<void>((done) => (answer = done));
+  const { api } = kit({
+    settings: async () => ok({ askPassword: true, signIn: on }),
+    changeSettings: async (input) => {
+      await asked;
+      on = input.signIn!;
+      return ok({ askPassword: true, signIn: on });
+    },
+  });
+  const { flow } = tile(api);
+  await flow.refresh();
+  const change = flow.setSignIn(false);
+  assert.equal(flow.state().settings?.signIn, true);
+  answer();
+  await change;
+  assert.equal(flow.state().settings?.signIn, false);
+});
+
+test('a refused change of the sign-in shakes its switch and leaves it on', async () => {
+  const { api } = kit({ settings: async () => ok({ askPassword: true, signIn: true }), changeSettings: async () => no('forbidden', 403) });
+  const { flow } = tile(api);
+  await flow.refresh();
+  await flow.setSignIn(false);
+  assert.equal(flow.state().settings?.signIn, true);
+  assert.equal(flow.state().refusal?.hook, 'sign-in');
 });
 
 test('an account from a sign-in service still finds the question in the password card', async () => {
@@ -667,5 +714,5 @@ test('an empty card shows the house picture of its list, and a padlock while the
   assert.equal(signInCardArt('twoFactor', service), 'signin-two-factor-elsewhere');
   assert.equal(signInCardArt('passkeys', service), 'signin-passkeys-elsewhere');
   assert.equal(signInCardArt('tokens', ready), 'signin-tokens');
-  for (const card of SIGN_IN_TILE_CARDS) for (const s of [ready, open, service]) assert.ok(EMPTY_ART[signInCardArt(card, s)], `${card} ${s.me?.via}`);
+  for (const card of SIGN_IN_TILE_CARDS) if (card !== 'signIn') for (const s of [ready, open, service]) assert.ok(EMPTY_ART[signInCardArt(card, s)], `${card} ${s.me?.via}`);
 });

@@ -1161,8 +1161,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ["SignInTile", "SignInReauthWindow", ".glim-signin-tile"],
         components: ["SignInTile", "SignInReauthWindow"],
         text: {
-          en: "The cards behind the sign-in: password, the question before sensitive changes, two-factor, passkeys, sessions, API tokens, sign-in services and accounts.",
-          de: "Die Karten hinter der Anmeldung: Passwort, die Rückfrage vor heiklen Änderungen, Zwei-Faktor, Passkeys, Sitzungen, API-Tokens, Anmeldedienste und Konten.",
+          en: "The cards behind the sign-in: password, the question before sensitive changes, the switch that turns the sign-in off, two-factor, passkeys, sessions, API tokens, sign-in services and accounts.",
+          de: "Die Karten hinter der Anmeldung: Passwort, die Rückfrage vor heiklen Änderungen, der Schalter zum Abschalten der Anmeldung, Zwei-Faktor, Passkeys, Sitzungen, API-Tokens, Anmeldedienste und Konten.",
         },
       },
       {

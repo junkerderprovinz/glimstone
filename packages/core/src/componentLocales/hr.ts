@@ -185,6 +185,12 @@ export const hr: ComponentWords = {
     sealHint: "Datoteku može otvoriti samo instanca aplikacije {app} s istim ključem, pa joj ne treba lozinka.",
     reportAsk: "Ovo sadrži {file}. Uvesti ove postavke umjesto trenutnih?",
   },
+  signInSwitch: {
+    title: "Prijava",
+    label: "Traži prijavu",
+    hint: "Kad je ovo isključeno, {app} se svima na tvojoj mreži otvara bez lozinke. Ono što čuva ostaje šifrirano.",
+    off: "Svatko na tvojoj mreži može otvoriti {app}. Uključi prijavu ako želiš promijeniti lozinku, pristupne ključeve ili usluge.",
+  },
   versionCard: {
     title: "Verzija",
     whatsNew: "Novosti",

@@ -179,6 +179,12 @@ export const nl: ComponentWords = {
     sealHint: "Alleen een instantie van {app} met dezelfde sleutel kan het bestand openen, dus het heeft geen wachtwoord nodig.",
     reportAsk: "Dit staat er in {file}. Deze instellingen importeren in plaats van de huidige?",
   },
+  signInSwitch: {
+    title: "Inloggen",
+    label: "Inloggen verplicht",
+    hint: "Staat dit uit, dan opent {app} zonder wachtwoord voor iedereen in je netwerk. Wat het bewaart, blijft versleuteld.",
+    off: "Iedereen in je netwerk kan {app} openen. Zet het inloggen aan om het wachtwoord, toegangssleutels of diensten te wijzigen.",
+  },
   versionCard: {
     title: "Versie",
     whatsNew: "Nieuw",

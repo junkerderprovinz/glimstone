@@ -174,6 +174,12 @@ export const sv: ComponentWords = {
     sealHint: "Bara en instans av {app} med samma nyckel kan öppna filen, så den behöver inget lösenord.",
     reportAsk: "Det här finns i {file}. Importera de här inställningarna i stället för de nuvarande?",
   },
+  signInSwitch: {
+    title: "Inloggning",
+    label: "Kräv inloggning",
+    hint: "När det här är av öppnas {app} utan lösenord för alla i ditt nätverk. Allt som sparas är fortfarande krypterat.",
+    off: "Alla i ditt nätverk kan öppna {app}. Slå på inloggningen för att ändra lösenord, lösennycklar eller inloggningstjänster.",
+  },
   versionCard: {
     title: "Version",
     whatsNew: "Nyheter",

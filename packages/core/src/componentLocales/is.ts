@@ -174,6 +174,12 @@ export const is: ComponentWords = {
     sealHint: "Aðeins tilvik af {app} með sama lykil getur opnað skrána, svo hún þarf ekkert lykilorð.",
     reportAsk: "Þetta er í {file}. Flytja inn þessar stillingar í stað núverandi stillinga?",
   },
+  signInSwitch: {
+    title: "Innskráning",
+    label: "Krefjast innskráningar",
+    hint: "Þegar slökkt er á þessu opnast {app} öllum á netinu þínu án lykilorðs. Það sem er geymt er áfram dulkóðað.",
+    off: "Allir á netinu þínu geta opnað {app}. Kveiktu á innskráningu til að breyta lykilorðinu, aðgangslyklum eða þjónustum.",
+  },
   versionCard: {
     title: "Útgáfa",
     whatsNew: "Nýjungar",

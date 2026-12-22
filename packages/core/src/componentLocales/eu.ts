@@ -179,6 +179,12 @@ export const eu: ComponentWords = {
     sealHint: "Gako bera duen {app}-en instantzia batek bakarrik ireki dezake fitxategia, beraz ez du pasahitzik behar.",
     reportAsk: "Hau dago {file} fitxategian. Ezarpen hauek inportatu oraingoen ordez?",
   },
+  signInSwitch: {
+    title: "Saio-hasiera",
+    label: "Eskatu saioa hastea",
+    hint: "Desaktibatuta dagoenean, {app} pasahitzik gabe irekitzen da zure sareko guztientzat. Gordetzen duena zifratuta geratzen da.",
+    off: "Zure sareko edonork ireki dezake {app}. Aktibatu saio-hasiera pasahitza, sarbide-gakoak edo zerbitzuak aldatzeko.",
+  },
   versionCard: {
     title: "Bertsioa",
     whatsNew: "Berritasunak",

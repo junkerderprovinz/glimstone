@@ -174,6 +174,12 @@ export const ko: ComponentWords = {
     sealHint: "같은 키를 가진 {app} 인스턴스만 파일을 열 수 있으므로 비밀번호가 필요 없습니다.",
     reportAsk: "{file}에 담긴 내용입니다. 지금 설정 대신 이 설정을 가져올까요?",
   },
+  signInSwitch: {
+    title: "로그인",
+    label: "로그인 필수",
+    hint: "끄면 같은 네트워크에 있는 누구나 비밀번호 없이 {app}을(를) 열 수 있습니다. 저장된 내용은 그대로 암호화되어 있습니다.",
+    off: "같은 네트워크에 있는 누구나 {app}을(를) 열 수 있습니다. 비밀번호, 패스키, 로그인 서비스를 바꾸려면 로그인을 켜세요.",
+  },
   versionCard: {
     title: "버전",
     whatsNew: "새로운 기능",

@@ -174,6 +174,12 @@ export const zh: ComponentWords = {
     sealHint: "只有持有相同密钥的 {app} 实例才能打开这个文件，所以不需要密码。",
     reportAsk: "{file} 中包含以下内容。要用这些设置替换当前设置吗？",
   },
+  signInSwitch: {
+    title: "登录",
+    label: "需要登录",
+    hint: "关闭后，你网络中的所有人无需密码就能打开 {app}。它保存的内容仍然是加密的。",
+    off: "你网络中的所有人都能打开 {app}。要更改密码、通行密钥或登录服务，请先开启登录。",
+  },
   versionCard: {
     title: "版本",
     whatsNew: "新功能",

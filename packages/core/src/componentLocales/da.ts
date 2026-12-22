@@ -174,6 +174,12 @@ export const da: ComponentWords = {
     sealHint: "Kun en instans af {app} med samme nøgle kan åbne filen, så den behøver ingen adgangskode.",
     reportAsk: "Her er, hvad {file} indeholder. Vil du importere disse indstillinger i stedet for de nuværende?",
   },
+  signInSwitch: {
+    title: "Login",
+    label: "Kræv login",
+    hint: "Når det er slået fra, åbner {app} uden adgangskode for alle på dit netværk. Det, der er gemt, er stadig krypteret.",
+    off: "Alle på dit netværk kan åbne {app}. Slå login til for at ændre adgangskode, adgangsnøgler eller tjenester.",
+  },
   versionCard: {
     title: "Version",
     whatsNew: "Nyheder",

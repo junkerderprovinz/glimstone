@@ -190,6 +190,12 @@ export const ro: ComponentWords = {
     sealHint: "Doar o instanță {app} cu aceeași cheie poate deschide fișierul, așa că nu are nevoie de parolă.",
     reportAsk: "Iată ce conține {file}. Imporți aceste setări în locul celor actuale?",
   },
+  signInSwitch: {
+    title: "Conectare",
+    label: "Cere conectarea",
+    hint: "Când e oprit, {app} se deschide fără parolă pentru oricine din rețeaua ta. Ce păstrează rămâne criptat.",
+    off: "Oricine din rețeaua ta poate deschide {app}. Pornește conectarea ca să schimbi parola, cheile de acces sau serviciile.",
+  },
   versionCard: {
     title: "Versiune",
     whatsNew: "Noutăți",

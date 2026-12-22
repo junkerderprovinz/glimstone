@@ -184,6 +184,12 @@ export const gl: ComponentWords = {
     sealHint: "Só unha instancia de {app} coa mesma chave pode abrir o ficheiro, así que non precisa contrasinal.",
     reportAsk: "Isto é o que contén {file}. Importar estes axustes no canto dos actuais?",
   },
+  signInSwitch: {
+    title: "Inicio de sesión",
+    label: "Esixir inicio de sesión",
+    hint: "Cando está desactivado, {app} ábrese sen contrasinal para calquera da túa rede. O que garda segue cifrado.",
+    off: "Calquera da túa rede pode abrir {app}. Activa o inicio de sesión para cambiar o contrasinal, as chaves de acceso ou os servizos.",
+  },
   versionCard: {
     title: "Versión",
     whatsNew: "Novidades",

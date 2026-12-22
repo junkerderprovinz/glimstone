@@ -858,6 +858,7 @@ The settings of the kit's sign-in stand in one tile, "Sign-in", in every app. `S
 - **A test's result stands under the form and in the test button's bubble, never in the foot's start.** The foot keeps Cancel, Back, Test sign-in and Turn on in one row. A failed test shakes its button and turns it red with a cross, as every test does ("Failure feedback").
 - **Accounts list everyone who can sign in**, with the role in the app's words, the way in, the groups the service reported and when they were last seen. The owner and the account looking have no Block and no Remove.
 - **The password question is a small window, never a sign-out.** When a change answers `signInAgain` with `askPassword`, the window asks for the password, and the change runs again once it is confirmed. A wrong password stays in the window as the field's line and shakes Continue. Cancel leaves the change refused. `SignInReauthWindow` stands once beside the tiles, and without it the client answers `signInAgain` and the toast says to sign in again.
+- **The sign-in can be turned off, and then its switch is all that is left.** On a home network where nobody else comes in, the question can be more bother than help. An app that hands in its name (`app`) gets a card "Sign-in" with one switch, "Require sign-in", as long as its kit answers `settings.signIn`. Turning it off asks for the password, so the switch waits for the answer instead of flipping first, and the (i) says that everyone on the network can then open the app and that what it keeps stays encrypted. From then on every visitor comes in as the owner, `via` is `noSignIn`, and the kit takes no change to a way in. The other cards are gone until the switch is on again, and a line under it says what it takes to change them. While the app has no password there is nothing to turn off, so the card stays out. Its words are `componentText(lang).signInSwitch`.
 - **Every word comes from the app.** `SignInTileText` and `SignInReauthText` carry the tile's words, the kit's codes as `errors` and what a trip to a sign-in service came back with as `arrived`. `signInTileTextEn` and `signInReauthTextEn` are the English ones.
 
 ### The sign-in tile's checklist
@@ -877,6 +878,7 @@ The settings of the kit's sign-in stand in one tile, "Sign-in", in every app. `S
 - [ ] Where the app has several roles, the service form picks the newcomers' role, the ordinary one for a new service, and its quiet line names it.
 - [ ] An account from a sign-in service is sent there for its password, two-factor and passkeys, and keeps its tokens.
 - [ ] A test's result under the form and in the button's bubble, the foot in one row.
+- [ ] "Require sign-in" asks for the password before it goes off, and is the only card while it is off.
 - [ ] `SignInReauthWindow` once beside the tiles, and the change runs again after the password.
 - [ ] Light, dark and OLED.
 

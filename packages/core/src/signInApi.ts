@@ -80,7 +80,8 @@ export const SIGN_IN_REDIRECTS = [
 ] as const;
 export type SignInRedirectCode = (typeof SIGN_IN_REDIRECTS)[number];
 
-export type SignInVia = "open" | "password" | "passkey" | "service" | "token" | "door";
+/** How a visitor came in. `open` is an app without any password, `noSignIn` one with its sign-in turned off. */
+export type SignInVia = "open" | "noSignIn" | "password" | "passkey" | "service" | "token" | "door";
 
 export interface SignInFailure {
   ok: false;
@@ -264,6 +265,8 @@ export interface SignInLogEntry {
 export interface SignInSettings {
   /** Before a change that wants a fresh sign-in, the app asks for the password instead. */
   askPassword: boolean;
+  /** The app asks who comes in. A kit that cannot turn this off leaves it out. */
+  signIn?: boolean;
 }
 
 /** What a reset took away. */

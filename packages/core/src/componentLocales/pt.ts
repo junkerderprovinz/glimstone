@@ -190,6 +190,12 @@ export const pt: ComponentWords = {
     sealHint: "Só uma instância do {app} com a mesma chave consegue abrir o ficheiro, por isso não precisa de palavra-passe.",
     reportAsk: "Isto é o que {file} contém. Importar estas definições em vez das atuais?",
   },
+  signInSwitch: {
+    title: "Início de sessão",
+    label: "Exigir início de sessão",
+    hint: "Com isto desligado, o {app} abre sem palavra-passe para todos na tua rede. O que ele guarda continua encriptado.",
+    off: "Qualquer pessoa na tua rede pode abrir o {app}. Liga o início de sessão para alterar a palavra-passe, as chaves de acesso ou os serviços.",
+  },
   versionCard: {
     title: "Versão",
     whatsNew: "Novidades",

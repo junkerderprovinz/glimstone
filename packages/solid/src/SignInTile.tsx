@@ -37,6 +37,7 @@ import {
   signInPasswordElsewhere,
   signInShortHint,
   tokenFacts,
+  withApp,
   type Catalog,
   type EmptyArtName,
   type SignInApi,
@@ -48,6 +49,7 @@ import {
   type SignInTileState,
   type SignInTileText,
   type SignInTileWindow,
+  type SignInWaitingCard,
   type ToastSeverity,
 } from "@glimstone/core";
 import { Accordion } from "./Accordion.tsx";
@@ -83,6 +85,8 @@ export interface SignInTileProps {
   text: SignInTileText;
   /** The interface language, for counts, lists and dates. */
   lang: string;
+  /** The app's name, for the switch that turns the sign-in off. Without it that card stays out. */
+  app?: string;
   /** The identity catalog, `IDENTITY_PROVIDERS`, or the part of it the app offers. */
   providers: Catalog;
   /** The cards to draw, in the tile's own order. A card the account may not see stays out. */
@@ -164,7 +168,7 @@ export function SignInTile(props: SignInTileProps) {
 
   return (
     <div data-glim="SignInTile" class="glim-signin-tile">
-      <For each={signInTileCards(s(), own.cards)}>{(c, i) => <Dynamic component={CARDS[c]} ctx={ctx} hue={own.hueStart + i()} />}</For>
+      <For each={signInTileCards(s(), own.cards, own.app)}>{(c, i) => <Dynamic component={CARDS[c]} ctx={ctx} hue={own.hueStart + i()} />}</For>
       <TileWindow ctx={ctx} />
       {confirmDialog}
     </div>
@@ -194,7 +198,7 @@ function Notice(props: { notice: { title: string }; art: EmptyArtName; button?: 
   );
 }
 
-function waitingButton({ s, own, keys }: Ctx, card: Exclude<SignInTileCard, "password">) {
+function waitingButton({ s, own, keys }: Ctx, card: SignInWaitingCard) {
   const w = signInCardWaiting(own.text, s(), card);
   return w && { label: w.label, labelKey: keys()[w.key] };
 }
@@ -302,6 +306,24 @@ function AskPasswordCard(props: CardProps) {
       <Show when={!signInCardNotice(own.text, s(), "askPassword")} fallback={<Notice notice={signInCardNotice(own.text, s(), "askPassword")!} art={signInCardArt("askPassword", s())} />}>
         <AskPasswordRow ctx={props.ctx} />
       </Show>
+    </Card>
+  );
+}
+
+function SignInSwitchCard(props: CardProps) {
+  const { s, flow, own } = props.ctx;
+  const t = () => componentText(own.lang).signInSwitch;
+  const on = () => !!s().settings?.signIn;
+  return (
+    <Card title={t().title} hueIndex={props.hue} data-signin-card="signIn">
+      <div class="glim-signin-tile-body">
+        <FieldRow label={t().label} hint={withApp(t().hint, own.app!)}>
+          <Toggle checked={on()} onChange={(next) => void flow.setSignIn(next)} data-signin-tile="sign-in" />
+        </FieldRow>
+        <Show when={!on()}>
+          <p class="glim-signin-tile-text">{withApp(t().off, own.app!)}</p>
+        </Show>
+      </div>
     </Card>
   );
 }
@@ -589,6 +611,7 @@ function AccountsCard(props: CardProps) {
 const CARDS: Record<SignInTileCard, Component<CardProps>> = {
   password: PasswordCard,
   askPassword: AskPasswordCard,
+  signIn: SignInSwitchCard,
   twoFactor: TwoFactorCard,
   passkeys: PasskeysCard,
   sessions: SessionsCard,

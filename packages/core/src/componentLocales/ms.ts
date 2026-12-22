@@ -184,6 +184,12 @@ export const ms: ComponentWords = {
     sealHint: "Hanya instans {app} dengan kunci yang sama boleh membuka fail ini, jadi ia tidak memerlukan kata laluan.",
     reportAsk: "Inilah kandungan {file}. Import tetapan ini sebagai ganti tetapan semasa?",
   },
+  signInSwitch: {
+    title: "Log masuk",
+    label: "Wajibkan log masuk",
+    hint: "Apabila dimatikan, {app} terbuka kepada semua orang dalam rangkaian anda tanpa kata laluan. Apa yang disimpannya kekal disulitkan.",
+    off: "Semua orang dalam rangkaian anda boleh membuka {app}. Hidupkan log masuk untuk menukar kata laluan, kunci laluan atau perkhidmatan.",
+  },
   versionCard: {
     title: "Versi",
     whatsNew: "Apa yang baharu",

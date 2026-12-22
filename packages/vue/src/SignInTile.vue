@@ -27,6 +27,7 @@ import {
   signInPasswordElsewhere,
   signInShortHint,
   tokenFacts,
+  withApp,
   type Catalog,
   type SignInApi,
   type SignInTileCard,
@@ -34,6 +35,7 @@ import {
   type SignInTileLabelKeys,
   type SignInTileRemoval,
   type SignInTileText,
+  type SignInWaitingCard,
   type ToastSeverity,
 } from "@glimstone/core";
 import Badge from "./Badge.vue";
@@ -62,6 +64,8 @@ const props = withDefaults(
     text: SignInTileText;
     /** The interface language, for counts, lists and dates. */
     lang: string;
+    /** The app's name, for the switch that turns the sign-in off. Without it that card stays out. */
+    app?: string;
     /** The identity catalog, `IDENTITY_PROVIDERS`, or the part of it the app offers. */
     providers: Catalog;
     /** The cards to draw, in the tile's own order. A card the account may not see stays out. */
@@ -110,12 +114,13 @@ const keys = computed<SignInTileLabelKeys>(() => ({ ...SIGN_IN_TILE_KEYS, ...pro
 const when = computed(() => props.time ?? signInWhen(props.lang));
 const eye = computed(() => ({ show: props.text.show, hide: props.text.hide, confirm: props.text.confirmPassword, again: props.text.again, mismatch: props.text.mismatch }));
 const err = (field: SignInTileField) => (s.value.invalid?.field === field ? s.value.invalid.message : undefined);
-const shown = computed(() => signInTileCards(s.value, props.cards));
+const shown = computed(() => signInTileCards(s.value, props.cards, props.app));
 // A card that waits for a password draws the empty state its list would, with its picture of the card waiting.
-const notice = (card: Exclude<SignInTileCard, "password">) => signInCardNotice(props.text, s.value, card);
-const waiting = (card: Exclude<SignInTileCard, "password">) => signInCardWaiting(props.text, s.value, card);
+const notice = (card: SignInWaitingCard) => signInCardNotice(props.text, s.value, card);
+const waiting = (card: SignInWaitingCard) => signInCardWaiting(props.text, s.value, card);
 const passkeysNoticeHidden = useDismissed(passkeyNoticeKey(location));
 const noticeText = computed(() => componentText(props.lang).notice);
+const switchText = computed(() => componentText(props.lang).signInSwitch);
 const elsewhere = computed(() => signInPasswordElsewhere(props.text, s.value));
 const had = computed(() => !!s.value.me?.password);
 const asks = computed(() => signInPasswordAsks(s.value, props.cards) && !s.value.editing);
@@ -198,6 +203,15 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
         <FieldRow v-else :label="text.askPassword.label" :hint="text.askPassword.when">
           <Toggle :model-value="!!s.settings?.askPassword" data-signin-tile="ask-password" @update:model-value="flow.setAskPassword($event)" />
         </FieldRow>
+      </Card>
+
+      <Card v-else-if="c === 'signIn'" :title="switchText.title" :hue-index="hueStart + i" data-signin-card="signIn">
+        <div class="glim-signin-tile-body">
+          <FieldRow :label="switchText.label" :hint="withApp(switchText.hint, app!)">
+            <Toggle :model-value="!!s.settings?.signIn" data-signin-tile="sign-in" @update:model-value="flow.setSignIn($event)" />
+          </FieldRow>
+          <p v-if="!s.settings?.signIn" class="glim-signin-tile-text">{{ withApp(switchText.off, app!) }}</p>
+        </div>
       </Card>
 
       <Card v-else-if="c === 'twoFactor'" :title="text.twoFactor.title" :hint="text.twoFactor.hint" :hue-index="hueStart + i" data-signin-card="twoFactor">

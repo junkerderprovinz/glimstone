@@ -181,6 +181,12 @@ export const cs: ComponentWords = {
     sealHint: "Soubor otevře jen instance aplikace {app} se stejným klíčem, takže nepotřebuje heslo.",
     reportAsk: "Tohle obsahuje soubor {file}. Importovat tato nastavení místo současných?",
   },
+  signInSwitch: {
+    title: "Přihlašování",
+    label: "Vyžadovat přihlášení",
+    hint: "Když je to vypnuté, {app} se otevře bez hesla každému v tvé síti. Co ukládá, zůstává zašifrované.",
+    off: "{app} může otevřít každý v tvé síti. Když chceš změnit heslo, přístupové klíče nebo služby, zapni přihlašování.",
+  },
   versionCard: {
     title: "Verze",
     whatsNew: "Novinky",

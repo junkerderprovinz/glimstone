@@ -184,6 +184,12 @@ export const id: ComponentWords = {
     sealHint: "Hanya instance {app} dengan kunci yang sama yang bisa membuka file ini, jadi tidak perlu kata sandi.",
     reportAsk: "Inilah isi {file}. Impor pengaturan ini sebagai ganti pengaturan saat ini?",
   },
+  signInSwitch: {
+    title: "Proses masuk",
+    label: "Wajib masuk",
+    hint: "Kalau ini dimatikan, {app} terbuka tanpa kata sandi bagi semua orang di jaringan Anda. Yang disimpannya tetap terenkripsi.",
+    off: "Semua orang di jaringan Anda bisa membuka {app}. Aktifkan proses masuk untuk mengubah kata sandi, kunci sandi, atau layanan.",
+  },
   versionCard: {
     title: "Versi",
     whatsNew: "Yang baru",

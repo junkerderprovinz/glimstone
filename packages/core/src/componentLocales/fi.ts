@@ -174,6 +174,12 @@ export const fi: ComponentWords = {
     sealHint: "Vain sovelluksen {app} instanssi, jolla on sama avain, voi avata tiedoston, joten se ei tarvitse salasanaa.",
     reportAsk: "Tämä on tiedoston {file} sisältö. Tuodaanko nämä asetukset nykyisten tilalle?",
   },
+  signInSwitch: {
+    title: "Kirjautuminen",
+    label: "Vaadi kirjautuminen",
+    hint: "Kun tämä on pois päältä, {app} aukeaa kaikille verkossasi ilman salasanaa. Sen säilyttämät tiedot pysyvät salattuina.",
+    off: "Kaikki verkossasi voivat avata sovelluksen {app}. Ota kirjautuminen käyttöön, niin voit muuttaa salasanaa, pääsyavaimia tai palveluja.",
+  },
   versionCard: {
     title: "Versio",
     whatsNew: "Uutta",

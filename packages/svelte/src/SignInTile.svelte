@@ -8,6 +8,8 @@
     text: SignInTileText;
     /** The interface language, for counts, lists and dates. */
     lang: string;
+    /** The app's name, for the switch that turns the sign-in off. Without it that card stays out. */
+    app?: string;
     /** The identity catalog, `IDENTITY_PROVIDERS`, or the part of it the app offers. */
     providers: Catalog;
     /** The cards to draw, in the tile's own order. A card the account may not see stays out. */
@@ -59,8 +61,10 @@
     signInPasswordElsewhere,
     signInShortHint,
     tokenFacts,
+    withApp,
     type SignInTileField,
     type SignInTileRemoval,
+    type SignInWaitingCard,
   } from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
@@ -86,6 +90,7 @@
     api,
     text,
     lang,
+    app,
     providers,
     cards = SIGN_IN_TILE_CARDS,
     scopes = ["read", "all"],
@@ -127,8 +132,8 @@
   const when = $derived(time ?? signInWhen(lang));
   const eye = $derived({ show: text.show, hide: text.hide, confirm: text.confirmPassword, again: text.again, mismatch: text.mismatch });
   const err = (field: SignInTileField) => (s.invalid?.field === field ? s.invalid.message : undefined);
-  const shown = $derived(signInTileCards(s, cards));
-  const notice = (card: Exclude<SignInTileCard, "password">) => signInCardNotice(text, s, card);
+  const shown = $derived(signInTileCards(s, cards, app));
+  const notice = (card: SignInWaitingCard) => signInCardNotice(text, s, card);
   const elsewhere = $derived(signInPasswordElsewhere(text, s));
   const passkeysNotice = useDismissed(passkeyNoticeKey(location));
   const had = $derived(!!s.me?.password);
@@ -147,7 +152,7 @@
 
 <!-- A card that waits for a password draws the empty state its list would, with its picture of the card waiting,
      over its button greyed where it has one. -->
-{#snippet cardNotice(card: Exclude<SignInTileCard, "password">)}
+{#snippet cardNotice(card: SignInWaitingCard)}
   {@const n = notice(card)!}
   {@const w = signInCardWaiting(text, s, card)}
   {#if w}
@@ -243,6 +248,17 @@
         {:else}
           {@render askPasswordRow()}
         {/if}
+      </Card>
+    {:else if c === "signIn"}
+      {@const t = componentText(lang).signInSwitch}
+      {@const on = !!s.settings?.signIn}
+      <Card title={t.title} hueIndex={hue} data-signin-card="signIn">
+        <div class="glim-signin-tile-body">
+          <FieldRow label={t.label} hint={withApp(t.hint, app!)}>
+            <Toggle bind:checked={() => on, (next) => void flow.setSignIn(next)} data-signin-tile="sign-in" />
+          </FieldRow>
+          {#if !on}<p class="glim-signin-tile-text">{withApp(t.off, app!)}</p>{/if}
+        </div>
       </Card>
     {:else if c === "twoFactor"}
       {@const t = text.twoFactor}

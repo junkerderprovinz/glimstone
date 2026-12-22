@@ -1772,6 +1772,14 @@ const arrived = takeSignInCode();
         signs in, and two-factor and passkeys point to the service, while its API tokens work as for anyone.
       </p>
       <Demo name="SignInTileService" />
+      <H2>Without a sign-in</H2>
+      <p>
+        On a home network the sign-in can be more bother than help. An app that names itself with <code>app</code> gets
+        the switch "Require sign-in", as long as its kit answers <code>settings.signIn</code>. Turning it off asks for
+        the password. From then on everyone comes in as the owner, with <code>via</code> set to <code>noSignIn</code>,
+        and the switch is the only card left, since nobody may change a way in without signing in.
+      </p>
+      <Demo name="SignInTileSwitch" />
       <H2>Rules</H2>
       <ul>
         <li>One title per card, with its (i). Every card's own buttons stand at the end of its foot.</li>

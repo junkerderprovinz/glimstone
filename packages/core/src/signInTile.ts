@@ -7,6 +7,7 @@ import type { Catalog, CatalogEntry } from "./catalog.ts";
 import { catalogPicker } from "./catalog.ts";
 import { copyText } from "./clipboard.ts";
 import type { EmptyArtName } from "./emptyArt.ts";
+import type { ComponentWords } from "./componentWords.ts";
 import type { ConnectionAction, ConnectionTest } from "./connectionRow.ts";
 import { fill, listOf, plural, type Plural } from "./fortressText.ts";
 import type { PickGroup, PickItem, TileMark } from "./picker.ts";
@@ -32,13 +33,19 @@ import type {
 } from "./signInApi.ts";
 import type { ToastSeverity } from "./toastEngine.ts";
 
-export type SignInTileCard = "password" | "askPassword" | "twoFactor" | "passkeys" | "sessions" | "tokens" | "services" | "accounts";
+export type SignInTileCard = "password" | "askPassword" | "signIn" | "twoFactor" | "passkeys" | "sessions" | "tokens" | "services" | "accounts";
+
+/** The cards a notice can stand in for, such as while the app has no password. */
+export type SignInWaitingCard = Exclude<SignInTileCard, "password" | "signIn">;
 
 /** Every card, in the order the tile draws them. */
-export const SIGN_IN_TILE_CARDS: readonly SignInTileCard[] = ["password", "askPassword", "twoFactor", "passkeys", "sessions", "tokens", "services", "accounts"];
+export const SIGN_IN_TILE_CARDS: readonly SignInTileCard[] = ["password", "askPassword", "signIn", "twoFactor", "passkeys", "sessions", "tokens", "services", "accounts"];
 
 /** The id of the tile the app adds for a sign-in service the catalog does not know. */
 export const OWN_SIGN_IN_SERVICE = "custom";
+
+/** The words of the switch that turns the sign-in off, `componentText(lang).signInSwitch`. */
+export type SignInSwitchText = ComponentWords["signInSwitch"];
 
 /** A code the kit or the browser answered with, in the app's words. */
 export type SignInErrorText = Partial<Record<SignInErrorCode | SignInClientError, string>>;
@@ -298,7 +305,7 @@ export interface SignInTileText {
   /** The words for each role the app knows, by the kit's name for it. */
   roles: Record<string, string>;
   /** How an account or a session came in. `{name}` is the sign-in service. */
-  via: Record<SignInVia, string>;
+  via: Record<Exclude<SignInVia, "noSignIn">, string> & { noSignIn?: string };
   errors: SignInErrorText;
   /** What a trip to a sign-in service came back with. */
   arrived: Partial<Record<SignInRedirectCode, string>>;
@@ -737,6 +744,7 @@ export interface SignInTileFlow {
   askRemovePassword(): void;
   removePassword(): Promise<void>;
   setAskPassword(on: boolean): Promise<void>;
+  setSignIn(on: boolean): Promise<void>;
 
   setUpTwoFactor(): Promise<void>;
   confirmTwoFactor(): Promise<void>;
@@ -825,12 +833,18 @@ export function signInCodeShape(code: string): "totp" | "recovery" | null {
   return bare.length === 10 ? "recovery" : null;
 }
 
-/** The cards the tile draws out of those asked for, as far as the account may see them. */
-export function signInTileCards(s: SignInTileState, cards: readonly SignInTileCard[]): SignInTileCard[] {
+/**
+ * The cards the tile draws out of those asked for, as far as the account may
+ * see them. With the sign-in off nobody may change a way in, so only its switch
+ * stays. The switch says the app's name, so it waits for `app`.
+ */
+export function signInTileCards(s: SignInTileState, cards: readonly SignInTileCard[], app?: string): SignInTileCard[] {
   if (!s.loaded || !s.me) return [];
   const open = s.me.via === "open";
   return SIGN_IN_TILE_CARDS.filter((c) => {
     if (!cards.includes(c)) return false;
+    if (c === "signIn") return !open && !!app && s.settings?.signIn !== undefined;
+    if (s.me?.via === "noSignIn") return false;
     if (c === "askPassword") return !cards.includes("password") && (open || s.settings !== null);
     if (c === "services") return open || s.services !== null;
     if (c === "accounts") return open || (s.accounts?.length ?? 0) > 0;
@@ -975,13 +989,13 @@ function serviceOfMe(s: SignInTileState): string {
 export function signInCardNotice(
   text: SignInTileText,
   s: SignInTileState,
-  card: Exclude<SignInTileCard, "password">,
+  card: SignInWaitingCard,
 ): { title: string } | null {
   const why = noticeOf(s, card);
   return why && text[why];
 }
 
-function noticeOf(s: SignInTileState, card: Exclude<SignInTileCard, "password">): "needsPassword" | "notLocal" | null {
+function noticeOf(s: SignInTileState, card: SignInWaitingCard): "needsPassword" | "notLocal" | null {
   if (s.me?.via === "open") return card === "tokens" || card === "services" ? null : "needsPassword";
   if (!s.me?.password && (card === "twoFactor" || card === "passkeys")) return "notLocal";
   return null;
@@ -994,7 +1008,7 @@ function noticeOf(s: SignInTileState, card: Exclude<SignInTileCard, "password">)
 export function signInCardWaiting(
   text: SignInTileText,
   s: SignInTileState,
-  card: Exclude<SignInTileCard, "password">,
+  card: SignInWaitingCard,
 ): { label: string; key: keyof SignInTileLabelKeys } | null {
   if (s.me?.via !== "open") return null;
   if (card === "twoFactor") return { label: text.twoFactor.setUp, key: "setUp" };
@@ -1007,11 +1021,11 @@ export function signInCardWaiting(
  * The label key whose glyph a card's notice wears, the glyph its rows or its
  * empty state wear, so a card waiting for a password looks like any empty list.
  */
-export function signInCardGlyphKey(card: Exclude<SignInTileCard, "password">): keyof SignInTileLabelKeys {
+export function signInCardGlyphKey(card: SignInWaitingCard): keyof SignInTileLabelKeys {
   return ({ askPassword: "setPassword", twoFactor: "setUp", passkeys: "passkey", tokens: "token", services: "service", sessions: "laptop", accounts: "account" } as const)[card];
 }
 
-const ART: Record<SignInTileCard, string> = {
+const ART: Record<Exclude<SignInTileCard, "signIn">, string> = {
   password: "password",
   askPassword: "password",
   twoFactor: "two-factor",
@@ -1027,7 +1041,7 @@ const ART: Record<SignInTileCard, string> = {
  * with a plus, a padlock while the app waits for a password, and sparks where
  * the sign-in service looks after it.
  */
-export function signInCardArt(card: SignInTileCard, s: SignInTileState): EmptyArtName {
+export function signInCardArt(card: Exclude<SignInTileCard, "signIn">, s: SignInTileState): EmptyArtName {
   const why = card === "password" ? null : noticeOf(s, card);
   return `signin-${ART[card]}${why ? (why === "needsPassword" ? "-waiting" : "-elsewhere") : ""}` as EmptyArtName;
 }
@@ -1061,7 +1075,7 @@ export function signInDevice(agent: string | undefined, text: Pick<SignInTileTex
 /** How an account or a session came in, in the app's words. */
 export function signInViaWords(text: SignInTileText, via: SignInVia, service: string | undefined, services: readonly { id: string; name: string }[] | null): string {
   const name = services?.find((s) => s.id === service)?.name ?? service ?? "";
-  return fill(text.via[via], { name });
+  return fill(text.via[via] ?? text.via.open, { name });
 }
 
 type When = (iso: string) => string;
@@ -1231,7 +1245,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
     const [offer, me] = await Promise.all([api.options(), api.me()]);
     const mine = me.ok && me.value.via !== "open";
     const [settings, sessions, tokens, passkeys, services, presets, accounts, roles] = await Promise.all([
-      need("askPassword") ? api.settings() : null,
+      need("askPassword", "signIn") ? api.settings() : null,
       need("sessions") && mine ? api.sessions() : null,
       need("tokens", "password") ? api.tokens() : null,
       need("passkeys", "password") && mine ? api.passkeys() : null,
@@ -1391,6 +1405,14 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
       }
       update({ settings: r.value });
       notify(on ? text().askPassword.on : text().askPassword.off);
+    },
+
+    // Turning it off asks for the password first, so the switch waits for the answer.
+    async setSignIn(on) {
+      const r = await options().api.changeSettings({ signIn: on });
+      if (!r.ok) return failed(r, "sign-in");
+      update({ settings: r.value });
+      await refresh();
     },
 
     setUpTwoFactor: () =>

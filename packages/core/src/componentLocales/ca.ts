@@ -185,6 +185,12 @@ export const ca: ComponentWords = {
     sealHint: "Només una instància de {app} amb la mateixa clau pot obrir el fitxer, així que no necessita contrasenya.",
     reportAsk: "Això és el que conté {file}. Vols importar aquesta configuració en lloc de l'actual?",
   },
+  signInSwitch: {
+    title: "Inici de sessió",
+    label: "Exigeix l'inici de sessió",
+    hint: "Quan està desactivat, {app} s'obre sense contrasenya per a tothom de la teva xarxa. El que desa continua xifrat.",
+    off: "Tothom de la teva xarxa pot obrir {app}. Activa l'inici de sessió per canviar la contrasenya, les claus d'accés o els serveis.",
+  },
   versionCard: {
     title: "Versió",
     whatsNew: "Novetats",

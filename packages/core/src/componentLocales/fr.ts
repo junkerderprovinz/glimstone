@@ -185,6 +185,12 @@ export const fr: ComponentWords = {
     sealHint: "Seule une instance de {app} qui a la même clé peut ouvrir le fichier, il n'a donc pas besoin de mot de passe.",
     reportAsk: "Voici ce que contient {file}. Importer ces réglages à la place des réglages actuels ?",
   },
+  signInSwitch: {
+    title: "Connexion",
+    label: "Exiger la connexion",
+    hint: "Quand l'option est désactivée, {app} s'ouvre sans mot de passe pour tout le monde sur votre réseau. Ce qu'il conserve reste chiffré.",
+    off: "Tout le monde sur votre réseau peut ouvrir {app}. Activez la connexion pour modifier le mot de passe, les clés d'accès ou les services.",
+  },
   versionCard: {
     title: "Version",
     whatsNew: "Nouveautés",

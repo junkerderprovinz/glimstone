@@ -174,6 +174,12 @@ export const tr: ComponentWords = {
     sealHint: "Dosyayı yalnızca aynı anahtara sahip bir {app} örneği açabilir, bu yüzden parola gerekmez.",
     reportAsk: "{file} içinde bunlar var. Bu ayarlar şu ankilerin yerine içe aktarılsın mı?",
   },
+  signInSwitch: {
+    title: "Giriş",
+    label: "Giriş yapılmasını iste",
+    hint: "Bu kapalıyken {app}, ağındaki herkese parolasız açılır. Sakladığı her şey şifreli kalır.",
+    off: "Ağındaki herkes {app} uygulamasını açabilir. Parolayı, geçiş anahtarlarını ya da giriş hizmetlerini değiştirmek için girişi aç.",
+  },
   versionCard: {
     title: "Sürüm",
     whatsNew: "Yenilikler",

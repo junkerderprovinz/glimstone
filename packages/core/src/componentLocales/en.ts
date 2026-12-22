@@ -174,6 +174,12 @@ export const en: ComponentWords = {
     sealHint: "Only an instance of {app} with the same key can open the file, so it needs no password.",
     reportAsk: "Here is what {file} holds. Import these settings in place of the current ones?",
   },
+  signInSwitch: {
+    title: "Sign-in",
+    label: "Require sign-in",
+    hint: "When this is off, {app} opens for everyone on your network without a password. What it keeps stays encrypted.",
+    off: "Everyone on your network can open {app}. Turn the sign-in on to change the password, passkeys or services.",
+  },
   versionCard: {
     title: "Version",
     whatsNew: "What's new",

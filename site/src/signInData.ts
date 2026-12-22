@@ -85,6 +85,7 @@ export function demoKit(scene: DemoScene = "signedIn"): SignInApi & { leave(url:
     askPassword: true,
   };
   let askPassword = true;
+  let signIn = true;
   let sessions: SignInSession[] = open
     ? []
     : [
@@ -304,10 +305,15 @@ export function demoKit(scene: DemoScene = "signedIn"): SignInApi & { leave(url:
       }
       return ok({ url: `${back}?signin=testOk` });
     },
-    settings: async () => (open ? no("setPasswordFirst", 409) : ok({ askPassword })),
-    async changeSettings(input) {
-      askPassword = input.askPassword ?? askPassword;
-      return change({ askPassword });
+    settings: async () => (open ? no("setPasswordFirst", 409) : ok({ askPassword, signIn })),
+    changeSettings(input) {
+      const save = () => {
+        askPassword = input.askPassword ?? askPassword;
+        signIn = input.signIn ?? signIn;
+        me.via = signIn ? (outside ? "service" : "password") : "noSignIn";
+        return change({ askPassword, signIn });
+      };
+      return input.signIn === false ? lasting(save) : Promise.resolve(save());
     },
     log: async () => ok([]),
   };

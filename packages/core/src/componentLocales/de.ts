@@ -174,6 +174,12 @@ export const de: ComponentWords = {
     sealHint: "Nur eine Instanz von {app} mit demselben Schlüssel öffnet die Datei, deshalb braucht sie kein Passwort.",
     reportAsk: "Das steht in {file}. Diese Einstellungen statt der jetzigen importieren?",
   },
+  signInSwitch: {
+    title: "Anmeldung",
+    label: "Anmeldung verlangen",
+    hint: "Ist das aus, öffnet sich {app} für alle in deinem Netzwerk ohne Passwort. Was es speichert, bleibt verschlüsselt.",
+    off: "Alle in deinem Netzwerk können {app} öffnen. Schalte die Anmeldung ein, um Passwort, Passkeys oder Dienste zu ändern.",
+  },
   versionCard: {
     title: "Version",
     whatsNew: "Neuigkeiten",

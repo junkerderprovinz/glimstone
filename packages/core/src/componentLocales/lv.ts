@@ -185,6 +185,12 @@ export const lv: ComponentWords = {
     sealHint: "Failu var atvērt tikai {app} instance ar to pašu atslēgu, tāpēc parole nav vajadzīga.",
     reportAsk: "Lūk, kas ir {file}. Importēt šos iestatījumus pašreizējo vietā?",
   },
+  signInSwitch: {
+    title: "Pierakstīšanās",
+    label: "Prasīt pierakstīšanos",
+    hint: "Kad tas ir izslēgts, {app} bez paroles atveras ikvienam tavā tīklā. Tas, ko tas glabā, paliek šifrēts.",
+    off: "{app} var atvērt ikviens tavā tīklā. Ieslēdz pierakstīšanos, lai mainītu paroli, piekļuves atslēgas vai pakalpojumus.",
+  },
   versionCard: {
     title: "Versija",
     whatsNew: "Jaunumi",
