@@ -2,17 +2,20 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## 5.3.1 - Unreleased
+## 5.3.1 - 2026-12-22
 
-The house pictures stand out on the light theme.
+On the light theme, half of every picture was playing hide and seek with the card behind it. Found it.
 
 ## 🧩 Adopting apps
 
-- **An app that darkened the light pictures itself drops its own values.** `--art-stone` and `--art-deep` carry the darker tones now, and so does `GlimArt` for Jetpack Compose. An app with its own copy of `tokens.css` takes it again.
+- **An app that darkened the light pictures itself drops its own values.** `--art-stone` and `--art-deep` carry the darker tones, and so does `GlimArt` for Jetpack Compose. An app with its own copy of `tokens.css` takes it again.
+- **The About card and the giving windows have new words.** Take `about.body`, `about.coffee` and `about.donateAppeal` from the design language into every language of the app.
 
 ## 🎨 Design
 
 - **The pictures are darker on the light theme.** Their grey parts and openings lay so close to the card behind them that half a picture faded away. They stand well off it now, on the web and in Jetpack Compose. The dark and OLED themes look as before.
+- **The About card tells the workshop in the knight's own words.** One knight forges {{APP}} in spare hours and earns no coin with it, and the card asks for one that keeps the forge burning and pays for the coffee or the cola. It names neither a phone nor a computer, so the same copy fits every app on every screen.
+- **Every giving window asks in the same voice as the card.** The appeal reads "Toss a coin to your knight. It really helps and keeps the fire in the forge burning. Everything I build costs nothing and shows no ads."
 
 ## 5.3.0 - 2026-12-21
 
