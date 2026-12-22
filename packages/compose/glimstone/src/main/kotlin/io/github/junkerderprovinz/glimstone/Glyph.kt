@@ -8,9 +8,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
@@ -21,6 +26,8 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.max
+import kotlin.math.min
 
 // The arrows that point along the reading direction, so they turn round right to left.
 private val DIRECTIONAL = setOf("IconBack", "IconForward")
@@ -80,17 +87,33 @@ fun GlimGlyph(glyph: GlimGlyphData, modifier: Modifier = Modifier, size: Dp = 16
 }
 
 /**
- * The (i) that opens an explanation: a ring, a dot and a bar in the muted text
- * colour, or in [color] on a filled ground such as a card's notch. It keeps
- * this outline in every glyph style. The control around it opens the text.
+ * The (i) that opens an explanation, in the muted text colour, or in [color]
+ * on a filled ground such as a card's notch. Its outline follows the shape
+ * engine: filled with the letter cut out, or a ring round the letter in the
+ * line set. The control around it opens the text.
  */
 @Composable
 fun GlimInfoIcon(modifier: Modifier = Modifier, size: Dp = 15.dp, color: Color = GlimTheme.colors.stoneTextMuted) {
+    val corner = (GlimTheme.colors.shape.control / 2).dp
+    val lined = GlimTheme.engines.glyphs == GlimGlyphStyle.Line
     Canvas(modifier.size(size)) {
-        val unit = this.size.minDimension / 16f
-        val line = 1.3f * unit
-        drawCircle(color, radius = 7f * unit, style = Stroke(line))
-        drawCircle(color, radius = 0.9f * unit, center = Offset(8f * unit, 4.6f * unit))
-        drawLine(color, Offset(8f * unit, 7f * unit), Offset(8f * unit, 11.4f * unit), line, StrokeCap.Round)
+        val side = this.size.minDimension
+        val unit = side / 16f
+        val radius = min(corner.toPx(), side / 2)
+        if (lined) {
+            val line = 1.3f * unit
+            val inner = CornerRadius(max(radius - line / 2, 0f))
+            drawRoundRect(color, Offset(line / 2, line / 2), Size(side - line, side - line), inner, Stroke(line))
+            drawCircle(color, radius = 0.9f * unit, center = Offset(8f * unit, 4.6f * unit))
+            drawLine(color, Offset(8f * unit, 7f * unit), Offset(8f * unit, 11.4f * unit), line, StrokeCap.Round)
+        } else {
+            val mark = Path().apply {
+                fillType = PathFillType.EvenOdd
+                addRoundRect(RoundRect(0f, 0f, side, side, CornerRadius(radius)))
+                addOval(Rect(Offset(8f * unit, 4.5f * unit), unit))
+                addRoundRect(RoundRect(7.2f * unit, 6.8f * unit, 8.8f * unit, 11.8f * unit, CornerRadius(0.8f * unit)))
+            }
+            drawPath(mark, color)
+        }
     }
 }

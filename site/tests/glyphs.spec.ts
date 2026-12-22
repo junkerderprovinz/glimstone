@@ -35,3 +35,26 @@ test("data-glyphs=\"line\" swaps every glyph that has a line drawing for it", as
   await page.evaluate(() => document.documentElement.setAttribute("data-glyphs", "line"));
   expect(await shown()).toEqual({ filled: 0, line: filled.filled });
 });
+
+test("an (i) is filled and follows the shape, and is a ring in the line set", async ({ page }) => {
+  await page.goto("/#/components/info-bubble?fw=react");
+  const icon = page.locator('main [data-glim="InfoBubble"]').first();
+  await icon.waitFor();
+  const look = (attrs: Record<string, string>) =>
+    icon.evaluate((el, set) => {
+      for (const [name, value] of Object.entries(set)) document.documentElement.setAttribute(name, value);
+      document.documentElement.setAttribute("data-motion", "off");
+      const style = getComputedStyle(el);
+      return {
+        corner: parseFloat(style.borderTopLeftRadius),
+        ring: parseFloat(style.borderTopWidth),
+        filled: getComputedStyle(el.querySelector(".glim-glyph-filled")!).display !== "none",
+      };
+    }, attrs);
+  expect(await look({ "data-glyphs": "filled", "data-shape": "round" })).toEqual({ corner: 8, ring: 0, filled: true });
+  expect(await look({ "data-shape": "soft" })).toEqual({ corner: 3, ring: 0, filled: true });
+  expect(await look({ "data-shape": "square" })).toEqual({ corner: 0, ring: 0, filled: true });
+  const line = await look({ "data-glyphs": "line" });
+  expect(line.ring).toBeGreaterThan(0);
+  expect(line.filled).toBe(false);
+});

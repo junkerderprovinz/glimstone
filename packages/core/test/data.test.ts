@@ -166,6 +166,12 @@ test('an empty state is quiet: its glyph stands bare, and the glyph and the titl
   assert.equal(declared('.glim-empty-title', 'color'), 'var(--stone-text-muted)');
 });
 
+test('an (i) takes the shape engine\'s corner, filled in the filled set and a ring in the line set', () => {
+  assert.equal(declared('.glim-info-icon', 'border-radius'), 'calc(var(--radius-control) / 2)');
+  assert.equal(declared('.glim-info-icon', 'overflow'), 'hidden');
+  assert.equal(declared(':root[data-glyphs="line"] .glim-info-icon', 'border'), '1.25px solid currentColor');
+});
+
 test('an (i) beside a name centres on the x-height, where the eye reads the line', () => {
   assert.equal(declared(':is(.glim-list-row-name, .glim-version-part) > .glim-info-icon', 'margin-block-end'), 'calc((1ex - var(--glyph-s)) / 2)');
 });

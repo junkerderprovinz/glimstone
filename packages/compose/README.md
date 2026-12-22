@@ -55,8 +55,9 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   itself.
 - `GlimGlyphs` holds every glyph by meaning, and `GlimGlyph` draws one in the
   ambient content colour, filled or as its Lucide line drawing (ISC,
-  `LICENSE-lucide.txt`). `GlimInfoIcon` is the (i) beside a label, the same ring
-  in both styles. The control around it opens the text.
+  `LICENSE-lucide.txt`). `GlimInfoIcon` is the (i) beside a label, solid or
+  a ring as the glyph style says, with the corner of the shape engine. The
+  control around it opens the text.
 - `GlimCard` carries the raised step as the light engine lights it,
   `GlimWell` nests its corner inside the card, and `GlimSwitch` keeps its knob
   3dp inside the track, off, on and pressed. `Modifier.glimSurface` paints
