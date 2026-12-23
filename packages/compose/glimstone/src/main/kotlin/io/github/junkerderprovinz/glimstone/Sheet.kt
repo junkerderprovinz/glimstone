@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -200,28 +201,30 @@ fun GlimSheet(
                     val way = if (actions.any { it.primary }) cancelLabel else closeLabel
                     val addsWayOut = (actions.isNotEmpty() || hasStart) && actions.none { it.wayOut }
                     if (actions.isNotEmpty() || hasStart) {
-                        FlowRow(
-                            Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            if (startLine != null) {
-                                Text(
-                                    startLine,
-                                    Modifier.weight(1f).align(Alignment.CenterVertically),
-                                    style = glimType(GlimMetrics.textMeta, GlimType.TRACKING_META, color = colors.stoneTextMuted),
-                                )
-                            }
-                            if (addsWayOut) GlimButton(way, onClose, glyph = GlimGlyphs.close)
-                            for (action in actions) {
-                                val run = action.onClick
-                                GlimButton(
-                                    action.label,
-                                    run?.let { { if (it()) onClose() } },
-                                    glyph = action.glyph,
-                                    tone = action.tone ?: if (action.primary) GlimTone.Accent else GlimTone.Neutral,
-                                    busy = action.busy,
-                                )
+                        CompositionLocalProvider(LocalSnugButtons provides true) {
+                            FlowRow(
+                                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                if (startLine != null) {
+                                    Text(
+                                        startLine,
+                                        Modifier.weight(1f).align(Alignment.CenterVertically),
+                                        style = glimType(GlimMetrics.textMeta, GlimType.TRACKING_META, color = colors.stoneTextMuted),
+                                    )
+                                }
+                                if (addsWayOut) GlimButton(way, onClose, glyph = GlimGlyphs.close)
+                                for (action in actions) {
+                                    val run = action.onClick
+                                    GlimButton(
+                                        action.label,
+                                        run?.let { { if (it()) onClose() } },
+                                        glyph = action.glyph,
+                                        tone = action.tone ?: if (action.primary) GlimTone.Accent else GlimTone.Neutral,
+                                        busy = action.busy,
+                                    )
+                                }
                             }
                         }
                     }
@@ -238,8 +241,9 @@ internal fun GlimNotch(title: String, modifier: Modifier = Modifier) {
     val colors = GlimTheme.colors
     Box(
         modifier
-            .offset(x = 20.dp, y = -NOTCH / 2)
-            .height(NOTCH)
+            .offset(x = 20.dp)
+            .straddle()
+            .heightIn(min = NOTCH)
             .glimSurface(colors.accent, glimOutline(colors.shape.pill), GlimTheme.lighting.notch)
             .clearAndSetSemantics { heading(); contentDescription = title }
             .padding(horizontal = 12.dp),

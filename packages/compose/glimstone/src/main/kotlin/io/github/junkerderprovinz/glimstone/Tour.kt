@@ -52,6 +52,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -200,7 +201,7 @@ private fun StepWindow(step: GlimTourStep, at: Int, count: Int, words: GlimTourT
         Column(Modifier.padding(start = GlimMetrics.space8, end = GlimMetrics.space8, top = GlimMetrics.space9, bottom = GlimMetrics.space8)) {
             Text(
                 step.text,
-                style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, color = colors.stoneTextSub).copy(lineHeight = GlimMetrics.textBody * 1.5f),
+                style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, color = colors.stoneTextSub).copy(lineHeight = GlimMetrics.textBody * 1.5f, hyphens = Hyphens.Auto),
             )
             Spacer(Modifier.height(GlimMetrics.space8))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space4)) {

@@ -3,7 +3,7 @@ package io.github.junkerderprovinz.glimstone
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.sp
  */
 enum class GlimBadgeTone { Neutral, Ok, Warn, Fail, Active, Muted }
 
-/** A badge's size stage: each pins the height and the room at its ends together. */
+/** A badge's size stage: each pins the height and the room at its ends together. The height is a floor, so a larger font size grows the badge. */
 enum class GlimBadgeSize(internal val height: Dp, internal val ends: Dp) {
     Small(18.dp, 6.dp),
     Medium(20.dp, 8.dp),
@@ -54,7 +54,7 @@ fun GlimBadge(
     val (ground, ink) = colors.badgePaint(tone)
     Row(
         modifier
-            .height(size.height)
+            .heightIn(min = size.height)
             .glimSurface(ground, glimOutline(colors.shape.pill))
             .padding(horizontal = size.ends),
         horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space2),

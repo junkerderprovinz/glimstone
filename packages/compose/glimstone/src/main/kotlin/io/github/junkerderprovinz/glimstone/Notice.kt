@@ -30,6 +30,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -91,7 +92,7 @@ fun GlimNotice(
         verticalAlignment = Alignment.Top,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(text, style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, color = colors.stoneText).copy(lineHeight = GlimFeedbackLine))
+            Text(text, style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, color = colors.stoneText).copy(lineHeight = GlimFeedbackLine, hyphens = Hyphens.Auto))
             if (action != null) Box(Modifier.padding(top = GlimMetrics.space6)) { action() }
         }
         if (onDismiss != null) GlimDismiss(dismissLabel, dismiss, box = 24.dp, bleed = GlimMetrics.space1)

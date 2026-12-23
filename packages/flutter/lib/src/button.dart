@@ -153,14 +153,14 @@ class _GlimButtonState extends State<GlimButton> {
                   child: AnimatedContainer(
                     duration: motion.controlDur,
                     curve: motion.ease,
-                    height: GlimMetrics.btnH,
                     // The words take a width stage as a floor; the modes that
-                    // hide them hug the glyph.
-                    constraints: hides && hasGlyph
-                        ? null
-                        : BoxConstraints(
-                            minWidth:
-                                glimStageWidth(widget.label, glyph: hasGlyph)),
+                    // hide them hug the glyph. The height is a floor too, so
+                    // a larger text size grows the button.
+                    constraints: BoxConstraints(
+                        minHeight: GlimMetrics.btnH,
+                        minWidth: hides && hasGlyph
+                            ? 0
+                            : glimStageWidth(widget.label, glyph: hasGlyph)),
                     padding: const EdgeInsets.symmetric(
                         horizontal: GlimMetrics.btnPadX),
                     decoration: GlimDecoration(

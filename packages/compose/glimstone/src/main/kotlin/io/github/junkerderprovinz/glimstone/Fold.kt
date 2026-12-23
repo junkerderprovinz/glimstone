@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -111,7 +112,7 @@ fun GlimFold(
             Text(
                 label,
                 Modifier.weight(1f),
-                style = GlimTextStep.Body.style(GlimType.medium, if (enabled) colors.stoneText else colors.stoneTextMuted).copy(lineHeight = 20.sp),
+                style = GlimTextStep.Body.style(GlimType.medium, if (enabled) colors.stoneText else colors.stoneTextMuted).copy(lineHeight = 20.sp, hyphens = Hyphens.Auto),
             )
             GlimGlyph(GlimGlyphs.expand, Modifier.rotate(turn), color = colors.stoneTextSub)
         }
@@ -209,7 +210,7 @@ enum class GlimTextStep(val size: TextUnit, val tracking: Float) {
 fun GlimTextStep.style(weight: FontWeight = GlimType.regular, color: Color = Color.Unspecified): TextStyle =
     glimType(size, tracking, weight, color)
 
-/** A line of the house type at one [step] of the scale, in the text colour unless given another. */
+/** Text in the house type at one [step] of the scale, in the text colour unless given another. A word too long for its line is hyphenated. */
 @Composable
 fun GlimText(
     text: String,
@@ -221,5 +222,5 @@ fun GlimText(
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
 ) {
-    Text(text, modifier, textAlign = textAlign, maxLines = maxLines, overflow = overflow, style = step.style(weight, color))
+    Text(text, modifier, textAlign = textAlign, maxLines = maxLines, overflow = overflow, style = step.style(weight, color).copy(hyphens = Hyphens.Auto))
 }

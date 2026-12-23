@@ -8,6 +8,10 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **A card keeps its distance from the title once it fills up.** In Safari and in app windows on Linux and macOS, the first entry of an empty card sat too close to the title.
 - **"The passwords do not match" stands at the end of its field,** like the other errors in a row.
+- **Large text is no longer cut off on a phone.** In Compose, buttons, badges, tabs and card titles grow with the font size. In Flutter the button does.
+- **Long words break between syllables, with a hyphen,** in Compose's text, notices and settings rows.
+- **A Compose list row keeps its name whole.** A long name wraps, and a status, value or button that would squeeze it moves under it.
+- **The buttons of a Compose window are as wide as their words,** so two of them fit side by side on a phone. One that is still too long runs onto a second line.
 
 ## 5.3.3 - 2026-12-23
 

@@ -42,15 +42,22 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.IntrinsicMeasurable
+import androidx.compose.ui.layout.IntrinsicMeasureScope
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.LayoutModifier
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.layout.Placeable
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -74,7 +81,7 @@ private val GROUP_NARROW = 416.dp
 
 // --row-h at the normal density and --list-value-w in tokens.css.
 private val ROW_H = 41.6.dp
-private val LIST_VALUE = 72.dp
+private val LIST_VALUE = 72.sp
 
 /**
  * One labelled row of a card (rule 35): [label] at the start and the
@@ -86,7 +93,7 @@ private val LIST_VALUE = 72.dp
 fun GlimFieldRow(label: String, modifier: Modifier = Modifier, control: @Composable () -> Unit) {
     val colors = GlimTheme.colors
     CompositionLocalProvider(LocalGlimFieldName provides label) {
-        FieldRowLayout(modifier, { Text(label, style = rowName(colors.stoneText)) }, control)
+        FieldRowLayout(modifier, { Text(label, style = rowName(colors.stoneText).copy(hyphens = Hyphens.Auto)) }, control)
     }
 }
 
@@ -122,7 +129,7 @@ fun GlimSwitchRow(label: String, value: Boolean, onChange: ((Boolean) -> Unit)?,
                 drawRoundRect(ground, Offset(-reach, -reach), Size(size.width + reach * 2, size.height + reach * 2), CornerRadius(radius.dp.toPx() + reach))
             }
             .toggleable(value, source, indication = null, enabled = onChange != null, role = Role.Switch) { onChange?.invoke(it) },
-        { Text(label, style = rowName(colors.stoneText)) },
+        { Text(label, style = rowName(colors.stoneText).copy(hyphens = Hyphens.Auto)) },
         { Box(Modifier.clearAndSetSemantics {}) { GlimSwitch(label, value, onChange, hideLabel = true) } },
     )
 }
@@ -213,7 +220,8 @@ internal fun GlimColors.listRowInk(selected: Boolean): Color = if (selected) acc
  * tile fills with the accent while the row is reached. [meta] is a quiet line
  * under the name, [status] stands before the [value], and the value keeps a
  * column of fixed width at the end, so a status beside one row moves no
- * figure. [end] holds a control of the row's own, such as its switch. With
+ * figure. [end] holds a control of the row's own, such as its switch. What
+ * would break one of the name's words stands under the name instead. With
  * [onClick] the whole row opens, [onLongClick] is what a long press does,
  * named [longClickLabel], and a [selected] row lies on the accent wash.
  */
@@ -252,7 +260,37 @@ fun GlimListRow(
         onLongClick = onLongClick,
         onClick = onClick ?: {},
     )
-    Row(
+    Layout(
+        {
+            Row(horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space5), verticalAlignment = Alignment.CenterVertically) {
+                val start = lead ?: glyph?.let { { GlimGlyphTile(it) } }
+                if (start != null) CompositionLocalProvider(LocalGlimTileLit provides lit, content = start)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GlimMetrics.space1)) {
+                    Text(name, style = rowName(ink))
+                    if (meta != null) Text(meta, Yielding, style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = sub))
+                }
+            }
+            CompositionLocalProvider(LocalSnugButtons provides true) {
+                Row(horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space5), verticalAlignment = Alignment.CenterVertically) {
+                    if (status != null) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space3), verticalAlignment = Alignment.CenterVertically) {
+                            GlimStatusDot(status.tone)
+                            Text(status.label, maxLines = 1, style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = sub))
+                        }
+                    }
+                    if (value != null) {
+                        Text(
+                            value,
+                            Modifier.width(with(LocalDensity.current) { LIST_VALUE.toDp() }),
+                            maxLines = 1,
+                            textAlign = TextAlign.End,
+                            style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = ink).copy(fontFeatureSettings = "tnum, lnum"),
+                        )
+                    }
+                    if (end != null) Row(horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space1), verticalAlignment = Alignment.CenterVertically, content = end)
+                }
+            }
+        },
         modifier
             .fillMaxWidth()
             .heightIn(min = if (meta != null) ROW_H + GlimMetrics.space8 else ROW_H)
@@ -262,32 +300,33 @@ fun GlimListRow(
             .then(press)
             .then(if (selected || onLongClick != null) Modifier.semantics { this.selected = selected } else Modifier)
             .padding(horizontal = GlimMetrics.space4, vertical = if (meta != null) GlimMetrics.space3 else 0.dp),
-        horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space5),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val start = lead ?: glyph?.let { { GlimGlyphTile(it) } }
-        if (start != null) CompositionLocalProvider(LocalGlimTileLit provides lit, content = start)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(GlimMetrics.space1)) {
-            Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = rowName(ink))
-            if (meta != null) Text(meta, style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = sub))
+    ) { (words, rest), c ->
+        val need = rest.maxIntrinsicWidth(Constraints.Infinity)
+        val gap = if (need > 0) GlimMetrics.space5.roundToPx() else 0
+        val width = if (c.hasBoundedWidth) c.maxWidth else words.maxIntrinsicWidth(Constraints.Infinity) + gap + need
+        val room = width - gap - need
+        if (room >= words.minIntrinsicWidth(Constraints.Infinity)) {
+            return@Layout line(words.measure(Constraints.fixedWidth(room)), rest.measure(Constraints()), width, c.minHeight)
         }
-        if (status != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space3), verticalAlignment = Alignment.CenterVertically) {
-                GlimStatusDot(status.tone)
-                Text(status.label, maxLines = 1, style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = sub))
-            }
+        val edge = if (meta == null) GlimMetrics.space3.roundToPx() else 0
+        val w = words.measure(Constraints.fixedWidth(width))
+        val k = rest.measure(Constraints(maxWidth = width))
+        val under = edge + w.height + GlimMetrics.space3.roundToPx()
+        layout(width, under + k.height + edge) {
+            w.placeRelative(0, edge)
+            k.placeRelative(width - k.width, under)
         }
-        if (value != null) {
-            Text(
-                value,
-                Modifier.width(LIST_VALUE),
-                maxLines = 1,
-                textAlign = TextAlign.End,
-                style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = ink).copy(fontFeatureSettings = "tnum, lnum"),
-            )
-        }
-        if (end != null) Row(horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space1), verticalAlignment = Alignment.CenterVertically, content = end)
     }
+}
+
+// Text that claims no width of its own, so a long path under a name does not push the row's controls down.
+private object Yielding : LayoutModifier {
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
+        val placeable = measurable.measure(constraints)
+        return layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
+
+    override fun IntrinsicMeasureScope.minIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int) = 0
 }
 
 /**

@@ -68,7 +68,7 @@ fun GlimCard(
 }
 
 // Centres what it holds on the top edge, half above it and half below.
-private fun Modifier.straddle(): Modifier = layout { measurable, constraints ->
+internal fun Modifier.straddle(): Modifier = layout { measurable, constraints ->
     val placeable = measurable.measure(constraints)
     layout(placeable.width, placeable.height) { placeable.place(0, -placeable.height / 2) }
 }

@@ -30,6 +30,19 @@ void main() {
     expect(presses, 2);
   });
 
+  testWidgets('a larger text size grows the button', (tester) async {
+    final button = GlimButton(label: 'Save', onPressed: () {});
+    await tester.pumpWidget(host(button));
+    expect(tester.getSize(find.byType(AnimatedContainer)).height,
+        GlimMetrics.btnH);
+    await tester.pumpWidget(host(MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+        child: button)));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(AnimatedContainer)).height,
+        greaterThan(GlimMetrics.btnH));
+  });
+
   testWidgets('[button-name] the label stays the name in glyph mode',
       (tester) async {
     final semantics = tester.ensureSemantics();

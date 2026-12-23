@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -123,14 +124,14 @@ private fun SettingsTile(page: GlimSettingsPage, chosen: Boolean, lone: Boolean,
                 page.label,
                 maxLines = if (page.sub != null) 1 else 2,
                 overflow = TextOverflow.Ellipsis,
-                style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, if (chosen) GlimType.strong else GlimType.medium, ink).copy(lineHeight = 20.sp),
+                style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, if (chosen) GlimType.strong else GlimType.medium, ink).copy(lineHeight = 20.sp, hyphens = Hyphens.Auto),
             )
             if (page.sub != null) {
                 Text(
                     page.sub,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = if (chosen) colors.accentContrast.copy(alpha = 0.8f) else colors.stoneTextMuted),
+                    style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = if (chosen) colors.accentContrast.copy(alpha = 0.8f) else colors.stoneTextMuted).copy(hyphens = Hyphens.Auto),
                 )
             }
         }
@@ -166,7 +167,7 @@ fun GlimSettingsBack(label: String, onBack: () -> Unit, modifier: Modifier = Mod
             Modifier
                 // The glyph's own room hangs into the margin, so the arrow lines up with the page's edge.
                 .offset(x = -GlimMetrics.space3)
-                .height(GlimMetrics.btnH)
+                .heightIn(min = GlimMetrics.btnH)
                 .glimFocusRing(focused, colors.shape.control, colors.focusRing)
                 .glimSurface(ground, glimOutline(colors.shape.control))
                 .clickable(source, indication = null, role = Role.Button, onClick = onBack)

@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -25,10 +25,17 @@ import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.IntrinsicMeasurable
+import androidx.compose.ui.layout.IntrinsicMeasureScope
+import androidx.compose.ui.layout.LayoutModifier
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -38,7 +45,9 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -81,13 +90,33 @@ fun glimStageWidth(label: String, glyph: Boolean = false): Dp {
     }
 }
 
+// Set by a place that holds several buttons in little room, a window's foot or
+// the end of a list row: they hug their words down to the smallest floor, and
+// one that is still too long runs onto a second line.
+internal val LocalSnugButtons = staticCompositionLocalOf { false }
+
+// A width stage is a floor for the words, but a parent that asks for the least width learns what the words alone need.
+private data class WidthStage(val floor: Dp) : LayoutModifier {
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
+        val least = if (constraints.minWidth > 0) constraints.minWidth else floor.roundToPx().coerceAtMost(constraints.maxWidth)
+        val placeable = measurable.measure(constraints.copy(minWidth = least))
+        return layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
+
+    override fun IntrinsicMeasureScope.minIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int) = measurable.maxIntrinsicWidth(height)
+
+    override fun IntrinsicMeasureScope.maxIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int) =
+        maxOf(floor.roundToPx(), measurable.maxIntrinsicWidth(height))
+}
+
 /**
  * The one clickable control. The label is always the accessible name, also
  * where the mode shows only the glyph; then it is the tooltip too. A button
  * without a glyph shows its words in every mode, since a row of blank squares
  * cannot be identified. A null [onClick] disables it, and [busy] shows a
  * spinner in place of the glyph while the width stays. [GlimTone.Subtle] is
- * the quiet button for the second choice.
+ * the quiet button for the second choice. A least width from outside, such as
+ * `widthIn`, takes the place of the button's own width stage.
  */
 @Composable
 fun GlimButton(
@@ -132,6 +161,7 @@ internal fun GlimButtonBody(
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val focused by interaction.collectIsFocusedAsState()
+    val snug = LocalSnugButtons.current
     val enabled = onClick != null
     val hasGlyph = glyph != null || busy
     val hides = !keepLabel && (mode == GlimLabelMode.Glyph || (mode == GlimLabelMode.Reactive && !hovered && !focused))
@@ -182,16 +212,19 @@ internal fun GlimButtonBody(
                 )
                 .then(cover)
                 .clickable(interaction, indication = null, enabled = enabled, onClick = { onClick?.invoke() })
-                .height(if (key) GlimMetrics.btnHKey else GlimMetrics.btnH)
+                .heightIn(min = if (key) GlimMetrics.btnHKey else GlimMetrics.btnH)
                 // The words take a width stage as a floor; the modes that hide them hug the glyph, a key button as a square.
                 .then(
                     when {
                         hides && hasGlyph && key -> Modifier.defaultMinSize(minWidth = GlimMetrics.btnHKey)
                         hides && hasGlyph -> Modifier
-                        else -> Modifier.defaultMinSize(minWidth = stage ?: glimStageWidth(label, hasGlyph))
+                        else -> WidthStage(stage ?: if (snug) GlimMetrics.btnWXs else glimStageWidth(label, hasGlyph))
                     },
                 )
-                .padding(horizontal = if (hides && hasGlyph && key) 0.dp else GlimMetrics.btnPadX),
+                .padding(
+                    horizontal = if (hides && hasGlyph && key) 0.dp else GlimMetrics.btnPadX,
+                    vertical = if (snug && showText) GlimMetrics.space3 else 0.dp,
+                ),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -203,7 +236,8 @@ internal fun GlimButtonBody(
             if (showText) {
                 Text(
                     label,
-                    maxLines = 1,
+                    textAlign = TextAlign.Center,
+                    maxLines = if (snug) Int.MAX_VALUE else 1,
                     overflow = TextOverflow.Ellipsis,
                     style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, GlimType.medium, ink).copy(lineHeight = GlimMetrics.textBody * 1.4f),
                 )
