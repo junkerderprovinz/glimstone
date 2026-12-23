@@ -1,3 +1,7 @@
+## 5.3.3
+
+- `GlimTheme` gives glyphs a clean accent on the light theme with `accentGlyph`, and buttons use it for theirs.
+
 ## 5.3.2
 
 - No changes for Flutter. Eleven glyphs of the Jetpack Compose library are drawn whole again.

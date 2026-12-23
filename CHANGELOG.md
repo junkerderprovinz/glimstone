@@ -2,6 +2,43 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.3.3 - 2026-12-23
+
+An app can lock its whole house with one password now. The key stays with you, and there are spare ones for the day you forget where you put it.
+
+## 🧩 Adopting apps
+
+- **An app that encrypts what it keeps takes `EncryptionCard`.** Hand in how the key is kept, the app's name and the call that makes new recovery codes. An app without a sign-in adds `AppPasswordCard` for the password itself.
+- **An app whose sign-in can be turned off passes `app`, its name, to `SignInTile`** and lets its kit answer `settings.signIn`. An app that builds the tile's text itself can add `via.noSignIn`.
+- **`everyDaysShort` is a plain label, "Interval",** since the field says "day" or "days" itself. An app with its own words for the backup card changes "Every … days".
+- **Drop every (i) that only repeats its label.** `everyDaysHint`, `atHint` and `keepHint` of the backup card and `hint` of the version and components cards are optional, and `componentText(lang)` leaves them out.
+- **The second password field says "Confirm password" in every language** once the sign-in tile's text gets `again` from `componentText(lang).passwordField`.
+- **A glyph takes `--accent-glyph` and text takes `--accent-ink`.** In a subtree with its own hue, text that read `--item-hue-glyph` reads `--item-hue-ring`. In Compose and Flutter the glyph colour is `accentGlyph`. An app with its own copy of `tokens.css` takes it again. One that keeps only the values needs both `--glyph-l-light` steps, `--accent-glyph`, `--brand-coffee`, `--brand-bitcoin` and `--brand-docs`.
+- **Buttons behind More and above a floating button are as wide as their words** and line up at the end edge. An app that gave them all one width takes that back.
+
+## ✨ Added
+
+- **`EncryptionCard`** in React, Vue, Solid and Svelte. A band with a padlock says whether everything is encrypted, and a row counts the recovery codes left. New codes show once, in a window that can copy or download them.
+- **`AppPasswordCard`** in React, Vue, Solid and Svelte sets, changes and removes the password of an app nobody signs in to, such as a desktop window.
+- **`SignInTile` can turn the sign-in off.** Its new card "Sign-in" asks for the password first, and while the sign-in is off it is the only card left.
+- **`UnitField`** in React, Vue, Solid and Svelte is a number with its unit picked inside the same field, for a duration such as 5 minutes.
+- **`ConfirmButton` takes `title`**, so a disabled one can say why.
+
+## 🎨 Design
+
+- **Glyphs keep a clean accent on the light theme.** They shared the text's darker ink, which turned gold to olive. Only a very pale accent still comes down a step, so it can be seen on a white card. Buy Me a Coffee, Bitcoin and the manual follow on the About card.
+- **The automatic backups card keeps its schedule in one row**, with interval, time and count side by side and the unit inside the field. On a phone all three go under each other. The padlock stands open until something locks the copies.
+- **The fields of a group break together.** When one has no room beside its name, they all go under theirs. A name stays on its field's line when an error opens below.
+
+## 🐛 Fixed
+
+- **A dropdown inside a field opens below that field.** Its list used to cover the number and could run past the card's edge.
+- **An empty card's title no longer runs into its buttons** in a narrow card. They get a line of their own there and otherwise stay in the lower corner.
+
+## 🌐 Translations
+
+- **All new words come in 42 languages.**
+
 ## 5.3.2 - 2026-12-22
 
 Discord's mark on Android had been through the wars, and the coffee cup came out looking like it had been dropped. Both are back in one piece.
