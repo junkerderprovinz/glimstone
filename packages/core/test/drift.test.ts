@@ -1,8 +1,8 @@
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,9 +32,15 @@ const manifest = {
   ],
 };
 
+function tempDir(prefix: string): string {
+  const dir = mkdtempSync(join(tmpdir(), prefix));
+  after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+
 /** An app tree of the given files, with the fixture manifest beside it. */
 function app(files: Record<string, string>): string {
-  const root = mkdtempSync(join(tmpdir(), 'gs-drift-'));
+  const root = tempDir('gs-drift-');
   for (const [path, text] of Object.entries(files)) {
     mkdirSync(join(root, 'src', path, '..'), { recursive: true });
     writeFileSync(join(root, 'src', path), text);
@@ -139,7 +145,7 @@ test('the checker never writes to the app', () => {
 });
 
 test('the generated manifest hashes the working tree as the current version', () => {
-  const out = join(mkdtempSync(join(tmpdir(), 'gs-manifest-')), 'manifest.json');
+  const out = join(tempDir('gs-manifest-'), 'manifest.json');
   const run = spawnSync(process.execPath, [generator, out], { encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
   const built = JSON.parse(readFileSync(out, 'utf8'));
