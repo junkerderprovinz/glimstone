@@ -23,6 +23,8 @@ export interface DemoApp {
 
 export const PEER = "Cellar";
 
+export const OPEN_HINT = "Open leads to the details of an instance.";
+
 export const DEMO_APPS: DemoApp[] = [
   {
     id: "alpha",

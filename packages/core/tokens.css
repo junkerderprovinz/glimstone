@@ -558,6 +558,7 @@
    the same deeper steps. */
 .glim-well,
 :where(:root:not([data-layout="flat"])) .glim-subcard,
+:where(:root:not([data-layout="flat"]) .glim-panel) .glim-instance,
 :where(:root[data-layout="flat"]) :is(.glim-card, .glim-panel) {
   --field-rest: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.09));
   --field-hover: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.11));
@@ -3183,7 +3184,8 @@
   }
   /* What rests on surface3 lights one step further, or the hover would barely show. */
   .glim-btn-neutral:not(:disabled):is(:hover, :focus-visible),
-  :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
+  :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible),
+  :where(:root:not([data-layout="flat"]) .glim-panel) .glim-instance .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
     background-color: var(--hover-raised);
   }
   :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) {
@@ -8167,6 +8169,7 @@
      a well, so a quiet button there does the same. A disabled one keeps the
      wash every disabled button shares. */
   :is(:where(:root:not([data-layout="flat"])) .glim-subcard, .glim-connection) .glim-btn--subtle:not(:disabled, [aria-disabled="true"]),
+  :where(:root:not([data-layout="flat"]) .glim-panel) .glim-instance .glim-btn--subtle:not(:disabled, [aria-disabled="true"]),
   :where(:root:not([data-layout="flat"])) .glim-subcard .glim-sel--chip .glim-sel-seg:not(.glim-active) {
     background-color: var(--stone-surface3);
   }
@@ -8507,7 +8510,8 @@
      well. A state takes the badge's table, so its ground and ink sit under
      :where() for the state classes to win. */
   .glim-well,
-  :where(:root:not([data-layout="flat"])) .glim-subcard {
+  :where(:root:not([data-layout="flat"])) .glim-subcard,
+  :where(:root:not([data-layout="flat"]) .glim-panel) .glim-instance {
     --pill-ground: var(--stone-surface3);
   }
   .glim-pill {
@@ -9760,6 +9764,13 @@
     min-width: 0;
     overflow: hidden;
   }
+  /* The instance cards of an app stand together on one card, where each is a
+     group as a sub-card is. Without cards .glim-card draws no surface already. */
+  :where(:root:not([data-layout="flat"]) .glim-panel) .glim-instance {
+    border-radius: var(--radius-nested);
+    background-color: var(--stone-surface2);
+    box-shadow: none;
+  }
   .glim-instance-top { display: contents; }
   .glim-instance-mark {
     grid-column: 1;
@@ -9795,6 +9806,7 @@
     --badge-h: 1.5rem;
     --badge-px: 0.625rem;
   }
+  .glim-instance-badges .glim-badge--neutral { background-color: var(--pill-ground, var(--stone-surface2)); }
   /* The glyph of a kind of instance (KindGlyph). */
   .glim-kind-glyph {
     display: inline-flex;
@@ -9943,6 +9955,10 @@
   .glim-role-toggle[data-state="off"] {
     color: var(--stone-text-muted);
     box-shadow: inset 0 0 0 1px var(--stone-border);
+  }
+  /* The border is the shade of surface2, so on a group the outline takes some of the ink. */
+  :where(:root:not([data-layout="flat"]) .glim-panel) .glim-instance .glim-role-toggle[data-state="off"] {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--stone-text-muted) 25%, var(--stone-border));
   }
   .glim-role-toggle:is([data-state="off"], [data-state="waiting"]):hover {
     background-color: var(--hover);

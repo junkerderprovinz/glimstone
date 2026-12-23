@@ -939,3 +939,7 @@ The tile of an instance card was tinted with the card's position in the palette,
 ## The unit field: no arrows beside the dropdown
 
 With a unit to pick inside the field, the dropdown's arrow and the two steppers stood next to each other and read as one odd group of three. The steppers went, and the wheel and the arrow keys stayed. A number field with a fixed unit has only the one pair, so it keeps it.
+
+## Instances: one card around an app's instance cards
+
+Each instance card stood on the page as a raised card of its own, so a page with four instances had four surfaces without a heading, and the (i) about Open sat on the first card as if it concerned that one alone. The cards of an app stand in one card with a section badge, which carries the (i), and each is a filled group there like a sub-card.

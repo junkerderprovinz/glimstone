@@ -3457,29 +3457,35 @@ export function InstanceCardPage() {
       <Demo name="InstanceCardApps" />
       <Usage
         code={`import { componentText } from "@glimstone/core";
-import { Badge, InstanceCard, RoleToggle } from "@glimstone/react";
+import { Badge, Card, InstanceCard, RoleToggle } from "@glimstone/react";
 
-<div className="glim-instance-grid">
-  {instances.map((inst, i) => (
-    <InstanceCard
-      key={inst.id}
-      logo={<AppLogo />}
-      name={inst.device}
-      eyebrow={t(\`kind.\${inst.kind}\`)}
-      system={inst.system}
-      badges={inst.self ? <Badge tone="neutral">{t("thisInstance")}</Badge> : <Badge tone="ok">{t("connected")}</Badge>}
-      facts={[inst.version, inst.address]}
-      figures={[{ value: String(inst.jobs), label: t("jobs") }]}
-      note={t("nextRun", { at: inst.nextRun })}
-      onOpen={() => openDetails(inst.id)}
-      text={componentText(lang).instanceCard}
-      hueIndex={i}
-    />
-  ))}
-</div>`}
+<Card title={t("instances")} hint={t("instances.openHint")}>
+  <div className="glim-instance-grid">
+    {instances.map((inst, i) => (
+      <InstanceCard
+        key={inst.id}
+        logo={<AppLogo />}
+        name={inst.device}
+        eyebrow={t(\`kind.\${inst.kind}\`)}
+        system={inst.system}
+        badges={inst.self ? <Badge tone="neutral">{t("thisInstance")}</Badge> : <Badge tone="ok">{t("connected")}</Badge>}
+        facts={[inst.version, inst.address]}
+        figures={[{ value: String(inst.jobs), label: t("jobs") }]}
+        note={t("nextRun", { at: inst.nextRun })}
+        onOpen={() => openDetails(inst.id)}
+        text={componentText(lang).instanceCard}
+        hueIndex={i}
+      />
+    ))}
+  </div>
+</Card>`}
       />
       <H2>Rules</H2>
       <ul>
+        <li>
+          An app&apos;s instance cards stand together in one <code>Card</code>. Its badge says Instances, or Other instances
+          where the instance showing the page is not among them, and holds the (i) that explains Open.
+        </li>
         <li>Every card of an app wears the app&apos;s logo, the cards of the other instances too. The kind glyph belongs to the pairing bars.</li>
         <li>
           The logo stands on a tile filled with the accent, in rainbow mode with the card&apos;s own hue. Hand in a one-colour{" "}

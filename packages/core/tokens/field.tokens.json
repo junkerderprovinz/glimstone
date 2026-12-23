@@ -8,7 +8,7 @@
         "modes": [
           {
             "name": "nested",
-            "selector": ".glim-well,\n:where(:root:not([data-layout=\"flat\"])) .glim-subcard,\n:where(:root[data-layout=\"flat\"]) :is(.glim-card, .glim-panel)",
+            "selector": ".glim-well,\n:where(:root:not([data-layout=\"flat\"])) .glim-subcard,\n:where(:root:not([data-layout=\"flat\"]) .glim-panel) .glim-instance,\n:where(:root[data-layout=\"flat\"]) :is(.glim-card, .glim-panel)",
             "$description": "A well, and a sub-card under the layout with cards, is a step lighter than the card in the dark and a step darker in the light, so its fields take a step more wash to stay apart from it. Without cards a card's fields stand on the ground, where the plain wash reads fainter than on a card, so they take the same deeper steps."
           },
           {

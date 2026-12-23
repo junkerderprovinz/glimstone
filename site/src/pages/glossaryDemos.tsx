@@ -1445,22 +1445,27 @@ function InstanceCardDemo() {
   const { text } = useFortressText();
   return (
     <div style={{ width: "100%", maxWidth: 420 }}>
-      <InstanceCard
-        logo={<Glyph name={HOME.glyph} />}
-        name="Atlas"
-        eyebrow="Container"
-        system="Unraid"
-        badges={<Badge tone="neutral">{text.thisInstance}</Badge>}
-        facts={["v10.5.3", "192.168.1.61:3443"]}
-        figures={[
-          { value: "14 / 15", label: t("Protected", "Geschützt") },
-          { value: "0", label: t("Anomalies", "Anomalien") },
-        ]}
-        note={t("Last backup 3 min ago", "Letzte Sicherung vor 3 Min.")}
-        onOpen={() => {}}
-        text={componentText(t("en", "de")).instanceCard}
-        hueIndex={0}
-      />
+      <Card
+        title={t("Instances", "Instanzen")}
+        hint={t("Open leads to the details of an instance.", "Öffnen führt zu den Einzelheiten einer Instanz.")}
+      >
+        <InstanceCard
+          logo={<Glyph name={HOME.glyph} />}
+          name="Atlas"
+          eyebrow="Container"
+          system="Unraid"
+          badges={<Badge tone="neutral">{text.thisInstance}</Badge>}
+          facts={["v10.5.3", "192.168.1.61:3443"]}
+          figures={[
+            { value: "14 / 15", label: t("Protected", "Geschützt") },
+            { value: "0", label: t("Anomalies", "Anomalien") },
+          ]}
+          note={t("Last backup 3 min ago", "Letzte Sicherung vor 3 Min.")}
+          onOpen={() => {}}
+          text={componentText(t("en", "de")).instanceCard}
+          hueIndex={0}
+        />
+      </Card>
     </div>
   );
 }

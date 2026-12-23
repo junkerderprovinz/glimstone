@@ -107,6 +107,15 @@ test('with cards what rests on surface2 in a sub-card steps up, and its fields a
   assert.ok(declared(sub, '--field-rest'), 'no field steps');
 });
 
+test('with cards an instance card on a card is a group as a sub-card is', () => {
+  const group = ':where(:root:not([data-layout="flat"]) .glim-panel) .glim-instance';
+  const sub = `${CARDS} .glim-subcard`;
+  for (const prop of ['background-color', 'border-radius', '--pill-ground', '--field-rest', '--field-hover']) assert.equal(declared(group, prop), declared(sub, prop), prop);
+  assert.equal(declared(group, 'box-shadow'), 'none');
+  assert.equal(declared(`${group} .glim-btn--subtle:not(:disabled, [aria-disabled="true"])`, 'background-color'), 'var(--stone-surface3)');
+  assert.equal(declared(`${group} .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible)`, 'background-color'), 'var(--hover-raised)');
+});
+
 /** The rules at the start of the stylesheet's forced-colors block. */
 function forced(): { selectors: string[]; body: string }[] {
   const at = css.indexOf('@media (forced-colors: active) {\n    :is(.glim-card');

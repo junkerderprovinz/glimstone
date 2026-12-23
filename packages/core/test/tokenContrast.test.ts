@@ -749,6 +749,23 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
   });
 }
 
+for (const [themeName, theme] of Object.entries(THEMES)) {
+  test(`a neutral badge and the outline of a role that is off stand a visible step off an instance card in its panel on ${themeName}`, () => {
+    const outline = css.match(/\.glim-panel\) \.glim-instance \.glim-role-toggle\[data-state="off"\] \{\s*box-shadow: inset 0 0 0 1px (.*);/)?.[1];
+    assert.ok(outline, 'no outline for a role that is off');
+    const badge = fillOf('.glim-instance-badges .glim-badge--neutral');
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = { ...withAccent(theme, accent), '--pill-ground': 'var(--stone-surface3)' };
+      const ground = resolve('var(--stone-surface2)', scope);
+      return [['the badge', badge], ['the outline', outline]].flatMap(([what, colour]) => {
+        const r = contrastRatio(over(resolve(colour!, scope), ground), hex(ground));
+        return r < MIN_HOVER_STEP ? [`${accent} ${what}: ${r.toFixed(3)}:1`] : [];
+      });
+    });
+    assert.deepEqual(misses.slice(0, 20), [], `${misses.length} misses`);
+  });
+}
+
 // A well over the page takes a fill of its own, and what rests or lights up in
 // it keeps the steps it has in a well on a card.
 const IN_A_WELL = HOVERABLE.filter(([what]) => what.includes('in a well'));
@@ -1011,7 +1028,7 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
 const FLAT_CARD = ':where(:root[data-layout="flat"]) :is(.glim-card, .glim-panel)';
 const flatCard = block(`  ${FLAT_CARD}`, '--stone-surface2');
 const flatOledCard = block('  :where(:root[data-layout="flat"][data-oled]) :is(.glim-card, .glim-panel)', '--stone-surface2');
-const flatFields = block(`.glim-well,\n:where(:root:not([data-layout="flat"])) .glim-subcard,\n${FLAT_CARD}`, '--field-rest');
+const flatFields = block(`.glim-well,\n:where(:root:not([data-layout="flat"])) .glim-subcard,\n:where(:root:not([data-layout="flat"]) .glim-panel) .glim-instance,\n${FLAT_CARD}`, '--field-rest');
 const FLAT_THEMES = Object.fromEntries(
   Object.entries(THEMES).map(([name, theme]) => [name, { ...theme, ...(/OLED/.test(name) ? flatOledCard : flatCard), ...flatFields }]),
 );

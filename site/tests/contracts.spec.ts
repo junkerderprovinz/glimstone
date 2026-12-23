@@ -10756,6 +10756,74 @@ test.describe("InstanceCard", () => {
     expect(Math.abs(logo.x + logo.width / 2 - (m.x + m.width / 2))).toBeLessThan(1);
   });
 
+  // What the card, a pill and a quiet button on it are filled with, beside the tokens as they resolve there.
+  const surface = (page: Page, id: string) =>
+    card(page, id).evaluate((c) => {
+      const add = (tag: string, className: string, css = "") => {
+        const el = document.createElement(tag);
+        el.className = className;
+        el.style.cssText = `position: absolute; transition: none; ${css}`;
+        c.append(el);
+        return el;
+      };
+      const probes = {
+        pill: add("span", "glim-pill"),
+        quiet: add("button", "glim-btn glim-btn--subtle glim-btn-subtle"),
+        surface2: add("span", "", "background-color: var(--stone-surface2)"),
+        surface3: add("span", "", "background-color: var(--stone-surface3)"),
+        nested: add("span", "", "border-radius: var(--radius-nested)"),
+      };
+      const fill = (el: Element) => getComputedStyle(el).backgroundColor;
+      const s = getComputedStyle(c);
+      const look = {
+        ground: s.backgroundColor,
+        shadow: s.boxShadow,
+        radius: s.borderTopLeftRadius,
+        nested: getComputedStyle(probes.nested).borderTopLeftRadius,
+        pill: fill(probes.pill),
+        quiet: fill(probes.quiet),
+        surface2: fill(probes.surface2),
+        surface3: fill(probes.surface3),
+      };
+      for (const el of Object.values(probes)) el.remove();
+      return look;
+    });
+
+  test("[instance-panel] the cards of an app stand in one card whose badge names them and holds the (i)", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    for (const [app, ids] of [["alpha", ["tower", "laptop"]], ["bravo", ["atlas", "cellar"]]] as const) {
+      const panel = demo(page).locator(`[data-app="${app}"] .glim-panel`);
+      await expect(panel).toHaveCount(1);
+      await expect(panel.getByRole("heading", { level: 2 })).toContainText("Instances");
+      await expect(panel.locator(".glim-panel-heading .glim-info-icon")).toHaveCount(1);
+      await expect(panel.locator(".glim-instance .glim-info-icon")).toHaveCount(0);
+      for (const id of ids) await expect(panel.locator(`[data-instance="${id}"]`)).toHaveCount(1);
+    }
+  });
+
+  test("[instance-group] with cards an instance card is a group as a sub-card is, and what rests on it steps up", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    for (const look of [{ theme: "light" }, { theme: "dark" }, { theme: "dark", oled: true }]) {
+      await relook(page, look);
+      const at = JSON.stringify(look);
+      const s = await surface(page, "laptop");
+      expect(s.ground, at).toBe(s.surface2);
+      expect(s.radius, at).toBe(s.nested);
+      expect(s.shadow, at).toBe("none");
+      expect(s.pill, at).toBe(s.surface3);
+      expect(s.quiet, at).toBe(s.surface3);
+      expect(s.surface3, at).not.toBe(s.surface2);
+      await expect(card(page, "tower").locator(".glim-badge--neutral"), at).toHaveCSS("background-color", s.surface3);
+    }
+  });
+
+  test("[instance-flat] without cards an instance card draws no surface", async ({ page }) => {
+    await open(page, "/components/instance-card", { layout: "flat" });
+    const s = await surface(page, "laptop");
+    expect(s.ground).toBe("rgba(0, 0, 0, 0)");
+    expect(s.shadow).toBe("none");
+  });
+
   test("[instance-eyebrow] the kind and the system, and the kind alone without a system", async ({ page }) => {
     await open(page, "/components/instance-card");
     await expect(card(page, "tower").locator(".glim-eyebrow")).toHaveText("Container · Unraid");
