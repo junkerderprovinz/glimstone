@@ -105,4 +105,4 @@ export const ROLES_AT_START: Record<RoleKind, RoleState> = { receiver: "on", fet
 export const roleLineFor = (state: RoleState) => (state === "waiting" ? `Waiting for ${PEER}` : `for ${PEER}`);
 
 export const LAYOUT = "display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; gap: 24px";
-export const COLUMN = "display: flex; flex-direction: column; gap: 12px; min-width: 0";
+export const COLUMN = "display: flex; flex-direction: column; gap: 24px; min-width: 0";

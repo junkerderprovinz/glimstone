@@ -5,7 +5,7 @@ import { Glyph } from "../glyph";
 import { DEMO_APPS, OPEN_HINT, PEER, ROLES, ROLES_AT_START, roleLineFor, type RoleKind } from "../instanceCardData";
 
 const LAYOUT = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 24rem), 1fr))", alignItems: "start", gap: 24 } as const;
-const COLUMN = { display: "flex", flexDirection: "column", gap: 12, minWidth: 0 } as const;
+const COLUMN = { display: "flex", flexDirection: "column", gap: 24, minWidth: 0 } as const;
 
 // Two apps side by side, each with its own grid: Alpha's cards are as tall as
 // each other and Bravo's as tall as Atlas with its roles. Open and the roles
