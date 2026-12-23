@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.sp
 
 /**
  * A line of text, as `TextField` on the web: borderless and filled, sunk into
- * its ground, a step up the ramp under the pointer and with the keys. It holds
+ * its ground, on the field's steps under the pointer and with the keys. It holds
  * its text in [state], and [label] is its accessible name. [mono] sets a path
  * or a token in monospace, and [area] makes it a few lines that grow with the
  * text from three to ten.
@@ -102,7 +102,7 @@ internal fun FieldBox(
     val focused by interaction.collectIsFocusedAsState()
     val ground by animateColorAsState(
         when {
-            // White would vanish on a white card.
+            // accentSoft carries an item's own hue, which an app may set on the accent's colours alone.
             focused || active -> if (colors.isLight) colors.accentSoft else colors.fieldFocus
             hovered && enabled -> colors.fieldHover
             else -> colors.fieldRest

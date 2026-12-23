@@ -223,11 +223,12 @@ export function stoneSteps(fields) {
           const stone = String(v).match(STONE);
           if (stone) return { stone: stone.slice(1).map(Number) };
           if (String(v).includes("from {tone.tone}")) throw new Error(`${name} is tinted in a way the stone ramp cannot follow: ${v}`);
-          const argb = colour(valueOf(id, name, plain(side)));
-          if (!argb) throw new Error(`${name} is neither a stone step nor a literal on ${side}`);
-          return { argb };
+          return { argb: colour(valueOf(id, name, plain(side))) };
         });
-        return sides.some((s) => s.stone) ? { name: camel(name), sides, deprecated: !!ext(token(id, name)).dart?.deprecated } : null;
+        if (!sides.some((s) => s.stone)) return null;
+        const odd = sides.findIndex((s) => !s.stone && !s.argb);
+        if (odd >= 0) throw new Error(`${name} is neither a stone step nor a literal on ${SIDES[odd]}`);
+        return { name: camel(name), sides, deprecated: !!ext(token(id, name)).dart?.deprecated };
       })
       .filter(Boolean),
   );

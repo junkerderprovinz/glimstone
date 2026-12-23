@@ -4,8 +4,8 @@ import { fieldErrorView, textFieldClass, type FieldWidth } from "@glimstone/core
 import FieldErrorLine from "./FieldErrorLine.vue";
 import { useFieldName } from "./fieldName";
 
-// One line of text, bound with v-model: borderless and filled, focus a step up
-// the ramp (rule 14). Other attributes go to the <input>.
+// One line of text, bound with v-model: borderless and filled, focus shown in
+// the fill (rule 14). Other attributes go to the <input>.
 defineOptions({ inheritAttrs: false });
 const props = defineProps<{
   /** The accessible name. Inside a FieldRow the row gives it. */

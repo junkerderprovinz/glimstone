@@ -1,6 +1,6 @@
 {
   "field": {
-    "$description": "The field steps (rule 14): a text field, a select and a combobox sit a little into the surface they stand on. They are translucent, so the same steps read on a card, in a well and on the page, and the field never carries a line or a ring. Rest and hover are a faint wash of the theme's ink, focus lifts the field to its brightest, and a wrong value turns the wash red.",
+    "$description": "The field steps (rule 14): a text field, a select and a combobox sit a little into the surface they stand on. They are translucent, so the same steps read on a card, in a well and on the page, and the field never carries a line or a ring. Rest and hover are a faint wash of the theme's ink. Focus lifts the field to its brightest step on the dark ramp and washes it in the accent on the light one, where white would vanish on a white card. A wrong value turns the wash red.",
     "$extensions": {
       "org.glimstone": {
         "selector": ":root,\n[data-theme]",
@@ -10,6 +10,11 @@
             "name": "nested",
             "selector": ".glim-well,\n:where(:root:not([data-layout=\"flat\"])) .glim-subcard,\n:where(:root[data-layout=\"flat\"]) :is(.glim-card, .glim-panel)",
             "$description": "A well, and a sub-card under the layout with cards, is a step lighter than the card in the dark and a step darker in the light, so its fields take a step more wash to stay apart from it. Without cards a card's fields stand on the ground, where the plain wash reads fainter than on a card, so they take the same deeper steps."
+          },
+          {
+            "name": "hue",
+            "selector": "[data-rainbow] .glim-hue,\n:root :is(.glim-hue-own, .glim-hue-own .glim-hue)",
+            "$description": "Declared again where an element has a hue of its own, so its fields take that hue. Mixed from the accent rather than from --accent-soft, which is transparent while reactive mode rests."
           }
         ]
       }
@@ -45,11 +50,14 @@
       }
     },
     "field-focus": {
-      "$value": "#ffffff",
+      "$value": "color-mix(in srgb, {colour.accent} 14%, transparent)",
       "$type": "color",
       "$extensions": {
         "org.glimstone": {
-          "dark": "rgba(255, 255, 255, 0.13)"
+          "dark": "rgba(255, 255, 255, 0.13)",
+          "modes": {
+            "hue": {}
+          }
         }
       }
     },

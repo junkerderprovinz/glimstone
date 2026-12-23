@@ -72,12 +72,17 @@ extension GlimDerived on GlimTheme {
           : GlimRamp.dark;
 
   /// This theme with a picked accent: the stone tinted by it, and its fill
-  /// ink and its wash worked out the way applyAccent does on the web.
-  GlimTheme withAccent(Color picked) => stoneOn(picked).copyWith(
-        accent: picked,
-        accentContrast: glimContrastOn(picked),
-        accentSoft: picked.withValues(alpha: _softShare),
-      );
+  /// ink and its wash worked out the way applyAccent does on the web. On light
+  /// a focused field takes the wash too.
+  GlimTheme withAccent(Color picked) {
+    final soft = picked.withValues(alpha: _softShare);
+    return stoneOn(picked).copyWith(
+      accent: picked,
+      accentContrast: glimContrastOn(picked),
+      accentSoft: soft,
+      fieldFocus: ramp == GlimRamp.light ? soft : null,
+    );
+  }
 
   /// This theme with the stone on a ground tone of its own, the way
   /// applyTone and applyToneStrength set it on the web. The accent stays.
@@ -267,7 +272,7 @@ ThemeData glimThemeData(
     ),
     hoverColor: glim.hover,
     // Rule 14: a field sits a little into its surface on translucent steps and
-    // never carries a line or a ring. Focus is its brightest step.
+    // never carries a line or a ring.
     inputDecorationTheme: InputDecorationThemeData(
       filled: true,
       fillColor: WidgetStateColor.resolveWith((states) {

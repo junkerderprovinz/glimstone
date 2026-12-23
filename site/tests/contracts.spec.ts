@@ -2615,7 +2615,7 @@ test.describe("RateField", () => {
 });
 
 test.describe("NumberField", () => {
-  test("[num-focus] focus is a step up the ramp, without a ring", async ({ page }) => {
+  test("[num-focus] focus shows in the fill, without a ring", async ({ page }) => {
     await open(page, "/components/number-field");
     const box = page.locator("[data-demo] input[type=number]").first();
     const ground = () => box.evaluate((e) => getComputedStyle(e.parentElement!).backgroundColor);
@@ -4149,12 +4149,12 @@ test.describe("TextField", () => {
     await expect(box(page, "Port")).toHaveAttribute("maxlength", "5");
   });
 
-  test("[text-focus] focus is a step up the ramp, without a ring", async ({ page }) => {
+  test("[text-focus] focus shows in the fill, without a ring", async ({ page }) => {
     await open(page, "/components/text-field");
     const look = () => box(page, "Address").evaluate((e) => ({ outline: getComputedStyle(e).outlineStyle, ground: getComputedStyle(e).backgroundColor }));
     const rest = await look();
     await box(page, "Address").focus();
-    // The fill steps up through a short transition.
+    // The fill changes through a short transition.
     await expect.poll(async () => (await look()).ground).not.toBe(rest.ground);
     expect((await look()).outline).toBe("none");
   });
@@ -6238,13 +6238,13 @@ test.describe("PasswordField", () => {
     await expect(stage(page, "PasswordFieldBasic").locator('[data-hook="eye"]')).toHaveAccessibleName("Show");
   });
 
-  test("[pw-focus] focus is a step up the ramp, without a ring", async ({ page }) => {
+  test("[pw-focus] focus shows in the fill, without a ring", async ({ page }) => {
     await open(page, "/components/password-field");
     const box = field(page, "Password");
     const look = () => box.evaluate((e) => ({ outline: getComputedStyle(e).outlineStyle, ground: getComputedStyle(e).backgroundColor }));
     const rest = await look();
     await box.focus();
-    // The fill steps up through a short transition.
+    // The fill changes through a short transition.
     await expect.poll(async () => (await look()).ground).not.toBe(rest.ground);
     expect((await look()).outline).toBe("none");
   });
@@ -6993,7 +6993,7 @@ test.describe("SignInCard", () => {
     const password = field(page, "Password");
     await expect(password).toBeFocused();
     expect(await password.evaluate((e) => getComputedStyle(e).outlineStyle)).toBe("none");
-    // The fill steps up through a short transition.
+    // The fill changes through a short transition.
     const focus = await token(page, "--field-focus");
     await expect.poll(() => ground(password)).toBe(focus);
     await expect(field(page, "Name", "SignInCardSlots")).not.toBeFocused();

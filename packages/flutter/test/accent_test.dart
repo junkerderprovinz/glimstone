@@ -66,6 +66,21 @@ void main() {
       expect(misses, isEmpty);
     });
 
+    test('every picked accent keeps the text and the placeholder at 4.5:1 in a focused field on $name', () {
+      final misses = <String>[];
+      for (final picked in sweep) {
+        final g = base.withAccent(picked);
+        for (final ground in [g.stoneGround, g.stoneSurface, g.stoneSurface2, g.surfaceOverlay]) {
+          final fill = over(g.fieldFocus, ground);
+          for (final (what, ink) in [('text', g.stoneText), ('placeholder', g.fieldPlaceholder)]) {
+            final r = ratio(ink, fill);
+            if (r < glimMinTextContrast) misses.add('${hex(picked)} $what on ${hex(ground)} ${r.toStringAsFixed(2)}');
+          }
+        }
+      }
+      expect(misses, isEmpty);
+    });
+
     test('every picked accent keeps the text and the secondary text at 4.5:1 on the hover on $name', () {
       final misses = <String>[];
       for (final picked in sweep) {

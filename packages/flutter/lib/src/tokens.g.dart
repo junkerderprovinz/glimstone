@@ -385,7 +385,7 @@ class GlimTheme extends ThemeExtension<GlimTheme> {
     scrollbarThumb: Color(0x40000000),
     fieldRest: Color(0x0D000000),
     fieldHover: Color(0x12000000),
-    fieldFocus: Color(0xFFFFFFFF),
+    fieldFocus: Color(0x24FCC419),
     fieldPart: Color(0x0F000000),
     fieldPartStrong: Color(0x17000000),
     chart1: Color(0xFF0073CF),

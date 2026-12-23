@@ -67,6 +67,13 @@ class ColorsTest {
         for ((name, base) in PRESETS) assertEquals(name, steps(base), steps(base.withAccent(base.accent)))
     }
 
+    @Test
+    fun theFocusedFieldFollowsThePickedAccentOnLightAlone() {
+        assertEquals(GlimColors.Light.accentSoft, GlimColors.Light.fieldFocus)
+        assertEquals(BLUE.copy(alpha = 0.14f), GlimColors.Light.withAccent(BLUE).fieldFocus)
+        assertEquals(GlimColors.Dark.fieldFocus, GlimColors.Dark.withAccent(BLUE).fieldFocus)
+    }
+
     // What the browser paints for the relative oklch() of each step on #1D99F3.
     @Test
     fun aPickedAccentTintsTheStoneAsTheWebDoes() {

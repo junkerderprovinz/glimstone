@@ -149,6 +149,22 @@ void main() {
         expect(g.fieldRest.a, lessThan(0.2));
       }
     });
+
+    Color focused(Brightness b, [Color? accent]) {
+      final fill = glimThemeData(b, accent: accent).inputDecorationTheme.fillColor! as WidgetStateColor;
+      return fill.resolve({WidgetState.focused});
+    }
+
+    test('on light a focused field takes a wash of the accent, which shows on a white card', () {
+      int onWhite(Color c) => Color.alphaBlend(c, const Color(0xFFFFFFFF)).toARGB32();
+      expect(onWhite(focused(Brightness.light)), 0xFFFFF7DF);
+      expect(onWhite(focused(Brightness.light, const Color(0xFF339AF0))), 0xFFE2F1FD);
+    });
+
+    test('on dark a focused field takes its brightest step whatever the accent', () {
+      expect(focused(Brightness.dark), GlimTheme.dark.fieldFocus);
+      expect(focused(Brightness.dark, const Color(0xFF339AF0)), GlimTheme.dark.fieldFocus);
+    });
   });
 
   test('menus, windows and bubbles float on their own surface over a lighter scrim', () {

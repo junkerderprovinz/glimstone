@@ -526,13 +526,15 @@
 /* The field steps (rule 14): a text field, a select and a combobox sit a little
    into the surface they stand on. They are translucent, so the same steps read
    on a card, in a well and on the page, and the field never carries a line or a
-   ring. Rest and hover are a faint wash of the theme's ink, focus lifts the
-   field to its brightest, and a wrong value turns the wash red. */
+   ring. Rest and hover are a faint wash of the theme's ink. Focus lifts the
+   field to its brightest step on the dark ramp and washes it in the accent on
+   the light one, where white would vanish on a white card. A wrong value turns
+   the wash red. */
 :root,
 [data-theme] {
   --field-rest: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.075));
   --field-hover: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.095));
-  --field-focus: light-dark(#ffffff, rgba(255, 255, 255, 0.13));
+  --field-focus: light-dark(color-mix(in srgb, var(--accent) 14%, transparent), rgba(255, 255, 255, 0.13));
 
   /* A wrong value, and the same while the field has the keys. */
   --field-invalid: color-mix(in srgb, var(--status-fail-solid) 14%, transparent);
@@ -559,6 +561,14 @@
 :where(:root[data-layout="flat"]) :is(.glim-card, .glim-panel) {
   --field-rest: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.09));
   --field-hover: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.11));
+}
+
+/* Declared again where an element has a hue of its own, so its fields take that
+   hue. Mixed from the accent rather than from --accent-soft, which is
+   transparent while reactive mode rests. */
+[data-rainbow] .glim-hue,
+:root :is(.glim-hue-own, .glim-hue-own .glim-hue) {
+  --field-focus: light-dark(color-mix(in srgb, var(--accent) 14%, transparent), rgba(255, 255, 255, 0.13));
 }
 
 /* Chart colours (rule 50), every one an OKLCH value written out, so a phone app
@@ -4220,7 +4230,7 @@
     caret-color: var(--accent-ink);
   }
   .glim-combobox-control { padding-inline-end: var(--space-2); cursor: text; }
-  /* A field, so the focus is the field's brightest step, not a ring (rule 14).
+  /* A field, so the focus shows in the fill, not as a ring (rule 14).
      In a well the steps are declared again, a little deeper. */
   .glim-select-trigger:focus-visible,
   .glim-combobox-control:focus-within {
@@ -8518,7 +8528,7 @@
   }
 
   /* A text field (PasswordField, CopyField): borderless and filled (rule 14),
-     a step up the ramp on focus and inside a well, like the number field.
+     on the same steps as the number field, a little deeper inside a well.
      It fills its column; a width belongs to the wrapper around it. */
   .glim-input {
     width: 100%;

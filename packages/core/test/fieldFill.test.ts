@@ -120,6 +120,14 @@ test('in a well and in a sub-card with cards the fields take the field steps dec
   assert.deepEqual(own.map((r) => r.selector), []);
 });
 
+test('an element with a hue of its own declares the focus step again, and leaves a well its deeper steps', () => {
+  for (const scope of ['[data-rainbow] .glim-hue', ':root :is(.glim-hue-own, .glim-hue-own .glim-hue)']) {
+    const bodies = rules.filter((r) => selectors(r.selector).includes(scope)).map((r) => r.body).join(';');
+    assert.match(declared(bodies, '--field-focus') ?? '', /var\(--accent\)/, scope);
+    assert.equal(declared(bodies, '--field-rest'), undefined, scope);
+  }
+});
+
 test('a wrong value washes the field red, a little deeper while it has the keys', () => {
   assert.equal(fill(WRONG), 'var(--field-invalid)');
   assert.equal(fill(`${WRONG}:is(:focus, :focus-within)`), 'var(--field-invalid-focus)');

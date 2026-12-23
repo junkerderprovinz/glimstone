@@ -146,6 +146,41 @@ test("a pale accent's focus ring takes the darkened ink on the light theme", asy
   expect(ring).toMatch(/^oklab\(0\.5 /);
 });
 
+// A field with the keys inside an item that wears `hue`, as a list row does.
+const focusedIn = (page: Page, item: string, hue: string) =>
+  page.evaluate(
+    ([item, hue]) => {
+      document.body.insertAdjacentHTML("beforeend", `<div class="${item}" style="--item-hue: ${hue}"><i style="background: var(--field-focus)"></i></div>`);
+      const box = document.body.lastElementChild!;
+      const c = getComputedStyle(box.firstElementChild!).backgroundColor;
+      box.remove();
+      return c;
+    },
+    [item, hue],
+  );
+const wash = (colour: string) => colour.match(/[\d.]+/g)!.map(Number);
+
+test("on light a focused field takes a wash of the hue its item wears", async ({ page }) => {
+  await open(page, { theme: "light", rainbow: "on" });
+  const own = wash(await paint(page, "--field-focus"));
+  const blue = wash(await focusedIn(page, "glim-hue", "#339AF0"));
+  expect(blue[3]).toBeCloseTo(0.14, 2);
+  expect(blue).not.toEqual(own);
+  await page.evaluate(() => document.documentElement.removeAttribute("data-rainbow"));
+  expect(wash(await focusedIn(page, "glim-hue-own", "#339AF0"))).toEqual(blue);
+  expect(wash(await focusedIn(page, "glim-hue", "#339AF0"))).toEqual(own);
+});
+
+test("while reactive mode rests a focused field on light still shows", async ({ page }) => {
+  await open(page, { theme: "light", rainbow: "reactive" });
+  expect(wash(await focusedIn(page, "glim-hue", "#339AF0"))[3]).toBeCloseTo(0.14, 2);
+});
+
+test("on dark a focused field keeps its brightest step in every hue", async ({ page }) => {
+  await open(page, { theme: "dark", rainbow: "on" });
+  expect(await focusedIn(page, "glim-hue", "#339AF0")).toBe("rgba(255, 255, 255, 0.13)");
+});
+
 for (const [theme, grey] of [["dark", 0.8], ["light", 0.43]] as const) {
   test(`a field's placeholder reads the placeholder token on the ${theme} theme`, async ({ page }) => {
     await open(page, { theme });

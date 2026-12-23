@@ -2643,7 +2643,7 @@ export function TextFieldPage() {
       />
       <H2>Rules</H2>
       <ul>
-        <li>Focus is a step up the ramp, never a ring: the fill and the caret say where the typing goes (rule 14).</li>
+        <li>Focus never draws a ring. The fill and the caret say where the typing goes (rule 14).</li>
         <li>
           A field beside its name stands in a <a href="#/components/field-row">FieldRow</a>, which names it (rule 35).
           A text area keeps its name above it, because it needs the column's width.

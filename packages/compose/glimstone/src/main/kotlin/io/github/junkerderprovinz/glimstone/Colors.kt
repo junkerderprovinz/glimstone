@@ -92,13 +92,18 @@ val GlimColors.ramp: GlimRamp
 
 /**
  * This theme with a picked accent: the stone tinted by it, and its fill ink
- * and its wash worked out the way applyAccent does on the web.
+ * and its wash worked out the way applyAccent does on the web. On light a
+ * focused field takes the wash too.
  */
-fun GlimColors.withAccent(picked: Color): GlimColors = stoneOn(picked).copy(
-    accent = picked,
-    accentContrast = glimContrastOn(picked),
-    accentSoft = picked.copy(alpha = SOFT_SHARE.toFloat()),
-)
+fun GlimColors.withAccent(picked: Color): GlimColors {
+    val soft = picked.copy(alpha = SOFT_SHARE.toFloat())
+    return stoneOn(picked).copy(
+        accent = picked,
+        accentContrast = glimContrastOn(picked),
+        accentSoft = soft,
+        fieldFocus = if (ramp == GlimRamp.Light) soft else fieldFocus,
+    )
+}
 
 /**
  * This theme with the stone on a ground tone of its own, the way applyTone

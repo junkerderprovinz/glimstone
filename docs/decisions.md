@@ -818,7 +818,7 @@ Until 4.9 the hover kept surface3's OKLab lightness exactly, 0.007 lower on the 
 
 ## Form fields: an opaque step up the ramp
 
-A field used to rest on surface2, or surface3 in a well or a sub-card, and its focus lifted it one opaque step. Every place a field could stand needed a pair of rules of its own. The translucent steps read on any ground, so a well only declares them a little deeper. Cards lost their hairline at the same time: the light engine's edge and the raised step's contact shadow do its work.
+A field used to rest on surface2, or surface3 in a well or a sub-card, and its focus lifted it one opaque step. Every place a field could stand needed a pair of rules of its own. The translucent steps read on any ground, so a well only declares them a little deeper. Focus on the light ramp was plain white at first, which left a field on a white card with nothing but its caret to see. It is 14% of the accent now, and the dark ramp keeps its brightest step. Cards lost their hairline at the same time: the light engine's edge and the raised step's contact shadow do its work.
 
 ## The switch: a knob on the accent's ink
 

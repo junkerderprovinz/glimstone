@@ -2958,10 +2958,10 @@
    "variableId": "variable:field.field-focus",
    "modeId": "mode:Colour:Light",
    "value": {
-    "r": 1,
-    "g": 1,
-    "b": 1,
-    "a": 1
+    "r": 0.9882352941176471,
+    "g": 0.7686274509803922,
+    "b": 0.09803921568627451,
+    "a": 0.14
    }
   },
   {

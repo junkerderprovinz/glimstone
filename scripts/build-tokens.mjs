@@ -219,6 +219,20 @@ function rgbaOf(value) {
   return null;
 }
 
+/**
+ * A theme token's two sides for a palette of plain values. Where one ramp has a
+ * literal and the other a wash of a token, the wash is worked out on that
+ * token's own value, so the colour does not drop out of the palette.
+ */
+function plainSides(t) {
+  const { light, dark } = sidesOf(t);
+  const wash = (v) => {
+    const m = String(v).match(/^color-mix\(in srgb, \{[^.}]+\.([^}]+)\} ([\d.]+)%, transparent\)$/);
+    return m ? `rgba(${rgbaOf(literal(m[1])).slice(0, 3).join(", ")}, ${Number(m[2]) / 100})` : v;
+  };
+  return { light: rgbaOf(dark) ? wash(light) : light, dark: rgbaOf(light) ? wash(dark) : dark };
+}
+
 // Dart needs a concrete colour, so an oklch() token is resolved to sRGB here,
 // clipped per channel as the browser paints it.
 function dartColor(value) {
@@ -243,8 +257,9 @@ function palettes() {
   for (const id of themed) {
     for (const [name, t] of tokensOf(id)) {
       if (ext(t).base === false) continue;
-      light[name] = css(t.$value);
-      dark[name] = css(ext(t).dark ?? t.$value);
+      const sides = plainSides(t);
+      light[name] = css(sides.light);
+      dark[name] = css(sides.dark);
     }
   }
   const oled = { ...dark };
@@ -594,7 +609,7 @@ function figmaVariables(resolved) {
   for (const id of ORDER.filter((g) => meta(g).theme)) {
     for (const [name, t] of tokensOf(id)) {
       if (ext(t).base === false) continue;
-      const { light, dark } = sidesOf(t);
+      const { light, dark } = plainSides(t);
       const oled = ext(t).modes?.oled;
       const oledDark = oled === undefined ? dark : typeof oled === "object" ? (oled.dark ?? dark) : oled;
       colours.push({ path: `${id}.${name}`, perMode: [light, dark, oledDark], description: t.$description?.split("\n\n")[0] });

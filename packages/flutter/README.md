@@ -46,7 +46,8 @@ MaterialApp(
 - `GlimCard` carries the raised step as the light engine lights it, `GlimWell`
   nests its corner inside the card, and `GlimSwitch` keeps its knob 3px inside the
   track, off, on and pressed. Fields take the translucent steps from the
-  theme and never draw a line.
+  theme and never draw a line. On the light theme a focused one takes a wash
+  of the accent.
 - `GlimButton` follows the same contract as the web packages: Enter and Space
   act, the label stays the accessible name when the mode shows only the glyph,
   busy keeps the width, and a surface button takes the accent under the pointer.

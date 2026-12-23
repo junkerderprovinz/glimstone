@@ -53,7 +53,7 @@ const light = {
   scrollbarThumb: "rgba(0, 0, 0, 0.25)",
   fieldRest: "rgba(0, 0, 0, 0.05)",
   fieldHover: "rgba(0, 0, 0, 0.07)",
-  fieldFocus: "#FFFFFF",
+  fieldFocus: "rgba(252, 196, 25, 0.14)",
   fieldPart: "rgba(0, 0, 0, 0.06)",
   fieldPartStrong: "rgba(0, 0, 0, 0.09)",
   chart1: "#0073CF",

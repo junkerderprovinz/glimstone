@@ -316,6 +316,37 @@ function pairRatio(ink: string, fill: string, scope: Record<string, string>): nu
   return contrastRatio(over(resolve(`var(${ink})`, scope), ground), hex(ground));
 }
 
+// Where a field stands: on the page, on a card, in a well or in a window.
+const FIELD_STANDS = ['--stone-ground', '--stone-surface', '--stone-surface2', '--surface-overlay'];
+
+test('on light a focused field takes a wash of the accent, which shows on a white card', () => {
+  const focus = (accent: string) => over(resolve('var(--field-focus)', withAccent(THEMES.light!, accent)), NAMED.white!);
+  assert.equal(focus('#FCC419'), '#fff7df');
+  assert.equal(focus('#339AF0'), '#e2f1fd');
+});
+
+test('on dark a focused field takes its brightest step whatever the accent', () => {
+  for (const accent of ['#FCC419', '#339AF0']) {
+    assert.deepEqual(resolve('var(--field-focus)', withAccent(THEMES.dark!, accent)), [255, 255, 255, 0.13]);
+  }
+});
+
+for (const [themeName, theme] of Object.entries(THEMES)) {
+  test(`the text and the placeholder of a focused field reach 4.5:1 wherever a field stands under every accent on ${themeName}`, () => {
+    const misses = [...ACCENTS.map((a) => a.hex), ...CUSTOM_ACCENTS, ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(theme, accent);
+      return FIELD_STANDS.flatMap((g) => {
+        const fill = parse(over(resolve('var(--field-focus)', scope), resolve(`var(${g})`, scope)));
+        return ['--stone-text', '--field-placeholder']
+          .map((ink) => [ink, contrastRatio(over(resolve(`var(${ink})`, scope), fill), hex(fill))] as const)
+          .filter(([, r]) => r < MIN_TEXT_CONTRAST)
+          .map(([ink, r]) => `${accent} ${ink} on ${g}: ${r.toFixed(2)}:1`);
+      });
+    });
+    assert.deepEqual([...new Set(misses)], []);
+  });
+}
+
 for (const [themeName, theme] of Object.entries(THEMES)) {
   test(`every text pair the components use reaches 4.5:1 for ${SWEEP.length} picked accents on ${themeName}`, () => {
     const misses = SWEEP.flatMap((accent) => {
