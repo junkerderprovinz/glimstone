@@ -61,8 +61,8 @@ function problems(config: NotifyConfig): NotifyProblem[] {
 const wait = () => new Promise((done) => setTimeout(done, 120));
 
 /** The calls of a made-up app, over channels of the demo's own. */
-export function demoNotify(): NotifyApi {
-  let stored: NotifyConfig = { channels: structuredClone(CHANNELS), digest: "daily" };
+export function demoNotify(channels = CHANNELS): NotifyApi {
+  let stored: NotifyConfig = { channels: structuredClone(channels), digest: "daily" };
   return {
     load: async () => structuredClone(stored),
     save: async (config) => {

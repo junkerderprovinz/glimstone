@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { DESKTOP_QUERY, mediaMatches, subscribeMedia } from "@glimstone/core";
+import { DESKTOP_QUERY, mediaMatches, notifyCardTextEn, subscribeMedia } from "@glimstone/core";
+import { NOTIFY_PROVIDERS } from "@glimstone/core/notifyProviders";
 import {
   Badge,
   Button,
@@ -13,6 +14,7 @@ import {
   InstanceGroup,
   ListCard,
   ListRow,
+  NotifyCard,
   PageHead,
   Selector,
   SettingsNav,
@@ -29,7 +31,8 @@ import {
 import { Glyph } from "../src/glyph";
 import { LOOK_AXES, LOOK_GROUPS } from "../src/lookAxes";
 import { useLook } from "../src/look";
-import { ADD_PLACES, CONFLICTS, FOLDERS, INSTANCES, timeUnits, type AddPlace, type Folder, type Instance, type TimeUnit } from "./data";
+import { demoNotify } from "../src/notifyData";
+import { ADD_PLACES, CHANNELS, CONFLICTS, EVENTS, FOLDERS, INSTANCES, timeUnits, type AddPlace, type Folder, type Instance, type TimeUnit } from "./data";
 
 const WINDOW_TEXT = { cancel: "Cancel", close: "Close" };
 const LOGO = <Glyph name="IconBolt" size={36} />;
@@ -218,21 +221,27 @@ function LookCards() {
 }
 
 function NotificationsPage() {
-  const [services, setServices] = useState<string[]>([]);
-  const add = () => setServices((s) => [...s, `Mail ${s.length + 1}`]);
+  const [api] = useState(() => demoNotify(CHANNELS));
+  return <NotifyCard api={api} text={notifyCardTextEn} app="Sample" lang="en" providers={NOTIFY_PROVIDERS} events={EVENTS} hueIndex={0} />;
+}
+
+function BackupsCard() {
+  const [backups, setBackups] = useState<string[]>([]);
+  const add = () => setBackups((all) => [...all, `Backup ${all.length + 1}`]);
   return (
     <ListCard
-      title="Services"
-      empty={services.length === 0}
-      emptyTitle="No services yet"
-      emptyHint="Messages go out through a service, such as mail or a chat."
-      glyph={<Glyph name="IconNotifications" />}
-      actions={services.length === 0 && <Button label="Import" labelKey="import" onClick={add} />}
+      title="Backups"
+      empty={backups.length === 0}
+      emptyTitle="No backups yet"
+      emptyHint="A backup holds the folders, the instances and these settings."
+      glyph={<Glyph name="IconArchive" />}
+      actions={backups.length === 0 && <Button label="Import" labelKey="import" onClick={add} />}
       onAdd={add}
+      addLabel="Add backup"
       hueIndex={0}
     >
-      {services.map((s) => (
-        <ListRow key={s} name={s} tile={<Glyph name="IconNotifications" />} actions={<Toggle checked onChange={() => {}} label={s} />} remove={{ label: "Remove", labelKey: "remove", onClick: () => setServices((all) => all.filter((x) => x !== s)) }} />
+      {backups.map((b) => (
+        <ListRow key={b} name={b} meta="Today, 10:30" value="48 KB" tile={<Glyph name="IconArchive" />} remove={{ label: "Remove", labelKey: "remove", onClick: () => setBackups((all) => all.filter((x) => x !== b)) }} />
       ))}
     </ListCard>
   );
@@ -240,17 +249,18 @@ function NotificationsPage() {
 
 const SETTINGS = [
   {
+    title: "App",
+    items: [
+      { id: "general", label: "General", glyph: <Glyph name="IconTabGeneral" /> },
+      { id: "look", label: "Look", glyph: <Glyph name="IconTabLook" /> },
+      { id: "notifications", label: "Notifications", glyph: <Glyph name="IconNotifications" /> },
+    ],
+  },
+  {
     title: "Pages",
     items: [
       { id: "folders", label: "Folders", glyph: <Glyph name="IconFolder" /> },
       { id: "instances", label: "Instances", glyph: <Glyph name="IconServer" /> },
-    ],
-  },
-  {
-    title: "App",
-    items: [
-      { id: "notifications", label: "Notifications", glyph: <Glyph name="IconNotifications" /> },
-      { id: "look", label: "Look", glyph: <Glyph name="IconTabLook" /> },
     ],
   },
 ].map((g) => ({ ...g, items: g.items.map((p) => ({ ...p, href: `#/settings/${p.id}` })) }));
@@ -329,6 +339,7 @@ export function App() {
               </SidebarCard>
             )}
             {part === "notifications" && <NotificationsPage />}
+            {part === "general" && <BackupsCard />}
             {part === "look" && <LookCards />}
           </div>
         </SettingsNav>
@@ -357,7 +368,7 @@ export function App() {
           <SidebarRow key={p.path} label={p.label} glyph={<Glyph name={p.glyph} />} href={`#/${p.path}`} active={area === p.path} hueIndex={i} />
         ))}
         <span className="spacer" />
-        <SidebarRow label="Settings" glyph={<Glyph name="IconGear" />} href="#/settings/folders" active={area === "settings"} hueIndex={places.length} />
+        <SidebarRow label="Settings" glyph={<Glyph name="IconGear" />} href="#/settings/general" active={area === "settings"} hueIndex={places.length} />
       </nav>
       <main className="page">{page}</main>
       <nav className="bar" aria-label="Main">

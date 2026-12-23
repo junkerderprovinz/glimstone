@@ -79,3 +79,7 @@ body { margin: 0; }
 @media (width >= 48rem) {
   .bar { display: none; }
 }
+
+/* The row of colours the documentation site's look page draws for itself. */
+.look-swatches { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem; }
+.look-swatches > .swatch { width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--radius-control); cursor: pointer; }

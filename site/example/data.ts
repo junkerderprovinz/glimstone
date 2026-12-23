@@ -1,5 +1,5 @@
 // The sample app syncs folders between a few devices. Nothing here is real.
-import type { InstanceFigure, UnitChoice } from "@glimstone/core";
+import { NOTIFY_REDACTED, type InstanceFigure, type NotifyChannel, type UnitChoice } from "@glimstone/core";
 
 export interface Folder {
   name: string;
@@ -83,6 +83,16 @@ export const INSTANCES: Instance[] = [
     note: "Asked today, 09:12",
     opens: true,
   },
+];
+
+export const CHANNELS: NotifyChannel[] = [
+  { id: "ntfy", kind: "ntfy", enabled: true, on: "failure", ntfy: { url: "https://ntfy.sh/sample-alerts", token: NOTIFY_REDACTED } },
+  { id: "discord", kind: "discord", name: "Team chat", enabled: false, on: "always", discord: { url: "https://discord.com/api/webhooks/1234/********" } },
+];
+
+export const EVENTS = [
+  { id: "conflict", label: "A file changed on both sides" },
+  { id: "away", label: "An instance has not answered for a day" },
 ];
 
 export const CONFLICTS = [
