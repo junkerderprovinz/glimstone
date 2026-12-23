@@ -11,7 +11,7 @@
     <IconButton tip="Search" glyph={glyph("IconSearch")} onclick={() => (said = "Search")} />
     <IconButton tip="What's new" glyph={glyph("IconWhatsNew")} onclick={() => (said = "What's new")} />
   </PageHead>
-  <PageHead sidebar={false} title="The old server in the attic" hint="One of the devices this app runs on." line="Not reachable since yesterday" lineTone="warn" onBack={() => (said = "Back")}>
+  <PageHead sidebar={false} title="The old server in the attic" hint="One of the devices this app runs on." line="Not reachable since yesterday" lineTone="fail" onBack={() => (said = "Back")}>
     <IconButton tip="Edit" glyph={glyph("IconPencil")} onclick={() => (said = "Edit")} />
   </PageHead>
   <div data-head="sidebar">

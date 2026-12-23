@@ -14,7 +14,7 @@ const said = ref("Nothing yet");
       <IconButton tip="Search" :glyph="glyph('IconSearch')" @click="said = 'Search'" />
       <IconButton tip="What's new" :glyph="glyph('IconWhatsNew')" @click="said = 'What\'s new'" />
     </PageHead>
-    <PageHead :sidebar="false" title="The old server in the attic" hint="One of the devices this app runs on." line="Not reachable since yesterday" line-tone="warn" @back="said = 'Back'">
+    <PageHead :sidebar="false" title="The old server in the attic" hint="One of the devices this app runs on." line="Not reachable since yesterday" line-tone="fail" @back="said = 'Back'">
       <IconButton tip="Edit" :glyph="glyph('IconPencil')" @click="said = 'Edit'" />
     </PageHead>
     <div data-head="sidebar">

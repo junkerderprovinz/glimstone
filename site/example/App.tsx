@@ -309,7 +309,7 @@ export function App() {
     const peer = instances.find((p) => p.id === part);
     page = (
       <>
-        <PageHead title={peer?.name ?? "Instances"} hint="One of the devices this app runs on." line={peer?.state.label} lineTone={peer && ["fail", "warn"].includes(peer.state.tone) ? "warn" : undefined} backHref="#/instances">
+        <PageHead title={peer?.name ?? "Instances"} hint="One of the devices this app runs on." line={peer?.state.label} lineTone={peer?.state.tone === "fail" || peer?.state.tone === "warn" ? peer.state.tone : undefined} backHref="#/instances">
           <IconButton tip="Edit" glyph={<Glyph name="IconPencil" />} onClick={() => setRenaming(true)} />
         </PageHead>
         {peer && (

@@ -19,8 +19,8 @@ export interface PageHeadProps {
   hint?: string;
   /** A line under the title, such as when the app last synced. */
   line?: string;
-  /** Sets the line in the warning colour. */
-  lineTone?: "warn";
+  /** Sets the line in the warning colour, or in the fault colour with "fail". */
+  lineTone?: "warn" | "fail";
   /** Goes back to the page before. The back button takes the logo's place. */
   onBack?: () => void;
   /** The address the back button leads to, which makes it a link. */

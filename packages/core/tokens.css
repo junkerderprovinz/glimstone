@@ -6571,8 +6571,8 @@
   }
   .glim-version-status { font-size: var(--text-meta); white-space: nowrap; }
   .glim-version-status[data-tone="ok"] { color: var(--status-ok-text); }
-  .glim-version-status[data-tone="warn"] { color: var(--status-warn-text); }
-  .glim-version-status[data-tone="fail"] { color: var(--status-fail-text); }
+  :is(.glim-version-status, .glim-page-head-line)[data-tone="warn"] { color: var(--status-warn-text); }
+  :is(.glim-version-status, .glim-page-head-line)[data-tone="fail"] { color: var(--status-fail-text); }
 
   /* The dot before "What's new": green while something is unseen, grey once nothing is. */
   .glim-version-dot {
@@ -7505,7 +7505,6 @@
     font-size: var(--text-subline);
     overflow-wrap: anywhere;
   }
-  .glim-page-head-line[data-tone="warn"] { color: var(--status-warn-text); }
   .glim-page-head-tools {
     display: flex;
     flex: none;

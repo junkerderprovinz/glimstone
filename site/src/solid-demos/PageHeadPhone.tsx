@@ -13,7 +13,7 @@ export default function PageHeadPhone() {
         <IconButton tip="Search" glyph={<Glyph name="IconSearch" />} onClick={() => setSaid("Search")} />
         <IconButton tip="What's new" glyph={<Glyph name="IconWhatsNew" />} onClick={() => setSaid("What's new")} />
       </PageHead>
-      <PageHead sidebar={false} title="The old server in the attic" hint="One of the devices this app runs on." line="Not reachable since yesterday" lineTone="warn" onBack={() => setSaid("Back")}>
+      <PageHead sidebar={false} title="The old server in the attic" hint="One of the devices this app runs on." line="Not reachable since yesterday" lineTone="fail" onBack={() => setSaid("Back")}>
         <IconButton tip="Edit" glyph={<Glyph name="IconPencil" />} onClick={() => setSaid("Edit")} />
       </PageHead>
       <div data-head="sidebar">

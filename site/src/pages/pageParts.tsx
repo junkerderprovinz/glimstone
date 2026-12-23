@@ -77,7 +77,7 @@ import { IconButton, PageHead } from "@glimstone/react";
         </li>
         <li>
           The title keeps to one line. The line under it wraps, and takes the warning colour with{" "}
-          <code>lineTone=&quot;warn&quot;</code>.
+          <code>lineTone=&quot;warn&quot;</code> and the fault colour with <code>lineTone=&quot;fail&quot;</code>.
         </li>
         <li>
           Put it on every page. From 48rem on it is only a heading for a screen reader, since the sidebar names the page

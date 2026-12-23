@@ -11286,13 +11286,18 @@ test.describe("PageHead", () => {
     }
   });
 
-  test("[page-head-line] the line stands under the title and can warn", async ({ page }) => {
+  test("[page-head-line] the line stands under the title and can warn or name a fault", async ({ page }) => {
     await open(page, "/components/page-head");
     for (const theme of ["light", "dark"]) {
       await relook(page, { theme });
-      const color = (i: number) => heads(page).nth(i).locator(".glim-page-head-line").evaluate((l) => getComputedStyle(l).color);
-      expect(await color(0)).not.toBe(await color(1));
-      expect(await contrast(heads(page).nth(1).locator(".glim-page-head-line")), theme).toBeGreaterThanOrEqual(4.5);
+      const colors = [await heads(page).first().locator(".glim-page-head-line").evaluate((l) => getComputedStyle(l).color)];
+      const line = heads(page).nth(1).locator(".glim-page-head-line");
+      for (const tone of ["warn", "fail"]) {
+        await line.evaluate((l, t) => l.setAttribute("data-tone", t), tone);
+        colors.push(await line.evaluate((l) => getComputedStyle(l).color));
+        expect(await contrast(line), `${theme} ${tone}`).toBeGreaterThanOrEqual(4.5);
+      }
+      expect(new Set(colors).size, theme).toBe(3);
     }
     const head = heads(page).nth(1);
     const title = await box(head.getByRole("heading"));
