@@ -151,7 +151,7 @@ test('a tile reads only what its cards show', async () => {
 
 const WITHOUT_QUESTION = SIGN_IN_TILE_CARDS.filter((c) => c !== 'askPassword' && c !== 'signIn');
 
-test('an open app shows every card but the question, which waits for a password', async () => {
+test('an open app shows everything but the question, which waits for a password', async () => {
   const { api } = kit({ me: async () => ok({ ...ME, via: 'open', password: false, account: undefined }), settings: async () => no('setPasswordFirst', 409) });
   const { flow } = tile(api);
   await flow.refresh();
@@ -159,14 +159,14 @@ test('an open app shows every card but the question, which waits for a password'
   assert.equal(signInPasswordAsks(flow.state(), SIGN_IN_TILE_CARDS), false);
 });
 
-test('an admin of a signed-in app sees every card that has something to show', async () => {
+test('an admin of a signed-in app sees everything that has something to show', async () => {
   const { api } = kit({ accounts: async () => ok([{ id: 'a1', name: 'owner', role: 'admin', owner: true, via: 'password', created: '', blocked: false, password: true }]) });
   const { flow } = tile(api);
   await flow.refresh();
   assert.deepEqual(signInTileCards(flow.state(), SIGN_IN_TILE_CARDS), WITHOUT_QUESTION);
 });
 
-test('the question before changes stands in the password card, and in a card of its own only without one', async () => {
+test('the question before changes goes with the password, and stands alone only in a tile without it', async () => {
   const { api } = kit();
   const { flow } = tile(api);
   await flow.refresh();

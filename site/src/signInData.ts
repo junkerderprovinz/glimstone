@@ -26,6 +26,9 @@ export { IDENTITY_PROVIDERS };
 
 export const TILE_TEXT = { ...signInTileTextEn, roles: { admin: "Admin", user: "Member" } };
 
+/** Where people reach the demos' app, for the row an app adds to the sign-in card. */
+export const DEMO_ADDRESS = "https://bravo.example";
+
 const FORMAT = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
 
 /** The demos' dates, the same on every machine. */

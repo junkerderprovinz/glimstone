@@ -62,7 +62,6 @@ import { FieldRowGroup } from "./FieldRowGroup.tsx";
 import { glyphFor, IconCancel, IconCheck, IconClose } from "./glyphs.tsx";
 import { PasswordField } from "./PasswordField.tsx";
 import { PickerWindow } from "./PickerWindow.tsx";
-import { Pill } from "./Pill.tsx";
 import { Selector } from "./Selector.tsx";
 import { TextField } from "./TextField.tsx";
 import { Toggle } from "./Toggle.tsx";
@@ -72,8 +71,9 @@ import { Window, type WindowAction } from "./Window.tsx";
 export type { SignInTileCard, SignInTileLabelKeys, SignInTileText } from "@glimstone/core";
 
 // The settings tile "Sign-in" ("The sign-in tile" in the design language):
-// one card with the password, the question before sensitive changes, two-factor
-// and the passkeys, and a card for each list, the sessions, API tokens, sign-in
+// one card with the password, two-factor, the passkeys and the switches for the
+// question before sensitive changes and the sign-in itself, with the app's own
+// rows after them, then a card each for the sessions, API tokens, sign-in
 // services and accounts.
 // The flow lives in the core and talks to the kit through the client, so the
 // tile reads what it shows itself; the app hands in the client and its words.
@@ -83,11 +83,11 @@ export interface SignInTileProps {
   text: SignInTileText;
   /** The interface language, for counts, lists and dates. */
   lang: string;
-  /** The app's name, for the switch that turns the sign-in off. Without it that card stays out. */
+  /** The app's name, for the switch that turns the sign-in off, which stays out without it. */
   app?: string;
   /** The identity catalog, `IDENTITY_PROVIDERS`, or the part of it the app offers. */
   providers: Catalog;
-  /** The cards to draw, in the tile's own order. A card the account may not see stays out. */
+  /** What to draw: rows of the sign-in card and cards for the lists, in the tile's own order. What the account may not see stays out. */
   cards?: readonly SignInTileCard[];
   /** The scopes a new token can take, the narrowest first, as the app's kit knows them. */
   scopes?: string[];
@@ -210,9 +210,6 @@ function waitingButton({ s, text, keys }: Ctx, card: SignInWaitingCard) {
   return w && { label: w.label, labelKey: keys[w.key] };
 }
 
-// The ways in share one card: the password, two-factor and the passkeys as rows
-// of one shape, with the switches that say when the app asks in a group of
-// their own under them, and the app's own rows after those.
 function WaysInCard({ ctx, shown, hue, app, children }: { ctx: Ctx; shown: readonly SignInTileCard[]; hue: number; app?: string; children?: ReactNode }) {
   const { s, lang } = ctx;
   const t = componentText(lang).signInSwitch;
@@ -220,11 +217,13 @@ function WaysInCard({ ctx, shown, hue, app, children }: { ctx: Ctx; shown: reado
   return (
     <Card title={t.title} hueIndex={hue} data-signin-card="signIn">
       <div className="glim-signin-tile-body">
-        <div className="glim-signin-tile-rows">
-          {shown.includes("password") && <PasswordRow ctx={ctx} />}
-          {shown.includes("twoFactor") && <TwoFactorRow ctx={ctx} />}
-          {shown.includes("passkeys") && <PasskeyRows ctx={ctx} />}
-        </div>
+        {shown.some((c) => c !== "askPassword" && c !== "signIn") && (
+          <div className="glim-signin-tile-rows">
+            {shown.includes("password") && <PasswordRow ctx={ctx} />}
+            {shown.includes("twoFactor") && <TwoFactorRow ctx={ctx} />}
+            {shown.includes("passkeys") && <PasskeyRows ctx={ctx} />}
+          </div>
+        )}
         {(asks || shown.includes("signIn") || children) && (
           <FieldRowGroup>
             {asks && <AskPasswordRow ctx={ctx} />}

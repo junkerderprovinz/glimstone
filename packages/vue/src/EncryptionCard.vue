@@ -18,12 +18,15 @@ import ConfirmButton from "./ConfirmButton.vue";
 import FieldRow from "./FieldRow.vue";
 import FieldRowGroup from "./FieldRowGroup.vue";
 import GuardLock from "./GuardLock.vue";
+import Pill from "./Pill.vue";
 import Window from "./Window.vue";
 import type { WindowAction } from "./windowParts";
 
 // The settings card "Encryption" ("The encryption card" in the design
 // language): a band that says whether what the app keeps is encrypted, and the
-// recovery codes with the window that shows new ones once.
+// recovery codes with the window that shows new ones once. The `picture` slot
+// holds a picture of the app's own above everything else, and the default slot
+// rows of its own on the same subject, such as the encryption of its backups.
 const props = withDefaults(
   defineProps<{
     /** How the app's key is kept, as the app read it. */
@@ -69,6 +72,7 @@ const actions = computed<WindowAction[]>(() => [
 <template>
   <Card data-glim="EncryptionCard" :title="text.title" :hint="withApp(text.hint, app)" :hue-index="hueIndex" data-signin-card="encryption">
     <div class="glim-signin-tile-body">
+      <slot name="picture" />
       <div :class="band.tone === 'warn' ? 'glim-backup-guard glim-backup-guard--warn' : 'glim-backup-guard'">
         <GuardLock :shackle="band.shackle" />
         <div class="glim-backup-guard-text">
@@ -76,11 +80,9 @@ const actions = computed<WindowAction[]>(() => [
           <p class="glim-backup-guard-line">{{ band.line }}</p>
         </div>
       </div>
-      <template v-if="encryption.sealed">
-        <FieldRowGroup>
-          <FieldRow :label="text.codes" :hint="text.codesHint" :value="encryptionCodesLeft(encryption.codes, text)" />
-        </FieldRowGroup>
-        <div class="glim-signin-tile-foot glim-empty-foot">
+      <FieldRowGroup v-if="encryption.sealed || $slots.default">
+        <FieldRow v-if="encryption.sealed" :label="text.codes" :hint="text.codesHint">
+          <Pill class="glim-num">{{ encryptionCodesLeft(encryption.codes, text) }}</Pill>
           <ConfirmButton
             v-if="encryption.codes > 0"
             :label="text.codesAgain"
@@ -103,8 +105,9 @@ const actions = computed<WindowAction[]>(() => [
             data-signin-tile="encryption-codes"
             @click="flow.make()"
           />
-        </div>
-      </template>
+        </FieldRow>
+        <slot />
+      </FieldRowGroup>
     </div>
     <Window v-if="s.codes" :title="text.codes" :text="{ cancel: text.saved, close: text.saved }" :close-on-backdrop="false" :actions="actions" @close="flow.close()">
       <div class="glim-signin-tile-body">

@@ -1161,8 +1161,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ["SignInTile", "SignInReauthWindow", ".glim-signin-tile"],
         components: ["SignInTile", "SignInReauthWindow"],
         text: {
-          en: "The cards behind the sign-in: password, the question before sensitive changes, the switch that turns the sign-in off, two-factor, passkeys, sessions, API tokens, sign-in services and accounts.",
-          de: "Die Karten hinter der Anmeldung: Passwort, die Rückfrage vor heiklen Änderungen, der Schalter zum Abschalten der Anmeldung, Zwei-Faktor, Passkeys, Sitzungen, API-Tokens, Anmeldedienste und Konten.",
+          en: "The tile behind the sign-in: one card with the ways in, which are the password, two-factor and passkeys, with the question before sensitive changes and the switch that turns the sign-in off, then a card each for sessions, API tokens, sign-in services and accounts.",
+          de: "Die Kachel hinter der Anmeldung: eine Karte mit den Wegen hinein, also Passwort, Zwei-Faktor und Passkeys, dazu die Rückfrage vor heiklen Änderungen und der Schalter zum Abschalten der Anmeldung, danach je eine Karte für Sitzungen, API-Tokens, Anmeldedienste und Konten.",
         },
       },
       {
@@ -1197,8 +1197,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ["EncryptionCard", "encryptionBand", ".glim-backup-guard"],
         components: ["EncryptionCard"],
         text: {
-          en: "The settings card that says whether an app encrypts what it keeps, how many recovery codes are left, and makes new ones.",
-          de: "Die Einstellungskarte, die sagt, ob eine App ihre Daten verschlüsselt und wie viele Wiederherstellungscodes übrig sind. Neue Codes macht sie auch.",
+          en: "The settings card that says whether an app encrypts what it keeps, how many recovery codes are left, and makes new ones. It takes a picture on top and rows of the app's own.",
+          de: "Die Einstellungskarte, die sagt, ob eine App ihre Daten verschlüsselt und wie viele Wiederherstellungscodes übrig sind. Neue Codes macht sie auch. Oben nimmt sie ein Bild auf und darunter eigene Zeilen der App.",
         },
       },
       {

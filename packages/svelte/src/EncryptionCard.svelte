@@ -1,4 +1,5 @@
 <script lang="ts" module>
+  import type { Snippet } from "svelte";
   import type { EncryptionCardLabelKeys, EncryptionCardText, EncryptionKey, ToastSeverity } from "@glimstone/core";
 
   export type { EncryptionCardLabelKeys, EncryptionCardText, EncryptionKey } from "@glimstone/core";
@@ -23,6 +24,10 @@
     /** The card's rainbow position. */
     hueIndex?: number;
     labelKeys?: Partial<EncryptionCardLabelKeys>;
+    /** A picture of the app's own that explains the card, above everything else. */
+    picture?: Snippet;
+    /** Rows of the app's own on the same subject, such as the encryption of its backups. */
+    children?: Snippet;
   }
 </script>
 
@@ -35,12 +40,13 @@
   import FieldRow from "./FieldRow.svelte";
   import FieldRowGroup from "./FieldRowGroup.svelte";
   import GuardLock from "./GuardLock.svelte";
+  import Pill from "./Pill.svelte";
   import Window from "./Window.svelte";
 
   // The settings card "Encryption" ("The encryption card" in the design
   // language): a band that says whether what the app keeps is encrypted, and
   // the recovery codes with the window that shows new ones once.
-  let { encryption, passwordSet = false, signedOff = false, onNewCodes, onDownload, notify, text, app, hueIndex, labelKeys }: EncryptionCardProps = $props();
+  let { encryption, passwordSet = false, signedOff = false, onNewCodes, onDownload, notify, text, app, hueIndex, labelKeys, picture, children }: EncryptionCardProps = $props();
 
   const flow = createEncryptionCardFlow(() => ({ text, app, onNewCodes, onDownload, notify }));
   let s = $state.raw(flow.state());
@@ -56,6 +62,7 @@
 
 <Card data-glim="EncryptionCard" title={text.title} hint={withApp(text.hint, app)} {hueIndex} data-signin-card="encryption">
   <div class="glim-signin-tile-body">
+    {@render picture?.()}
     <div class={band.tone === "warn" ? "glim-backup-guard glim-backup-guard--warn" : "glim-backup-guard"}>
       <GuardLock shackle={band.shackle} />
       <div class="glim-backup-guard-text">
@@ -63,35 +70,38 @@
         <p class="glim-backup-guard-line">{band.line}</p>
       </div>
     </div>
-    {#if encryption.sealed}
+    {#if encryption.sealed || children}
       <FieldRowGroup>
-        <FieldRow label={text.codes} hint={text.codesHint} value={encryptionCodesLeft(encryption.codes, text)} />
-      </FieldRowGroup>
-      <div class="glim-signin-tile-foot glim-empty-foot">
-        {#if encryption.codes > 0}
-          <ConfirmButton
-            label={text.codesAgain}
-            labelKey={keys.again}
-            verb="overwrite"
-            text={text.confirmButton}
-            busy={s.busy}
-            disabled={signedOff}
-            title={signedOff ? text.codesSignIn : undefined}
-            data-signin-tile="encryption-codes"
-            onConfirm={() => void flow.make()}
-          />
-        {:else}
-          <Button
-            label={text.codesNew}
-            labelKey={keys.create}
-            busy={s.busy}
-            disabled={signedOff}
-            title={signedOff ? text.codesSignIn : undefined}
-            data-signin-tile="encryption-codes"
-            onClick={() => void flow.make()}
-          />
+        {#if encryption.sealed}
+          <FieldRow label={text.codes} hint={text.codesHint}>
+            <Pill class="glim-num">{encryptionCodesLeft(encryption.codes, text)}</Pill>
+            {#if encryption.codes > 0}
+              <ConfirmButton
+                label={text.codesAgain}
+                labelKey={keys.again}
+                verb="overwrite"
+                text={text.confirmButton}
+                busy={s.busy}
+                disabled={signedOff}
+                title={signedOff ? text.codesSignIn : undefined}
+                data-signin-tile="encryption-codes"
+                onConfirm={() => void flow.make()}
+              />
+            {:else}
+              <Button
+                label={text.codesNew}
+                labelKey={keys.create}
+                busy={s.busy}
+                disabled={signedOff}
+                title={signedOff ? text.codesSignIn : undefined}
+                data-signin-tile="encryption-codes"
+                onClick={() => void flow.make()}
+              />
+            {/if}
+          </FieldRow>
         {/if}
-      </div>
+        {@render children?.()}
+      </FieldRowGroup>
     {/if}
   </div>
   {#if s.codes}

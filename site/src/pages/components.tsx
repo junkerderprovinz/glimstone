@@ -1763,6 +1763,13 @@ import { componentText } from "@glimstone/core";
         <code>bravo-codes.txt</code> with one code a line. A desktop window that asks where to save hands in{" "}
         <code>onDownload</code>.
       </p>
+      <H2>A picture and the app's own rows</H2>
+      <p>
+        <code>picture</code> takes a picture that shows what the password opens, above the band. What else belongs to
+        the subject, such as the encryption of the app's backups, comes as <code>FieldRow</code>s inside the card, so
+        it needs no card of its own. In Vue the picture is the slot <code>picture</code>.
+      </p>
+      <Demo name="EncryptionCardPicture" />
       <H2>Rules</H2>
       <ul>
         <li>New codes end the old ones, so the button asks for a second press as long as there are any.</li>
@@ -1805,7 +1812,7 @@ import { componentText } from "@glimstone/core";
       />
       <H2>Rules</H2>
       <ul>
-        <li>An app with a sign-in takes the password card of SignInTile. This one is for an app that nobody signs in to.</li>
+        <li>An app with a sign-in takes the password row of SignInTile. This one is for an app that nobody signs in to.</li>
         <li>
           <code>onPassword</code> gets the current password and the new one. The current one is empty while there is
           none, and the new one is empty to remove it.
@@ -1829,8 +1836,8 @@ export function SignInTilePage() {
   return (
     <>
       <p className="lead">
-        The settings tile "Sign-in" of an app on the kit's sign-in: the password with the question before sensitive
-        changes, two-factor, passkeys, sessions, API tokens, sign-in services and the accounts, each a card of its own.
+        The settings tile "Sign-in" of an app on the kit's sign-in: one card with the ways in, which are the password,
+        two-factor and the passkeys, and a card each for the sessions, API tokens, sign-in services and accounts.
       </p>
       <Head file="react/SignInTile.tsx" />
       <Demo name="SignInTileBasic" />
@@ -1863,13 +1870,13 @@ const arrived = takeSignInCode();
       </p>
       <H2>Without a password</H2>
       <p>
-        While the app is open, everyone who reaches it is an admin. The password card says there is none yet and
-        offers the first one, and every lasting way in says that it waits for one, in place of its controls.
+        While the app is open, everyone who reaches it is an admin. The password's row offers the first one, and
+        two-factor and passkeys say in theirs that they wait for it.
       </p>
       <Demo name="SignInTileOpen" />
       <H2>An account from a sign-in service</H2>
       <p>
-        An account that signs in through a sign-in service has no password here. The password card says where it
+        An account that signs in through a sign-in service has no password here. A line in its place says where it
         signs in, and two-factor and passkeys point to the service, while its API tokens work as for anyone.
       </p>
       <Demo name="SignInTileService" />
@@ -1878,24 +1885,31 @@ const arrived = takeSignInCode();
         On a home network the sign-in can be more bother than help. An app that names itself with <code>app</code> gets
         the switch "Require sign-in", as long as its kit answers <code>settings.signIn</code>. Turning it off asks for
         the password. From then on everyone comes in as the owner, with <code>via</code> set to <code>noSignIn</code>,
-        and the switch and the password are the only cards left. Passkeys, tokens and services wait for a sign-in, while
+        and the switch and the password are all that is left. Passkeys, tokens and services wait for a sign-in, while
         the password also guards what the app encrypts, so whoever knows it can change it at any time.
+      </p>
+      <p>
+        What else belongs to signing in, such as the address people reach the app at, goes into the same card: the
+        tile's children are <code>FieldRow</code>s that stand after its own switches.
       </p>
       <Demo name="SignInTileSwitch" />
       <H2>Rules</H2>
       <ul>
-        <li>One title per card, with its (i). Every card's own buttons stand at the end of its foot.</li>
         <li>
-          The question before sensitive changes is a switch in the password card. A tile without the password card
-          gives it a card of its own.
+          Settings that belong together share one card. The ways in are rows of the card "Sign-in", and a single
+          switch never gets a card of its own.
         </li>
         <li>
-          A card with nothing set up reads like an empty list: no password yet, two-factor that is off or no sign-in
-          service yet shows the empty state over its button, as the passkeys card does, with no status row.
+          The question before sensitive changes and the switch for the sign-in stand in one group under the ways in,
+          with the app's own rows after them.
         </li>
         <li>
-          A card that waits for a password, or that belongs to the sign-in service, shows the same empty state with
-          its own glyph and its own words (rule 55).
+          A way in that is not set up keeps its row, with its mark on grey and the button that sets it up. One that
+          waits for a password, or that belongs to the sign-in service, says so in its quiet line and greys the button.
+        </li>
+        <li>
+          A list with nothing in it, such as no sign-in service yet, shows the empty state over its button. One that
+          waits for a password shows the same empty state with its own picture and words (rule 55).
         </li>
         <li>
           Switches save on the flip, the question before sensitive changes too, and snap back with a shake when the
@@ -1906,7 +1920,7 @@ const arrived = takeSignInCode();
           a question that names it. Nothing that removes, blocks or switches off is red.
         </li>
         <li>
-          Passkeys are offered only where the address allows them. Elsewhere a paragraph says why, and the passkeys
+          Passkeys are offered only where the address allows them. Elsewhere their row says why, and the passkeys
           made for another address stay listed with the address they answer on.
         </li>
         <li>
