@@ -11219,6 +11219,11 @@ test.describe("PageHead", () => {
     await back.focus();
     await page.keyboard.press("Enter");
     await expect(said(page)).toHaveText("Back");
+    const scale = () => heads(page).nth(1).locator(".glim-icon-btn > svg").evaluateAll((all) => all.map((s) => getComputedStyle(s).scale));
+    expect(await scale()).toEqual(["none", "none"]);
+    // The site's build turns :dir() into a list of right-to-left languages, so the head takes one along.
+    await heads(page).nth(1).evaluate((h) => Object.assign(h, { dir: "rtl", lang: "ar" }));
+    expect(await scale()).toEqual(["-1 1", "none"]);
   });
 
   test("[page-head-title] a long title is cut short and every button stays in the head", async ({ page }) => {
@@ -11227,6 +11232,7 @@ test.describe("PageHead", () => {
     const head = heads(page).nth(1);
     const title = head.getByRole("heading", { level: 1 });
     expect(await title.evaluate((t) => t.scrollWidth > t.clientWidth && getComputedStyle(t).whiteSpace === "nowrap")).toBe(true);
+    expect((await box(title)).height).toBe(28);
     for (const h of await heads(page).all()) {
       const outer = await box(h);
       for (const button of await h.locator(".glim-icon-btn svg, .glim-info-icon").all()) {

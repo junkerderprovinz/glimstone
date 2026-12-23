@@ -7179,7 +7179,7 @@
     width: var(--glyph-s);
     height: var(--glyph-s);
   }
-  :is(.glim-settings-back, .glim-settings-chevron):dir(rtl) > svg { scale: -1 1; }
+  :is(.glim-settings-back, .glim-settings-chevron, .glim-page-head > .glim-icon-btn):dir(rtl) > svg { scale: -1 1; }
   /* With cards the pages are a column of row tiles ("Vertical tiles") with no
      group titles, in the person's order. Each tile is a card, the card's
      surface with its lift and light edge, 48px high, and keeps the tile's
