@@ -12528,6 +12528,8 @@
     background-color: var(--accent);
   }
   .glim-tour-positioner[data-type="tooltip"] { padding: var(--space-5); }
+  /* Without room for that padding the window runs past the edge of a narrow page. */
+  .glim-tour-positioner[data-type="tooltip"] > .glim-tour { width: min(22rem, calc(100vw - 16px - 2 * var(--space-5))); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .glim-tour-backdrop { backdrop-filter: none; }

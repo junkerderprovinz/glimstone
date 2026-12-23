@@ -347,6 +347,19 @@ test.describe("Tour", () => {
     }
   }
 
+  test("[tour-spotlight] on a phone the window of a step stands clear of both edges", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await begin(page);
+    const edges = async () => {
+      const box = (await step(page).boundingBox())!;
+      return Math.min(box.x, 360 - box.x - box.width);
+    };
+    for (const next of [true, true, false]) {
+      await expect.poll(edges).toBeGreaterThanOrEqual(8);
+      if (next) await step(page).getByRole("button", { name: "Next" }).click();
+    }
+  });
+
   test("[tour-foot] the dots stand over Skip at the start, with Back and Next side by side at the end", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await begin(page);

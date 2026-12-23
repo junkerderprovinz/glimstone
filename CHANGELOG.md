@@ -24,7 +24,7 @@ Large text and long words get the room they need on a phone, and the field you t
 - **A Compose list row keeps its name whole.** A long name wraps, and a status, value or button that would squeeze it moves under it.
 - **The buttons of a Compose window are as wide as their words,** so two of them fit side by side on a phone. One that is still too long runs onto a second line.
 - **The field you type in stays visible in light mode.** It turned white and vanished on a white card. It takes a hint of your accent colour instead, on the web, in Compose and in Flutter.
-- **A tour keeps its Next button on a phone.** With longer words, such as in German, the buttons ran out of room, in Compose and on the web. The dots have a line of their own, and buttons that do not fit side by side wrap.
+- **A tour keeps its Next button on a phone.** With longer words, such as in German, the buttons ran out of room, in Compose and on the web. The dots have a line of their own, and buttons that do not fit side by side wrap. On the web the window also stays clear of the screen's edge.
 
 ## 5.3.3 - 2026-12-23
 
