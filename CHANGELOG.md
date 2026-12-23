@@ -2,6 +2,19 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.3.5 - 2026-12-23
+
+The password stays within reach when an app's sign-in is switched off.
+
+## 🧩 Adopting apps
+
+- **`SignInTile` needs ParleyPort 1.6.2 with it.** An older kit shows the password card and then refuses the change.
+- **An app that leaves out the password card by itself** while the sign-in is off drops that check.
+
+## 🐛 Fixed
+
+- **The password card stays beside the switch when the sign-in is off.** The password also guards what the app encrypts, and changing it took turning the sign-in on first. The line under the switch names only passkeys and services, in every language.
+
 ## 5.3.4 - 2026-12-23
 
 Large text and long words get the room they need on a phone, and the field you type in stays in sight in light mode.

@@ -1,3 +1,7 @@
+## 5.3.5
+
+- No changes for Flutter. The sign-in tile of the web packages keeps the password card while the sign-in is off.
+
 ## 5.3.4
 
 - A focused field takes a hint of the accent on the light theme, and `withAccent` sets it with a picked accent.
