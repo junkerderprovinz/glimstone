@@ -105,7 +105,13 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   led by the fault mark.
   While you type in it, it lies on the accent's wash in the light theme and on
   its brightest step in the dark ones.
-  `GlimConfirmButton` asks before an action that cannot be undone: the first
+- `GlimUnitField` is a whole number with its unit inside the field. The unit is
+  fixed, such as "%", or one of a few `GlimUnitChoice`s in a list that opens
+  under the field. Picking one keeps the number, so 5 seconds become 5 minutes,
+  and the field is as wide as its longest unit. The app hands in the units'
+  names. Large type makes the field taller, and a unit too long for its row is
+  cut before a digit is.
+- `GlimConfirmButton` asks before an action that cannot be undone: the first
   press turns its words into the question, the second does it, and it falls
   back by itself after four seconds. It rests like the buttons around it.
 - `GlimTour` walks through a screen step by step: the screen goes dark around

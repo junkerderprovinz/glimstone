@@ -69,16 +69,41 @@ fun GlimTextField(
     onKeyboardAction: KeyboardActionHandler? = null,
     inputTransformation: InputTransformation? = null,
     outputTransformation: OutputTransformation? = null,
+) = Column(modifier) {
+    FieldBox(state, label, placeholder, error, enabled, mono, area, keyboardOptions, onKeyboardAction, inputTransformation, outputTransformation)
+    FieldErrorLine(error)
+}
+
+/**
+ * The box of [GlimTextField] without the line under it, for a field that holds
+ * more than its text: [frame] sets the text beside the rest, and [active]
+ * keeps the box lit while a part of the rest has the keys.
+ */
+@Composable
+internal fun FieldBox(
+    state: TextFieldState,
+    label: String,
+    placeholder: String? = null,
+    error: String? = null,
+    enabled: Boolean = true,
+    mono: Boolean = false,
+    area: Boolean = false,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    onKeyboardAction: KeyboardActionHandler? = null,
+    inputTransformation: InputTransformation? = null,
+    outputTransformation: OutputTransformation? = null,
+    interaction: MutableInteractionSource = remember { MutableInteractionSource() },
+    active: Boolean = false,
+    frame: @Composable (text: @Composable () -> Unit) -> Unit = { it() },
 ) {
     val colors = GlimTheme.colors
     val motion = GlimTheme.motion
-    val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val focused by interaction.collectIsFocusedAsState()
     val ground by animateColorAsState(
         when {
             // White would vanish on a white card.
-            focused -> if (colors.isLight) colors.accentSoft else colors.fieldFocus
+            focused || active -> if (colors.isLight) colors.accentSoft else colors.fieldFocus
             hovered && enabled -> colors.fieldHover
             else -> colors.fieldRest
         },
@@ -103,29 +128,29 @@ fun GlimTextField(
     }
     val shape = glimOutline(colors.shape.control)
 
-    Column(modifier) {
-        BasicTextField(
-            state = state,
-            modifier = Modifier
-                .fillMaxWidth()
-                .graphicsLayer { translationX = shake.value.dp.toPx() }
-                .alpha(if (enabled) 1f else 0.5f)
-                .glimSurface(ground, shape, colors.fieldSink)
-                .then(if (area) Modifier else Modifier.heightIn(min = GlimMetrics.btnH))
-                .semantics {
-                    contentDescription = label
-                    if (error != null) error(error)
-                },
-            enabled = enabled,
-            textStyle = style,
-            inputTransformation = inputTransformation,
-            keyboardOptions = keyboardOptions,
-            onKeyboardAction = onKeyboardAction,
-            lineLimits = if (area) TextFieldLineLimits.MultiLine(3, 10) else TextFieldLineLimits.SingleLine,
-            interactionSource = interaction,
-            cursorBrush = SolidColor(colors.accentInk),
-            outputTransformation = outputTransformation,
-            decorator = { inner ->
+    BasicTextField(
+        state = state,
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer { translationX = shake.value.dp.toPx() }
+            .alpha(if (enabled) 1f else 0.5f)
+            .glimSurface(ground, shape, colors.fieldSink)
+            .then(if (area) Modifier else Modifier.heightIn(min = GlimMetrics.btnH))
+            .semantics {
+                contentDescription = label
+                if (error != null) error(error)
+            },
+        enabled = enabled,
+        textStyle = style,
+        inputTransformation = inputTransformation,
+        keyboardOptions = keyboardOptions,
+        onKeyboardAction = onKeyboardAction,
+        lineLimits = if (area) TextFieldLineLimits.MultiLine(3, 10) else TextFieldLineLimits.SingleLine,
+        interactionSource = interaction,
+        cursorBrush = SolidColor(colors.accentInk),
+        outputTransformation = outputTransformation,
+        decorator = { inner ->
+            frame {
                 Box(
                     Modifier.padding(horizontal = GlimMetrics.space6, vertical = if (area) GlimMetrics.space4 else 0.dp),
                     contentAlignment = if (area) Alignment.TopStart else Alignment.CenterStart,
@@ -133,25 +158,33 @@ fun GlimTextField(
                     if (state.text.isEmpty() && placeholder != null) Text(placeholder, style = style.copy(color = colors.fieldPlaceholder), maxLines = if (area) 3 else 1)
                     inner()
                 }
-            },
-        )
-        // The line keeps its last words while it closes, so they leave with it.
-        var shown by remember { mutableStateOf(error) }
-        if (error != null) shown = error
-        val wipe = tween<Float>(motion.wipeDur, easing = motion.ease)
-        AnimatedVisibility(
-            visible = error != null,
-            enter = expandVertically(tween(motion.wipeDur, easing = motion.ease)) + fadeIn(wipe),
-            exit = shrinkVertically(tween(motion.wipeDur, easing = motion.ease)) + fadeOut(wipe),
-        ) {
-            Row(
-                Modifier.padding(top = GlimMetrics.space2),
-                horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space3),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                GlimStatusMark(GlimStatusKind.Fail, size = 14.dp, color = colors.statusFailText)
-                Text(shown.orEmpty(), style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = colors.statusFailText))
             }
+        },
+    )
+}
+
+/** Why a field's value cannot stand, as a line under it that opens and closes softly. */
+@Composable
+internal fun FieldErrorLine(error: String?, modifier: Modifier = Modifier) {
+    val colors = GlimTheme.colors
+    val motion = GlimTheme.motion
+    // The line keeps its last words while it closes, so they leave with it.
+    var shown by remember { mutableStateOf(error) }
+    if (error != null) shown = error
+    val wipe = tween<Float>(motion.wipeDur, easing = motion.ease)
+    AnimatedVisibility(
+        visible = error != null,
+        modifier = modifier,
+        enter = expandVertically(tween(motion.wipeDur, easing = motion.ease)) + fadeIn(wipe),
+        exit = shrinkVertically(tween(motion.wipeDur, easing = motion.ease)) + fadeOut(wipe),
+    ) {
+        Row(
+            Modifier.padding(top = GlimMetrics.space2),
+            horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space3),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            GlimStatusMark(GlimStatusKind.Fail, size = 14.dp, color = colors.statusFailText)
+            Text(shown.orEmpty(), style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = colors.statusFailText))
         }
     }
 }

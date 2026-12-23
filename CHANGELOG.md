@@ -4,6 +4,10 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## Unreleased
 
+## ✨ Added
+
+- **`GlimUnitField` brings the number field with its unit inside to Jetpack Compose.** The unit is fixed, such as "%", or picked from a list, such as seconds, minutes and hours.
+
 ## 🐛 Fixed
 
 - **A card keeps its distance from the title once it fills up.** In Safari and in app windows on Linux and macOS, the first entry of an empty card sat too close to the title.
