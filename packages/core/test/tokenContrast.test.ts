@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { accentHovers, accentInks, accentRaised, contrastOn, contrastRatio, MIN_HOVER_STEP, MIN_TEXT_CONTRAST, raisedCss } from '../src/contrast.ts';
 import { ACCENTS, hueVars, RAINBOW } from '../src/appearance.ts';
-import { srgbOf, type Oklab } from '../src/oklab.ts';
+import { darkenTo, GLYPH_LIGHTNESS, srgbOf, type Oklab } from '../src/oklab.ts';
 import { CAPTCHA_MARKS } from '../src/captchaMarks.ts';
 import { DOWNLOAD_MARKS } from '../src/downloadMarks.ts';
 import { IDENTITY_MARKS } from '../src/identityMarks.ts';
@@ -254,6 +254,8 @@ const RULE_PAIRS = [
 ]
   // The tile's ink is computed for each brand in the app, not a token pair.
   .filter((p) => !p.startsWith('--tile-ink'))
+  // A glyph is a shape and not text, and keeps the accent clean on light.
+  .filter((p) => !p.startsWith('--accent-glyph'))
   .map((p) => p.split(' ') as [string, string]);
 
 // Text that stands on a ground rather than a fill of its own.
@@ -410,7 +412,7 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
     });
   }
 
-  test(`a rainbow position's glyph reads at 4.5:1 and its ring at 3:1 on ${themeName}`, () => {
+  test(`a rainbow position's ring reads at 3:1 and its glyph as clean as its fill on ${themeName}`, () => {
     RAINBOW.forEach((hue, i) => {
       const scope = { ...theme, ...hueVars(i), [`--rb-${i}`]: hue };
       const ring = resolve('var(--item-hue-ring)', scope);
@@ -420,9 +422,10 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
         assert.ok(r >= MIN_GRAPHIC_CONTRAST, `position ${i} on ${g} ${hex(ground)}: ${r.toFixed(2)}:1`);
       }
       assert.equal(ring[3], 1, `position ${i} is opaque`);
-      const glyph = resolve('var(--item-hue-glyph)', scope);
-      const card = resolve('var(--stone-surface)', scope);
-      assert.ok(contrastRatio(hex(glyph), hex(card)) >= MIN_TEXT_CONTRAST, `position ${i} glyph on the card`);
+      const glyph = hex(resolve('var(--item-hue-glyph)', scope));
+      if (themeName === 'light') return assert.equal(glyph.toUpperCase(), darkenTo(hue, GLYPH_LIGHTNESS.light));
+      const card = hex(resolve('var(--stone-surface)', scope));
+      assert.ok(contrastRatio(glyph, card) >= MIN_TEXT_CONTRAST, `position ${i} glyph on the card`);
     });
   });
 }
@@ -470,6 +473,21 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
     assert.ok(r >= MIN_TEXT_CONTRAST, `${r.toFixed(2)}:1`);
   });
 }
+
+test('a glyph keeps the accent clean on the light theme and takes the ink on the dark ones and on the contrast step', () => {
+  for (const { hex: accent } of ACCENTS) {
+    const on = (theme: Record<string, string>, token: string) => hex(resolve(`var(${token})`, withAccent(theme, accent))).toUpperCase();
+    assert.equal(on(THEMES.light!, '--accent-glyph'), accent.toUpperCase());
+    assert.equal(on(THEMES.dark!, '--accent-glyph'), on(THEMES.dark!, '--accent-ink'));
+    const step = { ...THEMES.light!, ...more };
+    assert.equal(on(step, '--accent-glyph'), on(step, '--accent-ink'));
+  }
+});
+
+test('a near-white accent still leaves a glyph to see on the light card', () => {
+  const glyph = hex(resolve('var(--accent-glyph)', withAccent(THEMES.light!, '#FFFFFF')));
+  assert.ok(contrastRatio(glyph, '#ffffff') > 1.4, glyph);
+});
 
 test('every preset reads at nearly the same contrast as ink on the light card', () => {
   const ratios = ACCENTS.map((a) => contrastRatio(hex(resolve('var(--accent-ink)', withAccent(THEMES.light!, a.hex))), '#ffffff'));

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { darkenTo, INK_LIGHTNESS, lightenTo, oklabOf, srgbOf } from '../src/oklab.ts';
+import { darkenTo, GLYPH_LIGHTNESS, INK_LIGHTNESS, lightenTo, oklabOf, srgbOf } from '../src/oklab.ts';
 import { contrastRatio } from '../src/contrast.ts';
 import { ACCENTS, RAINBOW } from '../src/appearance.ts';
 
@@ -66,6 +66,7 @@ test('the lightness steps are the ones tokens.css declares, the contrast step se
   const values = (name: string) => [...new Set([...css.matchAll(new RegExp(`${name}:\\s*([\\d.]+);`, 'g'))].map((m) => Number(m[1])))];
   assert.deepEqual(values('--ink-l-light'), [INK_LIGHTNESS.light, INK_LIGHTNESS.lightMore]);
   assert.deepEqual(values('--ink-l-dark'), [INK_LIGHTNESS.dark, INK_LIGHTNESS.darkMore]);
+  assert.deepEqual(values('--glyph-l-light'), [GLYPH_LIGHTNESS.light, GLYPH_LIGHTNESS.lightMore]);
 });
 
 test('on the contrast step every preset and rainbow ink reads at 7:1 on the page and a card', () => {

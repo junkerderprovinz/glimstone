@@ -25,7 +25,7 @@ internal val GLIM_TILE = 28.dp
 
 internal fun GlimColors.glyphTile(quiet: Boolean, ground: Boolean, active: Boolean): Pair<Color, Color> =
     if (active) accent to accentContrast
-    else (if (ground) stoneSurface3 else Color.Transparent) to (if (quiet) stoneTextSub else accentInk)
+    else (if (ground) stoneSurface3 else Color.Transparent) to (if (quiet) stoneTextSub else accentGlyph)
 
 /**
  * A small holder for a glyph at the start of a row or beside a name. It fills

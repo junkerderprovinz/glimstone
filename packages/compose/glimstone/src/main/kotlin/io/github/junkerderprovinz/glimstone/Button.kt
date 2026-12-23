@@ -197,7 +197,7 @@ internal fun GlimButtonBody(
         ) {
             if (showGlyph) {
                 if (busy) CircularProgressIndicator(Modifier.size(mark), color = ink, strokeWidth = 2.dp)
-                else GlimGlyph(glyph!!, size = mark, color = if (tinted) colors.accentInk else ink)
+                else GlimGlyph(glyph!!, size = mark, color = if (tinted) colors.accentGlyph else ink)
             }
             if (showGlyph && showText) Spacer(Modifier.width(GlimMetrics.btnGap))
             if (showText) {

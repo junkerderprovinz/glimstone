@@ -117,7 +117,7 @@ fun GlimChoice(
                     when {
                         !enabled -> ink
                         lit -> colors.accentContrast
-                        else -> colors.accentInk
+                        else -> colors.accentGlyph
                     },
                     ease,
                     label = "mark",

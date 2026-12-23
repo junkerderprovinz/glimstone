@@ -23,6 +23,11 @@ void main() {
     expectNear(GlimTheme.dark.copyWith(accent: const Color(0xFF1D99F3)).accentInk, 0xFF62B1F8);
   });
 
+  test('a glyph keeps the accent clean on light and takes the ink on dark', () {
+    expect(GlimTheme.light.accentGlyph, GlimTheme.light.accent);
+    expect(GlimTheme.dark.accentGlyph, GlimTheme.dark.accentInk);
+  });
+
   test('the focus ring is the ink', () {
     expect(GlimTheme.light.focusRing, GlimTheme.light.accentInk);
   });

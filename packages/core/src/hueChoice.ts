@@ -7,7 +7,7 @@ import { hueVars } from "./appearance.ts";
 import type { ColorPickerPanelText } from "./colorPicker.ts";
 import { en } from "./componentLocales/en.ts";
 import { contrastOn } from "./contrast.ts";
-import { inkCss } from "./oklab.ts";
+import { glyphCss, inkCss } from "./oklab.ts";
 
 /** The palette colours in the order of --rb-0 to --rb-7. */
 export const HUE_NAMES = ["red", "orange", "sunflower", "green", "teal", "blue", "purple", "magenta"] as const;
@@ -53,8 +53,8 @@ export function hueStyle(value: string | undefined): Record<string, string> | un
     "--item-hue-soft": `color-mix(in srgb, ${hex} 22%, transparent)`,
     "--item-hue-wash": `color-mix(in srgb, ${hex} 16%, transparent)`,
     "--item-hue-badge": `color-mix(in srgb, ${hex} 50%, transparent)`,
-    "--item-hue-glyph": inkCss(hex),
-    "--item-hue-ring": "var(--item-hue-glyph)",
+    "--item-hue-glyph": glyphCss(hex),
+    "--item-hue-ring": inkCss(hex),
     "--item-hue-raised": hex,
   };
 }

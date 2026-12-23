@@ -97,7 +97,7 @@ class _GlimButtonState extends State<GlimButton> {
                   dimension: 14,
                   child: CircularProgressIndicator(strokeWidth: 2, color: ink))
               : GlimGlyph(widget.glyph!,
-                  size: 14, color: _tinted ? glim.accentInk : ink),
+                  size: 14, color: _tinted ? glim.accentGlyph : ink),
         if (showGlyph && showText) const SizedBox(width: GlimMetrics.btnGap),
         if (showText)
           Flexible(
