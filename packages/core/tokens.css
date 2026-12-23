@@ -9245,9 +9245,8 @@
   :is(.glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-list-row-more {
     background-color: light-dark(var(--stone-surface2), var(--stone-surface3));
   }
-  /* The lit row already wears --hover, which a quiet button would hover to and
-     vanish into, so under the pointer it fills with the accent, as the row's
-     tile does, in the step that stands off --hover-raised. */
+  /* The lit row wears --hover, which a quiet button would vanish into, so
+     under the pointer it fills with the accent, as the row's tile does. */
   .glim-list-row:is(:hover, :focus-within) > :is(.glim-list-row-actions, .glim-list-row-end) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible),
   :is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-list-row:is(:hover, :focus-within) .glim-list-row-more:is(:hover, :focus-visible) {
     background-color: var(--accent-raised);
@@ -9256,10 +9255,8 @@
   .glim-list-row:is(:hover, :focus-within) > :is(.glim-list-row-actions, .glim-list-row-end) .glim-btn-subtle:not(:disabled):is(:hover, :focus-visible) > .glim-btn-glyph {
     color: var(--accent-contrast);
   }
-  /* At rest on the lit row the quiet action steps up to --hover-raised, as
-     everything resting on a lit ground does (rule 21), and the More button
-     takes the same step while it is reached or its menu is open, and in a
-     window on the lit row as well. */
+  /* At rest on the lit row the quiet action steps up to --hover-raised (rule
+     21), and so does the More button while it is reached or its menu is open. */
   .glim-list-row:is(:hover, :focus-within) > .glim-list-row-end > .glim-btn-subtle:not(:disabled, :hover, :focus-visible),
   .glim-icon-btn.glim-list-row-more:is(:hover, :focus-visible, [aria-expanded="true"]),
   :is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-list-row:is(:hover, :focus-within) .glim-list-row-more {
@@ -9267,7 +9264,7 @@
   }
   /* Buttons that always show take room the name needs on a phone, so they drop
      under it, still at the end, before the name is squeezed. */
-  .glim-list-row--steady { flex-wrap: wrap; }
+  .glim-list-row--steady { position: relative; flex-wrap: wrap; }
   .glim-list-row--steady > .glim-list-row-text { flex: 1 1 12rem; }
   .glim-list-row--steady > :is(.glim-list-row-actions, .glim-list-row-end) {
     flex-wrap: wrap;
@@ -9275,8 +9272,8 @@
     max-width: 100%;
     margin-inline-start: auto;
   }
-  /* A row with a quiet line under its name: two lines in one column, so every
-     such row in a card is as tall as the next and its buttons stand in line. */
+  /* Two lines in one column, so every row with a quiet line in a card is as
+     tall as the next. */
   .glim-list-row:has(> .glim-list-row-text) {
     min-height: calc(var(--row-h) + var(--space-8));
     padding-block: var(--space-3);
@@ -9295,8 +9292,8 @@
     overflow-wrap: anywhere;
   }
   .glim-list-row { container: list-row / inline-size; }
-  /* A narrow row keeps its badges and its status, on a line of their own under
-     the name, so the name keeps the room and nothing the row says goes. */
+  /* A narrow row puts its badges and its status under the name, which keeps
+     the room. */
   @container list-row (max-width: 30rem) {
     .glim-list-row-facts {
       display: flex;
@@ -9309,6 +9306,15 @@
     }
     .glim-list-row-tile ~ .glim-list-row-facts { padding-inline-start: calc(var(--list-tile-w) + var(--row-gap)); }
     .glim-list-row-facts > .glim-list-row-badges { justify-content: flex-start; }
+    /* The buttons drop, the switch stays beside its name. */
+    .glim-list-row--steady > .glim-list-row-text { flex-basis: calc(100% - var(--list-tile-w) - var(--row-gap)); }
+    .glim-list-row--steady > .glim-list-row-text > .glim-list-row-name { padding-inline-end: var(--row-h); }
+    .glim-list-row--steady > .glim-list-row-actions > .glim-toggle {
+      position: absolute;
+      inset-block-start: var(--space-4);
+      inset-inline-end: var(--row-pad);
+      margin: 0;
+    }
   }
 
   /* A connected service or account (ConnectionRow): a flat group on the well's

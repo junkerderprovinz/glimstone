@@ -7940,6 +7940,12 @@ test.describe("NotifyCard", () => {
     await open(page, "/components/notify-card");
     const wide = () => page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     expect(await wide()).toBe(false);
+    for (const id of ["ntfy", "discord", "smtp", "unraid"]) {
+      const [name, knob, edit] = await Promise.all([".glim-list-row-title", ".glim-toggle", '[data-notify^="edit-"]'].map(async (s) => (await row(page, id).locator(s).boundingBox())!));
+      expect(Math.abs(name!.y + name!.height / 2 - knob!.y - knob!.height / 2), id).toBeLessThanOrEqual(2);
+      expect(name!.x + name!.width, id).toBeLessThanOrEqual(knob!.x);
+      expect(edit!.y, id).toBeGreaterThan(knob!.y + knob!.height);
+    }
     await row(page, "smtp").getByRole("button", { name: "Edit" }).click();
     const form = dialog(page, "Edit Email (SMTP)");
     await expect(form).toBeVisible();

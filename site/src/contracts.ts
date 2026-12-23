@@ -501,7 +501,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "list-row-still", when: "The row has no click handler", then: "It is no tab stop." },
       { id: "list-row-actions", when: "A button of the row, an entry of its menu or its (i) is pressed", then: "The row does not open." },
       { id: "list-row-ellipsis", when: "The name is too long", then: "It ends in an ellipsis and the row keeps its height." },
-      { id: "list-row-steady", when: "The row has a quiet line and steady", then: "The line stands under the name, and the buttons drop under the name on a narrow screen." },
+      { id: "list-row-steady", when: "The row has a quiet line and steady", then: "The line stands under the name. On a narrow screen the buttons drop under the name, and a switch stays beside it." },
       { id: "list-row-narrow", when: "The window is narrower than 600px", then: "The badges and the status move to a line of their own under the name, with their words, and the name keeps the room." },
       { id: "list-row-states", when: "A row runs or rests", then: "A running row shows a dot in the accent that sends out rings, and stands still when motion is off. A resting row shows a quiet dot. An (i) beside the words says why." },
       { id: "list-row-action-tip", when: "The action has a tip", then: "Its bubble says what it does under the pointer, and a greyed action shows its reason the same way." },
@@ -1074,7 +1074,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "notify-idle", when: "A kind sends nothing where the app runs", then: "Its row wears Sends nothing here while it is on, and its form says why." },
       { id: "notify-idle-dismiss", when: "The form's notice that a kind sends nothing here is dismissed", then: "It stays away for that kind on this device, after a reload too, and the row keeps its badge." },
       { id: "notify-remove", when: "Remove is pressed", then: "A question names the channel first, and the channel goes only on its confirmation." },
-      { id: "notify-phone", when: "The window is a phone's, 390px wide", then: "The card and a channel's form fit without a sideways scroll." },
+      { id: "notify-phone", when: "The window is a phone's, 390px wide", then: "The card and a channel's form fit without a sideways scroll, and each switch stands beside its channel's name." },
     ],
   },
   EncryptionCard: {
