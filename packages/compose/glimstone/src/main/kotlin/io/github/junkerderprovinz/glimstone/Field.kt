@@ -77,7 +77,8 @@ fun GlimTextField(
     val focused by interaction.collectIsFocusedAsState()
     val ground by animateColorAsState(
         when {
-            focused -> colors.fieldFocus
+            // White would vanish on a white card.
+            focused -> if (colors.isLight) colors.accentSoft else colors.fieldFocus
             hovered && enabled -> colors.fieldHover
             else -> colors.fieldRest
         },

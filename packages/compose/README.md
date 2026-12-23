@@ -103,6 +103,8 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
 - `GlimTextField` is a filled field sunk into its ground, with a monospace
   and a few-lines form, and its `error` opens as a line under it,
   led by the fault mark.
+  While you type in it, it lies on the accent's wash in the light theme and on
+  its brightest step in the dark ones.
   `GlimConfirmButton` asks before an action that cannot be undone: the first
   press turns its words into the question, the second does it, and it falls
   back by itself after four seconds. It rests like the buttons around it.

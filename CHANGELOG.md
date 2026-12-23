@@ -12,6 +12,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **Long words break between syllables, with a hyphen,** in Compose's text, notices and settings rows.
 - **A Compose list row keeps its name whole.** A long name wraps, and a status, value or button that would squeeze it moves under it.
 - **The buttons of a Compose window are as wide as their words,** so two of them fit side by side on a phone. One that is still too long runs onto a second line.
+- **The field you type in stays visible in light mode.** In Compose it turned white and vanished on a white card. It takes a hint of your accent colour instead.
 
 ## 5.3.3 - 2026-12-23
 
