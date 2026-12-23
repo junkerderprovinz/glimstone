@@ -217,7 +217,7 @@ export const pt: ComponentWords = {
     title: "Início de sessão",
     label: "Exigir início de sessão",
     hint: "Com isto desligado, o {app} abre sem palavra-passe para todos na tua rede. O que ele guarda continua encriptado.",
-    off: "Qualquer pessoa na tua rede pode abrir o {app}. Liga o início de sessão para alterar a palavra-passe, as chaves de acesso ou os serviços.",
+    off: "Qualquer pessoa na tua rede pode abrir o {app}. Liga o início de sessão para alterar as chaves de acesso ou os serviços.",
   },
   appPasswordCard: {
     title: "Palavra-passe",

@@ -212,7 +212,7 @@ export const hr: ComponentWords = {
     title: "Prijava",
     label: "Traži prijavu",
     hint: "Kad je ovo isključeno, {app} se svima na tvojoj mreži otvara bez lozinke. Ono što čuva ostaje šifrirano.",
-    off: "Svatko na tvojoj mreži može otvoriti {app}. Uključi prijavu ako želiš promijeniti lozinku, pristupne ključeve ili usluge.",
+    off: "Svatko na tvojoj mreži može otvoriti {app}. Uključi prijavu ako želiš promijeniti pristupne ključeve ili usluge.",
   },
   appPasswordCard: {
     title: "Lozinka",

@@ -201,7 +201,7 @@ export const tr: ComponentWords = {
     title: "Giriş",
     label: "Giriş yapılmasını iste",
     hint: "Bu kapalıyken {app}, ağındaki herkese parolasız açılır. Sakladığı her şey şifreli kalır.",
-    off: "Ağındaki herkes {app} uygulamasını açabilir. Parolayı, geçiş anahtarlarını ya da giriş hizmetlerini değiştirmek için girişi aç.",
+    off: "Ağındaki herkes {app} uygulamasını açabilir. Geçiş anahtarlarını ya da giriş hizmetlerini değiştirmek için girişi aç.",
   },
   appPasswordCard: {
     title: "Parola",

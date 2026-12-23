@@ -213,7 +213,7 @@ export const sk: ComponentWords = {
     title: "Prihlásenie",
     label: "Vyžadovať prihlásenie",
     hint: "Keď je to vypnuté, {app} sa otvorí každému v tvojej sieti bez hesla. Všetko, čo ukladá, zostáva zašifrované.",
-    off: "{app} môže otvoriť každý v tvojej sieti. Ak chceš zmeniť heslo, prístupové kľúče alebo prihlasovacie služby, zapni prihlásenie.",
+    off: "{app} môže otvoriť každý v tvojej sieti. Ak chceš zmeniť prístupové kľúče alebo prihlasovacie služby, zapni prihlásenie.",
   },
   appPasswordCard: {
     title: "Heslo",

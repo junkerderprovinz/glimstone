@@ -835,8 +835,9 @@ export function signInCodeShape(code: string): "totp" | "recovery" | null {
 
 /**
  * The cards the tile draws out of those asked for, as far as the account may
- * see them. With the sign-in off nobody may change a way in, so only its switch
- * stays. The switch says the app's name, so it waits for `app`.
+ * see them. With the sign-in off the other ways in wait for it, while the
+ * password, which also guards what the app encrypts, stays beside the switch.
+ * The switch says the app's name, so it waits for `app`.
  */
 export function signInTileCards(s: SignInTileState, cards: readonly SignInTileCard[], app?: string): SignInTileCard[] {
   if (!s.loaded || !s.me) return [];
@@ -844,7 +845,7 @@ export function signInTileCards(s: SignInTileState, cards: readonly SignInTileCa
   return SIGN_IN_TILE_CARDS.filter((c) => {
     if (!cards.includes(c)) return false;
     if (c === "signIn") return !open && !!app && s.settings?.signIn !== undefined;
-    if (s.me?.via === "noSignIn") return false;
+    if (s.me?.via === "noSignIn") return c === "password" && s.me.password;
     if (c === "askPassword") return !cards.includes("password") && (open || s.settings !== null);
     if (c === "services") return open || s.services !== null;
     if (c === "accounts") return open || (s.accounts?.length ?? 0) > 0;
@@ -855,10 +856,11 @@ export function signInTileCards(s: SignInTileState, cards: readonly SignInTileCa
 /**
  * Whether the password card carries the question before sensitive changes.
  * It does wherever the tile draws both, since the question is about the
- * password, and an open app has nothing to ask yet.
+ * password. An open app has nothing to ask yet, and with the sign-in off only
+ * whoever signs in may change it.
  */
 export function signInPasswordAsks(s: SignInTileState, cards: readonly SignInTileCard[]): boolean {
-  return cards.includes("password") && cards.includes("askPassword") && s.me?.via !== "open" && s.settings !== null;
+  return cards.includes("password") && cards.includes("askPassword") && s.me?.via !== "open" && s.me?.via !== "noSignIn" && s.settings !== null;
 }
 
 /** The tile's dates, such as "21 Nov 2026, 14:05", unless the app formats them itself. */

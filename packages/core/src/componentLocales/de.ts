@@ -201,7 +201,7 @@ export const de: ComponentWords = {
     title: "Anmeldung",
     label: "Anmeldung verlangen",
     hint: "Ist das aus, öffnet sich {app} für alle in deinem Netzwerk ohne Passwort. Was es speichert, bleibt verschlüsselt.",
-    off: "Alle in deinem Netzwerk können {app} öffnen. Schalte die Anmeldung ein, um Passwort, Passkeys oder Dienste zu ändern.",
+    off: "Alle in deinem Netzwerk können {app} öffnen. Schalte die Anmeldung ein, um Passkeys oder Dienste zu ändern.",
   },
   appPasswordCard: {
     title: "Passwort",

@@ -206,7 +206,7 @@ export const hu: ComponentWords = {
     title: "Bejelentkezés",
     label: "Bejelentkezés megkövetelése",
     hint: "Ha ez ki van kapcsolva, a(z) {app} a hálózatodon mindenkinek jelszó nélkül megnyílik. Amit tárol, az titkosítva marad.",
-    off: "A hálózatodon bárki megnyithatja a(z) {app} alkalmazást. Kapcsold be a bejelentkezést, ha módosítani szeretnéd a jelszót, az azonosítókulcsokat vagy a szolgáltatásokat.",
+    off: "A hálózatodon bárki megnyithatja a(z) {app} alkalmazást. Kapcsold be a bejelentkezést, ha módosítani szeretnéd az azonosítókulcsokat vagy a szolgáltatásokat.",
   },
   appPasswordCard: {
     title: "Jelszó",

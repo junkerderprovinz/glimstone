@@ -206,7 +206,7 @@ export const nl: ComponentWords = {
     title: "Inloggen",
     label: "Inloggen verplicht",
     hint: "Staat dit uit, dan opent {app} zonder wachtwoord voor iedereen in je netwerk. Wat het bewaart, blijft versleuteld.",
-    off: "Iedereen in je netwerk kan {app} openen. Zet het inloggen aan om het wachtwoord, toegangssleutels of diensten te wijzigen.",
+    off: "Iedereen in je netwerk kan {app} openen. Zet het inloggen aan om toegangssleutels of diensten te wijzigen.",
   },
   appPasswordCard: {
     title: "Wachtwoord",

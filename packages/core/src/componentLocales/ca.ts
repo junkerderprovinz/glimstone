@@ -212,7 +212,7 @@ export const ca: ComponentWords = {
     title: "Inici de sessió",
     label: "Exigeix l'inici de sessió",
     hint: "Quan està desactivat, {app} s'obre sense contrasenya per a tothom de la teva xarxa. El que desa continua xifrat.",
-    off: "Tothom de la teva xarxa pot obrir {app}. Activa l'inici de sessió per canviar la contrasenya, les claus d'accés o els serveis.",
+    off: "Tothom de la teva xarxa pot obrir {app}. Activa l'inici de sessió per canviar les claus d'accés o els serveis.",
   },
   appPasswordCard: {
     title: "Contrasenya",

@@ -201,7 +201,7 @@ export const is: ComponentWords = {
     title: "Innskráning",
     label: "Krefjast innskráningar",
     hint: "Þegar slökkt er á þessu opnast {app} öllum á netinu þínu án lykilorðs. Það sem er geymt er áfram dulkóðað.",
-    off: "Allir á netinu þínu geta opnað {app}. Kveiktu á innskráningu til að breyta lykilorðinu, aðgangslyklum eða þjónustum.",
+    off: "Allir á netinu þínu geta opnað {app}. Kveiktu á innskráningu til að breyta aðgangslyklum eða þjónustum.",
   },
   appPasswordCard: {
     title: "Lykilorð",

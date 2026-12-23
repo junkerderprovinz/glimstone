@@ -201,7 +201,7 @@ export const et: ComponentWords = {
     title: "Sisselogimine",
     label: "Nõua sisselogimist",
     hint: "Kui see on väljas, avaneb {app} kõigile sinu võrgus ilma paroolita. See, mida ta hoiab, jääb krüptituks.",
-    off: "Kõik sinu võrgus saavad rakenduse {app} avada. Parooli, pääsuvõtmete või teenuste muutmiseks lülita sisselogimine sisse.",
+    off: "Kõik sinu võrgus saavad rakenduse {app} avada. Pääsuvõtmete või teenuste muutmiseks lülita sisselogimine sisse.",
   },
   appPasswordCard: {
     title: "Parool",

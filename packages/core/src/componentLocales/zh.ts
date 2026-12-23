@@ -201,7 +201,7 @@ export const zh: ComponentWords = {
     title: "登录",
     label: "需要登录",
     hint: "关闭后，你网络中的所有人无需密码就能打开 {app}。它保存的内容仍然是加密的。",
-    off: "你网络中的所有人都能打开 {app}。要更改密码、通行密钥或登录服务，请先开启登录。",
+    off: "你网络中的所有人都能打开 {app}。要更改通行密钥或登录服务，请先开启登录。",
   },
   appPasswordCard: {
     title: "密码",

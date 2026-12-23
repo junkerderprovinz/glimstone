@@ -217,7 +217,7 @@ export const es: ComponentWords = {
     title: "Inicio de sesión",
     label: "Exigir inicio de sesión",
     hint: "Si está desactivado, {app} se abre sin contraseña para cualquiera de tu red. Lo que guarda sigue cifrado.",
-    off: "Cualquiera de tu red puede abrir {app}. Activa el inicio de sesión para cambiar la contraseña, las llaves de acceso o los servicios.",
+    off: "Cualquiera de tu red puede abrir {app}. Activa el inicio de sesión para cambiar las llaves de acceso o los servicios.",
   },
   appPasswordCard: {
     title: "Contraseña",

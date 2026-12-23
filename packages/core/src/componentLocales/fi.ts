@@ -201,7 +201,7 @@ export const fi: ComponentWords = {
     title: "Kirjautuminen",
     label: "Vaadi kirjautuminen",
     hint: "Kun tämä on pois päältä, {app} aukeaa kaikille verkossasi ilman salasanaa. Sen säilyttämät tiedot pysyvät salattuina.",
-    off: "Kaikki verkossasi voivat avata sovelluksen {app}. Ota kirjautuminen käyttöön, niin voit muuttaa salasanaa, pääsyavaimia tai palveluja.",
+    off: "Kaikki verkossasi voivat avata sovelluksen {app}. Ota kirjautuminen käyttöön, niin voit muuttaa pääsyavaimia tai palveluja.",
   },
   appPasswordCard: {
     title: "Salasana",

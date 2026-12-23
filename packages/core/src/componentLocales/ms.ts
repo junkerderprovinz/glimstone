@@ -211,7 +211,7 @@ export const ms: ComponentWords = {
     title: "Log masuk",
     label: "Wajibkan log masuk",
     hint: "Apabila dimatikan, {app} terbuka kepada semua orang dalam rangkaian anda tanpa kata laluan. Apa yang disimpannya kekal disulitkan.",
-    off: "Semua orang dalam rangkaian anda boleh membuka {app}. Hidupkan log masuk untuk menukar kata laluan, kunci laluan atau perkhidmatan.",
+    off: "Semua orang dalam rangkaian anda boleh membuka {app}. Hidupkan log masuk untuk menukar kunci laluan atau perkhidmatan.",
   },
   appPasswordCard: {
     title: "Kata laluan",
