@@ -50,6 +50,7 @@ import type { HueChoiceText } from "./hueChoice.ts";
 import type { NoticeText } from "./notice.ts";
 import type { ConfirmButtonText } from "./confirmButton.ts";
 import type { InstanceCardText } from "./instanceCard.ts";
+import { sidebarCardText, type ListCardText, type PageHeadText, type SidebarCardText } from "./pageParts.ts";
 import type { RoleToggleText } from "./roleToggle.ts";
 import { componentsCardText, versionCardText, type ComponentsCardText, type VersionCardText } from "./versionCards.ts";
 import { en } from "./componentLocales/en.ts";
@@ -143,6 +144,9 @@ export interface ComponentText {
   confirmButton: ConfirmButtonText;
   roleToggle: RoleToggleText;
   instanceCard: InstanceCardText;
+  listCard: ListCardText;
+  pageHead: PageHeadText;
+  sidebarCard: SidebarCardText;
   /** The words of the layout setting, for an app's Look page. */
   layout: ComponentWords["layout"];
   toneChoice: ToneChoiceText;
@@ -199,6 +203,9 @@ export function componentText(lang: string): ComponentText {
     confirmButton: w.confirmButton,
     roleToggle: w.roleToggle,
     instanceCard: w.instanceCard,
+    listCard: w.listCard,
+    pageHead: w.pageHead,
+    sidebarCard: sidebarCardText(w),
     layout: w.layout,
     toneChoice: { ...w.hueChoice, ...w.toneChoice, picker: w.colorPicker },
     colorChoice: { ...w.colorChoice, picker: w.colorPicker },

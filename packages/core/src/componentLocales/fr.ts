@@ -299,6 +299,9 @@ export const fr: ComponentWords = {
   confirmButton: { delete: "Vraiment supprimer ?", remove: "Vraiment retirer ?", overwrite: "Vraiment écraser ?", wipe: "Vraiment tout effacer ?", armed: "Appuyez de nouveau pour confirmer." },
   roleToggle: { off: "Désactivé", question: "Vraiment désactiver ?", armed: "Appuyez de nouveau pour désactiver." },
   instanceCard: { open: "Ouvrir" },
+  listCard: { add: "Ajouter" },
+  pageHead: { back: "Retour", settings: "Réglages" },
+  sidebarCard: { title: "Page", label: "Afficher aussi dans la barre latérale" },
   layout: {
     label: "Disposition",
     cards: "Avec cartes",

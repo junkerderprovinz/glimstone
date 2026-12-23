@@ -3,7 +3,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
@@ -11,7 +10,6 @@ import {
 } from "react";
 import {
   countSelector,
-  mediaMatches,
   slideTabPanel,
   tabSlideDir,
   roveSelector,
@@ -21,7 +19,6 @@ import {
   selectorFlex,
   selectorTabId,
   selectorView,
-  subscribeMedia,
   toggleSelection,
   watchSelectorFit,
   watchSelectorThumb,
@@ -36,8 +33,10 @@ import {
   type SelectorView,
 } from "@glimstone/core";
 import { useFieldName } from "./fieldName.ts";
+import { InfoMark } from "./InfoMark.tsx";
 import { Select } from "./Select.tsx";
 import { useLabelMode } from "./useLabelMode.ts";
+import { useMedia } from "./useMedia.ts";
 import { useTipBubble } from "./useTipBubble.tsx";
 
 export type { SelectMode, SelectorActivation, SelectorOrientation, SelectorSize, SelectorVariant } from "@glimstone/core";
@@ -65,6 +64,8 @@ export interface SelectorItem<V extends string | number = string> {
   title?: string;
   /** The fuller version of a terse label, shown in the bubble. */
   tip?: string;
+  /** What choosing the segment means, drawn as an "(i)" after the label. */
+  hint?: string;
   /** Shows the glyph alone in every mode but text; the label stays the name. */
   iconOnly?: boolean;
   /** Tiles only: the page's own address, so a tile can open in a new tab. */
@@ -124,14 +125,6 @@ export interface SelectorProps<M extends SelectMode = "one", V extends string | 
    *  the panel names itself with `aria-labelledby={selectorTabId(panelId, id)}`. */
   panelId?: string;
   className?: string;
-}
-
-function useMedia(query: string): boolean {
-  return useSyncExternalStore(
-    (fn) => subscribeMedia(query, fn),
-    () => mediaMatches(query),
-    () => true,
-  );
 }
 
 export function Selector<M extends SelectMode = "one", V extends string | number = string>({
@@ -360,6 +353,7 @@ function Segment({
     iconOnly: !!item.iconOnly,
     tip: item.tip,
     title: item.title,
+    hint: item.hint,
     on,
     disabled,
     dim: item.dim,
@@ -367,11 +361,13 @@ function Segment({
     cut,
   });
   const tooltip = useTipBubble(view.tip, disabled);
-  // A disabled segment takes no hover or focus, so its reason is a
-  // description from the start rather than one that exists only while the
-  // bubble is open.
+  const hint = useTipBubble(view.ownHint ? item.hint : undefined, false, { kind: "info" });
+  // A disabled segment takes no hover or focus, and the "(i)" inside a segment
+  // cannot take a focus of its own, so either text is a description from the
+  // start rather than one that exists only while the bubble is open.
   const descId = useId();
-  const described = disabled && view.tip ? descId : tooltip.describedBy;
+  const description = view.ownHint ? item.hint : disabled ? view.tip : undefined;
+  const described = description ? descId : tooltip.describedBy;
   const tab = strip.kind === "tab";
   const content = (
     <>
@@ -379,6 +375,19 @@ function Segment({
       {view.labelClass !== null && (
         <span data-sel-label className={view.labelClass}>
           {item.label}
+        </span>
+      )}
+      {view.hintClass && (
+        <span
+          ref={hint.ref}
+          data-sel-label
+          aria-hidden="true"
+          className={view.hintClass}
+          onMouseEnter={hint.show}
+          onMouseLeave={hint.hide}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <InfoMark />
         </span>
       )}
     </>
@@ -438,6 +447,7 @@ function Segment({
       style={style}
       onClick={onSelect}
       {...tooltip.handlers}
+      {...(view.ownHint ? { onFocus: hint.handlers.onFocus, onBlur: hint.handlers.onBlur } : {})}
     >
       {content}
     </button>
@@ -451,12 +461,13 @@ function Segment({
       ) : (
         button
       )}
-      {disabled && view.tip && (
+      {description && (
         <span id={descId} hidden>
-          {view.tip}
+          {description}
         </span>
       )}
       {tooltip.bubble}
+      {hint.bubble}
     </>
   );
 }

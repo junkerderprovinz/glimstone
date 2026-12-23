@@ -293,6 +293,9 @@ export const nl: ComponentWords = {
   confirmButton: { delete: "Echt verwijderen?", remove: "Echt weghalen?", overwrite: "Echt overschrijven?", wipe: "Echt alles wissen?", armed: "Druk nog een keer om te bevestigen." },
   roleToggle: { off: "Uit", question: "Echt uitzetten?", armed: "Druk nog een keer om uit te zetten." },
   instanceCard: { open: "Openen" },
+  listCard: { add: "Toevoegen" },
+  pageHead: { back: "Terug", settings: "Instellingen" },
+  sidebarCard: { title: "Pagina", label: "Ook in de zijbalk tonen" },
   layout: {
     label: "Indeling",
     cards: "Met kaarten",

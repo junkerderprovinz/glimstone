@@ -288,6 +288,9 @@ export const ko: ComponentWords = {
   confirmButton: { delete: "정말 삭제할까요?", remove: "정말 제거할까요?", overwrite: "정말 덮어쓸까요?", wipe: "정말 모두 지울까요?", armed: "확인하려면 한 번 더 누르세요." },
   roleToggle: { off: "꺼짐", question: "정말 끌까요?", armed: "끄려면 한 번 더 누르세요." },
   instanceCard: { open: "열기" },
+  listCard: { add: "추가" },
+  pageHead: { back: "뒤로", settings: "설정" },
+  sidebarCard: { title: "페이지", label: "사이드바에도 표시" },
   layout: {
     label: "레이아웃",
     cards: "카드 사용",

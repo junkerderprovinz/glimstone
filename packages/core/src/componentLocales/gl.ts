@@ -298,6 +298,9 @@ export const gl: ComponentWords = {
   confirmButton: { delete: "Seguro que queres eliminalo?", remove: "Seguro que queres quitalo?", overwrite: "Seguro que queres sobrescribilo?", wipe: "Seguro que queres borralo todo?", armed: "Preme outra vez para confirmar." },
   roleToggle: { off: "Desactivado", question: "Seguro que queres desactivalo?", armed: "Preme outra vez para desactivalo." },
   instanceCard: { open: "Abrir" },
+  listCard: { add: "Engadir" },
+  pageHead: { back: "Atrás", settings: "Axustes" },
+  sidebarCard: { title: "Páxina", label: "Mostrar tamén na barra lateral" },
   layout: {
     label: "Disposición",
     cards: "Con tarxetas",

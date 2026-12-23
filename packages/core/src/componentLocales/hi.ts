@@ -288,6 +288,9 @@ export const hi: ComponentWords = {
   confirmButton: { delete: "सच में हटाएँ?", remove: "सच में निकालें?", overwrite: "सच में बदल दें?", wipe: "सच में सब मिटा दें?", armed: "पुष्टि के लिए फिर से दबाएँ।" },
   roleToggle: { off: "बंद", question: "सच में बंद करें?", armed: "बंद करने के लिए फिर से दबाएँ।" },
   instanceCard: { open: "खोलें" },
+  listCard: { add: "जोड़ें" },
+  pageHead: { back: "वापस", settings: "सेटिंग्स" },
+  sidebarCard: { title: "पृष्ठ", label: "साइडबार में भी दिखाएँ" },
   layout: {
     label: "लेआउट",
     cards: "कार्ड के साथ",

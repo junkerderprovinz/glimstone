@@ -96,6 +96,19 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "list-card",
+        en: "List card",
+        de: "Listenkarte",
+        proposal: true,
+        code: ["ListCard"],
+        components: ["ListCard"],
+        rules: [55],
+        text: {
+          en: "A list on a card: its rows, the field that filters them and the buttons at the foot. While the list holds nothing, only the empty state and the buttons are left. Add opens a window that asks for the new entry.",
+          de: "Eine Liste auf einer Karte: die Zeilen, das Feld, das sie filtert, und die Knöpfe am Fuß. Hat die Liste noch nichts, bleiben nur der Leerzustand und die Knöpfe. Hinzufügen öffnet ein Fenster, das nach dem neuen Eintrag fragt.",
+        },
+      },
+      {
         id: "splitter",
         en: "Splitter",
         de: "Teiler",
@@ -1142,6 +1155,30 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "page-head",
+        en: "Page head",
+        de: "Seitenkopf",
+        proposal: true,
+        code: ["PageHead", ".glim-page-head"],
+        components: ["PageHead"],
+        text: {
+          en: "The top row of a page in a window without the rail: the app's logo or the back button, the title with a line under it, the page's tools and the gear. Every button is a bare glyph.",
+          de: "Die oberste Zeile einer Seite in einem Fenster ohne Schiene: das Logo der App oder der Zurück-Knopf, der Titel mit einer Zeile darunter, die Werkzeuge der Seite und das Zahnrad. Jeder Knopf ist eine Glyphe ohne Grund.",
+        },
+      },
+      {
+        id: "sidebar-card",
+        en: "Sidebar card",
+        de: "Seitenleistenkarte",
+        proposal: true,
+        code: ["SidebarCard"],
+        components: ["SidebarCard"],
+        text: {
+          en: "The card at the top of a module's settings whose switch gives the module's page an entry in the rail. With the entry a row leads there, and without it the page follows below the card.",
+          de: "Die Karte am Anfang der Einstellungen eines Moduls, deren Schalter der Seite des Moduls einen Eintrag in der Schiene gibt. Mit dem Eintrag führt eine Zeile dorthin, ohne ihn folgt die Seite unter der Karte.",
+        },
+      },
+      {
         id: "sign-in-card",
         en: "Sign-in card",
         de: "Anmeldekarte",
@@ -1528,10 +1565,22 @@ export const GLOSSARY: GlossarySection[] = [
         code: ["InstanceCard", "KindGlyph", ".glim-instance", ".glim-instance-grid"],
         components: ["InstanceCard", "KindGlyph"],
         text: {
-          en: "The card of one instance: the app's logo in black or white on a tile in the accent colour, the device's name with its badges, the kind and system as an eyebrow, the version and address, a few figures, and a foot with one line and Open. The cards of one app stand together in one card and share one height. The kind glyph stands on the pairing bars.",
-          de: "Die Karte einer Instanz: das Logo der App in Schwarz oder Weiß auf einer Kachel in der Akzentfarbe, der Name des Geräts mit seinen Plaketten, Art und System als Eyebrow, Version und Adresse, ein paar Kennzahlen und ein Fuß mit einer Zeile und Öffnen. Die Karten einer App stehen zusammen auf einer Karte und sind gleich hoch. Die Artglyphe steht auf den Kopplungsbalken.",
+          en: "The card of one instance: the app's logo in black or white on a tile in the accent colour, the device's name with its badges, the kind and system as an eyebrow, the version and address, a few figures, and a foot with one line and Open. The cards of one app share one height. The kind glyph stands on the pairing bars.",
+          de: "Die Karte einer Instanz: das Logo der App in Schwarz oder Weiß auf einer Kachel in der Akzentfarbe, der Name des Geräts mit seinen Plaketten, Art und System als Eyebrow, Version und Adresse, ein paar Kennzahlen und ein Fuß mit einer Zeile und Öffnen. Die Karten einer App sind gleich hoch. Die Artglyphe steht auf den Kopplungsbalken.",
         },
         also: [{ en: "Kind glyph", de: "Artglyphe", code: "KindGlyph", proposal: true }],
+      },
+      {
+        id: "instance-group",
+        en: "Instance group",
+        de: "Instanzgruppe",
+        proposal: true,
+        code: ["InstanceGroup", ".glim-instance-grid"],
+        components: ["InstanceGroup"],
+        text: {
+          en: "The instance cards of an app. On an overview and in every phone view they share one card, whose section badge names them and holds the (i). On the Instances page of a wide window each stands alone.",
+          de: "Die Instanzkarten einer App. Auf einer Übersicht und in jeder Handyansicht teilen sie sich eine Karte, deren AB sie nennt und das (i) trägt. Auf der Instanzen-Seite eines breiten Fensters steht jede für sich.",
+        },
       },
       {
         id: "role-toggle",

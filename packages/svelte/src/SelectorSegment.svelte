@@ -3,6 +3,7 @@
   import { useTipBubble } from "./bubble.svelte.js";
   import type { SelectorItem } from "./selectorItem.js";
   import { css } from "./style.js";
+  import InfoMark from "./InfoMark.svelte";
   import TipBubble from "./TipBubble.svelte";
 
   // One segment or tile of Selector, a component of its own so each holds its
@@ -66,6 +67,7 @@
       iconOnly: !!item.iconOnly,
       tip: item.tip,
       title: item.title,
+      hint: item.hint,
       on,
       disabled,
       dim: item.dim,
@@ -74,11 +76,14 @@
     }),
   );
   const tooltip = useTipBubble(() => view.tip, () => disabled);
-  // A disabled segment takes no hover or focus, so its reason is a description
-  // from the start rather than one that exists only while the bubble is open.
+  const hint = useTipBubble(() => (view.ownHint ? item.hint : undefined), undefined, { kind: "info" });
+  // A disabled segment takes no hover or focus, and the "(i)" inside a segment
+  // cannot take a focus of its own, so either text is a description from the
+  // start rather than one that exists only while the bubble is open.
   const descId = $props.id();
   const hiddenTip = $derived(disabled && !!view.tip);
-  const described = $derived(hiddenTip ? descId : tooltip.describedBy);
+  const description = $derived(view.ownHint ? item.hint : hiddenTip ? view.tip : undefined);
+  const described = $derived(description ? descId : tooltip.describedBy);
   const tab = $derived(strip.kind === "tab");
   const style = $derived(css({ ...view.style, ...share }));
 
@@ -94,6 +99,10 @@
 {#snippet content()}
   {#if view.showGlyph}{@render item.glyph?.()}{/if}
   {#if view.labelClass !== null}<span data-sel-label class={view.labelClass}>{item.label}</span>{/if}
+  {#if view.hintClass}
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+    <span bind:this={hint.trigger} data-sel-label aria-hidden="true" class={view.hintClass} onmouseenter={hint.show} onmouseleave={hint.hide} onclick={(e) => e.stopPropagation()}><InfoMark /></span>
+  {/if}
 {/snippet}
 
 {#snippet button()}
@@ -119,8 +128,8 @@
     onclick={onSelect}
     onmouseenter={tooltip.show}
     onmouseleave={tooltip.hide}
-    onfocus={tooltip.showOnFocus}
-    onblur={tooltip.hide}
+    onfocus={view.ownHint ? hint.showOnFocus : tooltip.showOnFocus}
+    onblur={view.ownHint ? hint.hide : tooltip.hide}
   >
     {@render content()}
   </button>
@@ -154,6 +163,7 @@
   {:else}
     {@render button()}
   {/if}
-  {#if hiddenTip}<span id={descId} hidden>{view.tip}</span>{/if}
+  {#if description}<span id={descId} hidden>{description}</span>{/if}
 {/if}
 <TipBubble state={tooltip} />
+<TipBubble state={hint} />

@@ -300,6 +300,9 @@ export const pl: ComponentWords = {
   confirmButton: { delete: "Na pewno usunąć?", remove: "Na pewno odłączyć?", overwrite: "Na pewno nadpisać?", wipe: "Na pewno wymazać wszystko?", armed: "Naciśnij ponownie, aby potwierdzić." },
   roleToggle: { off: "Wyłączone", question: "Na pewno wyłączyć?", armed: "Naciśnij ponownie, aby wyłączyć." },
   instanceCard: { open: "Otwórz" },
+  listCard: { add: "Dodaj" },
+  pageHead: { back: "Wstecz", settings: "Ustawienia" },
+  sidebarCard: { title: "Strona", label: "Pokaż także w panelu bocznym" },
   layout: {
     label: "Układ",
     cards: "Z kartami",

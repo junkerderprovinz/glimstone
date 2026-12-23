@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, type InstanceCardText } from "@glimstone/core";
+import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, type InstanceCardText } from "@glimstone/core";
 import Button from "./Button.vue";
 
 // One instance as a card on an app's Instances page, or one app of the
@@ -20,6 +20,8 @@ const props = withDefaults(
     system?: string;
     /** One quiet line of facts, joined with a dot. Empty ones are left out. */
     facts?: (string | undefined)[];
+    /** A line that says what went wrong, up to three rows of it, such as why the instance does not answer. */
+    problem?: string;
     /** A few numbers under the facts, each with its small label. */
     figures?: { value: string; label: string }[];
     /** The one line that matters most, at the start of the foot, such as the next run. */
@@ -28,6 +30,10 @@ const props = withDefaults(
     onOpen?: () => void;
     /** The word on Open, in the app's language; componentText(lang).instanceCard. */
     text?: InstanceCardText;
+    /** Marks the card while its place elsewhere is pointed at, such as its node in a drawing of the network. */
+    lit?: boolean;
+    /** Opens the instance from anywhere on the card, as on a phone. Open stays the button a keyboard reaches. */
+    opensWhole?: boolean;
     /** The card's position in the rainbow, counted over the cards on the page. */
     hueIndex?: number;
   }>(),
@@ -36,11 +42,14 @@ const props = withDefaults(
 
 const shown = computed(() => (props.facts ?? []).filter(Boolean).join(" · "));
 const brow = computed(() => instanceEyebrow(props.eyebrow, props.system));
+function press(e: MouseEvent) {
+  if (props.opensWhole && pressesCard(e.target)) props.onOpen?.();
+}
 const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIndex) : undefined));
 </script>
 
 <template>
-  <div data-glim="InstanceCard" :data-glim-title="name" :class="['glim-card glim-instance', hueIndex !== undefined && 'glim-hue']" :style="style">
+  <div data-glim="InstanceCard" :data-glim-title="name" :data-lit="lit ? '' : undefined" :data-opens="opensWhole && onOpen ? '' : undefined" :class="['glim-card glim-instance', hueIndex !== undefined && 'glim-hue']" :style="style" @click="press">
     <div class="glim-instance-top">
       <span v-if="$slots.logo" class="glim-instance-mark" aria-hidden="true"><slot name="logo" /></span>
       <img v-else-if="logo" class="glim-instance-mark" :src="logo" alt="" draggable="false" />
@@ -51,6 +60,7 @@ const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIn
         </div>
         <span v-if="brow" class="glim-eyebrow">{{ brow }}</span>
         <p v-if="shown" class="glim-instance-facts glim-num">{{ shown }}</p>
+        <p v-if="problem" class="glim-instance-problem">{{ problem }}</p>
         <dl v-if="figures?.length" class="glim-instance-figures">
           <div v-for="f in figures" :key="f.label">
             <dt>{{ f.label }}</dt>

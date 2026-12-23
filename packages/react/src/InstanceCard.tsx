@@ -1,5 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
+import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
 export type { InstanceFigure } from "@glimstone/core";
@@ -22,6 +22,8 @@ export interface InstanceCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   badges?: ReactNode;
   /** One quiet line of facts, joined with a dot. Empty ones are left out. */
   facts?: (string | undefined)[];
+  /** A line that says what went wrong, up to three rows of it, such as why the instance does not answer. */
+  problem?: string;
   /** A few numbers under the facts, each with its small label. */
   figures?: InstanceFigure[];
   /** What the card holds under the head, such as a row per instance or its roles. */
@@ -32,13 +34,17 @@ export interface InstanceCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   onOpen?: () => void;
   /** The word on Open, in the app's language; componentText(lang).instanceCard. */
   text?: InstanceCardText;
-  /** Buttons of the card's own, where it has no Open. */
+  /** Buttons of the card's own before Open, or in its place. */
   actions?: ReactNode;
+  /** Marks the card while its place elsewhere is pointed at, such as its node in a drawing of the network. */
+  lit?: boolean;
+  /** Opens the instance from anywhere on the card, as on a phone. Open stays the button a keyboard reaches. */
+  opensWhole?: boolean;
   /** The card's position in the rainbow, counted over the cards on the page. */
   hueIndex?: number;
 }
 
-export function InstanceCard({ logo, name, eyebrow, system, badges, facts, figures, children, note, onOpen, text = INSTANCE_CARD_TEXT, actions, hueIndex, className, style, ...rest }: InstanceCardProps) {
+export function InstanceCard({ logo, name, eyebrow, system, badges, facts, figures, children, note, onOpen, text = INSTANCE_CARD_TEXT, actions, problem, lit, opensWhole, hueIndex, className, style, onClick, ...rest }: InstanceCardProps) {
   const shown = facts?.filter(Boolean) ?? [];
   const brow = instanceEyebrow(eyebrow, system);
   const acts = (note || actions || onOpen) && (
@@ -53,6 +59,12 @@ export function InstanceCard({ logo, name, eyebrow, system, badges, facts, figur
       data-glim="InstanceCard"
       data-glim-title={name}
       {...rest}
+      data-lit={lit ? "" : undefined}
+      data-opens={opensWhole && onOpen ? "" : undefined}
+      onClick={(e) => {
+        onClick?.(e);
+        if (opensWhole && pressesCard(e.target)) onOpen?.();
+      }}
       className={["glim-card glim-instance", hueIndex !== undefined && "glim-hue", className].filter(Boolean).join(" ")}
       style={hueIndex !== undefined ? ({ ...hueVars(hueIndex), ...style } as CSSProperties) : style}
     >
@@ -73,6 +85,7 @@ export function InstanceCard({ logo, name, eyebrow, system, badges, facts, figur
           </div>
           {brow && <span className="glim-eyebrow">{brow}</span>}
           {shown.length > 0 && <p className="glim-instance-facts glim-num">{shown.join(" · ")}</p>}
+          {problem && <p className="glim-instance-problem">{problem}</p>}
           {figures && figures.length > 0 && (
             <dl className="glim-instance-figures">
               {figures.map((f) => (

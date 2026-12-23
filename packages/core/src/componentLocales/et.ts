@@ -288,6 +288,9 @@ export const et: ComponentWords = {
   confirmButton: { delete: "Kas tõesti kustutada?", remove: "Kas tõesti eemaldada?", overwrite: "Kas tõesti üle kirjutada?", wipe: "Kas tõesti kõik kustutada?", armed: "Kinnitamiseks vajuta uuesti." },
   roleToggle: { off: "Väljas", question: "Kas tõesti välja lülitada?", armed: "Väljalülitamiseks vajuta uuesti." },
   instanceCard: { open: "Ava" },
+  listCard: { add: "Lisa" },
+  pageHead: { back: "Tagasi", settings: "Seaded" },
+  sidebarCard: { title: "Leht", label: "Näita ka külgribal" },
   layout: {
     label: "Paigutus",
     cards: "Kaartidega",

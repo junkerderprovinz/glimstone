@@ -299,6 +299,9 @@ export const sr: ComponentWords = {
   confirmButton: { delete: "Заиста обрисати?", remove: "Заиста уклонити?", overwrite: "Заиста преписати?", wipe: "Заиста све обрисати?", armed: "Притисни поново за потврду." },
   roleToggle: { off: "Искључено", question: "Заиста искључити?", armed: "Притисни поново за искључивање." },
   instanceCard: { open: "Отвори" },
+  listCard: { add: "Додај" },
+  pageHead: { back: "Назад", settings: "Подешавања" },
+  sidebarCard: { title: "Страница", label: "Прикажи и у бочној траци" },
   layout: {
     label: "Распоред",
     cards: "Са картицама",

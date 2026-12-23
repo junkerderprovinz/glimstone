@@ -288,6 +288,9 @@ export const zh: ComponentWords = {
   confirmButton: { delete: "确定删除？", remove: "确定移除？", overwrite: "确定覆盖？", wipe: "确定全部清除？", armed: "再按一次即可确认。" },
   roleToggle: { off: "已关闭", question: "确定关闭？", armed: "再按一次即可关闭。" },
   instanceCard: { open: "打开" },
+  listCard: { add: "添加" },
+  pageHead: { back: "返回", settings: "设置" },
+  sidebarCard: { title: "页面", label: "同时显示在侧边栏" },
   layout: {
     label: "布局",
     cards: "使用卡片",

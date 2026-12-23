@@ -288,6 +288,9 @@ export const sv: ComponentWords = {
   confirmButton: { delete: "Radera på riktigt?", remove: "Ta bort på riktigt?", overwrite: "Skriva över på riktigt?", wipe: "Radera allt på riktigt?", armed: "Tryck igen för att bekräfta." },
   roleToggle: { off: "Av", question: "Stänga av på riktigt?", armed: "Tryck igen för att stänga av." },
   instanceCard: { open: "Öppna" },
+  listCard: { add: "Lägg till" },
+  pageHead: { back: "Tillbaka", settings: "Inställningar" },
+  sidebarCard: { title: "Sida", label: "Visa även i sidofältet" },
   layout: {
     label: "Layout",
     cards: "Med kort",

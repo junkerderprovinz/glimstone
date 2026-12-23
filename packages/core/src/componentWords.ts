@@ -6,6 +6,7 @@
 
 import type { ConfirmButtonText } from "./confirmButton.ts";
 import type { InstanceCardText } from "./instanceCard.ts";
+import type { ListCardText, PageHeadText, SidebarCardText } from "./pageParts.ts";
 import type { RoleToggleText } from "./roleToggle.ts";
 import type { Plural } from "./fortressText.ts";
 import type { DateView } from "./datePicker.ts";
@@ -392,6 +393,12 @@ export interface ComponentWords {
   roleToggle: RoleToggleText;
   /** The one button of an instance card. */
   instanceCard: InstanceCardText;
+  /** The button at the foot of a list card. */
+  listCard: ListCardText;
+  /** The names of the two buttons of a page's head. */
+  pageHead: PageHeadText;
+  /** The card that puts a module's page into the sidebar: its heading and the switch. */
+  sidebarCard: Omit<SidebarCardText, "open">;
   /** The look setting that draws what lies on a card as surfaces of its own or not. */
   layout: { label: string; cards: string; flat: string; hint: string };
   /** The word for the first swatch of the ground tone row, which follows the accent. The row takes the rest from hueChoice. */

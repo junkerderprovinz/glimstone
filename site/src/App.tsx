@@ -18,6 +18,7 @@ import { ListTablePage } from "./pages/lists";
 import { FloatingPanelPage, ScrollAreaPage, SplitterPage } from "./pages/layout";
 import { AngleSliderPage, DatePickerPage, FileUploadPage, PinInputPage, RatingPage, SignaturePadPage, TagsInputPage, TimePickerPage } from "./pages/inputs";
 import { PaginationPage, RadioGroupPage, StepsPage, TabsPage, TourPage } from "./pages/navigation";
+import { ListCardPage, PageHeadPage, SidebarCardPage } from "./pages/pageParts";
 import { AvatarPage, CarouselPage, HoverCardPage, MarqueePage, TimerPage } from "./pages/display";
 import { AccordionPage, CollapsiblePage } from "./pages/reading";
 import {
@@ -152,6 +153,7 @@ const PAGES: Page[] = [
   { path: "/components/info-bubble", title: "InfoBubble", group: "Components", Comp: InfoBubblePage },
   { path: "/components/instance-card", title: "InstanceCard", group: "Components", Comp: InstanceCardPage },
   { path: "/components/kbd", title: "Kbd", group: "Components", Comp: KbdPage },
+  { path: "/components/list-card", title: "ListCard", group: "Components", Comp: ListCardPage },
   { path: "/components/list-group", title: "ListGroupHead", group: "Components", Comp: ListGroupPage },
   { path: "/components/list-row", title: "ListRow", group: "Components", Comp: ListRowPage },
   { path: "/components/list-table", title: "ListTable", group: "Components", Comp: ListTablePage },
@@ -161,6 +163,7 @@ const PAGES: Page[] = [
   { path: "/components/multi-select", title: "MultiSelect", group: "Components", Comp: MultiSelectPage, tag: "Zag" },
   { path: "/components/notice", title: "Notice", group: "Components", Comp: NoticePage },
   { path: "/components/notify-card", title: "NotifyCard", group: "Components", Comp: NotifyCardPage },
+  { path: "/components/page-head", title: "PageHead", group: "Components", Comp: PageHeadPage },
   { path: "/components/auto-backup-card", title: "AutoBackupCard", group: "Components", Comp: AutoBackupCardPage },
   { path: "/components/encryption-card", title: "EncryptionCard", group: "Components", Comp: EncryptionCardPage },
   { path: "/components/app-password-card", title: "AppPasswordCard", group: "Components", Comp: AppPasswordCardPage },
@@ -190,6 +193,7 @@ const PAGES: Page[] = [
   { path: "/components/select", title: "Select", group: "Components", Comp: SelectPage, tag: "Zag" },
   { path: "/components/selector", title: "Selector", group: "Components", Comp: SelectorPage },
   { path: "/components/settings-nav", title: "SettingsNav", group: "Components", Comp: SettingsNavPage },
+  { path: "/components/sidebar-card", title: "SidebarCard", group: "Components", Comp: SidebarCardPage },
   { path: "/components/sheet", title: "Sheet", group: "Components", Comp: SheetPage },
   { path: "/components/sidebar-row", title: "SidebarRow", group: "Components", Comp: SidebarRowPage },
   { path: "/components/signature-pad", title: "SignaturePad", group: "Components", Comp: SignaturePadPage, tag: "Zag" },

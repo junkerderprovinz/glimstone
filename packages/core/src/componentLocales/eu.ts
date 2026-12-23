@@ -293,6 +293,9 @@ export const eu: ComponentWords = {
   confirmButton: { delete: "Benetan ezabatu?", remove: "Benetan kendu?", overwrite: "Benetan gainidatzi?", wipe: "Benetan dena ezabatu?", armed: "Sakatu berriro berresteko." },
   roleToggle: { off: "Desaktibatuta", question: "Benetan desaktibatu?", armed: "Sakatu berriro desaktibatzeko." },
   instanceCard: { open: "Ireki" },
+  listCard: { add: "Gehitu" },
+  pageHead: { back: "Atzera", settings: "Ezarpenak" },
+  sidebarCard: { title: "Orria", label: "Erakutsi alboko barran ere" },
   layout: {
     label: "Diseinua",
     cards: "Txartelekin",

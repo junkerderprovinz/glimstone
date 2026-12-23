@@ -288,6 +288,9 @@ export const tr: ComponentWords = {
   confirmButton: { delete: "Gerçekten silinsin mi?", remove: "Gerçekten kaldırılsın mı?", overwrite: "Gerçekten üzerine yazılsın mı?", wipe: "Gerçekten her şey silinsin mi?", armed: "Onaylamak için yeniden bas." },
   roleToggle: { off: "Kapalı", question: "Gerçekten kapatılsın mı?", armed: "Kapatmak için yeniden bas." },
   instanceCard: { open: "Aç" },
+  listCard: { add: "Ekle" },
+  pageHead: { back: "Geri", settings: "Ayarlar" },
+  sidebarCard: { title: "Sayfa", label: "Kenar çubuğunda da göster" },
   layout: {
     label: "Düzen",
     cards: "Kartlarla",

@@ -298,6 +298,9 @@ export const id: ComponentWords = {
   confirmButton: { delete: "Yakin ingin menghapus?", remove: "Yakin ingin melepas?", overwrite: "Yakin ingin menimpa?", wipe: "Yakin ingin menghapus semuanya?", armed: "Tekan lagi untuk mengonfirmasi." },
   roleToggle: { off: "Mati", question: "Yakin ingin mematikan?", armed: "Tekan lagi untuk mematikan." },
   instanceCard: { open: "Buka" },
+  listCard: { add: "Tambahkan" },
+  pageHead: { back: "Kembali", settings: "Pengaturan" },
+  sidebarCard: { title: "Halaman", label: "Tampilkan juga di bilah sisi" },
   layout: {
     label: "Tata letak",
     cards: "Dengan kartu",

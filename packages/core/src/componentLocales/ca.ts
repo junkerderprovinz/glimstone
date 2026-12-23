@@ -299,6 +299,9 @@ export const ca: ComponentWords = {
   confirmButton: { delete: "Segur que vols suprimir?", remove: "Segur que vols treure-ho?", overwrite: "Segur que vols sobreescriure?", wipe: "Segur que vols esborrar-ho tot?", armed: "Torna a prémer per confirmar." },
   roleToggle: { off: "Desactivat", question: "Segur que vols desactivar-ho?", armed: "Torna a prémer per desactivar-ho." },
   instanceCard: { open: "Obre" },
+  listCard: { add: "Afegeix" },
+  pageHead: { back: "Enrere", settings: "Configuració" },
+  sidebarCard: { title: "Pàgina", label: "Mostra també a la barra lateral" },
   layout: {
     label: "Disposició",
     cards: "Amb targetes",

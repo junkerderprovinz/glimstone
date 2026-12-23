@@ -293,6 +293,9 @@ export const bg: ComponentWords = {
   confirmButton: { delete: "Наистина ли да се изтрие?", remove: "Наистина ли да се премахне?", overwrite: "Наистина ли да се презапише?", wipe: "Наистина ли всичко да се изтрие?", armed: "Натисни отново за потвърждение." },
   roleToggle: { off: "Изкл.", question: "Наистина ли да се изключи?", armed: "Натисни отново за изключване." },
   instanceCard: { open: "Отвори" },
+  listCard: { add: "Добави" },
+  pageHead: { back: "Назад", settings: "Настройки" },
+  sidebarCard: { title: "Страница", label: "Показвай и в страничната лента" },
   layout: {
     label: "Оформление",
     cards: "С карти",

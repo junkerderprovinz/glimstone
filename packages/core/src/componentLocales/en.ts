@@ -288,6 +288,9 @@ export const en: ComponentWords = {
   confirmButton: { delete: "Really delete?", remove: "Really remove?", overwrite: "Really overwrite?", wipe: "Really wipe it all?", armed: "Press again to confirm." },
   roleToggle: { off: "Off", question: "Really switch off?", armed: "Press again to switch it off." },
   instanceCard: { open: "Open" },
+  listCard: { add: "Add" },
+  pageHead: { back: "Back", settings: "Settings" },
+  sidebarCard: { title: "Page", label: "Also show in the sidebar" },
   layout: {
     label: "Layout",
     cards: "With cards",

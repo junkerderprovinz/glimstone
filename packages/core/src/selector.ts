@@ -219,6 +219,8 @@ export interface SegmentInput {
   iconOnly: boolean;
   tip?: string;
   title?: string;
+  /** What choosing the segment means, behind an "(i)" after its label. */
+  hint?: string;
   on: boolean;
   disabled: boolean;
   /** Tiles only: a page with nothing on it yet. */
@@ -239,6 +241,12 @@ export interface SegmentView {
   ariaLabel: string | undefined;
   /** What the hover and focus bubble says, or undefined for none. */
   tip: string | undefined;
+  /** The class of the "(i)" after the label, or null where the label is off
+   *  screen or there is no hint. */
+  hintClass: string | null;
+  /** Whether the "(i)" opens a bubble of its own. Otherwise `tip` holds the
+   *  hint too, so a segment never opens two. */
+  ownHint: boolean;
 }
 
 export function segmentView(g: SegmentInput): SegmentView {
@@ -254,7 +262,9 @@ export function segmentView(g: SegmentInput): SegmentView {
   // instead of joining it; `title`, the reason for the segment's state, is
   // added to either. Identical parts collapse.
   const explains = g.tip ?? (nameHidden || g.squeezed || g.cut ? g.label : undefined);
-  const tip = [...new Set([explains, g.title].filter(Boolean))].join(": ") || undefined;
+  const said = [...new Set([explains, g.title].filter(Boolean))].join(": ") || undefined;
+  const ownHint = !!g.hint && !vertical && !nameHidden && !reactive && !g.disabled && !said;
+  const tip = g.hint && !ownHint ? [said, g.hint].filter(Boolean).join(": ") : said;
 
   const style: Record<string, string> = {
     ...(g.strip.perTab ? hueVars(g.index + (g.hueOffset ?? 0)) : {}),
@@ -285,7 +295,9 @@ export function segmentView(g: SegmentInput): SegmentView {
       showGlyph: mode !== "text",
       labelClass: reactive ? "glim-sel-tile-caption" : glyphOnly ? "glim-sr-only" : "glim-sel-tile-label",
       ariaLabel: undefined,
-      tip: reactive && !g.disabled ? undefined : tip,
+      tip: reactive && !g.disabled ? g.hint : tip,
+      hintClass: null,
+      ownHint: false,
     };
   }
 
@@ -329,7 +341,14 @@ export function segmentView(g: SegmentInput): SegmentView {
           ? "glim-sr-only"
           : "glim-sel-label",
     ariaLabel: nameHidden ? g.label : undefined,
-    tip: reactive && !g.disabled ? undefined : tip,
+    tip: reactive && !g.disabled ? g.hint : tip,
+    // A squeezed strip measures its labels again to see when they fit, so the
+    // "(i)" hides with them rather than leaving the reading short of its width.
+    hintClass:
+      g.hint && !nameHidden && !reactive
+        ? `glim-info-icon${g.on ? " glim-info-icon--on-accent" : ""}${g.squeezed ? " glim-sr-only" : ""}`
+        : null,
+    ownHint,
   };
 }
 

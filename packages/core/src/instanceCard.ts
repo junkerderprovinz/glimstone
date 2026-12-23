@@ -14,3 +14,8 @@ export const INSTANCE_CARD_TEXT: InstanceCardText = en.instanceCard;
 export function instanceEyebrow(kind?: string, system?: string): string {
   return [kind, system].filter(Boolean).join(" · ");
 }
+
+/** Whether a press on a card that opens as a whole is the card's own, and not one of a control inside it. */
+export function pressesCard(target: EventTarget | null): boolean {
+  return target instanceof Element && !target.closest("button, a, input, select, textarea, [tabindex]");
+}

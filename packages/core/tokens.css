@@ -6657,13 +6657,10 @@
   .glim-readme-btn-hint { color: var(--stone-text-sub); }
 
   /* The one horizontal selector (selector.ts; "The one horizontal selector").
-     The track spans its box and its segments share the width, so a card of
-     stacked selectors ends in one edge; `--inline` hugs the segments for a
-     toolbar row. A track keeps to one row: it never wraps and never scrolls,
-     and watchSelectorFit gives its segments the room by their labels, then
-     their glyphs, then cut labels. A row that does not fit gives way inside
-     its box, so its labels must not widen the box around it: without the
-     containment a grid or flex parent grows to hold the whole row. */
+     The track spans its box, or hugs its segments with `--inline`, and keeps
+     to one row, whose room watchSelectorFit shares out. Without the
+     containment a grid or flex parent would grow to hold a row that does not
+     fit. */
   .glim-sel {
     display: flex;
     flex-wrap: nowrap;
@@ -7409,10 +7406,8 @@
     line-height: 1.25rem;
     color: var(--stone-text-muted);
   }
-  /* Inside a card the empty state is compact and of one height, the glyph
-     and the title's line, so every empty card on a page stands as tall as the
-     next, and one without a glyph as tall as one with. A hint or an action
-     under it grows it by what it needs. */
+  /* Inside a card the empty state is compact and of one height, with or
+     without a glyph, so every empty card on a page stands as tall as the next. */
   .glim-empty:not(.glim-card) {
     justify-content: center;
     gap: var(--space-3);
@@ -7420,15 +7415,11 @@
     padding-block: var(--space-3);
   }
   /* The buttons that lead out of an empty card (.glim-empty-foot) stand in
-     its corner. From a tablet's width the empty state takes the card's whole
-     height, so its glyph and title sit in the middle and every empty card
-     stays as tall as the next. The title and the buttons share that height
-     only in a card of 40rem or more. A narrower one, also beside a rail on a
-     wide window, would run them into each other, so there the buttons take a
-     line of their own under the title, still at the end. On a phone they stand
-     in the middle of it. WebKit up to 26 keeps a :has() with a sibling in it
-     after the empty state is gone, so each selector also asks that nothing else
-     stands in the card. */
+     its corner, over an empty state as tall as the card, and in a card under
+     40rem on a line of their own, since they would run into the title. On a
+     phone that line is centred. WebKit up to 26 keeps a :has() with a sibling
+     in it after the empty state is gone, so each selector also asks that
+     nothing else stands in the card. */
   .glim-empty-foot {
     display: flex;
     flex-wrap: wrap;
@@ -7466,6 +7457,59 @@
       :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card):has(+ .glim-empty-foot:last-child) { min-height: 3.625rem; }
       :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card) + .glim-empty-foot:last-child { grid-row: 2; }
     }
+  }
+
+  /* A list card that fills its page (ListCard). */
+  .glim-panel[data-fill] { flex: 1 1 auto; }
+  .glim-panel[data-fill] > .glim-empty { flex: 1; }
+  .glim-panel[data-fill] > .glim-empty-foot { margin-top: auto; }
+
+  /* The head of a phone's page (PageHead). The outer buttons reach past the
+     text edge, so their glyphs stand on it. */
+  .glim-page-head {
+    --btn-h: 3rem;
+    --glyph-m: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    min-width: 0;
+    min-height: 3rem;
+  }
+  .glim-page-head-mark {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .glim-page-head > .glim-icon-btn { margin-inline: calc((var(--glyph-m) - var(--btn-h)) / 2) 0; }
+  .glim-page-head-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .glim-page-head-name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .glim-page-head-title {
+    margin: 0;
+    overflow: hidden;
+    font-size: var(--text-status);
+    font-weight: 600;
+    line-height: 1.75rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .glim-page-head-line {
+    margin: 0;
+    color: var(--stone-text-sub);
+    font-size: var(--text-subline);
+    overflow-wrap: anywhere;
+  }
+  .glim-page-head-line[data-tone="warn"] { color: var(--status-warn-text); }
+  .glim-page-head-tools {
+    display: flex;
+    flex: none;
+    margin-inline-end: calc((var(--glyph-m) - var(--btn-h)) / 2);
   }
 
   /* A choice tile: one of a few large ways forward, such as a first start's
@@ -9764,13 +9808,16 @@
     min-width: 0;
     overflow: hidden;
   }
-  /* The instance cards of an app stand together on one card, where each is a
-     group as a sub-card is. Without cards .glim-card draws no surface already. */
+  /* On a card that gathers them (InstanceGroup) each is a group as a sub-card
+     is. Without cards .glim-card draws no surface already. */
   :where(:root:not([data-layout="flat"]) .glim-panel) .glim-instance {
     border-radius: var(--radius-nested);
     background-color: var(--stone-surface2);
     box-shadow: none;
   }
+  /* A card that opens as a whole, or whose place elsewhere is pointed at. */
+  .glim-instance[data-opens] { cursor: pointer; }
+  .glim-instance:is([data-opens]:hover, [data-lit]) { background-color: var(--hover); }
   .glim-instance-top { display: contents; }
   .glim-instance-mark {
     grid-column: 1;
@@ -9838,6 +9885,16 @@
     flex-wrap: wrap;
     gap: var(--space-3);
     margin-inline-start: auto;
+  }
+  .glim-instance-problem {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--status-fail-text);
+    font-size: var(--text-subline);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
   .glim-instance-facts {
     margin: 0;

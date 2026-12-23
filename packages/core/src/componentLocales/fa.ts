@@ -288,6 +288,9 @@ export const fa: ComponentWords = {
   confirmButton: { delete: "واقعاً حذف شود؟", remove: "واقعاً برداشته شود؟", overwrite: "واقعاً بازنویسی شود؟", wipe: "واقعاً همه پاک شود؟", armed: "برای تأیید دوباره بزن." },
   roleToggle: { off: "خاموش", question: "واقعاً خاموش شود؟", armed: "برای خاموش کردن دوباره بزن." },
   instanceCard: { open: "باز کردن" },
+  listCard: { add: "افزودن" },
+  pageHead: { back: "بازگشت", settings: "تنظیمات" },
+  sidebarCard: { title: "صفحه", label: "نمایش در نوار کناری هم" },
   layout: {
     label: "چیدمان",
     cards: "با کارت‌ها",

@@ -288,6 +288,9 @@ export const ja: ComponentWords = {
   confirmButton: { delete: "本当に削除しますか？", remove: "本当に取り外しますか？", overwrite: "本当に上書きしますか？", wipe: "本当にすべて消去しますか？", armed: "もう一度押すと確定します。" },
   roleToggle: { off: "オフ", question: "本当にオフにしますか？", armed: "もう一度押すとオフになります。" },
   instanceCard: { open: "開く" },
+  listCard: { add: "追加" },
+  pageHead: { back: "戻る", settings: "設定" },
+  sidebarCard: { title: "ページ", label: "サイドバーにも表示" },
   layout: {
     label: "レイアウト",
     cards: "カードあり",

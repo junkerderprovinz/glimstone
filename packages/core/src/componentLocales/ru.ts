@@ -305,6 +305,9 @@ export const ru: ComponentWords = {
   confirmButton: { delete: "Точно удалить?", remove: "Точно убрать?", overwrite: "Точно перезаписать?", wipe: "Точно стереть всё?", armed: "Нажми ещё раз, чтобы подтвердить." },
   roleToggle: { off: "Выкл.", question: "Точно выключить?", armed: "Нажми ещё раз, чтобы выключить." },
   instanceCard: { open: "Открыть" },
+  listCard: { add: "Добавить" },
+  pageHead: { back: "Назад", settings: "Настройки" },
+  sidebarCard: { title: "Страница", label: "Показывать и в боковой панели" },
   layout: {
     label: "Макет",
     cards: "С карточками",

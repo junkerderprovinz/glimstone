@@ -305,6 +305,9 @@ export const uk: ComponentWords = {
   confirmButton: { delete: "Справді видалити?", remove: "Справді прибрати?", overwrite: "Справді перезаписати?", wipe: "Справді стерти все?", armed: "Натисни ще раз, щоб підтвердити." },
   roleToggle: { off: "Вимк.", question: "Справді вимкнути?", armed: "Натисни ще раз, щоб вимкнути." },
   instanceCard: { open: "Відкрити" },
+  listCard: { add: "Додати" },
+  pageHead: { back: "Назад", settings: "Налаштування" },
+  sidebarCard: { title: "Сторінка", label: "Показувати також на бічній панелі" },
   layout: {
     label: "Макет",
     cards: "З картками",

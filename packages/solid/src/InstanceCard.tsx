@@ -1,5 +1,5 @@
 import { children, For, mergeProps, Show, splitProps, type JSX } from "solid-js";
-import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
+import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { css } from "./style.ts";
 
@@ -23,6 +23,8 @@ export interface InstanceCardProps extends Omit<JSX.HTMLAttributes<HTMLDivElemen
   badges?: JSX.Element;
   /** One quiet line of facts, joined with a dot. Empty ones are left out. */
   facts?: (string | undefined)[];
+  /** A line that says what went wrong, up to three rows of it, such as why the instance does not answer. */
+  problem?: string;
   /** A few numbers under the facts, each with its small label. */
   figures?: InstanceFigure[];
   /** What the card holds under the head, such as a row per instance or its roles. */
@@ -33,8 +35,12 @@ export interface InstanceCardProps extends Omit<JSX.HTMLAttributes<HTMLDivElemen
   onOpen?: () => void;
   /** The word on Open, in the app's language; componentText(lang).instanceCard. */
   text?: InstanceCardText;
-  /** Buttons of the card's own, where it has no Open. */
+  /** Buttons of the card's own before Open, or in its place. */
   actions?: JSX.Element;
+  /** Marks the card while its place elsewhere is pointed at, such as its node in a drawing of the network. */
+  lit?: boolean;
+  /** Opens the instance from anywhere on the card, as on a phone. Open stays the button a keyboard reaches. */
+  opensWhole?: boolean;
   /** The card's position in the rainbow, counted over the cards on the page. */
   hueIndex?: number;
   class?: string;
@@ -43,7 +49,7 @@ export interface InstanceCardProps extends Omit<JSX.HTMLAttributes<HTMLDivElemen
 
 export function InstanceCard(props: InstanceCardProps) {
   const merged = mergeProps({ text: INSTANCE_CARD_TEXT }, props);
-  const [own, rest] = splitProps(merged, ["logo", "name", "eyebrow", "system", "badges", "facts", "figures", "children", "note", "onOpen", "text", "actions", "hueIndex", "class", "style"]);
+  const [own, rest] = splitProps(merged, ["logo", "name", "eyebrow", "system", "badges", "facts", "figures", "children", "note", "onOpen", "text", "actions", "problem", "lit", "opensWhole", "hueIndex", "class", "style", "onClick"]);
   const shown = () => own.facts?.filter(Boolean) ?? [];
   const brow = () => instanceEyebrow(own.eyebrow, own.system);
   const logo = children(() => own.logo);
@@ -66,6 +72,12 @@ export function InstanceCard(props: InstanceCardProps) {
       data-glim="InstanceCard"
       data-glim-title={own.name}
       {...rest}
+      data-lit={own.lit ? "" : undefined}
+      data-opens={own.opensWhole && own.onOpen ? "" : undefined}
+      onClick={(e) => {
+        if (typeof own.onClick === "function") own.onClick(e);
+        if (own.opensWhole && pressesCard(e.target)) own.onOpen?.();
+      }}
       class={["glim-card glim-instance", own.hueIndex !== undefined && "glim-hue", own.class].filter(Boolean).join(" ")}
       style={own.hueIndex !== undefined ? { ...css(hueVars(own.hueIndex)), ...own.style } : own.style}
     >
@@ -94,6 +106,9 @@ export function InstanceCard(props: InstanceCardProps) {
           </Show>
           <Show when={shown().length > 0}>
             <p class="glim-instance-facts glim-num">{shown().join(" · ")}</p>
+          </Show>
+          <Show when={own.problem}>
+            <p class="glim-instance-problem">{own.problem}</p>
           </Show>
           <Show when={own.figures && own.figures.length > 0}>
             <dl class="glim-instance-figures">

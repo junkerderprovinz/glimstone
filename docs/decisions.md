@@ -338,6 +338,8 @@ Short captions written for the bar were tried below 45rem and gave two pages the
 
 The bar had its own label axis, `bottombar`, and showed glyphs alone only below 45rem. On 2026-12-19 it went to glyphs alone everywhere and the axis was dropped, after the question "sollen wir in der bottom bar nicht einfach den text immer ausblenden?" was answered yes for every app.
 
+A fifth slot, "More", used to open whatever did not fit, Settings among it, as a column of pills. With the gear in the head of every main page Settings had a place of its own, and the slot was left with the odd pinned page that Settings lists anyway. It went on 2026-12-23.
+
 The copy trap was found live: one app caps its settings cards to the measured width of its own seven-tab strip, and copied literally into an app whose bar has three tabs, that gave a 230px column with every selector inside it standing vertical.
 
 ## Navigation and modules: pinning a module's page
@@ -942,4 +944,12 @@ With a unit to pick inside the field, the dropdown's arrow and the two steppers 
 
 ## Instances: one card around an app's instance cards
 
-Each instance card stood on the page as a raised card of its own, so a page with four instances had four surfaces without a heading, and the (i) about Open sat on the first card as if it concerned that one alone. The cards of an app stand in one card with a section badge, which carries the (i), and each is a filled group there like a sub-card.
+Each instance card stood on the page as a raised card of its own, so a page with four instances had four surfaces without a heading, and the (i) about Open sat on the first card as if it concerned that one alone. On an overview and in a phone's view the cards of an app stand in one card with a section badge, which carries the (i), and each is a filled group there like a sub-card. On the Instances page of a wide window they stand alone, since the page holds nothing else and a card around all of it is only a frame.
+
+## Page parts: the list card, the page's head and the sidebar switch
+
+Every app put these together from Card, EmptyState and IconButton, and each time something came out differently: an Add centred on one phone and not on the next, a gear with a ground here and without one there, the sidebar switch on a card with another card for Open. A correction then had to be made once per app. They ship ready made, and the differences an app is entitled to are props: where Add stands, at which width the rail appears, which rows follow the switch.
+
+## Selector: the (i) lies inside its segment
+
+A segment is a button, and a button must not hold a second thing to focus. An (i) beside the button would have kept its own tab stop, but in a strip that shares out its row it ends up far from the label it belongs to, next to its neighbour's. So it is drawn inside, right after the label, and answers the pointer. The keyboard opens its bubble from the segment, which also carries the text as its description.

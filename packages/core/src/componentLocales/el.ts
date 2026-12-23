@@ -298,6 +298,9 @@ export const el: ComponentWords = {
   confirmButton: { delete: "Σίγουρα διαγραφή;", remove: "Σίγουρα αφαίρεση;", overwrite: "Σίγουρα αντικατάσταση;", wipe: "Σίγουρα διαγραφή όλων;", armed: "Πάτησε ξανά για επιβεβαίωση." },
   roleToggle: { off: "Ανενεργό", question: "Σίγουρα απενεργοποίηση;", armed: "Πάτησε ξανά για απενεργοποίηση." },
   instanceCard: { open: "Άνοιγμα" },
+  listCard: { add: "Προσθήκη" },
+  pageHead: { back: "Πίσω", settings: "Ρυθμίσεις" },
+  sidebarCard: { title: "Σελίδα", label: "Εμφάνιση και στην πλαϊνή μπάρα" },
   layout: {
     label: "Διάταξη",
     cards: "Με κάρτες",

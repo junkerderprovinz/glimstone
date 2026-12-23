@@ -288,6 +288,9 @@ export const is: ComponentWords = {
   confirmButton: { delete: "Eyða í alvöru?", remove: "Fjarlægja í alvöru?", overwrite: "Skrifa yfir í alvöru?", wipe: "Þurrka allt út í alvöru?", armed: "Ýttu aftur til að staðfesta." },
   roleToggle: { off: "Af", question: "Slökkva í alvöru?", armed: "Ýttu aftur til að slökkva." },
   instanceCard: { open: "Opna" },
+  listCard: { add: "Bæta við" },
+  pageHead: { back: "Til baka", settings: "Stillingar" },
+  sidebarCard: { title: "Síða", label: "Sýna líka í hliðarstikunni" },
   layout: {
     label: "Uppsetning",
     cards: "Með spjöldum",

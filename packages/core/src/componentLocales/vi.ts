@@ -293,6 +293,9 @@ export const vi: ComponentWords = {
   confirmButton: { delete: "Xóa thật chứ?", remove: "Gỡ thật chứ?", overwrite: "Ghi đè thật chứ?", wipe: "Xóa sạch tất cả thật chứ?", armed: "Nhấn lần nữa để xác nhận." },
   roleToggle: { off: "Tắt", question: "Tắt thật chứ?", armed: "Nhấn lần nữa để tắt." },
   instanceCard: { open: "Mở" },
+  listCard: { add: "Thêm" },
+  pageHead: { back: "Quay lại", settings: "Cài đặt" },
+  sidebarCard: { title: "Trang", label: "Hiện cả trên thanh bên" },
   layout: {
     label: "Bố cục",
     cards: "Có thẻ",

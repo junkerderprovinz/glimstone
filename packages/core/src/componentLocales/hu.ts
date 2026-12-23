@@ -293,6 +293,9 @@ export const hu: ComponentWords = {
   confirmButton: { delete: "Biztosan törlöd?", remove: "Biztosan eltávolítod?", overwrite: "Biztosan felülírod?", wipe: "Biztosan mindent törölsz?", armed: "A megerősítéshez nyomd meg újra." },
   roleToggle: { off: "Ki", question: "Biztosan kikapcsolod?", armed: "A kikapcsoláshoz nyomd meg újra." },
   instanceCard: { open: "Megnyitás" },
+  listCard: { add: "Hozzáadás" },
+  pageHead: { back: "Vissza", settings: "Beállítások" },
+  sidebarCard: { title: "Oldal", label: "Az oldalsávban is jelenjen meg" },
   layout: {
     label: "Elrendezés",
     cards: "Kártyákkal",

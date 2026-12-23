@@ -65,6 +65,10 @@ needs none of them.
 | `NumberField` | A number with its two steppers inside the field and the wheel while it has focus |
 | `SidebarRow` | One row of the rail: glyph, words by the label mode, the current page and a count |
 | `EmptyState` | What a list, table or panel shows when it holds nothing |
+| `ListCard` | A list on a card: its rows, the field that filters them, Add at the foot and both empty states |
+| `PageHead` | The head of a page in a window without the sidebar: logo or back, the title, the page's tools and the gear |
+| `SidebarCard` | The switch that gives a module's page an entry in the sidebar, with the page below it while it has none |
+| `InstanceGroup` | An app's instance cards, together on one card or each alone on the Instances page of a wide window |
 | `SubCard` | A filled inset group inside a card, which replaces a fold-out |
 | `Notice` + `useDismissed` | A sentence in a card on the quiet wash of a state hue, with a cross that keeps it away on the device until `restoreNotices()` brings it back |
 | `UnavailableNotice` | What stands where a control would be, when the environment forbids the thing entirely |

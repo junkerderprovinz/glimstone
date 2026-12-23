@@ -304,6 +304,9 @@ export const it: ComponentWords = {
   confirmButton: { delete: "Eliminare davvero?", remove: "Rimuovere davvero?", overwrite: "Sovrascrivere davvero?", wipe: "Cancellare davvero tutto?", armed: "Premi di nuovo per confermare." },
   roleToggle: { off: "Disattivato", question: "Disattivare davvero?", armed: "Premi di nuovo per disattivare." },
   instanceCard: { open: "Apri" },
+  listCard: { add: "Aggiungi" },
+  pageHead: { back: "Indietro", settings: "Impostazioni" },
+  sidebarCard: { title: "Pagina", label: "Mostra anche nella barra laterale" },
   layout: {
     label: "Layout",
     cards: "Con schede",

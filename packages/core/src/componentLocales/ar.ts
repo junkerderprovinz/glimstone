@@ -323,6 +323,9 @@ export const ar: ComponentWords = {
   confirmButton: { delete: "أتريد الحذف فعلًا؟", remove: "أتريد الإزالة فعلًا؟", overwrite: "أتريد الكتابة فوقه فعلًا؟", wipe: "أتريد مسح كل شيء فعلًا؟", armed: "اضغط مرة أخرى للتأكيد." },
   roleToggle: { off: "متوقف", question: "أتريد الإيقاف فعلًا؟", armed: "اضغط مرة أخرى للإيقاف." },
   instanceCard: { open: "فتح" },
+  listCard: { add: "إضافة" },
+  pageHead: { back: "رجوع", settings: "الإعدادات" },
+  sidebarCard: { title: "صفحة", label: "أظهرها في الشريط الجانبي أيضًا" },
   layout: {
     label: "التخطيط",
     cards: "مع البطاقات",

@@ -18,6 +18,8 @@
     badges?: Snippet;
     /** One quiet line of facts, joined with a dot. Empty ones are left out. */
     facts?: (string | undefined)[];
+    /** A line that says what went wrong, up to three rows of it, such as why the instance does not answer. */
+    problem?: string;
     /** A few numbers under the facts, each with its small label. */
     figures?: InstanceFigure[];
     /** What the card holds under the head, such as a row per instance or its roles. */
@@ -28,8 +30,12 @@
     onOpen?: () => void;
     /** The word on Open, in the app's language; componentText(lang).instanceCard. */
     text?: InstanceCardText;
-    /** Buttons of the card's own, where it has no Open. */
+    /** Buttons of the card's own before Open, or in its place. */
     actions?: Snippet;
+    /** Marks the card while its place elsewhere is pointed at, such as its node in a drawing of the network. */
+    lit?: boolean;
+    /** Opens the instance from anywhere on the card, as on a phone. Open stays the button a keyboard reaches. */
+    opensWhole?: boolean;
     /** The card's position in the rainbow, counted over the cards on the page. */
     hueIndex?: number;
     class?: string;
@@ -37,7 +43,7 @@
 </script>
 
 <script lang="ts">
-  import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow } from "@glimstone/core";
+  import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard } from "@glimstone/core";
   import Button from "./Button.svelte";
   import { css } from "./style.js";
 
@@ -45,7 +51,7 @@
   // fortress with a row for each place it runs ("The fortress" in the design
   // language). The app's logo stands at the start, the name with its badges
   // beside it, and the foot holds one line and Open, which leads to the details.
-  let { logo, name, eyebrow, system, badges, facts, figures, children, note, onOpen, text = INSTANCE_CARD_TEXT, actions, hueIndex, class: className, style, ...rest }: InstanceCardProps = $props();
+  let { logo, name, eyebrow, system, badges, facts, figures, children, note, onOpen, text = INSTANCE_CARD_TEXT, actions, problem, lit, opensWhole, hueIndex, class: className, style, onclick, ...rest }: InstanceCardProps = $props();
 
   const shown = $derived(facts?.filter(Boolean) ?? []);
   const brow = $derived(instanceEyebrow(eyebrow, system));
@@ -62,10 +68,17 @@
   {/if}
 {/snippet}
 
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
   data-glim="InstanceCard"
   data-glim-title={name}
   {...rest}
+  data-lit={lit ? "" : undefined}
+  data-opens={opensWhole && onOpen ? "" : undefined}
+  onclick={(e) => {
+    onclick?.(e);
+    if (opensWhole && pressesCard(e.target)) onOpen?.();
+  }}
   class={["glim-card glim-instance", hueIndex !== undefined && "glim-hue", className].filter(Boolean).join(" ")}
   style={styleText}
 >
@@ -82,6 +95,7 @@
       </div>
       {#if brow}<span class="glim-eyebrow">{brow}</span>{/if}
       {#if shown.length > 0}<p class="glim-instance-facts glim-num">{shown.join(" · ")}</p>{/if}
+      {#if problem}<p class="glim-instance-problem">{problem}</p>{/if}
       {#if figures && figures.length > 0}
         <dl class="glim-instance-figures">
           {#each figures as f (f.label)}

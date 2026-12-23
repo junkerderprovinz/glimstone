@@ -12,6 +12,8 @@ export interface SelectorItem<V extends string | number = string> {
   title?: string;
   /** The fuller version of a terse label, shown in the bubble. */
   tip?: string;
+  /** What choosing the segment means, drawn as an "(i)" after the label. */
+  hint?: string;
   /** Shows the glyph alone in every mode but text; the label stays the name. */
   iconOnly?: boolean;
   /** Tiles only: the page's own address, so a tile can open in a new tab. */

@@ -2110,6 +2110,59 @@ test.describe("Selector", () => {
     await expect(steps(page).locator("output")).toHaveText("Value 5, pressed 2");
   });
 
+  const hinted = (page: Page) => stage(page, "SelectorHints");
+  const segment = (page: Page, name: string) => hinted(page).getByRole("radio", { name });
+  const mark = (page: Page, name: string) => segment(page, name).locator(".glim-info-icon");
+
+  test("[sel-hint] an (i) after the label opens the hint and does not choose", async ({ page }) => {
+    await open(page, "/components/selector");
+    await centre(hinted(page));
+    await mark(page, "Both").hover();
+    await expect(page.locator(".glim-bubble", { hasText: "Keeps both files" })).toBeVisible();
+    await mark(page, "Both").click();
+    await expect(segment(page, "Both")).toHaveAttribute("aria-checked", "false");
+    await segment(page, "Both").click({ position: { x: 6, y: 10 } });
+    await expect(segment(page, "Both")).toHaveAttribute("aria-checked", "true");
+  });
+
+  test("[sel-hint-ink] on the chosen segment the (i) has the ink of the label", async ({ page }) => {
+    await open(page, "/components/selector");
+    for (const look of [{ theme: "light" }, { theme: "dark" }, { theme: "dark", rainbow: "on" }, { theme: "light", rainbow: "on" }]) {
+      await relook(page, look);
+      const at = JSON.stringify(look);
+      const inks = await segment(page, "Newest").evaluate(async (b) => {
+        await Promise.all(b.getAnimations({ subtree: true }).map((a) => a.finished));
+        const probe = document.createElement("span");
+        probe.style.color = "var(--accent-contrast)";
+        b.append(probe);
+        const fillInk = getComputedStyle(probe).color;
+        probe.remove();
+        return [fillInk, getComputedStyle(b).color, getComputedStyle(b.querySelector(".glim-info-icon")!).color];
+      });
+      expect(new Set(inks).size, `${at} ${inks}`).toBe(1);
+    }
+  });
+
+  test("[sel-hint-keys] with the keyboard the segment opens the hint and has it as its description", async ({ page }) => {
+    await open(page, "/components/selector");
+    await centre(hinted(page));
+    await expect(segment(page, "Newest")).toHaveAccessibleDescription(/moves the other one to the trash/);
+    await expect(hinted(page).locator("[tabindex='0'], button:not([tabindex])")).toHaveCount(1);
+    await segment(page, "Newest").focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(segment(page, "Both")).toBeFocused();
+    await expect(page.locator(".glim-bubble", { hasText: "Keeps both files" })).toBeVisible();
+    await page.keyboard.press("ArrowLeft");
+    await expect(page.locator(".glim-bubble", { hasText: "changed last" })).toBeVisible();
+  });
+
+  test("[sel-hint-off] a disabled segment says the hint in its own bubble", async ({ page }) => {
+    await open(page, "/components/selector");
+    await centre(hinted(page));
+    await segment(page, "Ask me").hover();
+    await expect(page.locator(".glim-bubble", { hasText: "Waits until you pick" })).toBeVisible();
+  });
+
   test("[sel-attrs] a segment carries the attributes its item names", async ({ page }) => {
     await open(page, "/components/selector");
     await expect(steps(page).locator('[data-level="9"]')).toHaveAttribute("role", "radio");
@@ -10789,7 +10842,7 @@ test.describe("InstanceCard", () => {
       return look;
     });
 
-  test("[instance-panel] the cards of an app stand in one card whose badge names them and holds the (i)", async ({ page }) => {
+  test("[instance-panel] on an overview the cards of an app stand in one card whose badge names them and holds the (i)", async ({ page }) => {
     await open(page, "/components/instance-card");
     for (const [app, ids] of [["alpha", ["tower", "laptop"]], ["bravo", ["atlas", "cellar"]]] as const) {
       const panel = demo(page).locator(`[data-app="${app}"] .glim-panel`);
@@ -10889,6 +10942,321 @@ test.describe("InstanceCard", () => {
       return Math.max(...kids.map((k) => k.bottom)) - el.getBoundingClientRect().top;
     });
     expect(tower.height - content).toBeLessThan(2);
+  });
+});
+
+test.describe("InstanceCard and InstanceGroup in every state", () => {
+  const demo = (page: Page) => stage(page, "InstanceGroupPlaces");
+  const card = (page: Page, id: string) => demo(page).locator(`[data-instance="${id}"]`);
+  const group = (page: Page) => demo(page).locator('[data-glim="InstanceGroup"]');
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+  const toPage = (page: Page) => demo(page).getByRole("radio", { name: "Instances page" }).click();
+  const box = async (l: Locator) => (await l.boundingBox())!;
+
+  test("[instance-sparse] a card leaves out what the instance cannot tell", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    const attic = card(page, "attic");
+    await expect(attic.locator(".glim-instance-facts, .glim-instance-figures, .glim-instance-problem")).toHaveCount(0);
+    await expect(attic.locator(".glim-eyebrow")).toHaveText("Container");
+    await expect(attic.locator(".glim-badge")).toHaveText(["Direct", "Connected"]);
+    const phone = card(page, "phone");
+    await expect(phone.getByRole("button")).toHaveCount(0);
+    await expect(phone.locator(".glim-instance-foot")).toHaveCount(0);
+  });
+
+  test("[instance-long-name] a long name wraps and nothing sticks out", async ({ page }) => {
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 860 });
+      await open(page, "/components/instance-card");
+      const title = card(page, "attic").locator(".glim-instance-title");
+      expect(await title.evaluate((t) => t.getClientRects().length > 0 && t.scrollWidth <= t.clientWidth + 1), `${width}`).toBe(true);
+      expect((await box(title)).height, `${width}`).toBeGreaterThan((await box(card(page, "tower").locator(".glim-instance-title"))).height * 1.5);
+      const [outer, inner] = [await box(card(page, "attic")), await box(title)];
+      expect(inner.x + inner.width, `${width}`).toBeLessThanOrEqual(outer.x + outer.width + 0.5);
+    }
+  });
+
+  test("[instance-problem] the problem stands in the fault colour, in three rows at most", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/instance-card");
+    const line = card(page, "laptop").locator(".glim-instance-problem");
+    const look = () =>
+      line.evaluate((el) => {
+        const probe = document.createElement("span");
+        probe.style.color = "var(--status-fail-text)";
+        el.parentElement!.append(probe);
+        const want = getComputedStyle(probe).color;
+        probe.remove();
+        const s = getComputedStyle(el);
+        return { fault: s.color === want, rows: Math.round(el.getBoundingClientRect().height / parseFloat(s.lineHeight)) };
+      });
+    expect((await look()).fault).toBe(true);
+    await line.evaluate((el) => (el.textContent = "No answer from the device. ".repeat(20)));
+    expect((await look()).rows).toBe(3);
+  });
+
+  test("[instance-whole] a press anywhere on the card opens it once, and so does Open", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    await card(page, "laptop").locator(".glim-eyebrow").click();
+    await expect(said(page)).toHaveText("Opened laptop");
+    await card(page, "tower").getByRole("button").click();
+    await expect(said(page)).toHaveText("Opened tower");
+    await card(page, "phone").locator(".glim-eyebrow").click();
+    await expect(said(page)).toHaveText("Opened tower");
+  });
+
+  test("[instance-lit] a lit card takes the hover ground and no ring", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    const look = (id: string) => card(page, id).evaluate((c) => ({ ground: getComputedStyle(c).backgroundColor, outline: getComputedStyle(c).outlineStyle, shadow: getComputedStyle(c).boxShadow }));
+    const rest = await look("tower");
+    await demo(page).getByRole("button", { name: "Point at Tower" }).click();
+    await expect.poll(async () => (await look("tower")).ground).not.toBe(rest.ground);
+    expect(await look("tower")).toMatchObject({ outline: rest.outline, shadow: rest.shadow });
+    expect((await look("laptop")).ground).toBe(rest.ground);
+  });
+
+  test("[instance-page] on the page of a wide window each card stands alone", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    await expect(group(page).locator(".glim-panel-heading .glim-info-icon")).toHaveCount(1);
+    await toPage(page);
+    await expect(demo(page).locator(".glim-panel")).toHaveCount(0);
+    await expect(group(page).locator("[data-instance]")).toHaveCount(4);
+    const heading = group(page).getByRole("heading", { level: 2, name: "Instances" });
+    await expect(heading).toHaveCount(1);
+    expect((await box(heading)).width).toBeLessThanOrEqual(1);
+    const looks = await card(page, "tower").evaluate((c) => {
+      const probe = document.createElement("div");
+      probe.className = "glim-card";
+      document.querySelector("main")!.append(probe);
+      const of = (el: Element) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).borderTopLeftRadius];
+      const both = [of(c), of(probe)];
+      probe.remove();
+      return both;
+    });
+    expect(looks[0]).toEqual(looks[1]);
+    const [tower, attic] = [await box(card(page, "tower")), await box(card(page, "attic"))];
+    expect(tower.height).toBeCloseTo(attic.height, 0);
+  });
+
+  test("[instance-page-phone] on the page of a narrow window the cards share one card", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/instance-card");
+    await toPage(page);
+    const panel = demo(page).locator(".glim-panel");
+    await expect(panel).toHaveCount(1);
+    await expect(panel.locator("[data-instance]")).toHaveCount(4);
+    await expect(panel.locator(".glim-panel-heading .glim-info-icon")).toHaveCount(1);
+  });
+});
+
+test.describe("ListCard", () => {
+  const demo = (page: Page) => stage(page, "ListCardBasic");
+  const card = (page: Page, title: string) => demo(page).locator('[data-glim="ListCard"]', { has: page.getByRole("heading", { name: title }) });
+  const box = async (l: Locator) => (await l.boundingBox())!;
+
+  test("[list-card-empty] an empty list shows its empty state and its buttons alone", async ({ page }) => {
+    await open(page, "/components/list-card");
+    const services = card(page, "Services");
+    await expect(services.locator(".glim-empty")).toContainText("No services yet");
+    await expect(services.locator(".glim-empty")).toContainText("Messages go out through a service");
+    await expect(services.getByRole("button")).toHaveText(["Import", "Add"]);
+    const folders = card(page, "Folders");
+    await expect(folders.getByRole("textbox")).toHaveCount(1);
+    for (let left = 3; left > 0; left--) {
+      await expect(folders.locator('[data-glim="ListRow"]')).toHaveCount(left);
+      await folders.getByRole("button", { name: "Remove" }).first().click();
+    }
+    await expect(folders.locator(".glim-empty")).toContainText("No folders yet");
+    await expect(folders.getByRole("textbox")).toHaveCount(0);
+    await expect(folders.getByRole("button", { name: "Add folder" })).toBeVisible();
+  });
+
+  test("[list-card-foot] the buttons of an empty card stand at its end, and in the middle on a phone", async ({ page }) => {
+    const at = async () => {
+      await open(page, "/components/list-card");
+      const [outer, first, last] = [await box(card(page, "Services")), await box(card(page, "Services").getByRole("button").first()), await box(card(page, "Services").getByRole("button").last())];
+      return { before: first.x - outer.x, after: outer.x + outer.width - last.x - last.width };
+    };
+    const wide = await at();
+    expect(wide.after).toBeLessThan(40);
+    expect(wide.before).toBeGreaterThan(wide.after * 3);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const phone = await at();
+    expect(Math.abs(phone.before - phone.after)).toBeLessThan(2);
+  });
+
+  test("[list-card-add] Add asks in a window, and the new entry turns up as a row", async ({ page }) => {
+    await open(page, "/components/list-card");
+    const add = card(page, "Folders").getByRole("button", { name: "Add folder" });
+    await add.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Add folder" });
+    await expect(dialog).toBeVisible();
+    await expect(card(page, "Folders").getByRole("textbox", { name: "Name", includeHidden: true })).toHaveCount(0);
+    await dialog.getByRole("textbox").fill("music");
+    await dialog.getByRole("button", { name: "Add" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(card(page, "Folders").locator('[data-glim="ListRow"]')).toHaveCount(4);
+    await expect(card(page, "Folders").locator('[data-glim="ListRow"]').last()).toContainText("music");
+  });
+
+  test("[list-card-no-match] a search without a match keeps its field and offers no button", async ({ page }) => {
+    await open(page, "/components/list-card");
+    const folders = card(page, "Folders");
+    await folders.getByRole("textbox").fill("zzz");
+    await expect(folders.locator(".glim-empty")).toContainText("No folder matches");
+    await expect(folders.getByRole("textbox")).toBeFocused();
+    await expect(folders.locator(".glim-empty-foot")).toHaveCount(0);
+    await folders.getByRole("textbox").fill("photo");
+    await expect(folders.locator('[data-glim="ListRow"]')).toHaveCount(1);
+  });
+
+  test("[list-card-long] a long name is cut short and the value stays inside", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/list-card");
+    const row = card(page, "Folders").locator('[data-glim="ListRow"]').last();
+    const [outer, value] = [await box(row), await box(row.getByText("2.4 GB"))];
+    expect(value.x + value.width).toBeLessThanOrEqual(outer.x + outer.width);
+    const name = row.getByText("projects-from-the-old-laptop");
+    expect(await name.evaluate((n) => n.scrollWidth > n.clientWidth && getComputedStyle(n).textOverflow === "ellipsis")).toBe(true);
+  });
+});
+
+test.describe("PageHead", () => {
+  const heads = (page: Page) => stage(page, "PageHeadPhone").locator('[data-glim="PageHead"]');
+  const said = (page: Page) => stage(page, "PageHeadPhone").locator('[data-hook="said"]');
+  const box = async (l: Locator) => (await l.boundingBox())!;
+
+  test("[page-head-bare] no button in the head has a ground", async ({ page }) => {
+    await open(page, "/components/page-head");
+    for (const button of await heads(page).locator(".glim-icon-btn").all()) {
+      const ground = () => button.evaluate((b) => [getComputedStyle(b).backgroundColor, getComputedStyle(b).boxShadow]);
+      expect(await ground()).toEqual(["rgba(0, 0, 0, 0)", "none"]);
+      await button.hover();
+      await button.evaluate((b) => Promise.all(b.getAnimations().map((a) => a.finished)));
+      expect(await ground()).toEqual(["rgba(0, 0, 0, 0)", "none"]);
+    }
+  });
+
+  test("[page-head-target] each button is 48px around a 24px glyph that lines up with the edge", async ({ page }) => {
+    await open(page, "/components/page-head");
+    for (const button of await heads(page).locator(".glim-icon-btn").all()) {
+      const [b, g] = [await box(button), await box(button.locator("svg").first())];
+      expect([b.width, b.height, g.width, g.height].map(Math.round)).toEqual([48, 48, 24, 24]);
+    }
+    const head = await box(heads(page).first());
+    const gear = await box(heads(page).first().locator(".glim-icon-btn svg").last());
+    expect(gear.x + gear.width).toBeCloseTo(head.x + head.width, 0);
+    const back = await box(heads(page).nth(1).locator(".glim-icon-btn svg").first());
+    expect(back.x).toBeCloseTo((await box(heads(page).nth(1))).x, 0);
+  });
+
+  test("[page-head-order] the tools stand before the gear", async ({ page }) => {
+    await open(page, "/components/page-head");
+    const buttons = heads(page).first().getByRole("button");
+    await expect(buttons).toHaveCount(3);
+    for (const [i, name] of ["Search", "What's new", "Settings"].entries()) await expect(buttons.nth(i)).toHaveAccessibleName(name);
+    await expect(buttons.last()).toHaveAttribute("data-new-way", "settings");
+    await buttons.last().click();
+    await expect(said(page)).toHaveText("Settings");
+  });
+
+  test("[page-head-back] the back button takes the logo's place", async ({ page }) => {
+    await open(page, "/components/page-head");
+    await expect(heads(page).first().locator(".glim-page-head-mark")).toBeVisible();
+    await expect(heads(page).nth(1).locator(".glim-page-head-mark")).toHaveCount(0);
+    const back = heads(page).nth(1).getByRole("button", { name: "Back" });
+    expect((await box(back)).x).toBeLessThan((await box(heads(page).nth(1).getByRole("heading"))).x);
+    await back.focus();
+    await page.keyboard.press("Enter");
+    await expect(said(page)).toHaveText("Back");
+  });
+
+  test("[page-head-title] a long title is cut short and every button stays in the head", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await open(page, "/components/page-head");
+    const head = heads(page).nth(1);
+    const title = head.getByRole("heading", { level: 1 });
+    expect(await title.evaluate((t) => t.scrollWidth > t.clientWidth && getComputedStyle(t).whiteSpace === "nowrap")).toBe(true);
+    for (const h of await heads(page).all()) {
+      const outer = await box(h);
+      for (const button of await h.locator(".glim-icon-btn svg, .glim-info-icon").all()) {
+        const b = await box(button);
+        expect(b.x).toBeGreaterThanOrEqual(outer.x - 1);
+        expect(b.x + b.width).toBeLessThanOrEqual(outer.x + outer.width + 1);
+      }
+    }
+  });
+
+  test("[page-head-line] the line stands under the title and can warn", async ({ page }) => {
+    await open(page, "/components/page-head");
+    for (const theme of ["light", "dark"]) {
+      await relook(page, { theme });
+      const color = (i: number) => heads(page).nth(i).locator(".glim-page-head-line").evaluate((l) => getComputedStyle(l).color);
+      expect(await color(0)).not.toBe(await color(1));
+      expect(await contrast(heads(page).nth(1).locator(".glim-page-head-line")), theme).toBeGreaterThanOrEqual(4.5);
+    }
+    const head = heads(page).nth(1);
+    const title = await box(head.getByRole("heading"));
+    expect((await box(head.locator(".glim-page-head-line"))).y).toBeGreaterThanOrEqual(title.y + title.height - 1);
+  });
+
+  test("[page-head-sidebar] beside a sidebar a heading for a screen reader is all that is left", async ({ page }) => {
+    await open(page, "/components/page-head");
+    const slot = stage(page, "PageHeadPhone").locator('[data-head="sidebar"]');
+    await expect(slot.locator('[data-glim="PageHead"]')).toHaveRole("heading");
+    expect((await box(slot.locator('[data-glim="PageHead"]'))).width).toBeLessThanOrEqual(1);
+    await expect(slot.getByRole("button")).toHaveCount(0);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(slot.getByRole("button", { name: "Settings" })).toBeVisible();
+  });
+});
+
+test.describe("SidebarCard", () => {
+  const part = (page: Page, name: string) => stage(page, "SidebarCardPages").locator(`[data-page="${name}"]`);
+  const switchCard = (page: Page, name: string) => part(page, name).locator('[data-glim="SidebarCard"]');
+  const said = (page: Page) => stage(page, "SidebarCardPages").locator('[data-hook="said"]');
+
+  test("[sidebar-card-on] a page in the sidebar is a row with Open and does not follow", async ({ page }) => {
+    await open(page, "/components/sidebar-card");
+    await expect(switchCard(page, "folders").getByRole("switch")).toBeChecked();
+    await expect(part(page, "folders").locator(".glim-panel")).toHaveCount(1);
+    await switchCard(page, "folders").getByRole("button", { name: "Open" }).click();
+    await expect(said(page)).toHaveText("Opened Folders");
+  });
+
+  test("[sidebar-card-off] switched off, the page follows below the card", async ({ page }) => {
+    await open(page, "/components/sidebar-card");
+    await switchCard(page, "folders").getByRole("switch").focus();
+    await page.keyboard.press("Space");
+    await expect(switchCard(page, "folders").getByRole("switch")).not.toBeChecked();
+    await expect(switchCard(page, "folders").getByRole("button", { name: "Open" })).toHaveCount(0);
+    await expect(part(page, "folders").locator(".glim-panel")).toHaveCount(2);
+    await expect(part(page, "folders").locator(".glim-panel").last().locator('[data-glim="ListRow"]')).toHaveCount(3);
+  });
+
+  test("[sidebar-card-value] the row with the count stays either way", async ({ page }) => {
+    await open(page, "/components/sidebar-card");
+    const count = switchCard(page, "folders").locator(".glim-field-row", { hasText: "Folders" }).locator(".glim-pill");
+    await expect(count).toHaveText("3");
+    await switchCard(page, "folders").getByRole("switch").click();
+    await expect(count).toHaveText("3");
+  });
+
+  test("[sidebar-card-alone] with nothing beside it the switch is the only row", async ({ page }) => {
+    await open(page, "/components/sidebar-card");
+    await expect(switchCard(page, "instances").locator(".glim-field-row")).toHaveCount(1);
+    await switchCard(page, "instances").getByRole("switch").click();
+    await expect(switchCard(page, "instances").locator(".glim-field-row")).toHaveCount(2);
+    await switchCard(page, "instances").getByRole("button", { name: "Open" }).click();
+    await expect(said(page)).toHaveText("Opened Instances");
+  });
+
+  test("[sidebar-card-narrow] a window without the sidebar shows the page alone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/sidebar-card");
+    await expect(stage(page, "SidebarCardPages").getByRole("switch")).toHaveCount(0);
+    for (const name of ["folders", "instances"]) await expect(part(page, name).locator(".glim-panel")).toHaveCount(1);
   });
 });
 

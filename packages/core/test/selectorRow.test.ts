@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { segmentFit } from '../src/segmentLayout.ts';
-import { segmentView, selectorFlex, selectorView, tabSlideDir, type SelectorInput } from '../src/selector.ts';
+import { segmentView, selectorFlex, selectorView, tabSlideDir, type SegmentInput, type SelectorInput } from '../src/selector.ts';
 
 const GAP = 4;
 
@@ -121,13 +121,13 @@ test('a hugging track ends where its segments do while they fit and takes its bo
   assert.equal(spans.track.width, undefined);
 });
 
-function segment(over: { cut?: boolean; squeezed?: boolean; equalWidth?: boolean } = {}) {
+function segment(over: Partial<SegmentInput> = {}) {
   return segmentView({
     strip: strip({ mode: 'text' }),
     orientation: 'horizontal',
     size: 'md',
     variant: 'well',
-    equalWidth: over.equalWidth ?? true,
+    equalWidth: true,
     buttonHeight: false,
     hue: false,
     index: 0,
@@ -136,8 +136,9 @@ function segment(over: { cut?: boolean; squeezed?: boolean; equalWidth?: boolean
     iconOnly: false,
     on: false,
     disabled: false,
-    squeezed: over.squeezed ?? false,
-    cut: over.cut ?? false,
+    squeezed: false,
+    cut: false,
+    ...over,
   });
 }
 
@@ -200,4 +201,36 @@ test('a strip that picks one value draws its choice on a thumb that glides', () 
   assert.match(css, /\.glim-sel-thumb\[data-placed\] \{[^}]*transition: translate var\(--motion-page-dur\) var\(--motion-spring\)/);
   assert.match(css, /\.glim-sel:has\(> \.glim-sel-thumb\[data-placed\]\) \.glim-sel-seg\.glim-active \{[^}]*background-color: transparent;/);
   assert.match(css, /\.glim-sel--chip:has\(> \.glim-sel-thumb\) \{[^}]*background-color: var\(--stone-surface3\);/);
+});
+
+test('a hint draws an (i) after the label that opens a bubble of its own', () => {
+  const view = segment({ hint: 'Only the last month' });
+  assert.equal(view.hintClass, 'glim-info-icon');
+  assert.equal(view.ownHint, true);
+  assert.equal(view.tip, undefined);
+});
+
+test('the (i) of the chosen segment takes the ink of its fill', () => {
+  assert.equal(segment({ hint: 'Only the last month', on: true }).hintClass, 'glim-info-icon glim-info-icon--on-accent');
+});
+
+test('a segment that already opens a bubble says its hint there', () => {
+  const disabled = segment({ hint: 'Only the last month', title: 'Pick a folder first', disabled: true });
+  assert.equal(disabled.tip, 'Pick a folder first: Only the last month');
+  assert.equal(disabled.ownHint, false);
+  assert.equal(segment({ hint: 'Only the last month', disabled: true }).tip, 'Only the last month');
+  assert.equal(segment({ hint: 'Only the last month', cut: true }).ownHint, false);
+});
+
+test('a segment without visible words draws no (i) and says the hint in its bubble', () => {
+  const glyph = segment({ strip: strip({ mode: 'glyph' }), hasGlyph: true, hint: 'Only the last month' });
+  assert.equal(glyph.hintClass, null);
+  assert.equal(glyph.tip, 'Closed in the last 30 days: Only the last month');
+  const reactive = segment({ strip: strip({ mode: 'reactive' }), hasGlyph: true, hint: 'Only the last month' });
+  assert.equal(reactive.hintClass, null);
+  assert.equal(reactive.tip, 'Only the last month');
+});
+
+test('a squeezed strip hides the (i) with the label it follows', () => {
+  assert.match(segment({ hint: 'Only the last month', squeezed: true }).hintClass!, /glim-sr-only/);
 });

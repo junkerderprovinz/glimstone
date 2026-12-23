@@ -288,6 +288,9 @@ export const th: ComponentWords = {
   confirmButton: { delete: "ลบจริงไหม?", remove: "นำออกจริงไหม?", overwrite: "เขียนทับจริงไหม?", wipe: "ล้างทั้งหมดจริงไหม?", armed: "กดอีกครั้งเพื่อยืนยัน" },
   roleToggle: { off: "ปิดอยู่", question: "ปิดจริงไหม?", armed: "กดอีกครั้งเพื่อปิด" },
   instanceCard: { open: "เปิด" },
+  listCard: { add: "เพิ่ม" },
+  pageHead: { back: "กลับ", settings: "ตั้งค่า" },
+  sidebarCard: { title: "หน้า", label: "แสดงในแถบด้านข้างด้วย" },
   layout: {
     label: "เลย์เอาต์",
     cards: "มีการ์ด",

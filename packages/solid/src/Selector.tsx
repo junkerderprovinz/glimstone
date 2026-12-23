@@ -1,7 +1,6 @@
 import { createEffect, createMemo, createSignal, createUniqueId, For, mergeProps, on, onCleanup, Show, type JSX } from "solid-js";
 import {
   countSelector,
-  mediaMatches,
   slideTabPanel,
   tabSlideDir,
   roveSelector,
@@ -11,7 +10,6 @@ import {
   selectorFlex,
   selectorTabId,
   selectorView,
-  subscribeMedia,
   toggleSelection,
   watchSelectorFit,
   watchSelectorThumb,
@@ -27,8 +25,10 @@ import {
 } from "@glimstone/core";
 import { useLabelMode } from "./engines.ts";
 import { useFieldName } from "./fieldName.ts";
+import { InfoMark } from "./InfoMark.tsx";
 import { Select } from "./Select.tsx";
 import { css } from "./style.ts";
+import { useMedia } from "./useMedia.ts";
 import { useTipBubble } from "./useTipBubble.tsx";
 
 export type { SelectMode, SelectorActivation, SelectorOrientation, SelectorSize, SelectorVariant } from "@glimstone/core";
@@ -58,6 +58,8 @@ export interface SelectorItem<V extends string | number = string> {
   title?: string;
   /** The fuller version of a terse label, shown in the bubble. */
   tip?: string;
+  /** What choosing the segment means, drawn as an "(i)" after the label. */
+  hint?: string;
   /** Shows the glyph alone in every mode but text; the label stays the name. */
   iconOnly?: boolean;
   /** Tiles only: the page's own address, so a tile can open in a new tab. */
@@ -117,12 +119,6 @@ export interface SelectorProps<M extends SelectMode = "one", V extends string | 
    *  the panel names itself with `aria-labelledby={selectorTabId(panelId, id)}`. */
   panelId?: string;
   class?: string;
-}
-
-function useMedia(query: string) {
-  const [on, setOn] = createSignal(mediaMatches(query));
-  onCleanup(subscribeMedia(query, () => setOn(mediaMatches(query))));
-  return on;
 }
 
 export function Selector<M extends SelectMode = "one", V extends string | number = string>(props: SelectorProps<M, V>) {
@@ -348,6 +344,7 @@ function Segment(props: {
       iconOnly: !!props.item.iconOnly,
       tip: props.item.tip,
       title: props.item.title,
+      hint: props.item.hint,
       on: props.on,
       disabled: props.disabled,
       dim: props.item.dim,
@@ -356,12 +353,14 @@ function Segment(props: {
     }),
   );
   const tooltip = useTipBubble(() => view().tip, () => props.disabled);
-  // A disabled segment takes no hover or focus, so its reason is a
-  // description from the start rather than one that exists only while the
-  // bubble is open.
+  const hint = useTipBubble(() => (view().ownHint ? props.item.hint : undefined), undefined, { kind: "info" });
+  // A disabled segment takes no hover or focus, and the "(i)" inside a segment
+  // cannot take a focus of its own, so either text is a description from the
+  // start rather than one that exists only while the bubble is open.
   const descId = createUniqueId();
   const hiddenTip = () => props.disabled && !!view().tip;
-  const described = () => (hiddenTip() ? descId : tooltip.describedBy());
+  const description = () => (view().ownHint ? props.item.hint : hiddenTip() ? view().tip : undefined);
+  const described = () => (description() ? descId : tooltip.describedBy());
   const tab = () => props.strip.kind === "tab";
   const style = () => ({ ...css(view().style), ...css(props.share) });
   const content = () => (
@@ -371,6 +370,21 @@ function Segment(props: {
         <span data-sel-label class={view().labelClass!}>
           {props.item.label}
         </span>
+      </Show>
+      <Show when={view().hintClass}>
+        {(hintClass) => (
+          <span
+            ref={hint.ref}
+            data-sel-label
+            aria-hidden="true"
+            class={hintClass()}
+            onMouseEnter={hint.show}
+            onMouseLeave={hint.hide}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <InfoMark />
+          </span>
+        )}
       </Show>
     </>
   );
@@ -404,6 +418,8 @@ function Segment(props: {
       style={style()}
       onClick={() => props.onSelect()}
       {...tooltip.handlers}
+      onFocus={() => (view().ownHint ? hint : tooltip).handlers.onFocus()}
+      onBlur={() => (view().ownHint ? hint : tooltip).handlers.onBlur()}
     >
       {content()}
     </button>
@@ -420,9 +436,9 @@ function Segment(props: {
                 {button()}
               </span>
             </Show>
-            <Show when={hiddenTip()}>
+            <Show when={description()}>
               <span id={descId} hidden>
-                {view().tip}
+                {description()}
               </span>
             </Show>
           </>
@@ -447,6 +463,7 @@ function Segment(props: {
         </a>
       </Show>
       {tooltip.bubble}
+      {hint.bubble}
     </>
   );
 }

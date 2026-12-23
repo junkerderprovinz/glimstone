@@ -288,6 +288,9 @@ export const fi: ComponentWords = {
   confirmButton: { delete: "Poistetaanko varmasti?", remove: "Otetaanko varmasti pois?", overwrite: "Korvataanko varmasti?", wipe: "Tyhjennetäänkö kaikki varmasti?", armed: "Vahvista painamalla uudelleen." },
   roleToggle: { off: "Pois", question: "Kytketäänkö varmasti pois?", armed: "Kytke pois painamalla uudelleen." },
   instanceCard: { open: "Avaa" },
+  listCard: { add: "Lisää" },
+  pageHead: { back: "Takaisin", settings: "Asetukset" },
+  sidebarCard: { title: "Sivu", label: "Näytä myös sivupalkissa" },
   layout: {
     label: "Asettelu",
     cards: "Kortein",

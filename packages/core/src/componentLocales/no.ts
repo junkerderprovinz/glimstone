@@ -293,6 +293,9 @@ export const no: ComponentWords = {
   confirmButton: { delete: "Vil du virkelig slette?", remove: "Vil du virkelig fjerne?", overwrite: "Vil du virkelig overskrive?", wipe: "Vil du virkelig slette alt?", armed: "Trykk igjen for å bekrefte." },
   roleToggle: { off: "Av", question: "Vil du virkelig slå av?", armed: "Trykk igjen for å slå av." },
   instanceCard: { open: "Åpne" },
+  listCard: { add: "Legg til" },
+  pageHead: { back: "Tilbake", settings: "Innstillinger" },
+  sidebarCard: { title: "Side", label: "Vis også i sidefeltet" },
   layout: {
     label: "Oppsett",
     cards: "Med kort",

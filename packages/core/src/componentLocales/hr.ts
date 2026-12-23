@@ -299,6 +299,9 @@ export const hr: ComponentWords = {
   confirmButton: { delete: "Stvarno izbrisati?", remove: "Stvarno ukloniti?", overwrite: "Stvarno prebrisati?", wipe: "Stvarno sve izbrisati?", armed: "Pritisni ponovno za potvrdu." },
   roleToggle: { off: "Isključeno", question: "Stvarno isključiti?", armed: "Pritisni ponovno za isključivanje." },
   instanceCard: { open: "Otvori" },
+  listCard: { add: "Dodaj" },
+  pageHead: { back: "Natrag", settings: "Postavke" },
+  sidebarCard: { title: "Stranica", label: "Prikaži i u bočnoj traci" },
   layout: {
     label: "Raspored",
     cards: "S karticama",

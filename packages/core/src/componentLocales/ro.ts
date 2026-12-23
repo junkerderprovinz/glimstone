@@ -304,6 +304,9 @@ export const ro: ComponentWords = {
   confirmButton: { delete: "Sigur ștergi?", remove: "Sigur elimini?", overwrite: "Sigur suprascrii?", wipe: "Sigur ștergi tot?", armed: "Apasă din nou ca să confirmi." },
   roleToggle: { off: "Oprit", question: "Sigur oprești?", armed: "Apasă din nou ca să oprești." },
   instanceCard: { open: "Deschide" },
+  listCard: { add: "Adaugă" },
+  pageHead: { back: "Înapoi", settings: "Setări" },
+  sidebarCard: { title: "Pagină", label: "Afișează și în bara laterală" },
   layout: {
     label: "Aspect",
     cards: "Cu carduri",

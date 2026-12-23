@@ -298,6 +298,9 @@ export const ms: ComponentWords = {
   confirmButton: { delete: "Betul mahu padam?", remove: "Betul mahu alih keluar?", overwrite: "Betul mahu tulis ganti?", wipe: "Betul mahu padam semua?", armed: "Tekan sekali lagi untuk mengesahkan." },
   roleToggle: { off: "Mati", question: "Betul mahu matikan?", armed: "Tekan sekali lagi untuk mematikan." },
   instanceCard: { open: "Buka" },
+  listCard: { add: "Tambah" },
+  pageHead: { back: "Kembali", settings: "Tetapan" },
+  sidebarCard: { title: "Halaman", label: "Papar juga di bar sisi" },
   layout: {
     label: "Susun atur",
     cards: "Dengan kad",

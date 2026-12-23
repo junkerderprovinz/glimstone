@@ -1,8 +1,7 @@
 <script setup lang="ts" generic="V extends string | number = string, M extends SelectMode = 'one'">
-import { computed, onScopeDispose, shallowRef, watch } from "vue";
+import { computed, shallowRef, watch } from "vue";
 import {
   countSelector,
-  mediaMatches,
   slideTabPanel,
   tabSlideDir,
   roveSelector,
@@ -10,7 +9,6 @@ import {
   selectorAxis,
   selectorFlex,
   selectorView,
-  subscribeMedia,
   toggleSelection,
   watchSelectorFit,
   watchSelectorThumb,
@@ -24,6 +22,7 @@ import {
   type SelectorVariant,
 } from "@glimstone/core";
 import { useLabelMode } from "./engines";
+import { useMedia } from "./useMedia";
 import { useFieldName } from "./fieldName";
 import Select from "./Select.vue";
 import SelectorSegment from "./SelectorSegment.vue";
@@ -86,12 +85,6 @@ const props = withDefaults(
 /** `press` on every press and every arrow key that chooses, before the choice changes, also one on the segment already chosen. */
 const emit = defineEmits<{ "update:modelValue": [value: M extends "many" ? V[] : V]; press: [id: V] }>();
 const model = computed(() => props.modelValue as V | null | V[]);
-
-function useMedia(query: string) {
-  const on = shallowRef(mediaMatches(query));
-  onScopeDispose(subscribeMedia(query, () => (on.value = mediaMatches(query))));
-  return on;
-}
 
 const name = useFieldName(() => props.label);
 const inline = computed(() => props.inline || (props.label === undefined && name.value !== undefined));

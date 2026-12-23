@@ -27,6 +27,10 @@ import {
   InfoBubble,
   InfoTile,
   InstanceCard,
+  InstanceGroup,
+  ListCard,
+  PageHead,
+  SidebarCard,
   Kbd,
   ListRow,
   ListTable,
@@ -1469,6 +1473,44 @@ function InstanceCardDemo() {
     </div>
   );
 }
+function InstanceGroupDemo() {
+  const t = useT();
+  const { text } = useFortressText();
+  const logo = <Glyph name={HOME.glyph} />;
+  return (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <InstanceGroup title={t("Instances", "Instanzen")} hint={t("Open leads to the details of an instance.", "Öffnen führt zu den Einzelheiten einer Instanz.")}>
+        <InstanceCard logo={logo} name="Atlas" eyebrow="Container" system="Unraid" badges={<Badge tone="neutral">{text.thisInstance}</Badge>} />
+        <InstanceCard logo={logo} name="Cellar" eyebrow="Container" badges={<Badge tone="ok">{t("Connected", "Verbunden")}</Badge>} />
+      </InstanceGroup>
+    </div>
+  );
+}
+function ListCardDemo() {
+  const t = useT();
+  return (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <ListCard title={t("Folders", "Ordner")} empty emptyTitle={t("No folders yet", "Noch keine Ordner")} glyph={<Glyph name="IconFolder" />} onAdd={() => {}} text={componentText(t("en", "de")).listCard} />
+    </div>
+  );
+}
+function PageHeadDemo() {
+  const t = useT();
+  return (
+    <div style={{ width: "100%", maxWidth: 360 }}>
+      <PageHead sidebar={false} title={t("Overview", "Übersicht")} logo={logo} line={t("Last backup 3 min ago", "Letzte Sicherung vor 3 Min.")} onSettings={() => {}} text={componentText(t("en", "de")).pageHead} />
+    </div>
+  );
+}
+function SidebarCardDemo() {
+  const t = useT();
+  const [on, setOn] = useState(true);
+  return (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <SidebarCard sidebar checked={on} onChange={setOn} name={t("Folders", "Ordner")} value={3} onOpen={() => {}} text={componentText(t("en", "de")).sidebarCard} />
+    </div>
+  );
+}
 function FortressAppCardDemo() {
   const { lang, text } = useFortressText();
   return (
@@ -1854,6 +1896,10 @@ export const DEMOS: Record<string, ComponentType> = {
   "skeleton-row": SkeletonRowDemo,
   fortress: FortressDemo,
   "instance-card": InstanceCardDemo,
+  "instance-group": InstanceGroupDemo,
+  "list-card": ListCardDemo,
+  "page-head": PageHeadDemo,
+  "sidebar-card": SidebarCardDemo,
   "fortress-app-card": FortressAppCardDemo,
   "fortress-doubt-window": FortressDoubtWindowDemo,
   "fortress-status-window": FortressStatusWindowDemo,

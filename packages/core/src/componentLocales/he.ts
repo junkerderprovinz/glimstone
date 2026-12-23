@@ -294,6 +294,9 @@ export const he: ComponentWords = {
   confirmButton: { delete: "באמת למחוק?", remove: "באמת להסיר?", overwrite: "באמת לשכתב?", wipe: "באמת למחוק הכול?", armed: "יש ללחוץ שוב כדי לאשר." },
   roleToggle: { off: "כבוי", question: "באמת לכבות?", armed: "יש ללחוץ שוב כדי לכבות." },
   instanceCard: { open: "פתיחה" },
+  listCard: { add: "הוספה" },
+  pageHead: { back: "חזרה", settings: "הגדרות" },
+  sidebarCard: { title: "דף", label: "הצג גם בסרגל הצד" },
   layout: {
     label: "פריסה",
     cards: "עם כרטיסים",

@@ -46,6 +46,10 @@ export { default as InfoHelpCard, type InfoHelpCardProps } from "./InfoHelpCard.
 export { default as InfoTile, type InfoTileProps } from "./InfoTile.svelte";
 export { default as InfoVersionCard, type InfoVersionCardProps, type UpdateCheck, type UpdateRoute, type UpdateState, type VersionCardText, type VersionRow } from "./InfoVersionCard.svelte";
 export { default as InstanceCard, type InstanceCardProps, type InstanceFigure } from "./InstanceCard.svelte";
+export { default as InstanceGroup, type InstanceGroupProps } from "./InstanceGroup.svelte";
+export { default as ListCard, type ListCardProps } from "./ListCard.svelte";
+export { default as PageHead, type PageHeadProps } from "./PageHead.svelte";
+export { default as SidebarCard, type SidebarCardProps } from "./SidebarCard.svelte";
 export { default as RoleToggle, type RoleState, type RoleToggleProps } from "./RoleToggle.svelte";
 export { default as Kbd, type KbdProps } from "./Kbd.svelte";
 export { default as KindGlyph, type InstanceKind, type KindGlyphProps } from "./KindGlyph.svelte";

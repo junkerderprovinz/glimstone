@@ -457,6 +457,13 @@ export function SelectorPage() {
         by its labels and gives the box its width.
       </p>
       <Demo name="SelectorOneRow" />
+      <H2>A choice that explains itself</H2>
+      <p>
+        An item's <code>hint</code> puts an (i) after its label, for a choice whose effect a word cannot carry. On the
+        chosen segment it takes the ink of the fill. It is no tab stop of its own: with the keyboard the segment opens the
+        bubble. Where the label is hidden or the segment is off, the segment's own bubble says the hint.
+      </p>
+      <Demo name="SelectorHints" />
       <H2>Numbers, hooks and presses</H2>
       <p>
         An item's <code>id</code> may be a number, and it comes back as one. <code>attrs</code> puts attributes on the
@@ -3457,34 +3464,46 @@ export function InstanceCardPage() {
       <Demo name="InstanceCardApps" />
       <Usage
         code={`import { componentText } from "@glimstone/core";
-import { Badge, Card, InstanceCard, RoleToggle } from "@glimstone/react";
+import { Badge, InstanceCard, InstanceGroup, RoleToggle } from "@glimstone/react";
 
-<Card title={t("instances")} hint={t("instances.openHint")}>
-  <div className="glim-instance-grid">
-    {instances.map((inst, i) => (
-      <InstanceCard
-        key={inst.id}
-        logo={<AppLogo />}
-        name={inst.device}
-        eyebrow={t(\`kind.\${inst.kind}\`)}
-        system={inst.system}
-        badges={inst.self ? <Badge tone="neutral">{t("thisInstance")}</Badge> : <Badge tone="ok">{t("connected")}</Badge>}
-        facts={[inst.version, inst.address]}
-        figures={[{ value: String(inst.jobs), label: t("jobs") }]}
-        note={t("nextRun", { at: inst.nextRun })}
-        onOpen={() => openDetails(inst.id)}
-        text={componentText(lang).instanceCard}
-        hueIndex={i}
-      />
-    ))}
-  </div>
-</Card>`}
+<InstanceGroup title={t("instances")} hint={t("instances.openHint")} place="page">
+  {instances.map((inst, i) => (
+    <InstanceCard
+      key={inst.id}
+      logo={<AppLogo />}
+      name={inst.device}
+      eyebrow={t(\`kind.\${inst.kind}\`)}
+      system={inst.system}
+      badges={inst.self ? <Badge tone="neutral">{t("thisInstance")}</Badge> : <Badge tone="ok">{t("connected")}</Badge>}
+      facts={[inst.version, inst.address]}
+      figures={[{ value: String(inst.jobs), label: t("jobs") }]}
+      note={t("nextRun", { at: inst.nextRun })}
+      problem={inst.error}
+      onOpen={() => openDetails(inst.id)}
+      text={componentText(lang).instanceCard}
+      hueIndex={i}
+    />
+  ))}
+</InstanceGroup>`}
       />
       <H2>Rules</H2>
       <ul>
         <li>
-          An app&apos;s instance cards stand together in one <code>Card</code>. Its badge says Instances, or Other instances
-          where the instance showing the page is not among them, and holds the (i) that explains Open.
+          On an overview and in every phone view an app&apos;s instance cards stand together in one card, which{" "}
+          <code>InstanceGroup</code> draws. Its badge says Instances, or Other instances where the instance showing the page
+          is not among them, and holds the (i) that explains Open.
+        </li>
+        <li>
+          On the Instances page of a wide window each card stands alone, since the page names them already. Pass{" "}
+          <code>place=&quot;page&quot;</code> there.
+        </li>
+        <li>
+          Leave out what an instance cannot tell. An older one has no system or version, one that is off no figures, and a
+          phone no Open. What went wrong goes into <code>problem</code>, in up to three rows.
+        </li>
+        <li>
+          On a phone <code>opensWhole</code> opens the instance from anywhere on its card. <code>lit</code> marks the card
+          whose place in a drawing of the network is pointed at.
         </li>
         <li>Every card of an app wears the app&apos;s logo, the cards of the other instances too. The kind glyph belongs to the pairing bars.</li>
         <li>
@@ -3508,6 +3527,12 @@ import { Badge, Card, InstanceCard, RoleToggle } from "@glimstone/react";
         <li>Badges: This instance on the card of the instance showing the page, the state on the others.</li>
         <li>It looks the same on the web and in the phone app, whose words and eyebrow come from the core.</li>
       </ul>
+      <H2>In every state</H2>
+      <p>
+        The same instances on an overview and on their own page: this one, one so old that it names neither system nor
+        version, one that does not answer, and a phone.
+      </p>
+      <Demo name="InstanceGroupPlaces" />
       <H2>Roles on a card</H2>
       <p>
         Where one instance fills roles for another, the card holds a <code>RoleToggle</code> for each in a{" "}
@@ -3520,9 +3545,12 @@ import { Badge, Card, InstanceCard, RoleToggle } from "@glimstone/react";
       </p>
       <H2>Behaviour</H2>
       <ContractTable of="InstanceCard" />
+      <ContractTable of="InstanceGroup" />
       <ContractTable of="RoleToggle" />
       <H2>API</H2>
       <PropsTable of="InstanceCard" />
+      <H2>InstanceGroup</H2>
+      <PropsTable of="InstanceGroup" />
       <H2>RoleToggle</H2>
       <PropsTable of="RoleToggle" />
     </>

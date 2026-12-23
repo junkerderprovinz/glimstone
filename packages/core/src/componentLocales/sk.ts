@@ -300,6 +300,9 @@ export const sk: ComponentWords = {
   confirmButton: { delete: "Naozaj vymazať?", remove: "Naozaj odobrať?", overwrite: "Naozaj prepísať?", wipe: "Naozaj všetko vymazať?", armed: "Potvrď ďalším stlačením." },
   roleToggle: { off: "Vypnuté", question: "Naozaj vypnúť?", armed: "Vypneš ďalším stlačením." },
   instanceCard: { open: "Otvoriť" },
+  listCard: { add: "Pridať" },
+  pageHead: { back: "Späť", settings: "Nastavenia" },
+  sidebarCard: { title: "Stránka", label: "Zobraziť aj v bočnom paneli" },
   layout: {
     label: "Rozloženie",
     cards: "S kartami",

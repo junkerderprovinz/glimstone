@@ -9,6 +9,7 @@ import {
   type SelectorView,
 } from "@glimstone/core";
 import { useTipBubble } from "./tipBubble";
+import InfoMark from "./InfoMark.vue";
 import TipBubble from "./TipBubble.vue";
 import { TipWrap } from "./TipWrap";
 import type { SelectorItem } from "./selectorItem";
@@ -54,6 +55,7 @@ const view = computed(() =>
     iconOnly: !!props.item.iconOnly,
     tip: props.item.tip,
     title: props.item.title,
+    hint: props.item.hint,
     on: props.on,
     disabled: props.disabled,
     dim: props.item.dim,
@@ -62,11 +64,15 @@ const view = computed(() =>
   }),
 );
 const bubble = useTipBubble(() => view.value.tip, () => props.disabled);
-// A disabled segment takes no hover or focus, so its reason is a description
-// from the start rather than one that exists only while the bubble is open.
+const hint = useTipBubble(() => (view.value.ownHint ? props.item.hint : undefined), undefined, { kind: "info" });
+// A disabled segment takes no hover or focus, and the "(i)" inside a segment
+// cannot take a focus of its own, so either text is a description from the
+// start rather than one that exists only while the bubble is open.
 const descId = useId();
 const hiddenTip = computed(() => props.disabled && !!view.value.tip);
-const described = computed(() => (hiddenTip.value ? descId : bubble.describedBy.value));
+const description = computed(() => (view.value.ownHint ? props.item.hint : hiddenTip.value ? view.value.tip : undefined));
+const described = computed(() => (description.value ? descId : bubble.describedBy.value));
+const reach = computed(() => (view.value.ownHint ? hint : bubble));
 const tab = computed(() => props.strip.kind === "tab");
 const style = computed(() => ({ ...view.value.style, ...props.share }));
 
@@ -132,14 +138,25 @@ function open(e: MouseEvent) {
         @click="emit('select')"
         @mouseenter="bubble.show"
         @mouseleave="bubble.hide"
-        @focus="bubble.showOnFocus"
-        @blur="bubble.hide"
+        @focus="reach.showOnFocus"
+        @blur="reach.hide"
       >
         <component :is="item.glyph" v-if="view.showGlyph && item.glyph" />
         <span v-if="view.labelClass !== null" data-sel-label :class="view.labelClass">{{ item.label }}</span>
+        <span
+          v-if="view.hintClass"
+          :ref="(el: unknown) => (hint.trigger.value = el as HTMLElement | null)"
+          data-sel-label
+          aria-hidden="true"
+          :class="view.hintClass"
+          @mouseenter="hint.show"
+          @mouseleave="hint.hide"
+          @click.stop
+        ><InfoMark /></span>
       </button>
     </TipWrap>
-    <span v-if="hiddenTip" :id="descId" hidden>{{ view.tip }}</span>
+    <span v-if="description" :id="descId" hidden>{{ description }}</span>
   </template>
   <TipBubble :state="bubble" />
+  <TipBubble :state="hint" />
 </template>

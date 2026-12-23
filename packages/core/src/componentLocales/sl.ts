@@ -300,6 +300,9 @@ export const sl: ComponentWords = {
   confirmButton: { delete: "Res izbrisati?", remove: "Res odstraniti?", overwrite: "Res prepisati?", wipe: "Res vse izbrisati?", armed: "Za potrditev pritisni še enkrat." },
   roleToggle: { off: "Izklopljeno", question: "Res izklopiti?", armed: "Za izklop pritisni še enkrat." },
   instanceCard: { open: "Odpri" },
+  listCard: { add: "Dodaj" },
+  pageHead: { back: "Nazaj", settings: "Nastavitve" },
+  sidebarCard: { title: "Stran", label: "Pokaži tudi v stranski vrstici" },
   layout: {
     label: "Postavitev",
     cards: "S karticami",

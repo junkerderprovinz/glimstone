@@ -299,6 +299,9 @@ export const lv: ComponentWords = {
   confirmButton: { delete: "Tiešām dzēst?", remove: "Tiešām noņemt?", overwrite: "Tiešām pārrakstīt?", wipe: "Tiešām dzēst visu?", armed: "Nospied vēlreiz, lai apstiprinātu." },
   roleToggle: { off: "Izslēgts", question: "Tiešām izslēgt?", armed: "Nospied vēlreiz, lai izslēgtu." },
   instanceCard: { open: "Atvērt" },
+  listCard: { add: "Pievienot" },
+  pageHead: { back: "Atpakaļ", settings: "Iestatījumi" },
+  sidebarCard: { title: "Lapa", label: "Rādīt arī sānjoslā" },
   layout: {
     label: "Izkārtojums",
     cards: "Ar kartītēm",

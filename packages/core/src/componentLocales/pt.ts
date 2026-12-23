@@ -304,6 +304,9 @@ export const pt: ComponentWords = {
   confirmButton: { delete: "Apagar mesmo?", remove: "Remover mesmo?", overwrite: "Substituir mesmo?", wipe: "Apagar mesmo tudo?", armed: "Prime outra vez para confirmar." },
   roleToggle: { off: "Desligado", question: "Desligar mesmo?", armed: "Prime outra vez para desligar." },
   instanceCard: { open: "Abrir" },
+  listCard: { add: "Adicionar" },
+  pageHead: { back: "Voltar", settings: "Definições" },
+  sidebarCard: { title: "Página", label: "Mostrar também na barra lateral" },
   layout: {
     label: "Disposição",
     cards: "Com cartões",

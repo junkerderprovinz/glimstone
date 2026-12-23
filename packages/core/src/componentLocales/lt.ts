@@ -304,6 +304,9 @@ export const lt: ComponentWords = {
   confirmButton: { delete: "Tikrai ištrinti?", remove: "Tikrai pašalinti?", overwrite: "Tikrai perrašyti?", wipe: "Tikrai viską ištrinti?", armed: "Paspausk dar kartą, kad patvirtintum." },
   roleToggle: { off: "Išjungta", question: "Tikrai išjungti?", armed: "Paspausk dar kartą, kad išjungtum." },
   instanceCard: { open: "Atidaryti" },
+  listCard: { add: "Pridėti" },
+  pageHead: { back: "Atgal", settings: "Nustatymai" },
+  sidebarCard: { title: "Puslapis", label: "Rodyti ir šoninėje juostoje" },
   layout: {
     label: "Išdėstymas",
     cards: "Su kortelėmis",

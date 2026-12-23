@@ -304,6 +304,9 @@ export const es: ComponentWords = {
   confirmButton: { delete: "¿Seguro que quieres eliminarlo?", remove: "¿Seguro que quieres quitarlo?", overwrite: "¿Seguro que quieres sobrescribirlo?", wipe: "¿Seguro que quieres borrarlo todo?", armed: "Pulsa otra vez para confirmar." },
   roleToggle: { off: "Desactivado", question: "¿Seguro que quieres desactivarlo?", armed: "Pulsa otra vez para desactivarlo." },
   instanceCard: { open: "Abrir" },
+  listCard: { add: "Añadir" },
+  pageHead: { back: "Volver", settings: "Ajustes" },
+  sidebarCard: { title: "Página", label: "Mostrar también en la barra lateral" },
   layout: {
     label: "Diseño",
     cards: "Con tarjetas",
