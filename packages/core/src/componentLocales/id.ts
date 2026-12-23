@@ -211,7 +211,7 @@ export const id: ComponentWords = {
     title: "Proses masuk",
     label: "Wajib masuk",
     hint: "Kalau ini dimatikan, {app} terbuka tanpa kata sandi bagi semua orang di jaringan Anda. Yang disimpannya tetap terenkripsi.",
-    off: "Semua orang di jaringan Anda bisa membuka {app}. Aktifkan proses masuk untuk mengubah kata sandi, kunci sandi, atau layanan.",
+    off: "Semua orang di jaringan Anda bisa membuka {app}. Aktifkan proses masuk untuk mengubah kunci sandi atau layanan.",
   },
   appPasswordCard: {
     title: "Kata sandi",

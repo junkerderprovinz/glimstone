@@ -211,7 +211,7 @@ export const gl: ComponentWords = {
     title: "Inicio de sesión",
     label: "Esixir inicio de sesión",
     hint: "Cando está desactivado, {app} ábrese sen contrasinal para calquera da túa rede. O que garda segue cifrado.",
-    off: "Calquera da túa rede pode abrir {app}. Activa o inicio de sesión para cambiar o contrasinal, as chaves de acceso ou os servizos.",
+    off: "Calquera da túa rede pode abrir {app}. Activa o inicio de sesión para cambiar as chaves de acceso ou os servizos.",
   },
   appPasswordCard: {
     title: "Contrasinal",

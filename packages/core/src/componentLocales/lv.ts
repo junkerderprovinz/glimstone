@@ -212,7 +212,7 @@ export const lv: ComponentWords = {
     title: "Pierakstīšanās",
     label: "Prasīt pierakstīšanos",
     hint: "Kad tas ir izslēgts, {app} bez paroles atveras ikvienam tavā tīklā. Tas, ko tas glabā, paliek šifrēts.",
-    off: "{app} var atvērt ikviens tavā tīklā. Ieslēdz pierakstīšanos, lai mainītu paroli, piekļuves atslēgas vai pakalpojumus.",
+    off: "{app} var atvērt ikviens tavā tīklā. Ieslēdz pierakstīšanos, lai mainītu piekļuves atslēgas vai pakalpojumus.",
   },
   appPasswordCard: {
     title: "Parole",

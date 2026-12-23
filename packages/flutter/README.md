@@ -10,7 +10,7 @@ dependencies:
     git:
       url: https://github.com/junkerderprovinz/glimstone.git
       path: packages/flutter
-      ref: v5.3.4
+      ref: v5.3.5
 ```
 
 ```dart

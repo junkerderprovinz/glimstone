@@ -201,7 +201,7 @@ export const da: ComponentWords = {
     title: "Login",
     label: "Kræv login",
     hint: "Når det er slået fra, åbner {app} uden adgangskode for alle på dit netværk. Det, der er gemt, er stadig krypteret.",
-    off: "Alle på dit netværk kan åbne {app}. Slå login til for at ændre adgangskode, adgangsnøgler eller tjenester.",
+    off: "Alle på dit netværk kan åbne {app}. Slå login til for at ændre adgangsnøgler eller tjenester.",
   },
   appPasswordCard: {
     title: "Adgangskode",

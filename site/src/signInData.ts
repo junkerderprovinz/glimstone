@@ -180,7 +180,8 @@ export function demoKit(scene: DemoScene = "signedIn"): SignInApi & { leave(url:
     me: async () => ok({ ...me, fresh }),
     async setPassword({ current, next }) {
       if (me.password && current !== PASSWORD) return no("wrongPassword", 401);
-      Object.assign(me, { password: true, via: "password", account: "owner", name: "owner" });
+      signIn ||= !me.password;
+      Object.assign(me, { password: true, via: signIn ? "password" : "noSignIn", account: "owner", name: "owner" });
       tokens = tokens.filter((t) => !t.endsWhenClosed);
       return change([...next].length < 12 ? { short: true } : {});
     },

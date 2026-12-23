@@ -213,7 +213,7 @@ export const sl: ComponentWords = {
     title: "Prijava",
     label: "Zahtevaj prijavo",
     hint: "Ko je to izklopljeno, se {app} odpre vsem v tvojem omrežju brez gesla. Vse, kar hrani, ostane šifrirano.",
-    off: "{app} lahko odpre vsak v tvojem omrežju. Če želiš spremeniti geslo, ključe za dostop ali storitve za prijavo, vklopi prijavo.",
+    off: "{app} lahko odpre vsak v tvojem omrežju. Če želiš spremeniti ključe za dostop ali storitve za prijavo, vklopi prijavo.",
   },
   appPasswordCard: {
     title: "Geslo",

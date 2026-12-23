@@ -206,7 +206,7 @@ export const eu: ComponentWords = {
     title: "Saio-hasiera",
     label: "Eskatu saioa hastea",
     hint: "Desaktibatuta dagoenean, {app} pasahitzik gabe irekitzen da zure sareko guztientzat. Gordetzen duena zifratuta geratzen da.",
-    off: "Zure sareko edonork ireki dezake {app}. Aktibatu saio-hasiera pasahitza, sarbide-gakoak edo zerbitzuak aldatzeko.",
+    off: "Zure sareko edonork ireki dezake {app}. Aktibatu saio-hasiera sarbide-gakoak edo zerbitzuak aldatzeko.",
   },
   appPasswordCard: {
     title: "Pasahitza",

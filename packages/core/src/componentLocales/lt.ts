@@ -217,7 +217,7 @@ export const lt: ComponentWords = {
     title: "Prisijungimas",
     label: "Reikalauti prisijungimo",
     hint: "Kai išjungta, {app} be slaptažodžio atsidaro visiems tavo tinkle. Tai, ką jis saugo, lieka užšifruota.",
-    off: "{app} gali atidaryti visi tavo tinkle. Įjunk prisijungimą, jei nori keisti slaptažodį, prieigos raktus ar paslaugas.",
+    off: "{app} gali atidaryti visi tavo tinkle. Įjunk prisijungimą, jei nori keisti prieigos raktus ar paslaugas.",
   },
   appPasswordCard: {
     title: "Slaptažodis",

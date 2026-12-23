@@ -206,7 +206,7 @@ export const vi: ComponentWords = {
     title: "Đăng nhập",
     label: "Yêu cầu đăng nhập",
     hint: "Khi tắt, mọi người trong mạng của bạn mở được {app} mà không cần mật khẩu. Những gì nó lưu vẫn được mã hóa.",
-    off: "Mọi người trong mạng của bạn đều mở được {app}. Hãy bật đăng nhập để đổi mật khẩu, khóa truy cập hoặc dịch vụ đăng nhập.",
+    off: "Mọi người trong mạng của bạn đều mở được {app}. Hãy bật đăng nhập để đổi khóa truy cập hoặc dịch vụ đăng nhập.",
   },
   appPasswordCard: {
     title: "Mật khẩu",

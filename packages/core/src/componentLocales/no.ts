@@ -206,7 +206,7 @@ export const no: ComponentWords = {
     title: "Innlogging",
     label: "Krev innlogging",
     hint: "Når dette er av, åpner {app} uten passord for alle på nettverket ditt. Det som er lagret, forblir kryptert.",
-    off: "Alle på nettverket ditt kan åpne {app}. Slå på innlogging for å endre passordet, passnøkler eller tjenester.",
+    off: "Alle på nettverket ditt kan åpne {app}. Slå på innlogging for å endre passnøkler eller tjenester.",
   },
   appPasswordCard: {
     title: "Passord",

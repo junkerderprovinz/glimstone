@@ -213,7 +213,7 @@ export const pl: ComponentWords = {
     title: "Logowanie",
     label: "Wymagaj logowania",
     hint: "Po wyłączeniu {app} otwiera się bez hasła dla wszystkich w twojej sieci. To, co przechowuje, pozostaje zaszyfrowane.",
-    off: "Każdy w twojej sieci może otworzyć {app}. Włącz logowanie, aby zmienić hasło, klucze dostępu lub usługi.",
+    off: "Każdy w twojej sieci może otworzyć {app}. Włącz logowanie, aby zmienić klucze dostępu lub usługi.",
   },
   appPasswordCard: {
     title: "Hasło",

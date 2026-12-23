@@ -201,7 +201,7 @@ export const en: ComponentWords = {
     title: "Sign-in",
     label: "Require sign-in",
     hint: "When this is off, {app} opens for everyone on your network without a password. What it keeps stays encrypted.",
-    off: "Everyone on your network can open {app}. Turn the sign-in on to change the password, passkeys or services.",
+    off: "Everyone on your network can open {app}. Turn the sign-in on to change passkeys or services.",
   },
   appPasswordCard: {
     title: "Password",

@@ -187,8 +187,16 @@ test('the switch for the sign-in shows where the kit has the setting and the app
   assert.ok(!signInTileCards(flow.state(), SIGN_IN_TILE_CARDS).includes('signIn'));
 });
 
-test('with the sign-in off its switch is the only card', async () => {
+test('with the sign-in off the password stays beside the switch, without the question', async () => {
   const { api } = kit({ me: async () => ok({ ...ME, via: 'noSignIn', fresh: false }), settings: async () => ok({ askPassword: true, signIn: false }) });
+  const { flow } = tile(api);
+  await flow.refresh();
+  assert.deepEqual(signInTileCards(flow.state(), SIGN_IN_TILE_CARDS, 'Bravo'), ['password', 'signIn']);
+  assert.equal(signInPasswordAsks(flow.state(), SIGN_IN_TILE_CARDS), false);
+});
+
+test('with the sign-in off an account without a password of its own has none to change', async () => {
+  const { api } = kit({ me: async () => ok({ ...ME, via: 'noSignIn', password: false }), settings: async () => ok({ askPassword: true, signIn: false }) });
   const { flow } = tile(api);
   await flow.refresh();
   assert.deepEqual(signInTileCards(flow.state(), SIGN_IN_TILE_CARDS, 'Bravo'), ['signIn']);

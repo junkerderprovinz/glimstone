@@ -1878,7 +1878,8 @@ const arrived = takeSignInCode();
         On a home network the sign-in can be more bother than help. An app that names itself with <code>app</code> gets
         the switch "Require sign-in", as long as its kit answers <code>settings.signIn</code>. Turning it off asks for
         the password. From then on everyone comes in as the owner, with <code>via</code> set to <code>noSignIn</code>,
-        and the switch is the only card left, since nobody may change a way in without signing in.
+        and the switch and the password are the only cards left. Passkeys, tokens and services wait for a sign-in, while
+        the password also guards what the app encrypts, so whoever knows it can change it at any time.
       </p>
       <Demo name="SignInTileSwitch" />
       <H2>Rules</H2>

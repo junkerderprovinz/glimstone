@@ -212,7 +212,7 @@ export const fr: ComponentWords = {
     title: "Connexion",
     label: "Exiger la connexion",
     hint: "Quand l'option est désactivée, {app} s'ouvre sans mot de passe pour tout le monde sur votre réseau. Ce qu'il conserve reste chiffré.",
-    off: "Tout le monde sur votre réseau peut ouvrir {app}. Activez la connexion pour modifier le mot de passe, les clés d'accès ou les services.",
+    off: "Tout le monde sur votre réseau peut ouvrir {app}. Activez la connexion pour modifier les clés d'accès ou les services.",
   },
   appPasswordCard: {
     title: "Mot de passe",

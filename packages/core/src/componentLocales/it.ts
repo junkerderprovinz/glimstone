@@ -217,7 +217,7 @@ export const it: ComponentWords = {
     title: "Accesso",
     label: "Richiedi l'accesso",
     hint: "Se è disattivato, {app} si apre senza password per chiunque sia nella tua rete. Ciò che conserva resta cifrato.",
-    off: "Chiunque sia nella tua rete può aprire {app}. Attiva l'accesso per cambiare la password, le passkey o i servizi.",
+    off: "Chiunque sia nella tua rete può aprire {app}. Attiva l'accesso per cambiare le passkey o i servizi.",
   },
   appPasswordCard: {
     title: "Password",

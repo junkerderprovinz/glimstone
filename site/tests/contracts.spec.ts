@@ -9198,7 +9198,7 @@ test.describe("SignInTile", () => {
     expect(kept.map((k) => k.slice(k.indexOf("notice-")))).toEqual([`notice-passkeys-unavailable-${at.host}`]);
   });
 
-  test("[signin-tile-switch] turning the sign-in off asks for the password and leaves only the switch", async ({ page }) => {
+  test("[signin-tile-switch] turning the sign-in off asks for the password and leaves the password beside the switch", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const name = "SignInTileSwitch";
     const cards = demo(page, name).locator("[data-signin-card]");
@@ -9212,8 +9212,16 @@ test.describe("SignInTile", () => {
     await page.keyboard.press("Enter");
     await expect(ask).toHaveCount(0);
     await expect(toggle).toHaveAttribute("aria-checked", "false");
-    await expect(cards).toHaveCount(1);
+    await expect(cards).toHaveCount(2);
     await expect(cardOf(page, "signIn", name).locator(".glim-signin-tile-text")).toContainText("Bravo");
+    const password = cardOf(page, "password", name);
+    await password.getByRole("button", { name: "Change", exact: true }).click();
+    await password.getByLabel("Current password", { exact: true }).fill("letmein");
+    await password.getByLabel("New password", { exact: true }).fill("a longer password");
+    await password.getByLabel("Confirm password", { exact: true }).fill("a longer password");
+    await password.getByRole("button", { name: "Save password" }).click();
+    await expect(demo(page, name).locator('[data-hook="said"]')).toHaveText("Password saved. Every other session has ended.");
+    await expect(cards).toHaveCount(2);
     await toggle.click();
     await expect(cards).toHaveCount(3);
   });

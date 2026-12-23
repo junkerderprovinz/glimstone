@@ -208,7 +208,7 @@ export const cs: ComponentWords = {
     title: "Přihlašování",
     label: "Vyžadovat přihlášení",
     hint: "Když je to vypnuté, {app} se otevře bez hesla každému v tvé síti. Co ukládá, zůstává zašifrované.",
-    off: "{app} může otevřít každý v tvé síti. Když chceš změnit heslo, přístupové klíče nebo služby, zapni přihlašování.",
+    off: "{app} může otevřít každý v tvé síti. Když chceš změnit přístupové klíče nebo služby, zapni přihlašování.",
   },
   appPasswordCard: {
     title: "Heslo",
