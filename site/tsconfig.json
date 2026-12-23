@@ -44,6 +44,6 @@
       "@glimstone/vue/FloatingPanel": ["../packages/vue/src/entries/floatingpanel.ts"]
     }
   },
-  "include": ["src", "tests", "test", "vite.config.ts", "playwright.config.ts"],
+  "include": ["src", "example", "tests", "test", "vite.config.ts", "vite.example.config.ts", "playwright.config.ts"],
   "exclude": ["src/solid", "src/solid-demos", "src/blocks/solid", "src/svelte", "src/svelte-demos", "src/blocks/svelte"]
 }

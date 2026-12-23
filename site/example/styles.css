@@ -1,0 +1,81 @@
+/* The frame around the pages. Everything on them comes from GlimStone. */
+
+html {
+  background: var(--stone-ground);
+  color: var(--stone-text);
+  font-family: var(--font-sans);
+  scrollbar-gutter: stable;
+}
+body { margin: 0; }
+
+.frame {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: var(--page-gutter);
+}
+.rail {
+  position: sticky;
+  top: var(--page-gutter);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: 14rem;
+  height: calc(100dvh - 2 * var(--page-gutter));
+  padding: var(--space-6);
+}
+.rail[data-narrow] { width: var(--rail-narrow); }
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-6) var(--space-8);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.brand > svg { width: 104px; height: 104px; color: var(--accent-glyph, var(--accent)); }
+.rail[data-narrow] .brand > svg { width: 44px; height: 44px; }
+.spacer { flex: 1; }
+
+.page {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  min-width: 0;
+}
+.text { margin: 0; color: var(--stone-text-sub); font-size: var(--text-body); }
+.under > button { width: 100%; }
+
+/* The bottom bar: transparent over the app's ground, with its card inset. */
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  padding: var(--space-4) 1rem calc(1rem + env(safe-area-inset-bottom));
+  background: var(--stone-ground);
+}
+.bar > div {
+  display: flex;
+  height: 48px;
+}
+.bar a {
+  flex: 1;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+}
+.bar a > svg { width: 28px; height: 28px; }
+
+@media (width < 48rem) {
+  .rail { display: none; }
+  .frame { padding: 1rem 1rem 6.5rem; }
+  .page { gap: 1.75rem; }
+}
+@media (width >= 48rem) {
+  .bar { display: none; }
+}

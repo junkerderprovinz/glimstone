@@ -1,0 +1,354 @@
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { DESKTOP_QUERY, mediaMatches, subscribeMedia } from "@glimstone/core";
+import {
+  Badge,
+  Button,
+  Card,
+  ConfirmButton,
+  FieldRow,
+  FieldRowGroup,
+  GlyphField,
+  IconButton,
+  InstanceCard,
+  InstanceGroup,
+  ListCard,
+  ListRow,
+  PageHead,
+  Selector,
+  SettingsNav,
+  SidebarCard,
+  SidebarRow,
+  StatusSummary,
+  TextField,
+  Toggle,
+  UnitField,
+  useLabelMode,
+  Window,
+} from "@glimstone/react";
+import { Glyph } from "../src/glyph";
+import { LOOK_AXES, LOOK_GROUPS } from "../src/lookAxes";
+import { useLook } from "../src/look";
+import { ADD_PLACES, CONFLICTS, FOLDERS, INSTANCES, timeUnits, type AddPlace, type Folder, type Instance, type TimeUnit } from "./data";
+
+const WINDOW_TEXT = { cancel: "Cancel", close: "Close" };
+const LOGO = <Glyph name="IconBolt" size={36} />;
+const GROUP_HINT = "Every device this app runs on. Open leads to its page.";
+
+const go = (path: string) => {
+  location.hash = path;
+};
+
+function useRoute() {
+  const [route, setRoute] = useState(location.hash.slice(1) || "/");
+  useEffect(() => {
+    const follow = () => {
+      setRoute(location.hash.slice(1) || "/");
+      scrollTo(0, 0);
+    };
+    addEventListener("hashchange", follow);
+    return () => removeEventListener("hashchange", follow);
+  }, []);
+  return route;
+}
+
+const followWidth = (changed: () => void) => subscribeMedia(DESKTOP_QUERY, changed);
+const useDesktop = () => useSyncExternalStore(followWidth, () => mediaMatches(DESKTOP_QUERY));
+
+function Head({ title, line, children }: { title: string; line?: string; children?: ReactNode }) {
+  return (
+    <PageHead title={title} logo={LOGO} line={line} settingsHref="#/settings">
+      {children}
+    </PageHead>
+  );
+}
+
+function Instances({ list, place, onRemove }: { list: Instance[]; place: "overview" | "page"; onRemove?: (id: string) => void }) {
+  const desktop = useDesktop();
+  return (
+    <InstanceGroup title="Instances" hint={GROUP_HINT} place={place} hueIndex={0}>
+      {list.map((p, i) => (
+        <InstanceCard
+          key={p.id}
+          logo={LOGO}
+          name={p.name}
+          eyebrow={p.eyebrow}
+          system={p.system}
+          badges={
+            <>
+              {p.route && <Badge tone="neutral">{p.route}</Badge>}
+              <Badge tone={p.state.tone}>{p.state.label}</Badge>
+            </>
+          }
+          facts={p.facts}
+          figures={p.figures}
+          problem={p.problem}
+          note={p.note}
+          actions={onRemove && !p.own && <ConfirmButton label="Remove" labelKey="remove" onConfirm={() => onRemove(p.id)} />}
+          onOpen={p.opens ? () => go(`/instances/${p.id}`) : undefined}
+          opensWhole={!desktop}
+          hueIndex={i}
+        />
+      ))}
+    </InstanceGroup>
+  );
+}
+
+interface FolderList {
+  folders: Folder[];
+  add: (name: string) => void;
+  remove: (folder: Folder) => void;
+  addPlace: AddPlace;
+}
+
+function Folders({ folders, add, remove, addPlace }: FolderList) {
+  const [filter, setFilter] = useState("");
+  const [name, setName] = useState<string | null>(null);
+  const shown = folders.filter((f) => f.name.toLowerCase().includes(filter.trim().toLowerCase()));
+  const open = () => setName("");
+  const under = addPlace === "under" && folders.length > 0;
+  return (
+    <>
+      <ListCard
+        title="Folders"
+        hint="What the devices keep in step."
+        empty={folders.length === 0}
+        emptyTitle="No folders yet"
+        glyph={<Glyph name="IconFolder" />}
+        search={<GlyphField glyph={<Glyph name="IconSearch" />} label="Filter folders" value={filter} onChange={(e) => setFilter(e.target.value)} />}
+        noMatch={shown.length === 0 ? "No folder matches" : undefined}
+        onAdd={under ? undefined : open}
+        addLabel="Add folder"
+        hueIndex={1}
+      >
+        {shown.map((f) => (
+          <ListRow
+            key={f.name}
+            name={f.name}
+            meta={f.path}
+            tile={<Glyph name="IconFolder" />}
+            value={f.size}
+            remove={{ label: "Remove", labelKey: "remove", onClick: () => remove(f) }}
+          />
+        ))}
+      </ListCard>
+      {under && (
+        <div className="under">
+          <Button label="Add folder" labelKey="add" onClick={open} />
+        </div>
+      )}
+      {name !== null && (
+        <Window
+          title="Add folder"
+          text={WINDOW_TEXT}
+          closeOnBackdrop={!name}
+          actions={[{ label: "Add", labelKey: "add", primary: true, disabled: !name.trim(), onClick: () => add(name.trim()) }]}
+          onClose={() => setName(null)}
+        >
+          <FieldRow label="Name">
+            <TextField width="medium" value={name} onChange={(e) => setName(e.target.value)} />
+          </FieldRow>
+        </Window>
+      )}
+    </>
+  );
+}
+
+function AddPlaceCard({ place, onPlace }: { place: AddPlace; onPlace: (place: AddPlace) => void }) {
+  return (
+    <Card title="Open question" hueIndex={2}>
+      <p className="text">Where does Add stand in a list that has entries? The choice below moves it in the list above.</p>
+      <Selector label="Where Add stands" items={ADD_PLACES} value={place} onChange={onPlace} activation="manual" />
+    </Card>
+  );
+}
+
+function SyncCard() {
+  const [conflict, setConflict] = useState("newest");
+  const [every, setEvery] = useState({ amount: 15, unit: "minute" as TimeUnit });
+  const [keep, setKeep] = useState({ amount: 30, unit: "day" as TimeUnit });
+  return (
+    <Card title="Sync" hueIndex={2}>
+      <FieldRowGroup>
+        <FieldRow label="When both sides changed" wide>
+          <Selector label="When both sides changed" items={CONFLICTS} value={conflict} onChange={setConflict} activation="manual" size="sm" />
+        </FieldRow>
+        <FieldRow label="Look for changes every">
+          <UnitField value={every.amount} onChange={(amount) => setEvery({ ...every, amount })} unit={every.unit} onUnitChange={(unit) => setEvery({ ...every, unit })} units={timeUnits(every.amount, ["minute", "hour", "day"])} unitLabel="Unit" min={1} />
+        </FieldRow>
+        <FieldRow label="Keep old versions for" hint="0 keeps none.">
+          <UnitField value={keep.amount} onChange={(amount) => setKeep({ ...keep, amount })} unit={keep.unit} onUnitChange={(unit) => setKeep({ ...keep, unit })} units={timeUnits(keep.amount, ["day", "week"])} unitLabel="Unit" />
+        </FieldRow>
+      </FieldRowGroup>
+    </Card>
+  );
+}
+
+function LookCards() {
+  const look = useLook();
+  return LOOK_GROUPS.map((group, i) => (
+    <Card key={group} title={group} hueIndex={i}>
+      <FieldRowGroup>
+        {LOOK_AXES.filter((a) => a.group === group && (a.shown?.(look) ?? true)).map(({ id, label, hint, kind, Control }) => (
+          <FieldRow key={id} label={label} hint={typeof hint === "function" ? hint(look) : hint} wide={kind === "choice"}>
+            {kind === "choice" ? <Control label={label} size="sm" /> : <Control />}
+          </FieldRow>
+        ))}
+      </FieldRowGroup>
+    </Card>
+  ));
+}
+
+function NotificationsPage() {
+  const [services, setServices] = useState<string[]>([]);
+  const add = () => setServices((s) => [...s, `Mail ${s.length + 1}`]);
+  return (
+    <ListCard
+      title="Services"
+      empty={services.length === 0}
+      emptyTitle="No services yet"
+      emptyHint="Messages go out through a service, such as mail or a chat."
+      glyph={<Glyph name="IconNotifications" />}
+      actions={services.length === 0 && <Button label="Import" labelKey="import" onClick={add} />}
+      onAdd={add}
+      hueIndex={0}
+    >
+      {services.map((s) => (
+        <ListRow key={s} name={s} tile={<Glyph name="IconNotifications" />} actions={<Toggle checked onChange={() => {}} label={s} />} remove={{ label: "Remove", labelKey: "remove", onClick: () => setServices((all) => all.filter((x) => x !== s)) }} />
+      ))}
+    </ListCard>
+  );
+}
+
+const SETTINGS = [
+  {
+    title: "Pages",
+    items: [
+      { id: "folders", label: "Folders", glyph: <Glyph name="IconFolder" /> },
+      { id: "instances", label: "Instances", glyph: <Glyph name="IconServer" /> },
+    ],
+  },
+  {
+    title: "App",
+    items: [
+      { id: "notifications", label: "Notifications", glyph: <Glyph name="IconNotifications" /> },
+      { id: "look", label: "Look", glyph: <Glyph name="IconTabLook" /> },
+    ],
+  },
+].map((g) => ({ ...g, items: g.items.map((p) => ({ ...p, href: `#/settings/${p.id}` })) }));
+
+export function App() {
+  const route = useRoute();
+  const narrowRail = useLabelMode("sidebar") === "glyph";
+  const [folders, setFolders] = useState(FOLDERS);
+  const [instances, setInstances] = useState(INSTANCES);
+  const [pinned, setPinned] = useState({ folders: true, instances: true });
+  const [addPlace, setAddPlace] = useState<AddPlace>("card");
+  const [, area = "", part] = route.split("/");
+
+  const list: FolderList = {
+    folders,
+    add: (name) => setFolders((all) => [...all, { name, path: `/data/${name.toLowerCase()}`, size: "0 B" }]),
+    remove: (folder) => setFolders((all) => all.filter((f) => f !== folder)),
+    addPlace,
+  };
+  const drop = (id: string) => setInstances((all) => all.filter((p) => p.id !== id));
+  const places = [
+    { path: "", label: "Overview", glyph: "IconDashboard" },
+    ...(pinned.folders ? [{ path: "folders", label: "Folders", glyph: "IconFolder" }] : []),
+    ...(pinned.instances ? [{ path: "instances", label: "Instances", glyph: "IconServer" }] : []),
+  ];
+
+  let page: ReactNode;
+  if (area === "folders") {
+    page = (
+      <>
+        <Head title="Folders" />
+        <Folders {...list} />
+        <AddPlaceCard place={addPlace} onPlace={setAddPlace} />
+      </>
+    );
+  } else if (area === "instances" && part) {
+    const peer = instances.find((p) => p.id === part);
+    page = (
+      <>
+        <PageHead title={peer?.name ?? "Instances"} hint="One of the devices this app runs on." line={peer?.state.label} lineTone={peer && ["fail", "warn"].includes(peer.state.tone) ? "warn" : undefined} backHref="#/instances">
+          <IconButton tip="Edit" glyph={<Glyph name="IconPencil" />} onClick={() => {}} />
+        </PageHead>
+        {peer && (
+          <Card title="Details" hueIndex={instances.indexOf(peer)}>
+            <FieldRow label="Kind" value={peer.eyebrow} />
+            {peer.system && <FieldRow label="System" value={peer.system} />}
+            {peer.facts?.[0] && <FieldRow label="Version" value={peer.facts[0]} />}
+            <FieldRow label="State" value={peer.state.label} />
+          </Card>
+        )}
+      </>
+    );
+  } else if (area === "instances") {
+    page = (
+      <>
+        <Head title="Instances" />
+        <Instances list={instances} place="page" onRemove={drop} />
+      </>
+    );
+  } else if (area === "settings") {
+    page = (
+      <>
+        {!part && <PageHead title="Settings" backHref="#/" />}
+        <SettingsNav label="Settings" groups={SETTINGS} value={part ?? null} backHref="#/settings">
+          <div className="page">
+            {part === "folders" && (
+              <SidebarCard checked={pinned.folders} onChange={(on) => setPinned({ ...pinned, folders: on })} name="Folders" value={folders.length} onOpen={() => go("/folders")} hueIndex={0}>
+                <Folders {...list} />
+              </SidebarCard>
+            )}
+            {part === "folders" && <SyncCard />}
+            {part === "instances" && (
+              <SidebarCard checked={pinned.instances} onChange={(on) => setPinned({ ...pinned, instances: on })} name="Instances" onOpen={() => go("/instances")} hueIndex={0}>
+                <Instances list={instances} place="page" onRemove={drop} />
+              </SidebarCard>
+            )}
+            {part === "notifications" && <NotificationsPage />}
+            {part === "look" && <LookCards />}
+          </div>
+        </SettingsNav>
+      </>
+    );
+  } else {
+    page = (
+      <>
+        <Head title="Overview" line="Last sync 2 minutes ago">
+          <IconButton tip="Sync now" glyph={<Glyph name="IconRefresh" />} onClick={() => {}} />
+        </Head>
+        <StatusSummary tone="warn" title="The laptop has not answered since yesterday" detail="Everything else is in step." />
+        <Instances list={instances} place="overview" />
+      </>
+    );
+  }
+
+  return (
+    <div className="frame">
+      <nav className="rail glim-sidebar" aria-label="Main" data-narrow={narrowRail ? "" : undefined}>
+        <div className="brand">
+          {LOGO}
+          {!narrowRail && "Sample"}
+        </div>
+        {places.map((p, i) => (
+          <SidebarRow key={p.path} label={p.label} glyph={<Glyph name={p.glyph} />} href={`#/${p.path}`} active={area === p.path} hueIndex={i} />
+        ))}
+        <span className="spacer" />
+        <SidebarRow label="Settings" glyph={<Glyph name="IconGear" />} href="#/settings/folders" active={area === "settings"} hueIndex={places.length} />
+      </nav>
+      <main className="page">{page}</main>
+      <nav className="bar" aria-label="Main">
+        <div className="glim-sidebar">
+          {places.map((p) => (
+            <a key={p.path} href={`#/${p.path}`} aria-label={p.label} aria-current={area === p.path ? "page" : undefined} className={`glim-nav-row glim-nav-row--centred${area === p.path ? " glim-active" : ""}`}>
+              <Glyph name={p.glyph} />
+            </a>
+          ))}
+        </div>
+      </nav>
+    </div>
+  );
+}
