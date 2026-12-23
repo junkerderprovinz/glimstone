@@ -19,6 +19,7 @@ import {
   SidebarCard,
   SidebarRow,
   StatusSummary,
+  TextArea,
   TextField,
   Toggle,
   UnitField,
@@ -183,6 +184,24 @@ function SyncCard() {
   );
 }
 
+function ExclusionsCard() {
+  const [text, setText] = useState("");
+  return (
+    <Card title="Exclusions" hueIndex={3}>
+      <TextArea
+        label="Exclusions"
+        mono
+        rows={3}
+        intro="Files and folders, one pattern per line"
+        placeholder={"*.tmp\n**/cache/**"}
+        hint="*.tmp matches every file with that extension, **/cache/** everything in folders named cache."
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+    </Card>
+  );
+}
+
 function LookCards() {
   const look = useLook();
   return LOOK_GROUPS.map((group, i) => (
@@ -298,11 +317,12 @@ export function App() {
         <SettingsNav label="Settings" groups={SETTINGS} value={part ?? null} backHref="#/settings">
           <div className="page">
             {part === "folders" && (
-              <SidebarCard checked={pinned.folders} onChange={(on) => setPinned({ ...pinned, folders: on })} name="Folders" value={folders.length} onOpen={() => go("/folders")} hueIndex={0}>
+              <SidebarCard checked={pinned.folders} onChange={(on) => setPinned({ ...pinned, folders: on })} name="Folders" onOpen={() => go("/folders")} hueIndex={0}>
                 <Folders {...list} />
               </SidebarCard>
             )}
             {part === "folders" && <SyncCard />}
+            {part === "folders" && <ExclusionsCard />}
             {part === "instances" && (
               <SidebarCard checked={pinned.instances} onChange={(on) => setPinned({ ...pinned, instances: on })} name="Instances" onOpen={() => go("/instances")} hueIndex={0}>
                 <Instances list={instances} place="page" onRemove={drop} />

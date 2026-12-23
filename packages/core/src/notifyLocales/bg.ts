@@ -91,7 +91,8 @@ export const bg: NotifyCardText = {
     appriseUrl: "URL на Apprise API",
     appriseTags: "Етикети (по избор)",
     appriseUrls: "Адреси на Apprise (по избор)",
-    appriseUrlsHint: "По един адрес на ред, например tgram:// за Telegram. Тогава API URL-ът завършва на /notify, без ключ.",
+    appriseUrlsIntro: "По един адрес на ред",
+    appriseUrlsHint: "Тогава API URL-ът завършва на /notify, без ключ.",
     pingUrl: "URL за пинг"
   },
   problems: {

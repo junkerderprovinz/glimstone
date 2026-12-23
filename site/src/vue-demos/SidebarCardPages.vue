@@ -1,24 +1,25 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Card, FieldRow, ListRow, SidebarCard } from "@glimstone/vue";
+import { Card, FieldRow, ListRow, SidebarCard, Toggle } from "@glimstone/vue";
 import { Glyph } from "../vue/glyph";
 import { FOLDERS } from "../pagePartsData";
 
-// Folders shows its count and a second row, Instances nothing but the switch.
+// Folders has a row of its own, Instances nothing but the switch.
 const folders = ref(true);
 const instances = ref(false);
+const sizes = ref(true);
 const said = ref("Nothing yet");
 </script>
 
 <template>
   <div style="display: grid; gap: 32px; width: 100%; padding-top: 12px">
     <section data-page="folders" style="display: grid; gap: 32px">
-      <SidebarCard v-model="folders" name="Folders" :value="FOLDERS.length" :hue-index="0" @open="said = 'Opened Folders'">
-        <template #rows><FieldRow label="Drives" :value="2" /></template>
+      <SidebarCard v-model="folders" name="Folders" :hue-index="0" @open="said = 'Opened Folders'">
+        <template #rows><FieldRow label="Show sizes"><Toggle v-model="sizes" /></FieldRow></template>
         <Card title="Folders" :hue-index="1">
           <ListRow v-for="f in FOLDERS" :key="f.name" :name="f.name">
             <template #tile><Glyph name="IconFolder" /></template>
-            <template #value>{{ f.size }}</template>
+            <template v-if="sizes" #value>{{ f.size }}</template>
           </ListRow>
         </Card>
       </SidebarCard>

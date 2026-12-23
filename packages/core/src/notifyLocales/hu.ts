@@ -91,7 +91,8 @@ export const hu: NotifyCardText = {
     appriseUrl: "Apprise API URL",
     appriseTags: "Címkék (opcionális)",
     appriseUrls: "Apprise-címek (nem kötelező)",
-    appriseUrlsHint: "Soronként egy cím, például tgram:// a Telegramhoz. Az API URL ilyenkor /notify-ra végződik, kulcs nélkül.",
+    appriseUrlsIntro: "Soronként egy cím",
+    appriseUrlsHint: "Az API URL ilyenkor /notify-ra végződik, kulcs nélkül.",
     pingUrl: "Ping URL"
   },
   problems: {

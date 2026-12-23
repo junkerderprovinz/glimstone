@@ -3,7 +3,6 @@ import { DESKTOP_QUERY, SIDEBAR_CARD_TEXT, type SidebarCardText } from "@glimsto
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { FieldRow } from "./FieldRow.tsx";
-import { Pill } from "./Pill.tsx";
 import { Toggle } from "./Toggle.tsx";
 import { useMedia } from "./useMedia.ts";
 
@@ -16,13 +15,11 @@ export interface SidebarCardProps {
   checked: boolean;
   /** Called with the flipped value when the switch is pressed. */
   onChange: (next: boolean) => void;
-  /** The page's name. Its row stands under the switch while there is something to show in it. */
+  /** The page's name, on the row with Open. */
   name: string;
   /** What the switch does, drawn as an "(i)" beside it. */
   hint?: string;
-  /** A figure in the page's row, such as how many entries the page has. */
-  value?: string | number;
-  /** Goes to the page. Open stands in the page's row while the page is in the sidebar. */
+  /** Goes to the page. The row with Open stands while the page is in the sidebar. */
   onOpen?: () => void;
   /** Whether the window shows the sidebar. Left out, it follows the window's width, from 48rem on. */
   sidebar?: boolean;
@@ -36,20 +33,18 @@ export interface SidebarCardProps {
   children?: ReactNode;
 }
 
-export function SidebarCard({ checked, onChange, name, hint, value, onOpen, sidebar, hueIndex, text = SIDEBAR_CARD_TEXT, rows, children }: SidebarCardProps) {
+export function SidebarCard({ checked, onChange, name, hint, onOpen, sidebar, hueIndex, text = SIDEBAR_CARD_TEXT, rows, children }: SidebarCardProps) {
   const media = useMedia(DESKTOP_QUERY);
   if (!(sidebar ?? media)) return <>{children}</>;
-  const open = checked && onOpen;
   return (
     <>
       <Card data-glim="SidebarCard" title={text.title} hueIndex={hueIndex}>
         <FieldRow label={text.label} hint={hint}>
           <Toggle checked={checked} onChange={onChange} />
         </FieldRow>
-        {(value !== undefined || open) && (
+        {checked && onOpen && (
           <FieldRow label={name}>
-            {value !== undefined && <Pill className="glim-num">{value}</Pill>}
-            {open && <Button label={text.open} labelKey="open" onClick={onOpen} />}
+            <Button label={text.open} labelKey="open" onClick={onOpen} />
           </FieldRow>
         )}
         {rows}

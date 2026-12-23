@@ -1049,7 +1049,8 @@
   }
   /* Opacity alone does not show keyboard focus (WCAG 2.2 SC 2.4.7), so focus
      gets the same outline as every other control; hover draws no line. */
-  .glim-info-icon:hover {
+  .glim-info-icon:hover,
+  .glim-sel-seg > .glim-info-icon {
     opacity: 1;
   }
   .glim-info-icon:focus-visible {
@@ -10904,9 +10905,7 @@
     color: var(--status-fail-text);
     font-size: var(--text-subline);
   }
-  /* The line opens instead of pushing the form down at once, and closes the
-     same way once the value is fixed: the field keeps it a moment with
-     data-closing. Without motion a closing line is gone at once. */
+  /* The field keeps a closing line a moment, so the form does not jump. */
   .glim-field-error[data-closing] { display: none; }
   @media (prefers-reduced-motion: no-preference) {
     :root:not([data-motion="off"]) .glim-field-error { animation: glim-error-open var(--motion-wipe-dur) var(--motion-ease) backwards; }
@@ -10931,7 +10930,7 @@
   @keyframes glim-error-close { from { max-height: 1.5rem; } to { max-height: 0; margin-top: 0; opacity: 0; translate: 0 -4px; } }
   @keyframes glim-error-open-row { from { max-height: 0; margin-top: calc(-1 * var(--space-3)); opacity: 0; translate: 0 -4px; } to { max-height: 1.5rem; } }
   @keyframes glim-error-close-row { from { max-height: 1.5rem; } to { max-height: 0; margin-top: calc(-1 * var(--space-3)); opacity: 0; translate: 0 -4px; } }
-  /* A line that only informs (fieldNoteView) sits where an error would, in the quiet ink. */
+  /* A line that only informs (fieldNoteView) sits where an error would. */
   .glim-field-note {
     display: block;
     flex-basis: 100%;
@@ -10939,6 +10938,16 @@
     color: var(--stone-text-sub);
     font-size: var(--text-subline);
   }
+  .glim-field-intro {
+    display: flex;
+    flex-basis: 100%;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  /* A card and a row have a gap. */
+  .glim-panel > .glim-field-intro { margin-bottom: calc(var(--space-2) - var(--space-8)); }
+  .glim-field-row-controls > .glim-field-intro { margin-bottom: calc(var(--space-2) - var(--space-4)); }
 }
 
 /* Collapsible and Accordion: a row that opens the text under it. The row has

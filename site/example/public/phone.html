@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GlimStone sample app on a phone</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { display: grid; min-height: 100dvh; margin: 0; place-items: center; background: #808080; }
+      iframe { width: 390px; height: min(844px, 100dvh); border: 0; border-radius: 24px; }
+    </style>
+  </head>
+  <body>
+    <iframe src="./index.html" title="GlimStone sample app"></iframe>
+    <script>
+      // A phone's scrollbar takes no width, unlike a desktop browser's.
+      const frame = document.querySelector("iframe");
+      frame.addEventListener("load", () => (frame.contentDocument.documentElement.style.scrollbarWidth = "none"));
+    </script>
+  </body>
+</html>

@@ -1,20 +1,21 @@
 import { useState } from "react";
-import { Card, FieldRow, ListRow, SidebarCard } from "@glimstone/react";
+import { Card, FieldRow, ListRow, SidebarCard, Toggle } from "@glimstone/react";
 import { Glyph } from "../glyph";
 import { FOLDERS } from "../pagePartsData";
 
-// Folders shows its count and a second row, Instances nothing but the switch.
+// Folders has a row of its own, Instances nothing but the switch.
 export default function SidebarCardPages() {
   const [folders, setFolders] = useState(true);
   const [instances, setInstances] = useState(false);
+  const [sizes, setSizes] = useState(true);
   const [said, setSaid] = useState("Nothing yet");
   return (
     <div style={{ display: "grid", gap: 32, width: "100%", paddingTop: 12 }}>
       <section data-page="folders" style={{ display: "grid", gap: 32 }}>
-        <SidebarCard checked={folders} onChange={setFolders} name="Folders" value={FOLDERS.length} onOpen={() => setSaid("Opened Folders")} rows={<FieldRow label="Drives" value={2} />} hueIndex={0}>
+        <SidebarCard checked={folders} onChange={setFolders} name="Folders" onOpen={() => setSaid("Opened Folders")} rows={<FieldRow label="Show sizes"><Toggle checked={sizes} onChange={setSizes} /></FieldRow>} hueIndex={0}>
           <Card title="Folders" hueIndex={1}>
             {FOLDERS.map((f) => (
-              <ListRow key={f.name} name={f.name} tile={<Glyph name="IconFolder" />} value={f.size} />
+              <ListRow key={f.name} name={f.name} tile={<Glyph name="IconFolder" />} value={sizes ? f.size : undefined} />
             ))}
           </Card>
         </SidebarCard>

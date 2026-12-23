@@ -105,7 +105,6 @@ import { SidebarCard } from "@glimstone/react";
   checked={pinned}
   onChange={setPinned}
   name={t("folders")}
-  value={folders.length}
   onOpen={() => go("/folders")}
   text={componentText(lang).sidebarCard}
 >
@@ -116,10 +115,7 @@ import { SidebarCard } from "@glimstone/react";
       <ul>
         <li>Switching it off never takes the page away. It then stands right here, below the card.</li>
         <li>While the page is in the sidebar, the row with its name leads there, so the page does not show twice.</li>
-        <li>
-          A figure such as the number of entries stands in that row all the time. Without a figure the row comes and goes
-          with the entry.
-        </li>
+        <li>The card counts nothing. How many entries the page holds is said on the page.</li>
         <li>
           <code>rows</code> takes further rows. A module with nothing to add leaves them out.
         </li>

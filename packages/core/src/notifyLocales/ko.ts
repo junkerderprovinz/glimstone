@@ -91,7 +91,8 @@ export const ko: NotifyCardText = {
     appriseUrl: "Apprise API URL",
     appriseTags: "태그(선택 사항)",
     appriseUrls: "Apprise 주소(선택)",
-    appriseUrlsHint: "한 줄에 주소 하나씩, 예를 들어 Telegram은 tgram://. 이때 API URL은 키 없이 /notify로 끝납니다.",
+    appriseUrlsIntro: "한 줄에 주소 하나씩",
+    appriseUrlsHint: "이때 API URL은 키 없이 /notify로 끝납니다.",
     pingUrl: "ping URL"
   },
   problems: {

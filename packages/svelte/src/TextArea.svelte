@@ -8,6 +8,10 @@
     /** Sets the text in monospace. */
     mono?: boolean;
     width?: FieldWidth;
+    /** What goes into the field, over it, such as "One pattern per line". */
+    intro?: string;
+    /** What the text does, drawn as an "(i)" beside the intro. */
+    hint?: string;
     /** Why the value cannot stand, as a line under the field until it is fixed. */
     error?: string;
     class?: string;
@@ -17,8 +21,9 @@
 </script>
 
 <script lang="ts">
-  import { fieldErrorView, fitTextArea, textFieldClass } from "@glimstone/core";
+  import { fieldErrorView, fieldIntroView, fitTextArea, textFieldClass } from "@glimstone/core";
   import FieldErrorLine from "./FieldErrorLine.svelte";
+  import InfoBubble from "./InfoBubble.svelte";
   import { useFieldName } from "./fieldName.js";
 
   // A few lines of text in the look of a TextField, bound with `bind:value`.
@@ -27,6 +32,8 @@
     label,
     mono,
     width,
+    intro,
+    hint,
     error,
     class: className,
     id,
@@ -39,7 +46,8 @@
 
   const name = useFieldName(() => label);
   const own = $props.id();
-  const err = $derived(fieldErrorView(error, id ?? own, describedBy ?? undefined));
+  const lead = $derived(fieldIntroView(intro, id ?? own, describedBy ?? undefined));
+  const err = $derived(fieldErrorView(error, id ?? own, lead.describedBy));
 
   $effect(() => {
     void value;
@@ -47,6 +55,12 @@
   });
 </script>
 
+{#if lead.introId}
+  <span class="glim-field-intro">
+    <span id={lead.introId} class="glim-eyebrow">{intro}</span>
+    {#if hint}<InfoBubble tip={hint} />{/if}
+  </span>
+{/if}
 <textarea
   data-glim="TextArea"
   aria-label={name()}

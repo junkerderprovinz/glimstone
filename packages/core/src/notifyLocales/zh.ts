@@ -91,7 +91,8 @@ export const zh: NotifyCardText = {
     appriseUrl: "Apprise API URL",
     appriseTags: "标签（可选）",
     appriseUrls: "Apprise 地址（可选）",
-    appriseUrlsHint: "每行一个地址，例如 Telegram 用 tgram://。此时 API 网址以 /notify 结尾，不带密钥。",
+    appriseUrlsIntro: "每行一个地址",
+    appriseUrlsHint: "此时 API 网址以 /notify 结尾，不带密钥。",
     pingUrl: "ping 网址"
   },
   problems: {

@@ -91,7 +91,8 @@ export const lt: NotifyCardText = {
     appriseUrl: "Apprise API URL",
     appriseTags: "Žymos (neprivaloma)",
     appriseUrls: "Apprise adresai (nebūtina)",
-    appriseUrlsHint: "Vienas adresas eilutėje, pavyzdžiui, tgram:// Telegram. Tada API URL baigiasi /notify, be rakto.",
+    appriseUrlsIntro: "Vienas adresas eilutėje",
+    appriseUrlsHint: "Tada API URL baigiasi /notify, be rakto.",
     pingUrl: "Ping URL"
   },
   problems: {

@@ -91,7 +91,8 @@ export const he: NotifyCardText = {
     appriseUrl: "כתובת ה-URL של Apprise API",
     appriseTags: "תגיות (אופציונלי)",
     appriseUrls: "כתובות Apprise (רשות)",
-    appriseUrlsHint: "כתובת אחת בכל שורה, למשל tgram:// עבור Telegram. אז כתובת ה-API מסתיימת ב-/notify, בלי מפתח.",
+    appriseUrlsIntro: "כתובת אחת בכל שורה",
+    appriseUrlsHint: "אז כתובת ה-API מסתיימת ב-/notify, בלי מפתח.",
     pingUrl: "כתובת ping"
   },
   problems: {

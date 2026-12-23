@@ -1,19 +1,20 @@
 import { createSignal, For } from "solid-js";
-import { Card, FieldRow, ListRow, SidebarCard } from "@glimstone/solid";
+import { Card, FieldRow, ListRow, SidebarCard, Toggle } from "@glimstone/solid";
 import { Glyph } from "../solid/glyph";
 import { FOLDERS } from "../pagePartsData";
 
-// Folders shows its count and a second row, Instances nothing but the switch.
+// Folders has a row of its own, Instances nothing but the switch.
 export default function SidebarCardPages() {
   const [folders, setFolders] = createSignal(true);
   const [instances, setInstances] = createSignal(false);
+  const [sizes, setSizes] = createSignal(true);
   const [said, setSaid] = createSignal("Nothing yet");
   return (
     <div style={{ display: "grid", gap: "32px", width: "100%", "padding-top": "12px" }}>
       <section data-page="folders" style={{ display: "grid", gap: "32px" }}>
-        <SidebarCard checked={folders()} onChange={setFolders} name="Folders" value={FOLDERS.length} onOpen={() => setSaid("Opened Folders")} rows={<FieldRow label="Drives" value={2} />} hueIndex={0}>
+        <SidebarCard checked={folders()} onChange={setFolders} name="Folders" onOpen={() => setSaid("Opened Folders")} rows={<FieldRow label="Show sizes"><Toggle checked={sizes()} onChange={setSizes} /></FieldRow>} hueIndex={0}>
           <Card title="Folders" hueIndex={1}>
-            <For each={FOLDERS}>{(f) => <ListRow name={f.name} tile={<Glyph name="IconFolder" />} value={f.size} />}</For>
+            <For each={FOLDERS}>{(f) => <ListRow name={f.name} tile={<Glyph name="IconFolder" />} value={sizes() ? f.size : undefined} />}</For>
           </Card>
         </SidebarCard>
       </section>

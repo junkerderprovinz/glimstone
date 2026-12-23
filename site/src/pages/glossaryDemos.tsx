@@ -1507,7 +1507,7 @@ function SidebarCardDemo() {
   const [on, setOn] = useState(true);
   return (
     <div style={{ width: "100%", maxWidth: 420 }}>
-      <SidebarCard sidebar checked={on} onChange={setOn} name={t("Folders", "Ordner")} value={3} onOpen={() => {}} text={componentText(t("en", "de")).sidebarCard} />
+      <SidebarCard sidebar checked={on} onChange={setOn} name={t("Folders", "Ordner")} onOpen={() => {}} text={componentText(t("en", "de")).sidebarCard} />
     </div>
   );
 }

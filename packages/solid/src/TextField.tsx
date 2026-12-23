@@ -1,7 +1,8 @@
-import { createEffect, createUniqueId, mergeProps, on, splitProps, type JSX } from "solid-js";
-import { fieldErrorView, fitTextArea, textFieldClass, type FieldWidth } from "@glimstone/core";
+import { createEffect, createUniqueId, mergeProps, on, Show, splitProps, type JSX } from "solid-js";
+import { fieldErrorView, fieldIntroView, fitTextArea, textFieldClass, type FieldWidth } from "@glimstone/core";
 import { FieldErrorLine } from "./fieldErrorLine.tsx";
 import { useFieldName } from "./fieldName.ts";
+import { InfoBubble } from "./InfoBubble.tsx";
 
 export type { FieldWidth } from "@glimstone/core";
 
@@ -49,20 +50,35 @@ export interface TextAreaProps extends Omit<JSX.TextareaHTMLAttributes<HTMLTextA
   /** Sets the text in monospace. */
   mono?: boolean;
   width?: FieldWidth;
+  /** What goes into the field, over it, such as "One pattern per line". */
+  intro?: string;
+  /** What the text does, drawn as an "(i)" beside the intro. */
+  hint?: string;
   /** Why the value cannot stand, as a line under the field until it is fixed. */
   error?: string;
   class?: string;
 }
 
 export function TextArea(props: TextAreaProps) {
-  const [own, rest] = splitProps(props, ["label", "mono", "width", "error", "class", "id", "ref", "onInput", "aria-describedby"]);
+  const [own, rest] = splitProps(props, ["label", "mono", "width", "intro", "hint", "error", "class", "id", "ref", "onInput", "aria-describedby"]);
   const name = useFieldName(() => own.label);
   const fallback = createUniqueId();
-  const err = () => fieldErrorView(own.error, own.id ?? fallback, own["aria-describedby"]);
+  const lead = () => fieldIntroView(own.intro, own.id ?? fallback, own["aria-describedby"]);
+  const err = () => fieldErrorView(own.error, own.id ?? fallback, lead().describedBy);
   let area!: HTMLTextAreaElement;
   createEffect(on(() => rest.value, () => fitTextArea(area)));
   return (
     <>
+      <Show when={lead().introId}>
+        {(introId) => (
+          <span class="glim-field-intro">
+            <span id={introId()} class="glim-eyebrow">
+              {own.intro}
+            </span>
+            <Show when={own.hint}>{(hint) => <InfoBubble tip={hint()} />}</Show>
+          </span>
+        )}
+      </Show>
       <textarea
         data-glim="TextArea"
         aria-label={name()}

@@ -91,7 +91,8 @@ export const vi: NotifyCardText = {
     appriseUrl: "URL API Apprise",
     appriseTags: "Thẻ (tùy chọn)",
     appriseUrls: "Địa chỉ Apprise (tùy chọn)",
-    appriseUrlsHint: "Mỗi dòng một địa chỉ, ví dụ tgram:// cho Telegram. Khi đó URL API kết thúc bằng /notify, không có khóa.",
+    appriseUrlsIntro: "Mỗi dòng một địa chỉ",
+    appriseUrlsHint: "Khi đó URL API kết thúc bằng /notify, không có khóa.",
     pingUrl: "URL ping"
   },
   problems: {

@@ -91,7 +91,8 @@ export const es: NotifyCardText = {
     appriseUrl: "URL de la API de Apprise",
     appriseTags: "Etiquetas (opcional)",
     appriseUrls: "Direcciones de Apprise (opcional)",
-    appriseUrlsHint: "Una dirección por línea, por ejemplo tgram:// para Telegram. La URL de la API termina entonces en /notify, sin clave.",
+    appriseUrlsIntro: "Una dirección por línea",
+    appriseUrlsHint: "La URL de la API termina entonces en /notify, sin clave.",
     pingUrl: "URL de ping"
   },
   problems: {

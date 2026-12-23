@@ -290,7 +290,7 @@ function NotifyFormBody(props: { form: Accessor<NotifyForm>; ctx: Ctx }) {
         <NumberField min={1} max={65535} value={f().value} placeholder={f().placeholder} error={f().error} onChange={(e) => flow.set(f().path, e.currentTarget.value)} />
       </Match>
       <Match when={f().control === "area"}>
-        <TextArea mono={f().mono} value={f().value} placeholder={f().placeholder} error={f().error} onInput={(e) => flow.set(f().path, e.currentTarget.value)} />
+        <TextArea mono={f().mono} intro={f().intro} value={f().value} placeholder={f().placeholder} error={f().error} onInput={(e) => flow.set(f().path, e.currentTarget.value)} />
       </Match>
       <Match when={f().control === "select"}>
         <Select value={f().value} options={(f().options ?? []).map((o) => ({ value: o.value, label: o.label }))} onChange={(v) => flow.set(f().path, v)} />

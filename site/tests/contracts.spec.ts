@@ -2143,6 +2143,17 @@ test.describe("Selector", () => {
     }
   });
 
+  test("[sel-hint-rest] on a segment that is not chosen the (i) reads on the strip", async ({ page }) => {
+    await open(page, "/components/selector");
+    for (const look of [{ theme: "light" }, { theme: "dark" }, { theme: "dark", oled: true }]) {
+      await relook(page, look);
+      const both = mark(page, "Both");
+      await both.evaluate((el) => Promise.all(el.closest("button")!.getAnimations({ subtree: true }).map((a) => a.finished)));
+      await expect(both).toHaveCSS("opacity", "1");
+      expect(await contrast(both.locator("svg")), JSON.stringify(look)).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   test("[sel-hint-keys] with the keyboard the segment opens the hint and has it as its description", async ({ page }) => {
     await open(page, "/components/selector");
     await centre(hinted(page));
@@ -4258,6 +4269,25 @@ test.describe("TextField", () => {
     await notes.fill(Array.from({ length: 30 }, (_, i) => `line ${i + 1}`).join("\n"));
     const full = await look();
     expect(full.height).toBeLessThanOrEqual(10 * full.line + 20);
+  });
+
+  test("[text-area-texts] the intro stands over a text area, with the hint in the (i) beside it", async ({ page }) => {
+    await open(page, "/components/text-field");
+    const demo = stage(page, "TextAreaTexts");
+    const field = demo.getByRole("textbox", { name: "Exclusions" });
+    const intro = demo.locator(".glim-field-intro");
+    const [over, area] = [(await intro.boundingBox())!, (await field.boundingBox())!];
+    const gap = area.y - over.y - over.height;
+    expect(gap).toBeGreaterThanOrEqual(0);
+    expect(gap).toBeLessThanOrEqual(8);
+    await expect(field).toHaveAccessibleDescription("Files and folders, one pattern per line");
+    await centre(field);
+    await intro.locator('[data-glim="InfoBubble"]').hover();
+    await expect(page.getByRole("tooltip")).toContainText("folders named cache.");
+    await field.fill("[abc");
+    await expect(demo.locator('[data-glim="FieldError"]')).toBeVisible();
+    await expect(field).toHaveAccessibleDescription("Files and folders, one pattern per line A bracket is never closed.");
+    await expect(field).toBeFocused();
   });
 });
 
@@ -7821,6 +7851,19 @@ test.describe("NotifyCard", () => {
     await expect(row(page, "gotify").locator(".glim-list-row-meta")).toHaveText("https://push.example.com · Only on failure");
   });
 
+  test("[notify-lines] Apprise's addresses say over the field what goes in and show an example", async ({ page }) => {
+    await open(page, "/components/notify-card");
+    await demo(page).getByRole("button", { name: "Add channel" }).click();
+    const picker = dialog(page, "Add channel");
+    await picker.getByRole("button", { name: /^Apprise/ }).click();
+    const area = picker.locator("textarea");
+    await expect(area).toHaveAttribute("placeholder", "tgram://bottoken/ChatID");
+    await expect(area).toHaveAccessibleDescription("One address per line");
+    const box = (await area.boundingBox())!;
+    expect((await picker.getByText("One address per line").boundingBox())!.y).toBeLessThan(box.y);
+    await expect(picker.getByRole("img", { name: "The API URL then ends in /notify, without a key." })).toBeVisible();
+  });
+
   test("[notify-problem] a refused save keeps the form open with the reason under its field", async ({ page }) => {
     await open(page, "/components/notify-card");
     await demo(page).getByRole("button", { name: "Add channel" }).click();
@@ -11219,7 +11262,7 @@ test.describe("SidebarCard", () => {
 
   test("[sidebar-card-on] a page in the sidebar is a row with Open and does not follow", async ({ page }) => {
     await open(page, "/components/sidebar-card");
-    await expect(switchCard(page, "folders").getByRole("switch")).toBeChecked();
+    await expect(switchCard(page, "folders").getByRole("switch").first()).toBeChecked();
     await expect(part(page, "folders").locator(".glim-panel")).toHaveCount(1);
     await switchCard(page, "folders").getByRole("button", { name: "Open" }).click();
     await expect(said(page)).toHaveText("Opened Folders");
@@ -11227,20 +11270,22 @@ test.describe("SidebarCard", () => {
 
   test("[sidebar-card-off] switched off, the page follows below the card", async ({ page }) => {
     await open(page, "/components/sidebar-card");
-    await switchCard(page, "folders").getByRole("switch").focus();
+    await switchCard(page, "folders").getByRole("switch").first().focus();
     await page.keyboard.press("Space");
-    await expect(switchCard(page, "folders").getByRole("switch")).not.toBeChecked();
+    await expect(switchCard(page, "folders").getByRole("switch").first()).not.toBeChecked();
     await expect(switchCard(page, "folders").getByRole("button", { name: "Open" })).toHaveCount(0);
     await expect(part(page, "folders").locator(".glim-panel")).toHaveCount(2);
     await expect(part(page, "folders").locator(".glim-panel").last().locator('[data-glim="ListRow"]')).toHaveCount(3);
   });
 
-  test("[sidebar-card-value] the row with the count stays either way", async ({ page }) => {
+  test("[sidebar-card-rows] a row of the app's own stays either way", async ({ page }) => {
     await open(page, "/components/sidebar-card");
-    const count = switchCard(page, "folders").locator(".glim-field-row", { hasText: "Folders" }).locator(".glim-pill");
-    await expect(count).toHaveText("3");
-    await switchCard(page, "folders").getByRole("switch").click();
-    await expect(count).toHaveText("3");
+    const own = switchCard(page, "folders").locator(".glim-field-row", { hasText: "Show sizes" });
+    await expect(own).toHaveCount(1);
+    await expect(switchCard(page, "folders").locator(".glim-field-row")).toHaveCount(3);
+    await switchCard(page, "folders").getByRole("switch").first().click();
+    await expect(own).toHaveCount(1);
+    await expect(switchCard(page, "folders").locator(".glim-field-row")).toHaveCount(2);
   });
 
   test("[sidebar-card-alone] with nothing beside it the switch is the only row", async ({ page }) => {

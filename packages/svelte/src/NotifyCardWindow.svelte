@@ -138,7 +138,7 @@
                 onChange={(e) => flow.set(f.path, e.currentTarget.value)}
               />
             {:else if f.control === "area"}
-              <TextArea mono={f.mono} value={f.value} placeholder={f.placeholder} error={f.error} oninput={(e) => flow.set(f.path, e.currentTarget.value)} />
+              <TextArea mono={f.mono} intro={f.intro} value={f.value} placeholder={f.placeholder} error={f.error} oninput={(e) => flow.set(f.path, e.currentTarget.value)} />
             {:else if f.control === "select"}
               <Select value={f.value} options={(f.options ?? []).map((o) => ({ value: o.value, label: o.label }))} onChange={(v) => flow.set(f.path, v)} />
               {@render problem(f)}

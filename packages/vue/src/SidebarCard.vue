@@ -4,7 +4,6 @@ import { DESKTOP_QUERY, SIDEBAR_CARD_TEXT, type SidebarCardText } from "@glimsto
 import Button from "./Button.vue";
 import Card from "./Card.vue";
 import FieldRow from "./FieldRow.vue";
-import Pill from "./Pill.vue";
 import Toggle from "./Toggle.vue";
 import { useMedia } from "./useMedia";
 
@@ -15,13 +14,11 @@ import { useMedia } from "./useMedia";
 // and the default slot the page itself.
 const props = withDefaults(
   defineProps<{
-    /** The page's name. Its row stands under the switch while there is something to show in it. */
+    /** The page's name, on the row with Open. */
     name: string;
     /** What the switch does, drawn as an "(i)" beside it. */
     hint?: string;
-    /** A figure in the page's row, such as how many entries the page has. */
-    value?: string | number;
-    /** Goes to the page. Open stands in the page's row while the page is in the sidebar. */
+    /** Goes to the page. The row with Open stands while the page is in the sidebar. */
     onOpen?: () => void;
     /** Whether the window shows the sidebar. Left out, it follows the window's width, from 48rem on. */
     sidebar?: boolean;
@@ -35,15 +32,13 @@ const props = withDefaults(
 const checked = defineModel<boolean>({ required: true });
 const media = useMedia(DESKTOP_QUERY);
 const wide = computed(() => props.sidebar ?? media.value);
-const open = computed(() => checked.value && !!props.onOpen);
 </script>
 
 <template>
   <Card v-if="wide" data-glim="SidebarCard" :title="text.title" :hue-index="hueIndex">
     <FieldRow :label="text.label" :hint="hint"><Toggle v-model="checked" /></FieldRow>
-    <FieldRow v-if="value !== undefined || open" :label="name">
-      <Pill v-if="value !== undefined" class="glim-num">{{ value }}</Pill>
-      <Button v-if="open" :label="text.open" label-key="open" @click="onOpen" />
+    <FieldRow v-if="checked && onOpen" :label="name">
+      <Button :label="text.open" label-key="open" @click="onOpen" />
     </FieldRow>
     <slot name="rows" />
   </Card>

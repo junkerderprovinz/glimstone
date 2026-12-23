@@ -91,7 +91,8 @@ export const gl: NotifyCardText = {
     appriseUrl: "URL da API de Apprise",
     appriseTags: "Etiquetas (opcional)",
     appriseUrls: "Enderezos de Apprise (opcional)",
-    appriseUrlsHint: "Un enderezo por liña, por exemplo tgram:// para Telegram. O URL da API remata entón en /notify, sen clave.",
+    appriseUrlsIntro: "Un enderezo por liña",
+    appriseUrlsHint: "O URL da API remata entón en /notify, sen clave.",
     pingUrl: "URL de ping"
   },
   problems: {

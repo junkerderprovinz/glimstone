@@ -91,7 +91,8 @@ export const ar: NotifyCardText = {
     appriseUrl: "عنوان URL لواجهة Apprise API",
     appriseTags: "الوسوم (اختياري)",
     appriseUrls: "عناوين Apprise (اختياري)",
-    appriseUrlsHint: "عنوان واحد في كل سطر، مثل tgram:// لـ Telegram. عندها ينتهي رابط الواجهة البرمجية بـ /notify دون مفتاح.",
+    appriseUrlsIntro: "عنوان واحد في كل سطر",
+    appriseUrlsHint: "عندها ينتهي رابط الواجهة البرمجية بـ /notify دون مفتاح.",
     pingUrl: "رابط ping"
   },
   problems: {

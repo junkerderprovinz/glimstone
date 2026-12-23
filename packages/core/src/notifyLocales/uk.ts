@@ -91,7 +91,8 @@ export const uk: NotifyCardText = {
     appriseUrl: "URL API Apprise",
     appriseTags: "Теги (необов'язково)",
     appriseUrls: "Адреси Apprise (необов'язково)",
-    appriseUrlsHint: "По одній адресі в рядку, наприклад tgram:// для Telegram. Тоді URL API закінчується на /notify, без ключа.",
+    appriseUrlsIntro: "По одній адресі в рядку",
+    appriseUrlsHint: "Тоді URL API закінчується на /notify, без ключа.",
     pingUrl: "URL пінгу"
   },
   problems: {

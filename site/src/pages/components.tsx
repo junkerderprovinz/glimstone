@@ -2667,6 +2667,13 @@ export function TextFieldPage() {
           <code>mono</code> sets a path or a token in monospace.
         </li>
       </ul>
+      <H2>What goes into a text area</H2>
+      <p>
+        A field for several lines rarely explains itself. <code>intro</code> says over it what goes in, and the{" "}
+        <code>placeholder</code> shows an example while it is empty. A longer explanation goes into <code>hint</code>,
+        the (i) beside the intro. A screen reader hears the intro as the field's description.
+      </p>
+      <Demo name="TextAreaTexts" />
       <H2>A value the field cannot take</H2>
       <p>
         <code>error</code> on a <code>TextField</code>, a <code>TextArea</code>, a <code>PasswordField</code> or a{" "}

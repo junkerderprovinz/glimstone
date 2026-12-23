@@ -91,7 +91,8 @@ export const nl: NotifyCardText = {
     appriseUrl: "Apprise API-URL",
     appriseTags: "Tags (optioneel)",
     appriseUrls: "Apprise-adressen (optioneel)",
-    appriseUrlsHint: "Eén adres per regel, bijvoorbeeld tgram:// voor Telegram. De API-URL eindigt dan op /notify, zonder sleutel.",
+    appriseUrlsIntro: "Eén adres per regel",
+    appriseUrlsHint: "De API-URL eindigt dan op /notify, zonder sleutel.",
     pingUrl: "Ping-URL"
   },
   problems: {

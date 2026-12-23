@@ -91,7 +91,8 @@ export const el: NotifyCardText = {
     appriseUrl: "URL του Apprise API",
     appriseTags: "Ετικέτες (προαιρετικό)",
     appriseUrls: "Διευθύνσεις Apprise (προαιρετικό)",
-    appriseUrlsHint: "Μία διεύθυνση ανά γραμμή, π.χ. tgram:// για το Telegram. Τότε το URL του API τελειώνει σε /notify, χωρίς κλειδί.",
+    appriseUrlsIntro: "Μία διεύθυνση ανά γραμμή",
+    appriseUrlsHint: "Τότε το URL του API τελειώνει σε /notify, χωρίς κλειδί.",
     pingUrl: "URL ping"
   },
   problems: {

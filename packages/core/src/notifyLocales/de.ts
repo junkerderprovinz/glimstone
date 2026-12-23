@@ -91,7 +91,8 @@ export const de: NotifyCardText = {
     appriseUrl: "Apprise-API-URL",
     appriseTags: "Tags (optional)",
     appriseUrls: "Apprise-Adressen (optional)",
-    appriseUrlsHint: "Eine Adresse pro Zeile, zum Beispiel tgram:// für Telegram. Die API-URL endet dann auf /notify, ohne Key.",
+    appriseUrlsIntro: "Eine Adresse pro Zeile",
+    appriseUrlsHint: "Die API-URL endet dann auf /notify, ohne Key.",
     pingUrl: "Ping-URL"
   },
   problems: {

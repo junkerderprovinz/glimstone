@@ -91,7 +91,8 @@ export const pl: NotifyCardText = {
     appriseUrl: "URL API Apprise",
     appriseTags: "Tagi (opcjonalnie)",
     appriseUrls: "Adresy Apprise (opcjonalnie)",
-    appriseUrlsHint: "Jeden adres w wierszu, na przykład tgram:// dla Telegrama. Adres URL API kończy się wtedy na /notify, bez klucza.",
+    appriseUrlsIntro: "Jeden adres w wierszu",
+    appriseUrlsHint: "Adres URL API kończy się wtedy na /notify, bez klucza.",
     pingUrl: "Adres URL pingu"
   },
   problems: {

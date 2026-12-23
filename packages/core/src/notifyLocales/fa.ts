@@ -91,7 +91,8 @@ export const fa: NotifyCardText = {
     appriseUrl: "نشانی API آپرایز",
     appriseTags: "برچسب‌ها (اختیاری)",
     appriseUrls: "نشانی‌های Apprise (اختیاری)",
-    appriseUrlsHint: "یک نشانی در هر خط، مثلاً tgram:// برای Telegram. آن‌وقت نشانی API به /notify ختم می‌شود، بدون کلید.",
+    appriseUrlsIntro: "یک نشانی در هر خط",
+    appriseUrlsHint: "آن‌وقت نشانی API به /notify ختم می‌شود، بدون کلید.",
     pingUrl: "نشانی پینگ"
   },
   problems: {
