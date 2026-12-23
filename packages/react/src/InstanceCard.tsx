@@ -91,7 +91,9 @@ export function InstanceCard({ logo, name, eyebrow, system, badges, facts, figur
               {figures.map((f) => (
                 <div key={f.label}>
                   <dt>{f.label}</dt>
-                  <dd className="glim-num">{f.value}</dd>
+                  <dd className="glim-num">
+                    <bdi>{f.value}</bdi>
+                  </dd>
                 </div>
               ))}
             </dl>

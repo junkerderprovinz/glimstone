@@ -101,7 +101,7 @@
           {#each figures as f (f.label)}
             <div>
               <dt>{f.label}</dt>
-              <dd class="glim-num">{f.value}</dd>
+              <dd class="glim-num"><bdi>{f.value}</bdi></dd>
             </div>
           {/each}
         </dl>

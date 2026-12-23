@@ -10963,23 +10963,46 @@ test.describe("InstanceCard", () => {
     expect(Math.round(laptop.height)).toBe(Math.round(tower.height));
   });
 
-  test("[instance-width] a card in the grid stays at most 32rem wide on a wide page and fills a narrow one", async ({ page }) => {
+  test("[instance-width] a page takes as many cards side by side as fit at 24rem and fills them to its right edge", async ({ page }) => {
     await page.setViewportSize({ width: 2029, height: 1100 });
     await open(page, "/components/instance-card");
-    const widths = (px: number) =>
+    const row = (px: number) =>
       page.evaluate((px) => {
         const grid = document.createElement("div");
         grid.className = "glim-instance-grid";
         grid.style.width = `${px}px`;
-        grid.append(document.createElement("div"), document.createElement("div"));
+        for (let i = 0; i < 6; i++) grid.append(document.createElement("div"));
         document.querySelector("main")!.append(grid);
-        const w = [...grid.children].map((c) => c.getBoundingClientRect().width);
+        const { right } = grid.getBoundingClientRect();
+        const cards = [...grid.children].map((c) => c.getBoundingClientRect());
+        const first = cards.filter((c) => c.top === cards[0]!.top);
         grid.remove();
-        return w;
+        return { widths: first.map((c) => Math.round(c.width)), rest: Math.round(right - first.at(-1)!.right) };
       }, px);
-    const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
-    for (const w of await widths(1800)) expect(w).toBeLessThanOrEqual(32 * rem + 0.5);
-    for (const w of await widths(300)) expect(w).toBeCloseTo(300, 0);
+    for (const [px, columns] of [[340, 1], [968, 2], [1400, 3]] as const) {
+      const { widths, rest } = await row(px);
+      expect(widths, `${px}px`).toHaveLength(columns);
+      expect(Math.max(...widths) - Math.min(...widths), `${px}px`).toBeLessThanOrEqual(1);
+      expect(rest, `${px}px`).toBe(0);
+    }
+  });
+
+  test("[instance-figures] a figure keeps its own order in right-to-left text", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    const starts = () =>
+      card(page, "atlas").locator("dd").first().evaluate((dd) => {
+        const text = document.createTreeWalker(dd, NodeFilter.SHOW_TEXT).nextNode()!;
+        const x = (at: number) => {
+          const range = document.createRange();
+          range.setStart(text, at);
+          range.setEnd(text, at + 1);
+          return range.getBoundingClientRect().left;
+        };
+        return [text.textContent, x(0) < x(text.textContent!.length - 1)];
+      });
+    expect(await starts()).toEqual(["6 / 6", true]);
+    await page.evaluate(() => Object.assign(document.documentElement, { dir: "rtl", lang: "ar" }));
+    expect(await starts()).toEqual(["6 / 6", true]);
   });
 
   test("[instance-own-height] each app's grid keeps the height of its own tallest card", async ({ page }) => {

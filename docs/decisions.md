@@ -953,3 +953,7 @@ Every app put these together from Card, EmptyState and IconButton, and each time
 ## Selector: the (i) lies inside its segment
 
 A segment is a button, and a button must not hold a second thing to focus. An (i) beside the button would have kept its own tab stop, but in a strip that shares out its row it ends up far from the label it belongs to, next to its neighbour's. So it is drawn inside, right after the label, and answers the pointer. The keyboard opens its bubble from the segment, which also carries the text as its description.
+
+## Instances: a full row ends at the page's edge
+
+Columns of 24rem to 32rem never came narrower than 32rem, because the browser counts how many fit by the larger of the two. On a page with room for two cards one stood alone beside an empty half. The count now goes by 24rem and the cards share what is left. Two cards on a very wide page still keep the width of their columns, so they do not stretch across it as they once did.

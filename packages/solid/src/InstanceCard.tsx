@@ -116,7 +116,9 @@ export function InstanceCard(props: InstanceCardProps) {
                 {(f) => (
                   <div>
                     <dt>{f.label}</dt>
-                    <dd class="glim-num">{f.value}</dd>
+                    <dd class="glim-num">
+                      <bdi>{f.value}</bdi>
+                    </dd>
                   </div>
                 )}
               </For>

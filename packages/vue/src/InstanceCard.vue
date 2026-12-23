@@ -64,7 +64,7 @@ const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIn
         <dl v-if="figures?.length" class="glim-instance-figures">
           <div v-for="f in figures" :key="f.label">
             <dt>{{ f.label }}</dt>
-            <dd class="glim-num">{{ f.value }}</dd>
+            <dd class="glim-num"><bdi>{{ f.value }}</bdi></dd>
           </div>
         </dl>
         <div v-if="!$slots.default && (note || $slots.actions || onOpen)" class="glim-instance-acts">
