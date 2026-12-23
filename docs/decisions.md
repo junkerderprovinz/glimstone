@@ -931,3 +931,13 @@ Rule 58 had a ConfirmButton ask on a second press, while "Destructive and confir
 ## ConfirmButton: no colour at rest
 
 A ConfirmButton rested in the accent, so a Remove on every card put a filled yellow button on each of them, louder than the card's own actions. Junker turned that down on 2026-12-20 on KnightLoader's Instances page: „nein der button soll nicht immer gelb sein. der soll sich verhalten wie die andern button und nur bei hover farbig werden“ It replaces the choice of 2026-12-14 that a delete button always wears the accent. The button takes `tone`, neutral unless the app says otherwise, and `ConfirmDialog` passes the accent for its Confirm, which is the one main button of that window. The red of the question stays.
+
+## Sign-in tile: the ways in on one card
+
+The rule was "Separate cards for separate decisions", and the test was whether somebody could want one thing without the other. By that test the password, the question before sensitive changes, the switch for the sign-in, two-factor and the passkeys were five cards. That made a page of titles, two of them over a single switch. The five then stood as rows of one card in an app's settings, and that look was accepted for every app. The rule became "Settings that belong together share one card, and a single switch never gets a card of its own".
+
+A way in that is not set up lost its empty state with it, since a picture of 120px belongs to an empty list and not to a row. The notice about an address that refuses passkeys had a cross and came back per address. It is the quiet line of the passkeys' row, which takes no room of its own, so there is nothing left to dismiss.
+
+## Encryption card: a picture and the app's own rows
+
+The button for new codes stood in the card's foot under the row that counts them, and an app with one more switch on the subject, such as whether its backups are encrypted, had only a second card to put it in. The button moved into the row, the app's rows follow in the same group, and a picture on top shows what the password opens.
