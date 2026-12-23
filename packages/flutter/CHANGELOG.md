@@ -1,3 +1,8 @@
+## 5.3.4
+
+- A focused field takes a hint of the accent on the light theme, and `withAccent` sets it with a picked accent.
+- Buttons grow with the font size.
+
 ## 5.3.3
 
 - `GlimTheme` gives glyphs a clean accent on the light theme with `accentGlyph`, and buttons use it for theirs.

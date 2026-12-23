@@ -2,7 +2,14 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## Unreleased
+## 5.3.4 - 2026-12-23
+
+Large text and long words get the room they need on a phone, and the field you type in stays in sight in light mode.
+
+## 🧩 Adopting apps
+
+- **An app with its own copy of `tokens.css` takes it again** for the new focus colour of its fields. One that keeps only the values needs `--field-focus`, also in the block for `.glim-hue`.
+- **A Compose app with a number field and a separate unit takes `GlimUnitField`.**
 
 ## ✨ Added
 
