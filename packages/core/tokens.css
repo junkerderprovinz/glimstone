@@ -5120,11 +5120,14 @@
     justify-content: flex-end;
     gap: var(--space-4);
   }
+  .glim-field-row-group > :is(.glim-signin-tile-foot, .glim-signin-tile-rows, .glim-signin-tile-text) { grid-column: 1 / -1; }
   .glim-signin-tile-rows {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
   }
+  .glim-signin-tile-rows--under { padding-inline-start: var(--space-10); }
+  .glim-signin-tile-rows > .glim-field-row-group { padding-block: var(--space-4) var(--space-6); }
   /* A person's passkeys and devices often start alike, "iPhone von ...", so
      their names wrap rather than end in an ellipsis. */
   .glim-signin-tile-rows .glim-connection-name {
@@ -8620,6 +8623,8 @@
     color: var(--stone-text-muted);
   }
   .glim-field-row > :not(.glim-field-row-name) { max-width: 100%; }
+  /* A long name breaks beside its switch instead of pushing it to a line of its own. */
+  .glim-field-row:has(> .glim-field-row-name + [data-glim="Toggle"]:last-child) { flex-wrap: nowrap; }
 
   /* A field that takes text fills what the name leaves, but stops short of a
      shared name column and of one widest width, so the fields of a card start
@@ -8639,6 +8644,8 @@
     min-width: min(var(--field-row-min), 100%);
     max-width: max(min(var(--field-row-max), 100% - var(--field-row-name)), min(var(--field-row-min), 100%));
   }
+  /* A copy field holds its button too, so it drops under the name before the value is cut to nothing. */
+  :is(.glim-field-row, .glim-field-row-controls) > .glim-copy { --field-row-min: 16rem; }
   :is(.glim-field-row[data-stacked], .glim-field-row-group .glim-field-row-controls) > :is(.glim-input, .glim-secret, .glim-select, .glim-combobox, .glim-date, .glim-tags, .glim-copy, .glim-path, .glim-slider) { max-width: none; }
   :is(.glim-field-row, .glim-field-row-controls) > .glim-select:not(.glim-select--hug) > div > .glim-select-trigger { width: 100%; }
   /* A slider in a row: the track in the line, its value after it in a column of its own. */
@@ -8715,6 +8722,7 @@
       flex: 0 0 auto;
       column-gap: 0;
     }
+    .glim-field-row-group > .glim-field-row:has(> .glim-field-row-controls > [data-glim="Toggle"]:only-child) { flex-wrap: nowrap; }
     .glim-field-row-controls > .glim-num-wrap ~ .glim-field-error {
       width: 0;
       min-width: 100%;
@@ -9294,6 +9302,8 @@
   [dir="rtl"] .glim-connection-tile {
     box-shadow: inset 1px 0 0 var(--tile-edge, transparent);
   }
+  /* Something not set up yet keeps its mark but not the accent. */
+  .glim-connection--idle > .glim-connection-tile { --tile: var(--stone-surface3); --tile-ink: var(--stone-text-muted); }
   .glim-connection-mark {
     display: flex;
     width: 2.5rem;

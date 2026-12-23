@@ -41,6 +41,9 @@ export type SignInWaitingCard = Exclude<SignInTileCard, "password" | "signIn">;
 /** Every card, in the order the tile draws them. */
 export const SIGN_IN_TILE_CARDS: readonly SignInTileCard[] = ["password", "askPassword", "signIn", "twoFactor", "passkeys", "sessions", "tokens", "services", "accounts"];
 
+/** The cards that share the one titled "Sign-in", each as its rows. */
+export const SIGN_IN_TILE_ROWS: readonly SignInTileCard[] = ["password", "askPassword", "signIn", "twoFactor", "passkeys"];
+
 /** The id of the tile the app adds for a sign-in service the catalog does not know. */
 export const OWN_SIGN_IN_SERVICE = "custom";
 

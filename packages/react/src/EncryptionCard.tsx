@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   createEncryptionCardFlow,
   encryptionBand,
@@ -17,6 +17,7 @@ import { ConfirmButton } from "./ConfirmButton.tsx";
 import { FieldRow } from "./FieldRow.tsx";
 import { FieldRowGroup } from "./FieldRowGroup.tsx";
 import { GuardLock } from "./guardLock.tsx";
+import { Pill } from "./Pill.tsx";
 import { Window } from "./Window.tsx";
 
 export type { EncryptionCardLabelKeys, EncryptionCardText, EncryptionKey } from "@glimstone/core";
@@ -45,10 +46,14 @@ export interface EncryptionCardProps {
   /** The card's rainbow position. */
   hueIndex?: number;
   labelKeys?: Partial<EncryptionCardLabelKeys>;
+  /** A picture of the app's own that explains the card, above everything else. */
+  picture?: ReactNode;
+  /** Rows of the app's own on the same subject, such as the encryption of its backups. */
+  children?: ReactNode;
 }
 
 export function EncryptionCard(props: EncryptionCardProps) {
-  const { encryption, passwordSet = false, signedOff = false, text, app, hueIndex, labelKeys } = props;
+  const { encryption, passwordSet = false, signedOff = false, text, app, hueIndex, labelKeys, picture, children } = props;
   const latest = useRef(props);
   latest.current = props;
   const [flow] = useState(() => createEncryptionCardFlow(() => latest.current));
@@ -60,6 +65,7 @@ export function EncryptionCard(props: EncryptionCardProps) {
   return (
     <Card data-glim="EncryptionCard" title={text.title} hint={withApp(text.hint, app)} hueIndex={hueIndex} data-signin-card="encryption">
       <div className="glim-signin-tile-body">
+        {picture}
         <div className={band.tone === "warn" ? "glim-backup-guard glim-backup-guard--warn" : "glim-backup-guard"}>
           <GuardLock shackle={band.shackle} />
           <div className="glim-backup-guard-text">
@@ -67,37 +73,38 @@ export function EncryptionCard(props: EncryptionCardProps) {
             <p className="glim-backup-guard-line">{band.line}</p>
           </div>
         </div>
-        {encryption.sealed && (
-          <>
-            <FieldRowGroup>
-              <FieldRow label={text.codes} hint={text.codesHint} value={encryptionCodesLeft(encryption.codes, text)} />
-            </FieldRowGroup>
-            <div className="glim-signin-tile-foot glim-empty-foot">
-              {encryption.codes > 0 ? (
-                <ConfirmButton
-                  label={text.codesAgain}
-                  labelKey={keys.again}
-                  verb="overwrite"
-                  text={text.confirmButton}
-                  busy={s.busy}
-                  disabled={signedOff}
-                  title={signedOff ? text.codesSignIn : undefined}
-                  data-signin-tile="encryption-codes"
-                  onConfirm={() => void flow.make()}
-                />
-              ) : (
-                <Button
-                  label={text.codesNew}
-                  labelKey={keys.create}
-                  busy={s.busy}
-                  disabled={signedOff}
-                  title={signedOff ? text.codesSignIn : undefined}
-                  data-signin-tile="encryption-codes"
-                  onClick={() => void flow.make()}
-                />
-              )}
-            </div>
-          </>
+        {(encryption.sealed || children) && (
+          <FieldRowGroup>
+            {encryption.sealed && (
+              <FieldRow label={text.codes} hint={text.codesHint}>
+                <Pill className="glim-num">{encryptionCodesLeft(encryption.codes, text)}</Pill>
+                {encryption.codes > 0 ? (
+                  <ConfirmButton
+                    label={text.codesAgain}
+                    labelKey={keys.again}
+                    verb="overwrite"
+                    text={text.confirmButton}
+                    busy={s.busy}
+                    disabled={signedOff}
+                    title={signedOff ? text.codesSignIn : undefined}
+                    data-signin-tile="encryption-codes"
+                    onConfirm={() => void flow.make()}
+                  />
+                ) : (
+                  <Button
+                    label={text.codesNew}
+                    labelKey={keys.create}
+                    busy={s.busy}
+                    disabled={signedOff}
+                    title={signedOff ? text.codesSignIn : undefined}
+                    data-signin-tile="encryption-codes"
+                    onClick={() => void flow.make()}
+                  />
+                )}
+              </FieldRow>
+            )}
+            {children}
+          </FieldRowGroup>
         )}
       </div>
       {s.codes && (
