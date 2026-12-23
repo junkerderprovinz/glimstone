@@ -364,13 +364,22 @@ test.describe("Tour", () => {
     await page.setViewportSize({ width: 360, height: 800 });
     await begin(page);
     await step(page).getByRole("button", { name: "Next" }).click();
-    const at = async (name: string) => (await step(page).getByRole("button", { name }).boundingBox())!;
-    const dots = (await step(page).locator(".glim-tour-progress").boundingBox())!;
-    const [skip, back, next] = [await at("Skip"), await at("Back"), await at("Next")];
-    expect(dots.y + dots.height).toBeLessThan(skip.y);
-    expect(dots.x).toBeCloseTo(skip.x, 0);
-    expect(next.y).toBeCloseTo(back.y, 0);
-    const text = (await step(page).locator(".glim-tour-text").boundingBox())!;
-    expect(next.x + next.width).toBeCloseTo(text.x + text.width, 0);
+    await expect(step(page).getByRole("button", { name: "Back" })).toBeVisible();
+    // One reading for all of them, since the window still glides to its target.
+    const { dots, text, skip, back, next } = await step(page).evaluate((own) => {
+      const box = (el: Element) => el.getBoundingClientRect().toJSON() as DOMRect;
+      const button = (name: string) => box([...own.querySelectorAll("button")].find((b) => b.textContent?.trim() === name)!);
+      return {
+        dots: box(own.querySelector(".glim-tour-progress")!),
+        text: box(own.querySelector(".glim-tour-text")!),
+        skip: button("Skip"),
+        back: button("Back"),
+        next: button("Next"),
+      };
+    });
+    expect(dots.bottom).toBeLessThan(skip.top);
+    expect(dots.left).toBeCloseTo(skip.left, 0);
+    expect(next.top).toBeCloseTo(back.top, 0);
+    expect(next.right).toBeCloseTo(text.right, 0);
   });
 });
