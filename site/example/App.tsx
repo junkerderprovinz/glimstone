@@ -104,11 +104,30 @@ interface FolderList {
   addPlace: AddPlace;
 }
 
+interface NameWindowProps {
+  title: string;
+  value?: string;
+  action: { label: string; labelKey: "add" | "save" };
+  onDone: (name: string) => void;
+  onClose: () => void;
+}
+
+function NameWindow({ title, value = "", action, onDone, onClose }: NameWindowProps) {
+  const [name, setName] = useState(value);
+  return (
+    <Window title={title} text={WINDOW_TEXT} closeOnBackdrop={name === value} actions={[{ ...action, primary: true, disabled: !name.trim(), onClick: () => onDone(name.trim()) }]} onClose={onClose}>
+      <FieldRow label="Name">
+        <TextField width="medium" value={name} onChange={(e) => setName(e.target.value)} />
+      </FieldRow>
+    </Window>
+  );
+}
+
 function Folders({ folders, add, remove, addPlace }: FolderList) {
   const [filter, setFilter] = useState("");
-  const [name, setName] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
   const shown = folders.filter((f) => f.name.toLowerCase().includes(filter.trim().toLowerCase()));
-  const open = () => setName("");
+  const open = () => setAdding(true);
   const under = addPlace === "under" && folders.length > 0;
   return (
     <>
@@ -140,19 +159,7 @@ function Folders({ folders, add, remove, addPlace }: FolderList) {
           <Button label="Add folder" labelKey="add" onClick={open} />
         </div>
       )}
-      {name !== null && (
-        <Window
-          title="Add folder"
-          text={WINDOW_TEXT}
-          closeOnBackdrop={!name}
-          actions={[{ label: "Add", labelKey: "add", primary: true, disabled: !name.trim(), onClick: () => add(name.trim()) }]}
-          onClose={() => setName(null)}
-        >
-          <FieldRow label="Name">
-            <TextField width="medium" value={name} onChange={(e) => setName(e.target.value)} />
-          </FieldRow>
-        </Window>
-      )}
+      {adding && <NameWindow title="Add folder" action={{ label: "Add", labelKey: "add" }} onDone={add} onClose={() => setAdding(false)} />}
     </>
   );
 }
@@ -270,6 +277,8 @@ export function App() {
   const narrowRail = useLabelMode("sidebar") === "glyph";
   const [folders, setFolders] = useState(FOLDERS);
   const [instances, setInstances] = useState(INSTANCES);
+  const [synced, setSynced] = useState("2 minutes ago");
+  const [renaming, setRenaming] = useState(false);
   const [pinned, setPinned] = useState({ folders: true, instances: true });
   const [addPlace, setAddPlace] = useState<AddPlace>("card");
   const [, area = "", part] = route.split("/");
@@ -301,7 +310,7 @@ export function App() {
     page = (
       <>
         <PageHead title={peer?.name ?? "Instances"} hint="One of the devices this app runs on." line={peer?.state.label} lineTone={peer && ["fail", "warn"].includes(peer.state.tone) ? "warn" : undefined} backHref="#/instances">
-          <IconButton tip="Edit" glyph={<Glyph name="IconPencil" />} onClick={() => {}} />
+          <IconButton tip="Edit" glyph={<Glyph name="IconPencil" />} onClick={() => setRenaming(true)} />
         </PageHead>
         {peer && (
           <Card title="Details" hueIndex={instances.indexOf(peer)}>
@@ -310,6 +319,15 @@ export function App() {
             {peer.facts?.[0] && <FieldRow label="Version" value={peer.facts[0]} />}
             <FieldRow label="State" value={peer.state.label} />
           </Card>
+        )}
+        {peer && renaming && (
+          <NameWindow
+            title="Edit instance"
+            value={peer.name}
+            action={{ label: "Save", labelKey: "save" }}
+            onDone={(name) => setInstances((all) => all.map((p) => (p === peer ? { ...p, name } : p)))}
+            onClose={() => setRenaming(false)}
+          />
         )}
       </>
     );
@@ -348,8 +366,8 @@ export function App() {
   } else {
     page = (
       <>
-        <Head title="Overview" line="Last sync 2 minutes ago">
-          <IconButton tip="Sync now" glyph={<Glyph name="IconRefresh" />} onClick={() => {}} />
+        <Head title="Overview" line={`Last sync ${synced}`}>
+          <IconButton tip="Sync now" glyph={<Glyph name="IconRefresh" />} onClick={() => setSynced("just now")} />
         </Head>
         <StatusSummary tone="warn" title="The laptop has not answered since yesterday" detail="Everything else is in step." />
         <Instances list={instances} place="overview" />
