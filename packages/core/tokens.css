@@ -12503,18 +12503,19 @@
     font-size: var(--text-body);
     line-height: 1.5;
   }
+  /* Skip starts the foot and Back and Next end it together, on a line of their
+     own where Skip leaves them too little room. */
   .glim-tour-foot {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: var(--space-4);
   }
+  .glim-tour-foot > .glim-window-actions { margin-inline-start: auto; }
   /* Where the tour stands is a row of dots, the current one drawn long in the accent. */
   .glim-tour-progress {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: var(--space-3);
-    margin-inline-end: auto;
+    margin-block-end: var(--space-6);
   }
   .glim-tour-dot {
     width: 6px;

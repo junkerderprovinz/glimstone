@@ -66,26 +66,28 @@ export function Tour(props: TourProps) {
                 <p {...api().getDescriptionProps()} class="glim-tour-text">
                   {step().description}
                 </p>
-                <div class="glim-tour-foot">
+                <div {...api().getProgressTextProps()} class="glim-tour-progress">
+                  <span class="glim-sr-only">{words().progress(api().stepIndex + 1, api().totalSteps)}</span>
+                  <For each={tourDots(api().totalSteps, api().stepIndex)}>
+                    {(current) => <span aria-hidden="true" class="glim-tour-dot" data-current={current || undefined} />}
+                  </For>
+                </div>
+                <div class="glim-window-actions glim-tour-foot">
                   <Show when={!api().lastStep}>
                     <Button label={words().skip} labelKey={null} tone="subtle" onClick={end} />
                   </Show>
-                  <span {...api().getProgressTextProps()} class="glim-tour-progress">
-                    <span class="glim-sr-only">{words().progress(api().stepIndex + 1, api().totalSteps)}</span>
-                    <For each={tourDots(api().totalSteps, api().stepIndex)}>
-                      {(current) => <span aria-hidden="true" class="glim-tour-dot" data-current={current || undefined} />}
-                    </For>
-                  </span>
-                  <Show when={props.steps[api().stepIndex]?.action}>
-                    {(action) => <Button label={action().label} labelKey={null} tone="subtle" onClick={() => action().onClick()} />}
-                  </Show>
-                  <Button label={words().back} labelKey={null} glyph={<IconBack />} disabled={!api().hasPrevStep} onClick={() => api().prev()} />
-                  <Show
-                    when={api().lastStep}
-                    fallback={<Button label={words().next} labelKey={null} glyph={<IconForward />} tone="accent" onClick={() => api().next()} />}
-                  >
-                    <Button label={words().close} labelKey={null} glyph={<IconCheck />} tone="accent" onClick={end} />
-                  </Show>
+                  <div class="glim-window-actions">
+                    <Show when={props.steps[api().stepIndex]?.action}>
+                      {(action) => <Button label={action().label} labelKey={null} tone="subtle" onClick={() => action().onClick()} />}
+                    </Show>
+                    <Button label={words().back} labelKey={null} glyph={<IconBack />} disabled={!api().hasPrevStep} onClick={() => api().prev()} />
+                    <Show
+                      when={api().lastStep}
+                      fallback={<Button label={words().next} labelKey={null} glyph={<IconForward />} tone="accent" onClick={() => api().next()} />}
+                    >
+                      <Button label={words().close} labelKey={null} glyph={<IconCheck />} tone="accent" onClick={end} />
+                    </Show>
+                  </div>
                 </div>
               </div>
             </div>

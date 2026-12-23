@@ -19,6 +19,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.Density
@@ -106,6 +107,49 @@ class LargeTextTest {
         val label = "Wiederherstellungscodes herunterladen und danach schließen"
         show { GlimSheet(true, "Codes", {}, actions = listOf(GlimSheetAction(label, { true }))) {} }
         assertTrue(compose.onNodeWithContentDescription(label).height() > GlimMetrics.btnHKey)
+    }
+
+    private fun tourStep(fontScale: Float) = show(fontScale) {
+        val steps = List(3) { GlimTourStep("Speicherort", "Hier wählst du, wo die Sicherung liegt.", action = GlimTourAction("Öffnen") {}) }
+        TourLayer(rememberGlimTourState(), steps, 1, {}, {})
+    }
+
+    private fun assertEveryTourButtonIsWhole() {
+        val screen = compose.onRoot().getBoundsInRoot()
+        for (label in listOf("Überspringen", "Öffnen", "Zurück", "Weiter")) {
+            val words = textOf(label)
+            assertFalse("$label is cut", words.isLineEllipsized(0) || words.didOverflowHeight)
+            assertEquals("$label stands on one line", 1, words.lineCount)
+            val button = compose.onNodeWithContentDescription(label).getBoundsInRoot()
+            assertTrue("$label is narrower than its words", button.right - button.left >= with(compose.density) { words.size.width.toDp() } + GlimMetrics.btnPadX * 2)
+            assertTrue("$label leaves the window", button.left >= 24.dp && button.right <= screen.right - 24.dp)
+        }
+    }
+
+    @Test
+    fun aTourStepShowsEveryButtonWholeOnAPhone() {
+        tourStep(1f)
+        assertEveryTourButtonIsWhole()
+    }
+
+    @Test
+    fun aTourStepShowsEveryButtonWholeInLargeType() {
+        tourStep(1.5f)
+        assertEveryTourButtonIsWhole()
+    }
+
+    @Test
+    fun aTourStepSetsItsDotsOverSkipAndTheOtherButtonsAtTheEnd() {
+        tourStep(1f)
+        val dots = compose.onNodeWithContentDescription("2 von 3").getBoundsInRoot()
+        val skip = compose.onNodeWithContentDescription("Überspringen").getBoundsInRoot()
+        val back = compose.onNodeWithContentDescription("Zurück").getBoundsInRoot()
+        val next = compose.onNodeWithContentDescription("Weiter").getBoundsInRoot()
+        assertTrue(dots.right - dots.left >= 40.dp)
+        assertTrue(dots.bottom < skip.top)
+        assertEquals(dots.left.value, skip.left.value, 0.5f)
+        assertEquals(back.top.value, next.top.value, 0.5f)
+        assertEquals(360f - 8 - 16, next.right.value, 0.5f)
     }
 
     @Test

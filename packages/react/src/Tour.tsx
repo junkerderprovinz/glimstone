@@ -66,21 +66,23 @@ export function Tour({ steps, open, onOpenChange, onStep, text }: TourProps) {
               <p {...api.getDescriptionProps()} className="glim-tour-text">
                 {api.step.description}
               </p>
-              <div className="glim-tour-foot">
+              <div {...api.getProgressTextProps()} className="glim-tour-progress">
+                <span className="glim-sr-only">{words.progress(api.stepIndex + 1, api.totalSteps)}</span>
+                {tourDots(api.totalSteps, api.stepIndex).map((current, i) => (
+                  <span key={i} aria-hidden="true" className="glim-tour-dot" data-current={current || undefined} />
+                ))}
+              </div>
+              <div className="glim-window-actions glim-tour-foot">
                 {!api.lastStep && <Button label={words.skip} labelKey={null} tone="subtle" onClick={end} />}
-                <span {...api.getProgressTextProps()} className="glim-tour-progress">
-                  <span className="glim-sr-only">{words.progress(api.stepIndex + 1, api.totalSteps)}</span>
-                  {tourDots(api.totalSteps, api.stepIndex).map((current, i) => (
-                    <span key={i} aria-hidden="true" className="glim-tour-dot" data-current={current || undefined} />
-                  ))}
-                </span>
-                {action && <Button label={action.label} labelKey={null} tone="subtle" onClick={action.onClick} />}
-                <Button label={words.back} labelKey={null} glyph={<IconBack />} disabled={!api.hasPrevStep} onClick={api.prev} />
-                {api.lastStep ? (
-                  <Button label={words.close} labelKey={null} glyph={<IconCheck />} tone="accent" onClick={end} />
-                ) : (
-                  <Button label={words.next} labelKey={null} glyph={<IconForward />} tone="accent" onClick={api.next} />
-                )}
+                <div className="glim-window-actions">
+                  {action && <Button label={action.label} labelKey={null} tone="subtle" onClick={action.onClick} />}
+                  <Button label={words.back} labelKey={null} glyph={<IconBack />} disabled={!api.hasPrevStep} onClick={api.prev} />
+                  {api.lastStep ? (
+                    <Button label={words.close} labelKey={null} glyph={<IconCheck />} tone="accent" onClick={end} />
+                  ) : (
+                    <Button label={words.next} labelKey={null} glyph={<IconForward />} tone="accent" onClick={api.next} />
+                  )}
+                </div>
               </div>
             </div>
           </div>

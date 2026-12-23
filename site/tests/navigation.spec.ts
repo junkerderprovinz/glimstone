@@ -311,4 +311,53 @@ test.describe("Tour", () => {
     await expect(stage(page, "TourFirstStart").getByRole("note")).toHaveText("Step 2 is open.");
   });
 
+  // Skip, the step's action, Back and Next in the languages where they run longest.
+  const WORDS = {
+    German: ["Überspringen", "Öffnen", "Zurück", "Weiter"],
+    Greek: ["Παράλειψη", "Άνοιγμα", "Πίσω", "Επόμενο"],
+    Lithuanian: ["Praleisti", "Atidaryti", "Atgal", "Toliau"],
+  };
+  for (const [language, words] of Object.entries(WORDS)) {
+    for (const size of ["100%", "200%"]) {
+      test(`[tour-foot] on a phone every button stands whole in the window, in ${language} at ${size}`, async ({ page }) => {
+        await page.setViewportSize({ width: 360, height: 800 });
+        await begin(page);
+        await step(page).getByRole("button", { name: "Next" }).click();
+        await expect(step(page)).toHaveAccessibleName("Find a file");
+        const cut = await step(page).evaluate(
+          (tour, { words, size }) => {
+            document.documentElement.style.fontSize = size;
+            const labels = [...tour.querySelectorAll<HTMLElement>(".glim-tour-foot .glim-btn-label")];
+            labels.forEach((label, i) => (label.textContent = words[i]!));
+            const own = tour.getBoundingClientRect();
+            const pad = parseFloat(getComputedStyle(tour).paddingLeft);
+            const box = (label: HTMLElement) => label.closest("button")!.getBoundingClientRect();
+            const whole = (label: HTMLElement) => {
+              const b = box(label);
+              const inside = b.left >= own.left + pad - 1 && b.right <= own.right - pad + 1;
+              const apart = labels.every((other) => other === label || box(other).left >= b.right || box(other).right <= b.left || box(other).top >= b.bottom || box(other).bottom <= b.top);
+              return inside && apart && label.scrollWidth <= label.clientWidth;
+            };
+            return { count: labels.length, cut: labels.filter((l) => !whole(l)).map((l) => l.textContent) };
+          },
+          { words, size },
+        );
+        expect(cut).toEqual({ count: 4, cut: [] });
+      });
+    }
+  }
+
+  test("[tour-foot] the dots stand over Skip at the start, with Back and Next side by side at the end", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await begin(page);
+    await step(page).getByRole("button", { name: "Next" }).click();
+    const at = async (name: string) => (await step(page).getByRole("button", { name }).boundingBox())!;
+    const dots = (await step(page).locator(".glim-tour-progress").boundingBox())!;
+    const [skip, back, next] = [await at("Skip"), await at("Back"), await at("Next")];
+    expect(dots.y + dots.height).toBeLessThan(skip.y);
+    expect(dots.x).toBeCloseTo(skip.x, 0);
+    expect(next.y).toBeCloseTo(back.y, 0);
+    const text = (await step(page).locator(".glim-tour-text").boundingBox())!;
+    expect(next.x + next.width).toBeCloseTo(text.x + text.width, 0);
+  });
 });

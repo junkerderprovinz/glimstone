@@ -63,16 +63,18 @@ watch(open, (on) => on && !api.value.open && api.value.start(), { immediate: tru
             <Badge tone="heading" size="heading" wrap>{{ api.step.title }}</Badge>
           </h2>
           <p v-bind="api.getDescriptionProps()" class="glim-tour-text">{{ api.step.description }}</p>
-          <div class="glim-tour-foot">
+          <div v-bind="api.getProgressTextProps()" class="glim-tour-progress">
+            <span class="glim-sr-only">{{ words.progress(api.stepIndex + 1, api.totalSteps) }}</span>
+            <span v-for="(current, i) in tourDots(api.totalSteps, api.stepIndex)" :key="i" aria-hidden="true" class="glim-tour-dot" :data-current="current || undefined" />
+          </div>
+          <div class="glim-window-actions glim-tour-foot">
             <Button v-if="!api.lastStep" :label="words.skip" :label-key="null" tone="subtle" @click="end" />
-            <span v-bind="api.getProgressTextProps()" class="glim-tour-progress">
-              <span class="glim-sr-only">{{ words.progress(api.stepIndex + 1, api.totalSteps) }}</span>
-              <span v-for="(current, i) in tourDots(api.totalSteps, api.stepIndex)" :key="i" aria-hidden="true" class="glim-tour-dot" :data-current="current || undefined" />
-            </span>
-            <Button v-if="action" :label="action.label" :label-key="null" tone="subtle" @click="action.onClick()" />
-            <Button :label="words.back" :label-key="null" :glyph="IconBack" :disabled="!api.hasPrevStep" @click="api.prev()" />
-            <Button v-if="api.lastStep" :label="words.close" :label-key="null" :glyph="IconCheck" tone="accent" @click="end" />
-            <Button v-else :label="words.next" :label-key="null" :glyph="IconForward" tone="accent" @click="api.next()" />
+            <div class="glim-window-actions">
+              <Button v-if="action" :label="action.label" :label-key="null" tone="subtle" @click="action.onClick()" />
+              <Button :label="words.back" :label-key="null" :glyph="IconBack" :disabled="!api.hasPrevStep" @click="api.prev()" />
+              <Button v-if="api.lastStep" :label="words.close" :label-key="null" :glyph="IconCheck" tone="accent" @click="end" />
+              <Button v-else :label="words.next" :label-key="null" :glyph="IconForward" tone="accent" @click="api.next()" />
+            </div>
           </div>
         </div>
       </div>

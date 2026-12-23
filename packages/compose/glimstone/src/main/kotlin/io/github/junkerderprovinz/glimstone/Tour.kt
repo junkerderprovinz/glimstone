@@ -12,15 +12,19 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -109,12 +113,12 @@ internal fun glimTourPlace(hole: Rect?, window: Size, box: Size, gap: Float, mar
  * A short walk through a screen, as `Tour` on the web, such as the first start
  * of a page. The screen behind is darkened with the part a step points at left
  * clear and ringed in the accent, and the step is a small window beside it:
- * its title in the notch, and in its foot Skip, a row of dots for where the
- * tour stands, the step's own action, Back, and Next or Close. A press on the
- * part a step points at does that action too. Turning [open] on starts at the
- * first step; Skip, the last step's Close and Back on the device end it
- * through [onClose], and [onStep] hears the place of each step it walks to,
- * counted from 0.
+ * its title in the notch, a row of dots for where the tour stands, and a foot
+ * with Skip at the start and the step's own action, Back, and Next or Close at
+ * the end. A press on the part a step points at does that action too. Turning
+ * [open] on starts at the first step; Skip, the last step's Close and Back on
+ * the device end it through [onClose], and [onStep] hears the place of each
+ * step it walks to, counted from 0.
  */
 @Composable
 fun GlimTour(tour: GlimTourState, steps: List<GlimTourStep>, open: Boolean, onClose: () -> Unit, onStep: (Int) -> Unit = {}) {
@@ -204,29 +208,44 @@ private fun StepWindow(step: GlimTourStep, at: Int, count: Int, words: GlimTourT
                 style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, color = colors.stoneTextSub).copy(lineHeight = GlimMetrics.textBody * 1.5f, hyphens = Hyphens.Auto),
             )
             Spacer(Modifier.height(GlimMetrics.space8))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space4)) {
-                if (at < count - 1) GlimButton(words.skip, onClose, tone = GlimTone.Subtle)
-                Row(
-                    Modifier.weight(1f).clearAndSetSemantics { contentDescription = words.progress(at + 1, count) },
-                    horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space3),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    repeat(count) { i ->
-                        val current = i == at
-                        val width by animateDpAsState(if (current) GlimMetrics.space8 else DOT, tween(motion.pageDur, easing = motion.spring), label = "dot")
-                        val fill by animateColorAsState(if (current) colors.accent else colors.stoneSurface3, tween(motion.controlDur, easing = motion.ease), label = "dot")
-                        Box(Modifier.size(width, DOT).glimSurface(fill, glimOutline(colors.shape.pill)))
+            Row(
+                Modifier.clearAndSetSemantics { contentDescription = words.progress(at + 1, count) },
+                horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space3),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                repeat(count) { i ->
+                    val current = i == at
+                    val width by animateDpAsState(if (current) GlimMetrics.space8 else DOT, tween(motion.pageDur, easing = motion.spring), label = "dot")
+                    val fill by animateColorAsState(if (current) colors.accent else colors.stoneSurface3, tween(motion.controlDur, easing = motion.ease), label = "dot")
+                    Box(Modifier.size(width, DOT).glimSurface(fill, glimOutline(colors.shape.pill)))
+                }
+            }
+            Spacer(Modifier.height(GlimMetrics.space6))
+            CompositionLocalProvider(LocalSnugButtons provides true) {
+                FootRow(Modifier.fillMaxWidth()) {
+                    // Takes the room that is left, so the other buttons end the line they share with Skip.
+                    if (at < count - 1) Box(Modifier.weight(1f)) { GlimButton(words.skip, onClose, tone = GlimTone.Subtle) }
+                    FootRow {
+                        step.action?.let { GlimButton(it.label, it.onClick, tone = GlimTone.Subtle) }
+                        GlimButton(words.back, if (at > 0) onBack else null, glyph = GlimGlyphs.back)
+                        if (at == count - 1) GlimButton(words.close, onClose, glyph = GlimGlyphs.check, tone = GlimTone.Accent)
+                        else GlimButton(words.next, onNext, glyph = GlimGlyphs.forward, tone = GlimTone.Accent)
                     }
                 }
-                step.action?.let { GlimButton(it.label, it.onClick, tone = GlimTone.Subtle) }
-                GlimButton(words.back, if (at > 0) onBack else null, glyph = GlimGlyphs.back)
-                if (at == count - 1) GlimButton(words.close, onClose, glyph = GlimGlyphs.check, tone = GlimTone.Accent)
-                else GlimButton(words.next, onNext, glyph = GlimGlyphs.forward, tone = GlimTone.Accent)
             }
         }
         GlimNotch(step.title)
     }
 }
+
+/** Buttons that end their line and move to the next one before any is cut. */
+@Composable
+private fun FootRow(modifier: Modifier = Modifier, content: @Composable FlowRowScope.() -> Unit) = FlowRow(
+    modifier,
+    horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space4, Alignment.End),
+    verticalArrangement = Arrangement.spacedBy(GlimMetrics.space4),
+    content = content,
+)
 
 private fun DrawScope.ring(hole: Rect, corner: Float, width: Float, color: Color) {
     val band = Path().apply {
