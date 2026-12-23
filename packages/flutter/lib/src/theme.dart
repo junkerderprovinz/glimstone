@@ -42,6 +42,17 @@ extension GlimDerived on GlimTheme {
     return _color(_pushed(from, onLight ? _black : _white, wash));
   }
 
+  /// The accent as a glyph on the page's ground. A glyph is a shape, so on a
+  /// light ramp it keeps the accent clean where text has to darken, and only an
+  /// accent paler than the step comes down to it.
+  Color get accentGlyph {
+    if (ramp != GlimRamp.light) return accentInk;
+    final lab = _oklab(accent);
+    if (lab[0] <= _glyphStep) return accent;
+    final k = _glyphStep / lab[0];
+    return _srgb(_glyphStep, lab[1] * k, lab[2] * k);
+  }
+
   /// The focus ring, the accent ink at full strength.
   Color get focusRing => accentInk;
 
@@ -94,6 +105,9 @@ Color glimContrastOn(Color fill) {
 // of the accent in --accent-soft.
 const _hoverStep = 0.15;
 const _softShare = 0.14;
+
+// The lightness a glyph comes down to on light, --glyph-l-light in tokens.css.
+const _glyphStep = 0.86;
 
 // Channels from 0 to 255, as the core's contrast.ts counts them.
 const _white = [255.0, 255.0, 255.0];

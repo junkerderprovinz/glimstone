@@ -190,6 +190,14 @@ class ColorsTest {
     }
 
     @Test
+    fun aGlyphKeepsTheAccentCleanOnLight() {
+        assertEquals(GlimColors.Light.accent, GlimColors.Light.accentGlyph)
+        assertEquals(BLUE, GlimColors.Light.withAccent(BLUE).accentGlyph)
+        assertEquals(GlimColors.Dark.withAccent(BLUE).accentInk, GlimColors.Dark.withAccent(BLUE).accentGlyph)
+        assertTrue(ratio(GlimColors.Light.withAccent(Color.White).accentGlyph, Color.White) > 1.4)
+    }
+
+    @Test
     fun theHoverIsTheAccentASmallStepDarkerThanSurface3() {
         assertNear(0xFF423822, GlimColors.Dark.hover)
         assertNear(0xFF3A301B, GlimColors.Oled.hover)

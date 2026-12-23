@@ -172,9 +172,9 @@
       }
     },
     "brand-coffee": {
-      "$value": "#8a6d00",
+      "$value": "#ffcc00",
       "$type": "color",
-      "$description": "The About card's brand marks at rest, adjusted from the published brand colours. A brand colour is designed against white or its own fill, so on the neutral button ground, --stone-surface2, it fails 3:1 in one theme: #FFDD00 reads 1.18:1 on the light ground and PayPal's navy 1.19:1 on the dark one. Warm brands are deepened for the light theme and dark ones lightened for the dark theme. On the default accent's stone, coffee and docs, Bitcoin, PayPal and Discord read 10.5, 6.1, 6.2 and 5.6 to one on the dark ground, 12.4, 7.3, 7.3 and 6.6 on OLED's, and 4.3, 4.4, 10.4 and 4.0 on the light one.\n\nThe mail button has no brand colour: it reaches the app's own authors and follows the user's accent. The manual's book takes the yellow of the README's docs button, which is the coffee button's.",
+      "$description": "The About card's brand marks at rest. A mark stands beside its brand's name, so it keeps the brand's own colour as long as it can be told from the neutral button ground, --stone-surface2. Buy Me a Coffee's #FFDD00 is nearly lost on the light ground and takes a step toward gold there, and PayPal's navy and Discord's blurple are lightened for the dark theme.\n\nThe mail button has no brand colour: it reaches the app's own authors and follows the user's accent. The manual's book takes the yellow of the README's docs button, which is the coffee button's.",
       "$extensions": {
         "org.glimstone": {
           "dark": "#ffdd00"
@@ -182,7 +182,7 @@
       }
     },
     "brand-docs": {
-      "$value": "#8a6d00",
+      "$value": "#ffcc00",
       "$type": "color",
       "$extensions": {
         "org.glimstone": {
@@ -191,7 +191,7 @@
       }
     },
     "brand-bitcoin": {
-      "$value": "#a85d00",
+      "$value": "#f7931a",
       "$type": "color",
       "$extensions": {
         "org.glimstone": {
@@ -403,11 +403,23 @@
         }
       }
     },
-    "accent-glyph": {
-      "$value": "{colour.accent-ink}",
-      "$description": "The same ink for a line-drawn glyph. Rainbow never colours text, so a hued subtree redefines this one and leaves --accent-ink on the single accent.",
+    "glyph-l-light": {
+      "$value": 0.86,
+      "$type": "number",
       "$extensions": {
         "org.glimstone": {
+          "modes": {
+            "contrast": "0.40"
+          }
+        }
+      }
+    },
+    "accent-glyph": {
+      "$value": "oklab(from {colour.accent} min(l, {colour.glyph-l-light}) calc(a * min(1, {colour.glyph-l-light} / l)) calc(b * min(1, {colour.glyph-l-light} / l)))",
+      "$description": "The accent as a glyph. It is a shape and not text, so on the light ramp it keeps the accent clean where the ink turns gold to olive, and only an accent paler than --glyph-l-light comes down to it. The dark ramps and the contrast step take the ink. Rainbow never colours text, so a hued subtree redefines this one and leaves --accent-ink on the single accent.",
+      "$extensions": {
+        "org.glimstone": {
+          "dark": "{colour.accent-ink}",
           "tailwind": "color-accentGlyph",
           "tailwindNote": "The ink for a line-drawn glyph, which takes a rainbow position where text does not."
         }

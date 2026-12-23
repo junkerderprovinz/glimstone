@@ -363,7 +363,7 @@ fun GlimListGroupHead(
                 .semantics { contentDescription = foldLabel },
             contentAlignment = Alignment.Center,
         ) {
-            GlimGlyph(GlimGlyphs.expand, Modifier.rotate(turn), size = 16.dp, color = colors.accentInk)
+            GlimGlyph(GlimGlyphs.expand, Modifier.rotate(turn), size = 16.dp, color = colors.accentGlyph)
         }
         Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = glimType(GlimMetrics.textSection, GlimType.TRACKING_TITLE, GlimType.strong, colors.stoneText))
         if (state != null) {

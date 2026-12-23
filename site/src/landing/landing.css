@@ -9,8 +9,8 @@
   --accent-contrast: #161616;
   --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
   --accent-ink: light-dark(oklab(from var(--accent) min(l, var(--ink-l-light)) calc(a * min(1, var(--ink-l-light) / l)) calc(b * min(1, var(--ink-l-light) / l))), oklab(from var(--accent) max(l, var(--ink-l-dark)) calc(a * min(1, (1 - var(--ink-l-dark)) / (1 - l))) calc(b * min(1, (1 - var(--ink-l-dark)) / (1 - l)))));
-  --accent-glyph: var(--accent-ink);
-  --btn-tint: var(--accent-ink);
+  --accent-glyph: light-dark(oklab(from var(--accent) min(l, var(--glyph-l-light)) calc(a * min(1, var(--glyph-l-light) / l)) calc(b * min(1, var(--glyph-l-light) / l))), var(--accent-ink));
+  --btn-tint: var(--accent-glyph);
   --focus-ring: var(--accent-ink);
   --accent-hover: color-mix(in srgb, var(--accent) 85%, var(--stone-text));
 }

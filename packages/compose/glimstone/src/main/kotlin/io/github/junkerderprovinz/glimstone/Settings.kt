@@ -98,7 +98,7 @@ private fun SettingsTile(page: GlimSettingsPage, chosen: Boolean, lone: Boolean,
         label = "fill",
     )
     val ink by animateColorAsState(if (chosen) colors.accentContrast else if (lit) colors.stoneText else colors.stoneTextSub, fade, label = "ink")
-    val mark by animateColorAsState(if (chosen) colors.accentContrast else if (lit) colors.accentInk else colors.stoneTextMuted, fade, label = "mark")
+    val mark by animateColorAsState(if (chosen) colors.accentContrast else if (lit) colors.accentGlyph else colors.stoneTextMuted, fade, label = "mark")
     val shadows = when {
         chosen -> lighting.raised + lighting.accent
         flat -> emptyList()

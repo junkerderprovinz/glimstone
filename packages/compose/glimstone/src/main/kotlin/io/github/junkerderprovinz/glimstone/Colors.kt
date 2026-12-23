@@ -52,6 +52,22 @@ val GlimColors.accentInk: Color
         return color(pushed(from, if (onLight) BLACK else WHITE, wash))
     }
 
+/**
+ * The accent as a glyph on the page's ground. A glyph is a shape, so on a light
+ * ramp it keeps the accent clean where text has to darken, and only an accent
+ * paler than the step comes down to it.
+ */
+val GlimColors.accentGlyph: Color
+    get() {
+        if (ramp != GlimRamp.Light) return accentInk
+        val lab = oklab(accent)
+        if (lab[0] <= GLYPH_STEP) return accent
+        val k = GLYPH_STEP / lab[0]
+        return srgb(GLYPH_STEP, lab[1] * k, lab[2] * k)
+    }
+
+private const val GLYPH_STEP = 0.86
+
 /** The focus ring, the accent ink at full strength. */
 val GlimColors.focusRing: Color get() = accentInk
 

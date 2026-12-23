@@ -560,7 +560,7 @@
    "name": "colour/brand-coffee",
    "variableCollectionId": "collection:Colour",
    "resolvedType": "COLOR",
-   "description": "The About card's brand marks at rest, adjusted from the published brand colours. A brand colour is designed against white or its own fill, so on the neutral button ground, --stone-surface2, it fails 3:1 in one theme: #FFDD00 reads 1.18:1 on the light ground and PayPal's navy 1.19:1 on the dark one. Warm brands are deepened for the light theme and dark ones lightened for the dark theme. On the default accent's stone, coffee and docs, Bitcoin, PayPal and Discord read 10.5, 6.1, 6.2 and 5.6 to one on the dark ground, 12.4, 7.3, 7.3 and 6.6 on OLED's, and 4.3, 4.4, 10.4 and 4.0 on the light one."
+   "description": "The About card's brand marks at rest. A mark stands beside its brand's name, so it keeps the brand's own colour as long as it can be told from the neutral button ground, --stone-surface2. Buy Me a Coffee's #FFDD00 is nearly lost on the light ground and takes a step toward gold there, and PayPal's navy and Discord's blurple are lightened for the dark theme."
   },
   {
    "action": "CREATE",
@@ -1728,8 +1728,8 @@
    "variableId": "variable:colour.brand-coffee",
    "modeId": "mode:Colour:Light",
    "value": {
-    "r": 0.5411764705882353,
-    "g": 0.42745098039215684,
+    "r": 1,
+    "g": 0.8,
     "b": 0,
     "a": 1
    }
@@ -1758,8 +1758,8 @@
    "variableId": "variable:colour.brand-docs",
    "modeId": "mode:Colour:Light",
    "value": {
-    "r": 0.5411764705882353,
-    "g": 0.42745098039215684,
+    "r": 1,
+    "g": 0.8,
     "b": 0,
     "a": 1
    }
@@ -1788,9 +1788,9 @@
    "variableId": "variable:colour.brand-bitcoin",
    "modeId": "mode:Colour:Light",
    "value": {
-    "r": 0.6588235294117647,
-    "g": 0.36470588235294116,
-    "b": 0,
+    "r": 0.9686274509803922,
+    "g": 0.5764705882352941,
+    "b": 0.10196078431372549,
     "a": 1
    }
   },

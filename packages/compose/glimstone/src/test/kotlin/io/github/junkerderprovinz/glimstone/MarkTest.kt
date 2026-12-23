@@ -54,7 +54,7 @@ class MarkTest {
     fun theCoffeeArtworkTakesTheThemesTextAndTheTilesInk() {
         val drawing = GlimCoffeeMark.drawing(ApplicationProvider.getApplicationContext(), lit = false)
         assertTrue(markPaint(drawing, dark = true, lit = null).contains("#F0EEEB"))
-        assertTrue(markPaint(drawing, dark = false, lit = null).contains("#8A6D00"))
+        assertTrue(markPaint(drawing, dark = false, lit = null).contains("#FFCC00"))
         val lit = markPaint(drawing, dark = true, lit = GlimCoffeeMark)
         assertEquals(setOf("#0D0C22"), Regex("fill=\"(#\\w+)\"").findAll(lit).map { it.groupValues[1] }.toSet())
     }
