@@ -3479,7 +3479,7 @@
   .glim-folder-mark {
     display: inline-grid;
     flex: none;
-    color: var(--accent);
+    color: var(--accent-glyph);
   }
   .glim-folder-error {
     margin: 0;
@@ -5327,7 +5327,7 @@
   .glim-backup-guard--warn { background-color: color-mix(in oklab, var(--status-warn-solid) 12%, var(--stone-surface2)); }
   .glim-backup-lock {
     flex: none;
-    color: var(--accent);
+    color: var(--accent-glyph);
   }
   .glim-backup-guard--warn .glim-backup-lock { color: var(--status-warn-solid); }
   .glim-backup-guard-text {
@@ -11920,7 +11920,7 @@
     inset: 0;
     display: grid;
     place-items: center;
-    color: var(--accent);
+    color: var(--accent-glyph);
     opacity: 0;
     scale: 0.6;
   }
