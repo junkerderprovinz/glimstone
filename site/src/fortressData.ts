@@ -20,7 +20,8 @@ export function mark(letter: string, fill: string) {
 
 export const TWELVE = "oak lamp tower harbour maple lantern bridge kettle cloud saddle feather lance";
 
-export const HOME = { id: "alpha", name: "Alpha", logo: mark("A", "#FCC419") };
+/** `glyph` is its drawing in one colour, for the tile of an instance card. */
+export const HOME = { id: "alpha", name: "Alpha", logo: mark("A", "#FCC419"), glyph: "IconBolt" };
 
 export const APPS: FortressApp[] = [
   {

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { attachNumberSteppers, fieldErrorView, syncNumberSteppers, unitAmount, type UnitChoice } from "@glimstone/core";
+import { attachNumberSteppers, fieldErrorView, unitAmount, type UnitChoice } from "@glimstone/core";
 import { FieldErrorLine } from "./fieldErrorLine.tsx";
 import { useFieldName } from "./fieldName.ts";
 import { Select } from "./Select.tsx";
@@ -50,9 +50,7 @@ export function UnitField<U extends string = string>({
   const input = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState<string | null>(null);
 
-  useEffect(() => attachNumberSteppers(input.current!), []);
-  // A value the app sets fires no input event, so the arrows look again.
-  useEffect(() => syncNumberSteppers(input.current!), [value, draft, min, max, disabled]);
+  useEffect(() => attachNumberSteppers(input.current!, { arrows: false }), []);
 
   return (
     <>

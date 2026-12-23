@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { Badge, InstanceCard, RoleToggle } from "@glimstone/vue";
 import type { RoleState } from "@glimstone/core";
-import { glyph } from "../vue/glyph";
+import { Glyph, glyph } from "../vue/glyph";
 import { COLUMN, DEMO_APPS, LAYOUT, PEER, ROLES, ROLES_AT_START, roleLineFor, type RoleKind } from "../instanceCardData";
 
 // Two apps side by side, each with its own grid: Alpha's cards are as tall as
@@ -31,7 +31,6 @@ function turnOff(kind: RoleKind, label: string) {
             v-for="(inst, i) in app.instances"
             :key="inst.id"
             :data-instance="inst.id"
-            :logo="app.logo"
             :name="inst.name"
             :eyebrow="inst.eyebrow"
             :system="inst.system"
@@ -41,6 +40,7 @@ function turnOff(kind: RoleKind, label: string) {
             :hue-index="i"
             @open="said = `Opened ${inst.name}`"
           >
+            <template #logo><Glyph :name="app.logo" /></template>
             <template #badges>
               <Badge v-if="inst.self" tone="neutral">This instance</Badge>
               <Badge v-else tone="ok">Connected</Badge>

@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="U extends string">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useAttrs, useId, watch } from "vue";
-import { attachNumberSteppers, fieldErrorView, syncNumberSteppers, unitAmount, type UnitChoice } from "@glimstone/core";
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useAttrs, useId } from "vue";
+import { attachNumberSteppers, fieldErrorView, unitAmount, type UnitChoice } from "@glimstone/core";
 import FieldErrorLine from "./FieldErrorLine.vue";
 import { useFieldName } from "./fieldName";
 import Select from "./Select.vue";
@@ -37,10 +37,8 @@ const input = shallowRef<HTMLInputElement | null>(null);
 const draft = ref<string | null>(null);
 
 let detach: (() => void) | undefined;
-onMounted(() => (detach = attachNumberSteppers(input.value!)));
+onMounted(() => (detach = attachNumberSteppers(input.value!, { arrows: false })));
 onBeforeUnmount(() => detach?.());
-// A value the app sets fires no input event, so the arrows look again.
-watch([model, draft, () => props.min, () => props.max, () => props.disabled], () => syncNumberSteppers(input.value!), { flush: "post" });
 
 function onInput(e: Event) {
   const el = e.target as HTMLInputElement;

@@ -2359,18 +2359,49 @@ test.describe("UnitField", () => {
     await page.getByRole("option", { name }).click();
   }
 
-  test("[unit-inside] the unit stands between the number and the arrows and describes the number", async ({ page }) => {
+  for (const dir of ["ltr", "rtl"] as const) {
+    test(`[unit-inside] the unit stands at the field's end, as far from it as from the edges above and below, and describes the number, ${dir}`, async ({ page }) => {
+      if (dir === "rtl") await rightToLeft(page);
+      await open(page, "/components/unit-field");
+      await expect(amount(page)).toHaveValue("5");
+      await expect(shown(page)).toHaveText("minutes");
+      await expect(amount(page)).toHaveAccessibleDescription("minutes");
+      const whole = (await box(page).boundingBox())!;
+      const n = (await amount(page).boundingBox())!;
+      const u = (await unit(page).boundingBox())!;
+      const end = dir === "ltr" ? whole.x + whole.width - (u.x + u.width) : u.x - whole.x;
+      expect(Math.abs(end - (u.y - whole.y))).toBeLessThanOrEqual(1);
+      expect(Math.abs(end - (whole.y + whole.height - (u.y + u.height)))).toBeLessThanOrEqual(1);
+      if (dir === "ltr") expect(n.x + n.width).toBeLessThanOrEqual(u.x + 1);
+      else expect(n.x).toBeGreaterThanOrEqual(u.x + u.width - 1);
+    });
+  }
+
+  test("[unit-no-arrows] a field whose unit can be picked has no arrows, and one with a fixed unit keeps them", async ({ page }) => {
     await open(page, "/components/unit-field");
+    const group = stage(page, "UnitFieldGroup");
+    await expect(group.locator(".glim-unit-field").first()).toBeVisible();
+    await expect(group.locator(".glim-unit-field .glim-num-step")).toHaveCount(0);
+    await expect(group.locator(".glim-num-wrap:not(.glim-unit-field)").first().locator(".glim-num-step")).toHaveCount(2);
+  });
+
+  test("[unit-steps] the arrow keys and the wheel step the number, the wheel only with the focus", async ({ page }) => {
+    await open(page, "/components/unit-field");
+    await amount(page).hover();
+    await page.mouse.wheel(0, -100);
     await expect(amount(page)).toHaveValue("5");
-    await expect(shown(page)).toHaveText("minutes");
-    await expect(amount(page)).toHaveAccessibleDescription("minutes");
-    const whole = (await box(page).boundingBox())!;
-    const n = (await amount(page).boundingBox())!;
-    const u = (await unit(page).boundingBox())!;
-    const arrows = (await box(page).locator(".glim-num-steppers").boundingBox())!;
-    expect(n.x + n.width).toBeLessThanOrEqual(u.x + 1);
-    expect(u.x + u.width).toBeLessThanOrEqual(arrows.x + 1);
-    expect(arrows.x + arrows.width).toBeLessThanOrEqual(whole.x + whole.width + 1);
+    await amount(page).focus();
+    await amount(page).hover();
+    const scrolled = await page.evaluate(() => scrollY);
+    await page.mouse.wheel(0, -100);
+    await expect(said(page)).toHaveText("6 minute");
+    await page.mouse.wheel(0, 100);
+    await expect(said(page)).toHaveText("5 minute");
+    expect(await page.evaluate(() => scrollY)).toBe(scrolled);
+    await page.keyboard.press("ArrowUp");
+    await expect(said(page)).toHaveText("6 minute");
+    await page.keyboard.press("ArrowDown");
+    await expect(said(page)).toHaveText("5 minute");
   });
 
   test("[unit-pick] another unit keeps the number and the width", async ({ page }) => {
@@ -2477,15 +2508,15 @@ test.describe("UnitField", () => {
     await expect(field.locator(".glim-select-value > *").first()).toHaveText("seconds");
   });
 
-  test("[unit-touch] under a finger the unit is as tall as a button", async ({ browser, browserName }) => {
+  test("[unit-touch] under a finger the unit is as tall as a button and reaches the field's end", async ({ browser, browserName }) => {
     test.skip(browserName === "firefox", "Firefox has no touch emulation");
     const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
     await open(page, "/components/unit-field");
     const u = (await unit(page).boundingBox())!;
-    const arrows = (await box(page).locator(".glim-num-steppers").boundingBox())!;
+    const whole = (await box(page).boundingBox())!;
     expect(u.height).toBe((await amount(page).boundingBox())!.height);
-    expect(u.x + u.width).toBeLessThanOrEqual(arrows.x + 1);
+    expect(Math.abs(whole.x + whole.width - (u.x + u.width))).toBeLessThanOrEqual(1);
     expect(await unit(page).evaluate((e) => [...e.children].every((c) => c.scrollWidth <= c.clientWidth + 1))).toBe(true);
     await context.close();
   });
@@ -10654,7 +10685,7 @@ test.describe("InstanceCard", () => {
   test("[instance-logo] every card of an app wears the app's logo", async ({ page }) => {
     await open(page, "/components/instance-card");
     for (const id of ["tower", "laptop", "atlas", "cellar"]) {
-      await expect(card(page, id).locator(".glim-instance-mark")).toHaveJSProperty("tagName", "IMG");
+      await expect(card(page, id).locator(".glim-instance-mark > svg")).toBeVisible();
       await expect(card(page, id).locator('[data-glim="KindGlyph"]')).toHaveCount(0);
     }
   });
@@ -10670,10 +10701,59 @@ test.describe("InstanceCard", () => {
       const main = await box(card(page, id).locator(".glim-instance-main"));
       expect(main.x).toBeGreaterThanOrEqual(tile.x + tile.width - 1);
     }
-    const ground = await card(page, "tower").locator(".glim-instance-mark").evaluate((m) => getComputedStyle(m).backgroundColor);
-    expect(ground).not.toBe("rgba(0, 0, 0, 0)");
     const rows = card(page, "atlas").locator(".glim-instance-body");
     if (await rows.count()) expect((await box(rows)).x).toBeGreaterThan((await box(card(page, "atlas").locator(".glim-instance-mark"))).x + 40);
+  });
+
+  // The tile's fill and the logo's ink, each beside the card's accent and the ink that reads on it.
+  const tile = (page: Page, id: string) =>
+    card(page, id).evaluate((c) => {
+      const mark = c.querySelector(".glim-instance-mark")!;
+      const probe = document.createElement("span");
+      probe.style.cssText = "position: absolute; background-color: var(--accent); color: var(--accent-contrast)";
+      c.append(probe);
+      const want = { fill: getComputedStyle(probe).backgroundColor, ink: getComputedStyle(probe).color };
+      probe.remove();
+      return { got: { fill: getComputedStyle(mark).backgroundColor, ink: getComputedStyle(mark.querySelector("svg")!).color }, want };
+    });
+
+  test("[instance-tile] the tile is filled with the accent and the logo takes the ink that reads on it", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    for (const look of [{ theme: "light" }, { theme: "dark" }, { theme: "dark", oled: true }, { theme: "dark", contrast: "more" }]) {
+      for (const rainbow of ["off", "on", "reactive"]) {
+        await relook(page, { ...look, rainbow });
+        const at = JSON.stringify({ ...look, rainbow });
+        await page.mouse.move(0, 0);
+        const [tower, laptop] = [await tile(page, "tower"), await tile(page, "laptop")];
+        expect(tower.got, at).toEqual(tower.want);
+        expect(laptop.got, at).toEqual(laptop.want);
+        if (rainbow === "on") expect(tower.got.fill, at).not.toBe(laptop.got.fill);
+        else expect(tower.got.fill, at).toBe(laptop.got.fill);
+        expect(await contrast(card(page, "tower").locator(".glim-instance-mark > svg")), at).toBeGreaterThanOrEqual(4.5);
+        if (rainbow !== "reactive") continue;
+        await card(page, "tower").hover();
+        const lit = await tile(page, "tower");
+        expect(lit.got, at).toEqual(lit.want);
+        expect(lit.got.fill, at).not.toBe(tower.got.fill);
+      }
+    }
+  });
+
+  test("[instance-tile] in a contrast theme the logo still reads on its tile", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await open(page, "/components/instance-card");
+    expect(await contrast(card(page, "tower").locator(".glim-instance-mark > svg"))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("[instance-strip] a narrow card has a smaller tile, still as tall as the card", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/instance-card");
+    const mark = card(page, "tower").locator(".glim-instance-mark");
+    const [c, m, logo] = [await box(card(page, "tower")), await box(mark), await box(mark.locator("svg"))];
+    expect(m.width).toBeCloseTo(72, 0);
+    expect(logo.width).toBeCloseTo(40, 0);
+    expect(Math.abs(m.height - c.height)).toBeLessThan(1);
+    expect(Math.abs(logo.x + logo.width / 2 - (m.x + m.width / 2))).toBeLessThan(1);
   });
 
   test("[instance-eyebrow] the kind and the system, and the kind alone without a system", async ({ page }) => {

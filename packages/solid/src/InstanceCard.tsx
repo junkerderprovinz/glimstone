@@ -11,7 +11,7 @@ export type { InstanceFigure } from "@glimstone/core";
 // beside it, and the foot holds one line and Open, which leads to the details.
 
 export interface InstanceCardProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "children" | "class" | "style"> {
-  /** The app's logo, as an address or as an inline `<svg>`, on every card of the app. */
+  /** The app's logo on every card of the app: an inline `<svg>` in `currentColor`, which takes the ink of the tile, or an address, which keeps its colours. */
   logo?: string | JSX.Element;
   /** The device's name for an instance of this app, the app's name for another app. */
   name: string;

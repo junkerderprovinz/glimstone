@@ -1,7 +1,6 @@
 // Two made-up apps for the instance card demo: Alpha runs jobs on two devices,
 // and Bravo keeps backups on two servers, Atlas filling roles for Cellar.
 import type { InstanceFigure, RoleState } from "@glimstone/core";
-import { mark } from "./fortressData";
 
 export interface DemoInstance {
   id: string;
@@ -17,6 +16,7 @@ export interface DemoInstance {
 export interface DemoApp {
   id: string;
   name: string;
+  /** The glyph that stands in for the app's logo. */
   logo: string;
   instances: DemoInstance[];
 }
@@ -27,7 +27,7 @@ export const DEMO_APPS: DemoApp[] = [
   {
     id: "alpha",
     name: "Alpha",
-    logo: mark("A", "#FCC419"),
+    logo: "IconBolt",
     instances: [
       {
         id: "tower",
@@ -58,7 +58,7 @@ export const DEMO_APPS: DemoApp[] = [
   {
     id: "bravo",
     name: "Bravo",
-    logo: mark("B", "#1D99F3"),
+    logo: "IconCube",
     instances: [
       {
         id: "atlas",

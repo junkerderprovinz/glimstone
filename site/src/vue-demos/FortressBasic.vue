@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import { Badge, Button, Fortress, InstanceCard } from "@glimstone/vue";
 import { fortressTextEn as text, memberName, type FortressApp, type FortressInstance } from "@glimstone/core";
+import { Glyph } from "../vue/glyph";
 import { APPS, HOME, household, instancesTab, PERMISSIONS, remembering } from "../fortressData";
 
 // Inside a fortress: the phrase shows after "letmein", Echo's permission
@@ -42,7 +43,6 @@ const answers = remembering(
       <template #default="{ remove }">
         <InstanceCard
           data-instance="atlas"
-          :logo="HOME.logo"
           name="Atlas"
           :eyebrow="text.thisInstance"
           :facts="['192.168.1.61:3443', 'v10.5.3']"
@@ -52,9 +52,11 @@ const answers = remembering(
           ]"
           :hue-index="0"
         >
+          <template #logo><Glyph :name="HOME.glyph" /></template>
           <template #actions><Button label="Open" label-key="open" /></template>
         </InstanceCard>
-        <InstanceCard data-instance="pocket" :logo="HOME.logo" name="Pocket" :eyebrow="text.forms.android" :facts="['v10.5.3']" :hue-index="1">
+        <InstanceCard data-instance="pocket" name="Pocket" :eyebrow="text.forms.android" :facts="['v10.5.3']" :hue-index="1">
+          <template #logo><Glyph :name="HOME.glyph" /></template>
           <template #badges>
             <Badge>{{ text.viaRelay }}</Badge>
             <Badge tone="ok">{{ text.connected }}</Badge>

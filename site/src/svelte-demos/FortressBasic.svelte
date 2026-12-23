@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Badge, Button, Fortress, InstanceCard } from "@glimstone/svelte";
   import { fortressTextEn as text, memberName } from "@glimstone/core";
+  import { glyph } from "../svelte/glyph";
   import { APPS, HOME, household, instancesTab, PERMISSIONS, remembering } from "../fortressData";
 
   // Inside a fortress: the phrase shows after "letmein", Echo's permission
@@ -42,7 +43,7 @@
     {#snippet children(remove)}
       <InstanceCard
         data-instance="atlas"
-        logo={HOME.logo}
+        logo={glyph(HOME.glyph)}
         name="Atlas"
         eyebrow={text.thisInstance}
         facts={["192.168.1.61:3443", "v10.5.3"]}
@@ -54,7 +55,7 @@
       >
         {#snippet actions()}<Button label="Open" labelKey="open" />{/snippet}
       </InstanceCard>
-      <InstanceCard data-instance="pocket" logo={HOME.logo} name="Pocket" eyebrow={text.forms.android} facts={["v10.5.3"]} hueIndex={1}>
+      <InstanceCard data-instance="pocket" logo={glyph(HOME.glyph)} name="Pocket" eyebrow={text.forms.android} facts={["v10.5.3"]} hueIndex={1}>
         {#snippet badges()}<Badge>{text.viaRelay}</Badge><Badge tone="ok">{text.connected}</Badge>{/snippet}
         {#snippet actions()}<Button label={text.remove} labelKey="delete" onClick={() => remove("pocket", "Pocket")} />{/snippet}
       </InstanceCard>

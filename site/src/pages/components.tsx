@@ -605,6 +605,7 @@ export function UnitFieldPage() {
           NumberField with a <code>unit</code>, and a transfer limit is a RateField.
         </li>
         <li>The app hands in the units and their labels, so they can follow the number: 1 minute, 5 minutes.</li>
+        <li>It has no arrows to step the number, since they would stand right beside the dropdown&apos;s own. The arrow keys step it, and so does the wheel while the field has focus.</li>
         <li>Picking a unit keeps the number, so 5 seconds become 5 minutes. The app converts to whatever it stores.</li>
         <li>
           The field is as wide with seconds as with days. In a group of rows the plain number fields take its width, so
@@ -615,7 +616,6 @@ export function UnitFieldPage() {
       <ul>
         <li>The number is a native spinbutton named by its row, and the unit picked is part of its description.</li>
         <li>The unit is a Select with a name of its own from <code>unitLabel</code>. It is one Tab after the number and opens and picks by keyboard as every Select does.</li>
-        <li>The arrows are hidden from screen readers and out of the tab order, as on a NumberField.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="UnitField" />
@@ -3463,7 +3463,7 @@ import { Badge, InstanceCard, RoleToggle } from "@glimstone/react";
   {instances.map((inst, i) => (
     <InstanceCard
       key={inst.id}
-      logo={appLogo}
+      logo={<AppLogo />}
       name={inst.device}
       eyebrow={t(\`kind.\${inst.kind}\`)}
       system={inst.system}
@@ -3481,6 +3481,11 @@ import { Badge, InstanceCard, RoleToggle } from "@glimstone/react";
       <H2>Rules</H2>
       <ul>
         <li>Every card of an app wears the app&apos;s logo, the cards of the other instances too. The kind glyph belongs to the pairing bars.</li>
+        <li>
+          The logo stands on a tile filled with the accent, in rainbow mode with the card&apos;s own hue. Hand in a one-colour{" "}
+          <code>&lt;svg&gt;</code> drawn in <code>currentColor</code>, and it turns black or white, whichever reads on the
+          tile. A logo given as an address keeps its own colours.
+        </li>
         <li>
           The eyebrow names the kind and the system, such as &quot;Container · Unraid&quot;. Where the system is unknown it
           names the kind alone.

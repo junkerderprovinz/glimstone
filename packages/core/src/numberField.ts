@@ -26,6 +26,11 @@ export interface NumberFieldOptions {
    * go through it, and the host sets the value it is handed.
    */
   stepper?: NumberStepper;
+  /**
+   * `false` leaves the two arrows out, for a field where a dropdown's own arrow
+   * would stand right beside them. The wheel and the arrow keys stay.
+   */
+  arrows?: boolean;
 }
 
 /** A field's own steps: one step in a direction, and whether there is one. */
@@ -140,7 +145,7 @@ export function attachNumberSteppers(
   const down = make(-1, `<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M5 4.3 L1.4 1.4 L8.6 1.4 Z" ${ARROW}/></svg>`);
 
   stack.append(up, down);
-  wrap.appendChild(stack);
+  if (options.arrows !== false) wrap.appendChild(stack);
 
   // The stylesheet rolls the digits in from the side they count towards. The
   // attribute comes off and on again, so a quick second press plays it again.

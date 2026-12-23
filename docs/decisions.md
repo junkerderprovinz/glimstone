@@ -931,3 +931,11 @@ Rule 58 had a ConfirmButton ask on a second press, while "Destructive and confir
 ## ConfirmButton: no colour at rest
 
 A ConfirmButton rested in the accent, so a Remove on every card put a filled yellow button on each of them, louder than the card's own actions. Junker turned that down on 2026-12-20 on KnightLoader's Instances page: „nein der button soll nicht immer gelb sein. der soll sich verhalten wie die andern button und nur bei hover farbig werden“ It replaces the choice of 2026-12-14 that a delete button always wears the accent. The button takes `tone`, neutral unless the app says otherwise, and `ConfirmDialog` passes the accent for its Confirm, which is the one main button of that window. The red of the question stays.
+
+## Instances: the tile in the full accent
+
+The tile of an instance card was tinted with the card's position in the palette, so it showed a palette colour even with the rainbow off, and a logo in its own colours stood on it. The tile takes the full accent, and the logo is drawn in one colour, black or white, whichever reads on it. Connected services keep their quiet tile, since their marks bring colours of their own.
+
+## The unit field: no arrows beside the dropdown
+
+With a unit to pick inside the field, the dropdown's arrow and the two steppers stood next to each other and read as one odd group of three. The steppers went, and the wheel and the arrow keys stayed. A number field with a fixed unit has only the one pair, so it keeps it.

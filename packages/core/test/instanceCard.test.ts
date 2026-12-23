@@ -28,6 +28,12 @@ test('the cards of one grid share the tallest card\'s height and a card alone is
   assert.doesNotMatch(CSS, /\.glim-instance \{[^}]*height: 100%/);
 });
 
+test('the tile is the full accent and a logo in currentColor takes the ink that reads on it', () => {
+  const tile = CSS.match(/\n  \.glim-instance-mark \{([^}]*)\}/)![1]!;
+  assert.match(tile, /background: var\(--accent\);/);
+  assert.match(tile, /[^-]color: var\(--accent-contrast\);/);
+});
+
 test('the foot holds the line at the start and the button at the end', () => {
   assert.match(CSS, /\.glim-instance-note \{[^}]*margin-inline-end: auto;/);
   assert.match(CSS, /\.glim-instance-acts \{[^}]*margin-top: auto;/);

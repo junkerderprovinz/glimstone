@@ -26,7 +26,7 @@
 </script>
 
 <script lang="ts" generics="U extends string">
-  import { attachNumberSteppers, fieldErrorView, syncNumberSteppers, unitAmount } from "@glimstone/core";
+  import { attachNumberSteppers, fieldErrorView, unitAmount } from "@glimstone/core";
   import FieldErrorLine from "./FieldErrorLine.svelte";
   import { useFieldName } from "./fieldName.js";
   import Select from "./Select.svelte";
@@ -44,12 +44,7 @@
   let input: HTMLInputElement;
   let draft = $state<string | null>(null);
 
-  $effect(() => attachNumberSteppers(input));
-  // A value the app sets fires no input event, so the arrows look again.
-  $effect(() => {
-    void [value, draft, min, max, disabled];
-    syncNumberSteppers(input);
-  });
+  $effect(() => attachNumberSteppers(input, { arrows: false }));
 
   function typedIn(e: Event & { currentTarget: HTMLInputElement }) {
     const raw = e.currentTarget.value;

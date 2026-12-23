@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Fortress, InstanceCard } from "@glimstone/react";
 import { fortressTextEn } from "@glimstone/core";
+import { Glyph } from "../glyph";
 import { APPS, HOME, household, instancesTab, PERMISSIONS } from "../fortressData";
 
 // Not in a fortress yet. The words in TWELVE join it, others are refused.
@@ -20,7 +21,7 @@ export default function FortressOut() {
         hueStart={1}
         {...instancesTab(household(setSaid, () => PERMISSIONS, () => {}))}
       >
-        <InstanceCard logo={HOME.logo} name="Atlas" eyebrow={fortressTextEn.thisInstance} facts={["192.168.1.61:3443", "v10.5.3"]} hueIndex={0} />
+        <InstanceCard logo={<Glyph name={HOME.glyph} />} name="Atlas" eyebrow={fortressTextEn.thisInstance} facts={["192.168.1.61:3443", "v10.5.3"]} hueIndex={0} />
       </Fortress>
       <output data-hook="said">{said}</output>
     </div>

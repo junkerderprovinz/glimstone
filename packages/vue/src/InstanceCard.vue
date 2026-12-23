@@ -10,7 +10,7 @@ import Button from "./Button.vue";
 // foot holds the note, the `actions` slot and Open.
 const props = withDefaults(
   defineProps<{
-    /** The address of the app's logo, on every card of the app. */
+    /** The address of the app's logo, on every card of the app. It keeps its colours, so a drawing in `currentColor` goes into the slot, where it takes the ink of the tile. */
     logo?: string;
     /** The device's name for an instance of this app, the app's name for another app. */
     name: string;

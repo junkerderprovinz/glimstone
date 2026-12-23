@@ -1,5 +1,5 @@
-import { createEffect, createSignal, createUniqueId, mergeProps, on, onCleanup, onMount } from "solid-js";
-import { attachNumberSteppers, fieldErrorView, syncNumberSteppers, unitAmount, type UnitChoice } from "@glimstone/core";
+import { createSignal, createUniqueId, mergeProps, onCleanup, onMount } from "solid-js";
+import { attachNumberSteppers, fieldErrorView, unitAmount, type UnitChoice } from "@glimstone/core";
 import { FieldErrorLine } from "./fieldErrorLine.tsx";
 import { useFieldName } from "./fieldName.ts";
 import { Select } from "./Select.tsx";
@@ -39,9 +39,7 @@ export function UnitField<U extends string = string>(own: UnitFieldProps<U>) {
   const [draft, setDraft] = createSignal<string | null>(null);
   let input!: HTMLInputElement;
 
-  onMount(() => onCleanup(attachNumberSteppers(input)));
-  // A value the app sets fires no input event, so the arrows look again.
-  createEffect(on(() => [props.value, draft(), props.min, props.max, props.disabled], () => syncNumberSteppers(input)));
+  onMount(() => onCleanup(attachNumberSteppers(input, { arrows: false })));
 
   return (
     <>

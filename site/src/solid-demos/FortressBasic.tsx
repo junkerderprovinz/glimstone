@@ -1,6 +1,7 @@
 import { createSignal } from "solid-js";
 import { Badge, Button, Fortress, InstanceCard } from "@glimstone/solid";
 import { fortressTextEn, memberName } from "@glimstone/core";
+import { glyph } from "../solid/glyph";
 import { APPS, HOME, household, instancesTab, PERMISSIONS, remembering } from "../fortressData";
 
 // Inside a fortress: the phrase shows after "letmein", Echo's permission
@@ -38,7 +39,7 @@ export default function FortressBasic() {
           <>
             <InstanceCard
               data-instance="atlas"
-              logo={HOME.logo}
+              logo={glyph(HOME.glyph)}
               name="Atlas"
               eyebrow={text.thisInstance}
               facts={["192.168.1.61:3443", "v10.5.3"]}
@@ -51,7 +52,7 @@ export default function FortressBasic() {
             />
             <InstanceCard
               data-instance="pocket"
-              logo={HOME.logo}
+              logo={glyph(HOME.glyph)}
               name="Pocket"
               eyebrow={text.forms.android}
               badges={

@@ -1435,7 +1435,7 @@ function FortressDemo() {
   return (
     <div style={{ width: "100%" }}>
       <Fortress text={text} lang={lang} app={HOME} joined apps={APPS} permissions={permissions} hueStart={1} {...instancesTab(answers)}>
-        <InstanceCard logo={HOME.logo} name="Atlas" eyebrow={text.thisInstance} facts={["192.168.1.61:3443", "v10.5.3"]} hueIndex={0} />
+        <InstanceCard logo={<Glyph name={HOME.glyph} />} name="Atlas" eyebrow={text.thisInstance} facts={["192.168.1.61:3443", "v10.5.3"]} hueIndex={0} />
       </Fortress>
     </div>
   );
@@ -1446,7 +1446,7 @@ function InstanceCardDemo() {
   return (
     <div style={{ width: "100%", maxWidth: 420 }}>
       <InstanceCard
-        logo={HOME.logo}
+        logo={<Glyph name={HOME.glyph} />}
         name="Atlas"
         eyebrow="Container"
         system="Unraid"

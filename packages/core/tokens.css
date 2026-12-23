@@ -7297,14 +7297,14 @@
 
   /* The unit field (UnitField) puts a quiet picker in the unit's place. It is
      as wide as its longest unit in every state, so a change of unit moves
-     nothing, and in a group every number field takes its width. */
+     nothing, and in a group every number field takes its width. It has no
+     steppers beside the picker's own arrow, so the picker stands at the end,
+     as far from it as from the edges above and below. */
   .glim-unit-field {
-    --unit-field-width: 13rem;
-    --unit-field-arrows: 1.5rem;
     display: inline-flex;
     align-items: center;
-    min-width: var(--unit-field-width);
-    padding-inline-end: var(--unit-field-arrows);
+    min-width: 11.75rem;
+    padding-inline-end: var(--space-2);
   }
   .glim-unit-field > .glim-num-field,
   .glim-field-row-group .glim-unit-field > .glim-num-field {
@@ -7313,7 +7313,7 @@
     min-width: 0;
     padding-inline-end: var(--space-2);
   }
-  .glim-field-row-group:has(.glim-unit-field) :not(.glim-unit-field) > .glim-num-field { width: 13rem; }
+  .glim-field-row-group:has(.glim-unit-field) :not(.glim-unit-field) > .glim-num-field { width: 11.75rem; }
   .glim-unit-field .glim-select-trigger {
     background: transparent;
     box-shadow: none;
@@ -7326,12 +7326,11 @@
     color: var(--stone-text);
   }
   @media (pointer: coarse) {
-    .glim-unit-field {
-      --unit-field-width: 15.5rem;
-      --unit-field-arrows: 4rem;
+    .glim-unit-field { padding-inline-end: 0; }
+    .glim-unit-field .glim-select-trigger {
+      height: var(--btn-h);
+      padding-inline-end: calc(var(--space-2) + var(--space-3));
     }
-    .glim-field-row-group:has(.glim-unit-field) :not(.glim-unit-field) > .glim-num-field { width: 15.5rem; }
-    .glim-unit-field .glim-select-trigger { height: var(--btn-h); }
   }
 
   /* The rate field (RateField) is such a field with KB/s or MB/s inside. A
@@ -9748,8 +9747,9 @@
      service is (ConnectionRow): the app's logo on a tile the card's whole
      height at its start, the name with its badges, the facts, the rows and the
      actions beside it. The head's wrapper steps aside, so the tile, the head,
-     the rows and the foot share one grid. The tile takes the card's hue over
-     the raised surface, so a logo in any colour stands off it. */
+     the rows and the foot share one grid. The tile is filled with the accent,
+     which a rainbow position redefines, and a logo drawn in currentColor takes
+     the ink that reads on it. */
   .glim-instance {
     --instance-tile: 5.5rem;
     --instance-logo: 3rem;
@@ -9771,7 +9771,8 @@
     min-height: calc(var(--instance-logo) + 2 * var(--space-6));
     margin: 0;
     padding: var(--space-6) calc((var(--instance-tile) - var(--instance-logo)) / 2);
-    background: linear-gradient(var(--item-hue-soft, var(--accent-soft)), var(--item-hue-soft, var(--accent-soft))) var(--stone-surface2);
+    background: var(--accent);
+    color: var(--accent-contrast);
     object-fit: contain;
   }
   span.glim-instance-mark {

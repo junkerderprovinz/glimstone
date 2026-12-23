@@ -661,8 +661,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["UnitField"],
         rules: [14],
         text: {
-          en: "A number with the unit it counts in, both set inside one field, such as 30 seconds or 5 minutes. Picking another unit keeps the number.",
-          de: "Eine Zahl mit ihrer Einheit, beide in einem Feld einstellbar, zum Beispiel 30 Sekunden oder 5 Minuten. Beim Wechsel der Einheit bleibt die Zahl stehen.",
+          en: "A number with the unit it counts in, both set inside one field, such as 30 seconds or 5 minutes. Picking another unit keeps the number. It has no arrows to step the number, because the dropdown already has one of its own.",
+          de: "Eine Zahl mit ihrer Einheit, beide in einem Feld einstellbar, zum Beispiel 30 Sekunden oder 5 Minuten. Beim Wechsel der Einheit bleibt die Zahl stehen. Pfeile zum Hoch- und Runterzählen hat es keine, weil das Dropdown schon einen eigenen Pfeil hat.",
         },
       },
       {
@@ -1528,8 +1528,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ["InstanceCard", "KindGlyph", ".glim-instance", ".glim-instance-grid"],
         components: ["InstanceCard", "KindGlyph"],
         text: {
-          en: "The card of one instance: the app's logo, the device's name with its badges, the kind and system as an eyebrow, the version and address, a few figures, and a foot with one line and Open. The cards of one app share one height. The kind glyph stands on the pairing bars.",
-          de: "Die Karte einer Instanz: das Logo der App, der Name des Geräts mit seinen Plaketten, Art und System als Eyebrow, Version und Adresse, ein paar Kennzahlen und ein Fuß mit einer Zeile und Öffnen. Die Karten einer App sind gleich hoch. Die Artglyphe steht auf den Kopplungsbalken.",
+          en: "The card of one instance: the app's logo in black or white on a tile in the accent colour, the device's name with its badges, the kind and system as an eyebrow, the version and address, a few figures, and a foot with one line and Open. The cards of one app share one height. The kind glyph stands on the pairing bars.",
+          de: "Die Karte einer Instanz: das Logo der App in Schwarz oder Weiß auf einer Kachel in der Akzentfarbe, der Name des Geräts mit seinen Plaketten, Art und System als Eyebrow, Version und Adresse, ein paar Kennzahlen und ein Fuß mit einer Zeile und Öffnen. Die Karten einer App sind gleich hoch. Die Artglyphe steht auf den Kopplungsbalken.",
         },
         also: [{ en: "Kind glyph", de: "Artglyphe", code: "KindGlyph", proposal: true }],
       },

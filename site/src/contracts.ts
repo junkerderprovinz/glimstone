@@ -253,7 +253,9 @@ export const CONTRACTS: Record<string, Contract> = {
   UnitField: {
     pattern: { name: "Spinbutton", url: `${APG}spinbutton/` },
     rows: [
-      { id: "unit-inside", when: "Always", then: "The unit stands inside the field between the number and the arrows and is part of the number's description." },
+      { id: "unit-inside", when: "Always", then: "The unit stands inside the field after the number, as far from the end as from the edges above and below, and is part of the number's description." },
+      { id: "unit-no-arrows", when: "The unit can be picked", then: "The field has no arrows to step the number, since they would stand beside the dropdown's own. A NumberField with a fixed unit keeps its arrows." },
+      { id: "unit-steps", keys: ["ArrowUp", "ArrowDown", "Wheel"], when: "The number has focus", then: "The arrow keys and the wheel move it by one, and the page does not scroll. Without focus the wheel leaves it alone." },
       { id: "unit-pick", keys: ["ArrowDown", "Enter"], when: "Another unit is picked", then: "The number stays, so 5 minutes become 5 hours, and the field keeps its width." },
       { id: "unit-list", when: "The units are open", then: "The list hangs below the field and ends where the field ends, on the left in a right-to-left language. It stays inside the card and leaves the number in sight." },
       { id: "unit-group", when: "Number fields with and without a unit to pick stand in a FieldRowGroup", then: "They are all as wide as the widest, and on a phone they stand all beside their names or all under them." },
@@ -261,7 +263,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "unit-typed", when: "A number is typed", then: "The app hears every whole number in range. The field can be emptied and typed again, and leaving it shows the value in force." },
       { id: "unit-error", when: "The app hands in an error", then: "It stands under the field, and the number turns invalid and is described by it." },
       { id: "unit-disabled", when: "The field is disabled", then: "Neither the number nor the unit can be changed, and both stay readable." },
-      { id: "unit-touch", when: "The pointer is a finger", then: "The unit is as tall as a button, and its text and the arrows fit side by side." },
+      { id: "unit-touch", when: "The pointer is a finger", then: "The unit is as tall as a button, reaches the end of the field and shows its whole text." },
     ],
   },
   NumberField: {
@@ -755,6 +757,8 @@ export const CONTRACTS: Record<string, Contract> = {
     pattern: { name: "Button", url: `${APG}button/` },
     rows: [
       { id: "instance-logo", when: "Always", then: "Every card of an app wears the app's logo, the other instances' cards too. The kind of an instance is a word in the eyebrow." },
+      { id: "instance-strip", when: "The card has a logo", then: "The logo stands on a tile at the card's start, as tall as the card. A card narrower than 30rem has a smaller tile and logo." },
+      { id: "instance-tile", when: "Always", then: "The tile is filled with the accent, in rainbow mode with the card's own hue, and a logo drawn in currentColor is black or white, whichever reads on it." },
       { id: "instance-eyebrow", when: "The card has a kind and a system", then: "The eyebrow names both, joined with a dot, such as \"Container · Unraid\". Without a system it names the kind alone." },
       { id: "instance-foot", when: "The card has a note and onOpen", then: "Its foot holds the note at the start and one Open at the end, in the same row, and no other button." },
       { id: "instance-open", keys: ["Enter"], when: "Open is pressed", then: "onOpen is called, and the app shows the instance's details." },

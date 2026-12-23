@@ -23,7 +23,7 @@ export default function InstanceCardApps() {
                   {(inst, i) => (
                     <InstanceCard
                       data-instance={inst.id}
-                      logo={app.logo}
+                      logo={glyph(app.logo)}
                       name={inst.name}
                       eyebrow={inst.eyebrow}
                       system={inst.system}
