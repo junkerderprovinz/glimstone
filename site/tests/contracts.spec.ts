@@ -11157,6 +11157,26 @@ test.describe("ListCard", () => {
     expect(Math.abs(phone.before - phone.after)).toBeLessThan(2);
   });
 
+  test("[list-card-clear] no button of an empty card covers its title or its hint", async ({ page }) => {
+    await page.setViewportSize({ width: 1620, height: 1000 });
+    await open(page, "/components/list-card");
+    const covered = (width: number, buttons: number) =>
+      card(page, "Services").evaluate((c, [width, buttons]) => {
+        c.style.width = `${width}px`;
+        const all = [...c.querySelectorAll<HTMLElement>("button")];
+        for (const [i, b] of all.entries()) b.style.display = i < buttons! ? "" : "none";
+        const shown = all.slice(0, buttons).map((b) => b.getBoundingClientRect());
+        return [...c.querySelectorAll(".glim-empty p")].filter((p) => {
+          const range = document.createRange();
+          range.selectNodeContents(p);
+          return [...range.getClientRects()].some((t) => shown.some((b) => t.left < b.right && t.right > b.left && t.top < b.bottom && t.bottom > b.top));
+        }).length;
+      }, [width, buttons] as const);
+    for (const width of [640, 768, 900, 1200]) {
+      for (const buttons of [1, 2]) expect(await covered(width, buttons), `${width}px, ${buttons} buttons`).toBe(0);
+    }
+  });
+
   test("[list-card-add] Add asks in a window, and the new entry turns up as a row", async ({ page }) => {
     await open(page, "/components/list-card");
     const add = card(page, "Folders").getByRole("button", { name: "Add folder" });

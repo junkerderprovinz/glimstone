@@ -7375,9 +7375,9 @@
     padding: var(--space-10);
     text-align: center;
   }
-  /* The glyph stands bare at the rail size in the grey every resting glyph
-     takes: a tile behind it would make the card look as if it held something,
-     and a fade would take it under the contrast a mark needs. */
+  /* The glyph stands bare in the grey every resting glyph takes: a tile would
+     make the card look as if it held something, and a fade would take it under
+     the contrast a mark needs. */
   .glim-empty-glyph {
     display: inline-flex;
     color: var(--stone-text-muted);
@@ -7416,11 +7416,11 @@
     padding-block: var(--space-3);
   }
   /* The buttons that lead out of an empty card (.glim-empty-foot) stand in
-     its corner, over an empty state as tall as the card, and in a card under
-     40rem on a line of their own, since they would run into the title. On a
-     phone that line is centred. WebKit up to 26 keeps a :has() with a sibling
-     in it after the empty state is gone, so each selector also asks that
-     nothing else stands in the card. */
+     its corner, over an empty state as tall as the card. Under a hint or in a
+     card under 40rem they would run into the text, so they take a line of
+     their own, centred on a phone. WebKit up to 26 keeps a :has() with a
+     sibling in it after the empty state is gone, so each selector also asks
+     that nothing else stands in the card. */
   .glim-empty-foot {
     display: flex;
     flex-wrap: wrap;
@@ -7450,10 +7450,9 @@
       grid-area: 1 / 1;
     }
     .glim-panel > .glim-panel-heading:first-child { align-self: start; }
-    :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card):is(:last-child, :has(+ .glim-empty-foot:last-child)) { min-height: 7.5rem; }
+    :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card):is(:last-child, :has(+ .glim-empty-foot:last-child):not(:has(> .glim-empty-hint))) { min-height: 7.5rem; }
     :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card) + .glim-empty-foot:last-child { align-self: end; }
-  }
-  @media (min-width: 40rem) {
+    .glim-empty:has(> .glim-empty-hint) + .glim-empty-foot { grid-row: 2; }
     @container empty-card (width < 40rem) {
       :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card):has(+ .glim-empty-foot:last-child) { min-height: 3.625rem; }
       :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card) + .glim-empty-foot:last-child { grid-row: 2; }

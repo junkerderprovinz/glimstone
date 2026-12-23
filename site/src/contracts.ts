@@ -792,6 +792,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "list-card-empty", when: "empty is on", then: "The card shows the empty state, its hint and the buttons, and neither rows nor search." },
       { id: "list-card-foot", when: "The card is empty", then: "Its buttons stand at the end of the foot, and in the middle on a phone." },
+      { id: "list-card-clear", when: "The card is empty and has a hint", then: "The buttons stand on a line of their own under it, so none covers the title or the hint at any width." },
       { id: "list-card-add", keys: ["Enter"], when: "Add is pressed", then: "onAdd is called. In the demo a window asks for the name, and the new entry turns up as a row." },
       { id: "list-card-no-match", when: "noMatch says that the search found nothing", then: "The search stays, the words take the rows' place, and the card has no button." },
       { id: "list-card-long", when: "A row's name is longer than the card, at 390px", then: "The name is cut short, and the value stays inside the row." },

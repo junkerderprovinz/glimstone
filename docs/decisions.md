@@ -957,3 +957,7 @@ A segment is a button, and a button must not hold a second thing to focus. An (i
 ## Instances: a full row ends at the page's edge
 
 Columns of 24rem to 32rem never came narrower than 32rem, because the browser counts how many fit by the larger of the two. On a page with room for two cards one stood alone beside an empty half. The count now goes by 24rem and the cards share what is left. Two cards on a very wide page still keep the width of their columns, so they do not stretch across it as they once did.
+
+## Empty state: the buttons under a hint
+
+The buttons of an empty card stood in its corner over the empty state, and only a card under 40rem gave them a line of their own. A hint is longer than a title, so beside two buttons it ran under them well above that width. With a hint the buttons take their own line at every width. Without one the card stays as tall as every other empty card.
