@@ -173,6 +173,18 @@ test('the buttons of an empty card take a line of their own in a card too narrow
   assert.match(narrow, /\.glim-empty-foot:last-child \{ grid-row: 2; \}/);
 });
 
+test('the line under a repeated password stands at the end of the row, as the one under the password does', () => {
+  const rows = ':is(.glim-field-row, .glim-field-row-controls)';
+  assert.equal(declared(`${rows} > .glim-secret-confirm .glim-field-error`, 'justify-content'), declared(`${rows} > .glim-field-error`, 'justify-content'));
+});
+
+test('a card that fills drops the layout of the empty one in a WebKit that keeps a stale :has()', () => {
+  const layout = css.match(/@media \(min-width: 40rem\) \{\n    \.glim-empty:not\(\.glim-card\) \+ \.glim-empty-foot[\s\S]*?\n  \}/)![0];
+  const shapes = layout.split('\n').filter((line) => line.includes(':first-child + '));
+  assert.equal(shapes.length, 10);
+  for (const shape of shapes) assert.match(shape, /:not\(:has\(> .*:not\(.*\.glim-empty:not\(\.glim-card\).*\)\)\)[,{ ]*$/, shape);
+});
+
 test('an (i) takes the shape engine\'s corner, filled in the filled set and a ring in the line set', () => {
   assert.equal(declared('.glim-info-icon', 'border-radius'), 'calc(var(--radius-control) / 2)');
   assert.equal(declared('.glim-info-icon', 'overflow'), 'hidden');

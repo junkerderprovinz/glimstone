@@ -2,6 +2,13 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🐛 Fixed
+
+- **A card keeps its distance from the title once it fills up.** In Safari and in app windows on Linux and macOS, the first entry of an empty card sat too close to the title.
+- **"The passwords do not match" stands at the end of its field,** like the other errors in a row.
+
 ## 5.3.3 - 2026-12-23
 
 An app can lock its whole house with one password now. The key stays with you, and there are spare ones for the day you forget where you put it.
