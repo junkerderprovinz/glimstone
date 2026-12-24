@@ -5,7 +5,7 @@
 import type { ConfirmAsk } from "./confirmButton.ts";
 import { dialogIsOpen, keepTabInside } from "./dialog.ts";
 import { menuIsOpen } from "./menu.ts";
-import { popoverIsOpen } from "./overlay.ts";
+import { popoverIsOpen, portalTarget } from "./overlay.ts";
 
 export type WindowSize = "small" | "normal" | "large" | "wide" | "full";
 
@@ -85,11 +85,17 @@ function inertOutsideFront() {
   }
 }
 
+// A field in the window can open a sheet over it, and a window opened from a sheet stands inside that one.
+function underSheet(card: HTMLElement | null): boolean {
+  const front = portalTarget();
+  return front !== document.body && !front.contains(card);
+}
+
 // A key that an open menu, a popover or a Select inside the window already
 // handled, or that belongs to a question over the window, is left alone, so Escape closes one thing at a time from the front.
 function onKey(e: KeyboardEvent) {
   const top = stack[stack.length - 1];
-  if (!top || e.defaultPrevented || dialogIsOpen()) return;
+  if (!top || e.defaultPrevented || dialogIsOpen() || underSheet(top.card())) return;
   if (e.key === "Escape") {
     if (menuIsOpen() || popoverIsOpen()) return;
     e.preventDefault();

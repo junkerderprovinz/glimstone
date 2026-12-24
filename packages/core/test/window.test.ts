@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { runWindowAction, type WindowAnswer } from '../src/window.ts';
+import { runWindowAction, stackWindow, type WindowAnswer } from '../src/window.ts';
 
 const tick = () => new Promise(setImmediate);
 
@@ -32,4 +32,34 @@ test('an action that does not ask leaves at once, whatever it still does', () =>
   let left = 0;
   runWindowAction({ onClick: () => new Promise<void>(() => {}) }, () => left++);
   assert.equal(left, 1);
+});
+
+test('Escape closes a sheet over a window before the window, and a window inside the sheet first', () => {
+  let press!: (e: unknown) => void;
+  const body = {};
+  const card = { parentElement: body } as unknown as HTMLElement;
+  let sheets: { contains: (el: unknown) => boolean }[] = [];
+  Object.assign(globalThis, {
+    document: {
+      body,
+      addEventListener: (_: string, fn: (e: unknown) => void) => (press = fn),
+      removeEventListener: () => {},
+      querySelector: () => null,
+      querySelectorAll: () => sheets,
+    },
+  });
+  Object.assign(body, { children: [card] });
+  let closed = 0;
+  const leave = stackWindow(() => card, () => closed++);
+  const escape = () => press({ key: 'Escape', preventDefault: () => {} });
+  sheets = [{ contains: () => false }];
+  escape();
+  assert.equal(closed, 0);
+  sheets = [{ contains: (el) => el === card }];
+  escape();
+  assert.equal(closed, 1);
+  sheets = [];
+  escape();
+  assert.equal(closed, 2);
+  leave();
 });
