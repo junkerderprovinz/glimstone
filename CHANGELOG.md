@@ -2,7 +2,7 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## 5.3.6 - 2026-12-25
+## 5.3.6 - 2026-12-24
 
 Apps kept building the same cards by hand, and each one came out a little different. The cards now come ready made, and they brought a moving picture for every empty list.
 
