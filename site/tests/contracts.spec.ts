@@ -2520,13 +2520,14 @@ test.describe("UnitField", () => {
           return { under: field.top >= name.bottom, width: Math.round(field.width) };
         }),
       );
-    const seen = new Set<boolean>();
-    for (const width of [1620, 480, 430, 410, 390, 360, 320]) {
+    const under = async () => [...new Set((await look()).map((r) => r.under))];
+    await page.setViewportSize({ width: 1620, height: 900 });
+    await expect.poll(under).toEqual([false]);
+    for (const width of [480, 430, 410, 390, 360, 320]) {
       await page.setViewportSize({ width, height: 900 });
       await expect.poll(async () => new Set((await look()).map((r) => JSON.stringify(r))).size, `${width}`).toBe(1);
-      seen.add((await look())[0]!.under);
     }
-    expect([...seen]).toEqual([false, true]);
+    await expect.poll(under).toEqual([true]);
   });
 
   test("[unit-tab] Tab goes from the number to the unit", async ({ page }) => {
