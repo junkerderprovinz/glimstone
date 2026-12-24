@@ -135,6 +135,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
                   verb={ask().verb}
                   question={ask().question}
                   text={ask().text}
+                  onArm={ask().onArm}
                   busy={props.busy}
                   onConfirm={() => props.onConfirm()}
                 />

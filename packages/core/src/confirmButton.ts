@@ -27,6 +27,8 @@ export interface ConfirmAsk {
   verb?: ConfirmVerb;
   question?: string;
   text?: ConfirmButtonText;
+  /** Hears true when the button starts to ask and false once it rests again. */
+  onArm?: (armed: boolean) => void;
 }
 
 export const CONFIRM_BUTTON_TEXT: ConfirmButtonText = en.confirmButton;

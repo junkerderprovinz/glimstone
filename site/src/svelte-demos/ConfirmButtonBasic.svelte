@@ -2,6 +2,7 @@
   import { Button, ConfirmButton } from "@glimstone/svelte";
 
   let gone = $state<string[]>([]);
+  let asking = $state(false);
   const done = (what: string) => (gone = [...gone, what]);
   const back = (what: string) => (gone = gone.filter((x) => x !== what));
   const row = "display: flex; align-items: center; justify-content: space-between; gap: 16px";
@@ -38,8 +39,8 @@
     </div>
   {:else}
     <div style={row}>
-      <span>Disk /dev/sdb, 2 TB</span>
-      <ConfirmButton label="Wipe disk" labelKey="delete" verb="wipe" onConfirm={() => wipe().then(() => done("disk"))} />
+      <span>{asking ? "Everything on /dev/sdb is lost for good" : "Disk /dev/sdb, 2 TB"}</span>
+      <ConfirmButton label="Wipe disk" labelKey="delete" verb="wipe" onArm={(armed) => (asking = armed)} onConfirm={() => wipe().then(() => done("disk"))} />
     </div>
   {/if}
 </div>

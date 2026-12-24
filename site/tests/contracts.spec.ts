@@ -6902,6 +6902,19 @@ test.describe("ConfirmButton", () => {
     await expect(demo(page).getByRole("note")).toHaveText("The location is removed.");
   });
 
+  test("[confirm-tells] the words beside it say what the second press does while it asks", async ({ page }) => {
+    await arm(page, 2);
+    const warning = demo(page).getByText("Everything on /dev/sdb is lost for good");
+    await expect(warning).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(warning).toHaveCount(0);
+    await nth(page, 2).click();
+    await nth(page, 2).click();
+    await expect(warning).toBeVisible();
+    await demo(page).getByRole("button", { name: "Bring it back" }).click();
+    await expect(demo(page).getByText("Disk /dev/sdb, 2 TB")).toBeVisible();
+  });
+
   test("[confirm-work] the question stays with the busy ring until the work is done", async ({ page }) => {
     await arm(page, 2);
     const button = nth(page, 2);

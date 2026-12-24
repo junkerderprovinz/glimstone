@@ -3,6 +3,7 @@ import { ref } from "vue";
 import { Button, ConfirmButton } from "@glimstone/vue";
 
 const gone = ref<string[]>([]);
+const asking = ref(false);
 const done = (what: string) => (gone.value = [...gone.value, what]);
 const back = (what: string) => (gone.value = gone.value.filter((x) => x !== what));
 const row = "display: flex; align-items: center; justify-content: space-between; gap: 16px";
@@ -32,8 +33,8 @@ const wipe = () => new Promise((r) => setTimeout(r, 900));
       <Button label="Bring it back" :label-key="null" variant="icon" @click="back('disk')" />
     </div>
     <div v-else :style="row">
-      <span>Disk /dev/sdb, 2 TB</span>
-      <ConfirmButton label="Wipe disk" label-key="delete" verb="wipe" @confirm="wipe().then(() => done('disk'))" />
+      <span>{{ asking ? "Everything on /dev/sdb is lost for good" : "Disk /dev/sdb, 2 TB" }}</span>
+      <ConfirmButton label="Wipe disk" label-key="delete" verb="wipe" @arm="asking = $event" @confirm="wipe().then(() => done('disk'))" />
     </div>
   </div>
 </template>

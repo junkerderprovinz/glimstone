@@ -778,6 +778,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "confirm-back", when: "Four seconds pass without a second press", then: "It rests again. A darker fill drains over that time, and stands still at off and under reduced motion." },
       { id: "confirm-escape", keys: ["Escape"], when: "It asks and has focus", then: "It rests again, and the Escape goes no further, so a window around it stays open." },
       { id: "confirm-away", when: "Focus or a press goes elsewhere while it asks", then: "It rests again." },
+      { id: "confirm-tells", when: "It starts to ask, rests again or leaves the page while it asks", then: "onArm hears true, and later false, so the words beside it can say what the second press does." },
     ],
   },
   InstanceCard: {

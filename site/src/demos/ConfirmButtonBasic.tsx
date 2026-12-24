@@ -6,6 +6,7 @@ const wipe = () => new Promise((r) => setTimeout(r, 900));
 
 export default function ConfirmButtonBasic() {
   const [gone, setGone] = useState<string[]>([]);
+  const [asking, setAsking] = useState(false);
   const done = (what: string) => setGone((g) => [...g, what]);
   const scene = (what: string, name: string, said: string, button: ReactNode) =>
     gone.includes(what) ? (
@@ -27,8 +28,8 @@ export default function ConfirmButtonBasic() {
       {scene("container", "Container nginx-proxy", "The container is deleted.", (
         <ConfirmButton label="Delete container" labelKey="delete" aria-label="Delete container nginx-proxy" data-row="nginx-proxy" variant="icon" compact onConfirm={() => done("container")} />
       ))}
-      {scene("disk", "Disk /dev/sdb, 2 TB", "The disk is wiped.", (
-        <ConfirmButton label="Wipe disk" labelKey="delete" verb="wipe" onConfirm={() => wipe().then(() => done("disk"))} />
+      {scene("disk", asking ? "Everything on /dev/sdb is lost for good" : "Disk /dev/sdb, 2 TB", "The disk is wiped.", (
+        <ConfirmButton label="Wipe disk" labelKey="delete" verb="wipe" onArm={setAsking} onConfirm={() => wipe().then(() => done("disk"))} />
       ))}
     </div>
   );

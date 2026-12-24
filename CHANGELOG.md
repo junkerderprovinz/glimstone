@@ -13,6 +13,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **On a phone you set a time with two wheels.** In windows up to 600 px, `TimePicker` and `TimeRangePicker` open a sheet with one wheel for the hours and one for the minutes. The new time counts once you press Apply. Wider windows keep the clock face.
 - **`GlimTimePicker` brings the same to Compose,** with wheels on a phone and the clock face on a tablet.
+- **A button that asks before it deletes tells your app when it asks.** Pass `onArm` to `ConfirmButton` or inside `ask`, in Vue also as `@arm`, and the words beside it can say what the second press does.
 
 ## 🎨 Design
 

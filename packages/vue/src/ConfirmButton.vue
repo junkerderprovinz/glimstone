@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, useAttrs, watchEffect, watchPostEffect, type Component } from "vue";
+import { computed, onBeforeUnmount, ref, shallowRef, useAttrs, watch, watchEffect, watchPostEffect, type Component } from "vue";
 import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, pressConfirm, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmPhase, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
 import Button from "./Button.vue";
 
@@ -35,6 +35,8 @@ const props = withDefaults(
     title?: string;
     /** @deprecated Every ConfirmButton rests as wide as its own words and grows to ask. */
     fit?: boolean;
+    /** `@arm` hears true when the button starts to ask and false once it rests again, so the app can say beside it what the second press does. */
+    onArm?: (armed: boolean) => void;
     /** `@confirm`, on the second press. A prop, since an event would not hand back the promise that keeps the question up. */
     onConfirm?: () => unknown;
   }>(),
@@ -48,6 +50,10 @@ const asked = computed(() => confirmLabel(props.text, props.verb, props.question
 const attrs = useAttrs();
 const name = computed(() => confirmName(armed.value, asked.value, attrs["aria-label"] as string | undefined));
 
+watch(armed, (on) => props.onArm?.(on));
+onBeforeUnmount(() => {
+  if (armed.value) props.onArm?.(false);
+});
 watchEffect((onCleanup) => {
   if (phase.value !== "asking" || !root.value) return;
   if (props.disabled) phase.value = "rest";

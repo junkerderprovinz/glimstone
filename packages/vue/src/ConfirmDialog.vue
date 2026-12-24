@@ -81,6 +81,7 @@ defineExpose({ card });
             :verb="confirmAsk.verb"
             :question="confirmAsk.question"
             :text="confirmAsk.text"
+            :on-arm="confirmAsk.onArm"
             :busy="busy"
             @confirm="emit('confirm')"
           />

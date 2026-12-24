@@ -1,4 +1,4 @@
-import { createEffect, createSignal, mergeProps, onCleanup, splitProps, type JSX } from "solid-js";
+import { createEffect, createMemo, createSignal, mergeProps, onCleanup, splitProps, untrack, type JSX } from "solid-js";
 import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, pressConfirm, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmPhase, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
@@ -20,6 +20,8 @@ export interface ConfirmButtonProps
   question?: string;
   /** The questions and the screen reader line, in the app's language; componentText(lang).confirmButton. */
   text?: ConfirmButtonText;
+  /** Hears true when the button starts to ask and false once it rests again, so the app can say beside it what the second press does. */
+  onArm?: (armed: boolean) => void;
   /** Called on the second press. The question stays, with the busy ring, until a promise it returns settles. */
   onConfirm: () => unknown;
   glyph?: JSX.Element;
@@ -39,12 +41,17 @@ export interface ConfirmButtonProps
 
 export function ConfirmButton(props: ConfirmButtonProps) {
   const merged = mergeProps({ verb: "delete", text: CONFIRM_BUTTON_TEXT, tone: "neutral" } as const, props);
-  const [, rest] = splitProps(merged, ["label", "labelKey", "verb", "question", "text", "onConfirm", "glyph", "tone", "variant", "size", "disabled", "busy", "compact", "fit", "class", "aria-label"]);
+  const [, rest] = splitProps(merged, ["label", "labelKey", "verb", "question", "text", "onArm", "onConfirm", "glyph", "tone", "variant", "size", "disabled", "busy", "compact", "fit", "class", "aria-label"]);
   const [phase, setPhase] = createSignal<ConfirmPhase>("rest");
-  const armed = () => phase() !== "rest";
+  const armed = createMemo(() => phase() !== "rest");
   let root!: HTMLSpanElement;
   const asked = () => confirmLabel(merged.text, merged.verb, merged.question);
 
+  createEffect(() => {
+    if (!armed()) return;
+    untrack(() => merged.onArm?.(true));
+    onCleanup(() => merged.onArm?.(false));
+  });
   createEffect(() => {
     if (phase() !== "asking") return;
     if (merged.disabled) setPhase("rest");

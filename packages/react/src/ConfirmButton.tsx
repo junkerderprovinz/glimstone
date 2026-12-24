@@ -22,6 +22,8 @@ export interface ConfirmButtonProps
   question?: string;
   /** The questions and the screen reader line, in the app's language; componentText(lang).confirmButton. */
   text?: ConfirmButtonText;
+  /** Hears true when the button starts to ask and false once it rests again, so the app can say beside it what the second press does. */
+  onArm?: (armed: boolean) => void;
   /** Called on the second press. The question stays, with the busy ring, until a promise it returns settles. */
   onConfirm: () => unknown;
   glyph?: ReactNode;
@@ -45,6 +47,7 @@ export function ConfirmButton({
   verb = "delete",
   question,
   text = CONFIRM_BUTTON_TEXT,
+  onArm,
   onConfirm,
   glyph,
   tone = "neutral",
@@ -62,6 +65,15 @@ export function ConfirmButton({
   const armed = phase !== "rest";
   const root = useRef<HTMLSpanElement>(null);
   const asked = confirmLabel(text, verb, question);
+  const tell = useRef(onArm);
+  useEffect(() => {
+    tell.current = onArm;
+  });
+  useEffect(() => {
+    if (!armed) return;
+    tell.current?.(true);
+    return () => tell.current?.(false);
+  }, [armed]);
 
   useEffect(() => {
     if (phase !== "asking" || !root.current) return;
