@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { writeFileSync, mkdtempSync } from 'node:fs';
+import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -20,8 +20,9 @@ test('reports each break with file, line, language and key, and fails', () => {
   assert.match(r.stdout, /3 breaks of the glossary/);
 });
 
-test('passes once the ignore list covers every break', () => {
+test('passes once the ignore list covers every break', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'terms-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   const ignore = join(dir, 'ignore.json');
   writeFileSync(ignore, JSON.stringify(['de:nav.relay', 'de:auth.*', 'fr:backup.*']));
   const r = run(`--ignore=${ignore}`, 'app');

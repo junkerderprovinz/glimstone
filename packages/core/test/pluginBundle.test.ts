@@ -1,7 +1,7 @@
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +9,7 @@ import vm from 'node:vm';
 
 const script = fileURLToPath(new URL('../../../scripts/build-plugin-bundle.mjs', import.meta.url));
 const out = mkdtempSync(join(tmpdir(), 'gs-plugin-'));
+after(() => rmSync(out, { recursive: true, force: true }));
 const run = spawnSync(process.execPath, [script, out], { encoding: 'utf8' });
 
 test('the bundle builds', () => {

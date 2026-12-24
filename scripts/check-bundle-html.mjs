@@ -5,7 +5,7 @@
 //
 // Run: node scripts/check-bundle-html.mjs
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -29,6 +29,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       found++;
     }
   }
+  rmSync(out, { recursive: true });
   if (found) {
     console.error(`${found} HTML writes in the plugin bundle.`);
     process.exit(1);

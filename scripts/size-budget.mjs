@@ -10,7 +10,7 @@
 // with the reason in the commit message ("Packages" in the design language).
 //
 // Run: node scripts/size-budget.mjs
-import { appendFileSync, existsSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
+import { appendFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -63,10 +63,12 @@ async function bundle(entry, plugins = []) {
       rollupOptions: { external: (id) => !id.startsWith(".") && !id.startsWith("/") && !/^[a-zA-Z]:[\\/]/.test(id) && !id.startsWith("\0") },
     },
   });
-  return readdirSync(out)
+  const code = readdirSync(out)
     .filter((f) => f.endsWith(".js"))
     .map((f) => readFileSync(join(out, f), "utf8"))
     .join("");
+  rmSync(out, { recursive: true });
+  return code;
 }
 
 // The Vite plugin a framework package's sources need, by package name. A
@@ -100,6 +102,7 @@ export async function measure() {
   }
   sizes["plugin glimstone.js"] = packed(readFileSync(join(plugin, "glimstone.js"), "utf8"));
   sizes["plugin fortress-card.js"] = packed(readFileSync(join(plugin, "fortress-card.js"), "utf8"));
+  rmSync(plugin, { recursive: true });
   return sizes;
 }
 

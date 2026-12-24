@@ -1,7 +1,7 @@
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,7 @@ const fixtures = fileURLToPath(new URL('./fixtures/migrate/', import.meta.url));
 
 function app() {
   const root = mkdtempSync(join(tmpdir(), 'gs-migrate-'));
+  after(() => rmSync(root, { recursive: true, force: true }));
   cpSync(join(fixtures, 'before'), join(root, 'src'), { recursive: true });
   return root;
 }
