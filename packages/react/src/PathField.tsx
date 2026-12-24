@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref } from "react";
+import { flushSync } from "react-dom";
 import { fieldErrorView, fieldWidthClass, PATH_ROOM_PX, type FieldWidth } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { FolderWindow, type FolderWindowSource } from "./FolderWindow.tsx";
@@ -76,11 +77,12 @@ export function PathField({
     browsed.current = undefined;
     take(answer);
   }, [browsing]);
-  // Measured before the first paint as well, so a narrow field never shows its button wide for a frame.
+  // Measured before the first paint and applied before the one a new width comes
+  // with, so a narrow field never shows its button wide for a frame.
   useLayoutEffect(() => {
     const el = box.current!;
     setTight(el.getBoundingClientRect().width < PATH_ROOM_PX);
-    const watcher = new ResizeObserver(([entry]) => setTight(entry!.contentRect.width < PATH_ROOM_PX));
+    const watcher = new ResizeObserver(([entry]) => flushSync(() => setTight(entry!.contentRect.width < PATH_ROOM_PX)));
     watcher.observe(el);
     return () => watcher.disconnect();
   }, []);
