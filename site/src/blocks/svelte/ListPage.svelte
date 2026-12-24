@@ -69,9 +69,9 @@
         {/each}
       </div>
     {:else if backups.length}
-      <EmptyState nested glyph={glyph("IconFilter")} title="No backups match the filter" action={clear} />
+      <EmptyState nested art="empty" title="No backups match the filter" action={clear} />
     {:else}
-      <EmptyState nested glyph={archive} title="No backups yet" hint="Add one, and the first run starts tonight." />
+      <EmptyState nested art="empty-backups" title="No backups yet" />
     {/if}
   </Card>
 </div>

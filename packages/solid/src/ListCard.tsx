@@ -20,11 +20,7 @@ export interface ListCardProps {
   empty: boolean;
   /** What is missing, such as "No folders yet". */
   emptyTitle: string;
-  /** One line under it on how to get there. */
-  emptyHint?: string;
-  /** The list's own glyph over the empty state. */
-  glyph?: JSX.Element;
-  /** House picture of the empty state, in place of the glyph. */
+  /** The house picture over it, such as "empty-shares" for folders. An open box by default, which a search without a match always shows. */
   art?: EmptyArtName;
   /** The field that filters the list, above its rows. */
   search?: JSX.Element;
@@ -51,7 +47,7 @@ export interface ListCardProps {
 }
 
 export function ListCard(props: ListCardProps) {
-  const merged = mergeProps({ text: LIST_CARD_TEXT }, props);
+  const merged = mergeProps({ art: "empty", text: LIST_CARD_TEXT } as const, props);
   const actions = children(() => merged.actions);
   const lost = () => !merged.empty && !!merged.noMatch;
   const body = () => (
@@ -62,12 +58,12 @@ export function ListCard(props: ListCardProps) {
           <>
             {merged.search}
             <Show when={lost()} fallback={merged.children}>
-              <EmptyState nested glyph={merged.glyph} title={merged.noMatch!} />
+              <EmptyState nested art="empty" title={merged.noMatch!} />
             </Show>
           </>
         }
       >
-        <EmptyState nested glyph={merged.glyph} art={merged.art} title={merged.emptyTitle} hint={merged.emptyHint} />
+        <EmptyState nested art={merged.art} title={merged.emptyTitle} />
       </Show>
       <Show when={(actions() || merged.onAdd) && !lost()}>
         <div class="glim-empty-foot">

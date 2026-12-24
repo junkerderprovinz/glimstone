@@ -1,12 +1,16 @@
 <script lang="ts">
-  import { Button, FieldRow, GlyphField, ListCard, ListRow, TextField, Window } from "@glimstone/svelte";
+  import { Button, FieldRow, FieldRowGroup, GlyphField, ListCard, ListRow, PathField, TextField, Toggle, Window } from "@glimstone/svelte";
+  import { FOLDER_WINDOW_TEXT } from "@glimstone/core";
+  import { FOLDER_START, browseFolders, makeFolder } from "../folderData";
   import { glyph } from "../svelte/glyph";
-  import { FOLDERS, NO_SERVICE_HINT, WINDOW_TEXT } from "../pagePartsData";
+  import { FOLDERS, WINDOW_TEXT } from "../pagePartsData";
 
   // The folders come and go, and the services have none yet.
   let folders = $state.raw(FOLDERS);
   let filter = $state("");
   let name = $state<string | null>(null);
+  let path = $state(FOLDER_START);
+  let hidden = $state(false);
   let said = $state("Nothing yet");
   const shown = $derived(folders.filter((f) => f.name.includes(filter)));
 </script>
@@ -17,7 +21,7 @@
     hint="The folders every backup takes."
     empty={folders.length === 0}
     emptyTitle="No folders yet"
-    glyph={glyph("IconFolder")}
+    art="empty-shares"
     noMatch={shown.length === 0 ? "No folder matches" : undefined}
     onAdd={() => (name = "")}
     addLabel="Add folder"
@@ -30,7 +34,7 @@
       </ListRow>
     {/each}
   </ListCard>
-  <ListCard title="Services" empty emptyTitle="No services yet" emptyHint={NO_SERVICE_HINT} glyph={glyph("IconNotifications")} onAdd={() => (said = "Add")} hueIndex={1}>
+  <ListCard title="Services" empty emptyTitle="No services yet" hint="Messages go out through a service, such as mail or a chat." art="empty-notify" onAdd={() => (said = "Add")} hueIndex={1}>
     {#snippet actions()}<Button label="Import" labelKey="import" onClick={() => (said = "Import")} />{/snippet}
   </ListCard>
   <output data-hook="said">{said}</output>
@@ -52,7 +56,11 @@
       ]}
       onClose={() => (name = null)}
     >
-      <FieldRow label="Name"><TextField width="medium" bind:value={name} /></FieldRow>
+      <FieldRowGroup>
+        <FieldRow label="Name"><TextField width="medium" bind:value={name} /></FieldRow>
+        <FieldRow label="Folder"><PathField bind:value={path} folders={{ browse: browseFolders, makeFolder, text: FOLDER_WINDOW_TEXT }} text={{ pick: "Browse" }} /></FieldRow>
+        <FieldRow label="Hidden files too"><Toggle bind:checked={hidden} /></FieldRow>
+      </FieldRowGroup>
     </Window>
   {/if}
 </div>

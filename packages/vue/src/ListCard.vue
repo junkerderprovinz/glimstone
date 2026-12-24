@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, type Component } from "vue";
+import { computed } from "vue";
 import { LIST_CARD_TEXT, type EmptyArtName, type ListCardText } from "@glimstone/core";
 import Button from "./Button.vue";
 import Card from "./Card.vue";
@@ -21,11 +21,7 @@ const props = withDefaults(
     empty: boolean;
     /** What is missing, such as "No folders yet". */
     emptyTitle: string;
-    /** One line under it on how to get there. */
-    emptyHint?: string;
-    /** The list's own glyph over the empty state. */
-    glyph?: Component;
-    /** House picture of the empty state, in place of the glyph. */
+    /** The house picture over it, such as "empty-shares" for folders. An open box by default, which a search without a match always shows. */
     art?: EmptyArtName;
     /** Says that the search found none of the entries, such as "No folder matches". The search stays, and no button leads out of it. */
     noMatch?: string;
@@ -44,7 +40,7 @@ const props = withDefaults(
     /** The word on Add, in the app's language; componentText(lang).listCard. */
     text?: ListCardText;
   }>(),
-  { text: () => LIST_CARD_TEXT },
+  { art: "empty", text: () => LIST_CARD_TEXT },
 );
 const lost = computed(() => !props.empty && !!props.noMatch);
 </script>
@@ -52,10 +48,10 @@ const lost = computed(() => !props.empty && !!props.noMatch);
 <template>
   <component :is="nested ? SubCard : Card" data-glim="ListCard" v-bind="nested ? {} : { 'data-fill': fill ? '' : undefined, hueIndex }" :title="title" :hint="hint">
     <template v-if="$slots.action" #[nested?`end`:`action`]><slot name="action" /></template>
-    <EmptyState v-if="empty" nested :glyph="glyph" :art="art" :title="emptyTitle" :hint="emptyHint" />
+    <EmptyState v-if="empty" nested :art="art" :title="emptyTitle" />
     <template v-else>
       <slot name="search" />
-      <EmptyState v-if="lost" nested :glyph="glyph" :title="noMatch!" />
+      <EmptyState v-if="lost" nested art="empty" :title="noMatch!" />
       <slot v-else />
     </template>
     <div v-if="($slots.actions || onAdd) && !lost" class="glim-empty-foot">

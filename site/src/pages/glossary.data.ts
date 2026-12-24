@@ -91,8 +91,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ["EmptyState", ".glim-empty"],
         components: ["EmptyState"],
         text: {
-          en: "Stands where a list has nothing yet or a filter finds nothing. Each case gets a sentence of its own, so nobody looks for a filter that is not there.",
-          de: "Steht dort, wo eine Liste noch nichts hat oder ein Filter nichts findet. Beide Fälle bekommen ihren eigenen Satz, damit niemand einen Filter sucht, den es nicht gibt.",
+          en: "Stands where a list has nothing yet or a filter finds nothing, with a house picture that moves. Each case gets a sentence of its own, so nobody looks for a filter that is not there.",
+          de: "Steht mit einem bewegten Bild dort, wo eine Liste noch nichts hat oder ein Filter nichts findet. Beide Fälle bekommen ihren eigenen Satz, damit niemand einen Filter sucht, den es nicht gibt.",
         },
       },
       {
@@ -104,8 +104,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["ListCard"],
         rules: [55],
         text: {
-          en: "A list on a card: its rows, the field that filters them and the buttons at the foot. While the list holds nothing, only the empty state and the buttons are left. Add opens a window that asks for the new entry.",
-          de: "Eine Liste auf einer Karte: die Zeilen, das Feld, das sie filtert, und die Knöpfe am Fuß. Hat die Liste noch nichts, bleiben nur der Leerzustand und die Knöpfe. Hinzufügen öffnet ein Fenster, das nach dem neuen Eintrag fragt.",
+          en: "A list on a card: its rows, the field that filters them and the buttons at the foot. While the list holds nothing, only a picture, a title and the buttons are left. Add opens a window with every field of the new entry.",
+          de: "Eine Liste auf einer Karte: die Zeilen, das Feld, das sie filtert, und die Knöpfe am Fuß. Hat die Liste noch nichts, bleiben nur ein Bild, der Titel und die Knöpfe. Hinzufügen öffnet ein Fenster mit allen Feldern des neuen Eintrags.",
         },
       },
       {

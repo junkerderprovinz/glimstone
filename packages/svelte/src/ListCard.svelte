@@ -13,11 +13,7 @@
     empty: boolean;
     /** What is missing, such as "No folders yet". */
     emptyTitle: string;
-    /** One line under it on how to get there. */
-    emptyHint?: string;
-    /** The list's own glyph over the empty state. */
-    glyph?: Snippet;
-    /** House picture of the empty state, in place of the glyph. */
+    /** The house picture over it, such as "empty-shares" for folders. An open box by default, which a search without a match always shows. */
     art?: EmptyArtName;
     /** The field that filters the list, above its rows. */
     search?: Snippet;
@@ -54,17 +50,17 @@
   // A list on a card: its rows with the buttons at the foot, or, while it holds
   // nothing, the empty state and the same buttons. The card never holds the
   // fields of a new entry; Add opens a window that asks for them.
-  let { title, hint, action, empty, emptyTitle, emptyHint, glyph, art, search, noMatch, onAdd, addLabel, addRefused, actions, fill, nested, hueIndex, text = LIST_CARD_TEXT, children }: ListCardProps = $props();
+  let { title, hint, action, empty, emptyTitle, art = "empty", search, noMatch, onAdd, addLabel, addRefused, actions, fill, nested, hueIndex, text = LIST_CARD_TEXT, children }: ListCardProps = $props();
 
   const lost = $derived(!empty && !!noMatch);
 </script>
 
 {#snippet body()}
   {#if empty}
-    <EmptyState nested {glyph} {art} title={emptyTitle} hint={emptyHint} />
+    <EmptyState nested {art} title={emptyTitle} />
   {:else}
     {@render search?.()}
-    {#if lost}<EmptyState nested {glyph} title={noMatch!} />{:else}{@render children?.()}{/if}
+    {#if lost}<EmptyState nested art="empty" title={noMatch!} />{:else}{@render children?.()}{/if}
   {/if}
   {#if (actions || onAdd) && !lost}
     <div class="glim-empty-foot">

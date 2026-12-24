@@ -365,10 +365,11 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   EmptyState: {
     rows: [
-      { id: "empty-text", when: "Always", then: "The glyph is hidden from screen readers; the title and the hint are read as text." },
+      { id: "empty-text", when: "Always", then: "The picture is hidden from screen readers. The title and the hint are read as text." },
       { id: "empty-action", when: "It has an action", then: "The action is a filled button with words." },
-      { id: "empty-nested", when: "It stands inside a card with its glyph and its title", then: "It is compact and 80px tall, so every such empty card on a page is as tall as the next. A hint or an action adds what it needs." },
-      { id: "empty-quiet", when: "Always", then: "The glyph stands bare, with no tile behind it, and the glyph and the title take the muted text colour of the hint." },
+      { id: "empty-art", when: "It has a house picture", then: "The picture is 160px tall and moves without an end. It stands still where the system or the person asks for less motion." },
+      { id: "empty-nested", when: "It stands inside a card", then: "It is compact, so every such empty card on a page is as tall as the next. It shows no hint, since that belongs in the (i) at the card's title." },
+      { id: "empty-quiet", when: "Always", then: "The title takes the muted text colour of the hint." },
     ],
   },
   Notice: {
@@ -793,11 +794,11 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   ListCard: {
     rows: [
-      { id: "list-card-empty", when: "empty is on", then: "The card shows the empty state, its hint and the buttons, and neither rows nor search." },
+      { id: "list-card-empty", when: "empty is on", then: "The card shows a house picture, the title and the buttons, and neither a hint nor rows nor search." },
       { id: "list-card-foot", when: "The card is empty", then: "Its buttons stand at the end of the foot, and in the middle on a phone." },
-      { id: "list-card-clear", when: "The card is empty and has a hint", then: "The buttons stand on a line of their own under it, so none covers the title or the hint at any width." },
-      { id: "list-card-add", keys: ["Enter"], when: "Add is pressed", then: "onAdd is called. In the demo a window asks for the name, and the new entry turns up as a row." },
-      { id: "list-card-no-match", when: "noMatch says that the search found nothing", then: "The search stays, the words take the rows' place, and the card has no button." },
+      { id: "list-card-clear", when: "The card is empty", then: "None of its buttons covers the picture or the title at any width." },
+      { id: "list-card-add", keys: ["Enter"], when: "Add is pressed", then: "onAdd is called. In the demo a window asks for everything the entry holds, and the new entry turns up as a row." },
+      { id: "list-card-no-match", when: "noMatch says that the search found nothing", then: "The search stays, a house picture over the words takes the rows' place, and the card has no button." },
       { id: "list-card-long", when: "A row's name is longer than the card, at 390px", then: "The name is cut short, and the value stays inside the row." },
     ],
   },

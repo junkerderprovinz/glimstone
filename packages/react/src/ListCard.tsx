@@ -20,11 +20,7 @@ export interface ListCardProps {
   empty: boolean;
   /** What is missing, such as "No folders yet". */
   emptyTitle: string;
-  /** One line under it on how to get there. */
-  emptyHint?: string;
-  /** The list's own glyph over the empty state. */
-  glyph?: ReactNode;
-  /** House picture of the empty state, in place of the glyph. */
+  /** The house picture over it, such as "empty-shares" for folders. An open box by default, which a search without a match always shows. */
   art?: EmptyArtName;
   /** The field that filters the list, above its rows. */
   search?: ReactNode;
@@ -50,16 +46,16 @@ export interface ListCardProps {
   children?: ReactNode;
 }
 
-export function ListCard({ title, hint, action, empty, emptyTitle, emptyHint, glyph, art, search, noMatch, onAdd, addLabel, addRefused, actions, fill, nested, hueIndex, text = LIST_CARD_TEXT, children }: ListCardProps) {
+export function ListCard({ title, hint, action, empty, emptyTitle, art = "empty", search, noMatch, onAdd, addLabel, addRefused, actions, fill, nested, hueIndex, text = LIST_CARD_TEXT, children }: ListCardProps) {
   const lost = !empty && !!noMatch;
   const body = (
     <>
       {empty ? (
-        <EmptyState nested glyph={glyph} art={art} title={emptyTitle} hint={emptyHint} />
+        <EmptyState nested art={art} title={emptyTitle} />
       ) : (
         <>
           {search}
-          {lost ? <EmptyState nested glyph={glyph} title={noMatch} /> : children}
+          {lost ? <EmptyState nested art="empty" title={noMatch} /> : children}
         </>
       )}
       {(actions || onAdd) && !lost && (

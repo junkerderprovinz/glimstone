@@ -76,17 +76,12 @@ export default function ListPage() {
         ) : backups.length > 0 ? (
           <EmptyState
             nested
-            glyph={<Glyph name="IconFilter" />}
+            art="empty"
             title="No backups match the filter"
             action={<Button label="Clear the filter" labelKey={null} glyph={<Glyph name="IconClose" />} onClick={() => setFilter("")} />}
           />
         ) : (
-          <EmptyState
-            nested
-            glyph={<Glyph name="IconArchive" />}
-            title="No backups yet"
-            hint="Add one, and the first run starts tonight."
-          />
+          <EmptyState nested art="empty-backups" title="No backups yet" />
         )}
       </Card>
     </div>

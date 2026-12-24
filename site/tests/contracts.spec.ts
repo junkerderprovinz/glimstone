@@ -3078,10 +3078,10 @@ test.describe("SettingsNav", () => {
 });
 
 test.describe("EmptyState", () => {
-  test("[empty-text] the glyph is hidden, the words are read", async ({ page }) => {
+  test("[empty-text] the picture is hidden, the words are read", async ({ page }) => {
     await open(page, "/components/empty-state");
     const first = stage(page, "EmptyStateBasic").locator(".glim-empty").first();
-    await expect(first.locator(".glim-empty-glyph")).toHaveAttribute("aria-hidden", "true");
+    await expect(first.locator(".glim-empty-art")).toHaveAttribute("aria-hidden", "true");
     await expect(first.locator("p")).toHaveText(["No backups yet", "Choose what to back up, and the first run starts tonight."]);
   });
 
@@ -3090,6 +3090,20 @@ test.describe("EmptyState", () => {
     const add = stage(page, "EmptyStateBasic").getByRole("button", { name: "Add a backup" });
     const ground = await add.evaluate((b) => getComputedStyle(b).backgroundColor);
     expect(ground).not.toBe("rgba(0, 0, 0, 0)");
+  });
+
+  test("[empty-art] the picture is 160px tall and moves, and stands still under reduced motion", async ({ page }) => {
+    const moving = () =>
+      stage(page, "EmptyStateBasic").locator(".glim-empty-art").evaluateAll((all) =>
+        all.map((art) => art.getAnimations({ subtree: true }).filter((a) => a.playState === "running" && a.effect!.getTiming().iterations === Infinity).length),
+      );
+    await open(page, "/components/empty-state");
+    const heights = await stage(page, "EmptyStateBasic").locator(".glim-empty-art > svg").evaluateAll((all) => all.map((svg) => Math.round(parseFloat(getComputedStyle(svg).height))));
+    expect(heights).toEqual([160, 160]);
+    for (const n of await moving()) expect(n).toBeGreaterThan(0);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "/components/empty-state");
+    expect(await moving()).toEqual([0, 0]);
   });
 
   test("[empty-nested] inside a card every empty state is as low and as tall as the next", async ({ page }) => {
@@ -3102,15 +3116,11 @@ test.describe("EmptyState", () => {
     expect(new Set(cards)).toEqual(new Set([160]));
   });
 
-  test("[empty-quiet] the glyph stands bare, and the glyph and the title take the hint's muted ink", async ({ page }) => {
+  test("[empty-quiet] the title takes the hint's muted ink", async ({ page }) => {
     await open(page, "/components/empty-state");
     const first = stage(page, "EmptyStateBasic").locator(".glim-empty").first();
-    const paint = (selector: string) =>
-      first.locator(selector).evaluate((e) => ({ fill: getComputedStyle(e).backgroundColor, ink: getComputedStyle(e).color }));
-    const [glyph, title, hint] = [await paint(".glim-empty-glyph"), await paint(".glim-empty-title"), await paint(".glim-empty-hint")];
-    expect(glyph.fill).toBe("rgba(0, 0, 0, 0)");
-    expect(glyph.ink).toBe(hint.ink);
-    expect(title.ink).toBe(hint.ink);
+    const ink = (selector: string) => first.locator(selector).evaluate((e) => getComputedStyle(e).color);
+    expect(await ink(".glim-empty-title")).toBe(await ink(".glim-empty-hint"));
   });
 });
 
@@ -7835,13 +7845,15 @@ test.describe("NotifyCard", () => {
   const said = (page: Page) => demo(page).locator('[data-hook="said"]');
   const dialog = (page: Page, name: string) => page.getByRole("dialog", { name });
 
-  test("[notify-rows] one row per channel, with its mark, its line and its buttons in view", async ({ page }) => {
+  test("[notify-tiles] one tile per channel, with its mark, its line and its buttons in view", async ({ page }) => {
     await open(page, "/components/notify-card");
     await expect(demo(page).locator("[data-notify-channel]")).toHaveCount(4);
-    await expect(demo(page).locator(".glim-list-row-title")).toHaveText(["ntfy", "Team chat", "Email (SMTP)", "Unraid notifications"]);
-    await expect(row(page, "ntfy").locator(".glim-list-row-meta")).toHaveText("https://ntfy.sh/bravo-alerts · Only on failure");
-    await expect(row(page, "smtp").locator(".glim-list-row-meta")).toHaveText("me@example.com · Switched off");
-    await expect(row(page, "ntfy").locator(".glim-brand-svg")).toHaveCount(1);
+    await expect(demo(page).locator(".glim-connection-name")).toHaveText(["ntfy", "Team chat", "Email (SMTP)", "Unraid notifications"]);
+    await expect(row(page, "ntfy").locator(".glim-connection-status")).toHaveText("https://ntfy.sh/bravo-alerts · Only on failure");
+    await expect(row(page, "smtp").locator(".glim-connection-status")).toHaveText("me@example.com · Switched off");
+    const [tile, mark] = [(await row(page, "ntfy").boundingBox())!, (await row(page, "ntfy").locator(".glim-connection-tile").boundingBox())!];
+    expect(mark.height).toBeGreaterThan(tile.height - 3);
+    expect(mark.width).toBeGreaterThan(60);
     for (const name of ["Send test", "Edit", "Remove channel"]) await expect(row(page, "ntfy").getByRole("button", { name })).toBeVisible();
     await expect(row(page, "ntfy").getByRole("switch")).toHaveAttribute("aria-checked", "true");
   });
@@ -11192,7 +11204,7 @@ test.describe("ListCard", () => {
     expect(Math.abs(phone.before - phone.after)).toBeLessThan(2);
   });
 
-  test("[list-card-clear] no button of an empty card covers its title or its hint", async ({ page }) => {
+  test("[list-card-clear] no button of an empty card covers its picture or its title", async ({ page }) => {
     await page.setViewportSize({ width: 1620, height: 1000 });
     await open(page, "/components/list-card");
     const covered = (width: number, buttons: number) =>
@@ -11201,7 +11213,7 @@ test.describe("ListCard", () => {
         const all = [...c.querySelectorAll<HTMLElement>("button")];
         for (const [i, b] of all.entries()) b.style.display = i < buttons! ? "" : "none";
         const shown = all.slice(0, buttons).map((b) => b.getBoundingClientRect());
-        return [...c.querySelectorAll(".glim-empty p")].filter((p) => {
+        return [...c.querySelectorAll(".glim-empty p, .glim-empty-art")].filter((p) => {
           const range = document.createRange();
           range.selectNodeContents(p);
           return [...range.getClientRects()].some((t) => shown.some((b) => t.left < b.right && t.right > b.left && t.top < b.bottom && t.bottom > b.top));
@@ -11220,7 +11232,9 @@ test.describe("ListCard", () => {
     const dialog = page.getByRole("dialog", { name: "Add folder" });
     await expect(dialog).toBeVisible();
     await expect(card(page, "Folders").getByRole("textbox", { name: "Name", includeHidden: true })).toHaveCount(0);
-    await dialog.getByRole("textbox").fill("music");
+    await expect(dialog.getByRole("switch")).toHaveCount(1);
+    await expect(dialog.getByRole("button", { name: "Browse" })).toBeVisible();
+    await dialog.getByRole("textbox", { name: "Name" }).fill("music");
     await dialog.getByRole("button", { name: "Add" }).click();
     await expect(dialog).toHaveCount(0);
     await expect(card(page, "Folders").locator('[data-glim="ListRow"]')).toHaveCount(4);
@@ -11232,6 +11246,7 @@ test.describe("ListCard", () => {
     const folders = card(page, "Folders");
     await folders.getByRole("textbox").fill("zzz");
     await expect(folders.locator(".glim-empty")).toContainText("No folder matches");
+    await expect(folders.locator(".glim-empty-art > svg")).toBeVisible();
     await expect(folders.getByRole("textbox")).toBeFocused();
     await expect(folders.locator(".glim-empty-foot")).toHaveCount(0);
     await folders.getByRole("textbox").fill("photo");

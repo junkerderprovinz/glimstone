@@ -14,7 +14,7 @@ import { GlyphField, ListCard, ListRow } from "@glimstone/react";
   hint={t("folders.hint")}
   empty={folders.length === 0}
   emptyTitle={t("folders.none")}
-  glyph={<IconFolder />}
+  art="empty-shares"
   search={<GlyphField glyph={<IconSearch />} label={t("filter")} value={filter} onChange={onFilter} />}
   noMatch={shown.length === 0 ? t("folders.noMatch") : undefined}
   onAdd={() => setAdding(true)}
@@ -26,10 +26,16 @@ import { GlyphField, ListCard, ListRow } from "@glimstone/react";
       />
       <H2>Rules</H2>
       <ul>
-        <li>The card never holds the fields of a new entry. Add opens a window that asks for them.</li>
-        <li>An empty list shows its empty state and the buttons that lead out of it. The filter goes too.</li>
         <li>
-          A filter that matches nothing keeps its field and has no button. Say it with <code>noMatch</code>, in words of
+          The card never holds the fields of a new entry. Add opens a window with every field the entry has, such as name,
+          folder, limit and switch. A window that asks for the name alone sends the person back in for the rest.
+        </li>
+        <li>
+          An empty list shows a moving house picture (<code>art</code>), its title and the buttons that lead out of it. What
+          needs explaining goes into <code>hint</code>, the (i) at the card&apos;s title.
+        </li>
+        <li>
+          A filter that matches nothing keeps its field, shows the open box and has no button. Say it with <code>noMatch</code>, in words of
           its own.
         </li>
         <li>

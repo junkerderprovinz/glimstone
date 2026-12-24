@@ -831,26 +831,26 @@ export function EmptyStatePage() {
       <Head file="react/EmptyState.tsx" />
       <Demo name="EmptyStateBasic" />
       <Usage
-        code={`import { EmptyState } from "@glimstone/react";\n\n<EmptyState glyph={<IconArchive />} title="No backups yet" action={<Button label="Add a backup" labelKey="add" />} />`}
+        code={`import { EmptyState } from "@glimstone/react";\n\n<EmptyState art="empty-backups" title="No backups yet" action={<Button label="Add a backup" labelKey="add" />} />`}
       />
       <H2>Rules</H2>
       <ul>
         <li>An empty list gets a deliberate state, never blank space.</li>
         <li>
-          The glyph is the page's own, so the empty state echoes where it is. It stands bare, with no tile behind it,
-          and takes the muted text colour with the title, so a page of empty cards stays quiet.
+          <code>art</code> names a house picture that fits what is missing, 160px tall and in motion while motion is on.{" "}
+          <code>glyph</code> is only for a page no house picture fits.
         </li>
         <li>
           "Nothing here yet" and "nothing matches the filter" take the same shape with different words. Calling the
           first one "No results" sends people looking for a filter that was never set.
         </li>
-        <li>The hint is optional and one line, for where the way out is not plain from the title. Its button carries words, so it is filled like every other.</li>
+        <li>The hint is one line on a page that is empty as a whole. The button carries words, so it is filled like every other.</li>
         <li>
           Inside a card it takes <code>nested</code> and drops its own surface, since a card never holds another card.
         </li>
         <li>
-          Nested, it is compact and of one height, the glyph and the title in 5rem, so every empty card on a page stands
-          as tall as the next. A hint or an action takes what it needs and no more (rule 55).
+          Nested, it is compact and of one height, so every empty card on a page stands as tall as the next. It draws no
+          hint there, since what needs explaining goes into the (i) at the card's title (rule 55).
         </li>
       </ul>
       <H2>Behaviour</H2>

@@ -76,13 +76,13 @@ export default function ListPage() {
           <Match when={backups().length > 0}>
             <EmptyState
               nested
-              glyph={<Glyph name="IconFilter" />}
+              art="empty"
               title="No backups match the filter"
               action={<Button label="Clear the filter" labelKey={null} glyph={<Glyph name="IconClose" />} onClick={() => setFilter("")} />}
             />
           </Match>
           <Match when={true}>
-            <EmptyState nested glyph={<Glyph name="IconArchive" />} title="No backups yet" hint="Add one, and the first run starts tonight." />
+            <EmptyState nested art="empty-backups" title="No backups yet" />
           </Match>
         </Switch>
       </Card>

@@ -1,13 +1,17 @@
 import { createSignal, For, Show } from "solid-js";
-import { Button, FieldRow, GlyphField, ListCard, ListRow, TextField, Window } from "@glimstone/solid";
+import { Button, FieldRow, FieldRowGroup, GlyphField, ListCard, ListRow, PathField, TextField, Toggle, Window } from "@glimstone/solid";
+import { FOLDER_WINDOW_TEXT } from "@glimstone/core";
+import { FOLDER_START, browseFolders, makeFolder } from "../folderData";
 import { Glyph } from "../solid/glyph";
-import { FOLDERS, NO_SERVICE_HINT, WINDOW_TEXT } from "../pagePartsData";
+import { FOLDERS, WINDOW_TEXT } from "../pagePartsData";
 
 // The folders come and go, and the services have none yet.
 export default function ListCardBasic() {
   const [folders, setFolders] = createSignal(FOLDERS);
   const [filter, setFilter] = createSignal("");
   const [name, setName] = createSignal<string | null>(null);
+  const [path, setPath] = createSignal(FOLDER_START);
+  const [hidden, setHidden] = createSignal(false);
   const [said, setSaid] = createSignal("Nothing yet");
   const shown = () => folders().filter((f) => f.name.includes(filter()));
   return (
@@ -17,7 +21,7 @@ export default function ListCardBasic() {
         hint="The folders every backup takes."
         empty={folders().length === 0}
         emptyTitle="No folders yet"
-        glyph={<Glyph name="IconFolder" />}
+        art="empty-shares"
         search={<GlyphField glyph={<Glyph name="IconSearch" />} label="Filter folders" value={filter()} onInput={(e) => setFilter(e.currentTarget.value)} />}
         noMatch={shown().length === 0 ? "No folder matches" : undefined}
         onAdd={() => setName("")}
@@ -39,8 +43,8 @@ export default function ListCardBasic() {
         title="Services"
         empty
         emptyTitle="No services yet"
-        emptyHint={NO_SERVICE_HINT}
-        glyph={<Glyph name="IconNotifications" />}
+        hint="Messages go out through a service, such as mail or a chat."
+        art="empty-notify"
         actions={<Button label="Import" labelKey="import" onClick={() => setSaid("Import")} />}
         onAdd={() => setSaid("Add")}
         hueIndex={1}
@@ -64,9 +68,17 @@ export default function ListCardBasic() {
           ]}
           onClose={() => setName(null)}
         >
-          <FieldRow label="Name">
-            <TextField width="medium" value={name() ?? ""} onInput={(e) => setName(e.currentTarget.value)} />
-          </FieldRow>
+          <FieldRowGroup>
+            <FieldRow label="Name">
+              <TextField width="medium" value={name() ?? ""} onInput={(e) => setName(e.currentTarget.value)} />
+            </FieldRow>
+            <FieldRow label="Folder">
+              <PathField value={path()} onChange={setPath} folders={{ browse: browseFolders, makeFolder, text: FOLDER_WINDOW_TEXT }} text={{ pick: "Browse" }} />
+            </FieldRow>
+            <FieldRow label="Hidden files too">
+              <Toggle checked={hidden()} onChange={setHidden} />
+            </FieldRow>
+          </FieldRowGroup>
         </Window>
       </Show>
     </div>

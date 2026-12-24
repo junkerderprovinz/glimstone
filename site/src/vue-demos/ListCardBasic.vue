@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { Button, FieldRow, GlyphField, ListCard, ListRow, TextField, Window } from "@glimstone/vue";
+import { Button, FieldRow, FieldRowGroup, GlyphField, ListCard, ListRow, PathField, TextField, Toggle, Window } from "@glimstone/vue";
+import { FOLDER_WINDOW_TEXT } from "@glimstone/core";
+import { FOLDER_START, browseFolders, makeFolder } from "../folderData";
 import { glyph } from "../vue/glyph";
-import { FOLDERS, NO_SERVICE_HINT, WINDOW_TEXT, type DemoFolder } from "../pagePartsData";
+import { FOLDERS, WINDOW_TEXT, type DemoFolder } from "../pagePartsData";
 
 // The folders come and go, and the services have none yet.
 const folders = ref([...FOLDERS]);
 const filter = ref("");
 const name = ref<string | null>(null);
+const path = ref(FOLDER_START);
+const hidden = ref(false);
+const folderWindow = { browse: browseFolders, makeFolder, text: FOLDER_WINDOW_TEXT };
 const said = ref("Nothing yet");
 const shown = computed(() => folders.value.filter((f) => f.name.includes(filter.value)));
 const remove = (f: DemoFolder) => (folders.value = folders.value.filter((x) => x !== f));
@@ -31,7 +36,7 @@ const actions = computed(() => [
       hint="The folders every backup takes."
       :empty="folders.length === 0"
       empty-title="No folders yet"
-      :glyph="glyph('IconFolder')"
+      art="empty-shares"
       :no-match="shown.length === 0 ? 'No folder matches' : undefined"
       add-label="Add folder"
       :hue-index="0"
@@ -43,12 +48,16 @@ const actions = computed(() => [
         <template #value>{{ f.size }}</template>
       </ListRow>
     </ListCard>
-    <ListCard title="Services" empty empty-title="No services yet" :empty-hint="NO_SERVICE_HINT" :glyph="glyph('IconNotifications')" :hue-index="1" @add="said = 'Add'">
+    <ListCard title="Services" empty empty-title="No services yet" hint="Messages go out through a service, such as mail or a chat." art="empty-notify" :hue-index="1" @add="said = 'Add'">
       <template #actions><Button label="Import" label-key="import" @click="said = 'Import'" /></template>
     </ListCard>
     <output data-hook="said">{{ said }}</output>
     <Window v-if="name !== null" title="Add folder" :text="WINDOW_TEXT" :close-on-backdrop="!name" :actions="actions" @close="name = null">
-      <FieldRow label="Name"><TextField v-model="name" width="medium" /></FieldRow>
+      <FieldRowGroup>
+        <FieldRow label="Name"><TextField v-model="name" width="medium" /></FieldRow>
+        <FieldRow label="Folder"><PathField v-model="path" :folders="folderWindow" :text="{ pick: 'Browse' }" /></FieldRow>
+        <FieldRow label="Hidden files too"><Toggle v-model="hidden" /></FieldRow>
+      </FieldRowGroup>
     </Window>
   </div>
 </template>

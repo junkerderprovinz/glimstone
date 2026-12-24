@@ -56,10 +56,10 @@ const menuOf = (b: Backup): ListRowMenu => ({
           <template #value>{{ b.size.split(" ")[0] }}&#x202f;<small>{{ b.size.split(" ")[1] }}</small></template>
         </ListRow>
       </div>
-      <EmptyState v-else-if="backups.length" nested :glyph="glyph('IconFilter')" title="No backups match the filter">
+      <EmptyState v-else-if="backups.length" nested art="empty" title="No backups match the filter">
         <Button label="Clear the filter" :label-key="null" :glyph="glyph('IconClose')" @click="filter = ''" />
       </EmptyState>
-      <EmptyState v-else nested :glyph="glyph('IconArchive')" title="No backups yet" hint="Add one, and the first run starts tonight." />
+      <EmptyState v-else nested art="empty-backups" title="No backups yet" />
     </Card>
   </div>
 </template>

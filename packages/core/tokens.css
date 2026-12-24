@@ -7358,9 +7358,8 @@
     overflow-wrap: anywhere;
   }
 
-  /* An empty list or panel ("Empty states"): a glyph above a title, an
-     optional hint and an optional action, quiet enough that a page of empty
-     cards does not read as a page of messages. */
+  /* An empty list or panel ("Empty states"): a picture above a title and an
+     optional action. */
   .glim-empty {
     display: flex;
     flex-direction: column;
@@ -7380,14 +7379,14 @@
     width: var(--glyph-l);
     height: var(--glyph-l);
   }
-  /* A picture (.glim-empty-art) stands in the glyph's place where a page has
-     room for it, in its own colours. */
+  /* The pictures are drawn at two proportions, so the height makes them equal. */
   .glim-empty-art { display: inline-flex; }
   .glim-empty-art > svg {
-    width: 6rem;
-    height: auto;
+    width: auto;
+    height: 10rem;
     overflow: visible;
   }
+  [data-signin-card] .glim-empty-art > svg { height: 4.5rem; }
   .glim-empty-title {
     margin: 0;
     font-size: var(--text-body);
@@ -7410,9 +7409,9 @@
     padding-block: var(--space-3);
   }
   /* The buttons that lead out of an empty card (.glim-empty-foot) stand in
-     its corner, over an empty state as tall as the card. Under a hint or in a
-     card under 40rem they would run into the text, so they take a line of
-     their own, centred on a phone. WebKit up to 26 keeps a :has() with a
+     its corner, over an empty state as tall as the card. In a card
+     under 40rem they would run into the text, so they take a line of their
+     own, centred on a phone. WebKit up to 26 keeps a :has() with a
      sibling in it after the empty state is gone, so each selector also asks
      that nothing else stands in the card. */
   .glim-empty-foot {
@@ -7444,9 +7443,8 @@
       grid-area: 1 / 1;
     }
     .glim-panel > .glim-panel-heading:first-child { align-self: start; }
-    :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card):is(:last-child, :has(+ .glim-empty-foot:last-child):not(:has(> .glim-empty-hint))) { min-height: 7.5rem; }
+    :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card):is(:last-child, :has(+ .glim-empty-foot:last-child)) { min-height: 7.5rem; }
     :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card) + .glim-empty-foot:last-child { align-self: end; }
-    .glim-empty:has(> .glim-empty-hint) + .glim-empty-foot { grid-row: 2; }
     @container empty-card (width < 40rem) {
       :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card):has(+ .glim-empty-foot:last-child) { min-height: 3.625rem; }
       :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card) + .glim-empty-foot:last-child { grid-row: 2; }

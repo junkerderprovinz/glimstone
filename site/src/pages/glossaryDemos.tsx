@@ -185,13 +185,13 @@ function EmptyDemo() {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(14rem, 1fr))", gap: 16, width: "100%" }}>
       <EmptyState
-        glyph={<Glyph name="IconArchive" />}
+        art="empty-backups"
         title={t("No export yet", "Noch kein Export")}
         hint={t("Pick what to export, and the first one runs tonight.", "Wähl aus, was exportiert wird, dann läuft heute Nacht der erste.")}
         action={<Button label={t("Add an export", "Export anlegen")} labelKey="add" />}
       />
       <EmptyState
-        glyph={<Glyph name="IconFilter" />}
+        art="empty"
         title={t("Nothing matches the filter", "Kein Treffer für den Filter")}
         action={<Button label={t("Clear the filter", "Filter leeren")} labelKey={null} glyph={<Glyph name="IconClose" />} />}
       />
@@ -1490,7 +1490,7 @@ function ListCardDemo() {
   const t = useT();
   return (
     <div style={{ width: "100%", maxWidth: 420 }}>
-      <ListCard title={t("Folders", "Ordner")} empty emptyTitle={t("No folders yet", "Noch keine Ordner")} glyph={<Glyph name="IconFolder" />} onAdd={() => {}} text={componentText(t("en", "de")).listCard} />
+      <ListCard title={t("Folders", "Ordner")} empty emptyTitle={t("No folders yet", "Noch keine Ordner")} art="empty-shares" onAdd={() => {}} text={componentText(t("en", "de")).listCard} />
     </div>
   );
 }

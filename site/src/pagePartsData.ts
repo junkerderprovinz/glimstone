@@ -16,8 +16,6 @@ export const FOLDERS: DemoFolder[] = [
   { name: "projects-from-the-old-laptop-and-the-year-before", size: "2.4 GB" },
 ];
 
-export const NO_SERVICE_HINT = "Messages go out through a service, such as mail or a chat.";
-
 export interface DemoPeer {
   id: string;
   name: string;
