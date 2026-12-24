@@ -6,6 +6,7 @@
 //
 // Run from the repository root: node scripts/gen-compose.mjs [--check]
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { timePickerText } from "../packages/core/src/timePicker.ts";
 import * as m from "./token-model.mjs";
 
 const { LIGHTING, SHEENS, SIDES, glyphs, num } = m;
@@ -555,10 +556,12 @@ internal val glimWordsByLanguage: Map<String, GlimWords> = mapOf(
 ${words.map(([code, w]) => {
   const c = w.confirmButton;
   const t = w.tour;
+  const time = timePickerText(w);
   return `    "${code}" to GlimWords(
         "${code}",
         GlimConfirmText(${[c.delete, c.remove, c.overwrite, c.wipe, c.armed].map(kt).join(", ")}),
         GlimTourText(${[t.back, t.next, t.close, t.skip, t.progress, code].map(kt).join(", ")}),
+        GlimTimeText(${[time.hour, time.minute, time.cancel, time.apply].map(kt).join(", ")}),
     ),`;
 }).join("\n")}
 )

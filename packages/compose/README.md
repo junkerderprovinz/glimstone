@@ -111,6 +111,11 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   and the field is as wide as its longest unit. The app hands in the units'
   names. Large type makes the field taller, and a unit too long for its row is
   cut before a digit is.
+- `GlimTimePicker` is a field with a time of day in minutes since midnight. On
+  a phone a press opens a sheet with a wheel for the hours and one for the
+  minutes, and Apply hands the time over. In a window from 600dp on it opens a
+  clock face under the field. `minuteStep` sets how far the minutes move, and a
+  screen reader sets each wheel without the swipe.
 - `GlimConfirmButton` asks before an action that cannot be undone: the first
   press turns its words into the question, the second does it, and it falls
   back by itself after four seconds. It rests like the buttons around it.
@@ -120,9 +125,9 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   where a phone is too narrow for them. A step can bring its own button, such
   as Open, which a press on its part does too.
 - `GlimWords` holds the words the components say themselves, such as the
-  confirm button's questions, in every language of the web packages.
-  `GlimStoneTheme` picks them from the system's language unless it is given
-  `words`.
+  confirm button's questions and the time picker's halves, in every language of
+  the web packages. `GlimStoneTheme` picks them from the system's language
+  unless it is given `words`.
 - `GlimNotice` is a sentence on the quiet wash of its tone, with an X that
   folds it away. `GlimToastHost` stands in a corner of the screen, and
   `GlimToastState.show` puts a toast there from anywhere, a click included.

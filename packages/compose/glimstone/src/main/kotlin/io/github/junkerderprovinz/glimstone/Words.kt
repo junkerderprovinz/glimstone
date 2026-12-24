@@ -18,13 +18,17 @@ class GlimTourText internal constructor(val back: String, val next: String, val 
     }
 }
 
+/** The names of a time picker's two halves and the buttons of its sheet, as `TimePickerText` in the core. */
+@Immutable
+data class GlimTimeText(val hour: String, val minute: String, val cancel: String, val apply: String)
+
 /**
  * The words the components say themselves, in one of the core's languages.
  * [GlimStoneTheme] takes them from the system's language unless it is given
  * its own.
  */
 @Immutable
-class GlimWords internal constructor(val language: String, val confirm: GlimConfirmText, val tour: GlimTourText) {
+class GlimWords internal constructor(val language: String, val confirm: GlimConfirmText, val tour: GlimTourText, val time: GlimTimeText) {
     companion object {
         /** The languages the core has words for. */
         val languages: Set<String> get() = glimWordsByLanguage.keys
