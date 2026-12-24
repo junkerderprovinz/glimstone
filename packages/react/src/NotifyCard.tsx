@@ -11,6 +11,7 @@ import {
   notifyPicker,
   notifyRemoval,
   notifyRows,
+  notifyTileButtons,
   showNotifyRefusal,
   NOTIFY_CARD_KEYS,
   NOTIFY_KINDS,
@@ -30,12 +31,11 @@ import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { Checkbox } from "./Checkbox.tsx";
+import { ConnectionRow } from "./ConnectionRow.tsx";
 import { EmptyState } from "./EmptyState.tsx";
 import { FieldRow } from "./FieldRow.tsx";
 import { FieldRowGroup } from "./FieldRowGroup.tsx";
-import { GlyphTile } from "./GlyphTile.tsx";
 import { glyphFor, IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.tsx";
-import { ListRow } from "./ListRow.tsx";
 import { NumberField } from "./NumberField.tsx";
 import { PasswordField } from "./PasswordField.tsx";
 import { PickerWindow } from "./PickerWindow.tsx";
@@ -52,7 +52,7 @@ import { Window, type WindowAction } from "./Window.tsx";
 export type { NotifyCardLabelKeys, NotifyCardText } from "@glimstone/core";
 
 // The settings card "Notifications" ("The notification card" in the design
-// language): the app's channels as rows, each with its switch, its test, Edit
+// language): the app's channels as tiles, each with its switch, its test, Edit
 // and Remove, and the catalog's picker to add one. The flow lives in the core
 // and talks to the app through three calls, so the card names no app or route.
 
@@ -82,6 +82,7 @@ export interface NotifyCardProps {
   labelKeys?: Partial<NotifyCardLabelKeys>;
 }
 
+const TILE_GLYPHS = { test: <IconCheck />, edit: <IconPencil />, remove: <IconTrash /> };
 const NONE: readonly NotifyChoice[] = [];
 const ANYWHERE: Partial<Record<NotifyKind, string>> = {};
 
@@ -128,56 +129,20 @@ export function NotifyCard(props: NotifyCardProps) {
             </p>
           )}
           {rows.length > 0 ? (
-            <div className="glim-list glim-notify-rows">
-              {rows.map((row) => {
-                const test = s.rowTests[row.id];
-                const face = connectionTestFace(test);
-                return (
-                  <ListRow
-                    key={row.id}
-                    steady
-                    name={row.name}
-                    meta={row.meta}
-                    tile={<GlyphTile glyph={mark(row.kind)} />}
-                    badges={
-                      row.idle ? (
-                        <Badge size="small" tone="warn">
-                          {text.idle}
-                        </Badge>
-                      ) : undefined
-                    }
-                    data-notify-channel={row.id}
-                    actions={
-                      <>
-                        <Toggle checked={row.enabled} label={row.name} hideLabel onChange={(on) => void flow.setEnabled(row.id, on)} data-notify={`switch-${row.id}`} />
-                        <Button
-                          compact
-                          tone={face.tone === "neutral" ? "subtle" : face.tone}
-                          label={text.test}
-                          labelKey={keys.test}
-                          glyph={face.outcome === "cross" ? <IconClose /> : <IconCheck />}
-                          busy={test?.busy}
-                          title={test?.title}
-                          className={face.shake ? "glim-shake" : undefined}
-                          data-notify={`test-${row.id}`}
-                          onClick={() => void flow.testRow(row.id)}
-                        />
-                        <Button compact tone="subtle" label={text.edit} labelKey={keys.edit} glyph={<IconPencil />} data-notify={`edit-${row.id}`} onClick={() => flow.edit(row.id)} />
-                        <Button
-                          compact
-                          tone="subtle"
-                          label={text.remove}
-                          labelKey={keys.remove}
-                          glyph={<IconTrash />}
-                          busy={s.busy === `remove-${row.id}`}
-                          data-notify={`remove-${row.id}`}
-                          onClick={() => ask(row.id)}
-                        />
-                      </>
-                    }
-                  />
-                );
-              })}
+            <div className="glim-notify-tiles">
+              {rows.map((row) => (
+                <ConnectionRow
+                  key={row.id}
+                  name={row.name}
+                  mark={row.mark ?? mark(row.kind)}
+                  status={row.meta}
+                  badges={row.idle && <Badge tone="warn">{text.idle}</Badge>}
+                  control={<Toggle checked={row.enabled} label={row.name} hideLabel onChange={(on) => void flow.setEnabled(row.id, on)} data-notify={`switch-${row.id}`} />}
+                  text={text}
+                  actions={notifyTileButtons(row.id, s, flow, { text, keys, glyphs: TILE_GLYPHS, onRemove: ask })}
+                  data-notify-channel={row.id}
+                />
+              ))}
             </div>
           ) : (
             s.loaded && <EmptyState nested art="empty-notify" title={fill(text.empty, { app })} />

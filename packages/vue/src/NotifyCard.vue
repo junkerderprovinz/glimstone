@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, h, onBeforeUnmount, shallowRef, watch, type Component } from "vue";
 import {
-  connectionTestFace,
   createNotifyCardFlow,
   fill,
   notifyGlyphKey,
   notifyRemoval,
   notifyRows,
+  notifyTileButtons,
   showNotifyRefusal,
   NOTIFY_CARD_KEYS,
   NOTIFY_KINDS,
@@ -23,15 +23,14 @@ import BrandMark from "./BrandMark.vue";
 import Button from "./Button.vue";
 import Card from "./Card.vue";
 import { useConfirm } from "./confirm";
+import ConnectionRow from "./ConnectionRow.vue";
 import EmptyState from "./EmptyState.vue";
-import GlyphTile from "./GlyphTile.vue";
-import { glyphFor, IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs";
-import ListRow from "./ListRow.vue";
+import { glyphFor, IconCheck, IconPencil, IconTrash } from "./glyphs";
 import NotifyCardWindow from "./NotifyCardWindow.vue";
 import Toggle from "./Toggle.vue";
 
 // The settings card "Notifications" ("The notification card" in the design
-// language): the app's channels as rows, each with its switch, its test, Edit
+// language): the app's channels as tiles, each with its switch, its test, Edit
 // and Remove, and the catalog's picker to add one. The flow lives in the core
 // and talks to the app through three calls, so the card names no app or route.
 const props = withDefaults(
@@ -79,7 +78,7 @@ watch(
 
 const keys = computed<NotifyCardLabelKeys>(() => ({ ...NOTIFY_CARD_KEYS, ...props.labelKeys }));
 const rows = computed(() => notifyRows(s.value, props));
-const face = (id: string) => connectionTestFace(s.value.rowTests[id]);
+const TILE_GLYPHS = { test: IconCheck, edit: IconPencil, remove: IconTrash };
 function mark(kind: NotifyKind): Component {
   const m = props.providers.entries.find((e) => e.id === kind)?.mark;
   return m ? () => h(BrandMark, { svg: m.svg }) : (glyphFor(notifyGlyphKey(kind, keys.value)) as Component);
@@ -101,39 +100,20 @@ function ask(id: string) {
     <Card :title="text.title" :hint="text.hint" :hue-index="hueIndex">
       <div class="glim-notify-body">
         <p v-if="s.loadFailed" class="glim-notify-said glim-notify-said--fail" role="alert">{{ text.notLoaded }}</p>
-        <div v-if="rows.length > 0" class="glim-list glim-notify-rows">
-          <ListRow v-for="row in rows" :key="row.id" steady :name="row.name" :meta="row.meta" :data-notify-channel="row.id">
-            <template #tile><GlyphTile :glyph="mark(row.kind)" /></template>
-            <template v-if="row.idle" #badges>
-              <Badge size="small" tone="warn">{{ text.idle }}</Badge>
-            </template>
-            <template #actions>
-              <Toggle :model-value="row.enabled" :label="row.name" hide-label :data-notify="`switch-${row.id}`" @update:model-value="flow.setEnabled(row.id, $event)" />
-              <Button
-                compact
-                :tone="face(row.id).tone === 'neutral' ? 'subtle' : face(row.id).tone"
-                :label="text.test"
-                :label-key="keys.test"
-                :glyph="face(row.id).outcome === 'cross' ? IconClose : IconCheck"
-                :busy="s.rowTests[row.id]?.busy"
-                :title="s.rowTests[row.id]?.title"
-                :class="{ 'glim-shake': face(row.id).shake }"
-                :data-notify="`test-${row.id}`"
-                @click="flow.testRow(row.id)"
-              />
-              <Button compact tone="subtle" :label="text.edit" :label-key="keys.edit" :glyph="IconPencil" :data-notify="`edit-${row.id}`" @click="flow.edit(row.id)" />
-              <Button
-                compact
-                tone="subtle"
-                :label="text.remove"
-                :label-key="keys.remove"
-                :glyph="IconTrash"
-                :busy="s.busy === `remove-${row.id}`"
-                :data-notify="`remove-${row.id}`"
-                @click="ask(row.id)"
-              />
-            </template>
-          </ListRow>
+        <div v-if="rows.length > 0" class="glim-notify-tiles">
+          <ConnectionRow
+            v-for="row in rows"
+            :key="row.id"
+            :name="row.name"
+            :mark="row.mark ?? mark(row.kind)"
+            :status="row.meta"
+            :text="text"
+            :actions="notifyTileButtons<Component>(row.id, s, flow, { text, keys, glyphs: TILE_GLYPHS, onRemove: ask })"
+            :data-notify-channel="row.id"
+          >
+            <template v-if="row.idle" #badges><Badge tone="warn">{{ text.idle }}</Badge></template>
+            <template #control><Toggle :model-value="row.enabled" :label="row.name" hide-label :data-notify="`switch-${row.id}`" @update:model-value="flow.setEnabled(row.id, $event)" /></template>
+          </ConnectionRow>
         </div>
         <EmptyState v-else-if="s.loaded" nested art="empty-notify" :title="fill(text.empty, { app })" />
         <div class="glim-notify-foot">

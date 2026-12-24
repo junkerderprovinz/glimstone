@@ -1361,7 +1361,7 @@ export function NotifyCardPage() {
   return (
     <>
       <p className="lead">
-        The settings card "Notifications" of an app on the kit's notify package: one row per channel, the catalog's
+        The settings card "Notifications" of an app on the kit's notify package: one tile per channel, the catalog's
         picker to add one, and each kind's form in a window. The app hands in three calls and its event kinds.
       </p>
       <Head file="react/NotifyCard.tsx" />

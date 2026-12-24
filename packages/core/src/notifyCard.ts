@@ -5,7 +5,7 @@
 // three calls, so the card never names an app or a route of its own.
 
 import { catalogPicker, type Catalog } from "./catalog.ts";
-import type { ConnectionTest } from "./connectionRow.ts";
+import { connectionButtons, type ConnectionAction, type ConnectionTest } from "./connectionRow.ts";
 import { fill } from "./fortressText.ts";
 import type { NotifyGroup } from "./notifyProviders.ts";
 import type { PickGroup, PickItem, TileMark } from "./picker.ts";
@@ -1036,4 +1036,24 @@ export function notifyRows(s: NotifyCardState, o: Pick<NotifyCardOptions, "text"
     idle: c.enabled && !!o.unavailable[c.kind],
     enabled: c.enabled,
   }));
+}
+
+/** The buttons of a channel's tile in order: Test, which reports on itself, then Edit and Remove. */
+export function notifyTileButtons<G>(
+  id: string,
+  s: NotifyCardState,
+  flow: Pick<NotifyCardFlow, "testRow" | "edit">,
+  o: { text: NotifyCardText; keys: NotifyCardLabelKeys; glyphs: { test: G; edit: G; remove: G }; onRemove: (id: string) => void },
+): ConnectionAction<G>[] {
+  return connectionButtons(
+    {
+      test: s.rowTests[id],
+      text: o.text,
+      labelKeys: { test: o.keys.test, edit: o.keys.edit, remove: o.keys.remove },
+      onTest: () => void flow.testRow(id),
+      onEdit: () => flow.edit(id),
+      onRemove: () => o.onRemove(id),
+    },
+    o.glyphs,
+  ).map((b) => ({ ...b, compact: true, busy: b.id === "remove" ? s.busy === `remove-${id}` : b.busy, attrs: { "data-notify": `${b.id}-${id}` } }));
 }

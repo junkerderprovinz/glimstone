@@ -32,21 +32,19 @@
 
 <script lang="ts">
   import { onDestroy, onMount, untrack, type Snippet } from "svelte";
-  import { connectionTestFace, createNotifyCardFlow, fill, notifyGlyphKey, notifyRemoval, notifyRows, showNotifyRefusal, NOTIFY_CARD_KEYS, NOTIFY_KINDS } from "@glimstone/core";
+  import { createNotifyCardFlow, fill, notifyGlyphKey, notifyRemoval, notifyRows, notifyTileButtons, showNotifyRefusal, NOTIFY_CARD_KEYS, NOTIFY_KINDS } from "@glimstone/core";
   import Badge from "./Badge.svelte";
-  import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
+  import ConnectionRow from "./ConnectionRow.svelte";
   import EmptyState from "./EmptyState.svelte";
-  import GlyphTile from "./GlyphTile.svelte";
-  import ListRow from "./ListRow.svelte";
   import NotifyCardWindow from "./NotifyCardWindow.svelte";
   import Toggle from "./Toggle.svelte";
   import { useConfirm } from "./confirm.svelte.js";
-  import { glyphFor, IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.js";
+  import { glyphFor, IconCheck, IconPencil, IconTrash } from "./glyphs.js";
 
   // The settings card "Notifications" ("The notification card" in the design
-  // language): the app's channels as rows, each with its switch, its test, Edit
+  // language): the app's channels as tiles, each with its switch, its test, Edit
   // and Remove, and the catalog's picker to add one. The flow lives in the core
   // and talks to the app through three calls, so the card names no app or route.
   let { api, text, app, lang, providers, kinds = NOTIFY_KINDS, events = [], checks = [], unavailable = {}, notify, hueIndex, labelKeys }: NotifyCardProps = $props();
@@ -75,7 +73,6 @@
   const keys = $derived<NotifyCardLabelKeys>({ ...NOTIFY_CARD_KEYS, ...labelKeys });
   const rows = $derived(notifyRows(s, { text, providers, unavailable }));
   const glyph = (kind: NotifyKind): Snippet => glyphFor(notifyGlyphKey(kind, keys))!;
-  const markOf = (kind: NotifyKind) => providers.entries.find((e) => e.id === kind)?.mark;
 
   function remove(id: string) {
     const c = s.channels.find((x) => x.id === id);
@@ -94,42 +91,20 @@
         <p class="glim-notify-said glim-notify-said--fail" role="alert">{text.notLoaded}</p>
       {/if}
       {#if rows.length > 0}
-        <div class="glim-list glim-notify-rows">
+        <div class="glim-notify-tiles">
           {#each rows as row (row.id)}
-            {@const test = s.rowTests[row.id]}
-            {@const face = connectionTestFace(test)}
-            {@const m = markOf(row.kind)}
-            {#snippet brand()}<BrandMark svg={m?.svg ?? ""} />{/snippet}
-            {#snippet idle()}<Badge size="small" tone="warn">{text.idle}</Badge>{/snippet}
-            <ListRow steady name={row.name} meta={row.meta} badges={row.idle ? idle : undefined} data-notify-channel={row.id}>
-              {#snippet tile()}<GlyphTile glyph={m ? brand : glyph(row.kind)} />{/snippet}
-              {#snippet actions()}
-                <Toggle bind:checked={() => row.enabled, (on) => void flow.setEnabled(row.id, on)} label={row.name} hideLabel data-notify={`switch-${row.id}`} />
-                <Button
-                  compact
-                  tone={face.tone === "neutral" ? "subtle" : face.tone}
-                  label={text.test}
-                  labelKey={keys.test}
-                  glyph={face.outcome === "cross" ? IconClose : IconCheck}
-                  busy={test?.busy}
-                  title={test?.title}
-                  class={face.shake ? "glim-shake" : undefined}
-                  data-notify={`test-${row.id}`}
-                  onClick={() => void flow.testRow(row.id)}
-                />
-                <Button compact tone="subtle" label={text.edit} labelKey={keys.edit} glyph={IconPencil} data-notify={`edit-${row.id}`} onClick={() => flow.edit(row.id)} />
-                <Button
-                  compact
-                  tone="subtle"
-                  label={text.remove}
-                  labelKey={keys.remove}
-                  glyph={IconTrash}
-                  busy={s.busy === `remove-${row.id}`}
-                  data-notify={`remove-${row.id}`}
-                  onClick={() => remove(row.id)}
-                />
-              {/snippet}
-            </ListRow>
+            {#snippet idle()}<Badge tone="warn">{text.idle}</Badge>{/snippet}
+            <ConnectionRow
+              name={row.name}
+              mark={row.mark ?? glyph(row.kind)}
+              status={row.meta}
+              badges={row.idle ? idle : undefined}
+              {text}
+              actions={notifyTileButtons(row.id, s, flow, { text, keys, glyphs: { test: IconCheck, edit: IconPencil, remove: IconTrash }, onRemove: remove })}
+              data-notify-channel={row.id}
+            >
+              {#snippet control()}<Toggle bind:checked={() => row.enabled, (on) => void flow.setEnabled(row.id, on)} label={row.name} hideLabel data-notify={`switch-${row.id}`} />{/snippet}
+            </ConnectionRow>
           {/each}
         </div>
       {:else if s.loaded}

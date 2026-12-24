@@ -7856,6 +7856,31 @@ test.describe("NotifyCard", () => {
     expect(mark.width).toBeGreaterThan(60);
     for (const name of ["Send test", "Edit", "Remove channel"]) await expect(row(page, "ntfy").getByRole("button", { name })).toBeVisible();
     await expect(row(page, "ntfy").getByRole("switch")).toHaveAttribute("aria-checked", "true");
+    const buttons = await row(page, "ntfy").locator(".glim-connection-actions button").evaluateAll((all) => all.map((b) => b.getBoundingClientRect()).map((r) => ({ y: Math.round(r.y), square: Math.abs(r.width - r.height) <= 1 })));
+    expect(new Set(buttons.map((b) => b.y)).size).toBe(1);
+    expect(buttons.every((b) => b.square)).toBe(true);
+    const [name, badge, knob] = [".glim-connection-name", ".glim-connection-badges", '[role="switch"]'].map((part) => row(page, "unraid").locator(part));
+    expect(Math.abs((await badge!.boundingBox())!.x - (await name!.boundingBox())!.x)).toBeLessThanOrEqual(1);
+    expect((await badge!.boundingBox())!.y).toBeGreaterThan((await knob!.boundingBox())!.y);
+  });
+
+  test("[notify-grid] tiles stand side by side in a wide card and one below the other in a narrow one", async ({ page }) => {
+    await page.setViewportSize({ width: 1720, height: 1000 });
+    await open(page, "/components/notify-card");
+    const at = (width: number) =>
+      demo(page).locator(".glim-notify-tiles").evaluate((grid, width) => {
+        (grid as HTMLElement).style.width = `${width}px`;
+        return [...grid.children].map((c) => c.getBoundingClientRect()).map((r) => ({ x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }));
+      }, width);
+    const [a, b, c] = await at(1000);
+    expect(b!.y).toBe(a!.y);
+    expect([b!.w, b!.h]).toEqual([a!.w, a!.h]);
+    expect([c!.x, c!.w]).toEqual([a!.x, a!.w]);
+    const feet = await demo(page).locator(".glim-notify-tiles .glim-connection-actions").evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().bottom)));
+    expect([feet[1], feet[3]]).toEqual([feet[0], feet[2]]);
+    const narrow = await at(600);
+    expect(new Set(narrow.map((r) => r.x)).size).toBe(1);
+    expect(new Set(narrow.map((r) => r.y)).size).toBe(4);
   });
 
   test("[notify-switch] a switch saves on the flip, and one the kit refuses opens the form", async ({ page }) => {
@@ -7864,7 +7889,7 @@ test.describe("NotifyCard", () => {
     await ntfy.click();
     await expect(said(page)).toHaveText("Settings saved");
     await expect(ntfy).toHaveAttribute("aria-checked", "false");
-    await expect(row(page, "ntfy").locator(".glim-list-row-meta")).toContainText("Switched off");
+    await expect(row(page, "ntfy").locator(".glim-connection-status")).toContainText("Switched off");
     await row(page, "smtp").getByRole("switch").click();
     const form = dialog(page, "Edit Email (SMTP)");
     await expect(form).toBeVisible();
@@ -7872,13 +7897,13 @@ test.describe("NotifyCard", () => {
     await expect(row(page, "smtp").getByRole("switch")).toHaveAttribute("aria-checked", "false");
   });
 
-  test("[notify-test] a row's test says in its line how it went", async ({ page }) => {
+  test("[notify-test] a tile's test says in its line how it went", async ({ page }) => {
     await open(page, "/components/notify-card");
     await row(page, "ntfy").getByRole("button", { name: "Send test" }).click();
-    await expect(row(page, "ntfy").locator(".glim-list-row-meta")).toHaveText("https://ntfy.sh/bravo-alerts · Sent");
+    await expect(row(page, "ntfy").locator(".glim-connection-status")).toHaveText("https://ntfy.sh/bravo-alerts · Sent");
     const discord = row(page, "discord").getByRole("button", { name: "Send test" });
     await discord.click();
-    await expect(row(page, "discord").locator(".glim-list-row-meta")).toContainText("The service turned down the token or password.");
+    await expect(row(page, "discord").locator(".glim-connection-status")).toContainText("The service turned down the token or password.");
     await expect(discord).toHaveClass(/glim-btn--danger/);
   });
 
@@ -7895,20 +7920,19 @@ test.describe("NotifyCard", () => {
     await expect(picker).toBeHidden();
     await expect(said(page)).toHaveText("Settings saved");
     await expect(demo(page).locator("[data-notify-channel]")).toHaveCount(5);
-    await expect(row(page, "gotify").locator(".glim-list-row-meta")).toHaveText("https://push.example.com · Only on failure");
+    await expect(row(page, "gotify").locator(".glim-connection-status")).toHaveText("https://push.example.com · Only on failure");
   });
 
-  test("[notify-lines] Apprise's addresses say over the field what goes in and show an example", async ({ page }) => {
+  test("[notify-lines] Apprise's addresses have a short label, an (i) and an example", async ({ page }) => {
     await open(page, "/components/notify-card");
     await demo(page).getByRole("button", { name: "Add channel" }).click();
     const picker = dialog(page, "Add channel");
     await picker.getByRole("button", { name: /^Apprise/ }).click();
     const area = picker.locator("textarea");
     await expect(area).toHaveAttribute("placeholder", "tgram://bottoken/ChatID");
-    await expect(area).toHaveAccessibleDescription("One address per line");
-    const box = (await area.boundingBox())!;
-    expect((await picker.getByText("One address per line").boundingBox())!.y).toBeLessThan(box.y);
-    await expect(picker.getByRole("img", { name: "The API URL then ends in /notify, without a key." })).toBeVisible();
+    await expect(area).toHaveAccessibleDescription("");
+    await expect(picker.getByText("One address per line")).toHaveCount(0);
+    await expect(picker.getByRole("img", { name: /^One address per line/ })).toBeVisible();
   });
 
   test("[notify-problem] a refused save keeps the form open with the reason under its field", async ({ page }) => {
@@ -7982,16 +8006,23 @@ test.describe("NotifyCard", () => {
     await expect(said(page)).toHaveText("Settings saved");
   });
 
-  test("[notify-phone] the card and a form fit a phone without a sideways scroll", async ({ page }) => {
+  test("[notify-phone] the tiles and a form fit a phone without a sideways scroll", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "/components/notify-card");
     const wide = () => page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     expect(await wide()).toBe(false);
+    let last = 0;
     for (const id of ["ntfy", "discord", "smtp", "unraid"]) {
-      const [name, knob, edit] = await Promise.all([".glim-list-row-title", ".glim-toggle", '[data-notify^="edit-"]'].map(async (s) => (await row(page, id).locator(s).boundingBox())!));
-      expect(Math.abs(name!.y + name!.height / 2 - knob!.y - knob!.height / 2), id).toBeLessThanOrEqual(2);
-      expect(name!.x + name!.width, id).toBeLessThanOrEqual(knob!.x);
-      expect(edit!.y, id).toBeGreaterThan(knob!.y + knob!.height);
+      const tile = (await row(page, id).boundingBox())!;
+      expect(tile.y, id).toBeGreaterThanOrEqual(last);
+      last = tile.y + tile.height;
+      const [name, knob] = [(await row(page, id).locator(".glim-connection-name").boundingBox())!, (await row(page, id).getByRole("switch").boundingBox())!];
+      expect(Math.abs(name.y + name.height / 2 - knob.y - knob.height / 2), id).toBeLessThanOrEqual(2);
+      for (const part of [".glim-connection-name", '[role="switch"]', '[data-notify^="edit-"]', '[data-notify^="remove-"]']) {
+        const box = (await row(page, id).locator(part).boundingBox())!;
+        expect(box.x, `${id} ${part}`).toBeGreaterThanOrEqual(tile.x);
+        expect(box.x + box.width, `${id} ${part}`).toBeLessThanOrEqual(tile.x + tile.width + 1);
+      }
     }
     await row(page, "smtp").getByRole("button", { name: "Edit" }).click();
     const form = dialog(page, "Edit Email (SMTP)");
@@ -10362,6 +10393,17 @@ test.describe("StatusSummary", () => {
     await expect(demo(page).locator("output")).toHaveText("Last choice: Show run.");
   });
 
+  test("[summary-action] a quiet button at the end of the sentence leads to the whole", async ({ page }) => {
+    await open(page, "/components/status-summary");
+    const line = summary(page).locator(".glim-status-summary-line");
+    const all = line.getByRole("button", { name: "All jobs" });
+    const [outer, button] = [(await line.boundingBox())!, (await all.boundingBox())!];
+    expect(button.x + button.width).toBeCloseTo(outer.x + outer.width, 0);
+    await all.focus();
+    await page.keyboard.press("Enter");
+    await expect(demo(page).locator("output")).toHaveText("Last choice: All jobs.");
+  });
+
   test("[summary-line] with nothing waiting the sentence stands alone", async ({ page }) => {
     await open(page, "/components/status-summary");
     await demo(page).getByRole("switch", { name: "All good" }).click();
@@ -10938,7 +10980,7 @@ test.describe("InstanceCard", () => {
       return look;
     });
 
-  test("[instance-panel] on an overview the cards of an app stand in one card whose badge names them and holds the (i)", async ({ page }) => {
+  test("[instance-panel] on a phone the cards of an app stand in one card whose badge names them and holds the (i)", async ({ page }) => {
     await open(page, "/components/instance-card");
     for (const [app, ids] of [["alpha", ["tower", "laptop"]], ["bravo", ["atlas", "cellar"]]] as const) {
       const panel = demo(page).locator(`[data-app="${app}"] .glim-panel`);

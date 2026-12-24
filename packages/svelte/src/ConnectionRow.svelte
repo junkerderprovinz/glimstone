@@ -101,9 +101,11 @@
               busy={b.busy}
               title={b.title}
               disabled={b.disabled}
+              compact={b.compact}
               compactBelow={NARROW}
               class={b.face.shake ? "glim-shake" : ""}
               data-connection={b.id}
+              {...b.attrs}
               onClick={b.onClick}
             />
           {/each}

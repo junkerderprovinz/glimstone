@@ -5178,7 +5178,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* The notification card (NotifyCard): the channels as rows over the card's
+  /* The notification card (NotifyCard): the channels as tiles over the card's
      foot, and each channel's form in a window. */
   .glim-notify-body,
   .glim-notify-form {
@@ -5187,7 +5187,15 @@
     gap: var(--space-8);
     min-width: 0;
   }
-  .glim-notify-rows,
+  /* A tile narrower than this breaks most addresses in two. */
+  .glim-notify-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-4);
+  }
+  /* Tiles in one line end at one height, so their buttons stand at their feet. */
+  .glim-notify-tiles .glim-connection-foot { flex: 1; align-items: end; }
+  .glim-notify-tiles .glim-connection-about { align-self: start; }
   .glim-notify-checks {
     display: flex;
     flex-direction: column;
@@ -7247,6 +7255,7 @@
      so the digits can roll inside it. The width belongs to the input and has
      to be definite, since the arrows sit against its end. */
   .glim-num-field {
+    flex: 1 0 auto;
     width: 6rem;
     height: var(--btn-h);
     padding-inline-start: var(--space-6);
@@ -9329,6 +9338,7 @@
     white-space: nowrap;
     color: var(--stone-text);
   }
+  .glim-connection-head > .glim-connection-name:has(~ .glim-toggle) { flex-basis: auto; }
   .glim-connection-badges,
   .glim-connection-actions {
     display: flex;
@@ -9376,6 +9386,9 @@
   @container connection (max-width: 30rem) {
     .glim-connection-tile { width: 4.5rem; }
     .glim-connection-mark { width: 2rem; height: 2rem; }
+    /* A switch stays beside the name, which wraps, and the badges take the line under them. */
+    .glim-connection-head > .glim-connection-name:has(~ .glim-toggle) { flex-basis: 0; white-space: normal; }
+    .glim-connection-badges:has(+ .glim-toggle) { flex-basis: 100%; order: 1; justify-content: flex-start; }
     .glim-connection-main { padding-inline: var(--space-6); }
     /* One or two buttons leave the status enough room to stand beside it. A
        third would break an address in two, and a space meter needs the width. */

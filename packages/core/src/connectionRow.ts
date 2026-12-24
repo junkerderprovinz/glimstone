@@ -33,6 +33,10 @@ export interface ConnectionAction<G> extends ConnectionTest {
   /** Wins over the glyph `labelKey` picks, and stands alone below 640px. */
   glyph?: G;
   disabled?: boolean;
+  /** The glyph alone at every width, its words in the bubble. */
+  compact?: boolean;
+  /** Attributes for the button, such as a data hook of the app's. */
+  attrs?: Record<string, string>;
   onClick: () => void;
 }
 

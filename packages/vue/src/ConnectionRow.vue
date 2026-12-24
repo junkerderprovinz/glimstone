@@ -84,9 +84,11 @@ const buttons = computed(() =>
             :busy="b.busy"
             :title="b.title"
             :disabled="b.disabled"
+            :compact="b.compact"
             :compact-below="NARROW"
             :class="{ 'glim-shake': b.face.shake }"
             :data-connection="b.id"
+            v-bind="b.attrs"
             @click="b.onClick"
           />
         </span>
