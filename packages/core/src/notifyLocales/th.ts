@@ -91,8 +91,7 @@ export const th: NotifyCardText = {
     appriseUrl: "URL ของ Apprise API",
     appriseTags: "แท็ก (ไม่บังคับ)",
     appriseUrls: "ที่อยู่ Apprise (ไม่บังคับ)",
-    appriseUrlsIntro: "หนึ่งที่อยู่ต่อบรรทัด",
-    appriseUrlsHint: "จากนั้น URL ของ API จะลงท้ายด้วย /notify โดยไม่มีคีย์",
+    appriseUrlsHint: "หนึ่งที่อยู่ต่อบรรทัด เช่น tgram:// สำหรับ Telegram จากนั้น URL ของ API จะลงท้ายด้วย /notify โดยไม่มีคีย์",
     pingUrl: "URL ping"
   },
   problems: {

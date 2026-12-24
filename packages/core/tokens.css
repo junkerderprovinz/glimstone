@@ -10871,16 +10871,14 @@
     color: var(--stone-text-sub);
     font-size: var(--text-subline);
   }
-  .glim-field-intro {
+  /* The label over a text area with its (i). */
+  .glim-field-head {
     display: flex;
-    flex-basis: 100%;
     align-items: center;
     gap: var(--space-2);
     margin-bottom: var(--space-2);
   }
-  /* A card and a row have a gap. */
-  .glim-panel > .glim-field-intro { margin-bottom: calc(var(--space-2) - var(--space-8)); }
-  .glim-field-row-controls > .glim-field-intro { margin-bottom: calc(var(--space-2) - var(--space-4)); }
+  .glim-panel > .glim-field-head { margin-bottom: calc(var(--space-2) - var(--space-8)); }
 }
 
 /* Collapsible and Accordion: a row that opens the text under it. The row has

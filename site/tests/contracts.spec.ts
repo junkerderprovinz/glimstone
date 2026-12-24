@@ -4271,22 +4271,23 @@ test.describe("TextField", () => {
     expect(full.height).toBeLessThanOrEqual(10 * full.line + 20);
   });
 
-  test("[text-area-texts] the intro stands over a text area, with the hint in the (i) beside it", async ({ page }) => {
+  test("[text-area-texts] a short label stands over a text area, with the hint in the (i) beside it", async ({ page }) => {
     await open(page, "/components/text-field");
     const demo = stage(page, "TextAreaTexts");
-    const field = demo.getByRole("textbox", { name: "Exclusions" });
-    const intro = demo.locator(".glim-field-intro");
-    const [over, area] = [(await intro.boundingBox())!, (await field.boundingBox())!];
+    const field = demo.getByRole("textbox", { name: "Patterns" });
+    const head = demo.locator(".glim-field-head");
+    const [over, area] = [(await head.boundingBox())!, (await field.boundingBox())!];
     const gap = area.y - over.y - over.height;
     expect(gap).toBeGreaterThanOrEqual(0);
     expect(gap).toBeLessThanOrEqual(8);
-    await expect(field).toHaveAccessibleDescription("Files and folders, one pattern per line");
+    await expect(head.locator("label")).toHaveText("Patterns");
+    await expect(field).toHaveAccessibleDescription("");
     await centre(field);
-    await intro.locator('[data-glim="InfoBubble"]').hover();
+    await head.locator('[data-glim="InfoBubble"]').hover();
     await expect(page.getByRole("tooltip")).toContainText("folders named cache.");
     await field.fill("[abc");
     await expect(demo.locator('[data-glim="FieldError"]')).toBeVisible();
-    await expect(field).toHaveAccessibleDescription("Files and folders, one pattern per line A bracket is never closed.");
+    await expect(field).toHaveAccessibleDescription("A bracket is never closed.");
     await expect(field).toBeFocused();
   });
 });
@@ -7935,7 +7936,7 @@ test.describe("NotifyCard", () => {
     for (const b of await dialog(page, "Edit ntfy").getByRole("checkbox").all()) await expect(b).toHaveAttribute("aria-checked", "true");
   });
 
-  test("[notify-idle] a kind that cannot send here says so in its row and its form", async ({ page }) => {
+  test("[notify-idle] a kind that cannot send here says so in its tile and its form", async ({ page }) => {
     await open(page, "/components/notify-card");
     await expect(row(page, "unraid").locator(".glim-badge")).toHaveText("Sends nothing here");
     await expect(row(page, "ntfy").locator(".glim-badge")).toHaveCount(0);
@@ -7943,7 +7944,7 @@ test.describe("NotifyCard", () => {
     await expect(dialog(page, "Edit Unraid notifications").locator(".glim-notice-reason")).toHaveText(/no Unraid server/);
   });
 
-  test("[notify-idle-dismiss] the form's notice stays away for its kind, after a reload too, and the row keeps its badge", async ({ page }) => {
+  test("[notify-idle-dismiss] the form's notice stays away for its kind, after a reload too, and the tile keeps its badge", async ({ page }) => {
     await open(page, "/components/notify-card");
     const edit = dialog(page, "Edit Unraid notifications");
     await row(page, "unraid").getByRole("button", { name: "Edit" }).click();

@@ -91,8 +91,7 @@ export const et: NotifyCardText = {
     appriseUrl: "Apprise API URL",
     appriseTags: "Sildid (valikuline)",
     appriseUrls: "Apprise'i aadressid (valikuline)",
-    appriseUrlsIntro: "Üks aadress rea kohta",
-    appriseUrlsHint: "API URL lõpeb siis /notify-ga, ilma võtmeta.",
+    appriseUrlsHint: "Üks aadress rea kohta, näiteks tgram:// Telegrami jaoks. API URL lõpeb siis /notify-ga, ilma võtmeta.",
     pingUrl: "Pingi URL"
   },
   problems: {

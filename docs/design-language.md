@@ -909,7 +909,7 @@ An app's notification channels stand in one card, "Notifications", in its settin
 - **A form saves with Save**, since a server's address and its token only make sense together. Send test sends what stands in the form, saved or not. A refusal keeps the form open, with the reason under the field it is about and a reason without a field at the top.
 - **Add channel opens the catalog's picker** ("Pickers and wizards"): the services by their marks, then email and the webhook last. A pick opens the kind's form in the same window, and Back returns to the tiles.
 - **A stored secret never comes back to the browser.** Its field stays empty and a quiet line says it is kept while the field stays so. When the address it belongs to changes, the line asks for it again, since the kit gives a secret back only to the place it was saved for.
-- **Apprise's addresses are a list typed as lines**, so the form says over the field that one goes on each line and shows an example in the empty field ("The list card"). The (i) beside their name says what they change.
+- **Apprise's addresses are a list typed as lines**, so the empty field shows an example ("The list card"). The (i) beside the short label says that one goes on each line and what they change.
 - **The app names its events.** Each channel lists them as boxes, all ticked to begin with, and a channel with every box ticked also gets what the app adds later. The last ticked box stays ticked.
 - **A kind that cannot send where the app runs** wears "Sends nothing here" in its row while it is on, and its form says why in the app's words.
 - **Remove asks first, by the channel's name**, and nothing about it is red ("Destructive and confirmable actions").

@@ -91,8 +91,7 @@ export const id: NotifyCardText = {
     appriseUrl: "URL API Apprise",
     appriseTags: "Tag (opsional)",
     appriseUrls: "Alamat Apprise (opsional)",
-    appriseUrlsIntro: "Satu alamat per baris",
-    appriseUrlsHint: "URL API lalu berakhir dengan /notify, tanpa kunci.",
+    appriseUrlsHint: "Satu alamat per baris, misalnya tgram:// untuk Telegram. URL API lalu berakhir dengan /notify, tanpa kunci.",
     pingUrl: "URL ping"
   },
   problems: {

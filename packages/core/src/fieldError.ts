@@ -16,19 +16,6 @@ export interface FieldNoteView {
   describedBy: string | undefined;
 }
 
-export interface FieldIntroView {
-  /** The id of the line over the field, while there is one. */
-  introId: string | undefined;
-  describedBy: string | undefined;
-}
-
-/** What a field with `intro` carries: the line over it as the first description after the caller's own. */
-export function fieldIntroView(intro: string | undefined, id: string, describedBy?: string): FieldIntroView {
-  if (!intro) return { introId: undefined, describedBy };
-  const introId = `${id}-intro`;
-  return { introId, describedBy: describedBy ? `${describedBy} ${introId}` : introId };
-}
-
 /** What a field with `note` carries: the quiet line as one of its descriptions, unless an error stands in its place. */
 export function fieldNoteView(note: string | undefined, error: string | undefined, id: string, describedBy?: string): FieldNoteView {
   if (!note || error) return { noteId: undefined, describedBy };

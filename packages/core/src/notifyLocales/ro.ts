@@ -91,8 +91,7 @@ export const ro: NotifyCardText = {
     appriseUrl: "URL-ul API-ului Apprise",
     appriseTags: "Etichete (opțional)",
     appriseUrls: "Adrese Apprise (opțional)",
-    appriseUrlsIntro: "O adresă pe rând",
-    appriseUrlsHint: "URL-ul API se termină atunci în /notify, fără cheie.",
+    appriseUrlsHint: "O adresă pe rând, de exemplu tgram:// pentru Telegram. URL-ul API se termină atunci în /notify, fără cheie.",
     pingUrl: "URL de ping"
   },
   problems: {

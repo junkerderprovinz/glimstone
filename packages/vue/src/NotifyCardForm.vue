@@ -60,7 +60,6 @@ const noticeText = computed(() => componentText(props.lang).notice);
         <TextArea
           v-else-if="f.control === 'area'"
           :mono="f.mono"
-          :intro="f.intro"
           :model-value="f.value"
           :placeholder="f.placeholder"
           :error="f.error"

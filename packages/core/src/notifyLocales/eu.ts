@@ -91,8 +91,7 @@ export const eu: NotifyCardText = {
     appriseUrl: "Apprise API-aren URLa",
     appriseTags: "Etiketak (aukerakoa)",
     appriseUrls: "Apprise helbideak (aukerakoa)",
-    appriseUrlsIntro: "Helbide bat lerro bakoitzeko",
-    appriseUrlsHint: "Orduan APIaren URLa /notify-n amaitzen da, gakorik gabe.",
+    appriseUrlsHint: "Helbide bat lerro bakoitzeko, adibidez tgram:// Telegramerako. Orduan APIaren URLa /notify-n amaitzen da, gakorik gabe.",
     pingUrl: "Ping URLa"
   },
   problems: {

@@ -91,8 +91,7 @@ export const it: NotifyCardText = {
     appriseUrl: "URL dell'API Apprise",
     appriseTags: "Tag (opzionale)",
     appriseUrls: "Indirizzi Apprise (facoltativo)",
-    appriseUrlsIntro: "Un indirizzo per riga",
-    appriseUrlsHint: "L'URL dell'API finisce allora con /notify, senza chiave.",
+    appriseUrlsHint: "Un indirizzo per riga, per esempio tgram:// per Telegram. L'URL dell'API finisce allora con /notify, senza chiave.",
     pingUrl: "URL di ping"
   },
   problems: {

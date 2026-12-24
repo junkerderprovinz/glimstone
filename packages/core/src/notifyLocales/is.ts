@@ -91,8 +91,7 @@ export const is: NotifyCardText = {
     appriseUrl: "Slóð Apprise API",
     appriseTags: "Merki (valfrjálst)",
     appriseUrls: "Apprise-slóðir (valfrjálst)",
-    appriseUrlsIntro: "Ein slóð í línu",
-    appriseUrlsHint: "Þá endar API-slóðin á /notify, án lykils.",
+    appriseUrlsHint: "Ein slóð í línu, til dæmis tgram:// fyrir Telegram. Þá endar API-slóðin á /notify, án lykils.",
     pingUrl: "Ping-slóð"
   },
   problems: {

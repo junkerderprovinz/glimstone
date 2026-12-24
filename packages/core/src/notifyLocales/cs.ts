@@ -91,8 +91,7 @@ export const cs: NotifyCardText = {
     appriseUrl: "URL Apprise API",
     appriseTags: "Tagy (volitelné)",
     appriseUrls: "Adresy Apprise (volitelné)",
-    appriseUrlsIntro: "Jedna adresa na řádek",
-    appriseUrlsHint: "URL API pak končí na /notify, bez klíče.",
+    appriseUrlsHint: "Jedna adresa na řádek, například tgram:// pro Telegram. URL API pak končí na /notify, bez klíče.",
     pingUrl: "URL pingu"
   },
   problems: {

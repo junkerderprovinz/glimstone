@@ -278,7 +278,7 @@ function NotifyForm({ form, s, flow, text, lang, keys }: { form: NonNullable<Ret
       case "number":
         return <NumberField min={1} max={65535} value={f.value} placeholder={f.placeholder} error={f.error} onChange={(e) => flow.set(f.path, e.target.value)} />;
       case "area":
-        return <TextArea mono={f.mono} intro={f.intro} value={f.value} placeholder={f.placeholder} error={f.error} onChange={(e) => flow.set(f.path, e.target.value)} />;
+        return <TextArea mono={f.mono} value={f.value} placeholder={f.placeholder} error={f.error} onChange={(e) => flow.set(f.path, e.target.value)} />;
       case "select":
         return (
           <>

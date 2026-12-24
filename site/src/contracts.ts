@@ -399,7 +399,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "text-attrs", when: "It is given attributes", then: "They land on the field." },
       { id: "text-focus", when: "The field has focus", then: "Its fill changes and no ring shows (rule 14)." },
       { id: "text-area", when: "It is a TextArea", then: "It starts three lines tall, grows with its text up to ten, and has no grip in its corner." },
-      { id: "text-area-texts", when: "A TextArea has an intro and a hint", then: "The intro stands over the field and describes it, and the (i) beside it opens the hint." },
+      { id: "text-area-texts", when: "A TextArea has a hint", then: "Its label stands over the field and names it, and the (i) beside the label opens the hint. No sentence stands under the label." },
     ],
   },
   FieldRow: {
@@ -1074,7 +1074,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "notify-add", when: "Add channel is pressed", then: "The picker shows the services by their marks, then email and the webhook last. A pick opens the kind's form in the same window, and Save adds the channel." },
       { id: "notify-problem", when: "A save is refused", then: "The form stays open, and the reason stands under the field it is about." },
       { id: "notify-secret", when: "A channel with a stored secret is edited", then: "The secret's field is empty and says the secret is kept while it stays so. A changed address asks for it again." },
-      { id: "notify-lines", when: "An Apprise channel's form opens", then: "Its addresses say over the field that one goes on each line and show an example while the field is empty. The (i) beside their name says what they change." },
+      { id: "notify-lines", when: "An Apprise channel's form opens", then: "The addresses have a short label over the field and show an example while it is empty. The (i) beside the label says that one goes on each line and what they change." },
       { id: "notify-events", when: "The app passes its event kinds", then: "The form lists them as boxes, all ticked for a channel that takes every kind. The last ticked box stays ticked." },
       { id: "notify-idle", when: "A kind sends nothing where the app runs", then: "Its row wears Sends nothing here while it is on, and its form says why." },
       { id: "notify-idle-dismiss", when: "The form's notice that a kind sends nothing here is dismissed", then: "It stays away for that kind on this device, after a reload too, and the row keeps its badge." },

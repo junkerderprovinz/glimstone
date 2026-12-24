@@ -246,19 +246,16 @@ test('a Healthchecks channel gives each of the app\'s checks a field of its own'
   assert.deepEqual(saves[0]!.channels[0]!.healthchecks!.byKey, { nightly: 'https://hc-ping.com/n' });
 });
 
-test("Apprise's addresses say over the field what goes in, and a table without that line keeps its (i)", async () => {
-  const { appriseUrlsIntro, ...fields } = text.fields;
-  assert.ok(appriseUrlsIntro);
-  for (const table of [text, { ...text, fields }] as (typeof text)[]) {
-    const { flow, options } = card(app({ channels: [] }).api, { text: table });
-    flow.start();
-    await settle();
-    flow.pick();
-    flow.choose('apprise');
-    const { intro, hint, placeholder } = notifyForm(flow.state(), options)!.fields.find((f) => f.path === 'apprise.urls')!;
-    assert.deepEqual({ intro, hint }, { intro: table.fields.appriseUrlsIntro, hint: fields.appriseUrlsHint });
-    assert.equal(placeholder, 'tgram://bottoken/ChatID');
-  }
+test("Apprise's addresses show an example, and their (i) says that one goes on each line", async () => {
+  const { flow, options } = card(app({ channels: [] }).api);
+  flow.start();
+  await settle();
+  flow.pick();
+  flow.choose('apprise');
+  const { hint, placeholder } = notifyForm(flow.state(), options)!.fields.find((f) => f.path === 'apprise.urls')!;
+  assert.equal(hint, text.fields.appriseUrlsHint);
+  assert.match(hint!, /^One address per line/);
+  assert.equal(placeholder, 'tgram://bottoken/ChatID');
 });
 
 test('webhook headers keep a stored value when its field is emptied', async () => {

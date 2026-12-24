@@ -91,8 +91,7 @@ export const ja: NotifyCardText = {
     appriseUrl: "Apprise API の URL",
     appriseTags: "タグ（任意）",
     appriseUrls: "Apprise アドレス（任意）",
-    appriseUrlsIntro: "1 行に 1 つのアドレス",
-    appriseUrlsHint: "その場合、API URL はキーなしの /notify で終わります。",
+    appriseUrlsHint: "1 行に 1 つのアドレスです。例: Telegram なら tgram://。その場合、API URL はキーなしの /notify で終わります。",
     pingUrl: "ping URL"
   },
   problems: {

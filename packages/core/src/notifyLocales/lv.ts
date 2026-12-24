@@ -91,8 +91,7 @@ export const lv: NotifyCardText = {
     appriseUrl: "Apprise API URL",
     appriseTags: "Birkas (neobligāti)",
     appriseUrls: "Apprise adreses (nav obligāts)",
-    appriseUrlsIntro: "Viena adrese rindā",
-    appriseUrlsHint: "Tad API URL beidzas ar /notify, bez atslēgas.",
+    appriseUrlsHint: "Viena adrese rindā, piemēram, tgram:// Telegram. Tad API URL beidzas ar /notify, bez atslēgas.",
     pingUrl: "Ping URL"
   },
   problems: {

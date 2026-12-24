@@ -91,8 +91,7 @@ export const fi: NotifyCardText = {
     appriseUrl: "Apprise API:n URL",
     appriseTags: "Tunnisteet (valinnainen)",
     appriseUrls: "Apprise-osoitteet (valinnainen)",
-    appriseUrlsIntro: "Yksi osoite riviä kohden",
-    appriseUrlsHint: "API-URL päättyy silloin /notify, ilman avainta.",
+    appriseUrlsHint: "Yksi osoite riviä kohden, esimerkiksi tgram:// Telegramille. API-URL päättyy silloin /notify, ilman avainta.",
     pingUrl: "Ping-URL"
   },
   problems: {

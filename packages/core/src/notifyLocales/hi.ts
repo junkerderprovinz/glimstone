@@ -91,8 +91,7 @@ export const hi: NotifyCardText = {
     appriseUrl: "Apprise API URL",
     appriseTags: "टैग (वैकल्पिक)",
     appriseUrls: "Apprise पते (वैकल्पिक)",
-    appriseUrlsIntro: "हर पंक्ति में एक पता",
-    appriseUrlsHint: "तब API URL बिना कुंजी के /notify पर खत्म होता है।",
+    appriseUrlsHint: "हर पंक्ति में एक पता, जैसे Telegram के लिए tgram://. तब API URL बिना कुंजी के /notify पर खत्म होता है।",
     pingUrl: "पिंग URL"
   },
   problems: {

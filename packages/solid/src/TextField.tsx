@@ -1,5 +1,5 @@
 import { createEffect, createUniqueId, mergeProps, on, Show, splitProps, type JSX } from "solid-js";
-import { fieldErrorView, fieldIntroView, fitTextArea, textFieldClass, type FieldWidth } from "@glimstone/core";
+import { fieldErrorView, fitTextArea, textFieldClass, type FieldWidth } from "@glimstone/core";
 import { FieldErrorLine } from "./fieldErrorLine.tsx";
 import { useFieldName } from "./fieldName.ts";
 import { InfoBubble } from "./InfoBubble.tsx";
@@ -50,9 +50,7 @@ export interface TextAreaProps extends Omit<JSX.TextareaHTMLAttributes<HTMLTextA
   /** Sets the text in monospace. */
   mono?: boolean;
   width?: FieldWidth;
-  /** What goes into the field, over it, such as "One pattern per line". */
-  intro?: string;
-  /** What the text does, drawn as an "(i)" beside the intro. */
+  /** What goes in and what it does. The label then stands over the field with this as an "(i)" beside it. A FieldRow takes the hint itself. */
   hint?: string;
   /** Why the value cannot stand, as a line under the field until it is fixed. */
   error?: string;
@@ -60,22 +58,21 @@ export interface TextAreaProps extends Omit<JSX.TextareaHTMLAttributes<HTMLTextA
 }
 
 export function TextArea(props: TextAreaProps) {
-  const [own, rest] = splitProps(props, ["label", "mono", "width", "intro", "hint", "error", "class", "id", "ref", "onInput", "aria-describedby"]);
+  const [own, rest] = splitProps(props, ["label", "mono", "width", "hint", "error", "class", "id", "ref", "onInput", "aria-describedby"]);
   const name = useFieldName(() => own.label);
   const fallback = createUniqueId();
-  const lead = () => fieldIntroView(own.intro, own.id ?? fallback, own["aria-describedby"]);
-  const err = () => fieldErrorView(own.error, own.id ?? fallback, lead().describedBy);
+  const err = () => fieldErrorView(own.error, own.id ?? fallback, own["aria-describedby"]);
   let area!: HTMLTextAreaElement;
   createEffect(on(() => rest.value, () => fitTextArea(area)));
   return (
     <>
-      <Show when={lead().introId}>
-        {(introId) => (
-          <span class="glim-field-intro">
-            <span id={introId()} class="glim-eyebrow">
-              {own.intro}
-            </span>
-            <Show when={own.hint}>{(hint) => <InfoBubble tip={hint()} />}</Show>
+      <Show when={own.hint}>
+        {(hint) => (
+          <span class="glim-field-head">
+            <label for={own.id ?? fallback} class="glim-field-label">
+              {own.label}
+            </label>
+            <InfoBubble tip={hint()} />
           </span>
         )}
       </Show>
@@ -91,7 +88,7 @@ export function TextArea(props: TextAreaProps) {
           fitTextArea(e.currentTarget);
           if (typeof own.onInput === "function") own.onInput(e);
         }}
-        id={own.id}
+        id={own.id ?? (own.hint && fallback)}
         aria-invalid={err().invalid}
         aria-describedby={err().describedBy}
         class={`${textFieldClass({ width: own.width, mono: own.mono, area: true })} ${own.class ?? ""}`.trim()}

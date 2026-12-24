@@ -91,8 +91,7 @@ export const da: NotifyCardText = {
     appriseUrl: "Apprise API-URL",
     appriseTags: "Tags (valgfrit)",
     appriseUrls: "Apprise-adresser (valgfrit)",
-    appriseUrlsIntro: "Én adresse pr. linje",
-    appriseUrlsHint: "API-URL'en slutter så på /notify, uden nøgle.",
+    appriseUrlsHint: "Én adresse pr. linje, f.eks. tgram:// til Telegram. API-URL'en slutter så på /notify, uden nøgle.",
     pingUrl: "Ping-URL"
   },
   problems: {

@@ -91,8 +91,7 @@ export const tr: NotifyCardText = {
     appriseUrl: "Apprise API URL'si",
     appriseTags: "Etiketler (isteğe bağlı)",
     appriseUrls: "Apprise adresleri (isteğe bağlı)",
-    appriseUrlsIntro: "Her satıra bir adres",
-    appriseUrlsHint: "API URL'si o zaman anahtarsız /notify ile biter.",
+    appriseUrlsHint: "Her satıra bir adres, örneğin Telegram için tgram://. API URL'si o zaman anahtarsız /notify ile biter.",
     pingUrl: "Ping URL'si"
   },
   problems: {

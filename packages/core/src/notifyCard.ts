@@ -178,8 +178,6 @@ export interface NotifyCardText {
     appriseUrl: string;
     appriseTags: string;
     appriseUrls: string;
-    /** What goes into the addresses, over their field. */
-    appriseUrlsIntro?: string;
     appriseUrlsHint: string;
     pingUrl: string;
   };
@@ -481,8 +479,6 @@ export interface NotifyField {
   value: string;
   /** The (i) beside the label. */
   hint?: string;
-  /** What goes into an area, over it. */
-  intro?: string;
   /** The quiet line under a secret, while the kit holds it. */
   note?: string;
   mono?: boolean;
@@ -623,7 +619,6 @@ export function notifyForm(s: NotifyCardState, o: Pick<NotifyCardOptions, "text"
         field("apprise.urls", f.appriseUrls, "area", {
           value: (c.apprise?.urls ?? []).join("\n"),
           mono: true,
-          intro: f.appriseUrlsIntro,
           hint: f.appriseUrlsHint,
           placeholder: "tgram://bottoken/ChatID",
         }),

@@ -2669,9 +2669,9 @@ export function TextFieldPage() {
       </ul>
       <H2>What goes into a text area</H2>
       <p>
-        A field for several lines rarely explains itself. <code>intro</code> says over it what goes in, and the{" "}
-        <code>placeholder</code> shows an example while it is empty. A longer explanation goes into <code>hint</code>,
-        the (i) beside the intro. A screen reader hears the intro as the field's description.
+        A field for several lines rarely explains itself. The <code>placeholder</code> shows an example while it is
+        empty, and <code>hint</code> says the rest. The label then stands over the field with the hint in the (i) beside
+        it. Keep the label to a word or two, such as Patterns.
       </p>
       <Demo name="TextAreaTexts" />
       <H2>A value the field cannot take</H2>

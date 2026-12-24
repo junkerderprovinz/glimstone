@@ -91,8 +91,7 @@ export const hr: NotifyCardText = {
     appriseUrl: "URL Apprise API-ja",
     appriseTags: "Oznake (neobavezno)",
     appriseUrls: "Apprise adrese (neobavezno)",
-    appriseUrlsIntro: "Jedna adresa po retku",
-    appriseUrlsHint: "URL API-ja tada završava na /notify, bez ključa.",
+    appriseUrlsHint: "Jedna adresa po retku, npr. tgram:// za Telegram. URL API-ja tada završava na /notify, bez ključa.",
     pingUrl: "URL za ping"
   },
   problems: {

@@ -91,8 +91,7 @@ export const ru: NotifyCardText = {
     appriseUrl: "URL API Apprise",
     appriseTags: "Теги (необязательно)",
     appriseUrls: "Адреса Apprise (необязательно)",
-    appriseUrlsIntro: "По одному адресу в строке",
-    appriseUrlsHint: "Тогда URL API заканчивается на /notify, без ключа.",
+    appriseUrlsHint: "По одному адресу в строке, например tgram:// для Telegram. Тогда URL API заканчивается на /notify, без ключа.",
     pingUrl: "URL пинга"
   },
   problems: {

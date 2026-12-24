@@ -8,9 +8,7 @@
     /** Sets the text in monospace. */
     mono?: boolean;
     width?: FieldWidth;
-    /** What goes into the field, over it, such as "One pattern per line". */
-    intro?: string;
-    /** What the text does, drawn as an "(i)" beside the intro. */
+    /** What goes in and what it does. The label then stands over the field with this as an "(i)" beside it. A FieldRow takes the hint itself. */
     hint?: string;
     /** Why the value cannot stand, as a line under the field until it is fixed. */
     error?: string;
@@ -21,7 +19,7 @@
 </script>
 
 <script lang="ts">
-  import { fieldErrorView, fieldIntroView, fitTextArea, textFieldClass } from "@glimstone/core";
+  import { fieldErrorView, fitTextArea, textFieldClass } from "@glimstone/core";
   import FieldErrorLine from "./FieldErrorLine.svelte";
   import InfoBubble from "./InfoBubble.svelte";
   import { useFieldName } from "./fieldName.js";
@@ -32,7 +30,6 @@
     label,
     mono,
     width,
-    intro,
     hint,
     error,
     class: className,
@@ -46,8 +43,7 @@
 
   const name = useFieldName(() => label);
   const own = $props.id();
-  const lead = $derived(fieldIntroView(intro, id ?? own, describedBy ?? undefined));
-  const err = $derived(fieldErrorView(error, id ?? own, lead.describedBy));
+  const err = $derived(fieldErrorView(error, id ?? own, describedBy ?? undefined));
 
   $effect(() => {
     void value;
@@ -55,10 +51,10 @@
   });
 </script>
 
-{#if lead.introId}
-  <span class="glim-field-intro">
-    <span id={lead.introId} class="glim-eyebrow">{intro}</span>
-    {#if hint}<InfoBubble tip={hint} />{/if}
+{#if hint}
+  <span class="glim-field-head">
+    <label for={id ?? own} class="glim-field-label">{label}</label>
+    <InfoBubble tip={hint} />
   </span>
 {/if}
 <textarea
@@ -71,7 +67,7 @@
     fitTextArea(e.currentTarget);
     oninput?.(e);
   }}
-  {id}
+  id={id ?? (hint ? own : undefined)}
   aria-invalid={err.invalid}
   aria-describedby={err.describedBy}
   class={`${textFieldClass({ width, mono, area: true })} ${className ?? ""}`.trim()}
