@@ -254,6 +254,193 @@ test.describe("TimePicker", () => {
     await page.evaluate(() => (document.documentElement.dir = "rtl"));
     const [hours, minutes] = await Promise.all([segment(start(page), "Hours").boundingBox(), segment(start(page), "Minutes").boundingBox()]);
     expect(hours!.x).toBeLessThan(minutes!.x);
+    await segment(start(page), "Hours").click();
+    await expect(face(page)).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Escape");
+    await page.setViewportSize(phone);
+    await segment(start(page), "Hours").click();
+    const [first, second] = await Promise.all([wheel(page, "Hours").boundingBox(), wheel(page, "Minutes").boundingBox()]);
+    expect(first!.x).toBeLessThan(second!.x);
+  });
+
+  const phone = { width: 390, height: 844 };
+  const sheet = (page: Page) => page.locator("dialog.glim-sheet");
+  const wheel = (page: Page, name: "Hours" | "Minutes") => sheet(page).getByRole("listbox", { name, exact: true });
+  // The value in the middle of the wheel, or nothing while the wheel still turns.
+  const shown = (list: Locator) =>
+    list.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const middle = box.y + box.height / 2;
+      const row = document.elementFromPoint(box.x + box.width / 2, middle)!;
+      const { y, height } = row.getBoundingClientRect();
+      return Math.abs(y + height / 2 - middle) < 1 ? row.textContent : "";
+    });
+  const picked = (list: Locator) => list.locator('[role="option"][aria-selected="true"]');
+  const apply = (page: Page) => sheet(page).getByRole("button", { name: "Apply", exact: true }).click();
+  async function openSheet(page: Page, name: "Hours" | "Minutes" = "Hours") {
+    await page.setViewportSize(phone);
+    await open(page, "/components/time-picker");
+    await segment(start(page), name).click();
+    await sheet(page).evaluate((d) => Promise.all(d.getAnimations().map((a) => a.finished)));
+  }
+
+  test("[time-sheet-open] on a phone a press opens the wheels in a sheet with the field's name", async ({ page }) => {
+    await openSheet(page, "Minutes");
+    await expect(page.getByRole("dialog", { name: "Backup starts at" })).toBeVisible();
+    await expect(face(page)).toHaveCount(0);
+    await expect(wheel(page, "Hours").getByRole("option")).toHaveCount(24);
+    await expect(picked(wheel(page, "Hours"))).toHaveText("02");
+    await expect.poll(() => shown(wheel(page, "Hours"))).toBe("02");
+    await expect.poll(() => shown(wheel(page, "Minutes"))).toBe("30");
+    await expect(wheel(page, "Minutes")).toBeFocused();
+    const chosen = await wheel(page, "Minutes").getAttribute("aria-activedescendant");
+    await expect(picked(wheel(page, "Minutes"))).toHaveAttribute("id", chosen!);
+  });
+
+  test("[time-sheet-apply] the time changes on Apply and not before", async ({ page }) => {
+    await openSheet(page);
+    await page.keyboard.press("ArrowDown");
+    await expect(picked(wheel(page, "Hours"))).toHaveText("03");
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:30");
+    await apply(page);
+    await expect(sheet(page)).toHaveCount(0);
+    await expect(said(page, "start")).toHaveText("Runs daily at 03:30");
+    await expect(segment(start(page), "Hours")).toBeFocused();
+  });
+
+  test("[time-sheet-cancel] Cancel, Escape and the scrim leave the time alone", async ({ page }) => {
+    await openSheet(page);
+    const leave = [
+      () => sheet(page).getByRole("button", { name: "Cancel", exact: true }).click(),
+      () => page.keyboard.press("Escape"),
+      () => page.mouse.click(195, 40),
+    ];
+    for (const out of leave) {
+      if (!(await sheet(page).count())) await segment(start(page), "Hours").click();
+      await expect(wheel(page, "Hours")).toBeFocused();
+      await page.keyboard.press("ArrowDown");
+      await out();
+      await expect(sheet(page)).toHaveCount(0);
+    }
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:30");
+  });
+
+  // The middle of the row that stands so many rows under the band, or over it.
+  async function rowAt(page: Page, name: "Hours" | "Minutes", by: number) {
+    const box = (await wheel(page, name).boundingBox())!;
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 + by * (box.height / 5) };
+  }
+
+  test("[time-sheet-tap] a press on a number beside the band turns the wheel to it", async ({ page }) => {
+    await openSheet(page);
+    await expect.poll(() => shown(wheel(page, "Hours"))).toBe("02");
+    const after = await rowAt(page, "Hours", 1);
+    await page.mouse.click(after.x, after.y);
+    await expect.poll(() => shown(wheel(page, "Hours"))).toBe("03");
+    const before = await rowAt(page, "Hours", -2);
+    await page.mouse.click(before.x, before.y);
+    await expect.poll(() => shown(wheel(page, "Hours"))).toBe("01");
+    await apply(page);
+    await expect(said(page, "start")).toHaveText("Runs daily at 01:30");
+  });
+
+  test("[time-sheet-drag] a drag pulls the wheel over its end and it rests on a row", async ({ page }) => {
+    await openSheet(page);
+    await expect.poll(() => shown(wheel(page, "Hours"))).toBe("02");
+    const from = await rowAt(page, "Hours", 0);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(from.x, from.y + 150, { steps: 8 });
+    await page.waitForTimeout(100);
+    await page.mouse.up();
+    await expect.poll(() => shown(wheel(page, "Hours"))).toBe("23");
+    await expect(picked(wheel(page, "Hours"))).toHaveText("23");
+    await apply(page);
+    await expect(said(page, "start")).toHaveText("Runs daily at 23:30");
+  });
+
+  test("[time-sheet-wheel] a notch moves the wheel one row", async ({ page }) => {
+    await openSheet(page);
+    const at = await rowAt(page, "Minutes", 0);
+    await page.mouse.move(at.x, at.y);
+    await page.mouse.wheel(0, 100);
+    await expect.poll(() => shown(wheel(page, "Minutes"))).toBe("45");
+    await page.mouse.wheel(0, 100);
+    await expect.poll(() => shown(wheel(page, "Minutes"))).toBe("00");
+    await page.mouse.wheel(0, -100);
+    await expect.poll(() => shown(wheel(page, "Minutes"))).toBe("45");
+  });
+
+  test("[time-sheet-keys] the arrows, Home, End and digits turn the wheels", async ({ page }) => {
+    await openSheet(page);
+    await expect(wheel(page, "Hours")).toBeFocused();
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("ArrowUp");
+    await expect.poll(() => shown(wheel(page, "Hours"))).toBe("23");
+    await page.keyboard.press("Home");
+    await expect.poll(() => shown(wheel(page, "Hours"))).toBe("00");
+    await page.keyboard.press("End");
+    await expect.poll(() => shown(wheel(page, "Hours"))).toBe("23");
+    await page.keyboard.press("ArrowRight");
+    await expect(wheel(page, "Minutes")).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await expect(wheel(page, "Hours")).toBeFocused();
+    expect(await wheel(page, "Hours").evaluate((el) => getComputedStyle(el.parentElement!, "::after").outlineStyle)).toBe("solid");
+    await page.keyboard.type("0745");
+    await apply(page);
+    await expect(said(page, "start")).toHaveText("Runs daily at 07:45");
+  });
+
+  test("[time-sheet-step] the minutes keep to their step, and a time between two steps keeps its row", async ({ page }) => {
+    await openSheet(page);
+    await expect(wheel(page, "Minutes").getByRole("option")).toHaveText(["00", "15", "30", "45"]);
+    await page.keyboard.press("Escape");
+    await segment(start(page), "Minutes").focus();
+    await page.keyboard.type("07");
+    await segment(start(page), "Hours").click();
+    await expect(wheel(page, "Minutes").getByRole("option")).toHaveText(["00", "07", "15", "30", "45"]);
+    await apply(page);
+    await expect(said(page, "start")).toHaveText("Runs daily at 02:07");
+  });
+
+  test("[time-sheet-range] a span's sheet holds both halves and hands over both", async ({ page }) => {
+    await openSheet(page);
+    await page.keyboard.press("Escape");
+    await quiet(page).getByRole("group", { name: "End" }).getByRole("spinbutton", { name: "Hours" }).click();
+    await expect(page.getByRole("dialog", { name: "Quiet hours" })).toBeVisible();
+    const half = (name: string) => sheet(page).getByRole("group", { name, exact: true });
+    await expect(half("End").getByRole("listbox", { name: "Hours" })).toBeFocused();
+    await expect(half("End").getByRole("listbox", { name: "Minutes" }).getByRole("option")).toHaveCount(60);
+    await page.keyboard.type("0641");
+    await half("Start").getByRole("listbox", { name: "Hours" }).focus();
+    await page.keyboard.press("ArrowUp");
+    await apply(page);
+    await expect(said(page, "quiet")).toHaveText("Quiet from 21:00 to 06:41");
+  });
+
+  test("[time-sheet-typed] typing in the field works on a phone and opens no sheet", async ({ page }) => {
+    await page.setViewportSize(phone);
+    await open(page, "/components/time-picker");
+    await segment(start(page), "Hours").focus();
+    await page.keyboard.type("0745");
+    await page.keyboard.press("ArrowUp");
+    await expect(said(page, "start")).toHaveText("Runs daily at 07:00");
+    await expect(sheet(page)).toHaveCount(0);
+  });
+
+  test("[time-sheet-still] without motion a wheel jumps to its row", async ({ page }) => {
+    await page.setViewportSize(phone);
+    await open(page, "/components/time-picker");
+    await relook(page, { motion: "off" });
+    await segment(start(page), "Hours").click();
+    await expect.poll(() => shown(wheel(page, "Hours"))).toBe("02");
+    const seen = await wheel(page, "Hours").evaluate((el) => {
+      el.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+      const box = el.getBoundingClientRect();
+      return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)!.textContent;
+    });
+    expect(seen).toBe("23");
   });
 });
 

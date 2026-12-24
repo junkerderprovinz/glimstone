@@ -117,7 +117,7 @@ export function DatePickerPage() {
 export function TimePickerPage() {
   return (
     <>
-      <p className="lead">A time of day in one field, such as when a backup starts, and a span of two, such as the quiet hours. Type it, count it with the arrows or the wheel, or press into it and pick it on the clock face.</p>
+      <p className="lead">A time of day in one field, such as when a backup starts, and a span of two, such as the quiet hours. Type it, count it with the arrows or the wheel, or press into it and pick it on the clock face, or with two wheels on a phone.</p>
       <Demo name="TimePickerHours" />
       <Code
         code={`import { TimePicker, TimeRangePicker } from "@glimstone/react";
@@ -139,8 +139,9 @@ export function TimePickerPage() {
         <li>A press into the field opens a clock face beside it, the hours for the hour segment and the minutes for the minute segment. The hours stand on two rings, 1 to 12 outside and 13 to 23 and 00 inside.</li>
         <li>A press or a drag on the face points the hand. An hour picked turns the face to the minutes, and a minute picked closes it. The wheel over the face turns the hand a step a notch.</li>
         <li>The focus stays in the segments, so typing and the arrows go on working while the face is open, and the hand follows them.</li>
+        <li>On a phone the press opens a sheet with a wheel for the hours and one for the minutes. Swipe a wheel or press a number beside the band. The time changes when Apply is pressed. Narrow the window to 600px to see it here.</li>
         <li>A time travels as "08:30". While a segment is empty the value is null, and the field keeps what was typed.</li>
-        <li><code>TimeRangePicker</code> holds a start and an end in one field, such as 08:00 to 17:00, and hands over both. A press into a half opens the face for that half.</li>
+        <li><code>TimeRangePicker</code> holds a start and an end in one field, such as 08:00 to 17:00, and hands over both. A press into a half opens the face for that half, and on a phone the sheet holds both.</li>
         <li>A time is data, so the segments run left to right in a right-to-left language too.</li>
       </ul>
       <H2>Behaviour</H2>

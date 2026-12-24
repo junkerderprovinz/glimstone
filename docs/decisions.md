@@ -838,6 +838,12 @@ Subtle used to ease without overshoot, 140ms for a page, and the transitions of 
 
 The time picker was a field-shaped button that took no typing and opened a popover with two scrolling listbox columns, hours and minutes, on the shared positioning of the tooltip engine. Its trap was dismissal: a scroll listener on the window also caught the columns' own scrolls and the popover closed a moment after it opened. GlimStone 5 makes the time a field of two spin buttons that the arrows count and digits type, the way an operating system's own time fields work, and the popover with its columns goes. A span of two times became one field as well, where the old design needed two pickers side by side.
 
+## The time picker: wheels on a phone
+
+The clock face was the picker at every width. On a phone the finger hides the number it points at, an hour takes one press and a minute another, and only every fifth minute has a number to aim for. Two wheels in a sheet, first drawn for BombVault's phone app, take its place there in every app. The clock face stays on a tablet and a desktop, where it opens beside the field and a pointer hits it well.
+
+The wheels are listboxes and the segments in the field are spin buttons. APG's date picker made of spin buttons needs extra buttons for touch, and a list of options needs nothing more than the rows it already draws.
+
 ## A field in a row: widths of its own
 
 A field in a FieldRow used to keep the width it was given, short, medium or wide, at the row's end, so a card with a medium and a wide field had controls that started at different places. In GlimStone 5 every field that takes text fills what the name leaves up to 24rem, short of a 9rem column for the names, and only a short field keeps its width. A field that drops under its name took the row's end and its own width there. It takes the whole line now.

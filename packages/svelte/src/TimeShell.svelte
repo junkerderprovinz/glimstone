@@ -16,13 +16,14 @@
 </script>
 
 <script lang="ts">
-  import { TIME_PICKER_TEXT, dialSegment, faceOf, segmentText, stepSegment, timeKey, timeWheel, wheelSegments } from "@glimstone/core";
+  import { SHEET_QUERY, TIME_PICKER_TEXT, dialSegment, faceOf, mediaMatches, segmentText, stepSegment, timeKey, timeWheel, wheelSegments } from "@glimstone/core";
   import { useFieldName } from "./fieldName.js";
   import TimeDial from "./TimeDial.svelte";
+  import TimeSheet from "./TimeSheet.svelte";
 
   // The field TimePicker and TimeRangePicker share: one or two times, each two
-  // segments, whose keys, wheel and clock face come from timePicker.ts in the
-  // core.
+  // segments, whose keys, wheel, clock face and phone sheet come from
+  // timePicker.ts in the core.
   let { "data-glim": glim, label, values, onValues, minuteStep = 1, disabled = false, text, class: className, children }: TimeShellProps = $props();
 
   const fieldName = useFieldName(() => label);
@@ -31,6 +32,8 @@
   const segments: HTMLSpanElement[] = [];
   // The segment the clock face edits while it is open.
   let dial = $state<number | null>(null);
+  // The segment whose wheel takes the focus while the sheet is open.
+  let sheet = $state<number | null>(null);
   let typed = "";
   let root = $state<HTMLDivElement | null>(null);
 
@@ -57,19 +60,26 @@
     else typed = result.buffer;
   }
 
-  // A press into the field opens the face for the segment it hit, and a press
-  // beside the segments lands on the hours, as on a text field's padding.
+  // A press beside the segments counts for the hours, as on a text field's padding.
+  function pressed(e: MouseEvent) {
+    const target = e.target as HTMLElement;
+    const segment = target.closest<HTMLSpanElement>(".glim-time-seg");
+    const half = target.closest(".glim-time-half");
+    return dialSegment(segment ? segments.indexOf(segment) : null, half ? [...root!.querySelectorAll(".glim-time-half")].indexOf(half) : null);
+  }
+
   function onMouseDown(e: MouseEvent) {
     if (disabled) return;
-    const target = e.target as HTMLElement;
-    const pressed = target.closest<HTMLSpanElement>(".glim-time-seg");
-    const half = target.closest(".glim-time-half");
-    const at = dialSegment(pressed ? segments.indexOf(pressed) : null, half ? [...root!.querySelectorAll(".glim-time-half")].indexOf(half) : null);
-    if (!pressed) {
+    const at = pressed(e);
+    if (!(e.target as HTMLElement).closest(".glim-time-seg")) {
       e.preventDefault();
       focus(at);
     }
-    dial = at;
+    if (!mediaMatches(SHEET_QUERY)) dial = at;
+  }
+
+  function onClick(e: MouseEvent) {
+    if (!disabled && mediaMatches(SHEET_QUERY)) sheet = pressed(e);
   }
 
   function setSegment(at: number, value: number) {
@@ -116,8 +126,8 @@
   {@render segment(first)}<span class="glim-time-colon" aria-hidden="true">:</span>{@render segment(first + 1)}
 {/snippet}
 
-<!-- The press on the group opens the clock face and hands the focus to a segment, which takes the keys. -->
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+<!-- The press on the group opens the clock face or the sheet and hands the focus to a segment, which takes the keys. -->
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
 <div
   bind:this={root}
   data-glim={glim}
@@ -126,6 +136,7 @@
   data-disabled={disabled ? "" : undefined}
   class={["glim-time", className].filter(Boolean).join(" ")}
   onmousedown={onMouseDown}
+  onclick={onClick}
   onfocusout={(e) => {
     if (!root!.contains(e.relatedTarget as Node | null)) dial = null;
   }}
@@ -143,3 +154,6 @@
   {/if}
   {@render children?.()}
 </div>
+{#if sheet !== null}
+  <TimeSheet title={fieldName() ?? ""} {words} {values} focus={sheet} {minuteStep} onApply={onValues} onClose={() => (sheet = null)} />
+{/if}

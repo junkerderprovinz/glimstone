@@ -13,7 +13,7 @@
     /** The name the time is sent under in a form. */
     name?: string;
     disabled?: boolean;
-    /** The segments' names. English where left out. */
+    /** The segments' names and the sheet's buttons. English where left out. */
     text?: Partial<TimePickerText>;
     class?: string;
   }

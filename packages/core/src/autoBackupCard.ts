@@ -9,7 +9,7 @@ import type { ComponentWords } from "./componentWords.ts";
 import type { ConfirmButtonText } from "./confirmButton.ts";
 import { fill } from "./fortressText.ts";
 import type { PasswordFieldText } from "./passwordField.ts";
-import type { TimePickerText } from "./timePicker.ts";
+import { timePickerText, type TimePickerText } from "./timePicker.ts";
 import { timeAgo, withApp } from "./versionCards.ts";
 
 export type AutoBackupCardText = ComponentWords["autoBackupCard"] & {
@@ -31,7 +31,7 @@ export interface AutoBackupSettings {
 export const AUTO_BACKUP_DEFAULTS: AutoBackupSettings = { on: true, everyDays: 1, at: "03:00", keep: 7, folder: "" };
 
 export function autoBackupCardText(w: ComponentWords): AutoBackupCardText {
-  return { ...w.autoBackupCard, passwordField: w.passwordField, timePicker: w.timePicker, confirmButton: w.confirmButton };
+  return { ...w.autoBackupCard, passwordField: w.passwordField, timePicker: timePickerText(w), confirmButton: w.confirmButton };
 }
 
 export const AUTO_BACKUP_CARD_TEXT: AutoBackupCardText = autoBackupCardText(en);

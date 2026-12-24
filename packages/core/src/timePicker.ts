@@ -4,7 +4,9 @@
 // empty is no time at all. The segments are a flat list, hours at the even
 // places and minutes at the odd ones, so one set of keys serves both forms.
 
+import { stillMotion } from "./carousel.ts";
 import { en } from "./componentLocales/en.ts";
+import type { ComponentWords } from "./componentWords.ts";
 
 export interface TimePickerText {
   /** The accessible names of the two segments. */
@@ -14,9 +16,17 @@ export interface TimePickerText {
   start: string;
   end: string;
   to: string;
+  /** The buttons of the sheet a press opens on a phone. */
+  cancel: string;
+  apply: string;
 }
 
-export const TIME_PICKER_TEXT: TimePickerText = en.timePicker;
+/** The time picker's text in a language. Its sheet's buttons share their words with the folder window and the colour picker. */
+export function timePickerText(w: Pick<ComponentWords, "timePicker" | "folderWindow" | "colorPicker">): TimePickerText {
+  return { ...w.timePicker, cancel: w.folderWindow.cancel, apply: w.colorPicker.apply };
+}
+
+export const TIME_PICKER_TEXT: TimePickerText = timePickerText(en);
 
 /** What an empty segment shows. */
 export const TIME_EMPTY = "--";
@@ -308,5 +318,274 @@ export function attachDial(face: Element, on: DialHandlers): () => void {
   for (const [type, fn] of listeners) face.addEventListener(type, fn as EventListener, { passive: false });
   return () => {
     for (const [type, fn] of listeners) face.removeEventListener(type, fn as EventListener);
+  };
+}
+
+/**
+ * The values the wheel for the segment at `at` carries: every step of the
+ * segment, and a minute set between two steps too, so that opening the wheels
+ * and applying them leaves such a time alone.
+ */
+export function wheelValues(at: number, value: TimeSegmentValue, minuteStep = 1): number[] {
+  const step = at % 2 === 1 ? minuteStep : 1;
+  const values = Array.from({ length: Math.ceil(limit(at) / step) }, (_, i) => i * step);
+  return value === null || values.includes(value) ? values : [...values, value].sort((a, b) => a - b);
+}
+
+/** The row closest to `from` that shows the value at `index`, on a wheel that repeats its `count` values. */
+export function nearestRow(from: number, index: number, count: number): number {
+  const half = Math.floor(count / 2);
+  return from + ((((index - from + half) % count) + count) % count) - half;
+}
+
+// A mouse reports a notch in lines or in one large step, a trackpad a stream of small ones.
+const NOTCH = 50;
+const TRACKPAD_ROW = 40;
+
+/** How many rows a wheel event turns a time wheel, and what a trackpad's small moves leave over for the next one. */
+export function wheelNotch(rest: number, deltaY: number, deltaMode: number): { rows: number; rest: number } {
+  if (deltaMode !== 0 || Math.abs(deltaY) >= NOTCH) return { rows: Math.sign(deltaY), rest: 0 };
+  const sum = rest + deltaY;
+  return Math.abs(sum) < TRACKPAD_ROW ? { rows: 0, rest: sum } : { rows: Math.sign(sum), rest: 0 };
+}
+
+interface TimeWheel {
+  /** Turns the wheel by so many rows. */
+  step: (rows: number) => void;
+  /** Turns the wheel the short way to the value closest to this one. */
+  turnTo: (value: number) => void;
+  detach: () => void;
+}
+
+// Rows on each side of the start, more than one fling covers.
+const FLING_ROWS = 300;
+// A drag shorter than this is still a press.
+const DRAG_PX = 4;
+// How far a mouse drag glides on after it lets go, as milliseconds at its last speed.
+const GLIDE_MS = 180;
+// Without a scrollend event a wheel counts as resting after this long.
+const REST_MS = 140;
+
+let wheelCount = 0;
+
+/**
+ * Fills one wheel with its rows and works it. The browser scrolls and snaps a
+ * finger's swipe by itself. The values repeat over many turns, and a wheel
+ * that comes to rest moves back by whole turns to the middle one, which looks
+ * the same, so it never ends. Only the middle turn holds the options a screen
+ * reader finds.
+ */
+function attachWheel(el: HTMLElement, values: readonly number[], start: number, focused: boolean, onPick: (value: number) => void): TimeWheel {
+  const doc = el.ownerDocument;
+  const count = values.length;
+  const turns = Math.ceil(FLING_ROWS / count);
+  const middle = turns * count;
+  const id = `glim-time-wheel-${++wheelCount}`;
+  const rows = Array.from({ length: count * (2 * turns + 1) }, (_, i) => {
+    const row: HTMLElement = doc.createElement("div");
+    row.className = "glim-time-wheel-row";
+    row.textContent = segmentText(values[i % count]!);
+    if (i < middle || i >= middle + count) row.setAttribute("aria-hidden", "true");
+    else {
+      row.id = `${id}-${i - middle}`;
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", "false");
+    }
+    return row;
+  });
+  el.replaceChildren(...rows);
+
+  let height = 0;
+  // The row a turn is on its way to, and null while a finger or a pointer has the wheel.
+  let aim: number | null = null;
+  let current = middle + values.indexOf(start);
+  let option: HTMLElement | undefined;
+  let lit: HTMLElement | undefined;
+
+  const under = () => Math.min(rows.length - 1, Math.max(0, Math.round(el.scrollTop / height)));
+  const light = (row: HTMLElement) => {
+    if (row === lit) return;
+    lit?.removeAttribute("data-chosen");
+    row.setAttribute("data-chosen", "");
+    lit = row;
+  };
+  const pick = (at: number) => {
+    current = at;
+    const next = rows[middle + (at % count)]!;
+    if (next === option) return;
+    option?.setAttribute("aria-selected", "false");
+    next.setAttribute("aria-selected", "true");
+    el.setAttribute("aria-activedescendant", next.id);
+    option = next;
+    onPick(values[at % count]!);
+  };
+  /** Moves the wheel to the same row of the middle turn and says how far that was. */
+  const recentre = () => {
+    const off = (turns - Math.floor(under() / count)) * count;
+    if (off === 0) return 0;
+    el.scrollTop += off * height;
+    light(rows[under()]!);
+    return off;
+  };
+  const settle = () => {
+    if (!height || (aim !== null && under() !== aim)) return;
+    aim = null;
+    el.style.scrollSnapType = "";
+    recentre();
+    pick(under());
+  };
+  const go = (to: number) => {
+    const at = to < count || to >= rows.length - count ? to + recentre() : to;
+    pick(at);
+    const top = at * height;
+    if (stillMotion() || Math.abs(el.scrollTop - top) < 1) {
+      aim = null;
+      el.scrollTop = top;
+      light(rows[at]!);
+      settle();
+    } else {
+      aim = at;
+      el.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+  const step = (by: number) => go((aim ?? under()) + by);
+
+  // The sheet shows its content only after the wheel is filled, so the wheel
+  // takes its place, and the focus, with its first size.
+  const sized = new ResizeObserver(() => {
+    const first = !height;
+    height = (rows[rows.length - 1]!.offsetTop - rows[0]!.offsetTop) / (rows.length - 1);
+    if (!height) return;
+    aim = null;
+    el.scrollTop = current * height;
+    light(rows[current]!);
+    if (first && focused) el.focus({ preventScroll: true });
+  });
+  sized.observe(el);
+  pick(current);
+
+  let resting: ReturnType<typeof setTimeout> | undefined;
+  let rest = 0;
+  let pull: { y: number; top: number; moved: boolean; last: number; at: number; speed: number } | null = null;
+  let dragged = false;
+
+  const onScroll = () => {
+    if (!height) return;
+    light(rows[under()]!);
+    if (aim === null) pick(under());
+    if ("onscrollend" in window) return;
+    clearTimeout(resting);
+    resting = setTimeout(settle, REST_MS);
+  };
+  const onWheel = (e: WheelEvent) => {
+    if (e.deltaY === 0) return;
+    e.preventDefault();
+    const turn = wheelNotch(rest, e.deltaY, e.deltaMode);
+    rest = turn.rest;
+    if (turn.rows) step(turn.rows);
+  };
+  const onClick = (e: MouseEvent) => {
+    if (dragged) return;
+    const row = (e.target as Element).closest<HTMLElement>(".glim-time-wheel-row");
+    if (row) go(rows.indexOf(row));
+  };
+  // A finger scrolls the wheel by itself, and a mouse has to be told how to pull it.
+  const onDown = (e: PointerEvent) => {
+    aim = null;
+    dragged = false;
+    if (e.pointerType !== "mouse") recentre();
+    else if (e.button === 0) pull = { y: e.clientY, top: el.scrollTop, moved: false, last: e.clientY, at: e.timeStamp, speed: 0 };
+  };
+  const onMove = (e: PointerEvent) => {
+    if (!pull || (!pull.moved && Math.abs(e.clientY - pull.y) < DRAG_PX)) return;
+    if (!pull.moved) {
+      pull.moved = dragged = true;
+      el.setPointerCapture(e.pointerId);
+      el.style.scrollSnapType = "none";
+    }
+    pull.speed = (pull.last - e.clientY) / Math.max(1, e.timeStamp - pull.at);
+    pull.last = e.clientY;
+    pull.at = e.timeStamp;
+    el.scrollTop = pull.top + pull.y - e.clientY;
+  };
+  const onUp = (e: PointerEvent) => {
+    const drag = pull;
+    pull = null;
+    if (!drag?.moved) return;
+    const glide = e.timeStamp - drag.at < GLIDE_MS / 3 ? drag.speed * GLIDE_MS : 0;
+    go(Math.round((el.scrollTop + glide) / height));
+  };
+  const listeners: [string, (e: never) => void][] = [
+    ["scroll", onScroll],
+    ["scrollend", settle],
+    ["wheel", onWheel],
+    ["click", onClick],
+    ["pointerdown", onDown],
+    ["pointermove", onMove],
+    ["pointerup", onUp],
+    ["pointercancel", onUp],
+  ];
+  for (const [type, fn] of listeners) el.addEventListener(type, fn as EventListener, { passive: false });
+
+  return {
+    step,
+    turnTo: (value) => {
+      const index = values.reduce((best, v, i) => (Math.abs(v - value) < Math.abs(values[best]! - value) ? i : best), 0);
+      go(nearestRow(aim ?? under(), index, count));
+    },
+    detach: () => {
+      sized.disconnect();
+      clearTimeout(resting);
+      for (const [type, fn] of listeners) el.removeEventListener(type, fn as EventListener);
+    },
+  };
+}
+
+export interface TimeWheels {
+  /** The segments as the wheels stand. */
+  values: () => TimeSegmentValue[];
+  detach: () => void;
+}
+
+/**
+ * Fills and works the wheels inside `root`, one element with the class
+ * glim-time-wheel for each segment, and puts the focus on the wheel at
+ * `focus`. An empty segment starts at 0. A swipe, a drag, the wheel and a
+ * press on a row turn them, the arrows up and down step to the row above and
+ * below, sideways they move between the wheels, and digits turn a wheel to
+ * what is typed.
+ */
+export function attachTimeWheels(root: HTMLElement, values: readonly TimeSegmentValue[], focus: number, minuteStep = 1): TimeWheels {
+  const picked = values.map((v) => v ?? 0);
+  const elements = [...root.querySelectorAll<HTMLElement>(".glim-time-wheel")];
+  const wheels = elements.map((el, at) => attachWheel(el, wheelValues(at, values[at] ?? null, minuteStep), picked[at]!, at === focus, (value) => (picked[at] = value)));
+  let typed = "";
+
+  const onKey = (e: KeyboardEvent) => {
+    const at = elements.indexOf(e.target as HTMLElement);
+    const wheel = wheels[at];
+    if (!wheel || e.ctrlKey || e.altKey || e.metaKey) return;
+    const digit = /^\d$/.test(e.key) ? typeDigit(at, typed, Number(e.key)) : null;
+    typed = digit?.buffer ?? "";
+    if (digit) {
+      wheel.turnTo(digit.value);
+      if (digit.done) elements[at + 1]?.focus();
+    } else if (e.key === "ArrowDown") wheel.step(1);
+    else if (e.key === "ArrowUp") wheel.step(-1);
+    else if (e.key === "ArrowRight") elements[at + 1]?.focus();
+    else if (e.key === "ArrowLeft") elements[at - 1]?.focus();
+    else if (e.key === "Home") wheel.turnTo(0);
+    else if (e.key === "End") wheel.turnTo(limit(at));
+    else return;
+    e.preventDefault();
+  };
+  root.addEventListener("keydown", onKey);
+
+  return {
+    values: () => [...picked],
+    detach: () => {
+      root.removeEventListener("keydown", onKey);
+      for (const wheel of wheels) wheel.detach();
+    },
   };
 }

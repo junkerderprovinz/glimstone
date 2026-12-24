@@ -11900,6 +11900,13 @@
     font-variant-numeric: tabular-nums;
     cursor: text;
   }
+  /* Firefox puts the clock face far beside the page when the box it stands in
+     runs the other way than the page, so here only what is in the field does. */
+  [dir="rtl"] .glim-time {
+    flex-direction: row-reverse;
+    direction: rtl;
+  }
+  [dir="rtl"] .glim-time > * { direction: ltr; }
   .glim-time[data-disabled] {
     opacity: 0.5;
     cursor: not-allowed;
@@ -11969,6 +11976,85 @@
   .glim-time-dial-hand circle,
   .glim-time-dial-hub { fill: var(--accent); }
   .glim-time-dial-hand .glim-time-dial-dot { fill: var(--accent-contrast); }
+  /* On a phone the press opens a sheet with a wheel for each segment instead,
+     five rows high with the chosen one in the band across the middle. A row
+     is a finger's target, and the rows fade out toward the wheel's ends. */
+  .glim-time-wheels {
+    --time-wheel-row: 3rem;
+    display: flex;
+    justify-content: center;
+    gap: var(--space-8);
+    direction: ltr;
+    font-size: var(--text-status);
+    font-variant-numeric: tabular-nums;
+  }
+  .glim-time-wheels > * { flex: 1 1 0%; }
+  .glim-time-wheels-half {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+  .glim-time-wheels-name {
+    color: var(--stone-text-sub);
+    font-size: var(--text-meta);
+    text-align: center;
+  }
+  .glim-time-wheels-pair {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .glim-time-wheels-pair::before {
+    content: "";
+    position: absolute;
+    inset: calc(2 * var(--time-wheel-row)) 0;
+    border-radius: var(--radius-control);
+    background-color: var(--accent-soft);
+  }
+  .glim-time-wheel-slot {
+    position: relative;
+    flex: 0 1 5.5rem;
+    min-width: 0;
+  }
+  .glim-time-wheel {
+    height: calc(5 * var(--time-wheel-row));
+    padding-block: calc(2 * var(--time-wheel-row));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    outline: none;
+    cursor: default;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
+  }
+  .glim-time-wheel::-webkit-scrollbar { display: none; }
+  .glim-time-wheel-row {
+    display: grid;
+    place-items: center;
+    height: var(--time-wheel-row);
+    scroll-snap-align: center;
+    color: var(--stone-text-muted);
+  }
+  .glim-time-wheel-row[data-chosen] {
+    color: var(--stone-text);
+    font-weight: 600;
+  }
+  /* Drawn around the wheel's part of the band, since the wheel's own edge fades out. */
+  .glim-time-wheel-slot:has(> .glim-time-wheel:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: calc(2 * var(--time-wheel-row)) 0;
+    border-radius: var(--radius-control);
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    pointer-events: none;
+  }
+  @media (forced-colors: active) {
+    .glim-time-wheels-pair::before { border: 1px solid CanvasText; }
+    .glim-time-wheel-slot:has(> .glim-time-wheel:focus-visible)::after { outline-color: Highlight; }
+  }
 }
 /* The hand turns on the control spring, a new face fades in over the old, and
    the face itself fades in like a bubble and goes at once. */

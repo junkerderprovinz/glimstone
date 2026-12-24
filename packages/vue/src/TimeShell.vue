@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { TIME_PICKER_TEXT, dialSegment, faceOf, stepSegment, timeKey, timeWheel, wheelSegments, type TimePickerText, type TimeSegmentValue } from "@glimstone/core";
+import { SHEET_QUERY, TIME_PICKER_TEXT, dialSegment, faceOf, mediaMatches, stepSegment, timeKey, timeWheel, wheelSegments, type TimePickerText, type TimeSegmentValue } from "@glimstone/core";
 import { useFieldName } from "./fieldName";
 import TimeDial from "./TimeDial.vue";
 import TimeSegment from "./TimeSegment.vue";
+import TimeSheet from "./TimeSheet.vue";
 
 // The field TimePicker and TimeRangePicker share: one or two times, each two
-// segments, whose keys, wheel and clock face come from timePicker.ts in the
-// core.
+// segments, whose keys, wheel, clock face and phone sheet come from
+// timePicker.ts in the core.
+defineOptions({ inheritAttrs: false });
 const props = defineProps<{
   label?: string;
   values: TimeSegmentValue[];
@@ -23,6 +25,8 @@ const range = computed(() => props.values.length > 2);
 const root = ref<HTMLDivElement | null>(null);
 // The segment the clock face edits while it is open.
 const dial = ref<number | null>(null);
+// The segment whose wheel takes the focus while the sheet is open.
+const sheet = ref<number | null>(null);
 let typed = "";
 // Wheel notches come faster than the parent hands the values back, so each
 // counts on from the values handed out last.
@@ -54,19 +58,26 @@ function onKeyDown(at: number, e: KeyboardEvent) {
   else typed = result.buffer;
 }
 
-// A press into the field opens the face for the segment it hit, and a press
-// beside the segments lands on the hours, as on a text field's padding.
+// A press beside the segments counts for the hours, as on a text field's padding.
+function pressed(e: MouseEvent) {
+  const target = e.target as HTMLElement;
+  const segment = target.closest<HTMLElement>(".glim-time-seg");
+  const half = target.closest(".glim-time-half");
+  return dialSegment(segment ? segments().indexOf(segment) : null, half ? [...root.value!.querySelectorAll(".glim-time-half")].indexOf(half) : null);
+}
+
 function onMouseDown(e: MouseEvent) {
   if (props.disabled) return;
-  const target = e.target as HTMLElement;
-  const pressed = target.closest<HTMLElement>(".glim-time-seg");
-  const half = target.closest(".glim-time-half");
-  const at = dialSegment(pressed ? segments().indexOf(pressed) : null, half ? [...root.value!.querySelectorAll(".glim-time-half")].indexOf(half) : null);
-  if (!pressed) {
+  const at = pressed(e);
+  if (!(e.target as HTMLElement).closest(".glim-time-seg")) {
     e.preventDefault();
     focus(at);
   }
-  dial.value = at;
+  if (!mediaMatches(SHEET_QUERY)) dial.value = at;
+}
+
+function onClick(e: MouseEvent) {
+  if (!props.disabled && mediaMatches(SHEET_QUERY)) sheet.value = pressed(e);
 }
 
 function onFocusOut(e: FocusEvent) {
@@ -116,12 +127,14 @@ const segment = (at: number) => ({
 
 <template>
   <div
+    v-bind="$attrs"
     ref="root"
     role="group"
     :aria-label="fieldName"
     :data-disabled="disabled ? '' : undefined"
     class="glim-time"
     @mousedown="onMouseDown"
+    @click="onClick"
     @focusout="onFocusOut"
   >
     <template v-if="range">
@@ -151,4 +164,14 @@ const segment = (at: number) => ({
     />
     <slot />
   </div>
+  <TimeSheet
+    v-if="sheet !== null"
+    :title="fieldName ?? ''"
+    :words="words"
+    :values="values"
+    :focus="sheet"
+    :minute-step="minuteStep ?? 1"
+    @apply="hand"
+    @close="sheet = null"
+  />
 </template>

@@ -10,6 +10,7 @@ import {
   dialValue,
   faceOf,
   formatTime,
+  nearestRow,
   nearestTurn,
   parseTime,
   segmentText,
@@ -18,7 +19,9 @@ import {
   timeRangeValue,
   timeWheel,
   typeDigit,
+  wheelNotch,
   wheelSegments,
+  wheelValues,
 } from '../src/timePicker.ts';
 import { componentText } from '../src/componentTexts.ts';
 
@@ -291,4 +294,38 @@ test('the time picker speaks every language the components do', () => {
   assert.equal(componentText('de').timePicker.hour, 'Stunden');
   assert.equal(componentText('en').timePicker.to, 'to');
   assert.equal('pick' in componentText('de').timePicker, false);
+  assert.equal(componentText('de').timePicker.cancel, 'Abbrechen');
+  assert.equal(componentText('de').timePicker.apply, 'Übernehmen');
+});
+
+test('a wheel carries every hour, and the minutes on the step', () => {
+  assert.deepEqual(wheelValues(0, 8), Array.from({ length: 24 }, (_, i) => i));
+  assert.equal(wheelValues(0, 8, 15).length, 24);
+  assert.equal(wheelValues(1, 30).length, 60);
+  assert.deepEqual(wheelValues(1, 30, 15), [0, 15, 30, 45]);
+  assert.deepEqual(wheelValues(1, null, 15), [0, 15, 30, 45]);
+});
+
+test('a minute set between two steps keeps a row of its own', () => {
+  assert.deepEqual(wheelValues(1, 7, 15), [0, 7, 15, 30, 45]);
+});
+
+test('a wheel turns the short way to a value, over the end as well', () => {
+  assert.equal(nearestRow(120, 5, 24), 125);
+  assert.equal(nearestRow(143, 1, 24), 145);
+  assert.equal(nearestRow(120, 23, 24), 119);
+  assert.equal(nearestRow(120, 0, 24), 120);
+  assert.equal(nearestRow(1, 2, 3), 2);
+});
+
+test('a mouse notch turns a wheel one row whatever it reports', () => {
+  assert.deepEqual(wheelNotch(0, 100, 0), { rows: 1, rest: 0 });
+  assert.deepEqual(wheelNotch(30, -120, 0), { rows: -1, rest: 0 });
+  assert.deepEqual(wheelNotch(0, 3, 1), { rows: 1, rest: 0 });
+});
+
+test('a trackpad gathers its small moves into rows', () => {
+  assert.deepEqual(wheelNotch(0, 15, 0), { rows: 0, rest: 15 });
+  assert.deepEqual(wheelNotch(30, 15, 0), { rows: 1, rest: 0 });
+  assert.deepEqual(wheelNotch(-30, -15, 0), { rows: -1, rest: 0 });
 });

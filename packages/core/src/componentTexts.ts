@@ -28,7 +28,7 @@ import type { TourText } from "./tour.ts";
 import type { FloatingPanelText } from "./floatingPanel.ts";
 import type { SignaturePadText } from "./signaturePad.ts";
 import type { PasswordFieldText } from "./passwordField.ts";
-import type { TimePickerText } from "./timePicker.ts";
+import { timePickerText, type TimePickerText } from "./timePicker.ts";
 import type { RateFieldText } from "./rateField.ts";
 import { speedUnitText, type SpeedUnitText } from "./speedUnit.ts";
 import { runsText, type RunsText } from "./runs.ts";
@@ -183,7 +183,7 @@ export function componentText(lang: string): ComponentText {
     floatingPanel: w.floatingPanel,
     signaturePad: w.signaturePad,
     passwordField: w.passwordField,
-    timePicker: w.timePicker,
+    timePicker: timePickerText(w),
     rateField: w.rateField,
     runs: runsText(w.runs, code),
     connectionRow: w.connectionRow,

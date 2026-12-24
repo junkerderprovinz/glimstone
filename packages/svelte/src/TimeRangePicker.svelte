@@ -9,7 +9,7 @@
     /** How far an arrow moves the minutes. */
     minuteStep?: number;
     disabled?: boolean;
-    /** The segments' names, the halves' and the word between them. English where left out. */
+    /** The segments' names, the halves', the word between them and the sheet's buttons. English where left out. */
     text?: Partial<TimePickerText>;
     class?: string;
   }

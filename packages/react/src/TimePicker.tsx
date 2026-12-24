@@ -1,9 +1,11 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import {
   DIAL,
+  SHEET_QUERY,
   TIME_PICKER_TEXT,
   anchorName,
   attachDial,
+  attachTimeWheels,
   dialAngle,
   dialInner,
   dialMarks,
@@ -11,6 +13,7 @@ import {
   faceOf,
   floatBeside,
   formatTime,
+  mediaMatches,
   nearestTurn,
   parseTime,
   segmentText,
@@ -22,8 +25,11 @@ import {
   type ClockFace,
   type TimePickerText,
   type TimeSegmentValue,
+  type TimeWheels,
 } from "@glimstone/core";
 import { useFieldName } from "./fieldName.ts";
+import { IconCheck } from "./glyphs.tsx";
+import { Sheet } from "./Sheet.tsx";
 
 export type { TimePickerText } from "@glimstone/core";
 
@@ -31,8 +37,9 @@ export type { TimePickerText } from "@glimstone/core";
 // of two times in one field. Each segment is a spin button: the arrows and the
 // wheel count it round the clock, digits type it and move on once it is full,
 // Backspace empties it. A press into the field opens a clock face beside it,
-// whose hand picks the hours and then the minutes. A time is data, so the
-// segments run left to right in every language. Inside a FieldRow the row
+// whose hand picks the hours and then the minutes, or on a phone a sheet with a
+// wheel for each segment, whose Apply hands the time over. A time is data, so
+// the segments run left to right in every language. Inside a FieldRow the row
 // names it.
 
 export interface TimePickerProps {
@@ -45,7 +52,7 @@ export interface TimePickerProps {
   /** The name the time is sent under in a form. */
   name?: string;
   disabled?: boolean;
-  /** The segments' names. English where left out. */
+  /** The segments' names and the sheet's buttons. English where left out. */
   text?: Partial<TimePickerText>;
   className?: string;
 }
@@ -58,7 +65,7 @@ export interface TimeRangePickerProps {
   /** How far an arrow moves the minutes. */
   minuteStep?: number;
   disabled?: boolean;
-  /** The segments' names, the halves' and the word between them. English where left out. */
+  /** The segments' names, the halves', the word between them and the sheet's buttons. English where left out. */
   text?: Partial<TimePickerText>;
   className?: string;
 }
@@ -137,6 +144,8 @@ function TimeShell({
   const range = values.length > 2;
   // The segment the clock face edits while it is open.
   const [dial, setDial] = useState<number | null>(null);
+  // The segment whose wheel takes the focus while the sheet is open.
+  const [sheet, setSheet] = useState<number | null>(null);
   // Wheel notches come faster than React draws, so each counts on from the values handed out last.
   const now = useRef(values);
   useLayoutEffect(() => {
@@ -171,19 +180,26 @@ function TimeShell({
     else typed.current = result.buffer;
   }
 
-  // A press into the field opens the face for the segment it hit, and a press
-  // beside the segments lands on the hours, as on a text field's padding.
+  // A press beside the segments counts for the hours, as on a text field's padding.
+  function pressed(e: MouseEvent<HTMLDivElement>) {
+    const target = e.target as HTMLElement;
+    const segment = target.closest<HTMLSpanElement>(".glim-time-seg");
+    const half = target.closest(".glim-time-half");
+    return dialSegment(segment ? segments.current.indexOf(segment) : null, half ? [...root.current!.querySelectorAll(".glim-time-half")].indexOf(half) : null);
+  }
+
   function onMouseDown(e: MouseEvent<HTMLDivElement>) {
     if (disabled) return;
-    const target = e.target as HTMLElement;
-    const pressed = target.closest<HTMLSpanElement>(".glim-time-seg");
-    const half = target.closest(".glim-time-half");
-    const at = dialSegment(pressed ? segments.current.indexOf(pressed) : null, half ? [...root.current!.querySelectorAll(".glim-time-half")].indexOf(half) : null);
-    if (!pressed) {
+    const at = pressed(e);
+    if (!(e.target as HTMLElement).closest(".glim-time-seg")) {
       e.preventDefault();
       focus(at);
     }
-    setDial(at);
+    if (!mediaMatches(SHEET_QUERY)) setDial(at);
+  }
+
+  function onClick(e: MouseEvent<HTMLDivElement>) {
+    if (!disabled && mediaMatches(SHEET_QUERY)) setSheet(pressed(e));
   }
 
   function setSegment(at: number, value: number) {
@@ -227,50 +243,126 @@ function TimeShell({
   );
 
   return (
-    <div
-      ref={root}
-      data-glim={glim}
-      role="group"
-      aria-label={fieldName}
-      data-disabled={disabled ? "" : undefined}
-      className={["glim-time", className].filter(Boolean).join(" ")}
-      onMouseDown={onMouseDown}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setDial(null);
-      }}
-    >
-      {range
-        ? [0, 2].map((first) => (
-            <Fragment key={first}>
-              {first > 0 && (
-                <span className="glim-time-to" aria-hidden="true">
-                  {words.to}
+    <>
+      <div
+        ref={root}
+        data-glim={glim}
+        role="group"
+        aria-label={fieldName}
+        data-disabled={disabled ? "" : undefined}
+        className={["glim-time", className].filter(Boolean).join(" ")}
+        onMouseDown={onMouseDown}
+        onClick={onClick}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setDial(null);
+        }}
+      >
+        {range
+          ? [0, 2].map((first) => (
+              <Fragment key={first}>
+                {first > 0 && (
+                  <span className="glim-time-to" aria-hidden="true">
+                    {words.to}
+                  </span>
+                )}
+                <span role="group" aria-label={first === 0 ? words.start : words.end} className="glim-time-half">
+                  {time(first)}
                 </span>
-              )}
-              <span role="group" aria-label={first === 0 ? words.start : words.end} className="glim-time-half">
-                {time(first)}
-              </span>
-            </Fragment>
-          ))
-        : time(0)}
-      {dial !== null && (
-        <TimeDial
-          anchor={root.current!}
-          face={faceOf(dial)}
-          value={values[dial] ?? null}
+              </Fragment>
+            ))
+          : time(0)}
+        {dial !== null && (
+          <TimeDial
+            anchor={root.current!}
+            face={faceOf(dial)}
+            value={values[dial] ?? null}
+            minuteStep={minuteStep}
+            onPoint={(value, done) => {
+              setSegment(dial, value);
+              if (!done) return;
+              if (dial % 2 === 0) focus(dial + 1);
+              else setDial(null);
+            }}
+            onTurn={(delta) => setSegment(dial, stepSegment(now.current[dial] ?? null, dial, delta, dial % 2 === 1 ? minuteStep : 1))}
+            onClose={() => setDial(null)}
+          />
+        )}
+        {children}
+      </div>
+      {sheet !== null && (
+        <TimeSheet
+          title={fieldName ?? ""}
+          words={words}
+          values={values}
+          focus={sheet}
           minuteStep={minuteStep}
-          onPoint={(value, done) => {
-            setSegment(dial, value);
-            if (!done) return;
-            if (dial % 2 === 0) focus(dial + 1);
-            else setDial(null);
-          }}
-          onTurn={(delta) => setSegment(dial, stepSegment(now.current[dial] ?? null, dial, delta, dial % 2 === 1 ? minuteStep : 1))}
-          onClose={() => setDial(null)}
+          onApply={onValues}
+          onClose={() => setSheet(null)}
         />
       )}
-      {children}
+    </>
+  );
+}
+
+/** The sheet a press opens on a phone: a wheel for each segment, and the time changes only on Apply. */
+function TimeSheet({
+  title,
+  words,
+  values,
+  focus,
+  minuteStep,
+  onApply,
+  onClose,
+}: {
+  title: string;
+  words: TimePickerText;
+  values: TimeSegmentValue[];
+  focus: number;
+  minuteStep: number;
+  onApply: (values: TimeSegmentValue[]) => void;
+  onClose: () => void;
+}) {
+  const root = useRef<HTMLDivElement>(null);
+  const wheels = useRef<TimeWheels>(null);
+  useLayoutEffect(() => {
+    wheels.current = attachTimeWheels(root.current!, values, focus, minuteStep);
+    return () => wheels.current!.detach();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const wheel = (name: string) => (
+    <div className="glim-time-wheel-slot">
+      <div role="listbox" tabIndex={0} aria-label={name} className="glim-time-wheel" />
     </div>
+  );
+  const pair = (
+    <div className="glim-time-wheels-pair">
+      {wheel(words.hour)}
+      <span className="glim-time-colon" aria-hidden="true">
+        :
+      </span>
+      {wheel(words.minute)}
+    </div>
+  );
+  return (
+    <Sheet
+      open
+      title={title}
+      text={{ cancel: words.cancel, close: words.cancel }}
+      actions={[{ label: words.apply, labelKey: "apply", glyph: <IconCheck />, primary: true, onClick: () => onApply(wheels.current!.values()) }]}
+      onClose={onClose}
+    >
+      <div ref={root} className="glim-time-wheels">
+        {values.length > 2
+          ? [words.start, words.end].map((name) => (
+              <div key={name} role="group" aria-label={name} className="glim-time-wheels-half">
+                <span className="glim-time-wheels-name" aria-hidden="true">
+                  {name}
+                </span>
+                {pair}
+              </div>
+            ))
+          : pair}
+      </div>
+    </Sheet>
   );
 }
 
