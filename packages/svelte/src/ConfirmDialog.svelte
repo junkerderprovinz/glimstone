@@ -26,6 +26,8 @@
     closeLabel?: string;
     /** Makes Confirm ask once more before it answers, as a ConfirmButton does. */
     confirmAsk?: ConfirmAsk;
+    /** While what was confirmed runs: Confirm shows the busy ring and Cancel waits. */
+    busy?: boolean;
     onConfirm: () => void;
     onCancel: () => void;
     /** The dialog card's root DOM node, bound with `bind:ref`, for useConfirm's focus trap. */
@@ -58,6 +60,7 @@
     cancelLabel,
     closeLabel,
     confirmAsk,
+    busy,
     onConfirm,
     onCancel,
     ref = $bindable(null),
@@ -109,7 +112,7 @@
     </div>
 
     <div class="glim-modal-foot">
-      <Button bind:ref={cancel} label={cancelLabel} labelKey="common.cancel" glyph={IconCancel} tone="neutral" onClick={onCancel} />
+      <Button bind:ref={cancel} label={cancelLabel} labelKey="common.cancel" glyph={IconCancel} tone="neutral" disabled={busy} onClick={onCancel} />
       {#if confirmAsk}
         <ConfirmButton
           label={confirmLabel}
@@ -119,11 +122,12 @@
           verb={confirmAsk.verb}
           question={confirmAsk.question}
           text={confirmAsk.text}
+          {busy}
           {onConfirm}
         />
       {:else}
         <!-- Not red: the dialog's sentence is the warning, and neither button is recommended. -->
-        <Button label={confirmLabel} labelKey={confirmLabelKey ?? null} glyph={confirmGlyph} tone="neutral" onClick={onConfirm} />
+        <Button label={confirmLabel} labelKey={confirmLabelKey ?? null} glyph={confirmGlyph} tone="neutral" {busy} onClick={onConfirm} />
       {/if}
     </div>
   </div>

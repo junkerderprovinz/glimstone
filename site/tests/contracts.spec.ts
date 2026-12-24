@@ -3475,6 +3475,98 @@ test.describe("Window", () => {
     await expect(move(page).locator('.glim-modal-foot [data-action="move"]')).toHaveAccessibleName("Move all 1,204 files to the archive");
   });
 
+  async function openLocation(page: Page) {
+    await open(page, "/components/window");
+    await stage(page, "WindowAskFoot").getByRole("button", { name: "Edit location" }).click();
+    const dialog = page.getByRole("dialog", { name: "Edit location" });
+    await expect(dialog).toBeVisible();
+    return dialog;
+  }
+
+  test("[window-ask] a foot button asks on the first press and runs on the second", async ({ page }) => {
+    const dialog = await openLocation(page);
+    await dialog.getByRole("button", { name: "Delete", exact: true }).click();
+    const button = dialog.getByRole("button", { name: "Really delete the location?" });
+    await expect(button).toHaveClass(/glim-confirm-button--armed/);
+    expect(await button.evaluate((b) => getComputedStyle(b).animationName)).toBe("glim-confirm-button-drain");
+    await page.keyboard.press("Escape");
+    await expect(button).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await dialog.getByRole("button", { name: "Delete", exact: true }).click();
+    await expect(button).toBeVisible();
+    expect(await button.evaluate((b) => getComputedStyle(b).backgroundImage)).toBe("none");
+    await button.click();
+    await expect(dialog).toHaveCount(0);
+  });
+
+  for (const width of [390, 1280]) {
+    test(`[window-ask-still] the question opens where the button stood at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      const dialog = await openLocation(page);
+      await dialog.evaluate((d) => Promise.all(d.getAnimations({ subtree: true }).map((a) => a.finished)));
+      const place = (name: string) =>
+        dialog.getByRole("button", { name, exact: true }).evaluate((b) => {
+          const { right, bottom, width } = b.getBoundingClientRect();
+          return { end: [Math.round(right), Math.round(bottom)], width };
+        });
+      const rest = await place("Delete");
+      await dialog.getByRole("button", { name: "Delete", exact: true }).click();
+      await expect.poll(async () => (await place("Really delete the location?")).width).toBeGreaterThan(rest.width);
+      await page.waitForTimeout(300);
+      expect((await place("Really delete the location?")).end).toEqual(rest.end);
+    });
+  }
+
+  test("[window-ask-work] the question stays until the window closes or moves on", async ({ page }) => {
+    const dialog = await openLocation(page);
+    await dialog.getByRole("button", { name: "Empty" }).click();
+    const empty = dialog.getByRole("button", { name: "Really delete all 3 backups?" });
+    await empty.click();
+    await expect(empty).toHaveAttribute("aria-busy", "true");
+    await expect(dialog.getByRole("note")).toHaveText("The location is empty.");
+    await expect(dialog.getByRole("button", { name: "Empty" })).toBeVisible();
+    await dialog.getByRole("button", { name: "Delete", exact: true }).click();
+    const gone = dialog.getByRole("button", { name: "Really delete the location?" });
+    await faces(gone);
+    await gone.click();
+    await expect(gone).toHaveAttribute("aria-busy", "true");
+    await expect(dialog).toHaveCount(0);
+    expect(await seen(page)).toEqual(["Really delete the location?"]);
+  });
+
+  test("[dialog-over-window] Escape closes the question and leaves the window under it", async ({ page }) => {
+    const dialog = await openLocation(page);
+    await dialog.getByRole("button", { name: "Overwrite the copy" }).click();
+    const question = page.getByRole("dialog", { name: "Overwrite", exact: true });
+    await expect(question).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(question).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+  });
+
+  test("[dialog-run] a question over a window stays until the next step is there", async ({ page }) => {
+    const dialog = await openLocation(page);
+    await dialog.getByRole("button", { name: "Overwrite the copy" }).click();
+    const question = page.getByRole("dialog", { name: "Overwrite", exact: true });
+    await question.getByRole("button", { name: "Overwrite", exact: true }).click();
+    await question.getByRole("button", { name: "Really overwrite?" }).click();
+    await expect(question.getByRole("button", { name: "Really overwrite?" })).toHaveAttribute("aria-busy", "true");
+    await expect(question.getByRole("button", { name: "Cancel" })).toBeDisabled();
+    await page.keyboard.press("Escape");
+    await expect(question).toBeVisible();
+    await question.evaluate((q) => {
+      const note = document.querySelector('[role="note"]')!;
+      const look = () => {
+        if (q.isConnected) requestAnimationFrame(look);
+        else document.body.dataset.under = note.textContent!;
+      };
+      look();
+    });
+    await expect(question).toHaveCount(0);
+    await expect(page.locator("body")).toHaveAttribute("data-under", "The copy is overwritten.");
+  });
+
   test("[window-title-slot] markup in the notch leaves the name alone", async ({ page }) => {
     await openMove(page);
     await expect(move(page).locator(".glim-window-title [data-count]")).toHaveText("1,204");
@@ -6526,6 +6618,19 @@ test.describe("PasswordField", () => {
   });
 });
 
+// Every text the button shows from here on, one entry per frame.
+const faces = (button: Locator) =>
+  button.evaluate((b) => {
+    const seen: string[] = ((window as unknown as { faces: string[] }).faces = []);
+    const look = () => {
+      if (!b.isConnected) return;
+      seen.push(b.querySelector(".glim-btn-label")!.textContent!);
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+const seen = (page: Page) => page.evaluate(() => [...new Set((window as unknown as { faces: string[] }).faces)]);
+
 test.describe("ConfirmButton", () => {
   const demo = (page: Page) => stage(page, "ConfirmButtonBasic");
   const nth = (page: Page, i: number) => demo(page).locator('[data-glim="ConfirmButton"]').nth(i).getByRole("button");
@@ -6548,6 +6653,22 @@ test.describe("ConfirmButton", () => {
     await arm(page);
     await nth(page, 0).click();
     await expect(demo(page).getByRole("note")).toHaveText("The location is removed.");
+  });
+
+  test("[confirm-work] the question stays with the busy ring until the work is done", async ({ page }) => {
+    await arm(page, 2);
+    const button = nth(page, 2);
+    await faces(button);
+    await button.click();
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    await expect(button).toHaveAccessibleName("Really wipe it all?");
+    expect(await button.evaluate((b) => getComputedStyle(b).backgroundImage)).toBe("none");
+    const fault = await token(demo(page), "--status-fail-solid");
+    await expect.poll(() => button.evaluate((b) => getComputedStyle(b).backgroundColor)).toBe(fault);
+    await expect(demo(page).getByRole("status").filter({ hasText: "Press again" })).toHaveCount(0);
+    await button.click();
+    await expect(demo(page).getByRole("note")).toHaveText("The disk is wiped.");
+    expect(await seen(page)).toEqual(["Really wipe it all?"]);
   });
 
   test("[confirm-width] it rests as wide as its words and grows only to ask", async ({ page }) => {

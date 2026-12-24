@@ -6,6 +6,7 @@ const gone = ref<string[]>([]);
 const done = (what: string) => (gone.value = [...gone.value, what]);
 const back = (what: string) => (gone.value = gone.value.filter((x) => x !== what));
 const row = "display: flex; align-items: center; justify-content: space-between; gap: 16px";
+const wipe = () => new Promise((r) => setTimeout(r, 900));
 </script>
 
 <template>
@@ -32,7 +33,7 @@ const row = "display: flex; align-items: center; justify-content: space-between;
     </div>
     <div v-else :style="row">
       <span>Disk /dev/sdb, 2 TB</span>
-      <ConfirmButton label="Wipe disk" label-key="delete" verb="wipe" @confirm="done('disk')" />
+      <ConfirmButton label="Wipe disk" label-key="delete" verb="wipe" @confirm="wipe().then(() => done('disk'))" />
     </div>
   </div>
 </template>

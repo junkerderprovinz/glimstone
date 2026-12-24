@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { windowFoot } from "@glimstone/core";
+import { runWindowAction, windowFoot } from "@glimstone/core";
 import Button from "./Button.vue";
+import ConfirmButton from "./ConfirmButton.vue";
 import { IconCancel, IconClose } from "./glyphs";
 import type { WindowAction } from "./windowParts";
 
@@ -23,28 +24,18 @@ const foot = computed(() =>
   }),
 );
 
-function press(action: WindowAction) {
-  if (action.onClick?.() !== false) emit("close");
-}
+const press = (action: WindowAction) => runWindowAction(action, () => emit("close"));
+const shared = (a: WindowAction) => ({ ...a.attrs, label: a.label, labelKey: a.labelKey, glyph: a.glyph, busy: a.busy, title: a.title, disabled: a.disabled });
 </script>
 
 <template>
   <div v-if="foot.length" class="glim-modal-foot">
     <span v-if="hasStart" class="glim-window-start"><slot name="start">{{ start }}</slot></span>
     <div class="glim-window-actions">
-      <Button
-        v-for="(a, i) in foot"
-        v-bind="a.attrs"
-        :key="i"
-        :label="a.label"
-        :label-key="a.labelKey"
-        :glyph="a.glyph"
-        :tone="a.tone ?? (a.primary ? 'accent' : 'neutral')"
-        :busy="a.busy"
-        :title="a.title"
-        :disabled="a.disabled"
-        @click="press(a)"
-      />
+      <template v-for="(a, i) in foot" :key="i">
+        <ConfirmButton v-if="a.ask" v-bind="{ ...shared(a), ...a.ask }" :tone="a.primary ? 'accent' : 'neutral'" @confirm="press(a)" />
+        <Button v-else v-bind="shared(a)" :tone="a.tone ?? (a.primary ? 'accent' : 'neutral')" @click="press(a)" />
+      </template>
     </div>
   </div>
 </template>

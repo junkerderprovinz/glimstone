@@ -38,6 +38,8 @@ export interface ConfirmDialogProps {
   closeLabel?: string;
   /** Makes Confirm ask once more before it answers, as a ConfirmButton does. */
   confirmAsk?: ConfirmAsk;
+  /** While what was confirmed runs: Confirm shows the busy ring and Cancel waits. */
+  busy?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
   /** The dialog card's root DOM node, for useConfirm.tsx's focus trap. */
@@ -53,6 +55,7 @@ export function ConfirmDialog({
   cancelLabel,
   closeLabel,
   confirmAsk,
+  busy,
   onConfirm,
   onCancel,
   ref,
@@ -111,6 +114,7 @@ export function ConfirmDialog({
             glyph={<IconCancel />}
             tone="neutral"
             autoFocus
+            disabled={busy}
             onClick={onCancel}
           />
           {confirmAsk ? (
@@ -122,6 +126,7 @@ export function ConfirmDialog({
               verb={confirmAsk.verb}
               question={confirmAsk.question}
               text={confirmAsk.text}
+              busy={busy}
               onConfirm={onConfirm}
             />
           ) : (
@@ -133,6 +138,7 @@ export function ConfirmDialog({
               // Not red ("Destructive and confirmable actions"): the dialog's
               // sentence is the warning, and neither button is recommended.
               tone="neutral"
+              busy={busy}
               onClick={onConfirm}
             />
           )}

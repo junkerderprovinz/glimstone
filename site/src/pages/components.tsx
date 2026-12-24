@@ -244,6 +244,10 @@ return <>... {confirmDialog}</>;`}
         <li>An irreversible one states the stakes: the count and the size of what goes, not "Are you sure?".</li>
         <li>A destructive choice preselects the safe option.</li>
         <li>
+          Work that the answer starts goes in <code>run</code>. The question keeps the busy ring until it is done, so the
+          window under it does not show in between.
+        </li>
+        <li>
           At rest neither button is red and neither is recommended, since the sentence is the warning. For what cannot be
           undone, <code>confirmAsk</code> makes Confirm the window&apos;s main button in the accent, and it asks once more,
           red with its draining fill, like a ConfirmButton.
@@ -2094,6 +2098,15 @@ export function WindowPage() {
         An action closes the window once it has run. One that changes something in view, such as a reset, returns{" "}
         <code>false</code> and the window stays for a second look.
       </p>
+      <H2>An action that asks</H2>
+      <p>
+        An action that cannot be undone takes <code>ask</code>. Its first press turns the foot button into the question, as a
+        ConfirmButton does, and the second runs it. When <code>onClick</code> returns a promise, the question stays with the
+        busy ring until it settles. Then the window closes, or stays if the answer was <code>false</code>. In a tight foot
+        (on a phone, in a small window or with four buttons) the asking button has a line of its own above the others, so it stays under the
+        pointer when it asks.
+      </p>
+      <Demo name="WindowAskFoot" />
       <H2>A full foot</H2>
       <p>
         Foot buttons hug their words down to the smallest width floor, so a start text and three buttons, or four buttons,
@@ -3602,6 +3615,10 @@ import { ConfirmButton } from "@glimstone/react";
         <li>
           It falls back by itself after four seconds, on Escape and when focus or a press goes elsewhere, so a stray click
           later never fires it.
+        </li>
+        <li>
+          When <code>onConfirm</code> returns a promise, the question stays with the busy ring until it settles, so the button
+          never shows its resting words over work that goes on.
         </li>
         <li>It replaces a confirm window with a typed name, and a switch that asks the same thing a second time.</li>
       </ul>

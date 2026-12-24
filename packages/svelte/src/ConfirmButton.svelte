@@ -1,7 +1,7 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
   import type { HTMLButtonAttributes } from "svelte/elements";
-  import type { ButtonSize, ButtonVariant, ConfirmButtonText, ConfirmTone, ConfirmVerb } from "@glimstone/core";
+  import type { ButtonSize, ButtonVariant, ConfirmButtonText, ConfirmPhase, ConfirmTone, ConfirmVerb } from "@glimstone/core";
 
   export interface ConfirmButtonProps extends Omit<HTMLButtonAttributes, "children" | "class" | "disabled" | "onclick" | "title" | "type" | "autofocus"> {
     /** The verb at rest, such as "Delete". */
@@ -14,8 +14,8 @@
     question?: string;
     /** The questions and the screen reader line, in the app's language; componentText(lang).confirmButton. */
     text?: ConfirmButtonText;
-    /** Called on the second press. */
-    onConfirm: () => void;
+    /** Called on the second press. The question stays, with the busy ring, until a promise it returns settles. */
+    onConfirm: () => unknown;
     glyph?: Snippet;
     /** How it looks at rest; "accent" only for a window's main button. */
     tone?: ConfirmTone;
@@ -33,13 +33,14 @@
 </script>
 
 <script lang="ts">
-  import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed } from "@glimstone/core";
+  import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, pressConfirm, watchArmed } from "@glimstone/core";
   import Button from "./Button.svelte";
 
   // A button for an action that cannot be undone. The first press arms it and
   // its words turn into the question, the second press does it. It falls back
   // by itself after a few seconds, on Escape, and when focus or a press goes
-  // elsewhere, so a stray click never deletes anything.
+  // elsewhere, so a stray click never deletes anything. An action that returns
+  // a promise keeps the question on it, with the busy ring, until it settles.
   let {
     label,
     labelKey,
@@ -60,23 +61,19 @@
     ...rest
   }: ConfirmButtonProps = $props();
 
-  let armed = $state(false);
+  let phase = $state<ConfirmPhase>("rest");
+  const armed = $derived(phase !== "rest");
   let root: HTMLSpanElement;
   const asked = $derived(confirmLabel(text, verb, question));
 
   $effect(() => {
-    if (!armed) return;
-    return watchArmed(root, () => (armed = false));
+    if (phase !== "asking") return;
+    if (disabled) phase = "rest";
+    else return watchArmed(root, () => (phase = "rest"));
   });
   $effect(() => {
-    if (disabled) armed = false;
+    if (phase === "done" && !busy) phase = "rest";
   });
-
-  function press() {
-    const next = confirmPress(armed);
-    armed = next.armed;
-    if (next.fire) onConfirm();
-  }
 </script>
 
 <!-- Asking, it takes the accent tone: the surface tones tint their glyph on hover, which would vanish into the red. -->
@@ -91,11 +88,11 @@
     {variant}
     {size}
     {disabled}
-    {busy}
+    busy={busy || phase === "running"}
     compact={compact && !armed}
     keepLabel={armed}
-    onClick={press}
+    onClick={() => pressConfirm(phase, onConfirm, (next) => (phase = next))}
     class={["glim-confirm-button", armed && "glim-confirm-button--armed", className].filter(Boolean).join(" ")}
   />
-  <span role="status" class="glim-sr-only">{armed ? `${asked} ${text.armed}` : ""}</span>
+  <span role="status" class="glim-sr-only">{phase === "asking" ? `${asked} ${text.armed}` : ""}</span>
 </span>

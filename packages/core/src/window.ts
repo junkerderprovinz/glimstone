@@ -2,13 +2,16 @@
 // language): a foot that always offers a way out, a stack in which Escape and
 // Tab belong to the window in front, and where focus lands when one opens.
 
-import { keepTabInside } from "./dialog.ts";
+import type { ConfirmAsk } from "./confirmButton.ts";
+import { dialogIsOpen, keepTabInside } from "./dialog.ts";
 import { menuIsOpen } from "./menu.ts";
 import { popoverIsOpen } from "./overlay.ts";
 
 export type WindowSize = "small" | "normal" | "large" | "wide" | "full";
 
 export interface WindowActionBase {
+  /** For an action that cannot be undone: the first press asks on the button, as a ConfirmButton does, and the second runs it. */
+  ask?: ConfirmAsk;
   /** The forward action, filled with the accent. Its presence makes the way out Cancel rather than Close. */
   primary?: boolean;
   /** This action already leaves the window, so no Cancel or Close is added. */
@@ -36,6 +39,23 @@ export function windowFoot<A extends WindowActionBase>(
 ): A[] {
   if ((actions.length === 0 && !hasStart) || actions.some((a) => a.wayOut)) return [...actions];
   return [actions.some((a) => a.primary) ? wayOut.cancel : wayOut.close, ...actions];
+}
+
+/** What a foot action returns: `false` keeps the window open. */
+export type WindowAnswer = void | false;
+
+/**
+ * Runs a foot action and leaves the window unless it answers false. One that
+ * asks may return a promise, and the window waits for its answer.
+ */
+export function runWindowAction(action: { ask?: ConfirmAsk; onClick?: () => WindowAnswer | Promise<WindowAnswer> }, leave: () => void): void | Promise<void> {
+  const settle = (answer: WindowAnswer) => {
+    if (answer !== false) leave();
+  };
+  const answer = action.onClick?.();
+  if (!(answer instanceof Promise)) return settle(answer);
+  if (action.ask) return answer.then(settle);
+  leave();
 }
 
 interface Stacked {
@@ -66,10 +86,10 @@ function inertOutsideFront() {
 }
 
 // A key that an open menu, a popover or a Select inside the window already
-// handled is left alone, so Escape closes one thing at a time from the front.
+// handled, or that belongs to a question over the window, is left alone, so Escape closes one thing at a time from the front.
 function onKey(e: KeyboardEvent) {
   const top = stack[stack.length - 1];
-  if (!top || e.defaultPrevented) return;
+  if (!top || e.defaultPrevented || dialogIsOpen()) return;
   if (e.key === "Escape") {
     if (menuIsOpen() || popoverIsOpen()) return;
     e.preventDefault();

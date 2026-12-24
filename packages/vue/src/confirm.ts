@@ -8,7 +8,7 @@
 // One pending question per instance is enough: the dialog is modal, so a second
 // confirm() cannot be triggered while one is open.
 
-import { defineComponent, h, shallowRef, Teleport, watch, type Component, type Ref } from "vue";
+import { defineComponent, h, ref, shallowRef, Teleport, watch, type Component, type Ref } from "vue";
 import { focusedAsker, returnFocus, trapDialogKeys, portalTarget, type ConfirmAsk } from "@glimstone/core";
 import ConfirmDialog from "./ConfirmDialog.vue";
 
@@ -28,12 +28,15 @@ export interface ConfirmOptions {
   extra?: Component;
   /** For an action that cannot be undone: Confirm asks once more before it answers. */
   confirmAsk?: ConfirmAsk;
+  /** The work a yes starts. The question stays with the busy ring until it is done, so the window under it does not flash through before the next step, and only then confirm() answers. A failure rejects confirm(). */
+  run?: () => unknown;
 }
 
 export function useConfirm(text: ConfirmText) {
   const pending = shallowRef<(ConfirmOptions & { message: string }) | null>(null);
   const card = shallowRef<HTMLElement | null>(null);
-  let resolve: ((value: boolean) => void) | null = null;
+  const busy = ref(false);
+  let resolve: ((value: boolean | Promise<never>) => void) | null = null;
   let asker: HTMLElement | null = null;
 
   function confirm(message: string, options?: ConfirmOptions): Promise<boolean> {
@@ -44,18 +47,29 @@ export function useConfirm(text: ConfirmText) {
     });
   }
 
-  function settle(result: boolean) {
+  function settle(result: boolean | Promise<never>) {
     resolve?.(result);
     resolve = null;
     pending.value = null;
+    busy.value = false;
     returnFocus(asker);
     asker = null;
   }
 
   /** For a caller whose question stopped making sense while it was open. */
-  const dismiss = () => settle(false);
+  const dismiss = () => {
+    if (!busy.value) settle(false);
+  };
 
   useDialogKeys(() => pending.value !== null, card, dismiss);
+
+  function yes() {
+    if (busy.value) return;
+    const run = pending.value?.run;
+    if (!run) return settle(true);
+    busy.value = true;
+    Promise.resolve().then(run).then(() => settle(true), (error) => settle(Promise.reject(error)));
+  }
 
   // An ancestor with a transform would confine a fixed backdrop to its own
   // box, so the dialog goes to <body>.
@@ -74,8 +88,9 @@ export function useConfirm(text: ConfirmText) {
           confirmGlyph: p.confirmGlyph,
           confirmAsk: p.confirmAsk,
           cancelLabel: text.cancel,
-          onConfirm: () => settle(true),
-          onCancel: () => settle(false),
+          busy: busy.value,
+          onConfirm: yes,
+          onCancel: dismiss,
         },
         p.extra ? { extra: () => h(p.extra!) } : undefined,
       ),

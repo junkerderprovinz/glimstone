@@ -5,6 +5,7 @@
   const done = (what: string) => (gone = [...gone, what]);
   const back = (what: string) => (gone = gone.filter((x) => x !== what));
   const row = "display: flex; align-items: center; justify-content: space-between; gap: 16px";
+  const wipe = () => new Promise((r) => setTimeout(r, 900));
 </script>
 
 <div style="display: grid; gap: 16px; width: 460px">
@@ -38,7 +39,7 @@
   {:else}
     <div style={row}>
       <span>Disk /dev/sdb, 2 TB</span>
-      <ConfirmButton label="Wipe disk" labelKey="delete" verb="wipe" onConfirm={() => done("disk")} />
+      <ConfirmButton label="Wipe disk" labelKey="delete" verb="wipe" onConfirm={() => wipe().then(() => done("disk"))} />
     </div>
   {/if}
 </div>

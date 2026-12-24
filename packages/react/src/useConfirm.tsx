@@ -37,6 +37,8 @@ export interface ConfirmOptions {
   extra?: ReactNode;
   /** For an action that cannot be undone: Confirm asks once more before it answers. */
   confirmAsk?: ConfirmAsk;
+  /** The work a yes starts. The question stays with the busy ring until it is done, so the window under it does not flash through before the next step, and only then confirm() answers. A failure rejects confirm(). */
+  run?: () => unknown;
 }
 
 interface Pending extends ConfirmOptions {
@@ -45,7 +47,8 @@ interface Pending extends ConfirmOptions {
 
 export function useConfirm(text: ConfirmText) {
   const [pending, setPending] = useState<Pending | null>(null);
-  const resolveRef = useRef<((value: boolean) => void) | null>(null);
+  const [busy, setBusy] = useState(false);
+  const resolveRef = useRef<((value: boolean | Promise<never>) => void) | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const askerRef = useRef<HTMLElement | null>(null);
 
@@ -57,17 +60,27 @@ export function useConfirm(text: ConfirmText) {
     });
   }, []);
 
-  const settle = useCallback((result: boolean) => {
+  const settle = useCallback((result: boolean | Promise<never>) => {
     resolveRef.current?.(result);
     resolveRef.current = null;
     setPending(null);
+    setBusy(false);
     returnFocus(askerRef.current);
     askerRef.current = null;
   }, []);
 
   /** For a caller whose question stopped making sense while it was open. */
-  const dismiss = useCallback(() => settle(false), [settle]);
+  const dismiss = useCallback(() => {
+    if (!busy) settle(false);
+  }, [busy, settle]);
   useDialogKeys(pending !== null, dialogRef, dismiss);
+
+  function yes() {
+    if (busy) return;
+    if (!pending?.run) return settle(true);
+    setBusy(true);
+    Promise.resolve().then(pending.run).then(() => settle(true), (error) => settle(Promise.reject(error)));
+  }
 
   // An ancestor with a transform would confine a fixed backdrop to its own box,
   // so the dialog goes to <body>.
@@ -83,8 +96,9 @@ export function useConfirm(text: ConfirmText) {
           cancelLabel={text.cancel}
           extra={pending.extra}
           confirmAsk={pending.confirmAsk}
-          onConfirm={() => settle(true)}
-          onCancel={() => settle(false)}
+          busy={busy}
+          onConfirm={yes}
+          onCancel={dismiss}
         />,
         portalTarget(),
       )

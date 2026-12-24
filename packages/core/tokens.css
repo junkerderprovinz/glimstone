@@ -8279,6 +8279,18 @@
     justify-content: flex-end;
     gap: inherit;
   }
+  /* In a tight foot the question would wrap the row and slide away from under
+     the pointer, so a button that asks has its own line. The other feet have
+     the room and keep it among the rest. */
+  .glim-window-actions > .glim-confirm-button-wrap {
+    display: flex;
+    flex: 0 0 100%;
+    justify-content: flex-end;
+    order: -1;
+  }
+  @media (min-width: 641px) {
+    .glim-window:not(.glim-window--small) .glim-window-actions:not(:has(> :nth-child(4))) > .glim-confirm-button-wrap { display: contents; }
+  }
 
   /* The context menu and the menus of the bar (ContextMenu, MenuBar). Both sit
      on the body, so no card or scroll box clips them, and a submenu is a menu
@@ -9553,7 +9565,7 @@
     color: var(--stone-surface);
   }
   @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-motion='off']) .glim-confirm-button--armed {
+    :root:not([data-motion='off']) .glim-confirm-button--armed:not([aria-busy]) {
       background-image: linear-gradient(var(--confirm-button-drain), var(--confirm-button-drain));
       background-repeat: no-repeat;
       background-position: left center;

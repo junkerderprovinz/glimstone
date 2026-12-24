@@ -35,6 +35,8 @@ export interface ConfirmOptions {
   extra?: Snippet;
   /** For an action that cannot be undone: Confirm asks once more before it answers. */
   confirmAsk?: ConfirmAsk;
+  /** The work a yes starts. The question stays with the busy ring until it is done, so the window under it does not flash through before the next step, and only then confirm() answers. A failure rejects confirm(). */
+  run?: () => unknown;
 }
 
 export interface PendingQuestion extends ConfirmOptions {
@@ -45,13 +47,16 @@ export interface PendingQuestion extends ConfirmOptions {
 export interface ConfirmHostState {
   readonly text: ConfirmText;
   readonly pending: PendingQuestion | null;
+  readonly busy: boolean;
   dialog: HTMLElement | null;
-  settle: (result: boolean) => void;
+  yes: () => void;
+  cancel: () => void;
 }
 
 export function useConfirm(text: ConfirmText) {
   let pending = $state.raw<PendingQuestion | null>(null);
-  let resolve: ((value: boolean) => void) | null = null;
+  let busy = $state(false);
+  let resolve: ((value: boolean | Promise<never>) => void) | null = null;
   let dialog: HTMLElement | null = null;
   let asker: HTMLElement | null = null;
 
@@ -63,22 +68,35 @@ export function useConfirm(text: ConfirmText) {
     });
   }
 
-  function settle(result: boolean) {
+  function settle(result: boolean | Promise<never>) {
     resolve?.(result);
     resolve = null;
     pending = null;
+    busy = false;
     returnFocus(asker);
     asker = null;
   }
 
   /** For a caller whose question stopped making sense while it was open. */
-  const dismiss = () => settle(false);
+  const dismiss = () => {
+    if (!busy) settle(false);
+  };
   useDialogKeys(() => pending !== null, () => dialog, dismiss);
+
+  function yes() {
+    if (busy) return;
+    if (!pending?.run) return settle(true);
+    busy = true;
+    Promise.resolve().then(pending.run).then(() => settle(true), (error) => settle(Promise.reject(error)));
+  }
 
   const host: ConfirmHostState = {
     text,
     get pending() {
       return pending;
+    },
+    get busy() {
+      return busy;
     },
     get dialog() {
       return dialog;
@@ -86,7 +104,8 @@ export function useConfirm(text: ConfirmText) {
     set dialog(el) {
       dialog = el;
     },
-    settle,
+    yes,
+    cancel: dismiss,
   };
   const confirmDialog: Component = (internals) => ConfirmHost(internals, { host });
 

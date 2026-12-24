@@ -23,6 +23,8 @@ const props = defineProps<{
   closeLabel?: string;
   /** Makes Confirm ask once more before it answers, as a ConfirmButton does. */
   confirmAsk?: ConfirmAsk;
+  /** While what was confirmed runs: Confirm shows the busy ring and Cancel waits. */
+  busy?: boolean;
 }>();
 const emit = defineEmits<{ confirm: []; cancel: [] }>();
 const split = computed(() => splitQuestion(props.message));
@@ -67,7 +69,7 @@ defineExpose({ card });
         <div v-if="$slots.extra" class="glim-modal-extra"><slot name="extra" /></div>
       </div>
       <div class="glim-modal-foot">
-        <Button ref="cancel" :label="cancelLabel" label-key="common.cancel" :glyph="IconCancel" @click="emit('cancel')" />
+        <Button ref="cancel" :label="cancelLabel" label-key="common.cancel" :glyph="IconCancel" :disabled="busy" @click="emit('cancel')" />
         <ConfirmButton
           v-if="confirmAsk"
           :label="confirmLabel"
@@ -77,11 +79,12 @@ defineExpose({ card });
           :verb="confirmAsk.verb"
           :question="confirmAsk.question"
           :text="confirmAsk.text"
+          :busy="busy"
           @confirm="emit('confirm')"
         />
         <!-- Not red ("Destructive and confirmable actions"): the dialog's
              sentence is the warning, and neither button is recommended. -->
-        <Button v-else :label="confirmLabel" :label-key="confirmLabelKey ?? null" :glyph="confirmGlyph" @click="emit('confirm')" />
+        <Button v-else :label="confirmLabel" :label-key="confirmLabelKey ?? null" :glyph="confirmGlyph" :busy="busy" @click="emit('confirm')" />
       </div>
     </div>
   </div>

@@ -1,11 +1,12 @@
 import { createEffect, createSignal, mergeProps, onCleanup, splitProps, type JSX } from "solid-js";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, pressConfirm, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmPhase, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
 // A button for an action that cannot be undone. The first press arms it and
 // its words turn into the question, the second press does it. It falls back
 // by itself after a few seconds, on Escape, and when focus or a press goes
-// elsewhere, so a stray click never deletes anything.
+// elsewhere, so a stray click never deletes anything. An action that returns a
+// promise keeps the question on it, with the busy ring, until it settles.
 
 export interface ConfirmButtonProps
   extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "children" | "class" | "disabled" | "onClick" | "title" | "type" | "autofocus"> {
@@ -19,8 +20,8 @@ export interface ConfirmButtonProps
   question?: string;
   /** The questions and the screen reader line, in the app's language; componentText(lang).confirmButton. */
   text?: ConfirmButtonText;
-  /** Called on the second press. */
-  onConfirm: () => void;
+  /** Called on the second press. The question stays, with the busy ring, until a promise it returns settles. */
+  onConfirm: () => unknown;
   glyph?: JSX.Element;
   /** How it looks at rest; "accent" only for a window's main button. */
   tone?: ConfirmTone;
@@ -39,23 +40,19 @@ export interface ConfirmButtonProps
 export function ConfirmButton(props: ConfirmButtonProps) {
   const merged = mergeProps({ verb: "delete", text: CONFIRM_BUTTON_TEXT, tone: "neutral" } as const, props);
   const [, rest] = splitProps(merged, ["label", "labelKey", "verb", "question", "text", "onConfirm", "glyph", "tone", "variant", "size", "disabled", "busy", "compact", "fit", "class", "aria-label"]);
-  const [armed, setArmed] = createSignal(false);
+  const [phase, setPhase] = createSignal<ConfirmPhase>("rest");
+  const armed = () => phase() !== "rest";
   let root!: HTMLSpanElement;
   const asked = () => confirmLabel(merged.text, merged.verb, merged.question);
 
   createEffect(() => {
-    if (!armed()) return;
-    onCleanup(watchArmed(root, () => setArmed(false)));
+    if (phase() !== "asking") return;
+    if (merged.disabled) setPhase("rest");
+    else onCleanup(watchArmed(root, () => setPhase("rest")));
   });
   createEffect(() => {
-    if (merged.disabled) setArmed(false);
+    if (phase() === "done" && !merged.busy) setPhase("rest");
   });
-
-  function press() {
-    const next = confirmPress(armed());
-    setArmed(next.armed);
-    if (next.fire) merged.onConfirm();
-  }
 
   return (
     <span ref={root} data-glim="ConfirmButton" class="glim-confirm-button-wrap">
@@ -70,14 +67,14 @@ export function ConfirmButton(props: ConfirmButtonProps) {
         variant={merged.variant}
         size={merged.size}
         disabled={merged.disabled}
-        busy={merged.busy}
+        busy={merged.busy || phase() === "running"}
         compact={merged.compact && !armed()}
         keepLabel={armed()}
-        onClick={press}
+        onClick={() => pressConfirm(phase(), () => merged.onConfirm(), setPhase)}
         class={["glim-confirm-button", armed() && "glim-confirm-button--armed", merged.class].filter(Boolean).join(" ")}
       />
       <span role="status" class="glim-sr-only">
-        {armed() ? `${asked()} ${merged.text.armed}` : ""}
+        {phase() === "asking" ? `${asked()} ${merged.text.armed}` : ""}
       </span>
     </span>
   );

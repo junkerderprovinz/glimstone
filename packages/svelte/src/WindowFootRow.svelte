@@ -1,6 +1,6 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
-  import type { ButtonTone } from "@glimstone/core";
+  import type { ButtonTone, ConfirmAsk, WindowAnswer } from "@glimstone/core";
 
   export interface WindowAction {
     label: string;
@@ -11,6 +11,8 @@
     primary?: boolean;
     /** This action already leaves the window, so no Cancel or Close is added. */
     wayOut?: boolean;
+    /** For an action that cannot be undone: the first press asks on the button, as a ConfirmButton does, and the second runs it. */
+    ask?: ConfirmAsk;
     disabled?: boolean;
     /** Its fill once it has run, such as `ok` or `danger`, in place of the accent or the neutral grey. */
     tone?: ButtonTone;
@@ -20,14 +22,15 @@
     title?: string;
     /** Attributes for the action's button, such as a data hook. */
     attrs?: Record<string, string>;
-    /** Runs on press. The window closes afterwards unless it returns false. */
-    onClick?: () => void | false;
+    /** Runs on press. The window closes afterwards unless it returns false. One with `ask` may return a promise: its question stays, with the busy ring, and the window waits for the answer. */
+    onClick?: () => WindowAnswer | Promise<WindowAnswer>;
   }
 </script>
 
 <script lang="ts">
-  import { footStartShows, windowFoot } from "@glimstone/core";
+  import { footStartShows, runWindowAction, windowFoot } from "@glimstone/core";
   import Button from "./Button.svelte";
+  import ConfirmButton from "./ConfirmButton.svelte";
   import { IconCancel, IconClose } from "./glyphs.js";
 
   // The foot of a Window or a Sheet: a quiet start line and the actions at the
@@ -60,19 +63,12 @@
     {/if}
     <div class="glim-window-actions">
       {#each foot as a, i (i)}
-        <Button
-          {...a.attrs}
-          label={a.label}
-          labelKey={a.labelKey}
-          glyph={a.glyph}
-          tone={a.tone ?? (a.primary ? "accent" : "neutral")}
-          busy={a.busy}
-          title={a.title}
-          disabled={a.disabled}
-          onClick={() => {
-            if (a.onClick?.() !== false) onClose();
-          }}
-        />
+        {@const shared = { ...a.attrs, label: a.label, labelKey: a.labelKey, glyph: a.glyph, busy: a.busy, title: a.title, disabled: a.disabled }}
+        {#if a.ask}
+          <ConfirmButton {...shared} {...a.ask} tone={a.primary ? "accent" : "neutral"} onConfirm={() => runWindowAction(a, onClose)} />
+        {:else}
+          <Button {...shared} tone={a.tone ?? (a.primary ? "accent" : "neutral")} onClick={() => void runWindowAction(a, onClose)} />
+        {/if}
       {/each}
     </div>
   </div>

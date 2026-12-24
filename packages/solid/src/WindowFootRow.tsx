@@ -1,6 +1,7 @@
-import { children, createMemo, For, Show, type JSX } from "solid-js";
-import { footStartShows, windowFoot, type ButtonTone } from "@glimstone/core";
+import { children, createMemo, Index, Show, type JSX } from "solid-js";
+import { footStartShows, runWindowAction, windowFoot, type ButtonTone, type ConfirmAsk, type WindowAnswer } from "@glimstone/core";
 import { Button } from "./Button.tsx";
+import { ConfirmButton } from "./ConfirmButton.tsx";
 import { IconCancel, IconClose } from "./glyphs.tsx";
 
 // The foot of a Window or a Sheet: a quiet start line and the actions at the
@@ -15,6 +16,8 @@ export interface WindowAction {
   primary?: boolean;
   /** This action already leaves the window, so no Cancel or Close is added. */
   wayOut?: boolean;
+  /** For an action that cannot be undone: the first press asks on the button, as a ConfirmButton does, and the second runs it. */
+  ask?: ConfirmAsk;
   disabled?: boolean;
   /** Its fill once it has run, such as `ok` or `danger`, in place of the accent or the neutral grey. */
   tone?: ButtonTone;
@@ -24,8 +27,8 @@ export interface WindowAction {
   title?: string;
   /** Attributes for the action's button, such as a data hook. */
   attrs?: Record<string, string>;
-  /** Runs on press. The window closes afterwards unless it returns false. */
-  onClick?: () => void | false;
+  /** Runs on press. The window closes afterwards unless it returns false. One with `ask` may return a promise: its question stays, with the busy ring, and the window waits for the answer. */
+  onClick?: () => WindowAnswer | Promise<WindowAnswer>;
 }
 
 export function WindowFootRow(props: {
@@ -49,23 +52,22 @@ export function WindowFootRow(props: {
           <span class="glim-window-start">{start()}</span>
         </Show>
         <div class="glim-window-actions">
-          <For each={foot()}>
-            {(a) => (
-              <Button
-                {...a.attrs}
-                label={a.label}
-                labelKey={a.labelKey}
-                glyph={a.glyph}
-                tone={a.tone ?? (a.primary ? "accent" : "neutral")}
-                busy={a.busy}
-                title={a.title}
-                disabled={a.disabled}
-                onClick={() => {
-                  if (a.onClick?.() !== false) props.onClose();
-                }}
-              />
-            )}
-          </For>
+          {/* By place, since an app that writes its actions inline hands over new
+              ones with every change, and a button would lose its question. */}
+          <Index each={foot()}>
+            {(a) => {
+              const shared = () => ({ ...a().attrs, label: a().label, labelKey: a().labelKey, busy: a().busy, title: a().title, disabled: a().disabled });
+              const run = () => runWindowAction(a(), () => props.onClose());
+              return (
+                <Show
+                  when={a().ask}
+                  fallback={<Button {...shared()} glyph={a().glyph} tone={a().tone ?? (a().primary ? "accent" : "neutral")} onClick={() => void run()} />}
+                >
+                  {(ask) => <ConfirmButton {...shared()} {...ask()} glyph={a().glyph} tone={a().primary ? "accent" : "neutral"} onConfirm={run} />}
+                </Show>
+              );
+            }}
+          </Index>
         </div>
       </div>
     </Show>

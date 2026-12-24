@@ -36,6 +36,8 @@ export interface ConfirmOptions {
   extra?: JSX.Element;
   /** For an action that cannot be undone: Confirm asks once more before it answers. */
   confirmAsk?: ConfirmAsk;
+  /** The work a yes starts. The question stays with the busy ring until it is done, so the window under it does not flash through before the next step, and only then confirm() answers. A failure rejects confirm(). */
+  run?: () => unknown;
 }
 
 interface Pending extends ConfirmOptions {
@@ -44,7 +46,8 @@ interface Pending extends ConfirmOptions {
 
 export function useConfirm(text: ConfirmText) {
   const [pending, setPending] = createSignal<Pending | null>(null);
-  let resolve: ((value: boolean) => void) | null = null;
+  const [busy, setBusy] = createSignal(false);
+  let resolve: ((value: boolean | Promise<never>) => void) | null = null;
   let dialog: HTMLDivElement | undefined;
   let asker: HTMLElement | null = null;
 
@@ -56,17 +59,28 @@ export function useConfirm(text: ConfirmText) {
     });
   };
 
-  const settle = (result: boolean) => {
+  const settle = (result: boolean | Promise<never>) => {
     resolve?.(result);
     resolve = null;
     setPending(null);
+    setBusy(false);
     returnFocus(asker);
     asker = null;
   };
 
   /** For a caller whose question stopped making sense while it was open. */
-  const dismiss = () => settle(false);
+  const dismiss = () => {
+    if (!busy()) settle(false);
+  };
   useDialogKeys(() => pending() !== null, () => dialog ?? null, dismiss);
+
+  const yes = () => {
+    if (busy()) return;
+    const run = pending()?.run;
+    if (!run) return settle(true);
+    setBusy(true);
+    Promise.resolve().then(run).then(() => settle(true), (error) => settle(Promise.reject(error)));
+  };
 
   // An ancestor with a transform would confine a fixed backdrop to its own box,
   // so the dialog goes to <body>.
@@ -84,8 +98,9 @@ export function useConfirm(text: ConfirmText) {
             cancelLabel={text.cancel}
             extra={p().extra}
             confirmAsk={p().confirmAsk}
-            onConfirm={() => settle(true)}
-            onCancel={() => settle(false)}
+            busy={busy()}
+            onConfirm={yes}
+            onCancel={dismiss}
           />
         </Lift>
       )}

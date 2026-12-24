@@ -34,9 +34,33 @@ export const CONFIRM_BUTTON_TEXT: ConfirmButtonText = en.confirmButton;
 /** How long an armed button waits for the second press, in ms. tokens.css draws the same time as --confirm-button-armed. */
 export const CONFIRM_ARMED_MS = 4000;
 
-/** What a press does: it arms a resting button and fires an armed one. */
+/**
+ * What a press does: it arms a resting button and fires an armed one.
+ * @deprecated pressConfirm() does it and keeps the question up while the action runs.
+ */
 export function confirmPress(armed: boolean): { armed: boolean; fire: boolean } {
   return armed ? { armed: false, fire: true } : { armed: true, fire: false };
+}
+
+/**
+ * A confirm button rests, asks after the first press and runs after the
+ * second. Once its action has returned it is done, and it rests when the
+ * app's `busy` is off as well.
+ */
+export type ConfirmPhase = "rest" | "asking" | "running" | "done";
+
+/**
+ * Asks on the first press and runs the action on the second. The question
+ * stays until a promise the action returns settles, so the button never shows
+ * its resting words over work that goes on.
+ */
+export function pressConfirm(phase: ConfirmPhase, action: () => unknown, set: (phase: ConfirmPhase) => void): void {
+  if (phase === "rest") return set("asking");
+  if (phase !== "asking") return;
+  const result = action();
+  if (!(result instanceof Promise)) return set("done");
+  set("running");
+  void result.finally(() => set("done"));
 }
 
 /** The words of an armed button: the caller's own question, or the one for its verb. */

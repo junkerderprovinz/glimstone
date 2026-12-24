@@ -1,7 +1,7 @@
 import { test, mock } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CONFIRM_ARMED_MS, CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed } from '../src/confirmButton.ts';
+import { CONFIRM_ARMED_MS, CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, pressConfirm, watchArmed, type ConfirmPhase } from '../src/confirmButton.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 const CSS = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -38,6 +38,27 @@ function event(type: string, init: Record<string, unknown> = {}): Event {
 test('the first press arms the button and the second one does it', () => {
   assert.deepEqual(confirmPress(false), { armed: true, fire: false });
   assert.deepEqual(confirmPress(true), { armed: false, fire: true });
+});
+
+test('the second press runs the action, and the question stays until its promise settles', async () => {
+  const phases: ConfirmPhase[] = [];
+  const set = (phase: ConfirmPhase) => void phases.push(phase);
+  let end!: () => void;
+  const work = () => new Promise<void>((done) => (end = done));
+  pressConfirm('rest', work, set);
+  assert.deepEqual(phases, ['asking']);
+  pressConfirm('asking', work, set);
+  assert.deepEqual(phases, ['asking', 'running']);
+  pressConfirm('running', () => assert.fail('a press while it runs does nothing'), set);
+  end();
+  await new Promise(setImmediate);
+  assert.deepEqual(phases, ['asking', 'running', 'done']);
+});
+
+test('an action without a promise is done at once', () => {
+  const phases: ConfirmPhase[] = [];
+  pressConfirm('asking', () => undefined, (phase) => void phases.push(phase));
+  assert.deepEqual(phases, ['done']);
 });
 
 test('an armed button falls back by itself once its time runs out', () => {

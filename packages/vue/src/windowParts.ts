@@ -4,6 +4,7 @@
 import type { Component } from "vue";
 import type {
   ButtonTone,
+  ConfirmAsk,
   ConnectionAction as CoreConnectionAction,
   FolderPlace,
   FolderSource,
@@ -16,6 +17,7 @@ import type {
   StatusNeed as CoreStatusNeed,
   StatusTile as CoreStatusTile,
   TreeNode as CoreTreeNode,
+  WindowAnswer,
 } from "@glimstone/core";
 
 export type MenuEntry = CoreMenuEntry<Component>;
@@ -47,6 +49,8 @@ export interface WindowAction {
   primary?: boolean;
   /** This action already leaves the window, so no Cancel or Close is added. */
   wayOut?: boolean;
+  /** For an action that cannot be undone: the first press asks on the button, as a ConfirmButton does, and the second runs it. */
+  ask?: ConfirmAsk;
   disabled?: boolean;
   /** Its fill once it has run, such as `ok` or `danger`, in place of the accent or the neutral grey. */
   tone?: ButtonTone;
@@ -56,6 +60,6 @@ export interface WindowAction {
   title?: string;
   /** Attributes for the action's button, such as a data hook. */
   attrs?: Record<string, string>;
-  /** Runs on press. The window closes afterwards unless it returns false. */
-  onClick?: () => void | false;
+  /** Runs on press. The window closes afterwards unless it returns false. One with `ask` may return a promise: its question stays, with the busy ring, and the window waits for the answer. */
+  onClick?: () => WindowAnswer | Promise<WindowAnswer>;
 }

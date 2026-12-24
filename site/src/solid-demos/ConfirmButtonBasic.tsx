@@ -2,6 +2,7 @@ import { createSignal, Show, type JSX } from "solid-js";
 import { Button, ConfirmButton } from "@glimstone/solid";
 
 const row = { display: "flex", "align-items": "center", "justify-content": "space-between", gap: "16px" } as const;
+const wipe = () => new Promise((r) => setTimeout(r, 900));
 
 export default function ConfirmButtonBasic() {
   const [gone, setGone] = createSignal<string[]>([]);
@@ -31,7 +32,7 @@ export default function ConfirmButtonBasic() {
         <ConfirmButton label="Delete container" labelKey="delete" aria-label="Delete container nginx-proxy" data-row="nginx-proxy" variant="icon" compact onConfirm={() => done("container")} />
       ))}
       {scene("disk", "Disk /dev/sdb, 2 TB", "The disk is wiped.", () => (
-        <ConfirmButton label="Wipe disk" labelKey="delete" verb="wipe" onConfirm={() => done("disk")} />
+        <ConfirmButton label="Wipe disk" labelKey="delete" verb="wipe" onConfirm={() => wipe().then(() => done("disk"))} />
       ))}
     </div>
   );

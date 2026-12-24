@@ -37,6 +37,8 @@ export interface ConfirmDialogProps {
   closeLabel?: string;
   /** Makes Confirm ask once more before it answers, as a ConfirmButton does. */
   confirmAsk?: ConfirmAsk;
+  /** While what was confirmed runs: Confirm shows the busy ring and Cancel waits. */
+  busy?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
   /** The dialog card's root DOM node, for useConfirm's focus trap. */
@@ -106,6 +108,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
             labelKey="common.cancel"
             glyph={<IconCancel />}
             tone="neutral"
+            disabled={props.busy}
             onClick={() => props.onCancel()}
           />
           <Show
@@ -117,6 +120,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
                 labelKey={props.confirmLabelKey ?? null}
                 glyph={props.confirmGlyph}
                 tone="neutral"
+                busy={props.busy}
                 onClick={() => props.onConfirm()}
               />
             }
@@ -130,6 +134,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
                 verb={ask().verb}
                 question={ask().question}
                 text={ask().text}
+                busy={props.busy}
                 onConfirm={() => props.onConfirm()}
               />
             )}

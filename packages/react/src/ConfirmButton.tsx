@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
+import { useEffect, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, pressConfirm, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmPhase, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
 // A button for an action that cannot be undone. It rests like the buttons
 // around it, and the first press turns its words into the question in the
 // danger hue, the second press does it. It falls back by itself after a few
 // seconds, on Escape, and when focus or a press goes elsewhere, so a stray
-// click never deletes anything. At rest it is as wide as its own words or
-// glyph, and it grows to ask.
+// click never deletes anything. An action that returns a promise keeps the
+// question on it, with the busy ring, until it settles. At rest it is as wide
+// as its own words or glyph, and it grows to ask.
 
 export interface ConfirmButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "className" | "disabled" | "onClick" | "title" | "type" | "autoFocus"> {
@@ -21,8 +22,8 @@ export interface ConfirmButtonProps
   question?: string;
   /** The questions and the screen reader line, in the app's language; componentText(lang).confirmButton. */
   text?: ConfirmButtonText;
-  /** Called on the second press. */
-  onConfirm: () => void;
+  /** Called on the second press. The question stays, with the busy ring, until a promise it returns settles. */
+  onConfirm: () => unknown;
   glyph?: ReactNode;
   /** How it looks at rest; "accent" only for a window's main button. */
   tone?: ConfirmTone;
@@ -57,23 +58,19 @@ export function ConfirmButton({
   "aria-label": name,
   ...rest
 }: ConfirmButtonProps) {
-  const [armed, setArmed] = useState(false);
+  const [phase, setPhase] = useState<ConfirmPhase>("rest");
+  const armed = phase !== "rest";
   const root = useRef<HTMLSpanElement>(null);
   const asked = confirmLabel(text, verb, question);
 
   useEffect(() => {
-    if (!armed || !root.current) return;
-    return watchArmed(root.current, () => setArmed(false));
-  }, [armed]);
-  useEffect(() => {
-    if (disabled) setArmed(false);
-  }, [disabled]);
-
-  function press() {
-    const next = confirmPress(armed);
-    setArmed(next.armed);
-    if (next.fire) onConfirm();
-  }
+    if (phase !== "asking" || !root.current) return;
+    if (disabled) return setPhase("rest");
+    return watchArmed(root.current, () => setPhase("rest"));
+  }, [phase, disabled]);
+  useLayoutEffect(() => {
+    if (phase === "done" && !busy) setPhase("rest");
+  }, [phase, busy]);
 
   return (
     <span ref={root} data-glim="ConfirmButton" className="glim-confirm-button-wrap">
@@ -88,14 +85,14 @@ export function ConfirmButton({
         variant={variant}
         size={size}
         disabled={disabled}
-        busy={busy}
+        busy={busy || phase === "running"}
         compact={compact && !armed}
         keepLabel={armed}
-        onClick={press}
+        onClick={() => pressConfirm(phase, onConfirm, setPhase)}
         className={["glim-confirm-button", armed && "glim-confirm-button--armed", className].filter(Boolean).join(" ")}
       />
       <span role="status" className="glim-sr-only">
-        {armed ? `${asked} ${text.armed}` : ""}
+        {phase === "asking" ? `${asked} ${text.armed}` : ""}
       </span>
     </span>
   );

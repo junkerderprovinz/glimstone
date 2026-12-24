@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, useAttrs, watch, watchEffect, type Component } from "vue";
-import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, confirmPress, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
+import { computed, ref, shallowRef, useAttrs, watchEffect, watchPostEffect, type Component } from "vue";
+import { CONFIRM_BUTTON_TEXT, confirmLabel, confirmName, pressConfirm, watchArmed, type ButtonSize, type ButtonVariant, type ConfirmButtonText, type ConfirmPhase, type ConfirmTone, type ConfirmVerb } from "@glimstone/core";
 import Button from "./Button.vue";
 
 // A button for an action that cannot be undone. The first press arms it and
 // its words turn into the question, the second press does it. It falls back
 // by itself after a few seconds, on Escape, and when focus or a press goes
-// elsewhere, so a stray click never deletes anything. Attributes such as
-// aria-label and data-* go on the button, not on the box around it.
+// elsewhere, so a stray click never deletes anything. An action that returns a
+// promise keeps the question on it, with the busy ring, until it settles.
+// Attributes such as aria-label and data-* go on the button, not on the box
+// around it.
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(
   defineProps<{
@@ -33,34 +35,29 @@ const props = withDefaults(
     title?: string;
     /** @deprecated Every ConfirmButton rests as wide as its own words and grows to ask. */
     fit?: boolean;
+    /** `@confirm`, on the second press. A prop, since an event would not hand back the promise that keeps the question up. */
+    onConfirm?: () => unknown;
   }>(),
   { verb: "delete", text: () => CONFIRM_BUTTON_TEXT, tone: "neutral", disabled: false, busy: false, compact: false },
 );
-/** `confirm` on the second press. */
-const emit = defineEmits<{ confirm: [] }>();
 
-const armed = ref(false);
+const phase = ref<ConfirmPhase>("rest");
+const armed = computed(() => phase.value !== "rest");
 const root = shallowRef<HTMLSpanElement | null>(null);
 const asked = computed(() => confirmLabel(props.text, props.verb, props.question));
 const attrs = useAttrs();
 const name = computed(() => confirmName(armed.value, asked.value, attrs["aria-label"] as string | undefined));
 
 watchEffect((onCleanup) => {
-  if (!armed.value || !root.value) return;
-  onCleanup(watchArmed(root.value, () => (armed.value = false)));
+  if (phase.value !== "asking" || !root.value) return;
+  if (props.disabled) phase.value = "rest";
+  else onCleanup(watchArmed(root.value, () => (phase.value = "rest")));
 });
-watch(
-  () => props.disabled,
-  (off) => {
-    if (off) armed.value = false;
-  },
-);
+watchPostEffect(() => {
+  if (phase.value === "done" && !props.busy) phase.value = "rest";
+});
 
-function press() {
-  const next = confirmPress(armed.value);
-  armed.value = next.armed;
-  if (next.fire) emit("confirm");
-}
+const press = () => pressConfirm(phase.value, () => props.onConfirm?.(), (next) => (phase.value = next));
 </script>
 
 <template>
@@ -77,12 +74,12 @@ function press() {
       :size="size"
       :disabled="disabled"
       :title="title"
-      :busy="busy"
+      :busy="busy || phase === 'running'"
       :compact="compact && !armed"
       :keep-label="armed"
       :class="['glim-confirm-button', armed && 'glim-confirm-button--armed']"
       @click="press"
     />
-    <span role="status" class="glim-sr-only">{{ armed ? `${asked} ${text.armed}` : "" }}</span>
+    <span role="status" class="glim-sr-only">{{ phase === "asking" ? `${asked} ${text.armed}` : "" }}</span>
   </span>
 </template>
