@@ -1,3 +1,7 @@
+## 5.3.6
+
+- No changes for Flutter. The web packages gain the shared list, page head and sidebar cards and the choice of the speed unit.
+
 ## 5.3.5
 
 - No changes for Flutter. The sign-in tile of the web packages keeps the password card while the sign-in is off.
