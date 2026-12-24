@@ -11111,7 +11111,7 @@ test.describe("InstanceCard and InstanceGroup in every state", () => {
   const card = (page: Page, id: string) => demo(page).locator(`[data-instance="${id}"]`);
   const group = (page: Page) => demo(page).locator('[data-glim="InstanceGroup"]');
   const said = (page: Page) => demo(page).locator('[data-hook="said"]');
-  const toPage = (page: Page) => demo(page).getByRole("radio", { name: "Instances page" }).click();
+  const widen = (page: Page) => demo(page).getByRole("radio", { name: "Wide window" }).click();
   const box = async (l: Locator) => (await l.boundingBox())!;
 
   test("[instance-sparse] a card leaves out what the instance cannot tell", async ({ page }) => {
@@ -11176,10 +11176,10 @@ test.describe("InstanceCard and InstanceGroup in every state", () => {
     expect((await look("laptop")).ground).toBe(rest.ground);
   });
 
-  test("[instance-page] on the page of a wide window each card stands alone", async ({ page }) => {
+  test("[instance-page] in a wide window each card stands alone", async ({ page }) => {
     await open(page, "/components/instance-card");
     await expect(group(page).locator(".glim-panel-heading .glim-info-icon")).toHaveCount(1);
-    await toPage(page);
+    await widen(page);
     await expect(demo(page).locator(".glim-panel")).toHaveCount(0);
     await expect(group(page).locator("[data-instance]")).toHaveCount(4);
     const heading = group(page).getByRole("heading", { level: 2, name: "Instances" });
@@ -11199,15 +11199,6 @@ test.describe("InstanceCard and InstanceGroup in every state", () => {
     expect(tower.height).toBeCloseTo(attic.height, 0);
   });
 
-  test("[instance-page-phone] on the page of a narrow window the cards share one card", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await open(page, "/components/instance-card");
-    await toPage(page);
-    const panel = demo(page).locator(".glim-panel");
-    await expect(panel).toHaveCount(1);
-    await expect(panel.locator("[data-instance]")).toHaveCount(4);
-    await expect(panel.locator(".glim-panel-heading .glim-info-icon")).toHaveCount(1);
-  });
 });
 
 test.describe("ListCard", () => {
@@ -11215,11 +11206,12 @@ test.describe("ListCard", () => {
   const card = (page: Page, title: string) => demo(page).locator('[data-glim="ListCard"]', { has: page.getByRole("heading", { name: title }) });
   const box = async (l: Locator) => (await l.boundingBox())!;
 
-  test("[list-card-empty] an empty list shows its empty state and its buttons alone", async ({ page }) => {
+  test("[list-card-empty] an empty list shows a picture, its title and its buttons alone", async ({ page }) => {
     await open(page, "/components/list-card");
     const services = card(page, "Services");
     await expect(services.locator(".glim-empty")).toContainText("No services yet");
-    await expect(services.locator(".glim-empty")).toContainText("Messages go out through a service");
+    await expect(services.locator(".glim-empty p")).toHaveCount(1);
+    await expect(services.locator(".glim-empty-art > svg")).toHaveCSS("height", "160px");
     await expect(services.getByRole("button")).toHaveText(["Import", "Add"]);
     const folders = card(page, "Folders");
     await expect(folders.getByRole("textbox")).toHaveCount(1);

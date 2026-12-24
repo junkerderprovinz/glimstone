@@ -1578,8 +1578,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ["InstanceGroup", ".glim-instance-grid"],
         components: ["InstanceGroup"],
         text: {
-          en: "The instance cards of an app. On an overview and in every phone view they share one card, whose section badge names them and holds the (i). On the Instances page of a wide window each stands alone.",
-          de: "Die Instanzkarten einer App. Auf einer Übersicht und in jeder Handyansicht teilen sie sich eine Karte, deren AB sie nennt und das (i) trägt. Auf der Instanzen-Seite eines breiten Fensters steht jede für sich.",
+          en: "The instance cards on an app's Instances page. In a wide window each stands alone. On a phone they share one card, whose section badge names them and holds the (i).",
+          de: "Die Instanzkarten auf der Instanzen-Seite einer App. In einem breiten Fenster steht jede für sich. Auf dem Handy teilen sie sich eine Karte, deren AB sie nennt und das (i) trägt.",
         },
       },
       {

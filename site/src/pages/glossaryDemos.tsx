@@ -1479,7 +1479,7 @@ function InstanceGroupDemo() {
   const logo = <Glyph name={HOME.glyph} />;
   return (
     <div style={{ width: "100%", maxWidth: 420 }}>
-      <InstanceGroup title={t("Instances", "Instanzen")} hint={t("Open leads to the details of an instance.", "Öffnen führt zu den Einzelheiten einer Instanz.")}>
+      <InstanceGroup title={t("Instances", "Instanzen")} hint={t("Open leads to the details of an instance.", "Öffnen führt zu den Einzelheiten einer Instanz.")} sidebar={false}>
         <InstanceCard logo={logo} name="Atlas" eyebrow="Container" system="Unraid" badges={<Badge tone="neutral">{text.thisInstance}</Badge>} />
         <InstanceCard logo={logo} name="Cellar" eyebrow="Container" badges={<Badge tone="ok">{t("Connected", "Verbunden")}</Badge>} />
       </InstanceGroup>

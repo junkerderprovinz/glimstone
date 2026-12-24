@@ -7616,6 +7616,7 @@
   }
   .glim-status-summary-line {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-6);
   }
@@ -7627,6 +7628,8 @@
     height: 2.25rem;
     border-radius: 50%;
   }
+  .glim-status-summary-line > div { flex: 1 1 12rem; }
+  .glim-status-summary-line > .glim-btn { margin-inline-start: auto; }
   .glim-status-summary-mark > svg {
     width: var(--glyph-l);
     height: var(--glyph-l);

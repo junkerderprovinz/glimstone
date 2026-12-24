@@ -20,6 +20,8 @@ export interface StatusSummaryProps {
   title: string;
   /** A quiet line under it, such as when the last run was and when the next one is. */
   detail?: string;
+  /** The one place that holds everything the sentence is about, such as the Instances page, as a quiet button at its end. */
+  action?: StatusNeed["action"];
   /** What waits for the person. A count of zero is left out, and with none the sentence stands alone. */
   needs?: StatusNeed[];
   /** Draws the summary as one card with a large tile for each need beside the sentence, for an overview whose few counts are its point. */
@@ -29,7 +31,7 @@ export interface StatusSummaryProps {
   className?: string;
 }
 
-export function StatusSummary({ tone, title, detail, needs, tiles = false, calm, className }: StatusSummaryProps) {
+export function StatusSummary({ tone, title, detail, action, needs, tiles = false, calm, className }: StatusSummaryProps) {
   const view = statusSummaryView(tone, needs, calm);
   const line = (
     <div className="glim-status-summary-line">
@@ -40,6 +42,7 @@ export function StatusSummary({ tone, title, detail, needs, tiles = false, calm,
         <p className="glim-status-summary-title">{title}</p>
         {detail && <p className="glim-status-summary-detail">{detail}</p>}
       </div>
+      {action && <Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} title={action.tip} onClick={action.onClick} />}
     </div>
   );
   if (tiles) {

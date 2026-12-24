@@ -18,7 +18,7 @@ export default function InstanceCardApps() {
           {(app) => (
             <section data-app={app.id} style={COLUMN}>
               <h3 class="glim-eyebrow">{app.name}</h3>
-              <InstanceGroup title="Instances" hint={OPEN_HINT}>
+              <InstanceGroup title="Instances" hint={OPEN_HINT} sidebar={false}>
                 <For each={app.instances}>
                   {(inst, i) => (
                     <InstanceCard

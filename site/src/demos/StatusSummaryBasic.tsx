@@ -15,7 +15,7 @@ export default function StatusSummaryBasic() {
       {calm ? (
         <StatusSummary tone="ok" title="All is well" detail="Last run 23:30, next run 00:00. Nothing waits for you." />
       ) : (
-        <StatusSummary tone="warn" title="Documents needs a look" detail="Two runs in a row could not copy every file. Next run at 00:00." needs={needs} />
+        <StatusSummary tone="warn" title="Documents needs a look" detail="Two runs in a row could not copy every file. Next run at 00:00." action={{ label: "All jobs", labelKey: null, onClick: () => setLast("All jobs") }} needs={needs} />
       )}
       <output>Last choice: {last}.</output>
     </div>

@@ -15,7 +15,7 @@ const needs: StatusNeed[] = [
   <div style="display: grid; gap: 16px; width: 100%; max-width: 560px">
     <Toggle v-model="calm" label="All good" />
     <StatusSummary v-if="calm" tone="ok" title="All is well" detail="Last run 23:30, next run 00:00. Nothing waits for you." />
-    <StatusSummary v-else tone="warn" title="Documents needs a look" detail="Two runs in a row could not copy every file. Next run at 00:00." :needs="needs" />
+    <StatusSummary v-else tone="warn" title="Documents needs a look" detail="Two runs in a row could not copy every file. Next run at 00:00." :action="{ label: 'All jobs', labelKey: null, onClick: () => (last = 'All jobs') }" :needs="needs" />
     <output>Last choice: {{ last }}.</output>
   </div>
 </template>

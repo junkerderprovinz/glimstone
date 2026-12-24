@@ -17,6 +17,8 @@ const props = defineProps<{
   title: string;
   /** A quiet line under it, such as when the last run was and when the next one is. */
   detail?: string;
+  /** The one place that holds everything the sentence is about, such as the Instances page, as a quiet button at its end. */
+  action?: StatusNeed["action"];
   /** What waits for the person. A count of zero is left out, and with none the sentence stands alone. */
   needs?: StatusNeed[];
   /** Draws the summary as one card with a large tile for each need beside the sentence, for an overview whose few counts are its point. */
@@ -36,6 +38,7 @@ const view = computed(() => statusSummaryView(props.tone, props.needs, props.cal
           <p class="glim-status-summary-title">{{ title }}</p>
           <p v-if="detail" class="glim-status-summary-detail">{{ detail }}</p>
         </div>
+        <Button v-if="action" tone="subtle" :label="action.label" :label-key="action.labelKey" :glyph="action.glyph" :disabled="action.disabled" :title="action.tip" @click="action.onClick()" />
       </div>
       <ul v-if="view.tiles.length > 0" class="glim-status-summary-tiles">
         <li v-for="tile in view.tiles" :key="tile.label">
@@ -63,6 +66,7 @@ const view = computed(() => statusSummaryView(props.tone, props.needs, props.cal
         <p class="glim-status-summary-title">{{ title }}</p>
         <p v-if="detail" class="glim-status-summary-detail">{{ detail }}</p>
       </div>
+      <Button v-if="action" tone="subtle" :label="action.label" :label-key="action.labelKey" :glyph="action.glyph" :disabled="action.disabled" :title="action.tip" @click="action.onClick()" />
     </div>
     <ul v-if="view.needs.length > 0" class="glim-card glim-status-summary-needs">
       <!-- The whole row leads there. The button is its stop for the keyboard, and a press on it reaches the row. -->

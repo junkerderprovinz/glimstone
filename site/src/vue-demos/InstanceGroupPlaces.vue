@@ -5,10 +5,10 @@ import { Glyph } from "../vue/glyph";
 import { GROUP_HINT, PEERS } from "../pagePartsData";
 
 const PLACES = [
-  { id: "overview" as const, label: "Overview" },
-  { id: "page" as const, label: "Instances page" },
+  { id: "phone" as const, label: "Phone" },
+  { id: "wide" as const, label: "Wide window" },
 ];
-const place = ref<"overview" | "page">("overview");
+const place = ref<"phone" | "wide">("phone");
 const said = ref("Nothing yet");
 const lit = ref(false);
 </script>
@@ -16,10 +16,10 @@ const lit = ref(false);
 <template>
   <div style="display: grid; gap: 24px; width: 100%">
     <div style="display: flex; flex-wrap: wrap; gap: 12px">
-      <Selector v-model="place" label="Place" :items="PLACES" activation="manual" inline />
+      <Selector v-model="place" label="Window" :items="PLACES" activation="manual" inline />
       <Button label="Point at Tower" :label-key="null" @click="lit = !lit" />
     </div>
-    <InstanceGroup title="Instances" :hint="GROUP_HINT" :place="place">
+    <InstanceGroup title="Instances" :hint="GROUP_HINT" :sidebar="place === 'wide'">
       <InstanceCard
         v-for="(p, i) in PEERS"
         :key="p.id"

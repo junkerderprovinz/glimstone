@@ -14,7 +14,7 @@ export default function StatusSummaryBasic() {
       <Toggle label="All good" checked={calm()} onChange={setCalm} />
       <Show
         when={calm()}
-        fallback={<StatusSummary tone="warn" title="Documents needs a look" detail="Two runs in a row could not copy every file. Next run at 00:00." needs={needs} />}
+        fallback={<StatusSummary tone="warn" title="Documents needs a look" detail="Two runs in a row could not copy every file. Next run at 00:00." action={{ label: "All jobs", labelKey: null, onClick: () => setLast("All jobs") }} needs={needs} />}
       >
         <StatusSummary tone="ok" title="All is well" detail="Last run 23:30, next run 00:00. Nothing waits for you." />
       </Show>

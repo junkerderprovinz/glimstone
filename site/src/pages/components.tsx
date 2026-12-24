@@ -1112,6 +1112,10 @@ export function StatusSummaryPage() {
         </li>
         <li>A need that counts zero is left out. With nothing waiting, the sentence stands alone as one calm line.</li>
         <li>
+          <code>action</code> leads to the page that holds everything the sentence is about, such as All instances on an
+          overview that sums the instances up.
+        </li>
+        <li>
           A summary that says all is well while something still waits shows the warning's mark. A warning is never
           rounded up to all good.
         </li>
@@ -3473,7 +3477,7 @@ export function InstanceCardPage() {
         code={`import { componentText } from "@glimstone/core";
 import { Badge, InstanceCard, InstanceGroup, RoleToggle } from "@glimstone/react";
 
-<InstanceGroup title={t("instances")} hint={t("instances.openHint")} place="page">
+<InstanceGroup title={t("instances")} hint={t("instances.openHint")} hueIndex={0}>
   {instances.map((inst, i) => (
     <InstanceCard
       key={inst.id}
@@ -3496,13 +3500,13 @@ import { Badge, InstanceCard, InstanceGroup, RoleToggle } from "@glimstone/react
       <H2>Rules</H2>
       <ul>
         <li>
-          On an overview and in every phone view an app&apos;s instance cards stand together in one card, which{" "}
-          <code>InstanceGroup</code> draws. Its badge says Instances, or Other instances where the instance showing the page
-          is not among them, and holds the (i) that explains Open.
+          The cards stand on the Instances page. An overview sums them up in a{" "}
+          <a href="#/components/status-summary">StatusSummary</a>, which names only the instances that need a look.
         </li>
         <li>
-          On the Instances page of a wide window each card stands alone, since the page names them already. Pass{" "}
-          <code>place=&quot;page&quot;</code> there.
+          In a wide window each card stands alone. On a phone <code>InstanceGroup</code> puts them into one card whose badge
+          says Instances, or Other instances where the instance showing the page is not among them, and holds the (i) that
+          explains Open.
         </li>
         <li>
           Leave out what an instance cannot tell. An older one has no system or version, one that is off no figures, and a

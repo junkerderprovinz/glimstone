@@ -20,7 +20,7 @@ export default function InstanceCardApps() {
         {DEMO_APPS.map((app) => (
           <section key={app.id} data-app={app.id} style={COLUMN}>
             <h3 className="glim-eyebrow">{app.name}</h3>
-            <InstanceGroup title="Instances" hint={OPEN_HINT}>
+            <InstanceGroup title="Instances" hint={OPEN_HINT} sidebar={false}>
               {app.instances.map((inst, i) => (
                 <InstanceCard
                   key={inst.id}

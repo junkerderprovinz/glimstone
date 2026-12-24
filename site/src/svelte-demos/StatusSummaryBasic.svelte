@@ -15,7 +15,7 @@
   {#if calm}
     <StatusSummary tone="ok" title="All is well" detail="Last run 23:30, next run 00:00. Nothing waits for you." />
   {:else}
-    <StatusSummary tone="warn" title="Documents needs a look" detail="Two runs in a row could not copy every file. Next run at 00:00." {needs} />
+    <StatusSummary tone="warn" title="Documents needs a look" detail="Two runs in a row could not copy every file. Next run at 00:00." action={{ label: "All jobs", labelKey: null, onClick: () => (last = "All jobs") }} {needs} />
   {/if}
   <output>Last choice: {last}.</output>
 </div>

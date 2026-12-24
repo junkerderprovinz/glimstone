@@ -17,7 +17,7 @@
     {#each DEMO_APPS as app (app.id)}
       <section data-app={app.id} style={COLUMN}>
         <h3 class="glim-eyebrow">{app.name}</h3>
-        <InstanceGroup title="Instances" hint={OPEN_HINT}>
+        <InstanceGroup title="Instances" hint={OPEN_HINT} sidebar={false}>
           {#each app.instances as inst, i (inst.id)}
             {#snippet badges()}
               {#if inst.self}<Badge tone="neutral">This instance</Badge>{:else}<Badge tone="ok">Connected</Badge>{/if}

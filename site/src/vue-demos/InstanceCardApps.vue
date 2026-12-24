@@ -26,7 +26,7 @@ function turnOff(kind: RoleKind, label: string) {
     <div :style="LAYOUT">
       <section v-for="app in DEMO_APPS" :key="app.id" :data-app="app.id" :style="COLUMN">
         <h3 class="glim-eyebrow">{{ app.name }}</h3>
-        <InstanceGroup title="Instances" :hint="OPEN_HINT">
+        <InstanceGroup title="Instances" :hint="OPEN_HINT" :sidebar="false">
           <InstanceCard
             v-for="(inst, i) in app.instances"
             :key="inst.id"

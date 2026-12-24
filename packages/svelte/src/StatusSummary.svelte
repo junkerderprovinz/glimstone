@@ -13,6 +13,8 @@
     title: string;
     /** A quiet line under it, such as when the last run was and when the next one is. */
     detail?: string;
+    /** The one place that holds everything the sentence is about, such as the Instances page, as a quiet button at its end. */
+    action?: StatusNeed["action"];
     /** What waits for the person. A count of zero is left out, and with none the sentence stands alone. */
     needs?: StatusNeed[];
     /** Draws the summary as one card with a large tile for each need beside the sentence, for an overview whose few counts are its point. */
@@ -34,7 +36,7 @@
   // action (rule 33). It takes the place of a grid of tiles that count zeros.
   // With `tiles` it is one card, and each count that wants something is a large
   // tile beside the sentence.
-  let { tone, title, detail, needs, tiles = false, calm, class: className }: StatusSummaryProps = $props();
+  let { tone, title, detail, action, needs, tiles = false, calm, class: className }: StatusSummaryProps = $props();
 
   const view = $derived(statusSummaryView(tone, needs, calm));
 </script>
@@ -46,6 +48,7 @@
       <p class="glim-status-summary-title">{title}</p>
       {#if detail}<p class="glim-status-summary-detail">{detail}</p>{/if}
     </div>
+    {#if action}<Button tone="subtle" label={action.label} labelKey={action.labelKey} glyph={action.glyph} disabled={action.disabled} title={action.tip} onClick={action.onClick} />{/if}
   </div>
 {/snippet}
 

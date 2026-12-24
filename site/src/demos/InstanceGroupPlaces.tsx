@@ -4,21 +4,21 @@ import { Glyph } from "../glyph";
 import { GROUP_HINT, PEERS } from "../pagePartsData";
 
 const PLACES = [
-  { id: "overview" as const, label: "Overview" },
-  { id: "page" as const, label: "Instances page" },
+  { id: "phone" as const, label: "Phone" },
+  { id: "wide" as const, label: "Wide window" },
 ];
 
 export default function InstanceGroupPlaces() {
-  const [place, setPlace] = useState<"overview" | "page">("overview");
+  const [place, setPlace] = useState<"phone" | "wide">("phone");
   const [said, setSaid] = useState("Nothing yet");
   const [lit, setLit] = useState(false);
   return (
     <div style={{ display: "grid", gap: 24, width: "100%" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-        <Selector label="Place" items={PLACES} value={place} onChange={setPlace} activation="manual" inline />
+        <Selector label="Window" items={PLACES} value={place} onChange={setPlace} activation="manual" inline />
         <Button label="Point at Tower" labelKey={null} onClick={() => setLit(!lit)} />
       </div>
-      <InstanceGroup title="Instances" hint={GROUP_HINT} place={place}>
+      <InstanceGroup title="Instances" hint={GROUP_HINT} sidebar={place === "wide"}>
         {PEERS.map((p, i) => (
           <InstanceCard
             key={p.id}

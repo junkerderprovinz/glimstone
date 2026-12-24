@@ -944,7 +944,7 @@ With a unit to pick inside the field, the dropdown's arrow and the two steppers 
 
 ## Instances: one card around an app's instance cards
 
-Each instance card stood on the page as a raised card of its own, so a page with four instances had four surfaces without a heading, and the (i) about Open sat on the first card as if it concerned that one alone. On an overview and in a phone's view the cards of an app stand in one card with a section badge, which carries the (i), and each is a filled group there like a sub-card. On the Instances page of a wide window they stand alone, since the page holds nothing else and a card around all of it is only a frame.
+Each instance card stood on the page as a raised card of its own, so a page with four instances had four surfaces without a heading, and the (i) about Open sat on the first card as if it concerned that one alone. In a phone's view the cards of an app stand in one card with a section badge, which carries the (i), and each is a filled group there like a sub-card. On the Instances page of a wide window they stand alone, since the page holds nothing else and a card around all of it is only a frame.
 
 ## Page parts: the list card, the page's head and the sidebar switch
 
@@ -958,6 +958,22 @@ A segment is a button, and a button must not hold a second thing to focus. An (i
 
 Columns of 24rem to 32rem never came narrower than 32rem, because the browser counts how many fit by the larger of the two. On a page with room for two cards one stood alone beside an empty half. The count now goes by 24rem and the cards share what is left. Two cards on a very wide page still keep the width of their columns, so they do not stretch across it as they once did.
 
-## Empty state: the buttons under a hint
+## Empty state: a picture that moves, and no hint
 
-The buttons of an empty card stood in its corner over the empty state, and only a card under 40rem gave them a line of their own. A hint is longer than a title, so beside two buttons it ran under them well above that width. With a hint the buttons take their own line at every width. Without one the card stays as tall as every other empty card.
+An empty card showed the bare glyph of its page over a title and a line that explained the list. The glyph looked like a picture that had not loaded, and the line was gone as soon as the list had its first entry, which is when somebody might still want it. The card shows a house picture, a title and its buttons, and the line moved into the (i) at the card's title. A page that is empty as a whole may still have one line, since it has no card title to hang an (i) on.
+
+## Field rows: the width comes from the content
+
+A field in a row used to fill whatever its name left, up to 24rem, so a number of three digits stood in a box as wide as an address, and a selector stretched over the whole card. A field takes what its content needs, and the fields of one card share the width of the widest, since boxes of five widths under each other look untidy. On a phone they drop under their names together and take the whole line. CSS alone cannot tell whether every row of a card still fits, so the rows are measured.
+
+## Text area: a label and an (i), never a sentence too
+
+The label of a field for several lines was a sentence, and an (i) beside it said the same at more length. It has a short label, the (i), and an example in the empty field.
+
+## Notifications: channels as tiles
+
+The channels stood in list rows with a small mark, while hosters, relays and sign-in services stood on tiles with the mark at full height. They are services too, so they take the same shape.
+
+## Overview: a summary of the instances, not their cards
+
+The overview carried every instance card, and the Instances page carried them again. The overview says in one line how many there are and which need a look, and leads to the page.

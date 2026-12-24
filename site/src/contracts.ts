@@ -325,6 +325,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "summary-line", when: "Nothing waits", then: "One sentence stands beside its mark, with its quiet line under it, and nothing else." },
       { id: "summary-needs", when: "Something waits", then: "Under the sentence, one card lists each need as its count, what it counts and its button, and a need that counts zero is left out." },
+      { id: "summary-action", keys: ["Enter"], when: "It has an action", then: "A quiet button stands at the end of the sentence, and under it where the two do not fit side by side." },
       { id: "summary-run", when: "A need's row or its button is pressed", then: "Its action runs once." },
       { id: "summary-never-ok", when: "The tone is ok while something waits", then: "The mark is the warning's." },
       { id: "summary-tiles", when: "It has tiles and something waits", then: "It is one card: the sentence on the left, and on the right a tile for each need that counts something, its count large in the state's colour on the state's wash, what it counts, and its action with a chevron, in light, dark and OLED." },
@@ -787,9 +788,8 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   InstanceGroup: {
     rows: [
-      { id: "instance-panel", when: "It stands on an overview", then: "The instance cards share one card whose badge names them and holds the (i), and no instance card has one." },
-      { id: "instance-page", when: "It stands on the Instances page of a window at least 48rem wide", then: "Each instance card stands alone on the page as a raised card. The title is a heading only a screen reader hears." },
-      { id: "instance-page-phone", when: "It stands on the Instances page of a narrower window", then: "The cards share one card, as on an overview." },
+      { id: "instance-panel", when: "The window is narrower than 48rem", then: "The instance cards share one card whose badge names them and holds the (i), and no instance card has one." },
+      { id: "instance-page", when: "The window is at least 48rem wide", then: "Each instance card stands alone on the page as a raised card. The title is a heading only a screen reader hears." },
     ],
   },
   ListCard: {
