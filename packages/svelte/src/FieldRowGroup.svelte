@@ -5,7 +5,7 @@
   export interface FieldRowGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "style" | "children"> {
     /** The FieldRows. */
     children: Snippet;
-    /** Rows side by side, each column lining up its own names. A `wide` row spans them all. */
+    /** Rows side by side. A `wide` row spans both columns. */
     columns?: 1 | 2;
     class?: string;
     style?: string;
@@ -13,14 +13,9 @@
 </script>
 
 <script lang="ts">
-  import { setContext } from "svelte";
-  import { FIELD_ROW_GROUP } from "./fieldName.js";
-
-  // Rows that share one column for their names, as wide as the longest, so fields
-  // that grow start at one edge. The rows stand directly inside it.
+  // The rows of a card or a window, one below the other with one gap, or in two
+  // columns. The rows stand directly inside it.
   let { children, columns, class: className, style, ...rest }: FieldRowGroupProps = $props();
-
-  setContext(FIELD_ROW_GROUP, true);
 </script>
 
 <div

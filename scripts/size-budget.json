@@ -8,8 +8,8 @@
     "brotli": 1489
   },
   "@glimstone/core": {
-    "gzip": 418304,
-    "brotli": 330752
+    "gzip": 419328,
+    "brotli": 331776
   },
   "@glimstone/react": {
     "gzip": 67584,
@@ -28,8 +28,8 @@
     "brotli": 68608
   },
   "plugin glimstone.js": {
-    "gzip": 440832,
-    "brotli": 350720
+    "gzip": 442368,
+    "brotli": 351744
   },
   "plugin fortress-card.js": {
     "gzip": 71680,

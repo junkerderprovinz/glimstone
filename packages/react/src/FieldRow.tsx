@@ -1,6 +1,6 @@
-import { useContext, useEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type HTMLAttributes, type ReactNode } from "react";
 import { pressRowControl, pressRowSwitch, watchRowStack, type PillTone } from "@glimstone/core";
-import { FieldRowContext, FieldRowGroupContext } from "./fieldName.ts";
+import { FieldRowContext } from "./fieldName.ts";
 import { InfoBubble } from "./InfoBubble.tsx";
 import { Pill } from "./Pill.tsx";
 
@@ -30,8 +30,7 @@ export function FieldRow({ label, drawn, hint, value, tone, wide, children, clas
   // A control in the row may take the row away before its click bubbles up,
   // which empties this ref, so the row's own click takes the row from the event.
   const row = useRef<HTMLDivElement>(null);
-  const inGroup = useContext(FieldRowGroupContext);
-  useEffect(() => watchRowStack(row.current!), []);
+  useLayoutEffect(() => watchRowStack(row.current!), []);
   const control =
     children ??
     (value !== undefined && (
@@ -57,7 +56,7 @@ export function FieldRow({ label, drawn, hint, value, tone, wide, children, clas
           </span>
           {hint && <InfoBubble tip={hint} />}
         </span>
-        {inGroup ? <span className="glim-field-row-controls">{control}</span> : control}
+        {control}
       </div>
     </FieldRowContext.Provider>
   );

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, onMounted, provide, shallowRef } from "vue";
+import { computed, onBeforeUnmount, onMounted, provide, shallowRef } from "vue";
 import { pressRowControl, pressRowSwitch, watchRowStack, type PillTone } from "@glimstone/core";
-import { FIELD_ROW, FIELD_ROW_GROUP } from "./fieldName";
+import { FIELD_ROW } from "./fieldName";
 import InfoBubble from "./InfoBubble.vue";
 import Pill from "./Pill.vue";
 
@@ -24,7 +24,6 @@ const props = defineProps<{
 
 provide(FIELD_ROW, computed(() => props.label));
 
-const inGroup = inject(FIELD_ROW_GROUP, false);
 // A control in the row may take the row away before its click bubbles up,
 // which empties this ref, so the row's own click takes the row from the event.
 const row = shallowRef<HTMLElement | null>(null);
@@ -39,12 +38,7 @@ onBeforeUnmount(() => unwatch?.());
       <span class="glim-field-row-label" @click="pressRowControl(row!)"><slot name="label">{{ label }}</slot></span>
       <InfoBubble v-if="hint" :tip="hint" />
     </span>
-    <span v-if="inGroup" class="glim-field-row-controls">
-      <slot>
-        <Pill v-if="value !== undefined" class="glim-num" :tone="tone">{{ value }}</Pill>
-      </slot>
-    </span>
-    <slot v-else>
+    <slot>
       <Pill v-if="value !== undefined" class="glim-num" :tone="tone">{{ value }}</Pill>
     </slot>
   </div>

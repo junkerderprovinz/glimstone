@@ -1,6 +1,6 @@
-import { children, onCleanup, onMount, Show, splitProps, useContext, type JSX } from "solid-js";
+import { children, onCleanup, onMount, Show, splitProps, type JSX } from "solid-js";
 import { pressRowControl, pressRowSwitch, watchRowStack, type PillTone } from "@glimstone/core";
-import { FieldRowContext, FieldRowGroupContext } from "./fieldName.ts";
+import { FieldRowContext } from "./fieldName.ts";
 import { InfoBubble } from "./InfoBubble.tsx";
 import { Pill } from "./Pill.tsx";
 
@@ -28,7 +28,6 @@ export interface FieldRowProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 
 
 export function FieldRow(props: FieldRowProps) {
   const [own, rest] = splitProps(props, ["label", "drawn", "hint", "value", "tone", "wide", "children", "class", "onClick"]);
-  const inGroup = useContext(FieldRowGroupContext);
   let row!: HTMLDivElement;
   onMount(() => onCleanup(watchRowStack(row)));
   return (
@@ -61,7 +60,7 @@ export function FieldRow(props: FieldRowProps) {
               </span>
               <Show when={own.hint}>{(hint) => <InfoBubble tip={hint()} />}</Show>
             </span>
-            {inGroup ? <span class="glim-field-row-controls">{control()}</span> : control()}
+            {control()}
           </div>
         );
       })()}

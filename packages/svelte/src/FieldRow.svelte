@@ -23,9 +23,9 @@
 </script>
 
 <script lang="ts">
-  import { getContext, setContext } from "svelte";
+  import { setContext } from "svelte";
   import { pressRowControl, pressRowSwitch, watchRowStack } from "@glimstone/core";
-  import { FIELD_ROW, FIELD_ROW_GROUP } from "./fieldName.js";
+  import { FIELD_ROW } from "./fieldName.js";
   import InfoBubble from "./InfoBubble.svelte";
   import Pill from "./Pill.svelte";
 
@@ -35,16 +35,11 @@
   let { label, drawn, hint, value, tone, wide, children, class: className, onclick, ...rest }: FieldRowProps = $props();
 
   setContext(FIELD_ROW, () => label);
-  const inGroup = getContext<boolean | undefined>(FIELD_ROW_GROUP) ?? false;
   // A control in the row may take the row away before its click bubbles up,
   // which empties this binding, so the row's own click takes the row from the event.
   let row: HTMLDivElement;
   $effect(() => watchRowStack(row));
 </script>
-
-{#snippet control()}
-  {#if children}{@render children()}{:else if value !== undefined}<Pill class="glim-num" {tone}>{value}</Pill>{/if}
-{/snippet}
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
@@ -62,5 +57,5 @@
     <span class="glim-field-row-label" onclick={() => pressRowControl(row)}>{#if drawn}{@render drawn()}{:else}{label}{/if}</span>
     {#if hint}<InfoBubble tip={hint} />{/if}
   </span>
-  {#if inGroup}<span class="glim-field-row-controls">{@render control()}</span>{:else}{@render control()}{/if}
+  {#if children}{@render children()}{:else if value !== undefined}<Pill class="glim-num" {tone}>{value}</Pill>{/if}
 </div>

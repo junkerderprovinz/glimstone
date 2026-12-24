@@ -11,6 +11,7 @@
 
 import { hueVars } from "./appearance.ts";
 import { hidesLabel, labelWidth, type ControlAxis, type LabelMode } from "./controls.ts";
+import { reportStripRoom } from "./field.ts";
 import { segmentFit, type SegmentFit } from "./segmentLayout.ts";
 
 /** "one" picks a single value, "many" toggles any number of them. */
@@ -430,7 +431,9 @@ export function watchSelectorFit(
     const fits = segmentFit(open, even, oneLine, gap, canSqueeze, canList);
     const row = fits.fit === "even" ? (even ?? 0) * segs.length : fits.fit === "content" ? oneLine.reduce((sum, w) => sum + w, 0) : 0;
     // A pixel over, so rounding cannot leave the last segment short of room.
-    const hug = row && row + gap * (segs.length - 1) + inset + 1;
+    const around = gap * (segs.length - 1) + inset + 1;
+    const hug = row && row + around;
+    reportStripRoom(track, Math.ceil(around + (pinWidth ? pinnedWidth(Math.max(...oneLine), segs.length, Infinity, gap) * segs.length : oneLine.reduce((sum, w) => sum + w, 0))));
     const next: SelectorLayout = { ...fits, pinned, hug };
     if (sameLayout(last, next)) return;
     last = next;

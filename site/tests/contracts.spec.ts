@@ -4397,36 +4397,42 @@ test.describe("FieldRow", () => {
     expect(ends).toBeLessThan(1);
   });
 
-  test("[row-widths] the fields of a card start on one line, a short one keeps its width", async ({ page }) => {
+  // Where a row's field stands: its width, whether it is beside the label, and what is left behind it.
+  const place = (rowsOf: Locator, name: string, field: string) =>
+    rowsOf.locator(".glim-field-row", { hasText: new RegExp(`^${name}`) }).evaluate((r, f) => {
+      const box = r.querySelector(f)!.getBoundingClientRect();
+      const label = r.querySelector(".glim-field-row-name")!.getBoundingClientRect();
+      const row = r.getBoundingClientRect();
+      return { width: Math.round(box.width), beside: box.top < label.bottom && box.left >= label.right, end: Math.round(row.right - box.right) || 0, row: Math.round(row.width) };
+    }, field);
+
+  test("[row-widths] the fields of a card share the width of the widest", async ({ page }) => {
     await open(page, "/components/field-row");
-    const place = (name: string, field: string) =>
-      rows(page).locator(".glim-field-row", { hasText: new RegExp(`^${name}`) }).evaluate((r, f) => {
-        const box = r.querySelector(f)!.getBoundingClientRect();
-        const name = r.querySelector(".glim-field-row-name")!.getBoundingClientRect();
-        return { width: Math.round(box.width), beside: box.left >= name.right, end: Math.round(r.getBoundingClientRect().right - box.right) };
-      }, field);
-    const row = await rows(page).locator(".glim-field-row").first().evaluate((r) => r.getBoundingClientRect().width);
-    const widest = Math.round(Math.min(24 * 16, row - 9 * 16));
-    for (const [name, field] of [["Name", "input"], ["Password", ".glim-secret"], ["Link", ".glim-copy"], ["Address", "input"], ["Share link", "input"], ["Keep", ".glim-select"]]) {
-      expect(await place(name, field), name).toEqual({ width: widest, beside: true, end: 0 });
+    for (const [name, field] of [["Name", "input"], ["Password", ".glim-secret"], ["Link", ".glim-copy"], ["Address", "input"], ["Keep", ".glim-select-trigger"], ["Copies", ".glim-num-field"], ["Zone", ".glim-combobox"]] as const) {
+      expect(await place(rows(page), name, field), name).toMatchObject({ width: 352, beside: true, end: 0 });
     }
-    const copies = await place("Copies", ".glim-num-wrap");
-    expect(copies.width).toBeLessThan(120);
-    expect(copies.end).toBe(0);
   });
 
-  test("[row-group] the names share one column", async ({ page }) => {
+  test("[row-strip] a selector is as wide as its labels and stands beside the row's", async ({ page }) => {
+    await open(page, "/components/field-row");
+    const strip = await place(rows(page), "Compression", '[data-glim="Selector"]');
+    expect(strip).toMatchObject({ beside: true, end: 0 });
+    expect(strip.width).toBeLessThan(320);
+    const cut = await rows(page).getByRole("radio").evaluateAll((all) => all.filter((s) => s.scrollWidth > s.clientWidth).length);
+    expect(cut).toBe(0);
+  });
+
+  test("[row-group] the fields of a group start at one edge", async ({ page }) => {
     await open(page, "/components/field-row");
     const group = stage(page, "FieldRowGroup");
     const lefts = await group.locator(".glim-field--grow").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
     expect(new Set(lefts).size).toBe(1);
-    const place = await group.locator(".glim-field-row", { hasText: /^Notify/ }).evaluate((r) => Math.round(r.getBoundingClientRect().right - r.querySelector("[role=switch]")!.getBoundingClientRect().right));
-    expect(place).toBe(0);
+    expect((await place(group, "Notify", "[role=switch]")).end).toBe(0);
     const hours = await group.locator(".glim-field-row", { hasText: /^Hours/ }).evaluate((r) => {
       const [a, b] = r.querySelectorAll("input");
       return Math.round(b.getBoundingClientRect().left - a.getBoundingClientRect().right);
     });
-    expect(hours).toBe(12);
+    expect(hours).toBe(16);
   });
 
   test("[row-group-columns] two columns line up their own names", async ({ page }) => {
@@ -4466,41 +4472,70 @@ test.describe("FieldRow", () => {
     expect(await off()).toBeLessThanOrEqual(1);
   });
 
-  test("[row-group-phone] on a phone the fields break together and a switch stays", async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 800 });
+  test("[row-stack] once one field has no room beside its label, every field goes under its own", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
     await open(page, "/components/field-row");
-    const row = stage(page, "FieldRowGroup").locator(".glim-field-row", { hasText: /^Replace with/ });
-    const look = await row.evaluate((r) => {
-      const box = r.getBoundingClientRect();
-      const field = r.querySelector("input")!.getBoundingClientRect();
-      return { display: getComputedStyle(r).display, inside: field.right <= box.right + 0.5 && field.left >= box.left - 0.5 };
-    });
-    expect(look).toEqual({ display: "flex", inside: true });
-    const under = (name: string, control: string) =>
-      stage(page, "FieldRowGroup").locator(".glim-field-row", { hasText: new RegExp(`^${name}`) }).evaluate((r, c) => r.querySelector(c)!.getBoundingClientRect().top >= r.querySelector(".glim-field-row-name")!.getBoundingClientRect().bottom, control);
-    await expect.poll(() => under("Find", "input")).toBe(true);
-    expect(await under("Replace with", "input")).toBe(true);
-    expect(await under("Password", "input")).toBe(true);
-    expect(await under("Notify", '[role="switch"]')).toBe(false);
+    const all = rows(page);
+    await expect.poll(async () => (await place(all, "Name", "input")).beside).toBe(false);
+    for (const [name, field] of [["Name", "input"], ["Compression", '[data-glim="Selector"]'], ["Keep", ".glim-select-trigger"], ["Copies", ".glim-num-field"], ["Volume", ".glim-slider"]] as const) {
+      const look = await place(all, name, field);
+      expect(look, name).toMatchObject({ beside: false, end: 0 });
+      expect(look.width, name).toBe(look.row);
+    }
+    expect(await all.locator(".glim-field-row").first().evaluate((r) => r.clientWidth - r.parentElement!.clientWidth)).toBeLessThanOrEqual(0);
+    expect((await place(all, "Notify", '[role="switch"]')).beside).toBe(true);
+    expect((await place(all, "Last run", ".glim-pill")).beside).toBe(true);
+    const gaps = await all.locator(".glim-field-row[data-stacked]").evaluateAll((found) =>
+      found.flatMap((r) => {
+        const next = r.nextElementSibling?.querySelector(".glim-field-row-name")?.getBoundingClientRect();
+        const [name, field] = [r.firstElementChild!.getBoundingClientRect(), r.lastElementChild!.getBoundingClientRect()];
+        return next ? [{ own: field.top - name.bottom, next: next.top - field.bottom }] : [];
+      }),
+    );
+    expect(gaps.length).toBeGreaterThan(2);
+    for (const gap of gaps) expect(gap.next).toBeGreaterThan(1.5 * gap.own);
   });
 
-  test("[row-narrow] without room the control moves under the label", async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 800 });
+  test("[row-stack-card] the card's own width decides, whatever the window's", async ({ page }) => {
     await open(page, "/components/field-row");
-    // Narrower than a name and the smallest field side by side.
-    await rows(page).locator(".glim-field-row").first().evaluate((r) => (r.parentElement!.style.width = "200px"));
-    const row = rows(page).locator(".glim-field-row", { hasText: "Address" });
-    const place = await row.evaluate((r) => {
-      const name = r.querySelector(".glim-field-row-name")!.getBoundingClientRect();
-      const field = r.querySelector("input")!.getBoundingClientRect();
-      return { under: field.top >= name.bottom, end: Math.abs(field.right - r.getBoundingClientRect().right), inside: field.left >= r.getBoundingClientRect().left };
+    const all = rows(page);
+    const box = all.locator(".glim-field-row").first();
+    const set = (width: string) => box.evaluate((r, w) => (r.parentElement!.style.width = w), width);
+    await set("260px");
+    await expect.poll(async () => (await place(all, "Name", "input")).beside).toBe(false);
+    await expect.poll(async () => (await place(all, "Compression", '[data-glim="Selector"]')).beside).toBe(false);
+    await set("100%");
+    await expect.poll(async () => (await place(all, "Name", "input")).beside).toBe(true);
+    await expect.poll(async () => (await place(all, "Compression", '[data-glim="Selector"]')).beside).toBe(true);
+  });
+
+  test("[row-long-name] a long label runs onto a second line beside its switch", async ({ page }) => {
+    await open(page, "/components/field-row");
+    const row = rows(page).locator(".glim-field-row", { hasText: /^Notify/ });
+    await row.evaluate((r) => {
+      (r as HTMLElement).style.width = "200px";
+      r.querySelector(".glim-field-row-label")!.textContent = "Notify me each time a job ends early";
     });
-    expect(place.under).toBe(true);
-    expect(place.end).toBeLessThan(1);
-    expect(place.inside).toBe(true);
+    const look = await place(rows(page), "Notify", '[role="switch"]');
+    expect(look).toMatchObject({ beside: true, end: 0 });
+    expect((await row.boundingBox())!.height).toBeGreaterThan(36);
+  });
+
+  test("[row-narrow] without room the control moves under the label and comes back", async ({ page }) => {
+    await open(page, "/components/text-field");
+    const demo = stage(page, "FieldErrors");
+    const row = demo.locator(".glim-field-row");
+    const look = () =>
+      row.evaluate((r) => {
+        const field = r.querySelector("input")!.getBoundingClientRect();
+        return { under: field.top >= r.querySelector(".glim-field-row-name")!.getBoundingClientRect().bottom, whole: Math.round(field.width) === Math.round(r.getBoundingClientRect().width) };
+      });
+    const set = (width: string) => row.evaluate((r, w) => (r.parentElement!.style.width = w), width);
+    await set("200px");
+    await expect.poll(look).toEqual({ under: true, whole: true });
     await expect(row).toHaveAttribute("data-stacked", "");
-    const full = await row.evaluate((r) => Math.round(r.getBoundingClientRect().width - r.querySelector("input")!.getBoundingClientRect().width));
-    expect(full).toBe(0);
+    await set("480px");
+    await expect.poll(look).toEqual({ under: false, whole: false });
   });
 });
 
@@ -4554,12 +4589,11 @@ test.describe("PathField", () => {
 
   test("[path-width] the widths", async ({ page }) => {
     await open(page, "/components/path-field");
-    // In a row it fills the line the row's fields share, as a text field does.
+    // The rows of the card share one width, so the short one is as wide as the rest.
     const look = await demo(page).locator(".glim-field-row", { hasText: "Short" }).evaluate((r) => ({
       path: Math.round(r.querySelector(".glim-path")!.getBoundingClientRect().width),
-      row: r.getBoundingClientRect().width,
     }));
-    expect(look.path).toBe(Math.round(Math.min(24 * 16, look.row - 9 * 16)));
+    expect(look.path).toBe(384);
   });
 
   test("[path-narrow] little room leaves the glyph alone", async ({ page }) => {
@@ -5731,7 +5765,7 @@ test.describe("RegionPicker", () => {
     await open(page, "/components/region-picker");
     const root = demo(page).locator('[data-glim="RegionPicker"]');
     await expect(root).toHaveClass(/glim-select/);
-    expect(await root.evaluate((el) => !!el.parentElement?.matches(".glim-field-row, .glim-field-row-controls"))).toBe(true);
+    expect(await root.evaluate((el) => !!el.parentElement?.matches(".glim-field-row"))).toBe(true);
     const select = await root.evaluate((el) => el.getBoundingClientRect().width);
     const row = await root.evaluate((el) => el.parentElement!.getBoundingClientRect().width);
     expect(select).toBeGreaterThan(row / 3);

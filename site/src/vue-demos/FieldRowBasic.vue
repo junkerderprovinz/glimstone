@@ -66,7 +66,7 @@ const to = ref<string | null>("17:00");
       <TextField v-model="address" width="wide" mono />
     </FieldRow>
     <FieldRow label="Share link">
-      <TextField model-value="https://bottich/s/3f9a" width="grow" mono />
+      <TextField model-value="https://bottich/s/3f9a" width="wide" mono />
     </FieldRow>
     <FieldRow label="Hours">
       <TimePicker v-model="from" label="From" :minute-step="15" />

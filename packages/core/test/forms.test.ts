@@ -42,12 +42,8 @@ test('a text area grows with its text from three lines to ten, without a grip', 
   assert.match(declared(area, 'max-height')!, /^calc\(10lh /);
 });
 
-test('a field in a row fills what the name leaves, up to the widest width, past a shared name column', () => {
-  const row = body('.glim-field-row');
-  assert.equal(declared(row, '--field-row-name'), '9rem');
-  assert.equal(declared(row, '--field-row-max'), '24rem');
-  assert.match(css, /max-width: max\(min\(var\(--field-row-max\), 100% - var\(--field-row-name\)\), min\(var\(--field-row-min\), 100%\)\);/);
-  assert.match(css, /\.glim-field-row\[data-stacked\][^{]*\{\s*max-width: none;/);
+test('a field in a row takes the width its card shares, or its own where nothing measured the card', () => {
+  assert.match(css, /width: var\(--field-row-w, var\(--field-own, 16rem\)\);/);
 });
 
 test('a row with a switch is one target and shows it under the pointer', () => {

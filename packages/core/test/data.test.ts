@@ -174,8 +174,7 @@ test('the buttons of an empty card take a line of their own in a card too narrow
 });
 
 test('the line under a repeated password stands at the end of the row, as the one under the password does', () => {
-  const rows = ':is(.glim-field-row, .glim-field-row-controls)';
-  assert.equal(declared(`${rows} > .glim-secret-confirm .glim-field-error`, 'justify-content'), declared(`${rows} > .glim-field-error`, 'justify-content'));
+  assert.equal(declared('.glim-field-row > .glim-secret-confirm .glim-field-error', 'justify-content'), declared('.glim-field-row > .glim-field-error', 'justify-content'));
 });
 
 test('a card that fills drops the layout of the empty one in a WebKit that keeps a stale :has()', () => {

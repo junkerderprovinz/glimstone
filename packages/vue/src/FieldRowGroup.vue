@@ -1,14 +1,10 @@
 <script setup lang="ts">
-import { provide } from "vue";
-import { FIELD_ROW_GROUP } from "./fieldName";
-
-// Rows that share one column for their names, as wide as the longest, so fields
-// that grow start at one edge. The rows stand directly inside it.
+// The rows of a card or a window, one below the other with one gap, or in two
+// columns. The rows stand directly inside it.
 defineProps<{
-  /** Rows side by side, each column lining up its own names. A `wide` row spans them all. */
+  /** Rows side by side. A `wide` row spans both columns. */
   columns?: 1 | 2;
 }>();
-provide(FIELD_ROW_GROUP, true);
 </script>
 
 <template>

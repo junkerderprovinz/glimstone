@@ -61,7 +61,7 @@ export default function FieldRowBasic() {
         <TextField width="wide" mono defaultValue="smb://bottich/media" />
       </FieldRow>
       <FieldRow label="Share link">
-        <TextField width="grow" mono defaultValue="https://bottich/s/3f9a" />
+        <TextField width="wide" mono defaultValue="https://bottich/s/3f9a" />
       </FieldRow>
       <FieldRow label="Hours">
         <TimePicker label="From" value={from} onChange={setFrom} minuteStep={15} />

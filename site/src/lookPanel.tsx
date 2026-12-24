@@ -70,13 +70,10 @@ export function LookPanel() {
                   label={label}
                   hint={typeof hint === "function" ? hint(look) : hint}
                   data-axis={id}
-                  data-kind={kind}
                   className={hue === undefined ? undefined : "glim-hue"}
                   style={hue === undefined ? undefined : (hueVars(hue) as CSSProperties)}
                 >
-                  {/* A choice names its own strip, which then spans the row instead of
-                      hugging its end, at the small scale a settings row gives it. */}
-                  {kind === "choice" ? <Control label={label} size="sm" /> : <Control />}
+                  {kind === "choice" ? <Control size="sm" /> : <Control />}
                 </FieldRow>
               ))}
             </FieldRowGroup>
