@@ -47,7 +47,6 @@ body { margin: 0; }
   gap: 2rem;
   min-width: 0;
 }
-.text { margin: 0; color: var(--stone-text-sub); font-size: var(--text-body); }
 .under > button { width: 100%; }
 
 /* The bottom bar: transparent over the app's ground, with its card inset. */

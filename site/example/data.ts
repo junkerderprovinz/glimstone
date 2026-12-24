@@ -13,6 +13,14 @@ export const FOLDERS: Folder[] = [
   { name: "Projects from the old laptop and the year before", path: "/data/projects", size: "2.4 GB" },
 ];
 
+export interface Backup {
+  name: string;
+  path: string;
+  size: string;
+}
+
+export const SIZE_UNITS: UnitChoice<string>[] = ["MB", "GB"].map((unit) => ({ value: unit, label: unit }));
+
 export interface Instance {
   id: string;
   name: string;

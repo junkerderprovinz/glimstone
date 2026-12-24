@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { DESKTOP_QUERY, mediaMatches, notifyCardTextEn, subscribeMedia } from "@glimstone/core";
+import { DESKTOP_QUERY, FOLDER_WINDOW_TEXT, mediaMatches, notifyCardTextEn, subscribeMedia } from "@glimstone/core";
 import { NOTIFY_PROVIDERS } from "@glimstone/core/notifyProviders";
 import {
   Badge,
@@ -16,6 +16,7 @@ import {
   ListRow,
   NotifyCard,
   PageHead,
+  PathField,
   Selector,
   SettingsNav,
   SidebarCard,
@@ -28,11 +29,12 @@ import {
   useLabelMode,
   Window,
 } from "@glimstone/react";
+import { FOLDER_START, browseFolders, makeFolder } from "../src/folderData";
 import { Glyph } from "../src/glyph";
 import { LOOK_AXES, LOOK_GROUPS } from "../src/lookAxes";
 import { useLook } from "../src/look";
 import { demoNotify } from "../src/notifyData";
-import { ADD_PLACES, CHANNELS, CONFLICTS, EVENTS, FOLDERS, INSTANCES, timeUnits, type AddPlace, type Folder, type Instance, type TimeUnit } from "./data";
+import { ADD_PLACES, CHANNELS, CONFLICTS, EVENTS, FOLDERS, INSTANCES, SIZE_UNITS, timeUnits, type AddPlace, type Backup, type Folder, type Instance, type TimeUnit } from "./data";
 
 const WINDOW_TEXT = { cancel: "Cancel", close: "Close" };
 const LOGO = <Glyph name="IconBolt" size={36} />;
@@ -66,10 +68,10 @@ function Head({ title, line, children }: { title: string; line?: string; childre
   );
 }
 
-function Instances({ list, place, onRemove }: { list: Instance[]; place: "overview" | "page"; onRemove?: (id: string) => void }) {
+function Instances({ list, onRemove }: { list: Instance[]; onRemove: (id: string) => void }) {
   const desktop = useDesktop();
   return (
-    <InstanceGroup title="Instances" hint={GROUP_HINT} place={place} hueIndex={0}>
+    <InstanceGroup title="Instances" hint={GROUP_HINT} hueIndex={0}>
       {list.map((p, i) => (
         <InstanceCard
           key={p.id}
@@ -87,7 +89,7 @@ function Instances({ list, place, onRemove }: { list: Instance[]; place: "overvi
           figures={p.figures}
           problem={p.problem}
           note={p.note}
-          actions={onRemove && !p.own && <ConfirmButton label="Remove" labelKey="remove" onConfirm={() => onRemove(p.id)} />}
+          actions={!p.own && <ConfirmButton label="Remove" labelKey="remove" onConfirm={() => onRemove(p.id)} />}
           onOpen={p.opens ? () => go(`/instances/${p.id}`) : undefined}
           opensWhole={!desktop}
           hueIndex={i}
@@ -97,27 +99,96 @@ function Instances({ list, place, onRemove }: { list: Instance[]; place: "overvi
   );
 }
 
+function InstanceSummary({ list }: { list: Instance[] }) {
+  const need = (state: "fail" | "warn", one: string, more: string) => {
+    const found = list.filter((p) => p.state.tone === state);
+    return {
+      count: found.length,
+      tone: state,
+      label: `${found.length === 1 ? one : more}: ${found.map((p) => p.name).join(", ")}`,
+      action: { label: "Open", labelKey: "open", onClick: () => go(found.length === 1 ? `/instances/${found[0]!.id}` : "/instances") },
+    };
+  };
+  const needs = [need("fail", "instance does not answer", "instances do not answer"), need("warn", "instance waits for your approval", "instances wait for your approval")];
+  const open = needs[0]!.count + needs[1]!.count;
+  return (
+    <StatusSummary
+      tone={open ? "warn" : "ok"}
+      title={open ? `${open} of ${list.length} instances ${open === 1 ? "needs" : "need"} a look` : `All ${list.length} instances answer`}
+      detail={open ? "The others answer and are in step." : "Every folder is in step."}
+      action={{ label: "All instances", labelKey: null, glyph: <Glyph name="IconServer" />, onClick: () => go("/instances") }}
+      needs={needs}
+    />
+  );
+}
+
 interface FolderList {
   folders: Folder[];
-  add: (name: string) => void;
+  add: (folder: Folder) => void;
   remove: (folder: Folder) => void;
   addPlace: AddPlace;
 }
 
-interface NameWindowProps {
-  title: string;
-  value?: string;
-  action: { label: string; labelKey: "add" | "save" };
-  onDone: (name: string) => void;
-  onClose: () => void;
+const FOLDER_PICKER = { browse: browseFolders, makeFolder, text: FOLDER_WINDOW_TEXT };
+
+function FolderAddWindow({ onAdd, onClose }: { onAdd: (folder: Folder) => void; onClose: () => void }) {
+  const [name, setName] = useState("");
+  const [path, setPath] = useState(FOLDER_START);
+  const [limit, setLimit] = useState({ amount: 0, unit: "GB" });
+  const [hidden, setHidden] = useState(false);
+  const add = () => onAdd({ name: name.trim(), path, size: "0 B" });
+  return (
+    <Window title="Add folder" text={WINDOW_TEXT} closeOnBackdrop={!name} actions={[{ label: "Add", labelKey: "add", primary: true, disabled: !name.trim() || !path, onClick: add }]} onClose={onClose}>
+      <FieldRowGroup>
+        <FieldRow label="Name">
+          <TextField value={name} onChange={(e) => setName(e.target.value)} />
+        </FieldRow>
+        <FieldRow label="Folder">
+          <PathField value={path} onChange={setPath} folders={FOLDER_PICKER} text={{ pick: "Browse" }} />
+        </FieldRow>
+        <FieldRow label="Largest file" hint="Bigger files stay on their device. 0 sets no limit.">
+          <UnitField value={limit.amount} onChange={(amount) => setLimit({ ...limit, amount })} unit={limit.unit} onUnitChange={(unit) => setLimit({ ...limit, unit })} units={SIZE_UNITS} unitLabel="Unit" />
+        </FieldRow>
+        <FieldRow label="Hidden files too">
+          <Toggle checked={hidden} onChange={setHidden} />
+        </FieldRow>
+      </FieldRowGroup>
+    </Window>
+  );
 }
 
-function NameWindow({ title, value = "", action, onDone, onClose }: NameWindowProps) {
+function BackupAddWindow({ onAdd, onClose }: { onAdd: (backup: Backup) => void; onClose: () => void }) {
+  const [name, setName] = useState("");
+  const [path, setPath] = useState(FOLDER_START);
+  const [keep, setKeep] = useState({ amount: 30, unit: "day" as TimeUnit });
+  const [versions, setVersions] = useState(true);
+  const add = () => onAdd({ name: name.trim(), path, size: "48 KB" });
+  return (
+    <Window title="Add backup" text={WINDOW_TEXT} closeOnBackdrop={!name} actions={[{ label: "Add", labelKey: "add", primary: true, disabled: !name.trim() || !path, onClick: add }]} onClose={onClose}>
+      <FieldRowGroup>
+        <FieldRow label="Name">
+          <TextField value={name} onChange={(e) => setName(e.target.value)} />
+        </FieldRow>
+        <FieldRow label="Folder">
+          <PathField value={path} onChange={setPath} folders={FOLDER_PICKER} text={{ pick: "Browse" }} />
+        </FieldRow>
+        <FieldRow label="Keep for" hint="0 keeps it until you remove it.">
+          <UnitField value={keep.amount} onChange={(amount) => setKeep({ ...keep, amount })} unit={keep.unit} onUnitChange={(unit) => setKeep({ ...keep, unit })} units={timeUnits(keep.amount, ["day", "week"])} unitLabel="Unit" />
+        </FieldRow>
+        <FieldRow label="Old versions too">
+          <Toggle checked={versions} onChange={setVersions} />
+        </FieldRow>
+      </FieldRowGroup>
+    </Window>
+  );
+}
+
+function RenameWindow({ value, onDone, onClose }: { value: string; onDone: (name: string) => void; onClose: () => void }) {
   const [name, setName] = useState(value);
   return (
-    <Window title={title} text={WINDOW_TEXT} closeOnBackdrop={name === value} actions={[{ ...action, primary: true, disabled: !name.trim(), onClick: () => onDone(name.trim()) }]} onClose={onClose}>
+    <Window title="Edit instance" text={WINDOW_TEXT} closeOnBackdrop={name === value} actions={[{ label: "Save", labelKey: "save", primary: true, disabled: !name.trim(), onClick: () => onDone(name.trim()) }]} onClose={onClose}>
       <FieldRow label="Name">
-        <TextField width="medium" value={name} onChange={(e) => setName(e.target.value)} />
+        <TextField value={name} onChange={(e) => setName(e.target.value)} />
       </FieldRow>
     </Window>
   );
@@ -136,7 +207,7 @@ function Folders({ folders, add, remove, addPlace }: FolderList) {
         hint="What the devices keep in step."
         empty={folders.length === 0}
         emptyTitle="No folders yet"
-        glyph={<Glyph name="IconFolder" />}
+        art="empty-shares"
         search={<GlyphField glyph={<Glyph name="IconSearch" />} label="Filter folders" value={filter} onChange={(e) => setFilter(e.target.value)} />}
         noMatch={shown.length === 0 ? "No folder matches" : undefined}
         onAdd={under ? undefined : open}
@@ -159,7 +230,7 @@ function Folders({ folders, add, remove, addPlace }: FolderList) {
           <Button label="Add folder" labelKey="add" onClick={open} />
         </div>
       )}
-      {adding && <NameWindow title="Add folder" action={{ label: "Add", labelKey: "add" }} onDone={add} onClose={() => setAdding(false)} />}
+      {adding && <FolderAddWindow onAdd={add} onClose={() => setAdding(false)} />}
     </>
   );
 }
@@ -167,8 +238,9 @@ function Folders({ folders, add, remove, addPlace }: FolderList) {
 function AddPlaceCard({ place, onPlace }: { place: AddPlace; onPlace: (place: AddPlace) => void }) {
   return (
     <Card title="Open question" hueIndex={2}>
-      <p className="text">Where does Add stand in a list that has entries? The choice below moves it in the list above.</p>
-      <Selector label="Where Add stands" items={ADD_PLACES} value={place} onChange={onPlace} activation="manual" />
+      <FieldRow label="Where Add stands" hint="In a list that has entries. The choice moves Add in the list above.">
+        <Selector items={ADD_PLACES} value={place} onChange={onPlace} activation="manual" size="sm" />
+      </FieldRow>
     </Card>
   );
 }
@@ -180,8 +252,8 @@ function SyncCard() {
   return (
     <Card title="Sync" hueIndex={2}>
       <FieldRowGroup>
-        <FieldRow label="When both sides changed" wide>
-          <Selector label="When both sides changed" items={CONFLICTS} value={conflict} onChange={setConflict} activation="manual" size="sm" />
+        <FieldRow label="When both sides changed">
+          <Selector items={CONFLICTS} value={conflict} onChange={setConflict} activation="manual" size="sm" />
         </FieldRow>
         <FieldRow label="Look for changes every">
           <UnitField value={every.amount} onChange={(amount) => setEvery({ ...every, amount })} unit={every.unit} onUnitChange={(unit) => setEvery({ ...every, unit })} units={timeUnits(every.amount, ["minute", "hour", "day"])} unitLabel="Unit" min={1} />
@@ -199,12 +271,11 @@ function ExclusionsCard() {
   return (
     <Card title="Exclusions" hueIndex={3}>
       <TextArea
-        label="Exclusions"
+        label="Patterns"
         mono
         rows={3}
-        intro="Files and folders, one pattern per line"
         placeholder={"*.tmp\n**/cache/**"}
-        hint="*.tmp matches every file with that extension, **/cache/** everything in folders named cache."
+        hint="One pattern per line, for files and folders. *.tmp matches every file with that extension, **/cache/** everything in folders named cache."
         value={text}
         onChange={(e) => setText(e.target.value)}
       />
@@ -217,9 +288,9 @@ function LookCards() {
   return LOOK_GROUPS.map((group, i) => (
     <Card key={group} title={group} hueIndex={i}>
       <FieldRowGroup>
-        {LOOK_AXES.filter((a) => a.group === group && (a.shown?.(look) ?? true)).map(({ id, label, hint, kind, Control }) => (
-          <FieldRow key={id} label={label} hint={typeof hint === "function" ? hint(look) : hint} wide={kind === "choice"}>
-            {kind === "choice" ? <Control label={label} size="sm" /> : <Control />}
+        {LOOK_AXES.filter((a) => a.group === group && (a.shown?.(look) ?? true)).map(({ id, label, hint, Control }) => (
+          <FieldRow key={id} label={label} hint={typeof hint === "function" ? hint(look) : hint}>
+            <Control size="sm" />
           </FieldRow>
         ))}
       </FieldRowGroup>
@@ -233,24 +304,28 @@ function NotificationsPage() {
 }
 
 function BackupsCard() {
-  const [backups, setBackups] = useState<string[]>([]);
-  const add = () => setBackups((all) => [...all, `Backup ${all.length + 1}`]);
+  const [backups, setBackups] = useState<Backup[]>([]);
+  const [adding, setAdding] = useState(false);
+  const add = (backup: Backup) => setBackups((all) => [...all, backup]);
   return (
-    <ListCard
-      title="Backups"
-      empty={backups.length === 0}
-      emptyTitle="No backups yet"
-      emptyHint="A backup holds the folders, the instances and these settings."
-      glyph={<Glyph name="IconArchive" />}
-      actions={backups.length === 0 && <Button label="Import" labelKey="import" onClick={add} />}
-      onAdd={add}
-      addLabel="Add backup"
-      hueIndex={0}
-    >
-      {backups.map((b) => (
-        <ListRow key={b} name={b} meta="Today, 10:30" value="48 KB" tile={<Glyph name="IconArchive" />} remove={{ label: "Remove", labelKey: "remove", onClick: () => setBackups((all) => all.filter((x) => x !== b)) }} />
-      ))}
-    </ListCard>
+    <>
+      <ListCard
+        title="Backups"
+        hint="A backup holds the folders, the instances and these settings."
+        empty={backups.length === 0}
+        emptyTitle="No backups yet"
+        art="empty-backups"
+        actions={backups.length === 0 && <Button label="Import" labelKey="import" onClick={() => add({ name: "Before the move", path: FOLDER_START, size: "48 KB" })} />}
+        onAdd={() => setAdding(true)}
+        addLabel="Add backup"
+        hueIndex={0}
+      >
+        {backups.map((b) => (
+          <ListRow key={b.name} name={b.name} meta={b.path} value={b.size} tile={<Glyph name="IconArchive" />} remove={{ label: "Remove", labelKey: "remove", onClick: () => setBackups((all) => all.filter((x) => x !== b)) }} />
+        ))}
+      </ListCard>
+      {adding && <BackupAddWindow onAdd={add} onClose={() => setAdding(false)} />}
+    </>
   );
 }
 
@@ -285,7 +360,7 @@ export function App() {
 
   const list: FolderList = {
     folders,
-    add: (name) => setFolders((all) => [...all, { name, path: `/data/${name.toLowerCase()}`, size: "0 B" }]),
+    add: (folder) => setFolders((all) => [...all, folder]),
     remove: (folder) => setFolders((all) => all.filter((f) => f !== folder)),
     addPlace,
   };
@@ -321,10 +396,8 @@ export function App() {
           </Card>
         )}
         {peer && renaming && (
-          <NameWindow
-            title="Edit instance"
+          <RenameWindow
             value={peer.name}
-            action={{ label: "Save", labelKey: "save" }}
             onDone={(name) => setInstances((all) => all.map((p) => (p === peer ? { ...p, name } : p)))}
             onClose={() => setRenaming(false)}
           />
@@ -335,7 +408,7 @@ export function App() {
     page = (
       <>
         <Head title="Instances" />
-        <Instances list={instances} place="page" onRemove={drop} />
+        <Instances list={instances} onRemove={drop} />
       </>
     );
   } else if (area === "settings") {
@@ -353,7 +426,7 @@ export function App() {
             {part === "folders" && <ExclusionsCard />}
             {part === "instances" && (
               <SidebarCard checked={pinned.instances} onChange={(on) => setPinned({ ...pinned, instances: on })} name="Instances" onOpen={() => go("/instances")} hueIndex={0}>
-                <Instances list={instances} place="page" onRemove={drop} />
+                <Instances list={instances} onRemove={drop} />
               </SidebarCard>
             )}
             {part === "notifications" && <NotificationsPage />}
@@ -369,8 +442,7 @@ export function App() {
         <Head title="Overview" line={`Last sync ${synced}`}>
           <IconButton tip="Sync now" glyph={<Glyph name="IconRefresh" />} onClick={() => setSynced("just now")} />
         </Head>
-        <StatusSummary tone="warn" title="The laptop has not answered since yesterday" detail="Everything else is in step." />
-        <Instances list={instances} place="overview" />
+        <InstanceSummary list={instances} />
       </>
     );
   }
