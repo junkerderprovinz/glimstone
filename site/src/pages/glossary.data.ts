@@ -550,7 +550,6 @@ export const GLOSSARY: GlossarySection[] = [
         id: "speed-unit-choice",
         en: "Speed unit",
         de: "Tempoeinheit",
-        proposal: true,
         code: ["SpeedUnitChoice", "SpeedUnit", "formatRate"],
         components: ["SpeedUnitChoice"],
         text: {
