@@ -858,8 +858,9 @@ export function signInTileCards(s: SignInTileState, cards: readonly SignInTileCa
 
 /**
  * Whether the question before sensitive changes goes with the password. It
- * does wherever the tile draws both, since the question is about the password. An open app has nothing to ask yet, and with the sign-in off only
- * whoever signs in may change it.
+ * does wherever the tile draws both, since the question is about the password.
+ * An open app has nothing to ask yet, and with the sign-in off only whoever
+ * signs in may change it.
  */
 export function signInPasswordAsks(s: SignInTileState, cards: readonly SignInTileCard[]): boolean {
   return cards.includes("password") && cards.includes("askPassword") && s.me?.via !== "open" && s.me?.via !== "noSignIn" && s.settings !== null;
