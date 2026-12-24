@@ -23,8 +23,9 @@ test('every language names the one button of a card', () => {
   assert.equal(componentText('de').instanceCard.open, 'Öffnen');
 });
 
-test('the cards of one grid share the tallest card\'s height and a card alone is as tall as its content', () => {
-  assert.match(CSS, /\.glim-instance-grid \{[^}]*display: grid;[^}]*grid-auto-rows: 1fr;/);
+test('cards side by side share the tallest card\'s height, and in a single column each is as tall as its content', () => {
+  assert.doesNotMatch(CSS.match(/\n  \.glim-instance-grid \{([^}]*)\}/)![1]!, /grid-auto-rows/);
+  assert.match(CSS, /@media \(min-width: 68rem\) \{\s*\.glim-instance-grid \{ grid-auto-rows: 1fr; \}/);
   assert.doesNotMatch(CSS, /\.glim-instance \{[^}]*height: 100%/);
 });
 

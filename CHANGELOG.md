@@ -2,6 +2,30 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🧩 Adopting apps
+
+- **An app with its own copy of `tokens.css` takes it again.** The wheels need the new rules.
+- **An app with its own words for `TimePicker`** adds `cancel` and `apply`.
+
+## ✨ Added
+
+- **On a phone you set a time with two wheels.** In windows up to 600 px, `TimePicker` and `TimeRangePicker` open a sheet with one wheel for the hours and one for the minutes. The new time counts once you press Apply. Wider windows keep the clock face.
+- **`GlimTimePicker` brings the same to Compose,** with wheels on a phone and the clock face on a tablet.
+
+## 🎨 Design
+
+- **A long page title wraps on a phone,** so you can read all of it.
+- **The button of a status summary is only as wide as its word.** The sentence beside it gets the room.
+- **Instance cards one below another are each as tall as what they hold.** Side by side they still line up.
+- **A narrow instance card without rows has the same room under its buttons** as one with rows.
+
+## 🐛 Fixed
+
+- **The clock face stays on the screen in Firefox** on pages that read from right to left.
+- **Escape closes a sheet over a window first,** and the window stays open.
+
 ## 5.3.6 - 2026-12-24
 
 Apps kept building the same cards by hand, and each one came out a little different. The cards now come ready made, and they brought a moving picture for every empty list.

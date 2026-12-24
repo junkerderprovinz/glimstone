@@ -7499,13 +7499,12 @@
     gap: var(--space-3);
   }
   .glim-page-head-title {
+    min-width: 0;
     margin: 0;
-    overflow: hidden;
     font-size: var(--text-status);
     font-weight: 600;
     line-height: 1.75rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
   .glim-page-head-line {
     margin: 0;
@@ -7636,7 +7635,11 @@
     border-radius: var(--radius-control);
   }
   .glim-status-summary-line > div { flex: 1 1 12rem; }
-  .glim-status-summary-line > .glim-btn { margin-inline-start: auto; }
+  /* Only as wide as its word, so the sentence keeps the room on a phone. */
+  .glim-status-summary-line > .glim-btn {
+    min-width: 0;
+    margin-inline-start: auto;
+  }
   .glim-status-summary-mark > svg {
     width: var(--glyph-l);
     height: var(--glyph-l);
@@ -9847,7 +9850,10 @@
   .glim-instance > .glim-instance-acts { grid-column: 2; }
   /* Without rows the head fills the card, so its foot stands at the bottom
      of a card a taller neighbour stretches. With rows only the foot moves down. */
-  .glim-instance-top:last-child > .glim-instance-main { grid-row: 1 / -1; }
+  .glim-instance-top:last-child > .glim-instance-main {
+    grid-row: 1 / -1;
+    padding-bottom: var(--space-7);
+  }
   .glim-instance > .glim-instance-acts { align-self: end; }
   /* A badge stays a size below the buttons, as on a connected service. */
   .glim-instance-badges .glim-badge {
@@ -9940,13 +9946,16 @@
     font-size: var(--text-subline);
   }
 
-  /* The cards of one app. Every row takes the tallest card's height, so the
-     cards of an app line up, and each app's grid keeps a height of its own. */
+  /* The cards of one app. Side by side, every row takes the tallest card's height,
+     so the cards line up, and each app's grid keeps a height of its own. */
   .glim-instance-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
-    grid-auto-rows: 1fr;
     gap: var(--space-8);
+  }
+  /* In a single column the same height for all would only leave holes. */
+  @media (min-width: 68rem) {
+    .glim-instance-grid { grid-auto-rows: 1fr; }
   }
 
   /* The roles one instance fills for another, a row of small toggles that
