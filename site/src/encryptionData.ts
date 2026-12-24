@@ -1,6 +1,6 @@
 // A made-up app for the encryption and password demos. It makes five
 // recovery codes at a time and starts without a password.
-import { componentText, type AppPasswordAnswer, type EncryptionKey } from "@glimstone/core";
+import { componentText, type AppPasswordAnswer, type EncryptionCodesAnswer, type EncryptionKey } from "@glimstone/core";
 
 export const KEY_TEXT = componentText("en").encryptionCard;
 
@@ -18,6 +18,26 @@ const CODES = ["7K2M9-QW4XR-B6TNH", "H3T8N-PZ6CV-M4RKD", "R9D2F-K7MBX-W3QJP", "W
 
 export function demoCodes(): Promise<readonly string[]> {
   return new Promise((done) => setTimeout(() => done(CODES), 300));
+}
+
+/** The password of the demo whose sign-in is off. */
+export const KEY_PASSWORD = "bravo";
+
+/** Codes behind the password while the sign-in is off. From the third wrong try on the app asks for a wait. */
+export function demoCodesSignedOff(): (password?: string) => Promise<EncryptionCodesAnswer> {
+  let wrong = 0;
+  return (password) =>
+    new Promise((done) =>
+      setTimeout(() => {
+        if (password === KEY_PASSWORD) {
+          wrong = 0;
+          done(CODES);
+          return;
+        }
+        wrong += 1;
+        done(wrong >= 3 ? "throttled" : "wrongPassword");
+      }, 300),
+    );
 }
 
 /** An app that keeps one password and answers as its own route would. */

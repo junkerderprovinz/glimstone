@@ -7928,19 +7928,44 @@ test.describe("EncryptionCard", () => {
     await expect(codes(page)).toHaveCount(0);
   });
 
-  test("[encryption-signed-off] with the sign-in off the button says to turn it on first", async ({ page }) => {
+  test("[encryption-signed-off] with the sign-in off new codes ask for the current password in the card", async ({ page }) => {
     await open(page, "/components/encryption-card");
-    const button = state(page, 3).getByRole("button", { name: "Make new ones" });
-    await expect(button).toBeDisabled();
-    await centre(button);
-    await button.hover({ force: true });
-    await expect(page.locator(".glim-bubble", { hasText: "Turn the sign-in on first" })).toBeVisible();
+    const card = state(page, 3);
+    await card.getByRole("button", { name: "Make new ones" }).click();
+    await card.locator('[data-glim="ConfirmButton"] button').click();
+    const field = card.locator('input[autocomplete="current-password"]');
+    await expect(field).toBeVisible();
+    await expect(codes(page)).toHaveCount(0);
+    const create = card.getByRole("button", { name: "Create codes" });
+    await expect(create).toBeDisabled();
+    await card.getByRole("button", { name: "Cancel" }).click();
+    await expect(field).toHaveCount(0);
+    await card.getByRole("button", { name: "Make new ones" }).click();
+    await card.locator('[data-glim="ConfirmButton"] button').click();
+    await field.fill("bravo");
+    await create.click();
+    await expect(codes(page)).toBeVisible();
+    await codes(page).getByRole("button", { name: "I've saved them" }).last().click();
+    await expect(field).toHaveCount(0);
   });
 
-  test("[encryption-one-width] the button is as wide while it is disabled", async ({ page }) => {
+  test("[encryption-wrong-password] a wrong password stays under its field, and too many ask for a wait", async ({ page }) => {
     await open(page, "/components/encryption-card");
-    const width = async (card: Locator) => (await card.getByRole("button", { name: "Make new ones" }).boundingBox())!.width;
-    expect(await width(state(page, 3))).toBeCloseTo(await width(demo(page)), 0);
+    const card = state(page, 3);
+    await card.getByRole("button", { name: "Make new ones" }).click();
+    await card.locator('[data-glim="ConfirmButton"] button').click();
+    const field = card.locator('input[autocomplete="current-password"]');
+    await field.fill("nope");
+    await field.press("Enter");
+    await expect(card).toContainText("The current password isn't right");
+    await expect(codes(page)).toHaveCount(0);
+    await field.fill("nope again");
+    await expect(card).not.toContainText("The current password isn't right");
+    await field.press("Enter");
+    await expect(card).toContainText("The current password isn't right");
+    await field.press("Enter");
+    await expect(card).toContainText("Too many tries");
+    await expect(field).toBeVisible();
   });
 
   test("[encryption-phone] the card and its window fit a phone", async ({ page }) => {
@@ -8976,6 +9001,16 @@ test.describe("SignInTile", () => {
   const rowOf = (page: Page, row: string, name?: string) => demo(page, name).locator(`[data-signin-row="${row}"]`);
   const said = (page: Page, name?: string) => demo(page, name).locator('[data-hook="said"]');
   const dialog = (page: Page, name: string) => page.getByRole("dialog", { name });
+
+  test("[signin-tile-below] a card of the app's own stands right under the sign-in card", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const name = "SignInTileEncryption";
+    const cards = demo(page, name).locator(".glim-signin-tile > [data-signin-card]");
+    await expect(cards).toHaveCount(3);
+    expect(await cards.evaluateAll((els) => els.map((e) => e.getAttribute("data-signin-card")))).toEqual(["signIn", "encryption", "sessions"]);
+    const hues = await cards.evaluateAll((els) => els.map((e) => (e as HTMLElement).style.getPropertyValue("--item-hue")));
+    expect(hues).toEqual(["var(--rb-0)", "var(--rb-1)", "var(--rb-2)"]);
+  });
 
   test("[signin-tile-cards] every card with one title", async ({ page }) => {
     await open(page, "/components/sign-in-tile");

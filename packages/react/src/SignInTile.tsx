@@ -103,6 +103,8 @@ export interface SignInTileProps {
   time?: (iso: string) => string;
   /** Rows of the app's own at the end of the sign-in card, such as the address people reach it at. */
   children?: ReactNode;
+  /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
+  belowSignIn?: ReactNode;
   /** The rainbow position the first card takes. */
   hueStart?: number;
   labelKeys?: Partial<SignInTileLabelKeys>;
@@ -174,8 +176,9 @@ export function SignInTile(props: SignInTileProps) {
           {props.children}
         </WaysInCard>
       )}
+      {props.belowSignIn}
       {lists.map((c, i) => {
-        const hue = hueStart + i + (waysIn.length > 0 ? 1 : 0);
+        const hue = hueStart + i + (waysIn.length > 0 ? 1 : 0) + (props.belowSignIn ? 1 : 0);
         if (c === "sessions") return <SessionsCard key={c} ctx={ctx} hue={hue} />;
         if (c === "tokens") return <TokensCard key={c} ctx={ctx} hue={hue} />;
         if (c === "services") return <ServicesCard key={c} ctx={ctx} hue={hue} providers={providers} />;

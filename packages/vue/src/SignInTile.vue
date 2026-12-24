@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, shallowRef, watch, type Component } from "vue";
+import { computed, onBeforeUnmount, shallowRef, useSlots, watch, type Component } from "vue";
 import {
   accountFacts,
   componentText,
@@ -60,7 +60,9 @@ import type { ConnectionAction } from "./windowParts";
 // The flow lives in the core and talks to the kit through the client, so the
 // tile reads what it shows itself; the app hands in the client and its words.
 // The default slot holds rows of the app's own at the end of the sign-in card,
-// such as the address people reach it at.
+// such as the address people reach it at. The slot `below-sign-in` holds a card
+// of the app's own right under it, such as its encryption, and the cards after
+// it move one hue on.
 const props = withDefaults(
   defineProps<{
     api: SignInApi;
@@ -120,7 +122,8 @@ const err = (field: SignInTileField) => (s.value.invalid?.field === field ? s.va
 const shown = computed(() => signInTileCards(s.value, props.cards, props.app));
 const waysIn = computed(() => shown.value.filter((c) => SIGN_IN_TILE_ROWS.includes(c)));
 const lists = computed(() => shown.value.filter((c) => !SIGN_IN_TILE_ROWS.includes(c)));
-const listHue = computed(() => props.hueStart + (waysIn.value.length > 0 ? 1 : 0));
+const slots = useSlots();
+const listHue = computed(() => props.hueStart + (waysIn.value.length > 0 ? 1 : 0) + (slots["below-sign-in"] ? 1 : 0));
 // A card that waits for a password draws the empty state its list would, with its picture of the card waiting.
 const notice = (card: SignInWaitingCard) => signInCardNotice(props.text, s.value, card);
 const waiting = (card: SignInWaitingCard) => signInCardWaiting(props.text, s.value, card);
@@ -263,6 +266,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
         </FieldRowGroup>
       </div>
     </Card>
+    <slot name="below-sign-in" />
 
     <template v-for="(c, i) in lists" :key="c">
       <Card v-if="c === 'sessions'" :title="text.sessions.title" :hint="text.sessions.hint" :hue-index="listHue + i" data-signin-card="sessions">

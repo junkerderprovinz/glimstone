@@ -105,6 +105,8 @@ export interface SignInTileProps {
   time?: (iso: string) => string;
   /** Rows of the app's own at the end of the sign-in card, such as the address people reach it at. */
   children?: JSX.Element;
+  /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
+  belowSignIn?: JSX.Element;
   /** The rainbow position the first card takes. */
   hueStart?: number;
   labelKeys?: Partial<SignInTileLabelKeys>;
@@ -177,7 +179,8 @@ export function SignInTile(props: SignInTileProps) {
       <Show when={waysIn().length > 0}>
         <WaysInCard ctx={ctx} shown={waysIn()} hue={own.hueStart} />
       </Show>
-      <For each={lists()}>{(c, i) => <Dynamic component={LISTS[c]} ctx={ctx} hue={own.hueStart + i() + (waysIn().length > 0 ? 1 : 0)} />}</For>
+      {props.belowSignIn}
+      <For each={lists()}>{(c, i) => <Dynamic component={LISTS[c]} ctx={ctx} hue={own.hueStart + i() + (waysIn().length > 0 ? 1 : 0) + ("belowSignIn" in props ? 1 : 0)} />}</For>
       <TileWindow ctx={ctx} />
       {confirmDialog}
     </div>

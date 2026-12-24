@@ -1741,7 +1741,12 @@ import { componentText } from "@glimstone/core";
   encryption={{ sealed: key.sealed, readable: key.readable, codes: key.codes }}
   passwordSet={me.password}
   signedOff={me.via === "noSignIn"}
-  onNewCodes={async () => (await post("/api/key/codes")).codes}
+  onNewCodes={async (password) => {
+    const r = await post("/api/key/codes", { password });
+    if (r.status === 403) return "wrongPassword";
+    if (r.status === 429) return "throttled";
+    return (await r.json()).codes;
+  }}
   notify={toast}
   text={componentText(lang).encryptionCard}
   app="Bravo"
@@ -1763,6 +1768,12 @@ import { componentText } from "@glimstone/core";
         <code>bravo-codes.txt</code> with one code a line. A desktop window that asks where to save hands in{" "}
         <code>onDownload</code>.
       </p>
+      <p>
+        With the sign-in off (<code>signedOff</code>) nobody is signed in, so the button opens a field for the current
+        password under the row, and <code>onNewCodes</code> gets what was typed. It answers{" "}
+        <code>"wrongPassword"</code> for a wrong one and <code>"throttled"</code> after too many tries, and the field
+        says so. Signed in, it gets nothing. The last demo above takes the password <code>bravo</code>.
+      </p>
       <H2>A picture and the app's own rows</H2>
       <p>
         <code>picture</code> takes a picture that shows what the password opens, above the band. What else belongs to
@@ -1775,7 +1786,7 @@ import { componentText } from "@glimstone/core";
         <li>New codes end the old ones, so the button asks for a second press as long as there are any.</li>
         <li>The codes' window closes only through "I've saved them" and its X, never by a press beside it.</li>
         <li>Without encryption the codes are gone, since there is nothing for them to open.</li>
-        <li>While the sign-in is off (<code>signedOff</code>) the button waits, and its bubble says to turn the sign-in on first.</li>
+        <li>While the sign-in is off (<code>signedOff</code>) new codes ask for the current password in the card, never in a window of their own.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="EncryptionCard" />
@@ -1893,6 +1904,12 @@ const arrived = takeSignInCode();
         tile's children are <code>FieldRow</code>s that stand after its own switches.
       </p>
       <Demo name="SignInTileSwitch" />
+      <p>
+        The encryption belongs with the password that opens the app, so its card stands right under the sign-in card.
+        The app hands it in as <code>belowSignIn</code> (in Vue the slot <code>below-sign-in</code>) with the hue after
+        the sign-in card's, and the lists after it move one hue on.
+      </p>
+      <Demo name="SignInTileEncryption" />
       <H2>Rules</H2>
       <ul>
         <li>

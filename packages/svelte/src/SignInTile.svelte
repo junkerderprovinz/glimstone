@@ -29,6 +29,8 @@
     time?: (iso: string) => string;
     /** Rows of the app's own at the end of the sign-in card, such as the address people reach it at. */
     children?: Snippet;
+    /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
+    belowSignIn?: Snippet;
     /** The rainbow position the first card takes. */
     hueStart?: number;
     labelKeys?: Partial<SignInTileLabelKeys>;
@@ -103,6 +105,7 @@
     onLeave,
     time,
     children,
+    belowSignIn,
     hueStart = 0,
     labelKeys,
   }: SignInTileProps = $props();
@@ -316,8 +319,9 @@
       </div>
     </Card>
   {/if}
+  {@render belowSignIn?.()}
   {#each lists as c, i (c)}
-    {@const hue = hueStart + i + (waysIn.length > 0 ? 1 : 0)}
+    {@const hue = hueStart + i + (waysIn.length > 0 ? 1 : 0) + (belowSignIn ? 1 : 0)}
     {#if c === "sessions"}
       {@const t = text.sessions}
       <Card title={t.title} hint={t.hint} hueIndex={hue} data-signin-card="sessions">
