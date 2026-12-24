@@ -7630,7 +7630,7 @@
     place-items: center;
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: 50%;
+    border-radius: var(--radius-control);
   }
   .glim-status-summary-line > div { flex: 1 1 12rem; }
   .glim-status-summary-line > .glim-btn { margin-inline-start: auto; }

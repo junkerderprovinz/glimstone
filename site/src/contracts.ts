@@ -327,6 +327,7 @@ export const CONTRACTS: Record<string, Contract> = {
   StatusSummary: {
     rows: [
       { id: "summary-line", when: "Nothing waits", then: "One sentence stands beside its mark, with its quiet line under it, and nothing else." },
+      { id: "summary-shape", when: "The shape changes", then: "The corners of the tile behind the mark change with it." },
       { id: "summary-needs", when: "Something waits", then: "Under the sentence, one card lists each need as its count, what it counts and its button, and a need that counts zero is left out." },
       { id: "summary-action", keys: ["Enter"], when: "It has an action", then: "A quiet button stands at the end of the sentence, and under it where the two do not fit side by side." },
       { id: "summary-run", when: "A need's row or its button is pressed", then: "Its action runs once." },

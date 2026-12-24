@@ -10708,6 +10708,17 @@ test.describe("StatusSummary", () => {
     await expect(summary(page)).toHaveAttribute("data-tone", "ok");
   });
 
+  test("[summary-shape] the corners of the tile behind the mark change with the shape", async ({ page }) => {
+    await open(page, "/components/status-summary");
+    const corner = async (shape: string) => {
+      await page.evaluate((s) => localStorage.setItem("gs-docs-look", JSON.stringify({ shape: s })), shape);
+      await page.reload();
+      await expect(summary(page)).toBeVisible();
+      return summary(page).locator(".glim-status-summary-mark").evaluate((e) => getComputedStyle(e).borderTopLeftRadius);
+    };
+    expect(await corner("square")).not.toBe(await corner("round"));
+  });
+
   test("[summary-never-ok] a summary that says ok while something waits shows the warning", () => {
     const need = { count: 1, label: "conflict waits", action: { label: "Resolve", labelKey: null, onClick: () => {} } };
     expect(statusSummaryView("ok", [need]).tone).toBe("warn");
