@@ -511,7 +511,7 @@ A persistent left rail is how a multi-destination app is navigated: the brand ma
 It ships as `PageHead`. Without a rail nothing on the screen names the page, so the page does it itself, in one row at its top: the app's logo, the title, the page's own tools and the gear that opens the settings. On a page opened from another one the back button takes the logo's place, and the gear goes.
 
 - **Every button in the head is a bare glyph.** The back button, the tools and the gear have no ground of their own, at rest or under the pointer. Each is a 48px target around a 24px glyph, and the outer ones reach 12px past the text edge, so their glyphs line up with the cards below.
-- **The title keeps to one line** and is cut short before it pushes a button off the row. A line under it says what is worth knowing at once, such as when the app last synced, and takes the warning colour when something needs a look and the fault colour when it failed, the same tone as the badge that says so elsewhere. That line wraps. An (i) stands beside the title.
+- **A long title wraps** and never pushes a button off the row, so a page opened from a list can always be told by its name. A line under it says what is worth knowing at once, such as when the app last synced, and takes the warning colour when something needs a look and the fault colour when it failed, the same tone as the badge that says so elsewhere. That line wraps. An (i) stands beside the title.
 - **Beside a rail the head is gone.** From 48rem on the rail names the page, so only a screen reader hears the title. An app whose rail appears at another width passes `sidebar`.
 
 ## The desktop window frame

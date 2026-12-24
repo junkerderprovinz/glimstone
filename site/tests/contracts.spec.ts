@@ -11849,13 +11849,13 @@ test.describe("PageHead", () => {
     expect(await scale()).toEqual(["-1 1", "none"]);
   });
 
-  test("[page-head-title] a long title is cut short and every button stays in the head", async ({ page }) => {
+  test("[page-head-title] a long title wraps and every button stays in the head", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 720 });
     await open(page, "/components/page-head");
     const head = heads(page).nth(1);
     const title = head.getByRole("heading", { level: 1 });
-    expect(await title.evaluate((t) => t.scrollWidth > t.clientWidth && getComputedStyle(t).whiteSpace === "nowrap")).toBe(true);
-    expect((await box(title)).height).toBe(28);
+    expect(await title.evaluate((t) => t.scrollWidth <= t.clientWidth)).toBe(true);
+    expect((await box(title)).height).toBeGreaterThanOrEqual(2 * 28);
     for (const h of await heads(page).all()) {
       const outer = await box(h);
       for (const button of await h.locator(".glim-icon-btn svg, .glim-info-icon").all()) {

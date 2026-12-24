@@ -825,7 +825,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "page-head-target", when: "Always", then: "Each button is 48px square around a 24px glyph, and the last glyph ends at the head's edge." },
       { id: "page-head-order", when: "It has tools and onSettings", then: "The tools stand before the gear, and the gear comes last." },
       { id: "page-head-back", keys: ["Enter"], when: "It has onBack", then: "The back button stands first, in place of the logo, and calls it. Its arrow turns with the reading direction." },
-      { id: "page-head-title", when: "The title does not fit", then: "It is cut short on one line, and every button stays inside the head." },
+      { id: "page-head-title", when: "The title does not fit", then: "It wraps, and every button stays inside the head." },
       { id: "page-head-line", when: "It has a line", then: "The line stands under the title, in the warning or the fault colour with lineTone." },
       { id: "page-head-sidebar", when: "The window shows the sidebar", then: "Only a heading for a screen reader is left." },
     ],
