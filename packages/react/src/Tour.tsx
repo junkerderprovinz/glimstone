@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import * as tour from "@zag-js/tour";
 import { normalizeProps, Portal, useMachine } from "@zag-js/react";
-import { TOUR_TEXT, pageDir, portalTarget, tourDots, tourSpotlight, tourSteps, type TourStep, type TourText } from "@glimstone/core";
+import { TOUR_TEXT, pageDir, portalTarget, tourDots, tourSpotlight, tourSteps, watchButtonRowFit, type TourStep, type TourText } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { IconBack, IconCheck, IconForward } from "./glyphs.tsx";
@@ -72,7 +72,7 @@ export function Tour({ steps, open, onOpenChange, onStep, text }: TourProps) {
                   <span key={i} aria-hidden="true" className="glim-tour-dot" data-current={current || undefined} />
                 ))}
               </div>
-              <div className="glim-window-actions glim-tour-foot">
+              <div ref={watchButtonRowFit} className="glim-window-actions glim-tour-foot">
                 {!api.lastStep && <Button label={words.skip} labelKey={null} tone="subtle" onClick={end} />}
                 <div className="glim-window-actions">
                   {action && <Button label={action.label} labelKey={null} tone="subtle" onClick={action.onClick} />}

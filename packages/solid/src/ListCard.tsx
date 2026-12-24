@@ -1,5 +1,5 @@
-import { children, mergeProps, Show, type JSX } from "solid-js";
-import { LIST_CARD_TEXT, type EmptyArtName, type ListCardText } from "@glimstone/core";
+import { children, mergeProps, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { LIST_CARD_TEXT, watchButtonRowFit, type EmptyArtName, type ListCardText } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { EmptyState } from "./EmptyState.tsx";
@@ -66,7 +66,7 @@ export function ListCard(props: ListCardProps) {
         <EmptyState nested art={merged.art} title={merged.emptyTitle} />
       </Show>
       <Show when={(actions() || merged.onAdd) && !lost()}>
-        <div class="glim-empty-foot">
+        <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-empty-foot">
           {actions()}
           <Show when={merged.onAdd}>
             <Button label={merged.addLabel ?? merged.text.add} labelKey="add" disabled={!!merged.addRefused} title={merged.addRefused} onClick={() => merged.onAdd?.()} />

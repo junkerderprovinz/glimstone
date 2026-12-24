@@ -11,6 +11,8 @@ import {
   saveBackupFile,
   withApp,
   BACKUP_CARD_KEYS,
+  leavingRef,
+  watchButtonRowFit,
   type BackupAsked,
   type BackupCardLabelKeys,
   type BackupCardText,
@@ -127,12 +129,14 @@ function typed(value: string) {
   password.value = value;
   if (asked.value?.wrong) asked.value = { ...asked.value, wrong: false };
 }
+
+const fitRow = leavingRef(watchButtonRowFit);
 </script>
 
 <template>
   <Card data-glim="BackupCard" :title="text.title" :hint="withApp(text.hint, app)" :hue-index="hueIndex">
     <!-- Neutral: the one filled accent on a page belongs to its main action. -->
-    <div class="glim-backup-actions">
+    <div :ref="fitRow" class="glim-backup-actions">
       <Button :label="text.export" :label-key="keys.export" :busy="busy === 'export'" :disabled="busy !== null" @click="openExport" />
       <Button :label="text.import" :label-key="keys.import" :busy="busy === 'import'" :disabled="busy !== null" @click="input?.click()" />
       <input ref="input" type="file" :accept="accept" hidden @change="picked" />

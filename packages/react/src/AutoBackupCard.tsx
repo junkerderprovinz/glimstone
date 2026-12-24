@@ -11,6 +11,7 @@ import {
   dayUnit,
   withApp,
   AUTO_BACKUP_CARD_KEYS,
+  watchButtonRowFit,
   type AutoBackupCardLabelKeys,
   type AutoBackupCardText,
   type AutoBackupSettings,
@@ -241,7 +242,7 @@ export function AutoBackupCard({
           ))}
       </div>
 
-      {children && <div className="glim-backup-more">{children}</div>}
+      {children && <div ref={watchButtonRowFit} className="glim-backup-more">{children}</div>}
     </Card>
   );
 }

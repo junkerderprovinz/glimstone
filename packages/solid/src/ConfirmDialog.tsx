@@ -7,7 +7,7 @@
 // trap and returning focus on close, because Escape and the trap must work
 // after focus has left this subtree.
 import { children, onCleanup, onMount, Show, type JSX } from "solid-js";
-import { leaveBehind, splitQuestion, type ConfirmAsk } from "@glimstone/core";
+import { leaveBehind, splitQuestion, watchButtonRowFit, type ConfirmAsk } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
@@ -102,43 +102,45 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
         </div>
 
         <div class="glim-modal-foot">
-          <Button
-            ref={(el) => (cancel = el)}
-            label={props.cancelLabel}
-            labelKey="common.cancel"
-            glyph={<IconCancel />}
-            tone="neutral"
-            disabled={props.busy}
-            onClick={() => props.onCancel()}
-          />
-          <Show
-            when={props.confirmAsk}
-            fallback={
-              // Not red: the dialog's sentence is the warning, and neither button is recommended.
-              <Button
-                label={props.confirmLabel}
-                labelKey={props.confirmLabelKey ?? null}
-                glyph={props.confirmGlyph}
-                tone="neutral"
-                busy={props.busy}
-                onClick={() => props.onConfirm()}
-              />
-            }
-          >
-            {(ask) => (
-              <ConfirmButton
-                label={props.confirmLabel}
-                labelKey={props.confirmLabelKey ?? null}
-                glyph={props.confirmGlyph}
-                tone="accent"
-                verb={ask().verb}
-                question={ask().question}
-                text={ask().text}
-                busy={props.busy}
-                onConfirm={() => props.onConfirm()}
-              />
-            )}
-          </Show>
+          <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-window-actions">
+            <Button
+              ref={(el) => (cancel = el)}
+              label={props.cancelLabel}
+              labelKey="common.cancel"
+              glyph={<IconCancel />}
+              tone="neutral"
+              disabled={props.busy}
+              onClick={() => props.onCancel()}
+            />
+            <Show
+              when={props.confirmAsk}
+              fallback={
+                // Not red: the dialog's sentence is the warning, and neither button is recommended.
+                <Button
+                  label={props.confirmLabel}
+                  labelKey={props.confirmLabelKey ?? null}
+                  glyph={props.confirmGlyph}
+                  tone="neutral"
+                  busy={props.busy}
+                  onClick={() => props.onConfirm()}
+                />
+              }
+            >
+              {(ask) => (
+                <ConfirmButton
+                  label={props.confirmLabel}
+                  labelKey={props.confirmLabelKey ?? null}
+                  glyph={props.confirmGlyph}
+                  tone="accent"
+                  verb={ask().verb}
+                  question={ask().question}
+                  text={ask().text}
+                  busy={props.busy}
+                  onConfirm={() => props.onConfirm()}
+                />
+              )}
+            </Show>
+          </div>
         </div>
       </div>
     </div>

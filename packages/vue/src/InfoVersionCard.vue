@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { autoSwitch, checkButton, numberLink, openInBrowser, updateAction, updateLine, whatsNewLabel, withApp } from "@glimstone/core";
+import { autoSwitch, checkButton, leavingRef, numberLink, openInBrowser, updateAction, updateLine, watchButtonRowFit, whatsNewLabel, withApp } from "@glimstone/core";
 import type { InfoVersionCardProps } from "./info";
 import Button from "./Button.vue";
 import Card from "./Card.vue";
@@ -28,6 +28,8 @@ function open(e: MouseEvent, href: string) {
   e.preventDefault();
   props.openUrl(href);
 }
+
+const fitRow = leavingRef(watchButtonRowFit);
 </script>
 
 <template>
@@ -59,7 +61,7 @@ function open(e: MouseEvent, href: string) {
         <span class="glim-version-line">{{ face.line }}</span>
         <span v-if="face.note" class="glim-version-note">{{ face.note }}</span>
       </p>
-      <div class="glim-version-actions">
+      <div :ref="fitRow" class="glim-version-actions">
         <Button :label="whatsNewLabel(text, unseen)" label-key="version.whatsNew" @click="onWhatsNew()">
           <template #before><span class="glim-version-dot" :data-unseen="unseen > 0 ? '' : undefined" aria-hidden="true" /></template>
         </Button>

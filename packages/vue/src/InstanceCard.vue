@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, type InstanceCardText } from "@glimstone/core";
+import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, leavingRef, pressesCard, watchButtonRowFit, type InstanceCardText } from "@glimstone/core";
 import Button from "./Button.vue";
 
 // One instance as a card on an app's Instances page, or one app of the
@@ -46,6 +46,7 @@ function press(e: MouseEvent) {
   if (props.opensWhole && pressesCard(e.target)) props.onOpen?.();
 }
 const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIndex) : undefined));
+const fitRow = leavingRef(watchButtonRowFit);
 </script>
 
 <template>
@@ -67,7 +68,7 @@ const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIn
             <dd class="glim-num"><bdi>{{ f.value }}</bdi></dd>
           </div>
         </dl>
-        <div v-if="!$slots.default && (note || $slots.actions || onOpen)" class="glim-instance-acts">
+        <div v-if="!$slots.default && (note || $slots.actions || onOpen)" :ref="fitRow" class="glim-instance-acts">
           <p v-if="note" class="glim-instance-note">{{ note }}</p>
           <slot name="actions" />
           <Button v-if="onOpen" :label="text.open" label-key="open" @click="onOpen" />
@@ -75,7 +76,7 @@ const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIn
       </div>
     </div>
     <div v-if="$slots.default" class="glim-instance-body"><slot /></div>
-    <div v-if="$slots.default && (note || $slots.actions || onOpen)" class="glim-instance-acts">
+    <div v-if="$slots.default && (note || $slots.actions || onOpen)" :ref="fitRow" class="glim-instance-acts">
       <p v-if="note" class="glim-instance-note">{{ note }}</p>
       <slot name="actions" />
       <Button v-if="onOpen" :label="text.open" label-key="open" @click="onOpen" />

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { LIST_CARD_TEXT, type EmptyArtName, type ListCardText } from "@glimstone/core";
+import { LIST_CARD_TEXT, watchButtonRowFit, type EmptyArtName, type ListCardText } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { EmptyState } from "./EmptyState.tsx";
@@ -59,7 +59,7 @@ export function ListCard({ title, hint, action, empty, emptyTitle, art = "empty"
         </>
       )}
       {(actions || onAdd) && !lost && (
-        <div className="glim-empty-foot">
+        <div ref={watchButtonRowFit} className="glim-empty-foot">
           {actions}
           {onAdd && <Button label={addLabel ?? text.add} labelKey="add" disabled={!!addRefused} title={addRefused} onClick={onAdd} />}
         </div>

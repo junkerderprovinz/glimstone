@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { footStartShows, runWindowAction, windowFoot, type ButtonTone, type ConfirmAsk, type WindowAnswer } from "@glimstone/core";
+import { footStartShows, runWindowAction, watchButtonRowFit, windowFoot, type ButtonTone, type ConfirmAsk, type WindowAnswer } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
 import { IconCancel, IconClose } from "./glyphs.tsx";
@@ -51,7 +51,7 @@ export function WindowFootRow({
   return (
     <div className="glim-modal-foot">
       {hasStart && <span className="glim-window-start">{start}</span>}
-      <div className="glim-window-actions">
+      <div ref={watchButtonRowFit} className="glim-window-actions">
         {foot.map((a, i) => {
           const shared = { ...a.attrs, label: a.label, labelKey: a.labelKey, glyph: a.glyph, busy: a.busy, title: a.title, disabled: a.disabled };
           const run = () => runWindowAction(a, onClose);

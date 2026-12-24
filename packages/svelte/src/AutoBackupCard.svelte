@@ -46,7 +46,7 @@
 </script>
 
 <script lang="ts">
-  import { backupCount, backupCredentialsRow, backupGuard, backupKept, backupPasswordRow, backupShackle, backupSlots, backupStatusLine, dayUnit, withApp, AUTO_BACKUP_CARD_KEYS } from "@glimstone/core";
+  import { backupCount, backupCredentialsRow, backupGuard, backupKept, backupPasswordRow, backupShackle, backupSlots, backupStatusLine, dayUnit, withApp, AUTO_BACKUP_CARD_KEYS, watchButtonRowFit } from "@glimstone/core";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import ConfirmButton from "./ConfirmButton.svelte";
@@ -231,6 +231,6 @@
   </div>
 
   {#if children}
-    <div class="glim-backup-more">{@render children()}</div>
+    <div {@attach watchButtonRowFit} class="glim-backup-more">{@render children()}</div>
   {/if}
 </Card>

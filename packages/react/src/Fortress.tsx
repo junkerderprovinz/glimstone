@@ -25,6 +25,7 @@ import {
   type FortressText,
   type PhraseAnswer,
   type ToastSeverity,
+  watchButtonRowFit,
   windowFocusTarget,
 } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
@@ -557,10 +558,12 @@ export function FortressPhraseRow(props: FortressPhraseRowProps) {
   return (
     <>
       <FieldRow data-glim="FortressPhraseRow" label={text.phraseTitle} hint={props.onChangePhrase && text.changePhraseAbout}>
-        {props.onShowPhrase && (
-          <Button label={text.showPhrase} labelKey={keys.showPhrase} busy={s.busy === "show"} onClick={() => void flow.openPhrase()} data-fortress="show" />
-        )}
-        {props.onChangePhrase && <Button label={text.change} labelKey={keys.changePhrase} onClick={flow.openChange} data-fortress="open-change" />}
+        <div ref={watchButtonRowFit} className="glim-button-row">
+          {props.onShowPhrase && (
+            <Button label={text.showPhrase} labelKey={keys.showPhrase} busy={s.busy === "show"} onClick={() => void flow.openPhrase()} data-fortress="show" />
+          )}
+          {props.onChangePhrase && <Button label={text.change} labelKey={keys.changePhrase} onClick={flow.openChange} data-fortress="open-change" />}
+        </div>
       </FieldRow>
       {s.window && <FortressWindow flow={flow} state={s} props={props} keys={keys} />}
     </>

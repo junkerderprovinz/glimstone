@@ -588,6 +588,26 @@ test.describe("ConfirmDialog", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
+  test("[dialog-ask-still] on a phone the question lies over the row, and the same spot answers it", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await openDialog(page);
+    const dialog = page.getByRole("dialog", { name: "Confirm" });
+    await dialog.evaluate((d) => {
+      (d.querySelector(".glim-modal-foot") as HTMLElement).style.width = "240px";
+      return Promise.all(d.getAnimations({ subtree: true }).map((a) => a.finished));
+    });
+    const height = () => dialog.evaluate((d) => d.querySelector(".glim-modal-foot")!.getBoundingClientRect().height);
+    const rest = await height();
+    const yes = dialog.locator('[data-glim="ConfirmButton"] button');
+    const spot = (await yes.boundingBox())!;
+    const press = () => page.mouse.click(spot.x + spot.width / 2, spot.y + spot.height / 2);
+    await press();
+    await expect(yes).toHaveClass(/glim-confirm-button--armed/);
+    expect(await height()).toBe(rest);
+    await press();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
   test("[dialog-ask-escape] Escape on the asking Confirm keeps the window open", async ({ page }) => {
     await openDialog(page);
     const dialog = page.getByRole("dialog", { name: "Confirm" });
@@ -3500,23 +3520,156 @@ test.describe("Window", () => {
     await expect(dialog).toHaveCount(0);
   });
 
-  for (const width of [390, 1280]) {
-    test(`[window-ask-still] the question opens where the button stood at ${width}`, async ({ page }) => {
+  // The foot of an open window: its buttons in order, their lines, and whether every word stands whole.
+  const footRow = (dialog: Locator) =>
+    dialog.evaluate((d) => {
+      const row = d.querySelector<HTMLElement>(".glim-window-actions")!;
+      const buttons = [...row.querySelectorAll<HTMLElement>(".glim-btn")];
+      const boxes = buttons.map((b) => b.getBoundingClientRect());
+      const edge = d.getBoundingClientRect();
+      return {
+        fit: row.dataset.rowFit ?? "",
+        lines: new Set(boxes.map((b) => Math.round(b.top))).size,
+        inside: boxes.every((b) => b.left >= edge.left && b.right <= edge.right),
+        glyphs: buttons.filter((b) => b.querySelector(".glim-btn-glyph")?.getClientRects().length).length,
+        whole: buttons.every((b) => {
+          const label = b.querySelector(".glim-btn-label")!;
+          return label.scrollWidth <= label.clientWidth && label.getClientRects().length > 0;
+        }),
+        words: buttons.map((b) => b.textContent!.trim()),
+        height: Math.min(...boxes.map((b) => b.height)),
+      };
+    });
+
+  const settled = (dialog: Locator) => dialog.evaluate((d) => Promise.all(d.getAnimations({ subtree: true }).map((a) => a.finished)));
+
+  // Gives the foot's buttons other words, as a translation does.
+  const reword = (dialog: Locator, words: string[]) =>
+    dialog.evaluate((d, words) => {
+      d.querySelectorAll(".glim-window-actions .glim-btn-label").forEach((l, i) => ((l.firstChild as Text).data = words[i]!));
+    }, words);
+
+  async function openThree(page: Page, words: string[], look?: Record<string, unknown>) {
+    await open(page, "/components/window", look);
+    await stage(page, "WindowColumns").getByRole("button", { name: "Choose columns" }).click();
+    const dialog = page.getByRole("dialog", { name: "Columns" });
+    await expect(dialog).toBeVisible();
+    await settled(dialog);
+    await reword(dialog, words);
+    return dialog;
+  }
+
+  test("[window-foot-row] on a phone three short words stand in one row at their normal size", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const dialog = await openThree(page, ["Cancel", "Reset", "Apply"]);
+    expect(await footRow(dialog)).toMatchObject({ fit: "", lines: 1, glyphs: 3, whole: true, height: 32 });
+  });
+
+  test("[window-foot-tight] longer words move closer together before a glyph goes", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const dialog = await openThree(page, ["Abbrechen", "Löschen", "Speichern"]);
+    await expect.poll(() => footRow(dialog)).toMatchObject({ fit: "tight", lines: 1, inside: true, glyphs: 3, whole: true, height: 32 });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect.poll(() => footRow(dialog)).toMatchObject({ fit: "", lines: 1, glyphs: 3 });
+  });
+
+  test("[window-foot-words] a row that is still too long drops its glyphs and keeps its words", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const dialog = await openLocation(page);
+    expect(await footRow(dialog)).toMatchObject({ fit: "words", lines: 1, inside: true, glyphs: 0, whole: true, words: ["Cancel", "Delete", "Empty", "Save"], height: 32 });
+  });
+
+  test("[window-foot-words] a glyph that stands without its word stays", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await open(page, "/components/window", { labels: "glyph" });
+    await stage(page, "WindowAskFoot").getByRole("button", { name: "Edit location" }).click();
+    const dialog = page.getByRole("dialog", { name: "Edit location" });
+    await dialog.evaluate((d) => (d.querySelector<HTMLElement>(".glim-modal-foot")!.style.width = "120px"));
+    await expect.poll(() => dialog.evaluate((d) => [...d.querySelectorAll(".glim-window-actions .glim-btn-glyph")].filter((g) => g.getClientRects().length).length)).toBe(4);
+  });
+
+  test("[window-foot-wrap] words too long for one row wrap at their normal size", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const dialog = await openThree(page, ["Nicht speichern", "Auf Standard zurücksetzen", "Speichern und schließen"]);
+    await expect.poll(() => footRow(dialog)).toMatchObject({ fit: "", inside: true, glyphs: 3, whole: true });
+    expect((await footRow(dialog)).lines).toBeGreaterThan(1);
+  });
+
+  for (const [width, dir] of [[390, "ltr"], [390, "rtl"], [360, "ltr"], [1280, "ltr"]] as const) {
+    test(`[window-ask-still] the question opens where the button stood at ${width}, ${dir}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       const dialog = await openLocation(page);
-      await dialog.evaluate((d) => Promise.all(d.getAnimations({ subtree: true }).map((a) => a.finished)));
-      const place = (name: string) =>
-        dialog.getByRole("button", { name, exact: true }).evaluate((b) => {
-          const { right, bottom, width } = b.getBoundingClientRect();
-          return { end: [Math.round(right), Math.round(bottom)], width };
+      await settled(dialog);
+      await dialog.evaluate((d, dir) => {
+        document.documentElement.dir = dir;
+        if (innerWidth > 640) d.style.maxWidth = "45rem";
+      }, dir);
+      const at = () =>
+        dialog.evaluate((d) => {
+          const foot = d.querySelector<HTMLElement>(".glim-modal-foot")!.getBoundingClientRect();
+          const { top, height, width } = d.querySelector<HTMLElement>(".glim-window-actions")!.getBoundingClientRect();
+          return [foot.top, foot.height, top, height, width].map(Math.round);
         });
-      const rest = await place("Delete");
-      await dialog.getByRole("button", { name: "Delete", exact: true }).click();
-      await expect.poll(async () => (await place("Really delete the location?")).width).toBeGreaterThan(rest.width);
-      await page.waitForTimeout(300);
-      expect((await place("Really delete the location?")).end).toEqual(rest.end);
+      const rest = await at();
+      const spot = (await dialog.getByRole("button", { name: "Delete", exact: true }).boundingBox())!;
+      const middle = [spot.x + spot.width / 2, spot.y + spot.height / 2] as const;
+      await page.mouse.click(...middle);
+      const question = dialog.getByRole("button", { name: "Really delete the location?" });
+      await expect(question).toBeVisible();
+      const others = dialog.locator(".glim-window-actions").getByRole("button", { name: /^(Cancel|Empty|Save)$/ });
+      if (width < 641) {
+        expect(await at()).toEqual(rest);
+        await expect(others).toHaveCount(0);
+        const over = (await question.boundingBox())!;
+        expect(Math.round(over.width)).toBeGreaterThanOrEqual(rest[4]!);
+        expect(Math.round(over.height)).toBe(rest[3]);
+      } else {
+        expect((await at()).slice(0, 4)).toEqual(rest.slice(0, 4));
+        await expect(others).toHaveCount(3);
+      }
+      await page.mouse.click(...middle);
+      await expect(question).toHaveAttribute("aria-busy", "true");
+      await expect(dialog).toHaveCount(0);
     });
   }
+
+  test("[window-ask-lines] in a foot that wraps the question lies over its own line", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const dialog = await openLocation(page);
+    await settled(dialog);
+    await reword(dialog, ["Änderungen verwerfen", "Standort löschen", "Leeren", "Änderungen speichern"]);
+    await expect.poll(async () => (await footRow(dialog)).lines).toBe(3);
+    const height = () => dialog.evaluate((d) => d.querySelector(".glim-window-actions")!.getBoundingClientRect().height);
+    const rest = await height();
+    await dialog.getByRole("button", { name: "Standort löschen" }).click();
+    const question = dialog.getByRole("button", { name: "Really delete the location?" });
+    await expect(question).toBeVisible();
+    expect(await height()).toBe(rest);
+    expect((await question.boundingBox())!.height).toBe(32);
+    await expect(dialog.getByRole("button", { name: "Leeren" })).toHaveCount(0);
+    await expect(dialog.getByRole("button", { name: "Änderungen verwerfen" })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Änderungen speichern" })).toBeVisible();
+  });
+
+  test("[window-ask-rest] once the question ends, the row stands as before", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const dialog = await openLocation(page);
+    await settled(dialog);
+    const boxes = () => dialog.evaluate((d) => [...d.querySelectorAll(".glim-window-actions .glim-btn")].map((b) => JSON.stringify(b.getBoundingClientRect())));
+    const rest = await boxes();
+    const ask = dialog.getByRole("button", { name: "Delete", exact: true });
+    const question = dialog.getByRole("button", { name: "Really delete the location?" });
+    for (const end of [() => page.keyboard.press("Escape"), () => dialog.getByRole("note").click()]) {
+      await ask.click();
+      await expect(question).toBeVisible();
+      await end();
+      await expect(question).toHaveCount(0);
+      expect(await boxes()).toEqual(rest);
+    }
+    await ask.click();
+    await expect(question).toHaveCount(0, { timeout: 6000 });
+    expect(await boxes()).toEqual(rest);
+  });
 
   test("[window-ask-work] the question stays until the window closes or moves on", async ({ page }) => {
     const dialog = await openLocation(page);
@@ -8680,6 +8833,16 @@ test.describe("BackupCard", () => {
     await expect(importButton(page)).toHaveClass(/glim-btn-neutral/);
   });
 
+  test("[backup-card-row] on a phone Export and Import stand in one row, their words whole", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await open(page, "/components/backup-card");
+    const row = await stage(page, "BackupCardBasic").evaluate((d) => {
+      const buttons = [...d.querySelectorAll(".glim-backup-actions .glim-btn")];
+      return { lines: new Set(buttons.map((b) => Math.round(b.getBoundingClientRect().top))).size, whole: buttons.every((b) => b.scrollWidth <= b.clientWidth) };
+    });
+    expect(row).toEqual({ lines: 1, whole: true });
+  });
+
   test("[backup-card-export-ask] the export window asks its question, and Cancel saves nothing", async ({ page }) => {
     await open(page, "/components/backup-card");
     await exportButton(page).click();
@@ -10041,6 +10204,17 @@ test.describe("Fortress", () => {
     await dialog(page).getByLabel("Password of Alpha").fill("letmein");
     await page.keyboard.press("Enter");
     await expect(dialog(page).locator('[data-fortress="words"] li')).toHaveCount(12);
+  });
+
+  test("[fortress-phrase-row] on a phone Show phrase and Change share one row under the name", async ({ page }) => {
+    for (const width of [390, 360]) {
+      await page.setViewportSize({ width, height: 800 });
+      await open(page, "/components/fortress");
+      const buttons = settings(page).locator('[data-glim="FortressPhraseRow"] .glim-btn');
+      await expect(buttons).toHaveText(["Show phrase", "Change"]);
+      await expect.poll(() => buttons.evaluateAll((all) => new Set(all.map((b) => Math.round(b.getBoundingClientRect().top))).size)).toBe(1);
+      expect(await buttons.evaluateAll((all) => all.every((b) => b.querySelector(".glim-btn-label")!.scrollWidth <= b.clientWidth))).toBe(true);
+    }
   });
 
   test("[fortress-rows] the phrase card holds Show phrase and Change, the fortress card Leave and the switch for the other apps", async ({ page }) => {

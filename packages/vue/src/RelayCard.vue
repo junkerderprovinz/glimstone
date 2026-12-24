@@ -4,6 +4,7 @@ import {
   COPIED_MS,
   componentText,
   copyText,
+  leavingRef,
   relayChecks,
   relayFormsFor,
   relayGlyph,
@@ -26,6 +27,7 @@ import {
   RELAY_RUN_COMMAND,
   relayAddressField,
   relayViaBadges,
+  watchButtonRowFit,
   type RelayCardText,
   type RelayForm,
   type RelayGlyphName,
@@ -136,6 +138,7 @@ function glyph(name: RelayGlyphName, px?: number, cls = "glim-relay-glyph"): Fun
 }
 const CheckGlyph = glyph("check");
 const InfoGlyph = glyph("info");
+const fitRow = leavingRef(watchButtonRowFit);
 </script>
 
 <template>
@@ -186,7 +189,7 @@ const InfoGlyph = glyph("info");
                 @update:model-value="props['onUpdate:proxy']?.($event)"
               />
             </div>
-            <div class="glim-relay-foot">
+            <div :ref="fitRow" class="glim-relay-foot">
               <Button v-if="onRefresh" tone="subtle" :label="text.checkAgain" label-key="relay.checkAgain" :glyph="CheckGlyph" :busy="checking" @click="onRefresh?.()" />
               <Button tone="subtle" :label="text.more" label-key="relay.more" :glyph="InfoGlyph" @click="open = true" />
             </div>

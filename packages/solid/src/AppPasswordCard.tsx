@@ -1,10 +1,11 @@
-import { createEffect, createSignal, mergeProps, on, onCleanup, Show } from "solid-js";
+import { createEffect, createSignal, mergeProps, on, onCleanup, onMount, Show } from "solid-js";
 import {
   appPasswordReady,
   APP_PASSWORD_CARD_KEYS,
   createAppPasswordCardFlow,
   showTileRefusal,
   signInShortHint,
+  watchButtonRowFit,
   withApp,
   type AppPasswordAnswer,
   type AppPasswordCardLabelKeys,
@@ -95,7 +96,7 @@ export function AppPasswordCard(own: AppPasswordCardProps) {
         <Show when={form() === "remove"}>
           <p class="glim-signin-tile-text">{withApp(props.text.removeText, props.app)}</p>
         </Show>
-        <div class="glim-signin-tile-foot glim-empty-foot">
+        <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-signin-tile-foot glim-empty-foot">
           <Show
             when={form() !== null}
             fallback={

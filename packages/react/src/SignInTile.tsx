@@ -36,6 +36,7 @@ import {
   signInPasswordAsks,
   signInPasswordElsewhere,
   tokenFacts,
+  watchButtonRowFit,
   withApp,
   type Catalog,
   type EmptyArtName,
@@ -248,7 +249,7 @@ function PasswordCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
               </FieldRow>
             </FieldRowGroup>
           )}
-          <div className="glim-signin-tile-foot glim-empty-foot">
+          <div ref={watchButtonRowFit} className="glim-signin-tile-foot glim-empty-foot">
             {s.editing ? (
               <>
                 <Button label={text.cancel} labelKey="common.cancel" glyph={<IconCancel />} onClick={flow.cancelPassword} />
@@ -330,7 +331,7 @@ function TwoFactorCard({ ctx, hue }: { ctx: Ctx; hue: number }) {
           ) : (
             <EmptyState nested art={signInCardArt("twoFactor", s)} title={t.none} />
           )}
-          <div className="glim-signin-tile-foot glim-empty-foot">
+          <div ref={watchButtonRowFit} className="glim-signin-tile-foot glim-empty-foot">
             {on ? (
               <>
                 <Button label={t.newCodes} labelKey={keys.newCodes} busy={s.busy === "two-factor-codes"} data-signin-tile="two-factor-codes" onClick={() => void flow.newCodes()} />

@@ -24,7 +24,7 @@
 
 <script lang="ts">
   import { onDestroy, untrack } from "svelte";
-  import { appPasswordReady, APP_PASSWORD_CARD_KEYS, createAppPasswordCardFlow, showTileRefusal, signInShortHint, withApp } from "@glimstone/core";
+  import { appPasswordReady, APP_PASSWORD_CARD_KEYS, createAppPasswordCardFlow, showTileRefusal, signInShortHint, watchButtonRowFit, withApp } from "@glimstone/core";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import EmptyState from "./EmptyState.svelte";
@@ -91,7 +91,7 @@
       </FieldRowGroup>
     {/if}
     {#if s.form === "remove"}<p class="glim-signin-tile-text">{withApp(text.removeText, app)}</p>{/if}
-    <div class="glim-signin-tile-foot glim-empty-foot">
+    <div {@attach watchButtonRowFit} class="glim-signin-tile-foot glim-empty-foot">
       {#if s.form === null}
         {#if passwordSet}<Button label={text.remove} labelKey={keys.remove} onClick={() => flow.open("remove")} />{/if}
         <Button label={passwordSet ? text.change : text.add} labelKey={passwordSet ? keys.change : keys.add} onClick={() => flow.open("set")} />

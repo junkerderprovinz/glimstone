@@ -5,6 +5,7 @@ import {
   componentText,
   createSignInTileFlow,
   fill,
+  leavingRef,
   passkeyFacts,
   passkeyNoticeKey,
   plural,
@@ -27,6 +28,7 @@ import {
   signInPasswordElsewhere,
   signInShortHint,
   tokenFacts,
+  watchButtonRowFit,
   withApp,
   type Catalog,
   type SignInApi,
@@ -135,6 +137,9 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
     if (yes) void flow.remove(what, id);
   });
 }
+
+const fitPasswordRow = leavingRef(watchButtonRowFit);
+const fitTwoFactorRow = leavingRef(watchButtonRowFit);
 </script>
 
 <template>
@@ -177,7 +182,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
               />
             </FieldRow>
           </FieldRowGroup>
-          <div class="glim-signin-tile-foot glim-empty-foot">
+          <div :ref="fitPasswordRow" class="glim-signin-tile-foot glim-empty-foot">
             <template v-if="s.editing">
               <Button :label="text.cancel" label-key="common.cancel" :glyph="IconCancel" @click="flow.cancelPassword()" />
               <Button
@@ -228,7 +233,7 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
             <FieldRow :label="text.twoFactor.codesLeft" :value="plural(lang, text.twoFactor.codesLeftValue, s.me?.recoveryLeft ?? 0)" />
           </FieldRowGroup>
           <EmptyState v-else nested :art="signInCardArt('twoFactor', s)" :title="text.twoFactor.none" />
-          <div class="glim-signin-tile-foot glim-empty-foot">
+          <div :ref="fitTwoFactorRow" class="glim-signin-tile-foot glim-empty-foot">
             <template v-if="s.me?.twoFactor">
               <Button :label="text.twoFactor.newCodes" :label-key="keys.newCodes" :busy="s.busy === 'two-factor-codes'" data-signin-tile="two-factor-codes" @click="flow.newCodes()" />
               <Button :label="text.twoFactor.turnOff" :label-key="keys.turnOff" data-signin-tile="ask-two-factor-off" @click="flow.askTwoFactorOff()" />

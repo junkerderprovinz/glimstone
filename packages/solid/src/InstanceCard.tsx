@@ -1,5 +1,5 @@
-import { children, For, mergeProps, Show, splitProps, type JSX } from "solid-js";
-import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
+import { children, For, mergeProps, onCleanup, onMount, Show, splitProps, type JSX } from "solid-js";
+import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, watchButtonRowFit, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { css } from "./style.ts";
 
@@ -59,7 +59,7 @@ export function InstanceCard(props: InstanceCardProps) {
   // The foot stands in one of two places, so it is drawn where it is asked for.
   const acts = () =>
     own.note || actions() || own.onOpen ? (
-      <div class="glim-instance-acts">
+      <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-instance-acts">
         <Show when={own.note}>
           <p class="glim-instance-note">{own.note}</p>
         </Show>

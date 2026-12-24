@@ -10,6 +10,7 @@ import {
   saveBackupFile,
   withApp,
   BACKUP_CARD_KEYS,
+  watchButtonRowFit,
   type BackupAsked,
   type BackupCardLabelKeys,
   type BackupCardText,
@@ -128,7 +129,7 @@ export function BackupCard({
   return (
     <Card data-glim="BackupCard" title={text.title} hint={withApp(text.hint, app)} hueIndex={hueIndex}>
       {/* Neutral: the one filled accent on a page belongs to its main action. */}
-      <div className="glim-backup-actions">
+      <div ref={watchButtonRowFit} className="glim-backup-actions">
         <Button
           label={text.export}
           labelKey={keys.export}

@@ -20,7 +20,7 @@
 </script>
 
 <script lang="ts">
-  import { createFortressFlow } from "@glimstone/core";
+  import { createFortressFlow, watchButtonRowFit } from "@glimstone/core";
   import Button from "./Button.svelte";
   import FieldRow from "./FieldRow.svelte";
   import FortressWindow from "./FortressWindow.svelte";
@@ -38,12 +38,14 @@
 
 {#if onShowPhrase || onChangePhrase}
   <FieldRow data-glim="FortressPhraseRow" label={text.phraseTitle} hint={onChangePhrase && text.changePhraseAbout}>
-    {#if onShowPhrase}
-      <Button label={text.showPhrase} labelKey={keys.showPhrase} busy={s.busy === "show"} onClick={() => void flow.openPhrase()} data-fortress="show" />
-    {/if}
-    {#if onChangePhrase}
-      <Button label={text.change} labelKey={keys.changePhrase} onClick={flow.openChange} data-fortress="open-change" />
-    {/if}
+    <div {@attach watchButtonRowFit} class="glim-button-row">
+      {#if onShowPhrase}
+        <Button label={text.showPhrase} labelKey={keys.showPhrase} busy={s.busy === "show"} onClick={() => void flow.openPhrase()} data-fortress="show" />
+      {/if}
+      {#if onChangePhrase}
+        <Button label={text.change} labelKey={keys.changePhrase} onClick={flow.openChange} data-fortress="open-change" />
+      {/if}
+    </div>
   </FieldRow>
   {#if s.window}
     <FortressWindow {flow} flowState={s} {text} {lang} {app} {pairedWith} {phraseQr} {keys} />

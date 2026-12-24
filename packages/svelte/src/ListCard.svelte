@@ -41,7 +41,7 @@
 </script>
 
 <script lang="ts">
-  import { LIST_CARD_TEXT } from "@glimstone/core";
+  import { LIST_CARD_TEXT, watchButtonRowFit } from "@glimstone/core";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import EmptyState from "./EmptyState.svelte";
@@ -63,7 +63,7 @@
     {#if lost}<EmptyState nested art="empty" title={noMatch!} />{:else}{@render children?.()}{/if}
   {/if}
   {#if (actions || onAdd) && !lost}
-    <div class="glim-empty-foot">
+    <div {@attach watchButtonRowFit} class="glim-empty-foot">
       {@render actions?.()}
       {#if onAdd}<Button label={addLabel ?? text.add} labelKey="add" disabled={!!addRefused} title={addRefused} onClick={onAdd} />{/if}
     </div>

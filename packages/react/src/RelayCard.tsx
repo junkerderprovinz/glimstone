@@ -24,6 +24,7 @@ import {
   RELAY_RUN_COMMAND,
   relayAddressField,
   relayViaBadges,
+  watchButtonRowFit,
   type RelayCardText,
   type RelayForm,
   type RelayGlyphName,
@@ -226,7 +227,7 @@ export function RelayCard({
                   />
                 </div>
               )}
-              <div className="glim-relay-foot">
+              <div ref={watchButtonRowFit} className="glim-relay-foot">
                 {onRefresh && <Button tone="subtle" label={text.checkAgain} labelKey="relay.checkAgain" glyph={<Glyph name="check" />} busy={checking} onClick={onRefresh} />}
                 <Button tone="subtle" label={text.more} labelKey="relay.more" glyph={<Glyph name="info" />} onClick={() => setOpen(true)} />
               </div>

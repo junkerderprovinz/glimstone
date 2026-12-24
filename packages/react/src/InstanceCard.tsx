@@ -1,5 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
+import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, watchButtonRowFit, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
 export type { InstanceFigure } from "@glimstone/core";
@@ -48,7 +48,7 @@ export function InstanceCard({ logo, name, eyebrow, system, badges, facts, figur
   const shown = facts?.filter(Boolean) ?? [];
   const brow = instanceEyebrow(eyebrow, system);
   const acts = (note || actions || onOpen) && (
-    <div className="glim-instance-acts">
+    <div ref={watchButtonRowFit} className="glim-instance-acts">
       {note && <p className="glim-instance-note">{note}</p>}
       {actions}
       {onOpen && <Button label={text.open} labelKey="open" onClick={onOpen} />}

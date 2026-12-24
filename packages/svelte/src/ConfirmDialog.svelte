@@ -36,7 +36,7 @@
 </script>
 
 <script lang="ts">
-  import { leaveBehind, splitQuestion } from "@glimstone/core";
+  import { leaveBehind, splitQuestion, watchButtonRowFit } from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
   import ConfirmButton from "./ConfirmButton.svelte";
@@ -112,23 +112,25 @@
     </div>
 
     <div class="glim-modal-foot">
-      <Button bind:ref={cancel} label={cancelLabel} labelKey="common.cancel" glyph={IconCancel} tone="neutral" disabled={busy} onClick={onCancel} />
-      {#if confirmAsk}
-        <ConfirmButton
-          label={confirmLabel}
-          labelKey={confirmLabelKey ?? null}
-          glyph={confirmGlyph}
-          tone="accent"
-          verb={confirmAsk.verb}
-          question={confirmAsk.question}
-          text={confirmAsk.text}
-          {busy}
-          {onConfirm}
-        />
-      {:else}
-        <!-- Not red: the dialog's sentence is the warning, and neither button is recommended. -->
-        <Button label={confirmLabel} labelKey={confirmLabelKey ?? null} glyph={confirmGlyph} tone="neutral" {busy} onClick={onConfirm} />
-      {/if}
+      <div {@attach watchButtonRowFit} class="glim-window-actions">
+        <Button bind:ref={cancel} label={cancelLabel} labelKey="common.cancel" glyph={IconCancel} tone="neutral" disabled={busy} onClick={onCancel} />
+        {#if confirmAsk}
+          <ConfirmButton
+            label={confirmLabel}
+            labelKey={confirmLabelKey ?? null}
+            glyph={confirmGlyph}
+            tone="accent"
+            verb={confirmAsk.verb}
+            question={confirmAsk.question}
+            text={confirmAsk.text}
+            {busy}
+            {onConfirm}
+          />
+        {:else}
+          <!-- Not red: the dialog's sentence is the warning, and neither button is recommended. -->
+          <Button label={confirmLabel} labelKey={confirmLabelKey ?? null} glyph={confirmGlyph} tone="neutral" {busy} onClick={onConfirm} />
+        {/if}
+      </div>
     </div>
   </div>
 </div>

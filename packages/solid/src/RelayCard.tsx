@@ -1,4 +1,4 @@
-import { createMemo, createSignal, createUniqueId, For, mergeProps, onCleanup, Show } from "solid-js";
+import { createMemo, createSignal, createUniqueId, For, mergeProps, onCleanup, onMount, Show } from "solid-js";
 import {
   COPIED_MS,
   componentText,
@@ -25,6 +25,7 @@ import {
   RELAY_RUN_COMMAND,
   relayAddressField,
   relayViaBadges,
+  watchButtonRowFit,
   type RelayCardText,
   type RelayForm,
   type RelayGlyphName,
@@ -207,7 +208,7 @@ export function RelayCard(props: RelayCardProps) {
                   </div>
                 )}
               </Show>
-              <div class="glim-relay-foot">
+              <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-relay-foot">
                 <Show when={p.onRefresh}>
                   {(refresh) => <Button tone="subtle" label={p.text.checkAgain} labelKey="relay.checkAgain" glyph={<Glyph name="check" />} busy={p.checking} onClick={() => refresh()()} />}
                 </Show>

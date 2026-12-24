@@ -1,4 +1,4 @@
-import { createSignal, For, mergeProps, Show, type JSX } from "solid-js";
+import { createSignal, For, mergeProps, onCleanup, onMount, Show, type JSX } from "solid-js";
 import {
   backupExportReady,
   backupExtension,
@@ -10,6 +10,7 @@ import {
   saveBackupFile,
   withApp,
   BACKUP_CARD_KEYS,
+  watchButtonRowFit,
   type BackupAsked,
   type BackupCardLabelKeys,
   type BackupCardText,
@@ -115,7 +116,7 @@ export function BackupCard(props: BackupCardProps) {
   return (
     <Card data-glim="BackupCard" title={merged.text.title} hint={withApp(merged.text.hint, merged.app)} hueIndex={merged.hueIndex}>
       {/* Neutral: the one filled accent on a page belongs to its main action. */}
-      <div class="glim-backup-actions">
+      <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-backup-actions">
         <Button
           label={merged.text.export}
           labelKey={keys().export}

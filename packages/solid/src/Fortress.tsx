@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, For, Index, Match, mergeProps, on, onCleanup, Show, Switch, untrack, type Accessor, type JSX } from "solid-js";
+import { createEffect, createMemo, createSignal, For, Index, Match, mergeProps, on, onCleanup, onMount, Show, Switch, untrack, type Accessor, type JSX } from "solid-js";
 import {
   COPIED_MS,
   copyText,
@@ -26,6 +26,7 @@ import {
   type FortressWindow as FortressStep,
   type PhraseAnswer,
   type ToastSeverity,
+  watchButtonRowFit,
   windowFocusTarget,
 } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
@@ -628,18 +629,20 @@ export function FortressPhraseRow(props: FortressPhraseRowProps) {
   return (
     <Show when={props.onShowPhrase || props.onChangePhrase}>
       <FieldRow data-glim="FortressPhraseRow" label={props.text.phraseTitle} hint={props.onChangePhrase && props.text.changePhraseAbout}>
-        <Show when={props.onShowPhrase}>
-          <Button
-            label={props.text.showPhrase}
-            labelKey={keys().showPhrase}
-            busy={s().busy === "show"}
-            onClick={() => void flow.openPhrase()}
-            data-fortress="show"
-          />
-        </Show>
-        <Show when={props.onChangePhrase}>
-          <Button label={props.text.change} labelKey={keys().changePhrase} onClick={flow.openChange} data-fortress="open-change" />
-        </Show>
+        <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-button-row">
+          <Show when={props.onShowPhrase}>
+            <Button
+              label={props.text.showPhrase}
+              labelKey={keys().showPhrase}
+              busy={s().busy === "show"}
+              onClick={() => void flow.openPhrase()}
+              data-fortress="show"
+            />
+          </Show>
+          <Show when={props.onChangePhrase}>
+            <Button label={props.text.change} labelKey={keys().changePhrase} onClick={flow.openChange} data-fortress="open-change" />
+          </Show>
+        </div>
       </FieldRow>
       <Show when={s().window}>
         <FortressWindow flow={flow} state={s()} context={props} keys={keys()} />

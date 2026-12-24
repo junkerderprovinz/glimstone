@@ -71,7 +71,7 @@ import {
 import { Combobox } from "@glimstone/react/Combobox";
 import { Select } from "@glimstone/react/Select";
 import { Slider } from "@glimstone/react/Slider";
-import { COFFEE_BUTTON_SVG, componentText, fortressText, LINUX_SVG, MAIL_SVG, MANUAL_SVG, type FortressPermission, type SignInText } from "@glimstone/core";
+import { COFFEE_BUTTON_SVG, componentText, fortressText, LINUX_SVG, MAIL_SVG, MANUAL_SVG, type FortressPermission, type SignInText, watchButtonRowFit } from "@glimstone/core";
 import { SERVICE_MARKS } from "@glimstone/core/serviceMarks";
 import logo from "../../../.github/assets/logo.svg?url";
 import { Glyph } from "../glyph";
@@ -120,7 +120,7 @@ export function WindowInPlace({
       {(foot || start) && (
         <div className="glim-modal-foot">
           {start !== undefined && <span className="glim-window-start">{start}</span>}
-          <div className="glim-window-actions">{foot}</div>
+          <div ref={watchButtonRowFit} className="glim-window-actions">{foot}</div>
         </div>
       )}
     </div>

@@ -39,7 +39,7 @@
 </script>
 
 <script lang="ts">
-  import { autoSwitch, checkButton, numberLink, openInBrowser, updateAction, updateLine, whatsNewLabel, withApp } from "@glimstone/core";
+  import { autoSwitch, checkButton, numberLink, openInBrowser, updateAction, updateLine, watchButtonRowFit, whatsNewLabel, withApp } from "@glimstone/core";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import FieldRow from "./FieldRow.svelte";
@@ -113,7 +113,7 @@
       <span class="glim-version-line">{face.line}</span>
       {#if face.note}<span class="glim-version-note">{face.note}</span>{/if}
     </p>
-    <div class="glim-version-actions">
+    <div {@attach watchButtonRowFit} class="glim-version-actions">
       {#snippet dot()}<span class="glim-version-dot" data-unseen={unseen > 0 ? "" : undefined} aria-hidden="true"></span>{/snippet}
       <Button label={whatsNewLabel(text, unseen)} labelKey="version.whatsNew" before={dot} onClick={() => onWhatsNew()} />
       {#if check && onCheck}

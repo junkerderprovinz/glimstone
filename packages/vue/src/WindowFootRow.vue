@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { runWindowAction, windowFoot } from "@glimstone/core";
+import { leavingRef, runWindowAction, watchButtonRowFit, windowFoot } from "@glimstone/core";
 import Button from "./Button.vue";
 import ConfirmButton from "./ConfirmButton.vue";
 import { IconCancel, IconClose } from "./glyphs";
@@ -24,6 +24,7 @@ const foot = computed(() =>
   }),
 );
 
+const fitRow = leavingRef(watchButtonRowFit);
 const press = (action: WindowAction) => runWindowAction(action, () => emit("close"));
 const shared = (a: WindowAction) => ({ ...a.attrs, label: a.label, labelKey: a.labelKey, glyph: a.glyph, busy: a.busy, title: a.title, disabled: a.disabled });
 </script>
@@ -31,7 +32,7 @@ const shared = (a: WindowAction) => ({ ...a.attrs, label: a.label, labelKey: a.l
 <template>
   <div v-if="foot.length" class="glim-modal-foot">
     <span v-if="hasStart" class="glim-window-start"><slot name="start">{{ start }}</slot></span>
-    <div class="glim-window-actions">
+    <div :ref="fitRow" class="glim-window-actions">
       <template v-for="(a, i) in foot" :key="i">
         <ConfirmButton v-if="a.ask" v-bind="{ ...shared(a), ...a.ask }" :tone="a.primary ? 'accent' : 'neutral'" @confirm="press(a)" />
         <Button v-else v-bind="shared(a)" :tone="a.tone ?? (a.primary ? 'accent' : 'neutral')" @click="press(a)" />

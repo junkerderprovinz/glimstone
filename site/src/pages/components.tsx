@@ -2102,9 +2102,9 @@ export function WindowPage() {
       <p>
         An action that cannot be undone takes <code>ask</code>. Its first press turns the foot button into the question, as a
         ConfirmButton does, and the second runs it. When <code>onClick</code> returns a promise, the question stays with the
-        busy ring until it settles. Then the window closes, or stays if the answer was <code>false</code>. In a tight foot
-        (on a phone, in a small window or with four buttons) the asking button has a line of its own above the others, so it stays under the
-        pointer when it asks.
+        busy ring until it settles. Then the window closes, or stays if the answer was <code>false</code>. Where the
+        question has no room beside the other buttons, as on a phone, it lies over the row while it asks, so the second press
+        lands on the same spot.
       </p>
       <Demo name="WindowAskFoot" />
       <H2>A full foot</H2>

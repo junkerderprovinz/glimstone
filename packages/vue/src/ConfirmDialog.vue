@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, shallowRef, type Component } from "vue";
-import { leavingRef, splitQuestion, type ConfirmAsk } from "@glimstone/core";
+import { leavingRef, splitQuestion, watchButtonRowFit, type ConfirmAsk } from "@glimstone/core";
 import Badge from "./Badge.vue";
 import Button from "./Button.vue";
 import ConfirmButton from "./ConfirmButton.vue";
@@ -29,6 +29,7 @@ const props = defineProps<{
 const emit = defineEmits<{ confirm: []; cancel: [] }>();
 const split = computed(() => splitQuestion(props.message));
 const leave = leavingRef();
+const fitRow = leavingRef(watchButtonRowFit);
 const card = shallowRef<HTMLDivElement | null>(null);
 // Focus lands on Cancel, the answer that changes nothing.
 const cancel = shallowRef<{ el: HTMLButtonElement | null } | null>(null);
@@ -69,22 +70,24 @@ defineExpose({ card });
         <div v-if="$slots.extra" class="glim-modal-extra"><slot name="extra" /></div>
       </div>
       <div class="glim-modal-foot">
-        <Button ref="cancel" :label="cancelLabel" label-key="common.cancel" :glyph="IconCancel" :disabled="busy" @click="emit('cancel')" />
-        <ConfirmButton
-          v-if="confirmAsk"
-          :label="confirmLabel"
-          :label-key="confirmLabelKey ?? null"
-          :glyph="confirmGlyph"
-          tone="accent"
-          :verb="confirmAsk.verb"
-          :question="confirmAsk.question"
-          :text="confirmAsk.text"
-          :busy="busy"
-          @confirm="emit('confirm')"
-        />
-        <!-- Not red ("Destructive and confirmable actions"): the dialog's
-             sentence is the warning, and neither button is recommended. -->
-        <Button v-else :label="confirmLabel" :label-key="confirmLabelKey ?? null" :glyph="confirmGlyph" :busy="busy" @click="emit('confirm')" />
+        <div :ref="fitRow" class="glim-window-actions">
+          <Button ref="cancel" :label="cancelLabel" label-key="common.cancel" :glyph="IconCancel" :disabled="busy" @click="emit('cancel')" />
+          <ConfirmButton
+            v-if="confirmAsk"
+            :label="confirmLabel"
+            :label-key="confirmLabelKey ?? null"
+            :glyph="confirmGlyph"
+            tone="accent"
+            :verb="confirmAsk.verb"
+            :question="confirmAsk.question"
+            :text="confirmAsk.text"
+            :busy="busy"
+            @confirm="emit('confirm')"
+          />
+          <!-- Not red ("Destructive and confirmable actions"): the dialog's
+               sentence is the warning, and neither button is recommended. -->
+          <Button v-else :label="confirmLabel" :label-key="confirmLabelKey ?? null" :glyph="confirmGlyph" :busy="busy" @click="emit('confirm')" />
+        </div>
       </div>
     </div>
   </div>

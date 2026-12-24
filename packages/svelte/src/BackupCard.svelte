@@ -33,19 +33,20 @@
 
 <script lang="ts">
   import {
-    backupExportReady,
-    backupExtension,
-    backupFileName,
-    backupImportQuestion,
-    backupSecret,
-    isBackupPasswordError,
-    readBackupFile,
-    saveBackupFile,
-    withApp,
-    BACKUP_CARD_KEYS,
-    type BackupAsked,
-    type BackupSecretText,
-  } from "@glimstone/core";
+  backupExportReady,
+  backupExtension,
+  backupFileName,
+  backupImportQuestion,
+  backupSecret,
+  isBackupPasswordError,
+  readBackupFile,
+  saveBackupFile,
+  withApp,
+  BACKUP_CARD_KEYS,
+  watchButtonRowFit,
+  type BackupAsked,
+  type BackupSecretText,
+} from "@glimstone/core";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import FieldRow from "./FieldRow.svelte";
@@ -137,7 +138,7 @@
 
 <Card data-glim="BackupCard" title={text.title} hint={withApp(text.hint, app)} {hueIndex}>
   <!-- Neutral: the one filled accent on a page belongs to its main action. -->
-  <div class="glim-backup-actions">
+  <div {@attach watchButtonRowFit} class="glim-backup-actions">
     <Button label={text.export} labelKey={keys.export} busy={busy === "export"} disabled={busy !== null} onClick={openExport} />
     <Button label={text.import} labelKey={keys.import} busy={busy === "import"} disabled={busy !== null} onClick={() => input?.click()} />
     <input bind:this={input} type="file" {accept} hidden onchange={picked} />

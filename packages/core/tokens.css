@@ -3156,13 +3156,17 @@
   :is(.glim-modal-foot, .glim-window-actions) > .glim-tip-wrap > :is(.glim-btn-sm, .glim-btn-md, .glim-btn-lg) { min-width: var(--btn-w-xs); }
   /* A button wider than the whole foot, as on a phone, runs its words onto a
      second line and grows with them instead of ending in an ellipsis. */
-  :is(.glim-modal-foot, .glim-window-actions, :is(.glim-modal-foot, .glim-window-actions) > .glim-tip-wrap) > .glim-btn {
+  :is(.glim-modal-foot, .glim-modal-foot > .glim-tip-wrap) > .glim-btn,
+  .glim-window-actions .glim-btn {
     height: auto;
     min-height: var(--btn-h);
     padding-block: var(--space-3);
   }
-  :is(.glim-modal-foot, .glim-window-actions, :is(.glim-modal-foot, .glim-window-actions) > .glim-tip-wrap) > .glim-btn-key { min-height: var(--btn-h-key); }
-  :is(.glim-modal-foot, .glim-window-actions, :is(.glim-modal-foot, .glim-window-actions) > .glim-tip-wrap) > .glim-btn > .glim-btn-label {
+  :is(.glim-modal-foot, .glim-modal-foot > .glim-tip-wrap) > .glim-btn-key,
+  .glim-window-actions .glim-btn-key { min-height: var(--btn-h-key); }
+  :is(.glim-modal-foot, .glim-modal-foot > .glim-tip-wrap) > .glim-btn > .glim-btn-label,
+  .glim-window-actions .glim-btn-label,
+  [data-row-asks] .glim-confirm-button--armed > .glim-btn-label {
     white-space: normal;
     text-wrap: balance;
     text-align: center;
@@ -8272,24 +8276,13 @@
     font-size: var(--text-meta);
     color: var(--stone-text-muted);
   }
-  .glim-window-actions {
+  .glim-window-actions,
+  .glim-button-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: inherit;
-  }
-  /* In a tight foot the question would wrap the row and slide away from under
-     the pointer, so a button that asks has its own line. The other feet have
-     the room and keep it among the rest. */
-  .glim-window-actions > .glim-confirm-button-wrap {
-    display: flex;
-    flex: 0 0 100%;
-    justify-content: flex-end;
-    order: -1;
-  }
-  @media (min-width: 641px) {
-    .glim-window:not(.glim-window--small) .glim-window-actions:not(:has(> :nth-child(4))) > .glim-confirm-button-wrap { display: contents; }
   }
 
   /* The context menu and the menus of the bar (ContextMenu, MenuBar). Both sit
@@ -9576,6 +9569,46 @@
   @keyframes glim-confirm-button-drain {
     from { background-size: 100% 100%; }
     to { background-size: 0% 100%; }
+  }
+
+  /* A row of buttons short of room (watchButtonRowFit). "tight" moves them
+     closer together and "words" drops the glyphs beside the words as well. A
+     busy button's ring then stands over its words, so its width stays. */
+  [data-row-fit] { gap: var(--space-4); }
+  [data-row-fit] .glim-btn.glim-btn {
+    min-width: 0;
+    padding-inline: var(--space-4);
+    gap: var(--space-3);
+  }
+  [data-row-fit="words"] .glim-btn:not(.glim-confirm-button--armed) > .glim-btn-glyph:has(+ .glim-btn-label) { display: none; }
+  [data-row-fit="words"] .glim-btn[aria-busy]:not(.glim-confirm-button--armed) { position: relative; }
+  [data-row-fit="words"] .glim-btn[aria-busy]:not(.glim-confirm-button--armed) > .glim-btn-glyph:has(+ .glim-btn-label) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+  }
+  [data-row-fit="words"] .glim-btn[aria-busy]:not(.glim-confirm-button--armed) > .glim-btn-glyph + .glim-btn-label { opacity: 0; }
+  /* A question with no room beside the other buttons lies over their line. Its
+     wrapper keeps the place the button rests in and says where the line stands. */
+  [data-row-asks] { position: relative; }
+  [data-row-under] { visibility: hidden; }
+  [data-row-asks] .glim-confirm-button-wrap:has(.glim-confirm-button--armed) {
+    display: block;
+    flex: none;
+  }
+  [data-row-asks] .glim-btn.glim-confirm-button--armed {
+    position: absolute;
+    top: var(--ask-top);
+    bottom: var(--ask-bottom);
+    inset-inline-end: var(--ask-end);
+    width: max-content;
+    min-width: var(--ask-width);
+    max-width: var(--ask-room);
+    height: fit-content;
+    min-height: var(--ask-height);
+    margin-block: auto;
+    padding-block: var(--space-3);
   }
 
   /* A field's width (FieldWidth), on the input or on the wrapper that holds it.

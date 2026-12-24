@@ -12,6 +12,8 @@ import {
   dayUnit,
   withApp,
   AUTO_BACKUP_CARD_KEYS,
+  leavingRef,
+  watchButtonRowFit,
   type AutoBackupCardLabelKeys,
   type AutoBackupCardText,
   type AutoBackupSettings,
@@ -102,6 +104,8 @@ function lock(password: string) {
     )
     .finally(() => (busy.value = false));
 }
+
+const fitRow = leavingRef(watchButtonRowFit);
 </script>
 
 <template>
@@ -220,6 +224,6 @@ function lock(password: string) {
       </template>
     </div>
 
-    <div v-if="$slots.default" class="glim-backup-more"><slot /></div>
+    <div v-if="$slots.default" :ref="fitRow" class="glim-backup-more"><slot /></div>
   </Card>
 </template>

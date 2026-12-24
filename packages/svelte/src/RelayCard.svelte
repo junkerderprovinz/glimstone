@@ -58,33 +58,34 @@
 <script lang="ts">
   import { createRawSnippet, onDestroy } from "svelte";
   import {
-    COPIED_MS,
-    componentText,
-    copyText,
-    relayChecks,
-    relayFormsFor,
-    relayGlyph,
-    relayHidden,
-    relayLimitLine,
-    relayPlaintext,
-    relayPlaintextNoticeKey,
-    relayRouteSvg,
-    relayRoutes,
-    relaySaid,
-    relaySees,
-    relaySetupSteps,
-    relayShown,
-    relayState,
-    relayWayLines,
-    relayWayMark,
-    relayWayTitle,
-    relayWays,
-    relayWindowTitle,
-    RELAY_RUN_COMMAND,
-    relayAddressField,
-    relayViaBadges,
-    type RelayGlyphName,
-  } from "@glimstone/core";
+  COPIED_MS,
+  componentText,
+  copyText,
+  relayChecks,
+  relayFormsFor,
+  relayGlyph,
+  relayHidden,
+  relayLimitLine,
+  relayPlaintext,
+  relayPlaintextNoticeKey,
+  relayRouteSvg,
+  relayRoutes,
+  relaySaid,
+  relaySees,
+  relaySetupSteps,
+  relayShown,
+  relayState,
+  relayWayLines,
+  relayWayMark,
+  relayWayTitle,
+  relayWays,
+  relayWindowTitle,
+  RELAY_RUN_COMMAND,
+  relayAddressField,
+  relayViaBadges,
+  watchButtonRowFit,
+  type RelayGlyphName,
+} from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
@@ -225,7 +226,7 @@
               />
             </div>
           {/if}
-          <div class="glim-relay-foot">
+          <div {@attach watchButtonRowFit} class="glim-relay-foot">
             {#if onRefresh}
               <Button tone="subtle" label={text.checkAgain} labelKey="relay.checkAgain" glyph={CheckGlyph} busy={checking} onClick={() => onRefresh?.()} />
             {/if}

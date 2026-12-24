@@ -28,7 +28,7 @@
 </script>
 
 <script lang="ts">
-  import { footStartShows, runWindowAction, windowFoot } from "@glimstone/core";
+  import { footStartShows, runWindowAction, watchButtonRowFit, windowFoot } from "@glimstone/core";
   import Button from "./Button.svelte";
   import ConfirmButton from "./ConfirmButton.svelte";
   import { IconCancel, IconClose } from "./glyphs.js";
@@ -61,7 +61,7 @@
     {#if hasStart}
       <span class="glim-window-start">{#if typeof start === "string"}{start}{:else}{@render start?.()}{/if}</span>
     {/if}
-    <div class="glim-window-actions">
+    <div {@attach watchButtonRowFit} class="glim-window-actions">
       {#each foot as a, i (i)}
         {@const shared = { ...a.attrs, label: a.label, labelKey: a.labelKey, glyph: a.glyph, busy: a.busy, title: a.title, disabled: a.disabled }}
         {#if a.ask}

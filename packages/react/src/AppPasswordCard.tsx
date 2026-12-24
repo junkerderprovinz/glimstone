@@ -5,6 +5,7 @@ import {
   createAppPasswordCardFlow,
   showTileRefusal,
   signInShortHint,
+  watchButtonRowFit,
   withApp,
   type AppPasswordAnswer,
   type AppPasswordCardLabelKeys,
@@ -93,7 +94,7 @@ export function AppPasswordCard(props: AppPasswordCardProps) {
           </FieldRowGroup>
         )}
         {s.form === "remove" && <p className="glim-signin-tile-text">{withApp(text.removeText, app)}</p>}
-        <div className="glim-signin-tile-foot glim-empty-foot">
+        <div ref={watchButtonRowFit} className="glim-signin-tile-foot glim-empty-foot">
           {s.form === null ? (
             <>
               {passwordSet && <Button label={text.remove} labelKey={keys.remove} onClick={() => flow.open("remove")} />}

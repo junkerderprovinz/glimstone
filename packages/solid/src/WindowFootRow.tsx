@@ -1,5 +1,5 @@
-import { children, createMemo, Index, Show, type JSX } from "solid-js";
-import { footStartShows, runWindowAction, windowFoot, type ButtonTone, type ConfirmAsk, type WindowAnswer } from "@glimstone/core";
+import { children, createMemo, Index, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { footStartShows, runWindowAction, watchButtonRowFit, windowFoot, type ButtonTone, type ConfirmAsk, type WindowAnswer } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
 import { IconCancel, IconClose } from "./glyphs.tsx";
@@ -51,7 +51,7 @@ export function WindowFootRow(props: {
         <Show when={hasStart()}>
           <span class="glim-window-start">{start()}</span>
         </Show>
-        <div class="glim-window-actions">
+        <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-window-actions">
           {/* By place, since an app that writes its actions inline hands over new
               ones with every change, and a button would lose its question. */}
           <Index each={foot()}>

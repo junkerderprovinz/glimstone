@@ -4,8 +4,10 @@ import {
   appPasswordReady,
   APP_PASSWORD_CARD_KEYS,
   createAppPasswordCardFlow,
+  leavingRef,
   showTileRefusal,
   signInShortHint,
+  watchButtonRowFit,
   withApp,
   type AppPasswordAnswer,
   type AppPasswordCardLabelKeys,
@@ -55,6 +57,7 @@ watch(
 const keys = computed<AppPasswordCardLabelKeys>(() => ({ ...APP_PASSWORD_CARD_KEYS, ...props.labelKeys }));
 const setting = computed(() => s.value.form === "set");
 const ready = computed(() => appPasswordReady(s.value, props.passwordSet));
+const fitRow = leavingRef(watchButtonRowFit);
 </script>
 
 <template>
@@ -78,7 +81,7 @@ const ready = computed(() => appPasswordReady(s.value, props.passwordSet));
         </FieldRow>
       </FieldRowGroup>
       <p v-if="s.form === 'remove'" class="glim-signin-tile-text">{{ withApp(text.removeText, app) }}</p>
-      <div class="glim-signin-tile-foot glim-empty-foot">
+      <div :ref="fitRow" class="glim-signin-tile-foot glim-empty-foot">
         <template v-if="s.form === null">
           <Button v-if="passwordSet" :label="text.remove" :label-key="keys.remove" @click="flow.open('remove')" />
           <Button :label="passwordSet ? text.change : text.add" :label-key="passwordSet ? keys.change : keys.add" @click="flow.open('set')" />

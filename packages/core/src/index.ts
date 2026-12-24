@@ -12,6 +12,7 @@ export * from "./badge.ts";
 export * from "./browserAccent.ts";
 export * from "./bubblePosition.ts";
 export * from "./button.ts";
+export * from "./buttonRow.ts";
 export * from "./busy.ts";
 export * from "./carousel.ts";
 export * from "./clipboard.ts";

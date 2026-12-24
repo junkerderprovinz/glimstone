@@ -40,7 +40,9 @@ npm install @glimstone/core
   hands out the words in every language of the glossary, each also a module of
   its own under `fortressLocales/`.
 - What windows and menus share: `windowFoot` adds the way out, `footStartShows`
-  tells whether the foot's start line has anything to show, `stackWindow`
+  tells whether the foot's start line has anything to show, `watchButtonRowFit`
+  keeps a row of buttons on one line while it can (put `.glim-button-row` on
+  a row of the app's own), `stackWindow`
   gives Escape and Tab to the window in front, and `menu.ts` holds the menu
   model with `tidyMenu`, `menuRowView`, `placeMenu`, `menuMove`,
   `focusFirstMenuRow` and `claimMenu`. `menuIsOpen` and `windowIsOpen` tell an app's own key handler

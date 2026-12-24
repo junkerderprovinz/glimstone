@@ -1,4 +1,4 @@
-import { children, createSignal, For, Index, mergeProps, Show, type JSX } from "solid-js";
+import { children, createSignal, For, Index, mergeProps, onCleanup, onMount, Show, type JSX } from "solid-js";
 import {
   backupCount,
   backupCredentialsRow,
@@ -11,6 +11,7 @@ import {
   dayUnit,
   withApp,
   AUTO_BACKUP_CARD_KEYS,
+  watchButtonRowFit,
   type AutoBackupCardLabelKeys,
   type AutoBackupCardText,
   type AutoBackupSettings,
@@ -263,7 +264,7 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
       </div>
 
       <Show when={more()}>
-        <div class="glim-backup-more">{more()}</div>
+        <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-backup-more">{more()}</div>
       </Show>
     </Card>
   );

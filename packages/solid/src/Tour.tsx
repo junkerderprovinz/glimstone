@@ -1,7 +1,7 @@
-import { createEffect, createMemo, createSignal, createUniqueId, For, on, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, createUniqueId, For, on, onCleanup, onMount, Show } from "solid-js";
 import * as tour from "@zag-js/tour";
 import { normalizeProps, useMachine } from "@zag-js/solid";
-import { TOUR_TEXT, pageDir, tourDots, tourSpotlight, tourSteps, type TourStep, type TourText } from "@glimstone/core";
+import { TOUR_TEXT, pageDir, tourDots, tourSpotlight, tourSteps, watchButtonRowFit, type TourStep, type TourText } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { IconBack, IconCheck, IconForward } from "./glyphs.tsx";
@@ -72,7 +72,7 @@ export function Tour(props: TourProps) {
                     {(current) => <span aria-hidden="true" class="glim-tour-dot" data-current={current || undefined} />}
                   </For>
                 </div>
-                <div class="glim-window-actions glim-tour-foot">
+                <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-window-actions glim-tour-foot">
                   <Show when={!api().lastStep}>
                     <Button label={words().skip} labelKey={null} tone="subtle" onClick={end} />
                   </Show>

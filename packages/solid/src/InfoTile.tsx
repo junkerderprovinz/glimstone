@@ -1,4 +1,4 @@
-import { createMemo, For, mergeProps, Show, splitProps, type JSX } from "solid-js";
+import { createMemo, For, mergeProps, onCleanup, onMount, Show, splitProps, type JSX } from "solid-js";
 import {
   autoSwitch,
   checkButton,
@@ -11,6 +11,7 @@ import {
   openInBrowser,
   updateAction,
   updateLine,
+  watchButtonRowFit,
   whatsNewLabel,
   withApp,
   type ComponentRow,
@@ -190,7 +191,7 @@ export function InfoVersionCard(props: InfoVersionCardProps) {
             <span class="glim-version-note">{face().note}</span>
           </Show>
         </p>
-        <div class="glim-version-actions">
+        <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-version-actions">
           <Button
             label={whatsNewLabel(merged.text, merged.unseen)}
             labelKey="version.whatsNew"

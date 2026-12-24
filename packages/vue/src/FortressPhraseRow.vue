@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, shallowRef } from "vue";
-import { createFortressFlow, type ChangeAnswer, type FortressLabelKeys, type FortressText, type PhraseAnswer } from "@glimstone/core";
+import { createFortressFlow, leavingRef, watchButtonRowFit, type ChangeAnswer, type FortressLabelKeys, type FortressText, type PhraseAnswer } from "@glimstone/core";
 import Button from "./Button.vue";
 import FieldRow from "./FieldRow.vue";
 import FortressWindow from "./FortressWindow.vue";
@@ -28,6 +28,7 @@ const flow = createFortressFlow(() => ({ ...props, failed: props.text.failed }))
 const s = shallowRef(flow.state());
 const stop = flow.subscribe(() => (s.value = flow.state()));
 onBeforeUnmount(stop);
+const fitRow = leavingRef(watchButtonRowFit);
 
 const keys = computed(() => ({
   join: "fortressJoin",
@@ -45,15 +46,17 @@ const keys = computed(() => ({
 <template>
   <template v-if="onShowPhrase || onChangePhrase">
     <FieldRow data-glim="FortressPhraseRow" :label="text.phraseTitle" :hint="onChangePhrase ? text.changePhraseAbout : undefined">
-      <Button
-        v-if="onShowPhrase"
-        :label="text.showPhrase"
-        :label-key="keys.showPhrase"
-        :busy="s.busy === 'show'"
-        data-fortress="show"
-        @click="flow.openPhrase()"
-      />
-      <Button v-if="onChangePhrase" :label="text.change" :label-key="keys.changePhrase" data-fortress="open-change" @click="flow.openChange()" />
+      <div :ref="fitRow" class="glim-button-row">
+        <Button
+          v-if="onShowPhrase"
+          :label="text.showPhrase"
+          :label-key="keys.showPhrase"
+          :busy="s.busy === 'show'"
+          data-fortress="show"
+          @click="flow.openPhrase()"
+        />
+        <Button v-if="onChangePhrase" :label="text.change" :label-key="keys.changePhrase" data-fortress="open-change" @click="flow.openChange()" />
+      </div>
     </FieldRow>
     <FortressWindow
       v-if="s.window"

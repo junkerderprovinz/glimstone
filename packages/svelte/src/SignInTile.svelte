@@ -35,37 +35,38 @@
 <script lang="ts">
   import { onDestroy, onMount, untrack } from "svelte";
   import {
-    accountFacts,
-    componentText,
-    createSignInTileFlow,
-    fill,
-    passkeyFacts,
-    passkeyNoticeKey,
-    plural,
-    removalQuestion,
-    sessionFacts,
-    showTileRefusal,
-    SIGN_IN_TILE_CARDS,
-    SIGN_IN_TILE_KEYS,
-    signInDevice,
-    signInServiceActions,
-    signInServiceBadge,
-    signInServiceLabel,
-    signInServiceStatus,
-    signInTileCards,
-    signInWhen,
-    signInCardArt,
-    signInCardNotice,
-    signInCardWaiting,
-    signInPasswordAsks,
-    signInPasswordElsewhere,
-    signInShortHint,
-    tokenFacts,
-    withApp,
-    type SignInTileField,
-    type SignInTileRemoval,
-    type SignInWaitingCard,
-  } from "@glimstone/core";
+  accountFacts,
+  componentText,
+  createSignInTileFlow,
+  fill,
+  passkeyFacts,
+  passkeyNoticeKey,
+  plural,
+  removalQuestion,
+  sessionFacts,
+  showTileRefusal,
+  SIGN_IN_TILE_CARDS,
+  SIGN_IN_TILE_KEYS,
+  signInDevice,
+  signInServiceActions,
+  signInServiceBadge,
+  signInServiceLabel,
+  signInServiceStatus,
+  signInTileCards,
+  signInWhen,
+  signInCardArt,
+  signInCardNotice,
+  signInCardWaiting,
+  signInPasswordAsks,
+  signInPasswordElsewhere,
+  signInShortHint,
+  tokenFacts,
+  watchButtonRowFit,
+  withApp,
+  type SignInTileField,
+  type SignInTileRemoval,
+  type SignInWaitingCard,
+} from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
@@ -220,7 +221,7 @@
                 </FieldRow>
               </FieldRowGroup>
             {/if}
-            <div class="glim-signin-tile-foot glim-empty-foot">
+            <div {@attach watchButtonRowFit} class="glim-signin-tile-foot glim-empty-foot">
               {#if s.editing}
                 <Button label={text.cancel} labelKey="common.cancel" glyph={IconCancel} onClick={flow.cancelPassword} />
                 <Button
@@ -276,7 +277,7 @@
             {:else}
               <EmptyState nested art={signInCardArt("twoFactor", s)} title={t.none} />
             {/if}
-            <div class="glim-signin-tile-foot glim-empty-foot">
+            <div {@attach watchButtonRowFit} class="glim-signin-tile-foot glim-empty-foot">
               {#if on}
                 <Button label={t.newCodes} labelKey={keys.newCodes} busy={s.busy === "two-factor-codes"} data-signin-tile="two-factor-codes" onClick={() => void flow.newCodes()} />
                 <Button label={t.turnOff} labelKey={keys.turnOff} data-signin-tile="ask-two-factor-off" onClick={flow.askTwoFactorOff} />

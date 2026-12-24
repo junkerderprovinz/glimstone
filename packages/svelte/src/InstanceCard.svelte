@@ -43,7 +43,7 @@
 </script>
 
 <script lang="ts">
-  import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard } from "@glimstone/core";
+  import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, watchButtonRowFit } from "@glimstone/core";
   import Button from "./Button.svelte";
   import { css } from "./style.js";
 
@@ -60,7 +60,7 @@
 
 {#snippet acts()}
   {#if note || actions || onOpen}
-    <div class="glim-instance-acts">
+    <div {@attach watchButtonRowFit} class="glim-instance-acts">
       {#if note}<p class="glim-instance-note">{note}</p>{/if}
       {@render actions?.()}
       {#if onOpen}<Button label={text.open} labelKey="open" onClick={onOpen} />{/if}

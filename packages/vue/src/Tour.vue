@@ -2,7 +2,7 @@
 import { computed, ref, useId, watch } from "vue";
 import * as tour from "@zag-js/tour";
 import { normalizeProps, useMachine } from "@zag-js/vue";
-import { TOUR_TEXT, pageDir, portalTarget, tourDots, tourSpotlight, tourSteps, type TourStep, type TourText } from "@glimstone/core";
+import { leavingRef, TOUR_TEXT, pageDir, portalTarget, tourDots, tourSpotlight, tourSteps, watchButtonRowFit, type TourStep, type TourText } from "@glimstone/core";
 import Badge from "./Badge.vue";
 import Button from "./Button.vue";
 import { IconBack, IconCheck, IconForward } from "./glyphs";
@@ -45,6 +45,7 @@ const service = useMachine(
   })),
 );
 const api = computed(() => tour.connect(service, normalizeProps));
+const fitRow = leavingRef(watchButtonRowFit);
 const action = computed(() => props.steps[api.value.stepIndex]?.action);
 // The machine ends a tour through its close trigger. Next on the last step
 // would only stay where it is.
@@ -67,7 +68,7 @@ watch(open, (on) => on && !api.value.open && api.value.start(), { immediate: tru
             <span class="glim-sr-only">{{ words.progress(api.stepIndex + 1, api.totalSteps) }}</span>
             <span v-for="(current, i) in tourDots(api.totalSteps, api.stepIndex)" :key="i" aria-hidden="true" class="glim-tour-dot" :data-current="current || undefined" />
           </div>
-          <div class="glim-window-actions glim-tour-foot">
+          <div :ref="fitRow" class="glim-window-actions glim-tour-foot">
             <Button v-if="!api.lastStep" :label="words.skip" :label-key="null" tone="subtle" @click="end" />
             <div class="glim-window-actions">
               <Button v-if="action" :label="action.label" :label-key="null" tone="subtle" @click="action.onClick()" />

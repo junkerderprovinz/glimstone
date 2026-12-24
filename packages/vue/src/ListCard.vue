@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { LIST_CARD_TEXT, type EmptyArtName, type ListCardText } from "@glimstone/core";
+import { leavingRef, LIST_CARD_TEXT, watchButtonRowFit, type EmptyArtName, type ListCardText } from "@glimstone/core";
 import Button from "./Button.vue";
 import Card from "./Card.vue";
 import EmptyState from "./EmptyState.vue";
@@ -43,6 +43,7 @@ const props = withDefaults(
   { art: "empty", text: () => LIST_CARD_TEXT },
 );
 const lost = computed(() => !props.empty && !!props.noMatch);
+const fitRow = leavingRef(watchButtonRowFit);
 </script>
 
 <template>
@@ -54,7 +55,7 @@ const lost = computed(() => !props.empty && !!props.noMatch);
       <EmptyState v-if="lost" nested art="empty" :title="noMatch!" />
       <slot v-else />
     </template>
-    <div v-if="($slots.actions || onAdd) && !lost" class="glim-empty-foot">
+    <div v-if="($slots.actions || onAdd) && !lost" :ref="fitRow" class="glim-empty-foot">
       <slot name="actions" />
       <Button v-if="onAdd" :label="addLabel ?? text.add" label-key="add" :disabled="!!addRefused" :title="addRefused" @click="onAdd" />
     </div>

@@ -18,7 +18,7 @@
   import { untrack } from "svelte";
   import * as tour from "@zag-js/tour";
   import { normalizeProps, useMachine } from "@zag-js/svelte";
-  import { TOUR_TEXT, pageDir, tourDots, tourSpotlight, tourSteps } from "@glimstone/core";
+  import { TOUR_TEXT, pageDir, tourDots, tourSpotlight, tourSteps, watchButtonRowFit } from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import Button from "./Button.svelte";
   import { IconBack, IconCheck, IconForward } from "./glyphs.js";
@@ -73,7 +73,7 @@
           <span class="glim-sr-only">{words.progress(api.stepIndex + 1, api.totalSteps)}</span>
           {#each tourDots(api.totalSteps, api.stepIndex) as current, i (i)}<span aria-hidden="true" class="glim-tour-dot" data-current={current || undefined}></span>{/each}
         </div>
-        <div class="glim-window-actions glim-tour-foot">
+        <div {@attach watchButtonRowFit} class="glim-window-actions glim-tour-foot">
           {#if !api.lastStep}
             <Button label={words.skip} labelKey={null} tone="subtle" onClick={end} />
           {/if}

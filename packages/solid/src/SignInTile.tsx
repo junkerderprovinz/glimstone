@@ -37,6 +37,7 @@ import {
   signInPasswordElsewhere,
   signInShortHint,
   tokenFacts,
+  watchButtonRowFit,
   withApp,
   type Catalog,
   type EmptyArtName,
@@ -259,7 +260,7 @@ function PasswordCard(props: CardProps) {
               </FieldRow>
             </FieldRowGroup>
           </Show>
-          <div class="glim-signin-tile-foot glim-empty-foot">
+          <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-signin-tile-foot glim-empty-foot">
             <Show
               when={s().editing}
               fallback={
@@ -342,7 +343,7 @@ function TwoFactorCard(props: CardProps) {
               <FieldRow label={t().codesLeft} value={plural(own.lang, t().codesLeftValue, s().me?.recoveryLeft ?? 0)} />
             </FieldRowGroup>
           </Show>
-          <div class="glim-signin-tile-foot glim-empty-foot">
+          <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-signin-tile-foot glim-empty-foot">
             <Show
               when={on()}
               fallback={
