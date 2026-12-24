@@ -104,7 +104,7 @@ export const ro: ComponentWords = {
     credentialsUnlocked: "{app} nu blochează copiile, așa că datele de autentificare rămân pe dinafară.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Fără limită",
     timetable: "Se schimbă după ora din zi",
@@ -325,5 +325,9 @@ export const ro: ComponentWords = {
     label: "Regiune",
     hint: "Cum se scriu datele, orele și numerele.",
     auto: "Automat ({region})",
+  },
+  speedUnit: {
+    label: "Arată vitezele în",
+    info: "Conexiunile la internet se vând în Mbit/s, majoritatea programelor arată MB/s. 1 MB/s înseamnă circa 8 Mbit/s.",
   },
 };

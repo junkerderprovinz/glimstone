@@ -88,7 +88,7 @@ export const fi: ComponentWords = {
     credentialsUnlocked: "{app} ei lukitse varmuuskopioita, joten kirjautumistiedot jäävät pois.",
   },
   rateField: {
-    kb: "kt/s",
+    kb: "Kt/s",
     mb: "Mt/s",
     none: "Ei rajaa",
     timetable: "Vaihtuu kellonajan mukaan",
@@ -309,5 +309,9 @@ export const fi: ComponentWords = {
     label: "Alue",
     hint: "Miten päivämäärät, kellonajat ja luvut kirjoitetaan.",
     auto: "Automaattinen ({region})",
+  },
+  speedUnit: {
+    label: "Näytä nopeudet yksikössä",
+    info: "Nettiliittymät myydään yksikössä Mbit/s, mutta useimmat ohjelmat näyttävät yksikön Mt/s. 1 Mt/s on noin 8 Mbit/s.",
   },
 };

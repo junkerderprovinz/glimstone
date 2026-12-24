@@ -88,7 +88,7 @@ export const da: ComponentWords = {
     credentialsUnlocked: "{app} låser ikke sikkerhedskopierne, så loginoplysningerne bliver udenfor.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Ingen grænse",
     timetable: "Skifter med tidspunktet",
@@ -309,5 +309,9 @@ export const da: ComponentWords = {
     label: "Område",
     hint: "Hvordan datoer, klokkeslæt og tal skrives.",
     auto: "Automatisk ({region})",
+  },
+  speedUnit: {
+    label: "Vis hastigheder i",
+    info: "Internetforbindelser sælges i Mbit/s, de fleste programmer viser MB/s. 1 MB/s er cirka 8 Mbit/s.",
   },
 };

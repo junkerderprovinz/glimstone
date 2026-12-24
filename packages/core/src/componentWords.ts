@@ -406,4 +406,6 @@ export interface ComponentWords {
   tone: { label: string; strength: string; neutral: string; soft: string; strong: string; hint: string };
   /** The setting that picks the country dates and numbers follow. `auto` is the first choice, with "{region}". */
   region: { label: string; hint: string; auto: string };
+  /** The choice between MB/s and Mbit/s: its row's label, and the (i) beside it. */
+  speedUnit: { label: string; info: string };
 }

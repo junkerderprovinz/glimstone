@@ -88,7 +88,7 @@ export const is: ComponentWords = {
     credentialsUnlocked: "{app} læsir ekki afritunum, svo innskráningarupplýsingarnar verða eftir.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Engin takmörk",
     timetable: "Breytist eftir tíma dags",
@@ -309,5 +309,9 @@ export const is: ComponentWords = {
     label: "Svæði",
     hint: "Hvernig dagsetningar, tímar og tölur eru skrifaðar.",
     auto: "Sjálfvirkt ({region})",
+  },
+  speedUnit: {
+    label: "Sýna hraða í",
+    info: "Nettengingar eru seldar í Mbit/s, flest forrit sýna MB/s. 1 MB/s er um 8 Mbit/s.",
   },
 };

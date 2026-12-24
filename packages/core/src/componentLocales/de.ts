@@ -88,7 +88,7 @@ export const de: ComponentWords = {
     credentialsUnlocked: "{app} sperrt die Sicherungen nicht, deshalb bleiben die Zugangsdaten draußen.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Kein Limit",
     timetable: "Wechselt mit der Uhrzeit",
@@ -309,5 +309,9 @@ export const de: ComponentWords = {
     label: "Region",
     hint: "Wie Datum, Uhrzeit und Zahlen geschrieben werden.",
     auto: "Automatisch ({region})",
+  },
+  speedUnit: {
+    label: "Geschwindigkeit in",
+    info: "Internetanschlüsse werden in Mbit/s verkauft, die meisten Programme zeigen MB/s. 1 MB/s sind etwa 8 Mbit/s.",
   },
 };

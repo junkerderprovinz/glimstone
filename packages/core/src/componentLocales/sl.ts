@@ -100,7 +100,7 @@ export const sl: ComponentWords = {
     credentialsUnlocked: "{app} kopij ne zaklene, zato podatki za prijavo ostanejo zunaj.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Brez omejitve",
     timetable: "Spreminja se glede na uro",
@@ -321,5 +321,9 @@ export const sl: ComponentWords = {
     label: "Regija",
     hint: "Kako se pišejo datumi, čas in števila.",
     auto: "Samodejno ({region})",
+  },
+  speedUnit: {
+    label: "Prikaži hitrosti v",
+    info: "Internetne povezave se prodajajo v Mbit/s, večina programov prikazuje MB/s. 1 MB/s je približno 8 Mbit/s.",
   },
 };

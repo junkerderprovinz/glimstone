@@ -94,7 +94,7 @@ export const he: ComponentWords = {
     credentialsUnlocked: "{app} לא נועל את הגיבויים, ולכן פרטי ההתחברות נשארים בחוץ.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "ללא הגבלה",
     timetable: "משתנה לפי שעות היום",
@@ -315,5 +315,9 @@ export const he: ComponentWords = {
     label: "אזור",
     hint: "איך נכתבים תאריכים, שעות ומספרים.",
     auto: "אוטומטי ({region})",
+  },
+  speedUnit: {
+    label: "יחידת המהירות",
+    info: "קווי אינטרנט נמכרים ב-Mbit/s, ורוב התוכנות מציגות MB/s. כל 1 MB/s הוא בערך 8 Mbit/s.",
   },
 };

@@ -22,7 +22,7 @@ export interface NumberFieldOptions {
   buttonClass?: string;
   /**
    * Steps of the field's own in place of the input's `step`, such as the rate
-   * field's climb from kB/s into MB/s. The arrows, the wheel and the arrow keys
+   * field's climb from KB/s into MB/s. The arrows, the wheel and the arrow keys
    * go through it, and the host sets the value it is handed.
    */
   stepper?: NumberStepper;

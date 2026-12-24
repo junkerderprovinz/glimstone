@@ -521,8 +521,8 @@ export function RateFieldPage() {
   return (
     <>
       <p className="lead">
-        A speed limit with its unit inside the field. The arrows climb from kB/s into MB/s and back, and an empty field
-        is no limit.
+        A speed limit with its unit inside the field. The arrows climb from KB/s into MB/s and back, and an empty field
+        is no limit. In an app that shows speeds in bits it reads in Mbit/s.
       </p>
       <Head file="react/RateField.tsx" />
       <Demo name="RateFieldBasic" />
@@ -533,6 +533,7 @@ import { componentText } from "@glimstone/core";
 <RateField
   value={settings.limitKb}
   onChange={(limitKb) => save({ limitKb })}
+  speed={look.speed}
   timetable={settings.timetable}
   onPlain={() => save({ timetable: undefined })}
   text={componentText(lang).rateField}
@@ -541,12 +542,16 @@ import { componentText } from "@glimstone/core";
       <H2>Rules</H2>
       <ul>
         <li>
-          The value is whole kB/s, and 0 is no limit. The app turns it into its own form, such as rclone's{" "}
+          The value is whole KB/s, and 0 is no limit. The app turns it into its own form, such as rclone's{" "}
           <code>750k</code> or <code>2M</code>.
         </li>
         <li>
-          Below one megabyte the field reads in kB/s, from there in MB/s. Nobody picks a unit: the arrows go 10, 20 up to
+          Below one megabyte the field reads in KB/s, from there in MB/s. Nobody picks a unit: the arrows go 10, 20 up to
           100, then by 50 to 950, then 1 MB/s, 1.5, and so on, and back down the same way.
+        </li>
+        <li>
+          With <code>speed="bits"</code> the field counts in Mbit/s from 0.1 up, and the value stays in KB/s. The choice
+          comes from <a href="#/components/speed-unit-choice">SpeedUnitChoice</a>.
         </li>
         <li>An amount typed counts in the unit shown and stays as typed until the field is left. Then it reads in the unit that fits.</li>
         <li>The unit stands inside the field against the arrows, as a NumberField's <code>unit</code> does. An empty field shows No limit in its place.</li>
@@ -3143,6 +3148,35 @@ const locale = regionLocale("en-GB", look.region);`} />
       <ContractTable of="RegionPicker" />
       <H2>API</H2>
       <PropsTable of="RegionPicker" />
+    </>
+  );
+}
+
+export function SpeedUnitChoicePage() {
+  return (
+    <>
+      <p className="lead">The choice between MB/s and Mbit/s, for the look card, directly under the language.</p>
+      <Head file="react/SpeedUnitChoice.tsx" />
+      <Demo name="SpeedUnitChoiceBasic" />
+      <Usage code={`import { RateField, SpeedUnitChoice } from "@glimstone/react";
+import { componentText, formatRate } from "@glimstone/core";
+
+const text = componentText(lang);
+<SpeedUnitChoice value={look.speed} onChange={setSpeed} text={text.speedUnit} />
+
+// Every speed and every limit takes the choice, and the limit is KB/s either way.
+formatRate(job.bytesPerSecond, locale, look.speed);
+<RateField speed={look.speed} value={limitKb} onChange={setLimitKb} text={text.rateField} />`} />
+      <H2>Rules</H2>
+      <ul>
+        <li>The app keeps the choice with its other look settings and starts on bytes. An app that shows no speed leaves the row out.</li>
+        <li>Mbit/s is written alike in every language and counts in steps of 1000. The megabyte is written as the language writes it, such as Mo/s in French, and counts in steps of 1024.</li>
+        <li>The size of a file or a disk stays in bytes, whatever the choice.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="SpeedUnitChoice" />
+      <H2>API</H2>
+      <PropsTable of="SpeedUnitChoice" />
     </>
   );
 }

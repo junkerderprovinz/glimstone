@@ -99,7 +99,7 @@ export const ca: ComponentWords = {
     credentialsUnlocked: "{app} no bloqueja les còpies, així que les credencials en queden fora.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Sense límit",
     timetable: "Canvia segons l'hora del dia",
@@ -320,5 +320,9 @@ export const ca: ComponentWords = {
     label: "Regió",
     hint: "Com s’escriuen les dates, les hores i els nombres.",
     auto: "Automàtic ({region})",
+  },
+  speedUnit: {
+    label: "Mostra les velocitats en",
+    info: "Les línies d’internet es venen en Mbit/s, la majoria de programes mostren MB/s. 1 MB/s són uns 8 Mbit/s.",
   },
 };

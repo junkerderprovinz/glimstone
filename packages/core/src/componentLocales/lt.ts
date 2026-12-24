@@ -104,7 +104,7 @@ export const lt: ComponentWords = {
     credentialsUnlocked: "{app} neužrakina atsarginių kopijų, todėl prisijungimo duomenys į jas nepatenka.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Be ribos",
     timetable: "Keičiasi pagal paros laiką",
@@ -325,5 +325,9 @@ export const lt: ComponentWords = {
     label: "Regionas",
     hint: "Kaip rašomos datos, laikas ir skaičiai.",
     auto: "Automatiškai ({region})",
+  },
+  speedUnit: {
+    label: "Greičio vienetas",
+    info: "Interneto ryšys parduodamas Mbit/s, o dauguma programų rodo MB/s. 1 MB/s yra maždaug 8 Mbit/s.",
   },
 };

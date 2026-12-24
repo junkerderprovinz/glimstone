@@ -93,7 +93,7 @@ export const hu: ComponentWords = {
     credentialsUnlocked: "A(z) {app} nem zárja le a mentéseket, ezért a belépési adatok kimaradnak.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Nincs korlát",
     timetable: "Napszak szerint változik",
@@ -314,5 +314,9 @@ export const hu: ComponentWords = {
     label: "Régió",
     hint: "Hogyan íródnak a dátumok, időpontok és számok.",
     auto: "Automatikus ({region})",
+  },
+  speedUnit: {
+    label: "A sebesség mértékegysége",
+    info: "Az internetet Mbit/s egységben árulják, a legtöbb program viszont MB/s egységben mutatja a sebességet. 1 MB/s körülbelül 8 Mbit/s.",
   },
 };

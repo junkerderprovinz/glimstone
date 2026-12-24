@@ -100,7 +100,7 @@ export const pl: ComponentWords = {
     credentialsUnlocked: "{app} nie blokuje kopii, więc dane logowania zostają poza nimi.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Bez limitu",
     timetable: "Zmienia się z porą dnia",
@@ -321,5 +321,9 @@ export const pl: ComponentWords = {
     label: "Region",
     hint: "Jak zapisywane są daty, godziny i liczby.",
     auto: "Automatycznie ({region})",
+  },
+  speedUnit: {
+    label: "Pokazuj prędkości w",
+    info: "Łącza internetowe sprzedaje się w Mbit/s, a większość programów pokazuje MB/s. 1 MB/s to około 8 Mbit/s.",
   },
 };

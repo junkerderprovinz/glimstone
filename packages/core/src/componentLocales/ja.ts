@@ -310,4 +310,8 @@ export const ja: ComponentWords = {
     hint: "日付、時刻、数値の書き方です。",
     auto: "自動 ({region})",
   },
+  speedUnit: {
+    label: "速度の単位",
+    info: "インターネット回線は Mbit/s で売られ、ほとんどのプログラムは MB/s で表示します。1 MB/s は約 8 Mbit/s です。",
+  },
 };

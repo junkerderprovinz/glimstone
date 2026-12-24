@@ -98,7 +98,7 @@ export const ms: ComponentWords = {
     credentialsUnlocked: "{app} tidak mengunci sandaran, jadi kelayakan kekal di luar.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Tiada had",
     timetable: "Berubah mengikut waktu",
@@ -319,5 +319,9 @@ export const ms: ComponentWords = {
     label: "Wilayah",
     hint: "Cara tarikh, masa dan nombor ditulis.",
     auto: "Automatik ({region})",
+  },
+  speedUnit: {
+    label: "Tunjukkan kelajuan dalam",
+    info: "Talian internet dijual dalam Mbit/s, kebanyakan program menunjukkan MB/s. 1 MB/s kira-kira 8 Mbit/s.",
   },
 };

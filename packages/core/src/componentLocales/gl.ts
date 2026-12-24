@@ -98,7 +98,7 @@ export const gl: ComponentWords = {
     credentialsUnlocked: "{app} non bloquea as copias, así que as credenciais quedan fóra.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Sen límite",
     timetable: "Cambia segundo a hora do día",
@@ -319,5 +319,9 @@ export const gl: ComponentWords = {
     label: "Rexión",
     hint: "Como se escriben as datas, as horas e os números.",
     auto: "Automática ({region})",
+  },
+  speedUnit: {
+    label: "Amosar as velocidades en",
+    info: "As liñas de internet véndense en Mbit/s, a maioría dos programas amosan MB/s. 1 MB/s son uns 8 Mbit/s.",
   },
 };

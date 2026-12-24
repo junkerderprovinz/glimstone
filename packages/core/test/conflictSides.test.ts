@@ -27,7 +27,7 @@ test('a size not known yet is not marked as differing', () => {
 
 test('a size not known yet says so, and a known one is written in the language given', () => {
   assert.deepEqual(conflictSize({ modified: new Date(), name: 'a' }, CONFLICT_SIDES_TEXT, 'en'), { text: 'Not known yet', known: false });
-  assert.deepEqual(conflictSize(version(2_458, '2026-12-08T09:00:00Z'), CONFLICT_SIDES_TEXT, 'de'), { text: '2,4 kB', known: true });
+  assert.deepEqual(conflictSize(version(2_458, '2026-12-08T09:00:00Z'), CONFLICT_SIDES_TEXT, 'de'), { text: '2,4 KB', known: true });
 });
 
 test('the buttons carry the keys an app resolves its glyphs by', () => {

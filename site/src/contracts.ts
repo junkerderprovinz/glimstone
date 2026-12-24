@@ -240,13 +240,14 @@ export const CONTRACTS: Record<string, Contract> = {
   RateField: {
     pattern: { name: "Spinbutton", url: `${APG}spinbutton/` },
     rows: [
-      { id: "rate-unit", when: "Always", then: "The unit stands inside the field in front of the arrows and is part of the field's description, kB/s below one megabyte and MB/s from there." },
-      { id: "rate-unit-room", when: "The page is in any of the 42 languages", then: "Its kB/s and MB/s fit between the amount and the arrows, so the unit never runs into the number." },
-      { id: "rate-climb", keys: ["ArrowUp"], when: "The up arrow is pressed at 950 kB/s", then: "The field reads 1 MB/s, and the app hears 1024 kB/s." },
-      { id: "rate-down", keys: ["ArrowDown"], when: "The down arrow is pressed at 1 MB/s", then: "The field reads 950 kB/s again." },
+      { id: "rate-unit", when: "Always", then: "The unit stands inside the field in front of the arrows and is part of the field's description, KB/s below one megabyte and MB/s from there." },
+      { id: "rate-unit-room", when: "The page is in any of the 42 languages", then: "Its KB/s and MB/s, and Mbit/s, fit between the amount and the arrows, so the unit never runs into the number." },
+      { id: "rate-climb", keys: ["ArrowUp"], when: "The up arrow is pressed at 950 KB/s", then: "The field reads 1 MB/s, and the app hears 1024 KB/s." },
+      { id: "rate-down", keys: ["ArrowDown"], when: "The down arrow is pressed at 1 MB/s", then: "The field reads 950 KB/s again." },
       { id: "rate-none", when: "The limit is 0", then: "The field is empty and says No limit where the unit stood, and the down arrow greys out." },
       { id: "rate-typed", when: "An amount is typed", then: "It counts in the unit shown and stays as typed until the field is left, then reads in the unit that fits." },
       { id: "rate-wheel", keys: ["Wheel"], when: "The field has focus", then: "The wheel climbs the same steps as the arrows, and the page does not scroll." },
+      { id: "rate-bits", keys: ["ArrowUp"], when: "The app shows speeds in bits", then: "The field reads in Mbit/s throughout, its steps go by round Mbit/s, and the app still hears whole KB/s." },
       { id: "rate-timetable", when: "The app hands in a timetable", then: "It stands as written, read-only, with Set one limit beside it, which hands the field back to one limit." },
     ],
   },
@@ -870,6 +871,14 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "region-back", when: "Automatic is picked again", then: "It hands back an empty code, so the region follows the browser again." },
       { id: "region-row", when: "It stands in a FieldRow", then: "The row names it, and it takes the select field's width there, the flag's slot as wide as the flag." },
       { id: "region-hug", when: "It has width hug", then: "The trigger is as wide as the country it shows, so it matches a LanguagePicker beside it." },
+    ],
+  },
+  SpeedUnitChoice: {
+    pattern: { name: "Radio Group", url: `${APG}radio/` },
+    rows: [
+      { id: "speed-row", when: "It shows", then: "Its label and the (i) stand at the start of one row and MB/s and Mbit/s at its end, a radio group named by the label with the unit in force checked." },
+      { id: "speed-pick", when: "The other unit is pressed", then: "The app hears it, and every speed it shows and every RateField changes with it, while the size of a file stays in bytes." },
+      { id: "speed-draft", when: "The unit changes while an amount is being typed into a RateField", then: "The field drops the typed text and shows the limit in the new unit." },
     ],
   },
   LanguagePicker: {

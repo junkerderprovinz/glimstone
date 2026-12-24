@@ -88,7 +88,7 @@ export const et: ComponentWords = {
     credentialsUnlocked: "{app} ei lukusta varukoopiaid, seega jäävad sisselogimisandmed välja.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Piiranguta",
     timetable: "Muutub kellaaja järgi",
@@ -309,5 +309,9 @@ export const et: ComponentWords = {
     label: "Piirkond",
     hint: "Kuidas kuupäevi, kellaaegu ja numbreid kirjutatakse.",
     auto: "Automaatne ({region})",
+  },
+  speedUnit: {
+    label: "Näita kiirusi ühikus",
+    info: "Internetiühendusi müüakse ühikus Mbit/s, enamik programme näitab ühikut MB/s. 1 MB/s on umbes 8 Mbit/s.",
   },
 };

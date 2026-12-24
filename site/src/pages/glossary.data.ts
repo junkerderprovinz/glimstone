@@ -534,6 +534,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "speed-unit-choice",
+        en: "Speed unit",
+        de: "Tempoeinheit",
+        proposal: true,
+        code: ["SpeedUnitChoice", "SpeedUnit", "formatRate"],
+        components: ["SpeedUnitChoice"],
+        text: {
+          en: "The choice between MB/s and Mbit/s for every speed the app shows, under the language on the Look page. The size of a file stays in bytes.",
+          de: "Die Wahl zwischen MB/s und Mbit/s für jede Geschwindigkeit in der App, auf der Aussehen-Seite unter der Sprache. Die Größe einer Datei bleibt in Byte.",
+        },
+      },
+      {
         id: "color-choice",
         en: "Colour choice",
         de: "Farbwahl",
@@ -648,8 +660,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["RateField"],
         rules: [14],
         text: {
-          en: "A speed limit with its unit inside the field. The arrows climb from kB/s into MB/s and back, and an empty field is no limit.",
-          de: "Ein Tempolimit mit seiner Einheit im Feld. Die Pfeile steigen von kB/s in MB/s und wieder zurück, und ein leeres Feld heißt kein Limit.",
+          en: "A speed limit with its unit inside the field. The arrows climb from KB/s into MB/s and back, and an empty field is no limit.",
+          de: "Ein Tempolimit mit seiner Einheit im Feld. Die Pfeile steigen von KB/s in MB/s und wieder zurück, und ein leeres Feld heißt kein Limit.",
         },
       },
       {

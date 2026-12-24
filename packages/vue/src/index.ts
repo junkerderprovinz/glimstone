@@ -63,6 +63,7 @@ export { default as Notice } from "./Notice.vue";
 export type { NoticeText, NoticeTone } from "@glimstone/core";
 export { default as NumberField } from "./NumberField.vue";
 export { default as RateField } from "./RateField.vue";
+export { default as SpeedUnitChoice } from "./SpeedUnitChoice.vue";
 export { default as UnitField } from "./UnitField.vue";
 export { default as RunDays } from "./RunDays.vue";
 export { default as RunLegend } from "./RunLegend.vue";
@@ -125,7 +126,7 @@ export type { BadgeSize, BadgeTone, ButtonTone, ButtonVariant, CryptoCoin, Crypt
 export type { SelectMode, SelectSize, SelectWidth, SelectorActivation, SelectorOrientation, SelectorSize, SelectorVariant, SidebarCount, SignInLabelKeys, ToastViewportEntry, UpdateCheck, VersionRow } from "@glimstone/core";
 export type { ComponentRow, ComponentsCardText, UpdateRoute, UpdateState, VersionCardText } from "@glimstone/core";
 export type { LanguageOption, RegionText } from "@glimstone/core";
-export type { BadgeForm, BusyRingSize, ButtonSize, ColorName, ColorPickerPanelText, FieldWidth, FolderEntry, FolderListing, FolderWindowText, ListColumn, ListTableText, MeterSize, MeterSpace, PillTone, RateFieldText, RateUnit, SelectRows, SpaceMeterText, TableColumn, TimePickerText, ToastAction, UnitChoice, WindowSize } from "@glimstone/core";
+export type { BadgeForm, BusyRingSize, ButtonSize, ColorName, ColorPickerPanelText, FieldWidth, FolderEntry, FolderListing, FolderWindowText, ListColumn, ListTableText, MeterSize, MeterSpace, PillTone, RateFieldText, RateUnit, SelectRows, SpaceMeterText, SpeedUnit, SpeedUnitText, TableColumn, TimePickerText, ToastAction, UnitChoice, WindowSize } from "@glimstone/core";
 export { selectorTabId } from "@glimstone/core";
 export { useTipBubble, type TipBubble, type TipBubbleOptions } from "./tipBubble";
 export { GLIMSTONE_RELEASE_URL, GLIMSTONE_REPO, GLIMSTONE_VERSION } from "@glimstone/core";

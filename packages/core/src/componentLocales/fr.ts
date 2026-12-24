@@ -99,7 +99,7 @@ export const fr: ComponentWords = {
     credentialsUnlocked: "{app} ne verrouille pas les sauvegardes, donc les identifiants restent dehors.",
   },
   rateField: {
-    kb: "ko/s",
+    kb: "Ko/s",
     mb: "Mo/s",
     none: "Sans limite",
     timetable: "Change selon l'heure",
@@ -320,5 +320,9 @@ export const fr: ComponentWords = {
     label: "Région",
     hint: "La façon d’écrire les dates, les heures et les nombres.",
     auto: "Automatique ({region})",
+  },
+  speedUnit: {
+    label: "Afficher les vitesses en",
+    info: "Les connexions Internet se vendent en Mbit/s, la plupart des programmes affichent des Mo/s. 1 Mo/s correspond à environ 8 Mbit/s.",
   },
 };

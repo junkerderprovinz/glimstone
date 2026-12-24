@@ -88,7 +88,7 @@ export const fa: ComponentWords = {
     credentialsUnlocked: "{app} پشتیبان‌ها را قفل نمی‌کند، برای همین اطلاعات ورود بیرون می‌مانند.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "بدون محدودیت",
     timetable: "با ساعت روز عوض می‌شود",
@@ -309,5 +309,9 @@ export const fa: ComponentWords = {
     label: "منطقه",
     hint: "نحوه نوشتن تاریخ، زمان و اعداد.",
     auto: "خودکار ({region})",
+  },
+  speedUnit: {
+    label: "نمایش سرعت به",
+    info: "اینترنت را با Mbit/s می‌فروشند، اما بیشتر برنامه‌ها MB/s نشان می‌دهند. هر 1 MB/s حدود 8 Mbit/s است.",
   },
 };

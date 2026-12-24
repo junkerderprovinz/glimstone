@@ -88,7 +88,7 @@ export const ko: ComponentWords = {
     credentialsUnlocked: "{app}은(는) 백업을 잠그지 않으므로 로그인 정보는 빠집니다.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "제한 없음",
     timetable: "시간대에 따라 바뀜",
@@ -309,5 +309,9 @@ export const ko: ComponentWords = {
     label: "지역",
     hint: "날짜, 시간, 숫자를 쓰는 방식입니다.",
     auto: "자동 ({region})",
+  },
+  speedUnit: {
+    label: "속도 단위",
+    info: "인터넷 회선은 Mbit/s로 판매되고, 대부분의 프로그램은 MB/s로 표시합니다. 1 MB/s는 약 8 Mbit/s입니다.",
   },
 };

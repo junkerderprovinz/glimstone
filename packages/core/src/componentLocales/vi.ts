@@ -93,7 +93,7 @@ export const vi: ComponentWords = {
     credentialsUnlocked: "{app} không khóa bản sao lưu nên thông tin đăng nhập nằm ngoài.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Không giới hạn",
     timetable: "Thay đổi theo giờ trong ngày",
@@ -314,5 +314,9 @@ export const vi: ComponentWords = {
     label: "Khu vực",
     hint: "Cách viết ngày, giờ và số.",
     auto: "Tự động ({region})",
+  },
+  speedUnit: {
+    label: "Hiện tốc độ theo",
+    info: "Đường truyền internet được bán theo Mbit/s, còn hầu hết chương trình hiện MB/s. 1 MB/s bằng khoảng 8 Mbit/s.",
   },
 };

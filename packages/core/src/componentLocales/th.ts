@@ -88,7 +88,7 @@ export const th: ComponentWords = {
     credentialsUnlocked: "{app} ไม่ล็อกข้อมูลสำรอง จึงไม่รวมข้อมูลเข้าสู่ระบบ",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "ไม่จำกัด",
     timetable: "เปลี่ยนตามเวลาของวัน",
@@ -309,5 +309,9 @@ export const th: ComponentWords = {
     label: "ภูมิภาค",
     hint: "รูปแบบการเขียนวันที่ เวลา และตัวเลข",
     auto: "อัตโนมัติ ({region})",
+  },
+  speedUnit: {
+    label: "แสดงความเร็วเป็น",
+    info: "อินเทอร์เน็ตขายกันเป็น Mbit/s ส่วนโปรแกรมส่วนใหญ่แสดงเป็น MB/s โดย 1 MB/s เท่ากับประมาณ 8 Mbit/s",
   },
 };

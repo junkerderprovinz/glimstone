@@ -100,7 +100,7 @@ export const sk: ComponentWords = {
     credentialsUnlocked: "{app} zálohy nezamyká, preto prihlasovacie údaje zostávajú vonku.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Bez obmedzenia",
     timetable: "Mení sa podľa dennej doby",
@@ -321,5 +321,9 @@ export const sk: ComponentWords = {
     label: "Oblasť",
     hint: "Ako sa píše dátum, čas a čísla.",
     auto: "Automaticky ({region})",
+  },
+  speedUnit: {
+    label: "Zobrazovať rýchlosti v",
+    info: "Internetové pripojenie sa predáva v Mbit/s, väčšina programov ukazuje MB/s. 1 MB/s je asi 8 Mbit/s.",
   },
 };

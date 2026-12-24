@@ -345,4 +345,8 @@ export const ar: ComponentWords = {
     hint: "طريقة كتابة التاريخ والوقت والأرقام.",
     auto: "تلقائي ({region})",
   },
+  speedUnit: {
+    label: "وحدة السرعة",
+    info: "تُباع خطوط الإنترنت بوحدة Mbit/s، ومعظم البرامج تعرض م.ب/s. كل 1 م.ب/s يساوي نحو 8 Mbit/s.",
+  },
 };

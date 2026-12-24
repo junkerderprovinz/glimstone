@@ -93,7 +93,7 @@ export const eu: ComponentWords = {
     credentialsUnlocked: "{app}(e)k ez ditu babeskopiak blokeatzen, beraz kredentzialak kanpoan geratzen dira.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Mugarik gabe",
     timetable: "Orduaren arabera aldatzen da",
@@ -314,5 +314,9 @@ export const eu: ComponentWords = {
     label: "Eskualdea",
     hint: "Nola idazten diren datak, orduak eta zenbakiak.",
     auto: "Automatikoa ({region})",
+  },
+  speedUnit: {
+    label: "Abiaduraren unitatea",
+    info: "Internet lineak Mbit/s unitatean saltzen dira, eta programa gehienek MB/s erakusten dute. 1 MB/s gutxi gorabehera 8 Mbit/s dira.",
   },
 };

@@ -105,7 +105,7 @@ export const ru: ComponentWords = {
     credentialsUnlocked: "{app} не блокирует копии, поэтому данные для входа остаются снаружи.",
   },
   rateField: {
-    kb: "кБ/s",
+    kb: "КБ/s",
     mb: "МБ/s",
     none: "Без ограничения",
     timetable: "Меняется по времени суток",
@@ -326,5 +326,9 @@ export const ru: ComponentWords = {
     label: "Регион",
     hint: "Как записываются даты, время и числа.",
     auto: "Автоматически ({region})",
+  },
+  speedUnit: {
+    label: "Показывать скорость в",
+    info: "Интернет продают в Mbit/s, а большинство программ показывает МБ/s. 1 МБ/s примерно равен 8 Mbit/s.",
   },
 };

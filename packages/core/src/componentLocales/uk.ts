@@ -105,7 +105,7 @@ export const uk: ComponentWords = {
     credentialsUnlocked: "{app} не блокує копії, тому дані для входу лишаються ззовні.",
   },
   rateField: {
-    kb: "кБ/s",
+    kb: "КБ/s",
     mb: "МБ/s",
     none: "Без обмеження",
     timetable: "Змінюється за часом доби",
@@ -326,5 +326,9 @@ export const uk: ComponentWords = {
     label: "Регіон",
     hint: "Як записуються дати, час і числа.",
     auto: "Автоматично ({region})",
+  },
+  speedUnit: {
+    label: "Показувати швидкість у",
+    info: "Інтернет продають у Mbit/s, а більшість програм показує МБ/s. 1 МБ/s дорівнює приблизно 8 Mbit/s.",
   },
 };

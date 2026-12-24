@@ -960,14 +960,27 @@ Some durations are seconds in one app and hours in the next, and a field that co
 
 ## The rate field
 
-A speed limit is a number with a unit, and people think of it in kB/s for a slow line and in MB/s for anything faster. `RateField` draws it: a number field with its unit inside, where the arrows climb from kB/s into MB/s and back, so nobody picks a unit first.
+A speed limit is a number with a unit, and people think of it in KB/s for a slow line and in MB/s for anything faster. `RateField` draws it: a number field with its unit inside, where the arrows climb from KB/s into MB/s and back, so nobody picks a unit first. In an app that shows speeds in bits it counts in Mbit/s instead ("The speed unit").
 
-- **The value is whole kB/s, and 0 is no limit.** The app turns it into its own form, such as rclone's `750k` or `2M`. An empty field says "No limit" where the unit stood.
-- **The steps are fine where a few kB/s matter and coarse where only megabytes do**: 10 kB/s up to 100, then 50 up to 950, then 1 MB/s, half megabytes up to 10, whole ones up to 100 and tens from there. One step up from 950 kB/s is 1 MB/s, and one down from 1 MB/s is 950 kB/s again. The arrows, the arrow keys and the wheel go the same steps, through the stepper option of `attachNumberSteppers`.
-- **What is typed counts in the unit shown**, and it stays as typed until the field is left. Then it reads in the unit that fits, so 2048 typed in kB/s reads 2 MB/s.
+- **The value is whole KB/s, and 0 is no limit**, whatever the field shows. One KB is 1024 bytes. The app turns it into its own form, such as rclone's `750k` or `2M`. An empty field says "No limit" where the unit stood.
+- **The steps are fine where a few KB/s matter and coarse where only megabytes do**: 10 KB/s up to 100, then 50 up to 950, then 1 MB/s, half megabytes up to 10, whole ones up to 100 and tens from there. One step up from 950 KB/s is 1 MB/s, and one down from 1 MB/s is 950 KB/s again. The arrows, the arrow keys and the wheel go the same steps, through the stepper option of `attachNumberSteppers`.
+- **In bits the field reads in Mbit/s from the slowest line to the fastest** (`speed="bits"`), with at most two decimals. One Mbit is 1,000,000 bits. It steps by 0.1 up to 1, by 0.5 up to 10, by 1 up to 100 and by 10 from there, and no limit lies below 0.1. The way down meets the marks of the way up, and an amount typed with two decimals still reads the same after the field is left, although the app stores the nearest whole KB/s.
+- **What is typed counts in the unit shown**, and it stays as typed until the field is left. Then it reads in the unit that fits, so 2048 typed in KB/s reads 2 MB/s.
 - **A limit that changes with the time of day stays as the app wrote it.** rclone takes a timetable such as `08:00,8M 23:00,off`, which no stepper can walk. The field shows it read-only in the mono face, with "Set one limit" beside it, and the app decides what that means.
 - **The unit stands inside the field**, as a number field's unit does, and it is part of the field's description, so a screen reader says the amount and then the unit.
-- **The field writes its units as the app writes every size and speed.** `componentText(lang).rateField` carries the unit `formatFileSize` writes in the page's language and "/s", so a field that says 750 kB/s stands beside a list that says 2.4 kB, and ko/s on a French page. A live speed reads through `formatRate`, in the same units and the same steps of 1024. Some languages spell the second out, such as kB/sek., which would not fit the unit's place, so "/s" stands for it everywhere.
+- **The field writes its units as the app writes every size and speed.** `componentText(lang).rateField` carries the unit `formatFileSize` writes in the page's language and "/s", so a field that says 750 KB/s stands beside a list that says 2.4 KB, and Ko/s on a French page. A live speed reads through `formatRate`, in the same units and the same steps of 1024. Some languages spell the second out, such as KB/sek., which would not fit the unit's place, so "/s" stands for it everywhere.
+- **The kilobyte takes a capital**, KB, Ko or КБ, as the megabyte and every larger unit do. Most languages' own tables write a small k, and beside MB in the same list that looks like a slip. A language that writes the word out, such as Arabic, keeps it.
+
+## The speed unit
+
+Internet lines are sold in Mbit/s and most programs count in MB/s, so somebody who compares the two is off by a factor of eight. `SpeedUnitChoice` lets each person pick the one they think in.
+
+- **It is one row of the look card, directly under the language**: "Show speeds in" with its (i) at the start, and a selector with MB/s and Mbit/s at the end. Where the app has a region too, language and region stay together and this row follows them. An app that shows no speed leaves it out.
+- **The app keeps the choice and passes it on.** Every live speed goes through `formatRate(bytesPerSecond, locale, speed)` and every `RateField` takes `speed`, so one page never shows both units. MB/s is the default.
+- **Changing it changes no value.** A limit is stored in KB/s either way. A field that is on screen redraws its amount and unit at once and drops an amount that was still being typed.
+- **Bits count in steps of 1000, bytes in steps of 1024**, as line providers and file managers do. 1 MB/s is therefore 8.4 Mbit/s, and the (i) says about 8.
+- **Mbit/s reads the same in every language.** The short forms the languages have for it, such as Mb, are too easy to take for megabytes. The other segment follows the language, such as Mo/s in French.
+- **The size of a file or a disk never reads in bits.** The choice is about speeds alone, and `formatFileSize` has no such option.
 
 ## The conflict sides
 
@@ -1357,7 +1370,7 @@ Help pages, release notes and a list of frequent questions are read, not set, an
 
 - **The drop zone is itself the button that opens the picker.** One control with one stop for Tab, set into its surface on the field's steps with its glyph and its words (rule 38), never a dashed frame with a second button inside it. Enter and Space open the picker.
 - **While files are held over it, it takes the accent's wash** and its glyph the accent, the moment the app is about to act (rule 3). At rest it is quiet.
-- **A chosen file stands under the zone as a row**, at the row density's height, with its name, its size in the page's language (`formatFileSize()` in the core) and a remove button for the row (`IconButton`).
+- **A chosen file stands under the zone as a row**, at the row density's height, with its name, its size in the page's language, such as 2.4 KB (`formatFileSize()` in the core) and a remove button for the row (`IconButton`).
 - **A refused file is named with its reason**, a line in the fault colour under the list, such as "photo.png is not a kind of file this takes". `accept`, `maxFiles` and `maxFileSize` decide, and `text.refused` takes the app's words for each reason.
 - **It hands the files over and nothing else.** Where the app then writes them, its window says first (rule 25).
 

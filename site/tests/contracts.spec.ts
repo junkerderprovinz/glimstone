@@ -4,6 +4,7 @@ import jsQR from "jsqr";
 import { MARKS } from "../../packages/core/src/marks.ts";
 import { statusSummaryView } from "../../packages/core/src/statusSummary.ts";
 import { COMPONENT_LANGUAGES, componentText } from "../../packages/core/src/componentTexts.ts";
+import { MBIT_RATE } from "../../packages/core/src/speedUnit.ts";
 import { VPN_MARKS } from "../../packages/core/src/vpnMarks.ts";
 import { contrast, relook } from "./page";
 import { bandDays } from "../src/runsData";
@@ -2501,7 +2502,7 @@ test.describe("RateField", () => {
   test("[rate-unit] the unit stands inside the field in front of the arrows and describes it", async ({ page }) => {
     await open(page, "/components/rate-field");
     await expect(field(page)).toHaveValue("750");
-    await expect(unit(page)).toHaveText("kB/s");
+    await expect(unit(page)).toHaveText("KB/s");
     const id = await unit(page).getAttribute("id");
     await expect(field(page)).toHaveAttribute("aria-describedby", new RegExp(`(^| )${id}( |$)`));
     const f = (await field(page).boundingBox())!;
@@ -2515,7 +2516,7 @@ test.describe("RateField", () => {
     await open(page, "/components/rate-field");
     const units = COMPONENT_LANGUAGES.map((lang) => {
       const { kb, mb } = componentText(lang).rateField;
-      return [lang, kb, mb].join("\t");
+      return [lang, kb, mb, MBIT_RATE].join("\t");
     });
     const overlaps = await demo(page)
       .locator(".glim-num-wrap")
@@ -2539,7 +2540,7 @@ test.describe("RateField", () => {
     expect(overlaps).toEqual([]);
   });
 
-  test("[rate-climb] past 950 kB/s the field turns into MB/s", async ({ page }) => {
+  test("[rate-climb] past 950 KB/s the field turns into MB/s", async ({ page }) => {
     await open(page, "/components/rate-field");
     await field(page).focus();
     for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowUp");
@@ -2553,14 +2554,14 @@ test.describe("RateField", () => {
     await expect(said(page)).toHaveText("rclone: 1536k");
   });
 
-  test("[rate-down] down from 1 MB/s goes back to kB/s", async ({ page }) => {
+  test("[rate-down] down from 1 MB/s goes back to KB/s", async ({ page }) => {
     await open(page, "/components/rate-field");
     await field(page).focus();
     for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowUp");
     await expect(unit(page)).toHaveText("MB/s");
     await page.keyboard.press("ArrowDown");
     await expect(field(page)).toHaveValue("950");
-    await expect(unit(page)).toHaveText("kB/s");
+    await expect(unit(page)).toHaveText("KB/s");
   });
 
   test("[rate-none] no limit is an empty field, and nothing lies below it", async ({ page }) => {
@@ -2579,7 +2580,7 @@ test.describe("RateField", () => {
     await open(page, "/components/rate-field");
     await field(page).fill("2048");
     await expect(field(page)).toHaveValue("2048");
-    await expect(unit(page)).toHaveText("kB/s");
+    await expect(unit(page)).toHaveText("KB/s");
     await expect(said(page)).toHaveText("rclone: 2M");
     await field(page).blur();
     await expect(field(page)).toHaveValue("2");
@@ -2587,7 +2588,7 @@ test.describe("RateField", () => {
     await field(page).fill("0.5");
     await field(page).blur();
     await expect(field(page)).toHaveValue("512");
-    await expect(unit(page)).toHaveText("kB/s");
+    await expect(unit(page)).toHaveText("KB/s");
   });
 
   test("[rate-wheel] the wheel climbs the same steps, and the page stays", async ({ page }) => {
@@ -2601,6 +2602,28 @@ test.describe("RateField", () => {
     await page.mouse.wheel(0, 100);
     await expect(field(page)).toHaveValue("700");
     expect(await page.evaluate(() => scrollY)).toBe(top);
+  });
+
+  test("[rate-bits] in an app that shows bits the field steps by round Mbit/s and hands on KB/s", async ({ page }) => {
+    await open(page, "/components/speed-unit-choice");
+    const demo = stage(page, "SpeedUnitChoiceBasic");
+    const field = demo.getByRole("spinbutton", { name: "Bandwidth limit" });
+    const unit = demo.locator(".glim-num-unit");
+    await demo.getByRole("radio", { name: "Mbit/s" }).click();
+    await expect(field).toHaveValue("100");
+    await expect(unit).toHaveText("Mbit/s");
+    await field.focus();
+    await page.keyboard.press("ArrowUp");
+    await expect(field).toHaveValue("110");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+    await expect(field).toHaveValue("99");
+    await field.fill("0.1");
+    await field.blur();
+    await expect(field).toHaveValue("0.1");
+    await demo.getByRole("radio", { name: "MB/s" }).click();
+    await expect(field).toHaveValue("12");
+    await expect(unit).toHaveText("KB/s");
   });
 
   test("[rate-timetable] a timetable stands as written until one limit takes its place", async ({ page }) => {
@@ -5650,6 +5673,50 @@ test.describe("RegionPicker", () => {
     await pick(page, "Austria");
     const [slot, flag] = await trigger(page).locator(".glim-select-glyph").evaluate((el) => [el.getBoundingClientRect().width, el.firstElementChild!.getBoundingClientRect().width]);
     expect(Math.abs(slot - flag)).toBeLessThan(0.5);
+  });
+});
+
+test.describe("SpeedUnitChoice", () => {
+  const demo = (page: Page) => stage(page, "SpeedUnitChoiceBasic");
+  const row = (page: Page) => demo(page).locator('[data-glim="SpeedUnitChoice"]');
+  const unit = (page: Page, name: string) => row(page).getByRole("radio", { name, exact: true });
+  const field = (page: Page) => demo(page).getByRole("spinbutton", { name: "Bandwidth limit" });
+  const shown = (page: Page, label: string) => demo(page).locator(".glim-field-row").filter({ hasText: label }).locator(".glim-pill");
+
+  test("[speed-row] the label with its (i) stands at the start of the row, the two units at its end", async ({ page }) => {
+    await open(page, "/components/speed-unit-choice");
+    const group = row(page).getByRole("radiogroup", { name: "Show speeds in" });
+    await expect(group.getByRole("radio")).toHaveText(["MB/s", "Mbit/s"]);
+    await expect(unit(page, "MB/s")).toBeChecked();
+    await expect(row(page).locator('[data-glim="InfoBubble"]')).toHaveCount(1);
+    const label = (await row(page).locator(".glim-field-row-label").boundingBox())!;
+    const strip = (await group.boundingBox())!;
+    const whole = (await row(page).boundingBox())!;
+    expect(label.x + label.width).toBeLessThan(strip.x);
+    expect(strip.x + strip.width).toBeCloseTo(whole.x + whole.width, 0);
+  });
+
+  test("[speed-pick] the speeds and the limit follow the unit, and a size stays in bytes", async ({ page }) => {
+    await open(page, "/components/speed-unit-choice");
+    await expect(shown(page, "Download")).toHaveText("11.3 MB/s");
+    await expect(field(page)).toHaveValue("11.92");
+    await unit(page, "Mbit/s").click();
+    await expect(unit(page, "Mbit/s")).toBeChecked();
+    await expect(shown(page, "Download")).toHaveText("94.4 Mbit/s");
+    await expect(field(page)).toHaveValue("100");
+    await expect(shown(page, "File")).toHaveText("847 MB");
+    await unit(page, "MB/s").click();
+    await expect(shown(page, "Download")).toHaveText("11.3 MB/s");
+    await expect(field(page)).toHaveValue("11.92");
+  });
+
+  test("[speed-draft] a change of unit drops an amount that is still being typed", async ({ page }) => {
+    await open(page, "/components/speed-unit-choice");
+    await field(page).fill("2.50");
+    // Clicked from the page, the field keeps the focus, so nothing but the unit changes.
+    await unit(page, "Mbit/s").evaluate((b) => (b as HTMLElement).click());
+    await expect(field(page)).toBeFocused();
+    await expect(field(page)).toHaveValue("20.97");
   });
 });
 

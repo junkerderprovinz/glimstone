@@ -95,7 +95,7 @@ export const cs: ComponentWords = {
     credentialsUnlocked: "{app} zálohy nezamyká, proto přihlašovací údaje zůstávají venku.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Bez omezení",
     timetable: "Mění se podle denní doby",
@@ -316,5 +316,9 @@ export const cs: ComponentWords = {
     label: "Oblast",
     hint: "Jak se píše datum, čas a čísla.",
     auto: "Automaticky ({region})",
+  },
+  speedUnit: {
+    label: "Zobrazovat rychlosti v",
+    info: "Internetové připojení se prodává v Mbit/s, většina programů ukazuje MB/s. 1 MB/s je asi 8 Mbit/s.",
   },
 };

@@ -93,7 +93,7 @@ export const nl: ComponentWords = {
     credentialsUnlocked: "{app} vergrendelt de back-ups niet, dus de inloggegevens blijven erbuiten.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Geen limiet",
     timetable: "Wisselt met het tijdstip",
@@ -314,5 +314,9 @@ export const nl: ComponentWords = {
     label: "Regio",
     hint: "Hoe datums, tijden en getallen worden geschreven.",
     auto: "Automatisch ({region})",
+  },
+  speedUnit: {
+    label: "Snelheden tonen in",
+    info: "Internetverbindingen worden verkocht in Mbit/s, de meeste programma's tonen MB/s. 1 MB/s is ongeveer 8 Mbit/s.",
   },
 };

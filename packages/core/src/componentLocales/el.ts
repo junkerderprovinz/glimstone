@@ -98,7 +98,7 @@ export const el: ComponentWords = {
     credentialsUnlocked: "Η εφαρμογή {app} δεν κλειδώνει τα αντίγραφα, οπότε τα στοιχεία σύνδεσης μένουν έξω.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Χωρίς όριο",
     timetable: "Αλλάζει με την ώρα της ημέρας",
@@ -319,5 +319,9 @@ export const el: ComponentWords = {
     label: "Περιοχή",
     hint: "Πώς γράφονται οι ημερομηνίες, οι ώρες και οι αριθμοί.",
     auto: "Αυτόματα ({region})",
+  },
+  speedUnit: {
+    label: "Εμφάνιση ταχυτήτων σε",
+    info: "Οι συνδέσεις internet πωλούνται σε Mbit/s, ενώ τα περισσότερα προγράμματα δείχνουν MB/s. Το 1 MB/s είναι περίπου 8 Mbit/s.",
   },
 };

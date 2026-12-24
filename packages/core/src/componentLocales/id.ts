@@ -98,7 +98,7 @@ export const id: ComponentWords = {
     credentialsUnlocked: "{app} tidak mengunci cadangan, jadi kredensial tetap di luar.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Tanpa batas",
     timetable: "Berubah menurut jam",
@@ -319,5 +319,9 @@ export const id: ComponentWords = {
     label: "Wilayah",
     hint: "Cara penulisan tanggal, waktu, dan angka.",
     auto: "Otomatis ({region})",
+  },
+  speedUnit: {
+    label: "Tampilkan kecepatan dalam",
+    info: "Paket internet dijual dalam Mbit/s, kebanyakan program menampilkan MB/s. 1 MB/s kira-kira 8 Mbit/s.",
   },
 };

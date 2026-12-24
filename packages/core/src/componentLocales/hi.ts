@@ -88,7 +88,7 @@ export const hi: ComponentWords = {
     credentialsUnlocked: "{app} बैकअप लॉक नहीं करता, इसलिए लॉगिन जानकारी बाहर रहती है।",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "कोई सीमा नहीं",
     timetable: "दिन के समय के साथ बदलती है",
@@ -309,5 +309,9 @@ export const hi: ComponentWords = {
     label: "क्षेत्र",
     hint: "तारीख, समय और संख्याएँ कैसे लिखी जाती हैं।",
     auto: "स्वचालित ({region})",
+  },
+  speedUnit: {
+    label: "गति की इकाई",
+    info: "इंटरनेट कनेक्शन Mbit/s में बेचे जाते हैं, ज़्यादातर प्रोग्राम MB/s दिखाते हैं। 1 MB/s लगभग 8 Mbit/s होता है।",
   },
 };
