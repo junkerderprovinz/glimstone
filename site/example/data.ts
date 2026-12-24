@@ -5,6 +5,9 @@ export interface Folder {
   name: string;
   path: string;
   size: string;
+  /** The largest file it takes. */
+  limit?: { amount: number; unit: string };
+  hidden?: boolean;
 }
 
 export const FOLDERS: Folder[] = [

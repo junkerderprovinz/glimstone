@@ -125,20 +125,30 @@ function InstanceSummary({ list }: { list: Instance[] }) {
 interface FolderList {
   folders: Folder[];
   add: (folder: Folder) => void;
+  change: (folder: Folder, next: Folder) => void;
   remove: (folder: Folder) => void;
   addPlace: AddPlace;
 }
 
 const FOLDER_PICKER = { browse: browseFolders, makeFolder, text: FOLDER_WINDOW_TEXT };
 
-function FolderAddWindow({ onAdd, onClose }: { onAdd: (folder: Folder) => void; onClose: () => void }) {
-  const [name, setName] = useState("");
-  const [path, setPath] = useState(FOLDER_START);
-  const [limit, setLimit] = useState({ amount: 0, unit: "GB" });
-  const [hidden, setHidden] = useState(false);
-  const add = () => onAdd({ name: name.trim(), path, size: "0 B" });
+const deleted = () => new Promise<void>((done) => setTimeout(done, 1500));
+
+function FolderWindow({ folder, onDone, onDelete, onClose }: { folder?: Folder; onDone: (folder: Folder) => void; onDelete?: () => void; onClose: () => void }) {
+  const [name, setName] = useState(folder?.name ?? "");
+  const [path, setPath] = useState(folder?.path ?? FOLDER_START);
+  const [limit, setLimit] = useState(folder?.limit ?? { amount: 0, unit: "GB" });
+  const [hidden, setHidden] = useState(folder?.hidden ?? false);
+  const done = {
+    label: folder ? "Save" : "Add",
+    labelKey: folder ? ("save" as const) : ("add" as const),
+    primary: true,
+    disabled: !name.trim() || !path,
+    onClick: () => onDone({ name: name.trim(), path, size: folder?.size ?? "0 B", limit, hidden }),
+  };
+  const remove = { label: "Delete", labelKey: "delete" as const, ask: { question: "Really delete the folder?" }, onClick: () => deleted().then(onDelete) };
   return (
-    <Window title="Add folder" text={WINDOW_TEXT} closeOnBackdrop={!name} actions={[{ label: "Add", labelKey: "add", primary: true, disabled: !name.trim() || !path, onClick: add }]} onClose={onClose}>
+    <Window title={folder ? "Edit folder" : "Add folder"} text={WINDOW_TEXT} closeOnBackdrop={name === (folder?.name ?? "")} actions={onDelete ? [remove, done] : [done]} onClose={onClose}>
       <FieldRowGroup>
         <FieldRow label="Name">
           <TextField value={name} onChange={(e) => setName(e.target.value)} />
@@ -194,9 +204,10 @@ function RenameWindow({ value, onDone, onClose }: { value: string; onDone: (name
   );
 }
 
-function Folders({ folders, add, remove, addPlace }: FolderList) {
+function Folders({ folders, add, change, remove, addPlace }: FolderList) {
   const [filter, setFilter] = useState("");
   const [adding, setAdding] = useState(false);
+  const [editing, setEditing] = useState<Folder | null>(null);
   const shown = folders.filter((f) => f.name.toLowerCase().includes(filter.trim().toLowerCase()));
   const open = () => setAdding(true);
   const under = addPlace === "under" && folders.length > 0;
@@ -221,7 +232,7 @@ function Folders({ folders, add, remove, addPlace }: FolderList) {
             meta={f.path}
             tile={<Glyph name="IconFolder" />}
             value={f.size}
-            remove={{ label: "Remove", labelKey: "remove", onClick: () => remove(f) }}
+            action={{ label: "Edit", labelKey: "edit", glyph: <Glyph name="IconPencil" />, onClick: () => setEditing(f) }}
           />
         ))}
       </ListCard>
@@ -230,7 +241,8 @@ function Folders({ folders, add, remove, addPlace }: FolderList) {
           <Button label="Add folder" labelKey="add" onClick={open} />
         </div>
       )}
-      {adding && <FolderAddWindow onAdd={add} onClose={() => setAdding(false)} />}
+      {adding && <FolderWindow onDone={add} onClose={() => setAdding(false)} />}
+      {editing && <FolderWindow folder={editing} onDone={(next) => change(editing, next)} onDelete={() => remove(editing)} onClose={() => setEditing(null)} />}
     </>
   );
 }
@@ -361,6 +373,7 @@ export function App() {
   const list: FolderList = {
     folders,
     add: (folder) => setFolders((all) => [...all, folder]),
+    change: (folder, next) => setFolders((all) => all.map((f) => (f === folder ? next : f))),
     remove: (folder) => setFolders((all) => all.filter((f) => f !== folder)),
     addPlace,
   };
