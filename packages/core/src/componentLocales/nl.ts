@@ -93,7 +93,7 @@ export const nl: ComponentWords = {
     credentialsUnlocked: "{app} vergrendelt de back-ups niet, dus de inloggegevens blijven erbuiten.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Geen limiet",
     timetable: "Wisselt met het tijdstip",
@@ -195,7 +195,10 @@ export const nl: ComponentWords = {
     codesNone: "Nog geen",
     codesNew: "Codes maken",
     codesAgain: "Nieuwe maken",
-    codesSignIn: "Zet eerst het inloggen aan",
+    current: "Huidig wachtwoord",
+    wrong: "Het huidige wachtwoord klopt niet",
+    throttled: "Te veel pogingen. Wacht een minuut en probeer het dan opnieuw.",
+    cancel: "Annuleren",
     codesText: "Met elke code open je één keer je instellingen als je het wachtwoord niet meer hebt. Je ziet ze alleen nu, dus bewaar ze op een veilige plek, bijvoorbeeld in je wachtwoordbeheerder.",
     copy: "Alles kopiëren",
     copied: "Gekopieerd",
@@ -314,5 +317,9 @@ export const nl: ComponentWords = {
     label: "Regio",
     hint: "Hoe datums, tijden en getallen worden geschreven.",
     auto: "Automatisch ({region})",
+  },
+  speedUnit: {
+    label: "Snelheden tonen in",
+    info: "Internetverbindingen worden verkocht in Mbit/s, de meeste programma's tonen MB/s. 1 MB/s is ongeveer 8 Mbit/s.",
   },
 };

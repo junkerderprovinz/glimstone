@@ -93,7 +93,7 @@ export const eu: ComponentWords = {
     credentialsUnlocked: "{app}(e)k ez ditu babeskopiak blokeatzen, beraz kredentzialak kanpoan geratzen dira.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Mugarik gabe",
     timetable: "Orduaren arabera aldatzen da",
@@ -195,7 +195,10 @@ export const eu: ComponentWords = {
     codesNone: "Bat ere ez oraindik",
     codesNew: "Sortu kodeak",
     codesAgain: "Sortu berriak",
-    codesSignIn: "Aktibatu lehenik saio-hasiera",
+    current: "Uneko pasahitza",
+    wrong: "Uneko pasahitza ez da zuzena",
+    throttled: "Saiakera gehiegi. Itxaron minutu bat eta saiatu berriro.",
+    cancel: "Utzi",
     codesText: "Kode bakoitzak behin irekitzen ditu zure ezarpenak, pasahitza jada ez baduzu. Orain bakarrik ikusten dituzu, beraz gorde leku seguru batean, adibidez zure pasahitz-kudeatzailean.",
     copy: "Kopiatu guztiak",
     copied: "Kopiatuta",
@@ -314,5 +317,9 @@ export const eu: ComponentWords = {
     label: "Eskualdea",
     hint: "Nola idazten diren datak, orduak eta zenbakiak.",
     auto: "Automatikoa ({region})",
+  },
+  speedUnit: {
+    label: "Abiaduraren unitatea",
+    info: "Internet lineak Mbit/s unitatean saltzen dira, eta programa gehienek MB/s erakusten dute. 1 MB/s gutxi gorabehera 8 Mbit/s dira.",
   },
 };

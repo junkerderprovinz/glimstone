@@ -26,6 +26,7 @@ const COMPONENTS = {
   Selector: "react/Selector.tsx",
   NumberField: "react/NumberField.tsx",
   RateField: "react/RateField.tsx",
+  SpeedUnitChoice: "react/SpeedUnitChoice.tsx",
   UnitField: "react/UnitField.tsx",
   RunStrip: "react/RunStrip.tsx",
   RunLegend: "react/RunLegend.tsx",

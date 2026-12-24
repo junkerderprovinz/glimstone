@@ -104,7 +104,7 @@ export const ro: ComponentWords = {
     credentialsUnlocked: "{app} nu blochează copiile, așa că datele de autentificare rămân pe dinafară.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Fără limită",
     timetable: "Se schimbă după ora din zi",
@@ -206,7 +206,10 @@ export const ro: ComponentWords = {
     codesNone: "Încă niciunul",
     codesNew: "Generează coduri",
     codesAgain: "Generează altele",
-    codesSignIn: "Pornește mai întâi conectarea",
+    current: "Parola actuală",
+    wrong: "Parola actuală nu este corectă",
+    throttled: "Prea multe încercări. Așteaptă un minut, apoi încearcă din nou.",
+    cancel: "Anulează",
     codesText: "Fiecare cod îți deschide setările o dată, dacă nu mai ai parola. Le vezi doar acum, așa că păstrează-le într-un loc sigur, de exemplu în managerul de parole.",
     copy: "Copiază tot",
     copied: "Copiat",
@@ -325,5 +328,9 @@ export const ro: ComponentWords = {
     label: "Regiune",
     hint: "Cum se scriu datele, orele și numerele.",
     auto: "Automat ({region})",
+  },
+  speedUnit: {
+    label: "Arată vitezele în",
+    info: "Conexiunile la internet se vând în Mbit/s, majoritatea programelor arată MB/s. 1 MB/s înseamnă circa 8 Mbit/s.",
   },
 };

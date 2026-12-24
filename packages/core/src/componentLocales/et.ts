@@ -88,7 +88,7 @@ export const et: ComponentWords = {
     credentialsUnlocked: "{app} ei lukusta varukoopiaid, seega jäävad sisselogimisandmed välja.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Piiranguta",
     timetable: "Muutub kellaaja järgi",
@@ -190,7 +190,10 @@ export const et: ComponentWords = {
     codesNone: "Veel pole",
     codesNew: "Loo koodid",
     codesAgain: "Loo uued",
-    codesSignIn: "Lülita enne sisselogimine sisse",
+    current: "Praegune parool",
+    wrong: "Praegune parool ei ole õige",
+    throttled: "Liiga palju katseid. Oota minut ja proovi siis uuesti.",
+    cancel: "Loobu",
     codesText: "Iga kood avab sinu seaded ühe korra, kui sul parooli enam pole. Näed neid ainult praegu, nii et hoia neid turvalises kohas, näiteks oma paroolihalduris.",
     copy: "Kopeeri kõik",
     copied: "Kopeeritud",
@@ -309,5 +312,9 @@ export const et: ComponentWords = {
     label: "Piirkond",
     hint: "Kuidas kuupäevi, kellaaegu ja numbreid kirjutatakse.",
     auto: "Automaatne ({region})",
+  },
+  speedUnit: {
+    label: "Näita kiirusi ühikus",
+    info: "Internetiühendusi müüakse ühikus Mbit/s, enamik programme näitab ühikut MB/s. 1 MB/s on umbes 8 Mbit/s.",
   },
 };

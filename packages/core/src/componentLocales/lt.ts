@@ -104,7 +104,7 @@ export const lt: ComponentWords = {
     credentialsUnlocked: "{app} neužrakina atsarginių kopijų, todėl prisijungimo duomenys į jas nepatenka.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Be ribos",
     timetable: "Keičiasi pagal paros laiką",
@@ -206,7 +206,10 @@ export const lt: ComponentWords = {
     codesNone: "Kol kas nėra",
     codesNew: "Sukurti kodus",
     codesAgain: "Sukurti naujus",
-    codesSignIn: "Pirmiau įjunk prisijungimą",
+    current: "Dabartinis slaptažodis",
+    wrong: "Dabartinis slaptažodis neteisingas",
+    throttled: "Per daug bandymų. Palauk minutę ir bandyk dar kartą.",
+    cancel: "Atšaukti",
     codesText: "Kiekvienas kodas vieną kartą atveria tavo nustatymus, jei nebeturi slaptažodžio. Juos matai tik dabar, todėl laikyk juos saugioje vietoje, pavyzdžiui, slaptažodžių tvarkyklėje.",
     copy: "Kopijuoti visus",
     copied: "Nukopijuota",
@@ -325,5 +328,9 @@ export const lt: ComponentWords = {
     label: "Regionas",
     hint: "Kaip rašomos datos, laikas ir skaičiai.",
     auto: "Automatiškai ({region})",
+  },
+  speedUnit: {
+    label: "Greičio vienetas",
+    info: "Interneto ryšys parduodamas Mbit/s, o dauguma programų rodo MB/s. 1 MB/s yra maždaug 8 Mbit/s.",
   },
 };

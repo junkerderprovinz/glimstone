@@ -6,7 +6,6 @@ import {
   createSignInTileFlow,
   fill,
   passkeyFacts,
-  passkeyNoticeKey,
   passwordGoes,
   plural,
   qrCode,
@@ -15,6 +14,7 @@ import {
   showTileRefusal,
   SIGN_IN_TILE_CARDS,
   SIGN_IN_TILE_KEYS,
+  SIGN_IN_TILE_ROWS,
   SIGN_IN_TOKEN_LIVES,
   signInDevice,
   signInRedirectAddress,
@@ -68,16 +68,16 @@ import { PickerWindow } from "./PickerWindow.tsx";
 import { Selector } from "./Selector.tsx";
 import { TextField } from "./TextField.tsx";
 import { Toggle } from "./Toggle.tsx";
-import { UnavailableNotice } from "./UnavailableNotice.tsx";
 import { useConfirm } from "./useConfirm.tsx";
-import { useDismissed } from "./useDismissed.ts";
 import { Window, type WindowAction } from "./Window.tsx";
 
 export type { SignInTileCard, SignInTileLabelKeys, SignInTileText } from "@glimstone/core";
 
 // The settings tile "Sign-in" ("The sign-in tile" in the design language):
-// the password, the question before sensitive changes, two-factor, passkeys,
-// sessions, API tokens, sign-in services and accounts, each a card of its own.
+// one card with the password, two-factor, the passkeys and the switches for the
+// question before sensitive changes and the sign-in itself, with the app's own
+// rows after them, then a card each for the sessions, API tokens, sign-in
+// services and accounts.
 // The flow lives in the core and talks to the kit through the client, so the
 // tile reads what it shows itself; the app hands in the client and its words.
 
@@ -86,11 +86,11 @@ export interface SignInTileProps {
   text: SignInTileText;
   /** The interface language, for counts, lists and dates. */
   lang: string;
-  /** The app's name, for the switch that turns the sign-in off. Without it that card stays out. */
+  /** The app's name, for the switch that turns the sign-in off, which stays out without it. */
   app?: string;
   /** The identity catalog, `IDENTITY_PROVIDERS`, or the part of it the app offers. */
   providers: Catalog;
-  /** The cards to draw, in the tile's own order. A card the account may not see stays out. */
+  /** What to draw: rows of the sign-in card and cards for the lists, in the tile's own order. What the account may not see stays out. */
   cards?: readonly SignInTileCard[];
   /** The scopes a new token can take, the narrowest first, as the app's kit knows them. */
   scopes?: string[];
@@ -104,6 +104,10 @@ export interface SignInTileProps {
   onLeave?: (url: string) => void;
   /** Formats a date the way the app writes them. */
   time?: (iso: string) => string;
+  /** Rows of the app's own at the end of the sign-in card, such as the address people reach it at. */
+  children?: JSX.Element;
+  /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
+  belowSignIn?: JSX.Element;
   /** The rainbow position the first card takes. */
   hueStart?: number;
   labelKeys?: Partial<SignInTileLabelKeys>;
@@ -167,9 +171,17 @@ export function SignInTile(props: SignInTileProps) {
     },
   };
 
+  const shown = createMemo(() => signInTileCards(s(), own.cards, own.app));
+  const waysIn = createMemo(() => shown().filter((c) => SIGN_IN_TILE_ROWS.includes(c)));
+  const lists = createMemo(() => shown().filter((c): c is ListCard => c in LISTS));
+
   return (
     <div data-glim="SignInTile" class="glim-signin-tile">
-      <For each={signInTileCards(s(), own.cards, own.app)}>{(c, i) => <Dynamic component={CARDS[c]} ctx={ctx} hue={own.hueStart + i()} />}</For>
+      <Show when={waysIn().length > 0}>
+        <WaysInCard ctx={ctx} shown={waysIn()} hue={own.hueStart} />
+      </Show>
+      {props.belowSignIn}
+      <For each={lists()}>{(c, i) => <Dynamic component={LISTS[c]} ctx={ctx} hue={own.hueStart + i() + (waysIn().length > 0 ? 1 : 0) + ("belowSignIn" in props ? 1 : 0)} />}</For>
       <TileWindow ctx={ctx} />
       {confirmDialog}
     </div>
@@ -204,208 +216,201 @@ function waitingButton({ s, own, keys }: Ctx, card: SignInWaitingCard) {
   return w && { label: w.label, labelKey: keys()[w.key] };
 }
 
-function PasswordCard(props: CardProps) {
-  const { s, flow, own, keys, eye, err } = props.ctx;
-  const t = () => own.text.password;
-  const had = () => !!s().me?.password;
-  const open = () => s().me?.via === "open";
-  const elsewhere = () => signInPasswordElsewhere(own.text, s());
-  const asks = () => signInPasswordAsks(s(), own.cards) && !s().editing;
+function WaysInCard(props: CardProps & { shown: readonly SignInTileCard[] }) {
+  const { s, own } = props.ctx;
+  const has = (c: SignInTileCard) => props.shown.includes(c);
+  const asks = () => has("askPassword") || signInPasswordAsks(s(), own.cards);
   return (
-    <Card title={t().title} hint={open() ? t().openHint : fill(t().hint, { min: s().offer?.minPassword ?? 12 })} hueIndex={props.hue} data-signin-card="password">
-      <Show
-        when={!elsewhere()}
-        fallback={
-          <div class="glim-signin-tile-body">
-            <p class="glim-signin-tile-text">{elsewhere()}</p>
+    <Card title={componentText(own.lang).signInSwitch.title} hueIndex={props.hue} data-signin-card="signIn">
+      <div class="glim-signin-tile-body">
+        <Show when={props.shown.some((c) => c !== "askPassword" && c !== "signIn")}>
+          <div class="glim-signin-tile-rows">
+            <Show when={has("password")}>
+              <PasswordRow ctx={props.ctx} />
+            </Show>
+            <Show when={has("twoFactor")}>
+              <TwoFactorRow ctx={props.ctx} />
+            </Show>
+            <Show when={has("passkeys")}>
+              <PasskeyRows ctx={props.ctx} />
+            </Show>
+          </div>
+        </Show>
+        <Show when={asks() || has("signIn") || "children" in own}>
+          <FieldRowGroup>
             <Show when={asks()}>
               <AskPasswordRow ctx={props.ctx} />
             </Show>
-          </div>
-        }
-      >
-        <div class="glim-signin-tile-body">
-          <Show
-            when={had()}
-            fallback={
-              <Show when={!s().editing}>
-                <EmptyState nested art={signInCardArt("password", s())} title={t().none} />
-              </Show>
-            }
-          >
-            <FieldRowGroup>
-              <FieldRow label={t().state} value={t().set} />
-              <Show when={asks()}>
-                <AskPasswordRow ctx={props.ctx} />
-              </Show>
-            </FieldRowGroup>
-          </Show>
-          <Show when={s().editing}>
-            <FieldRowGroup>
-              <Show when={had()}>
-                <FieldRow label={t().current}>
-                  <PasswordField autocomplete="current-password" value={s().draft.current} onInput={(e) => flow.set("current", e.currentTarget.value)} text={eye()} error={err("current")} />
-                </FieldRow>
-              </Show>
-              <FieldRow label={t().next}>
-                <PasswordField
-                  confirm
-                  value={s().draft.next}
-                  onInput={(e) => flow.set("next", e.currentTarget.value)}
-                  onConfirmedChange={flow.setConfirmed}
-                  text={eye()}
-                  error={err("next")}
-                  note={signInShortHint(t().shortHint, s().draft.next, s().offer?.minPassword ?? 12)}
-                />
-              </FieldRow>
-            </FieldRowGroup>
-          </Show>
-          <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-signin-tile-foot glim-empty-foot">
-            <Show
-              when={s().editing}
-              fallback={
-                <>
-                  <Show when={had()}>
-                    <Button label={t().remove} labelKey={keys().removePassword} data-signin-tile="ask-remove-password" onClick={flow.askRemovePassword} />
-                  </Show>
-                  <Button label={had() ? t().change : t().add} labelKey={had() ? keys().change : keys().setPassword} data-signin-tile="edit-password" onClick={flow.editPassword} />
-                </>
-              }
-            >
-              <Button label={own.text.cancel} labelKey="common.cancel" glyph={<IconCancel />} onClick={flow.cancelPassword} />
-              <Button
-                label={t().save}
-                labelKey={keys().savePassword}
-                tone="accent"
-                busy={s().busy === "save-password"}
-                disabled={!s().confirmed || (had() && s().draft.current === "")}
-                data-signin-tile="save-password"
-                onClick={() => void flow.savePassword()}
-              />
+            <Show when={has("signIn")}>
+              <SignInSwitchRow ctx={props.ctx} />
             </Show>
-          </div>
-        </div>
-      </Show>
-    </Card>
-  );
-}
-
-function AskPasswordRow(props: { ctx: Ctx }) {
-  const { s, flow, own } = props.ctx;
-  return (
-    <FieldRow label={own.text.askPassword.label} hint={own.text.askPassword.when}>
-      <Toggle checked={!!s().settings?.askPassword} onChange={(on) => void flow.setAskPassword(on)} data-signin-tile="ask-password" />
-    </FieldRow>
-  );
-}
-
-function AskPasswordCard(props: CardProps) {
-  const { s, own } = props.ctx;
-  const t = () => own.text.askPassword;
-  return (
-    <Card title={t().title} hint={t().hint} hueIndex={props.hue} data-signin-card="askPassword">
-      <Show when={!signInCardNotice(own.text, s(), "askPassword")} fallback={<Notice notice={signInCardNotice(own.text, s(), "askPassword")!} art={signInCardArt("askPassword", s())} />}>
-        <AskPasswordRow ctx={props.ctx} />
-      </Show>
-    </Card>
-  );
-}
-
-function SignInSwitchCard(props: CardProps) {
-  const { s, flow, own } = props.ctx;
-  const t = () => componentText(own.lang).signInSwitch;
-  const on = () => !!s().settings?.signIn;
-  return (
-    <Card title={t().title} hueIndex={props.hue} data-signin-card="signIn">
-      <div class="glim-signin-tile-body">
-        <FieldRow label={t().label} hint={withApp(t().hint, own.app!)}>
-          <Toggle checked={on()} onChange={(next) => void flow.setSignIn(next)} data-signin-tile="sign-in" />
-        </FieldRow>
-        <Show when={!on()}>
-          <p class="glim-signin-tile-text">{withApp(t().off, own.app!)}</p>
+            {own.children}
+          </FieldRowGroup>
         </Show>
       </div>
     </Card>
   );
 }
 
-function TwoFactorCard(props: CardProps) {
+type RowProps = { ctx: Ctx };
+
+function PasswordRow(props: RowProps) {
   const { s, flow, own, keys } = props.ctx;
-  const t = () => own.text.twoFactor;
-  const on = () => !!s().me?.twoFactor;
+  const t = () => own.text.password;
+  const had = () => !!s().me?.password;
+  const elsewhere = () => signInPasswordElsewhere(own.text, s());
+  const actions = () => {
+    if (s().editing) return [];
+    const edit = { id: "edit-password", label: had() ? t().change : t().add, labelKey: had() ? keys().change : keys().setPassword, onClick: flow.editPassword };
+    return had() ? [{ id: "ask-remove-password", label: t().remove, labelKey: keys().removePassword, onClick: flow.askRemovePassword }, edit] : [edit];
+  };
   return (
-    <Card title={t().title} hint={t().hint} hueIndex={props.hue} data-signin-card="twoFactor">
-      <Show when={!signInCardNotice(own.text, s(), "twoFactor")} fallback={<Notice notice={signInCardNotice(own.text, s(), "twoFactor")!} art={signInCardArt("twoFactor", s())} button={waitingButton(props.ctx, "twoFactor")} />}>
-        <div class="glim-signin-tile-body">
-          <Show when={on()} fallback={<EmptyState nested art={signInCardArt("twoFactor", s())} title={t().none} />}>
-            <FieldRowGroup>
-              <FieldRow label={t().state} value={t().on} tone="ok" />
-              <FieldRow label={t().codesLeft} value={plural(own.lang, t().codesLeftValue, s().me?.recoveryLeft ?? 0)} />
-            </FieldRowGroup>
-          </Show>
-          <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-signin-tile-foot glim-empty-foot">
-            <Show
-              when={on()}
-              fallback={
-                <Button label={t().setUp} labelKey={keys().setUp} busy={s().busy === "two-factor-set-up"} data-signin-tile="two-factor-set-up" onClick={() => void flow.setUpTwoFactor()} />
-              }
-            >
-              <Button label={t().newCodes} labelKey={keys().newCodes} busy={s().busy === "two-factor-codes"} data-signin-tile="two-factor-codes" onClick={() => void flow.newCodes()} />
-              <Button label={t().turnOff} labelKey={keys().turnOff} data-signin-tile="ask-two-factor-off" onClick={flow.askTwoFactorOff} />
-            </Show>
-          </div>
-        </div>
+    <Show when={!elsewhere()} fallback={<p class="glim-signin-tile-text">{elsewhere()}</p>}>
+      <ConnectionRow
+        name={t().title}
+        mark={glyphFor(keys().setPassword)}
+        status={s().me?.via === "open" ? t().openHint : fill(t().hint, { min: s().offer?.minPassword ?? 12 })}
+        text={rowText(own.text)}
+        data-signin-row="password"
+        class={had() ? undefined : "glim-connection--idle"}
+        actions={actions()}
+      />
+      <Show when={s().editing}>
+        <PasswordForm ctx={props.ctx} had={had()} />
       </Show>
-    </Card>
+    </Show>
   );
 }
 
-function PasskeysCard(props: CardProps) {
+function PasswordForm(props: RowProps & { had: boolean }) {
+  const { s, flow, own, keys, eye, err } = props.ctx;
+  const t = () => own.text.password;
+  return (
+    <FieldRowGroup>
+      <Show when={props.had}>
+        <FieldRow label={t().current}>
+          <PasswordField autocomplete="current-password" value={s().draft.current} onInput={(e) => flow.set("current", e.currentTarget.value)} text={eye()} error={err("current")} />
+        </FieldRow>
+      </Show>
+      <FieldRow label={t().next}>
+        <PasswordField
+          confirm
+          value={s().draft.next}
+          onInput={(e) => flow.set("next", e.currentTarget.value)}
+          onConfirmedChange={flow.setConfirmed}
+          text={eye()}
+          error={err("next")}
+          note={signInShortHint(t().shortHint, s().draft.next, s().offer?.minPassword ?? 12)}
+        />
+      </FieldRow>
+      <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-signin-tile-foot">
+        <Button label={own.text.cancel} labelKey="common.cancel" glyph={<IconCancel />} onClick={flow.cancelPassword} />
+        <Button
+          label={t().save}
+          labelKey={keys().savePassword}
+          tone="accent"
+          busy={s().busy === "save-password"}
+          disabled={!s().confirmed || (props.had && s().draft.current === "")}
+          data-signin-tile="save-password"
+          onClick={() => void flow.savePassword()}
+        />
+      </div>
+    </FieldRowGroup>
+  );
+}
+
+function AskPasswordRow(props: RowProps) {
+  const { s, flow, own } = props.ctx;
+  return (
+    <FieldRow label={own.text.askPassword.label} hint={own.text.askPassword.when} data-signin-row="askPassword">
+      <Toggle checked={!!s().settings?.askPassword} refused={signInCardNotice(own.text, s(), "askPassword")?.title} onChange={(on) => void flow.setAskPassword(on)} data-signin-tile="ask-password" />
+    </FieldRow>
+  );
+}
+
+function SignInSwitchRow(props: RowProps) {
+  const { s, flow, own } = props.ctx;
+  const t = () => componentText(own.lang).signInSwitch;
+  const on = () => !!s().settings?.signIn;
+  return (
+    <>
+      <FieldRow label={t().label} hint={withApp(t().hint, own.app!)} data-signin-row="signIn">
+        <Toggle checked={on()} onChange={(next) => void flow.setSignIn(next)} data-signin-tile="sign-in" />
+      </FieldRow>
+      <Show when={!on()}>
+        <p class="glim-signin-tile-text">{withApp(t().off, own.app!)}</p>
+      </Show>
+    </>
+  );
+}
+
+function TwoFactorRow(props: RowProps) {
+  const { s, flow, own, keys } = props.ctx;
+  const t = () => own.text.twoFactor;
+  const why = () => signInCardNotice(own.text, s(), "twoFactor")?.title;
+  const on = () => !!s().me?.twoFactor;
+  return (
+    <ConnectionRow
+      name={t().title}
+      mark={glyphFor(keys().setUp)}
+      status={why() ?? (on() ? `${t().codesLeft}: ${plural(own.lang, t().codesLeftValue, s().me?.recoveryLeft ?? 0)}` : t().hint)}
+      badges={
+        <Show when={on()}>
+          <Badge size="small" tone="ok">
+            {t().on}
+          </Badge>
+        </Show>
+      }
+      text={rowText(own.text)}
+      data-signin-row="twoFactor"
+      class={on() ? undefined : "glim-connection--idle"}
+      actions={
+        on()
+          ? [
+              { id: "two-factor-codes", label: t().newCodes, labelKey: keys().newCodes, busy: s().busy === "two-factor-codes", onClick: () => void flow.newCodes() },
+              { id: "ask-two-factor-off", label: t().turnOff, labelKey: keys().turnOff, onClick: flow.askTwoFactorOff },
+            ]
+          : [{ id: "two-factor-set-up", label: t().setUp, labelKey: keys().setUp, busy: s().busy === "two-factor-set-up", disabled: !!why(), onClick: () => void flow.setUpTwoFactor() }]
+      }
+    />
+  );
+}
+
+function PasskeyRows(props: RowProps) {
   const { s, flow, own, keys, when, ask } = props.ctx;
   const t = () => own.text.passkeys;
-  const here = () => s().passkeysHere;
-  const [hidden, setHidden] = useDismissed(passkeyNoticeKey(location));
+  const why = () => signInCardNotice(own.text, s(), "passkeys")?.title ?? (s().passkeysHere ? undefined : t().unavailable);
   return (
-    <Card title={t().title} hint={t().hint} hueIndex={props.hue} data-signin-card="passkeys">
-      <Show when={!signInCardNotice(own.text, s(), "passkeys")} fallback={<Notice notice={signInCardNotice(own.text, s(), "passkeys")!} art={signInCardArt("passkeys", s())} button={waitingButton(props.ctx, "passkeys")} />}>
-        <div class="glim-signin-tile-body">
-          <Show when={!here() && !hidden()}>
-            <UnavailableNotice title={t().unavailableTitle} reason={t().unavailable} onDismiss={() => setHidden(true)} text={componentText(own.lang).notice} />
-          </Show>
-          <Show
-            when={s().passkeys.length > 0}
-            fallback={
-              <Show when={here()}>
-                <EmptyState nested art={signInCardArt("passkeys", s())} title={t().none} />
-              </Show>
-            }
-          >
-            <div class="glim-signin-tile-rows">
-              <For each={s().passkeys}>
-                {(p) => (
-                  <ConnectionRow
-                    name={p.name}
-                    mark={glyphFor(keys().passkey)}
-                    status={passkeyFacts(own.text, p, when).added}
-                    text={rowText(own.text, t().rename)}
-                    labelKeys={{ edit: keys().rename, remove: keys().remove }}
-                    onEdit={() => flow.askRenamePasskey(p.id)}
-                    onRemove={() => ask("passkey", p.id, p.name)}
-                  >
-                    <p class="glim-connection-status">{passkeyFacts(own.text, p, when).more}</p>
-                  </ConnectionRow>
-                )}
-              </For>
-            </div>
-          </Show>
-          <Show when={here()}>
-            <div class="glim-signin-tile-foot glim-empty-foot">
-              <Button label={t().add} labelKey={keys().add} data-signin-tile="passkey-ask-add" onClick={() => flow.askAddPasskey()} />
-            </div>
-          </Show>
+    <>
+      <ConnectionRow
+        name={t().title}
+        mark={glyphFor(keys().passkey)}
+        status={why() ?? t().hint}
+        text={rowText(own.text)}
+        data-signin-row="passkeys"
+        class={s().passkeys.length > 0 ? undefined : "glim-connection--idle"}
+        actions={[{ id: "passkey-ask-add", label: t().add, labelKey: keys().add, disabled: !!why(), onClick: () => flow.askAddPasskey() }]}
+      />
+      <Show when={s().passkeys.length > 0}>
+        <div class="glim-signin-tile-rows glim-signin-tile-rows--under">
+          <For each={s().passkeys}>
+            {(p) => (
+              <ConnectionRow
+                name={p.name}
+                mark={glyphFor(keys().passkey)}
+                status={passkeyFacts(own.text, p, when).added}
+                text={rowText(own.text, t().rename)}
+                labelKeys={{ edit: keys().rename, remove: keys().remove }}
+                onEdit={() => flow.askRenamePasskey(p.id)}
+                onRemove={() => ask("passkey", p.id, p.name)}
+              >
+                <p class="glim-connection-status">{passkeyFacts(own.text, p, when).more}</p>
+              </ConnectionRow>
+            )}
+          </For>
         </div>
       </Show>
-    </Card>
+    </>
   );
 }
 
@@ -609,17 +614,14 @@ function AccountsCard(props: CardProps) {
   );
 }
 
-const CARDS: Record<SignInTileCard, Component<CardProps>> = {
-  password: PasswordCard,
-  askPassword: AskPasswordCard,
-  signIn: SignInSwitchCard,
-  twoFactor: TwoFactorCard,
-  passkeys: PasskeysCard,
+const LISTS = {
   sessions: SessionsCard,
   tokens: TokensCard,
   services: ServicesCard,
   accounts: AccountsCard,
-};
+} satisfies Partial<Record<SignInTileCard, Component<CardProps>>>;
+
+type ListCard = keyof typeof LISTS;
 
 type Kind = SignInTileWindow["kind"];
 

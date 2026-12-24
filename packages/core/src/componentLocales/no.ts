@@ -93,7 +93,7 @@ export const no: ComponentWords = {
     credentialsUnlocked: "{app} låser ikke sikkerhetskopiene, så påloggingsdetaljene blir utenfor.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Ingen grense",
     timetable: "Skifter med tiden på døgnet",
@@ -195,7 +195,10 @@ export const no: ComponentWords = {
     codesNone: "Ingen ennå",
     codesNew: "Lag koder",
     codesAgain: "Lag nye",
-    codesSignIn: "Slå på innlogging først",
+    current: "Nåværende passord",
+    wrong: "Det nåværende passordet stemmer ikke",
+    throttled: "For mange forsøk. Vent et minutt, og prøv igjen.",
+    cancel: "Avbryt",
     codesText: "Hver kode åpner innstillingene dine én gang hvis du ikke lenger har passordet. Du ser dem bare nå, så ta vare på dem et trygt sted, for eksempel i passordbehandleren din.",
     copy: "Kopier alle",
     copied: "Kopiert",
@@ -314,5 +317,9 @@ export const no: ComponentWords = {
     label: "Region",
     hint: "Hvordan datoer, klokkeslett og tall skrives.",
     auto: "Automatisk ({region})",
+  },
+  speedUnit: {
+    label: "Vis hastigheter i",
+    info: "Internettlinjer selges i Mbit/s, de fleste programmer viser MB/s. 1 MB/s er omtrent 8 Mbit/s.",
   },
 };

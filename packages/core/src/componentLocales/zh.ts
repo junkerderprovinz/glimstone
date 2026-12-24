@@ -88,7 +88,7 @@ export const zh: ComponentWords = {
     credentialsUnlocked: "{app} 不锁定备份，因此不包含登录凭据。",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "不限速",
     timetable: "随一天中的时间变化",
@@ -190,7 +190,10 @@ export const zh: ComponentWords = {
     codesNone: "暂无",
     codesNew: "生成恢复码",
     codesAgain: "重新生成",
-    codesSignIn: "请先开启登录",
+    current: "当前密码",
+    wrong: "当前密码不正确",
+    throttled: "尝试次数过多。请等一分钟后再试。",
+    cancel: "取消",
     codesText: "没有密码时，每个恢复码可以打开你的设置一次。它们只在现在显示，所以请保存在安全的地方，比如你的密码管理器里。",
     copy: "全部复制",
     copied: "已复制",
@@ -309,5 +312,9 @@ export const zh: ComponentWords = {
     label: "地区",
     hint: "日期、时间和数字的写法。",
     auto: "自动（{region}）",
+  },
+  speedUnit: {
+    label: "速度单位",
+    info: "宽带按 Mbit/s 销售，大多数程序显示 MB/s。1 MB/s 约等于 8 Mbit/s。",
   },
 };

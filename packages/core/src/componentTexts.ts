@@ -30,6 +30,7 @@ import type { SignaturePadText } from "./signaturePad.ts";
 import type { PasswordFieldText } from "./passwordField.ts";
 import type { TimePickerText } from "./timePicker.ts";
 import type { RateFieldText } from "./rateField.ts";
+import { speedUnitText, type SpeedUnitText } from "./speedUnit.ts";
 import { runsText, type RunsText } from "./runs.ts";
 import type { ConnectionStateText } from "./connectionRow.ts";
 import type { SpaceMeterText } from "./meter.ts";
@@ -155,6 +156,8 @@ export interface ComponentText {
   tone: ComponentWords["tone"];
   /** The words of the region setting, for an app's Look page. */
   region: ComponentWords["region"];
+  /** The words of the choice between MB/s and Mbit/s, for an app's Look page. */
+  speedUnit: SpeedUnitText;
 }
 
 /** The words for a language tag such as `pt-BR`: its own, its base language's, or English. */
@@ -211,5 +214,6 @@ export function componentText(lang: string): ComponentText {
     colorChoice: { ...w.colorChoice, picker: w.colorPicker },
     tone: w.tone,
     region: w.region,
+    speedUnit: speedUnitText(w),
   };
 }

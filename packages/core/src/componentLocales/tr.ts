@@ -88,7 +88,7 @@ export const tr: ComponentWords = {
     credentialsUnlocked: "{app} yedekleri kilitlemez, bu yüzden giriş bilgileri dışarıda kalır.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Sınır yok",
     timetable: "Günün saatine göre değişir",
@@ -190,7 +190,10 @@ export const tr: ComponentWords = {
     codesNone: "Henüz yok",
     codesNew: "Kod oluştur",
     codesAgain: "Yenilerini oluştur",
-    codesSignIn: "Önce girişi aç",
+    current: "Geçerli parola",
+    wrong: "Mevcut parola doğru değil",
+    throttled: "Çok fazla deneme. Bir dakika bekle, sonra yeniden dene.",
+    cancel: "İptal",
     codesText: "Parola artık sende değilse her kod ayarlarını bir kez açar. Onları yalnızca şimdi görürsün, bu yüzden güvenli bir yerde sakla, örneğin parola yöneticinde.",
     copy: "Tümünü kopyala",
     copied: "Kopyalandı",
@@ -309,5 +312,9 @@ export const tr: ComponentWords = {
     label: "Bölge",
     hint: "Tarih, saat ve sayıların nasıl yazıldığı.",
     auto: "Otomatik ({region})",
+  },
+  speedUnit: {
+    label: "Hız birimi",
+    info: "İnternet bağlantıları Mbit/s olarak satılır, programların çoğu ise MB/s gösterir. 1 MB/s yaklaşık 8 Mbit/s eder.",
   },
 };

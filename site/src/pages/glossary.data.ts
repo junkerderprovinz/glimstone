@@ -547,6 +547,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "speed-unit-choice",
+        en: "Speed unit",
+        de: "Tempoeinheit",
+        proposal: true,
+        code: ["SpeedUnitChoice", "SpeedUnit", "formatRate"],
+        components: ["SpeedUnitChoice"],
+        text: {
+          en: "The choice between MB/s and Mbit/s for every speed the app shows, under the language on the Look page. The size of a file stays in bytes.",
+          de: "Die Wahl zwischen MB/s und Mbit/s für jede Geschwindigkeit in der App, auf der Aussehen-Seite unter der Sprache. Die Größe einer Datei bleibt in Byte.",
+        },
+      },
+      {
         id: "color-choice",
         en: "Colour choice",
         de: "Farbwahl",
@@ -661,8 +673,8 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["RateField"],
         rules: [14],
         text: {
-          en: "A speed limit with its unit inside the field. The arrows climb from kB/s into MB/s and back, and an empty field is no limit.",
-          de: "Ein Tempolimit mit seiner Einheit im Feld. Die Pfeile steigen von kB/s in MB/s und wieder zurück, und ein leeres Feld heißt kein Limit.",
+          en: "A speed limit with its unit inside the field. The arrows climb from KB/s into MB/s and back, and an empty field is no limit.",
+          de: "Ein Tempolimit mit seiner Einheit im Feld. Die Pfeile steigen von KB/s in MB/s und wieder zurück, und ein leeres Feld heißt kein Limit.",
         },
       },
       {
@@ -1198,8 +1210,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ["SignInTile", "SignInReauthWindow", ".glim-signin-tile"],
         components: ["SignInTile", "SignInReauthWindow"],
         text: {
-          en: "The cards behind the sign-in: password, the question before sensitive changes, the switch that turns the sign-in off, two-factor, passkeys, sessions, API tokens, sign-in services and accounts.",
-          de: "Die Karten hinter der Anmeldung: Passwort, die Rückfrage vor heiklen Änderungen, der Schalter zum Abschalten der Anmeldung, Zwei-Faktor, Passkeys, Sitzungen, API-Tokens, Anmeldedienste und Konten.",
+          en: "The tile behind the sign-in: one card with the ways in, which are the password, two-factor and passkeys, with the question before sensitive changes and the switch that turns the sign-in off, then a card each for sessions, API tokens, sign-in services and accounts.",
+          de: "Die Kachel hinter der Anmeldung: eine Karte mit den Wegen hinein, also Passwort, Zwei-Faktor und Passkeys, dazu die Rückfrage vor heiklen Änderungen und der Schalter zum Abschalten der Anmeldung, danach je eine Karte für Sitzungen, API-Tokens, Anmeldedienste und Konten.",
         },
       },
       {
@@ -1234,8 +1246,8 @@ export const GLOSSARY: GlossarySection[] = [
         code: ["EncryptionCard", "encryptionBand", ".glim-backup-guard"],
         components: ["EncryptionCard"],
         text: {
-          en: "The settings card that says whether an app encrypts what it keeps, how many recovery codes are left, and makes new ones.",
-          de: "Die Einstellungskarte, die sagt, ob eine App ihre Daten verschlüsselt und wie viele Wiederherstellungscodes übrig sind. Neue Codes macht sie auch.",
+          en: "The settings card that says whether an app encrypts what it keeps, how many recovery codes are left, and makes new ones. It takes a picture on top and rows of the app's own.",
+          de: "Die Einstellungskarte, die sagt, ob eine App ihre Daten verschlüsselt und wie viele Wiederherstellungscodes übrig sind. Neue Codes macht sie auch. Oben nimmt sie ein Bild auf und darunter eigene Zeilen der App.",
         },
       },
       {

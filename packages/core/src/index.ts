@@ -68,6 +68,7 @@ export * from "./motionNative.ts";
 export * from "./notice.ts";
 export * from "./numberField.ts";
 export * from "./rateField.ts";
+export * from "./speedUnit.ts";
 export * from "./unitField.ts";
 export * from "./runs.ts";
 export * from "./folderWindow.ts";

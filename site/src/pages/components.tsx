@@ -532,8 +532,8 @@ export function RateFieldPage() {
   return (
     <>
       <p className="lead">
-        A speed limit with its unit inside the field. The arrows climb from kB/s into MB/s and back, and an empty field
-        is no limit.
+        A speed limit with its unit inside the field. The arrows climb from KB/s into MB/s and back, and an empty field
+        is no limit. In an app that shows speeds in bits it reads in Mbit/s.
       </p>
       <Head file="react/RateField.tsx" />
       <Demo name="RateFieldBasic" />
@@ -544,6 +544,7 @@ import { componentText } from "@glimstone/core";
 <RateField
   value={settings.limitKb}
   onChange={(limitKb) => save({ limitKb })}
+  speed={look.speed}
   timetable={settings.timetable}
   onPlain={() => save({ timetable: undefined })}
   text={componentText(lang).rateField}
@@ -552,12 +553,16 @@ import { componentText } from "@glimstone/core";
       <H2>Rules</H2>
       <ul>
         <li>
-          The value is whole kB/s, and 0 is no limit. The app turns it into its own form, such as rclone's{" "}
+          The value is whole KB/s, and 0 is no limit. The app turns it into its own form, such as rclone's{" "}
           <code>750k</code> or <code>2M</code>.
         </li>
         <li>
-          Below one megabyte the field reads in kB/s, from there in MB/s. Nobody picks a unit: the arrows go 10, 20 up to
+          Below one megabyte the field reads in KB/s, from there in MB/s. Nobody picks a unit: the arrows go 10, 20 up to
           100, then by 50 to 950, then 1 MB/s, 1.5, and so on, and back down the same way.
+        </li>
+        <li>
+          With <code>speed="bits"</code> the field counts in Mbit/s from 0.1 up, and the value stays in KB/s. The choice
+          comes from <a href="#/components/speed-unit-choice">SpeedUnitChoice</a>.
         </li>
         <li>An amount typed counts in the unit shown and stays as typed until the field is left. Then it reads in the unit that fits.</li>
         <li>The unit stands inside the field against the arrows, as a NumberField's <code>unit</code> does. An empty field shows No limit in its place.</li>
@@ -1756,7 +1761,12 @@ import { componentText } from "@glimstone/core";
   encryption={{ sealed: key.sealed, readable: key.readable, codes: key.codes }}
   passwordSet={me.password}
   signedOff={me.via === "noSignIn"}
-  onNewCodes={async () => (await post("/api/key/codes")).codes}
+  onNewCodes={async (password) => {
+    const r = await post("/api/key/codes", { password });
+    if (r.status === 403) return "wrongPassword";
+    if (r.status === 429) return "throttled";
+    return (await r.json()).codes;
+  }}
   notify={toast}
   text={componentText(lang).encryptionCard}
   app="Bravo"
@@ -1778,12 +1788,25 @@ import { componentText } from "@glimstone/core";
         <code>bravo-codes.txt</code> with one code a line. A desktop window that asks where to save hands in{" "}
         <code>onDownload</code>.
       </p>
+      <p>
+        With the sign-in off (<code>signedOff</code>) nobody is signed in, so the button opens a field for the current
+        password under the row, and <code>onNewCodes</code> gets what was typed. It answers{" "}
+        <code>"wrongPassword"</code> for a wrong one and <code>"throttled"</code> after too many tries, and the field
+        says so. Signed in, it gets nothing. The last demo above takes the password <code>bravo</code>.
+      </p>
+      <H2>A picture and the app's own rows</H2>
+      <p>
+        <code>picture</code> takes a picture that shows what the password opens, above the band. What else belongs to
+        the subject, such as the encryption of the app's backups, comes as <code>FieldRow</code>s inside the card, so
+        it needs no card of its own. In Vue the picture is the slot <code>picture</code>.
+      </p>
+      <Demo name="EncryptionCardPicture" />
       <H2>Rules</H2>
       <ul>
         <li>New codes end the old ones, so the button asks for a second press as long as there are any.</li>
         <li>The codes' window closes only through "I've saved them" and its X, never by a press beside it.</li>
         <li>Without encryption the codes are gone, since there is nothing for them to open.</li>
-        <li>While the sign-in is off (<code>signedOff</code>) the button waits, and its bubble says to turn the sign-in on first.</li>
+        <li>While the sign-in is off (<code>signedOff</code>) new codes ask for the current password in the card, never in a window of their own.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="EncryptionCard" />
@@ -1820,7 +1843,7 @@ import { componentText } from "@glimstone/core";
       />
       <H2>Rules</H2>
       <ul>
-        <li>An app with a sign-in takes the password card of SignInTile. This one is for an app that nobody signs in to.</li>
+        <li>An app with a sign-in takes the password row of SignInTile. This one is for an app that nobody signs in to.</li>
         <li>
           <code>onPassword</code> gets the current password and the new one. The current one is empty while there is
           none, and the new one is empty to remove it.
@@ -1844,8 +1867,8 @@ export function SignInTilePage() {
   return (
     <>
       <p className="lead">
-        The settings tile "Sign-in" of an app on the kit's sign-in: the password with the question before sensitive
-        changes, two-factor, passkeys, sessions, API tokens, sign-in services and the accounts, each a card of its own.
+        The settings tile "Sign-in" of an app on the kit's sign-in: one card with the ways in, which are the password,
+        two-factor and the passkeys, and a card each for the sessions, API tokens, sign-in services and accounts.
       </p>
       <Head file="react/SignInTile.tsx" />
       <Demo name="SignInTileBasic" />
@@ -1878,13 +1901,13 @@ const arrived = takeSignInCode();
       </p>
       <H2>Without a password</H2>
       <p>
-        While the app is open, everyone who reaches it is an admin. The password card says there is none yet and
-        offers the first one, and every lasting way in says that it waits for one, in place of its controls.
+        While the app is open, everyone who reaches it is an admin. The password's row offers the first one, and
+        two-factor and passkeys say in theirs that they wait for it.
       </p>
       <Demo name="SignInTileOpen" />
       <H2>An account from a sign-in service</H2>
       <p>
-        An account that signs in through a sign-in service has no password here. The password card says where it
+        An account that signs in through a sign-in service has no password here. A line in its place says where it
         signs in, and two-factor and passkeys point to the service, while its API tokens work as for anyone.
       </p>
       <Demo name="SignInTileService" />
@@ -1893,24 +1916,37 @@ const arrived = takeSignInCode();
         On a home network the sign-in can be more bother than help. An app that names itself with <code>app</code> gets
         the switch "Require sign-in", as long as its kit answers <code>settings.signIn</code>. Turning it off asks for
         the password. From then on everyone comes in as the owner, with <code>via</code> set to <code>noSignIn</code>,
-        and the switch and the password are the only cards left. Passkeys, tokens and services wait for a sign-in, while
+        and the switch and the password are all that is left. Passkeys, tokens and services wait for a sign-in, while
         the password also guards what the app encrypts, so whoever knows it can change it at any time.
       </p>
+      <p>
+        What else belongs to signing in, such as the address people reach the app at, goes into the same card: the
+        tile's children are <code>FieldRow</code>s that stand after its own switches.
+      </p>
       <Demo name="SignInTileSwitch" />
+      <p>
+        The encryption belongs with the password that opens the app, so its card stands right under the sign-in card.
+        The app hands it in as <code>belowSignIn</code> (in Vue the slot <code>below-sign-in</code>) with the hue after
+        the sign-in card's, and the lists after it move one hue on.
+      </p>
+      <Demo name="SignInTileEncryption" />
       <H2>Rules</H2>
       <ul>
-        <li>One title per card, with its (i). Every card's own buttons stand at the end of its foot.</li>
         <li>
-          The question before sensitive changes is a switch in the password card. A tile without the password card
-          gives it a card of its own.
+          Settings that belong together share one card. The ways in are rows of the card "Sign-in", and a single
+          switch never gets a card of its own.
         </li>
         <li>
-          A card with nothing set up reads like an empty list: no password yet, two-factor that is off or no sign-in
-          service yet shows the empty state over its button, as the passkeys card does, with no status row.
+          The question before sensitive changes and the switch for the sign-in stand in one group under the ways in,
+          with the app's own rows after them.
         </li>
         <li>
-          A card that waits for a password, or that belongs to the sign-in service, shows the same empty state with
-          its own glyph and its own words (rule 55).
+          A way in that is not set up keeps its row, with its mark on grey and the button that sets it up. One that
+          waits for a password, or that belongs to the sign-in service, says so in its quiet line and greys the button.
+        </li>
+        <li>
+          A list with nothing in it, such as no sign-in service yet, shows the empty state over its button. One that
+          waits for a password shows the same empty state with its own picture and words (rule 55).
         </li>
         <li>
           Switches save on the flip, the question before sensitive changes too, and snap back with a shake when the
@@ -1921,7 +1957,7 @@ const arrived = takeSignInCode();
           a question that names it. Nothing that removes, blocks or switches off is red.
         </li>
         <li>
-          Passkeys are offered only where the address allows them. Elsewhere a paragraph says why, and the passkeys
+          Passkeys are offered only where the address allows them. Elsewhere their row says why, and the passkeys
           made for another address stay listed with the address they answer on.
         </li>
         <li>
@@ -3143,6 +3179,35 @@ const locale = regionLocale("en-GB", look.region);`} />
       <ContractTable of="RegionPicker" />
       <H2>API</H2>
       <PropsTable of="RegionPicker" />
+    </>
+  );
+}
+
+export function SpeedUnitChoicePage() {
+  return (
+    <>
+      <p className="lead">The choice between MB/s and Mbit/s, for the look card, directly under the language.</p>
+      <Head file="react/SpeedUnitChoice.tsx" />
+      <Demo name="SpeedUnitChoiceBasic" />
+      <Usage code={`import { RateField, SpeedUnitChoice } from "@glimstone/react";
+import { componentText, formatRate } from "@glimstone/core";
+
+const text = componentText(lang);
+<SpeedUnitChoice value={look.speed} onChange={setSpeed} text={text.speedUnit} />
+
+// Every speed and every limit takes the choice, and the limit is KB/s either way.
+formatRate(job.bytesPerSecond, locale, look.speed);
+<RateField speed={look.speed} value={limitKb} onChange={setLimitKb} text={text.rateField} />`} />
+      <H2>Rules</H2>
+      <ul>
+        <li>The app keeps the choice with its other look settings and starts on bytes. An app that shows no speed leaves the row out.</li>
+        <li>Mbit/s is written alike in every language and counts in steps of 1000. The megabyte is written as the language writes it, such as Mo/s in French, and counts in steps of 1024.</li>
+        <li>The size of a file or a disk stays in bytes, whatever the choice.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="SpeedUnitChoice" />
+      <H2>API</H2>
+      <PropsTable of="SpeedUnitChoice" />
     </>
   );
 }

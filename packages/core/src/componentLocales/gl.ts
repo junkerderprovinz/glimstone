@@ -98,7 +98,7 @@ export const gl: ComponentWords = {
     credentialsUnlocked: "{app} non bloquea as copias, así que as credenciais quedan fóra.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Sen límite",
     timetable: "Cambia segundo a hora do día",
@@ -200,7 +200,10 @@ export const gl: ComponentWords = {
     codesNone: "Aínda ningún",
     codesNew: "Crear códigos",
     codesAgain: "Xerar novos",
-    codesSignIn: "Activa antes o inicio de sesión",
+    current: "Contrasinal actual",
+    wrong: "O contrasinal actual non é correcto",
+    throttled: "Demasiados intentos. Agarda un minuto e volve probar.",
+    cancel: "Cancelar",
     codesText: "Cada código abre os teus axustes unha vez se xa non tes o contrasinal. Só os ves agora, así que gárdaos nun lugar seguro, por exemplo no teu xestor de contrasinais.",
     copy: "Copiar todos",
     copied: "Copiado",
@@ -319,5 +322,9 @@ export const gl: ComponentWords = {
     label: "Rexión",
     hint: "Como se escriben as datas, as horas e os números.",
     auto: "Automática ({region})",
+  },
+  speedUnit: {
+    label: "Amosar as velocidades en",
+    info: "As liñas de internet véndense en Mbit/s, a maioría dos programas amosan MB/s. 1 MB/s son uns 8 Mbit/s.",
   },
 };

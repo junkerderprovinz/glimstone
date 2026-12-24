@@ -88,7 +88,7 @@ export const en: ComponentWords = {
     credentialsUnlocked: "{app} leaves the backups unlocked, so the credentials stay out.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "No limit",
     timetable: "Changes with the time of day",
@@ -190,7 +190,10 @@ export const en: ComponentWords = {
     codesNone: "None yet",
     codesNew: "Create codes",
     codesAgain: "Make new ones",
-    codesSignIn: "Turn the sign-in on first",
+    current: "Current password",
+    wrong: "The current password isn't right",
+    throttled: "Too many tries. Wait a minute, then try again.",
+    cancel: "Cancel",
     codesText: "Each code opens your settings once if you no longer have the password. You only see them now, so keep them somewhere safe, in your password manager for example.",
     copy: "Copy all",
     copied: "Copied",
@@ -309,5 +312,9 @@ export const en: ComponentWords = {
     label: "Region",
     hint: "How dates, times and numbers are written.",
     auto: "Automatic ({region})",
+  },
+  speedUnit: {
+    label: "Show speeds in",
+    info: "Internet lines are sold in Mbit/s, most programs show MB/s. 1 MB/s is about 8 Mbit/s.",
   },
 };

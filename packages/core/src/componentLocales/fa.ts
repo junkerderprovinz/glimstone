@@ -88,7 +88,7 @@ export const fa: ComponentWords = {
     credentialsUnlocked: "{app} پشتیبان‌ها را قفل نمی‌کند، برای همین اطلاعات ورود بیرون می‌مانند.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "بدون محدودیت",
     timetable: "با ساعت روز عوض می‌شود",
@@ -190,7 +190,10 @@ export const fa: ComponentWords = {
     codesNone: "هنوز هیچ",
     codesNew: "ساخت کدها",
     codesAgain: "ساخت دوباره",
-    codesSignIn: "اول ورود را روشن کن",
+    current: "گذرواژه کنونی",
+    wrong: "گذرواژهٔ کنونی درست نیست",
+    throttled: "تلاش‌ها زیاد شد. یک دقیقه صبر کن و دوباره امتحان کن.",
+    cancel: "انصراف",
     codesText: "اگر دیگر گذرواژه را نداشته باشی، هر کد یک بار تنظیماتت را باز می‌کند. آن‌ها را فقط اکنون می‌بینی، پس در جای امنی نگه دار، مثلاً در مدیر گذرواژه.",
     copy: "رونوشت همه",
     copied: "کپی شد",
@@ -309,5 +312,9 @@ export const fa: ComponentWords = {
     label: "منطقه",
     hint: "نحوه نوشتن تاریخ، زمان و اعداد.",
     auto: "خودکار ({region})",
+  },
+  speedUnit: {
+    label: "نمایش سرعت به",
+    info: "اینترنت را با Mbit/s می‌فروشند، اما بیشتر برنامه‌ها MB/s نشان می‌دهند. هر 1 MB/s حدود 8 Mbit/s است.",
   },
 };

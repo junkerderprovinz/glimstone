@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { componentText } from '../src/componentTexts.ts';
 import { lockShackle } from '../src/autoBackupCard.ts';
-import { createEncryptionCardFlow, encryptionBand, encryptionCodesFile, encryptionCodesLeft, ENCRYPTION_CARD_TEXT as text, type EncryptionCardOptions } from '../src/encryptionCard.ts';
+import { createEncryptionCardFlow, encryptionBand, encryptionPasswordError, encryptionCodesFile, encryptionCodesLeft, ENCRYPTION_CARD_TEXT as text, type EncryptionCardOptions } from '../src/encryptionCard.ts';
 
 const CODES = ['7K2M9-QW4XR', 'H3T8N-PZ6CV'];
 
@@ -70,14 +70,17 @@ test('a refusal goes to the toasts and shakes the button', async () => {
   const { flow, said } = card({ onNewCodes: () => Promise.reject(new Error('The disk is full.')) });
   await flow.make();
   assert.deepEqual(said, [['fail', 'The disk is full.']]);
-  assert.deepEqual(flow.state(), { codes: null, busy: false, refusal: { hook: 'encryption-codes', count: 1 } });
+  assert.equal(flow.state().codes, null);
+  assert.equal(flow.state().busy, false);
+  assert.deepEqual(flow.state().refusal, { hook: 'encryption-codes', count: 1 });
 });
 
 test('a question the person cancelled opens no window and shakes nothing', async () => {
   const { flow, said } = card({ onNewCodes: async () => null });
   await flow.make();
   assert.deepEqual(said, []);
-  assert.deepEqual(flow.state(), { codes: null, busy: false, refusal: null });
+  assert.equal(flow.state().codes, null);
+  assert.equal(flow.state().refusal, null);
 });
 
 test('a second press while the codes are made does nothing', async () => {
@@ -91,9 +94,80 @@ test('a second press while the codes are made does nothing', async () => {
   assert.equal(calls, 1);
 });
 
+test('with the sign-in off the first press asks for the password and makes nothing yet', async () => {
+  let calls = 0;
+  const { flow } = card({ signedOff: true, onNewCodes: async () => (calls++, CODES) });
+  await flow.make();
+  assert.equal(calls, 0);
+  assert.equal(flow.state().asking, true);
+  assert.equal(flow.state().codes, null);
+});
+
+test('with the sign-in off the codes come with the password that was typed', async () => {
+  const seen: (string | undefined)[] = [];
+  const { flow } = card({ signedOff: true, onNewCodes: async (password) => (seen.push(password), CODES) });
+  await flow.make();
+  flow.setPassword('hunter22');
+  await flow.make();
+  assert.deepEqual(seen, ['hunter22']);
+  assert.deepEqual(flow.state().codes, CODES);
+  assert.equal(flow.state().asking, false);
+  assert.equal(flow.state().password, '');
+});
+
+test('an empty password is not sent', async () => {
+  let calls = 0;
+  const { flow } = card({ signedOff: true, onNewCodes: async () => (calls++, CODES) });
+  await flow.make();
+  await flow.make();
+  assert.equal(calls, 0);
+  assert.equal(flow.state().asking, true);
+});
+
+test('signed in, the codes come without a password', async () => {
+  const seen: (string | undefined)[] = [];
+  const { flow } = card({ onNewCodes: async (...args) => (seen.push(...(args as string[])), CODES) });
+  await flow.make();
+  assert.deepEqual(seen, []);
+  assert.deepEqual(flow.state().codes, CODES);
+});
+
+test('a wrong password stays in the form, says so at the field and shakes the button', async () => {
+  const { flow, said } = card({ signedOff: true, onNewCodes: async () => 'wrongPassword' });
+  await flow.make();
+  flow.setPassword('nope');
+  await flow.make();
+  assert.deepEqual(said, []);
+  assert.equal(flow.state().asking, true);
+  assert.equal(encryptionPasswordError(flow.state(), text), text.wrong);
+  assert.deepEqual(flow.state().refusal, { hook: 'encryption-codes', count: 1 });
+  flow.setPassword('nope2');
+  assert.equal(encryptionPasswordError(flow.state(), text), undefined);
+});
+
+test('too many tries ask for a short wait at the field', async () => {
+  const { flow } = card({ signedOff: true, onNewCodes: async () => 'throttled' });
+  await flow.make();
+  flow.setPassword('nope');
+  await flow.make();
+  assert.equal(encryptionPasswordError(flow.state(), text), text.throttled);
+  assert.equal(flow.state().asking, true);
+});
+
+test('cancel closes the form and forgets the password', async () => {
+  const { flow } = card({ signedOff: true });
+  await flow.make();
+  flow.setPassword('hunter22');
+  flow.cancel();
+  assert.equal(flow.state().asking, false);
+  assert.equal(flow.state().password, '');
+});
+
 test('the card speaks the language it is given', () => {
   const de = componentText('de').encryptionCard;
   assert.equal(de.title, 'Verschlüsselung');
   assert.match(de.hint, /\{app\}/);
   assert.ok(de.confirmButton.overwrite);
+  assert.equal(de.current, componentText('de').appPasswordCard.current);
+  assert.ok(de.passwordField.show);
 });

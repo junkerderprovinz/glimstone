@@ -95,7 +95,7 @@ export const cs: ComponentWords = {
     credentialsUnlocked: "{app} zálohy nezamyká, proto přihlašovací údaje zůstávají venku.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Bez omezení",
     timetable: "Mění se podle denní doby",
@@ -197,7 +197,10 @@ export const cs: ComponentWords = {
     codesNone: "Zatím žádné",
     codesNew: "Vytvořit kódy",
     codesAgain: "Vytvořit nové",
-    codesSignIn: "Nejdřív zapni přihlašování",
+    current: "Současné heslo",
+    wrong: "Současné heslo nesouhlasí",
+    throttled: "Příliš mnoho pokusů. Počkej minutu a zkus to znovu.",
+    cancel: "Zrušit",
     codesText: "Každý kód jednou otevře tvoje nastavení, když už heslo nemáš. Vidíš je jen teď, tak si je ulož na bezpečné místo, třeba do správce hesel.",
     copy: "Kopírovat vše",
     copied: "Zkopírováno",
@@ -316,5 +319,9 @@ export const cs: ComponentWords = {
     label: "Oblast",
     hint: "Jak se píše datum, čas a čísla.",
     auto: "Automaticky ({region})",
+  },
+  speedUnit: {
+    label: "Zobrazovat rychlosti v",
+    info: "Internetové připojení se prodává v Mbit/s, většina programů ukazuje MB/s. 1 MB/s je asi 8 Mbit/s.",
   },
 };

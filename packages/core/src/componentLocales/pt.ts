@@ -104,7 +104,7 @@ export const pt: ComponentWords = {
     credentialsUnlocked: "{app} não bloqueia os backups, por isso as credenciais ficam de fora.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Sem limite",
     timetable: "Muda com a hora do dia",
@@ -206,7 +206,10 @@ export const pt: ComponentWords = {
     codesNone: "Ainda nenhum",
     codesNew: "Gerar códigos",
     codesAgain: "Gerar novos",
-    codesSignIn: "Liga primeiro o início de sessão",
+    current: "Palavra-passe atual",
+    wrong: "A palavra-passe atual não está certa",
+    throttled: "Demasiadas tentativas. Espera um minuto e tenta outra vez.",
+    cancel: "Cancelar",
     codesText: "Cada código abre as tuas definições uma vez se já não tiveres a palavra-passe. Só os vês agora, por isso guarda-os num local seguro, por exemplo no teu gestor de palavras-passe.",
     copy: "Copiar todos",
     copied: "Copiado",
@@ -325,5 +328,9 @@ export const pt: ComponentWords = {
     label: "Região",
     hint: "Como se escrevem as datas, as horas e os números.",
     auto: "Automática ({region})",
+  },
+  speedUnit: {
+    label: "Mostrar velocidades em",
+    info: "As ligações à internet vendem-se em Mbit/s, a maioria dos programas mostra MB/s. 1 MB/s são cerca de 8 Mbit/s.",
   },
 };

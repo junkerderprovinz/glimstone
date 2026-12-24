@@ -98,7 +98,7 @@ export const id: ComponentWords = {
     credentialsUnlocked: "{app} tidak mengunci cadangan, jadi kredensial tetap di luar.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Tanpa batas",
     timetable: "Berubah menurut jam",
@@ -200,7 +200,10 @@ export const id: ComponentWords = {
     codesNone: "Belum ada",
     codesNew: "Buat kode",
     codesAgain: "Buat ulang",
-    codesSignIn: "Aktifkan dulu proses masuk",
+    current: "Kata sandi saat ini",
+    wrong: "Kata sandi saat ini salah",
+    throttled: "Terlalu banyak percobaan. Tunggu satu menit, lalu coba lagi.",
+    cancel: "Batal",
     codesText: "Setiap kode membuka pengaturan Anda satu kali jika Anda kehilangan kata sandinya. Anda hanya melihatnya sekarang, jadi simpan di tempat aman, misalnya di pengelola kata sandi.",
     copy: "Salin semua",
     copied: "Disalin",
@@ -319,5 +322,9 @@ export const id: ComponentWords = {
     label: "Wilayah",
     hint: "Cara penulisan tanggal, waktu, dan angka.",
     auto: "Otomatis ({region})",
+  },
+  speedUnit: {
+    label: "Tampilkan kecepatan dalam",
+    info: "Paket internet dijual dalam Mbit/s, kebanyakan program menampilkan MB/s. 1 MB/s kira-kira 8 Mbit/s.",
   },
 };

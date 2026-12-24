@@ -981,3 +981,13 @@ The overview carried every instance card, and the Instances page carried them ag
 ## Button rows: one line, on a phone too
 
 A button that asks had a line of its own above the others in a tight foot, so that its longer question opened under the finger. On a phone that put three short buttons on two lines although they fit side by side. Junker asked on 2026-12-24 over the sample app's Edit folder window: „kann man buttons, wenn möglich, immer in einer zeile platzieren?“ They do so everywhere. The question lies over the row instead, which keeps the second press where the first one was. Whether a row fits depends on the language, so it is measured. A breakpoint would have to assume the longest translation and would take the glyphs from the short ones as well. The glyphs go before the row wraps, because the words say what a button does and the glyph only repeats it.
+
+## Sign-in tile: the ways in on one card
+
+The rule was "Separate cards for separate decisions", and the test was whether somebody could want one thing without the other. By that test the password, the question before sensitive changes, the switch for the sign-in, two-factor and the passkeys were five cards. That made a page of titles, two of them over a single switch. The five then stood as rows of one card in an app's settings, and that look was accepted for every app. The rule became "Settings that belong together share one card, and a single switch never gets a card of its own".
+
+A way in that is not set up lost its empty state with it, since a picture of 120px belongs to an empty list and not to a row. The notice about an address that refuses passkeys had a cross and came back per address. It is the quiet line of the passkeys' row, which takes no room of its own, so there is nothing left to dismiss.
+
+## Encryption card: a picture and the app's own rows
+
+The button for new codes stood in the card's foot under the row that counts them, and an app with one more switch on the subject, such as whether its backups are encrypted, had only a second card to put it in. The button moved into the row, the app's rows follow in the same group, and a picture on top shows what the password opens.

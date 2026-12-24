@@ -278,8 +278,12 @@ export interface ComponentWords {
     /** The button without codes, and with some that new ones replace. */
     codesNew: string;
     codesAgain: string;
-    /** On the greyed button while the sign-in is off. */
-    codesSignIn: string;
+    /** The field that asks for the password before new codes while the sign-in is off. */
+    current: string;
+    wrong: string;
+    /** Too many wrong passwords, so the app wants a short wait. */
+    throttled: string;
+    cancel: string;
     /** Above the new codes in their window. */
     codesText: string;
     copy: string;
@@ -409,4 +413,6 @@ export interface ComponentWords {
   tone: { label: string; strength: string; neutral: string; soft: string; strong: string; hint: string };
   /** The setting that picks the country dates and numbers follow. `auto` is the first choice, with "{region}". */
   region: { label: string; hint: string; auto: string };
+  /** The choice between MB/s and Mbit/s: its row's label, and the (i) beside it. */
+  speedUnit: { label: string; info: string };
 }

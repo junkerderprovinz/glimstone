@@ -49,10 +49,11 @@ export function pressRowSwitch(row: HTMLElement, target: EventTarget | null): vo
 }
 
 // The fields of a row that take the width their card's rows share, and those
-// among them whose content cannot give way, such as a dropdown's longest choice.
+// among them whose content cannot give way, such as a dropdown's longest choice
+// or an address someone checks before copying it.
 const SHARED_FIELD =
   ".glim-input:not(.glim-pin-cell), .glim-secret, .glim-select:not(.glim-select--hug), .glim-combobox, .glim-date, .glim-tags, .glim-copy, .glim-path, .glim-slider, .glim-num-wrap, .glim-time, .glim-rate:not(.glim-rate--timetable)";
-const FIRM_FIELD = ".glim-select, .glim-num-wrap, .glim-time, .glim-rate";
+const FIRM_FIELD = ".glim-copy, .glim-select, .glim-num-wrap, .glim-time, .glim-rate";
 const FIXED_FIELD = ".glim-select--hug";
 
 /** How narrow a text field may get, in rem, before the fields of its card go under their labels. */

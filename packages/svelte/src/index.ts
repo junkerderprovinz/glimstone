@@ -1,5 +1,5 @@
 export { default as AutoBackupCard, type AutoBackupCardLabelKeys, type AutoBackupCardProps, type AutoBackupCardText, type AutoBackupSettings } from "./AutoBackupCard.svelte";
-export { default as EncryptionCard, type EncryptionCardLabelKeys, type EncryptionCardProps, type EncryptionCardText, type EncryptionKey } from "./EncryptionCard.svelte";
+export { default as EncryptionCard, type EncryptionCardLabelKeys, type EncryptionCardProps, type EncryptionCardText, type EncryptionCodesAnswer, type EncryptionKey } from "./EncryptionCard.svelte";
 export { default as AppPasswordCard, type AppPasswordAnswer, type AppPasswordCardLabelKeys, type AppPasswordCardProps, type AppPasswordCardText } from "./AppPasswordCard.svelte";
 export { default as BackupCard, type BackupCardLabelKeys, type BackupCardProps, type BackupCardText, type BackupExportOptions, type BackupFile, type BackupLock, type BackupSecretText } from "./BackupCard.svelte";
 export { default as Badge, type BadgeForm, type BadgeProps, type BadgeSize, type BadgeTone, type NotchInset } from "./Badge.svelte";
@@ -65,7 +65,8 @@ export { default as Sparkline, type SparklineProps } from "./Sparkline.svelte";
 export { default as Meter, type MeterProps, type MeterSize, type MeterSpace, type SpaceMeterText } from "./Meter.svelte";
 export { default as Notice, type NoticeProps, type NoticeText, type NoticeTone } from "./Notice.svelte";
 export { default as NumberField, type NumberFieldProps } from "./NumberField.svelte";
-export { default as RateField, type RateFieldProps, type RateFieldText, type RateUnit } from "./RateField.svelte";
+export { default as RateField, type RateFieldProps, type RateFieldText, type RateUnit, type SpeedUnit } from "./RateField.svelte";
+export { default as SpeedUnitChoice, type SpeedUnitChoiceProps, type SpeedUnitText } from "./SpeedUnitChoice.svelte";
 export { default as UnitField, type UnitChoice, type UnitFieldProps } from "./UnitField.svelte";
 export { default as RunDays, type RunDaysProps, type RunEntry, type RunPart, type RunState } from "./RunDays.svelte";
 export { default as RunLegend, type RunLegendProps } from "./RunLegend.svelte";

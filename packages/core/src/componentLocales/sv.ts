@@ -88,7 +88,7 @@ export const sv: ComponentWords = {
     credentialsUnlocked: "{app} låser inte säkerhetskopiorna, så inloggningsuppgifterna stannar utanför.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Ingen gräns",
     timetable: "Växlar med tiden på dygnet",
@@ -190,7 +190,10 @@ export const sv: ComponentWords = {
     codesNone: "Inga än",
     codesNew: "Skapa koder",
     codesAgain: "Skapa nya",
-    codesSignIn: "Slå på inloggningen först",
+    current: "Nuvarande lösenord",
+    wrong: "Det nuvarande lösenordet stämmer inte",
+    throttled: "För många försök. Vänta en minut och försök sedan igen.",
+    cancel: "Avbryt",
     codesText: "Varje kod öppnar dina inställningar en gång om du inte längre har lösenordet. Du ser dem bara nu, så spara dem på ett säkert ställe, till exempel i din lösenordshanterare.",
     copy: "Kopiera alla",
     copied: "Kopierad",
@@ -309,5 +312,9 @@ export const sv: ComponentWords = {
     label: "Region",
     hint: "Hur datum, tider och tal skrivs.",
     auto: "Automatiskt ({region})",
+  },
+  speedUnit: {
+    label: "Visa hastigheter i",
+    info: "Internetuppkopplingar säljs i Mbit/s, de flesta program visar MB/s. 1 MB/s är ungefär 8 Mbit/s.",
   },
 };

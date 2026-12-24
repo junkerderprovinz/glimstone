@@ -5126,11 +5126,14 @@
     justify-content: flex-end;
     gap: var(--space-4);
   }
+  .glim-field-row-group > :is(.glim-signin-tile-foot, .glim-signin-tile-rows, .glim-signin-tile-text) { grid-column: 1 / -1; }
   .glim-signin-tile-rows {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
   }
+  .glim-signin-tile-rows--under { padding-inline-start: var(--space-10); }
+  .glim-signin-tile-rows > .glim-field-row-group { padding-block: var(--space-4) var(--space-6); }
   /* A person's passkeys and devices often start alike, "iPhone von ...", so
      their names wrap rather than end in an ellipsis. */
   .glim-signin-tile-rows .glim-connection-name {
@@ -8670,6 +8673,9 @@
     color: var(--stone-text-muted);
   }
   .glim-field-row > :not(.glim-field-row-name) { max-width: 100%; }
+  /* A long name breaks beside its switch instead of pushing it to a line of its own. */
+  .glim-field-row:has(> .glim-field-row-name + [data-glim="Toggle"]:last-child) { flex-wrap: nowrap; }
+
   /* The fields of a card share the width of the widest (watchRowStack). Until
      that is read, each has the width its content needs. */
   .glim-field-row > :is(.glim-input:not(.glim-pin-cell), .glim-secret, .glim-select:not(.glim-select--hug), .glim-combobox, .glim-date, .glim-tags, .glim-copy, .glim-path, .glim-slider, .glim-num-wrap, .glim-time, .glim-rate:not(.glim-rate--timetable)) {
@@ -9303,6 +9309,8 @@
   [dir="rtl"] .glim-connection-tile {
     box-shadow: inset 1px 0 0 var(--tile-edge, transparent);
   }
+  /* Something not set up yet keeps its mark but not the accent. */
+  .glim-connection--idle > .glim-connection-tile { --tile: var(--stone-surface3); --tile-ink: var(--stone-text-muted); }
   .glim-connection-mark {
     display: flex;
     width: 2.5rem;

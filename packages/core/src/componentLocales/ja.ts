@@ -190,7 +190,10 @@ export const ja: ComponentWords = {
     codesNone: "まだありません",
     codesNew: "コードを作成",
     codesAgain: "作り直す",
-    codesSignIn: "先にログインをオンにしてください",
+    current: "現在のパスワード",
+    wrong: "現在のパスワードが正しくありません",
+    throttled: "試行回数が多すぎます。1分待ってから、もう一度お試しください。",
+    cancel: "キャンセル",
     codesText: "パスワードがわからなくなったとき、各コードで 1 回だけ設定を開けます。表示されるのは今だけなので、パスワードマネージャーなど安全な場所に保管してください。",
     copy: "すべてコピー",
     copied: "コピーしました",
@@ -309,5 +312,9 @@ export const ja: ComponentWords = {
     label: "地域",
     hint: "日付、時刻、数値の書き方です。",
     auto: "自動 ({region})",
+  },
+  speedUnit: {
+    label: "速度の単位",
+    info: "インターネット回線は Mbit/s で売られ、ほとんどのプログラムは MB/s で表示します。1 MB/s は約 8 Mbit/s です。",
   },
 };

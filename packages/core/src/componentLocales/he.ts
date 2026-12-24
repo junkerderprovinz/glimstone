@@ -94,7 +94,7 @@ export const he: ComponentWords = {
     credentialsUnlocked: "{app} לא נועל את הגיבויים, ולכן פרטי ההתחברות נשארים בחוץ.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "ללא הגבלה",
     timetable: "משתנה לפי שעות היום",
@@ -196,7 +196,10 @@ export const he: ComponentWords = {
     codesNone: "עדיין אין",
     codesNew: "יצירת קודים",
     codesAgain: "יצירת חדשים",
-    codesSignIn: "קודם צריך להפעיל את ההתחברות",
+    current: "הסיסמה הנוכחית",
+    wrong: "הסיסמה הנוכחית לא נכונה",
+    throttled: "יותר מדי ניסיונות. צריך לחכות דקה ולנסות שוב.",
+    cancel: "ביטול",
     codesText: "כל קוד פותח את ההגדרות שלך פעם אחת אם הסיסמה כבר לא בידך. רואים אותם רק עכשיו, אז כדאי לשמור אותם במקום בטוח, למשל במנהל הסיסמאות.",
     copy: "העתקת הכול",
     copied: "הועתק",
@@ -315,5 +318,9 @@ export const he: ComponentWords = {
     label: "אזור",
     hint: "איך נכתבים תאריכים, שעות ומספרים.",
     auto: "אוטומטי ({region})",
+  },
+  speedUnit: {
+    label: "יחידת המהירות",
+    info: "קווי אינטרנט נמכרים ב-Mbit/s, ורוב התוכנות מציגות MB/s. כל 1 MB/s הוא בערך 8 Mbit/s.",
   },
 };

@@ -1,13 +1,16 @@
-import { createEffect, createSignal, For, on, onCleanup, Show } from "solid-js";
+import { createEffect, createSignal, For, on, onCleanup, onMount, Show, type JSX } from "solid-js";
 import {
   createEncryptionCardFlow,
   encryptionBand,
   encryptionCodesLeft,
+  encryptionPasswordError,
   ENCRYPTION_CARD_KEYS,
   showTileRefusal,
+  watchButtonRowFit,
   withApp,
   type EncryptionCardLabelKeys,
   type EncryptionCardText,
+  type EncryptionCodesAnswer,
   type EncryptionKey,
   type ToastSeverity,
 } from "@glimstone/core";
@@ -16,10 +19,13 @@ import { Card } from "./Card.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
 import { FieldRow } from "./FieldRow.tsx";
 import { FieldRowGroup } from "./FieldRowGroup.tsx";
+import { IconCancel } from "./glyphs.tsx";
 import { GuardLock } from "./guardLock.tsx";
+import { PasswordField } from "./PasswordField.tsx";
+import { Pill } from "./Pill.tsx";
 import { Window } from "./Window.tsx";
 
-export type { EncryptionCardLabelKeys, EncryptionCardText, EncryptionKey } from "@glimstone/core";
+export type { EncryptionCardLabelKeys, EncryptionCardText, EncryptionCodesAnswer, EncryptionKey } from "@glimstone/core";
 
 // The settings card "Encryption" ("The encryption card" in the design
 // language): a band that says whether what the app keeps is encrypted, and the
@@ -30,10 +36,13 @@ export interface EncryptionCardProps {
   encryption: EncryptionKey;
   /** Whether a password is set, which tells one nobody has signed in with yet from none at all. */
   passwordSet?: boolean;
-  /** Nobody is signed in, since the sign-in is turned off, so new codes wait for it. */
+  /** Nobody is signed in, since the sign-in is turned off, so the card asks for the current password before new codes. */
   signedOff?: boolean;
-  /** Makes new recovery codes and hands them over, or null when nothing was made and the app has said why. A rejection's message goes to `notify`. */
-  onNewCodes: () => Promise<readonly string[] | null>;
+  /**
+   * Makes new recovery codes and hands them over, or null when nothing was made and the app has said why.
+   * While the sign-in is off it gets the password and may answer "wrongPassword" or "throttled". A rejection's message goes to `notify`.
+   */
+  onNewCodes: (password?: string) => Promise<EncryptionCodesAnswer>;
   /** Saves the codes as a file in place of the browser's download, for a desktop window that asks where. */
   onDownload?: (name: string, content: string) => void;
   /** Puts what was copied, or why no codes were made, into the app's toasts. */
@@ -45,6 +54,10 @@ export interface EncryptionCardProps {
   /** The card's rainbow position. */
   hueIndex?: number;
   labelKeys?: Partial<EncryptionCardLabelKeys>;
+  /** A picture of the app's own that explains the card, above everything else. */
+  picture?: JSX.Element;
+  /** Rows of the app's own on the same subject, such as the encryption of its backups. */
+  children?: JSX.Element;
 }
 
 export function EncryptionCard(props: EncryptionCardProps) {
@@ -58,6 +71,7 @@ export function EncryptionCard(props: EncryptionCardProps) {
   return (
     <Card data-glim="EncryptionCard" title={props.text.title} hint={withApp(props.text.hint, props.app)} hueIndex={props.hueIndex} data-signin-card="encryption">
       <div class="glim-signin-tile-body">
+        {props.picture}
         <div class={band().tone === "warn" ? "glim-backup-guard glim-backup-guard--warn" : "glim-backup-guard"}>
           <GuardLock shackle={band().shackle} />
           <div class="glim-backup-guard-text">
@@ -65,38 +79,59 @@ export function EncryptionCard(props: EncryptionCardProps) {
             <p class="glim-backup-guard-line">{band().line}</p>
           </div>
         </div>
-        <Show when={props.encryption.sealed}>
+        <Show when={props.encryption.sealed || "children" in props}>
           <FieldRowGroup>
-            <FieldRow label={props.text.codes} hint={props.text.codesHint} value={encryptionCodesLeft(props.encryption.codes, props.text)} />
-          </FieldRowGroup>
-          <div class="glim-signin-tile-foot glim-empty-foot">
-            <Show
-              when={props.encryption.codes > 0}
-              fallback={
+            <Show when={props.encryption.sealed}>
+              <FieldRow label={props.text.codes} hint={props.text.codesHint}>
+                <Pill class="glim-num">{encryptionCodesLeft(props.encryption.codes, props.text)}</Pill>
+                <Show when={!s().asking}>
+                  <Show
+                    when={props.encryption.codes > 0}
+                    fallback={<Button label={props.text.codesNew} labelKey={keys().create} busy={s().busy} data-signin-tile="encryption-codes" onClick={() => void flow.make()} />}
+                  >
+                    <ConfirmButton
+                      label={props.text.codesAgain}
+                      labelKey={keys().again}
+                      verb="overwrite"
+                      text={props.text.confirmButton}
+                      busy={s().busy}
+                      data-signin-tile="encryption-codes"
+                      onConfirm={() => void flow.make()}
+                    />
+                  </Show>
+                </Show>
+              </FieldRow>
+            </Show>
+            <Show when={s().asking}>
+              <FieldRow label={props.text.current}>
+                <PasswordField
+                  autocomplete="current-password"
+                  value={s().password}
+                  text={props.text.passwordField}
+                  error={encryptionPasswordError(s(), props.text)}
+                  onInput={(e) => flow.setPassword(e.currentTarget.value)}
+                  onKeyDown={(e) => {
+                    if (e.key !== "Enter") return;
+                    e.preventDefault();
+                    void flow.make();
+                  }}
+                />
+              </FieldRow>
+              <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-signin-tile-foot">
+                <Button label={props.text.cancel} labelKey="common.cancel" glyph={<IconCancel />} onClick={flow.cancel} />
                 <Button
                   label={props.text.codesNew}
                   labelKey={keys().create}
+                  tone="accent"
                   busy={s().busy}
-                  disabled={props.signedOff}
-                  title={props.signedOff ? props.text.codesSignIn : undefined}
+                  disabled={s().password === "" && !s().busy}
                   data-signin-tile="encryption-codes"
                   onClick={() => void flow.make()}
                 />
-              }
-            >
-              <ConfirmButton
-                label={props.text.codesAgain}
-                labelKey={keys().again}
-                verb="overwrite"
-                text={props.text.confirmButton}
-                busy={s().busy}
-                disabled={props.signedOff}
-                title={props.signedOff ? props.text.codesSignIn : undefined}
-                data-signin-tile="encryption-codes"
-                onConfirm={() => void flow.make()}
-              />
+              </div>
             </Show>
-          </div>
+            {props.children}
+          </FieldRowGroup>
         </Show>
       </div>
       <Show when={s().codes}>

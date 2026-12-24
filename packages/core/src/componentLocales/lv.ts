@@ -99,7 +99,7 @@ export const lv: ComponentWords = {
     credentialsUnlocked: "{app} neaizslēdz rezerves kopijas, tāpēc pieteikšanās dati paliek ārpusē.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Bez ierobežojuma",
     timetable: "Mainās atkarībā no diennakts laika",
@@ -201,7 +201,10 @@ export const lv: ComponentWords = {
     codesNone: "Vēl nav",
     codesNew: "Izveidot kodus",
     codesAgain: "Izveidot jaunus",
-    codesSignIn: "Vispirms ieslēdz pierakstīšanos",
+    current: "Pašreizējā parole",
+    wrong: "Pašreizējā parole nav pareiza",
+    throttled: "Pārāk daudz mēģinājumu. Pagaidi minūti un mēģini vēlreiz.",
+    cancel: "Atcelt",
     codesText: "Katrs kods vienreiz atver tavus iestatījumus, ja paroles tev vairs nav. Tu tos redzi tikai tagad, tāpēc glabā tos drošā vietā, piemēram, paroļu pārvaldniekā.",
     copy: "Kopēt visus",
     copied: "Nokopēts",
@@ -320,5 +323,9 @@ export const lv: ComponentWords = {
     label: "Reģions",
     hint: "Kā tiek rakstīti datumi, laiks un skaitļi.",
     auto: "Automātiski ({region})",
+  },
+  speedUnit: {
+    label: "Ātruma mērvienība",
+    info: "Interneta pieslēgumus pārdod Mbit/s, bet vairums programmu rāda MB/s. 1 MB/s ir aptuveni 8 Mbit/s.",
   },
 };

@@ -88,7 +88,7 @@ export const ko: ComponentWords = {
     credentialsUnlocked: "{app}은(는) 백업을 잠그지 않으므로 로그인 정보는 빠집니다.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "제한 없음",
     timetable: "시간대에 따라 바뀜",
@@ -190,7 +190,10 @@ export const ko: ComponentWords = {
     codesNone: "아직 없음",
     codesNew: "코드 만들기",
     codesAgain: "새로 만들기",
-    codesSignIn: "먼저 로그인을 켜세요",
+    current: "현재 비밀번호",
+    wrong: "현재 비밀번호가 맞지 않습니다",
+    throttled: "시도 횟수가 너무 많습니다. 1분 기다린 뒤 다시 시도하세요.",
+    cancel: "취소",
     codesText: "비밀번호를 잃어버렸을 때 코드마다 한 번씩 설정을 열 수 있습니다. 지금만 볼 수 있으니 비밀번호 관리자처럼 안전한 곳에 보관하세요.",
     copy: "모두 복사",
     copied: "복사됨",
@@ -309,5 +312,9 @@ export const ko: ComponentWords = {
     label: "지역",
     hint: "날짜, 시간, 숫자를 쓰는 방식입니다.",
     auto: "자동 ({region})",
+  },
+  speedUnit: {
+    label: "속도 단위",
+    info: "인터넷 회선은 Mbit/s로 판매되고, 대부분의 프로그램은 MB/s로 표시합니다. 1 MB/s는 약 8 Mbit/s입니다.",
   },
 };

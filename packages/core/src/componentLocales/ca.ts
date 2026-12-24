@@ -99,7 +99,7 @@ export const ca: ComponentWords = {
     credentialsUnlocked: "{app} no bloqueja les còpies, així que les credencials en queden fora.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Sense límit",
     timetable: "Canvia segons l'hora del dia",
@@ -201,7 +201,10 @@ export const ca: ComponentWords = {
     codesNone: "Encara cap",
     codesNew: "Crea codis",
     codesAgain: "Genera'n de nous",
-    codesSignIn: "Activa primer l'inici de sessió",
+    current: "Contrasenya actual",
+    wrong: "La contrasenya actual no és correcta",
+    throttled: "Massa intents. Espera un minut i torna-ho a provar.",
+    cancel: "Cancel·la",
     codesText: "Cada codi obre la teva configuració una vegada si ja no tens la contrasenya. Només els veus ara, així que desa'ls en un lloc segur, per exemple al teu gestor de contrasenyes.",
     copy: "Copia-ho tot",
     copied: "Copiat",
@@ -320,5 +323,9 @@ export const ca: ComponentWords = {
     label: "Regió",
     hint: "Com s’escriuen les dates, les hores i els nombres.",
     auto: "Automàtic ({region})",
+  },
+  speedUnit: {
+    label: "Mostra les velocitats en",
+    info: "Les línies d’internet es venen en Mbit/s, la majoria de programes mostren MB/s. 1 MB/s són uns 8 Mbit/s.",
   },
 };

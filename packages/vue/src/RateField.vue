@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, shallowRef, useAttrs, useId, watch } from "vue";
-import { attachNumberSteppers, fieldErrorView, rateShown, rateStep, rateTyped, syncNumberSteppers, type RateFieldText, type RateUnit } from "@glimstone/core";
+import { attachNumberSteppers, fieldErrorView, rateShown, rateStep, rateTyped, rateUnitText, syncNumberSteppers, type RateFieldText, type RateUnit, type SpeedUnit } from "@glimstone/core";
 import Button from "./Button.vue";
 import FieldErrorLine from "./FieldErrorLine.vue";
 import { useFieldName } from "./fieldName";
 
 // A speed limit with its unit inside the field ("The rate field" in the
-// design language), bound with v-model in whole kB/s, 0 for none. The
-// steppers climb from kB/s into MB/s and back, typing counts in the unit
+// design language), bound with v-model in whole KB/s, 0 for none. The
+// steppers climb from KB/s into MB/s and back, typing counts in the unit
 // shown, and an empty field is no limit. Inside a FieldRow the row names it.
 defineOptions({ inheritAttrs: false });
 const props = defineProps<{
+  /** What the field counts in: "bytes" climbs from KB/s into MB/s, "bits" stays in Mbit/s. The value is KB/s either way. Default "bytes". */
+  speed?: SpeedUnit;
   /** A limit that changes with the time of day, in the app's own form such as rclone's "08:00,8M 23:00,off". The field shows it as it stands and offers one limit in its place. */
   timetable?: string;
   /** Drops the timetable for one limit. */
@@ -31,7 +33,12 @@ const err = computed(() => fieldErrorView(props.error, id, unitId));
 const input = shallowRef<HTMLInputElement | null>(null);
 // What is typed stays as typed, in the unit it was typed in, until the field is left.
 const draft = ref<{ amount: string; unit: RateUnit } | null>(null);
-const shown = computed(() => draft.value ?? rateShown(model.value));
+const shown = computed(() => draft.value ?? rateShown(model.value, props.speed));
+
+watch(
+  () => props.speed,
+  () => (draft.value = null),
+);
 
 let detach: (() => void) | undefined;
 watch(
@@ -43,7 +50,7 @@ watch(
           stepper: {
             step(direction) {
               draft.value = null;
-              model.value = rateStep(model.value, direction);
+              model.value = rateStep(model.value, direction, props.speed);
             },
             can: (direction) => direction > 0 || model.value > 0,
           },
@@ -99,7 +106,7 @@ function onInput(e: Event) {
           @input="onInput"
           @blur="draft = null"
         />
-        <span :id="unitId" class="glim-num-unit">{{ shown.unit === "mb" ? text.mb : text.kb }}</span>
+        <span :id="unitId" class="glim-num-unit">{{ rateUnitText(shown.unit, text) }}</span>
       </span>
     </span>
     <FieldErrorLine :id="err.errorId" :error="error" />

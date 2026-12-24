@@ -38,8 +38,11 @@ export type SignInTileCard = "password" | "askPassword" | "signIn" | "twoFactor"
 /** The cards a notice can stand in for, such as while the app has no password. */
 export type SignInWaitingCard = Exclude<SignInTileCard, "password" | "signIn">;
 
-/** Every card, in the order the tile draws them. */
+/** Everything the tile can draw: the rows of the sign-in card, then a card for each list in its order. */
 export const SIGN_IN_TILE_CARDS: readonly SignInTileCard[] = ["password", "askPassword", "signIn", "twoFactor", "passkeys", "sessions", "tokens", "services", "accounts"];
+
+/** What shares the card titled "Sign-in", each as its own row. */
+export const SIGN_IN_TILE_ROWS: readonly SignInTileCard[] = ["password", "askPassword", "signIn", "twoFactor", "passkeys"];
 
 /** The id of the tile the app adds for a sign-in service the catalog does not know. */
 export const OWN_SIGN_IN_SERVICE = "custom";
@@ -706,7 +709,7 @@ export interface SignInTileState {
   rowTests: Record<string, ConnectionTest>;
   /** The `data-signin-tile` hook of the button whose work runs. */
   busy: string | null;
-  /** The control that shakes, by its `data-signin-tile` hook. `count` grows with every refusal. */
+  /** The control that shakes, by its `data-signin-tile` hook or its row's `data-connection`. `count` grows with every refusal. */
   refusal: { hook: string; count: number } | null;
 }
 
@@ -834,7 +837,7 @@ export function signInCodeShape(code: string): "totp" | "recovery" | null {
 }
 
 /**
- * The cards the tile draws out of those asked for, as far as the account may
+ * What the tile draws out of the cards asked for, as far as the account may
  * see them. With the sign-in off the other ways in wait for it, while the
  * password, which also guards what the app encrypts, stays beside the switch.
  * The switch says the app's name, so it waits for `app`.
@@ -854,10 +857,10 @@ export function signInTileCards(s: SignInTileState, cards: readonly SignInTileCa
 }
 
 /**
- * Whether the password card carries the question before sensitive changes.
- * It does wherever the tile draws both, since the question is about the
- * password. An open app has nothing to ask yet, and with the sign-in off only
- * whoever signs in may change it.
+ * Whether the question before sensitive changes goes with the password. It
+ * does wherever the tile draws both, since the question is about the password.
+ * An open app has nothing to ask yet, and with the sign-in off only whoever
+ * signs in may change it.
  */
 export function signInPasswordAsks(s: SignInTileState, cards: readonly SignInTileCard[]): boolean {
   return cards.includes("password") && cards.includes("askPassword") && s.me?.via !== "open" && s.me?.via !== "noSignIn" && s.settings !== null;
@@ -1200,7 +1203,7 @@ export function signInServiceMissing(d: SignInTileDraft, editing: boolean): Sign
 /** Puts the shake on the refused control, wherever its window stands. */
 export function showTileRefusal(refusal: { hook: string } | null): () => void {
   if (!refusal) return () => {};
-  const el = document.querySelector<HTMLElement>(`[data-signin-tile="${refusal.hook}"]`);
+  const el = document.querySelector<HTMLElement>(`[data-signin-tile="${refusal.hook}"], [data-signin-row] [data-connection="${refusal.hook}"]`);
   return el ? shake(el) : () => {};
 }
 

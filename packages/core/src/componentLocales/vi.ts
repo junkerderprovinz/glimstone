@@ -93,7 +93,7 @@ export const vi: ComponentWords = {
     credentialsUnlocked: "{app} không khóa bản sao lưu nên thông tin đăng nhập nằm ngoài.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Không giới hạn",
     timetable: "Thay đổi theo giờ trong ngày",
@@ -195,7 +195,10 @@ export const vi: ComponentWords = {
     codesNone: "Chưa có",
     codesNew: "Tạo mã",
     codesAgain: "Tạo mã mới",
-    codesSignIn: "Hãy bật đăng nhập trước",
+    current: "Mật khẩu hiện tại",
+    wrong: "Mật khẩu hiện tại không đúng",
+    throttled: "Thử quá nhiều lần. Hãy đợi một phút rồi thử lại.",
+    cancel: "Hủy",
     codesText: "Mỗi mã mở cài đặt của bạn một lần nếu bạn không còn mật khẩu. Bạn chỉ thấy chúng lúc này, nên hãy cất ở nơi an toàn, ví dụ trong trình quản lý mật khẩu.",
     copy: "Sao chép tất cả",
     copied: "Đã sao chép",
@@ -314,5 +317,9 @@ export const vi: ComponentWords = {
     label: "Khu vực",
     hint: "Cách viết ngày, giờ và số.",
     auto: "Tự động ({region})",
+  },
+  speedUnit: {
+    label: "Hiện tốc độ theo",
+    info: "Đường truyền internet được bán theo Mbit/s, còn hầu hết chương trình hiện MB/s. 1 MB/s bằng khoảng 8 Mbit/s.",
   },
 };

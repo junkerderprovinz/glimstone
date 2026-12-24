@@ -4,11 +4,15 @@ import {
   createEncryptionCardFlow,
   encryptionBand,
   encryptionCodesLeft,
+  encryptionPasswordError,
   ENCRYPTION_CARD_KEYS,
+  leavingRef,
   showTileRefusal,
+  watchButtonRowFit,
   withApp,
   type EncryptionCardLabelKeys,
   type EncryptionCardText,
+  type EncryptionCodesAnswer,
   type EncryptionKey,
   type ToastSeverity,
 } from "@glimstone/core";
@@ -17,23 +21,31 @@ import Card from "./Card.vue";
 import ConfirmButton from "./ConfirmButton.vue";
 import FieldRow from "./FieldRow.vue";
 import FieldRowGroup from "./FieldRowGroup.vue";
+import { IconCancel } from "./glyphs";
 import GuardLock from "./GuardLock.vue";
+import PasswordField from "./PasswordField.vue";
+import Pill from "./Pill.vue";
 import Window from "./Window.vue";
 import type { WindowAction } from "./windowParts";
 
 // The settings card "Encryption" ("The encryption card" in the design
 // language): a band that says whether what the app keeps is encrypted, and the
-// recovery codes with the window that shows new ones once.
+// recovery codes with the window that shows new ones once. The `picture` slot
+// holds a picture of the app's own above everything else, and the default slot
+// rows of its own on the same subject, such as the encryption of its backups.
 const props = withDefaults(
   defineProps<{
     /** How the app's key is kept, as the app read it. */
     encryption: EncryptionKey;
     /** Whether a password is set, which tells one nobody has signed in with yet from none at all. */
     passwordSet?: boolean;
-    /** Nobody is signed in, since the sign-in is turned off, so new codes wait for it. */
+    /** Nobody is signed in, since the sign-in is turned off, so the card asks for the current password before new codes. */
     signedOff?: boolean;
-    /** Makes new recovery codes and hands them over, or null when nothing was made and the app has said why. A rejection's message goes to `notify`. */
-    onNewCodes: () => Promise<readonly string[] | null>;
+    /**
+     * Makes new recovery codes and hands them over, or null when nothing was made and the app has said why.
+     * While the sign-in is off it gets the password and may answer "wrongPassword" or "throttled". A rejection's message goes to `notify`.
+     */
+    onNewCodes: (password?: string) => Promise<EncryptionCodesAnswer>;
     /** Saves the codes as a file in place of the browser's download, for a desktop window that asks where. */
     onDownload?: (name: string, content: string) => void;
     /** Puts what was copied, or why no codes were made, into the app's toasts. */
@@ -64,11 +76,14 @@ const actions = computed<WindowAction[]>(() => [
   { label: props.text.download, labelKey: keys.value.download, onClick: () => (flow.download(), false) },
   { label: props.text.saved, labelKey: keys.value.saved, primary: true, wayOut: true },
 ]);
+
+const fitRow = leavingRef(watchButtonRowFit);
 </script>
 
 <template>
   <Card data-glim="EncryptionCard" :title="text.title" :hint="withApp(text.hint, app)" :hue-index="hueIndex" data-signin-card="encryption">
     <div class="glim-signin-tile-body">
+      <slot name="picture" />
       <div :class="band.tone === 'warn' ? 'glim-backup-guard glim-backup-guard--warn' : 'glim-backup-guard'">
         <GuardLock :shackle="band.shackle" />
         <div class="glim-backup-guard-text">
@@ -76,35 +91,47 @@ const actions = computed<WindowAction[]>(() => [
           <p class="glim-backup-guard-line">{{ band.line }}</p>
         </div>
       </div>
-      <template v-if="encryption.sealed">
-        <FieldRowGroup>
-          <FieldRow :label="text.codes" :hint="text.codesHint" :value="encryptionCodesLeft(encryption.codes, text)" />
-        </FieldRowGroup>
-        <div class="glim-signin-tile-foot glim-empty-foot">
+      <FieldRowGroup v-if="encryption.sealed || $slots.default">
+        <FieldRow v-if="encryption.sealed" :label="text.codes" :hint="text.codesHint">
+          <Pill class="glim-num">{{ encryptionCodesLeft(encryption.codes, text) }}</Pill>
           <ConfirmButton
-            v-if="encryption.codes > 0"
+            v-if="!s.asking && encryption.codes > 0"
             :label="text.codesAgain"
             :label-key="keys.again"
             verb="overwrite"
             :text="text.confirmButton"
             :busy="s.busy"
-            :disabled="signedOff"
-            :title="signedOff ? text.codesSignIn : undefined"
             data-signin-tile="encryption-codes"
             @confirm="flow.make()"
           />
-          <Button
-            v-else
-            :label="text.codesNew"
-            :label-key="keys.create"
-            :busy="s.busy"
-            :disabled="signedOff"
-            :title="signedOff ? text.codesSignIn : undefined"
-            data-signin-tile="encryption-codes"
-            @click="flow.make()"
-          />
-        </div>
-      </template>
+          <Button v-else-if="!s.asking" :label="text.codesNew" :label-key="keys.create" :busy="s.busy" data-signin-tile="encryption-codes" @click="flow.make()" />
+        </FieldRow>
+        <template v-if="s.asking">
+          <FieldRow :label="text.current">
+            <PasswordField
+              autocomplete="current-password"
+              :model-value="s.password"
+              :text="text.passwordField"
+              :error="encryptionPasswordError(s, text)"
+              @update:model-value="flow.setPassword($event)"
+              @keydown.enter.prevent="flow.make()"
+            />
+          </FieldRow>
+          <div :ref="fitRow" class="glim-signin-tile-foot">
+            <Button :label="text.cancel" label-key="common.cancel" :glyph="IconCancel" @click="flow.cancel()" />
+            <Button
+              :label="text.codesNew"
+              :label-key="keys.create"
+              tone="accent"
+              :busy="s.busy"
+              :disabled="s.password === '' && !s.busy"
+              data-signin-tile="encryption-codes"
+              @click="flow.make()"
+            />
+          </div>
+        </template>
+        <slot />
+      </FieldRowGroup>
     </div>
     <Window v-if="s.codes" :title="text.codes" :text="{ cancel: text.saved, close: text.saved }" :close-on-backdrop="false" :actions="actions" @close="flow.close()">
       <div class="glim-signin-tile-body">

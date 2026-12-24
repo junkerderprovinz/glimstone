@@ -88,7 +88,7 @@ export const de: ComponentWords = {
     credentialsUnlocked: "{app} sperrt die Sicherungen nicht, deshalb bleiben die Zugangsdaten draußen.",
   },
   rateField: {
-    kb: "kB/s",
+    kb: "KB/s",
     mb: "MB/s",
     none: "Kein Limit",
     timetable: "Wechselt mit der Uhrzeit",
@@ -190,7 +190,10 @@ export const de: ComponentWords = {
     codesNone: "Noch keine",
     codesNew: "Codes erstellen",
     codesAgain: "Neu erzeugen",
-    codesSignIn: "Schalte zuerst die Anmeldung ein",
+    current: "Aktuelles Passwort",
+    wrong: "Das aktuelle Passwort stimmt nicht",
+    throttled: "Zu viele Versuche. Warte eine Minute und versuch es dann noch mal.",
+    cancel: "Abbrechen",
     codesText: "Jeder Code öffnet deine Einstellungen einmal, falls du das Passwort nicht mehr hast. Du siehst sie nur jetzt, also bewahr sie sicher auf, zum Beispiel in deinem Passwortmanager.",
     copy: "Alle kopieren",
     copied: "Kopiert",
@@ -309,5 +312,9 @@ export const de: ComponentWords = {
     label: "Region",
     hint: "Wie Datum, Uhrzeit und Zahlen geschrieben werden.",
     auto: "Automatisch ({region})",
+  },
+  speedUnit: {
+    label: "Geschwindigkeit in",
+    info: "Internetanschlüsse werden in Mbit/s verkauft, die meisten Programme zeigen MB/s. 1 MB/s sind etwa 8 Mbit/s.",
   },
 };
