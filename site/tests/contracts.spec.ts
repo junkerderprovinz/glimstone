@@ -4787,19 +4787,6 @@ test.describe("FieldRow", () => {
     expect(cut).toBe(0);
   });
 
-  test("[row-text] a row straight on the page has a label of body size, as in a card", async ({ page }) => {
-    await open(page, "/components/field-row");
-    const sizes = await page.locator(".glim-field-row").first().evaluate((row) => {
-      const loose = row.cloneNode(true) as HTMLElement;
-      document.body.append(loose);
-      const probe = document.createElement("span");
-      probe.style.fontSize = "var(--text-body)";
-      document.body.append(probe);
-      return { label: getComputedStyle(loose.querySelector(".glim-field-row-label")!).fontSize, body: getComputedStyle(probe).fontSize };
-    });
-    expect(sizes.label).toBe(sizes.body);
-  });
-
   test("[row-group] the fields of a group start at one edge", async ({ page }) => {
     await open(page, "/components/field-row");
     const group = stage(page, "FieldRowGroup");

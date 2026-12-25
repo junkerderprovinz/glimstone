@@ -46,7 +46,6 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **Too many wrong passwords in the password question say to wait a minute.**
 - **A passkey without a name is called Passkey,** and you can rename it with the field left empty.
 - **Cancel in the password question closes it quietly.**
-- **A row of settings straight on a page has a label as large as in a card,** such as the speed unit on its own.
 
 ## 5.3.6 - 2026-12-24
 
