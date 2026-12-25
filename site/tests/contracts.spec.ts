@@ -6,6 +6,7 @@ import { statusSummaryView } from "../../packages/core/src/statusSummary.ts";
 import { COMPONENT_LANGUAGES, componentText } from "../../packages/core/src/componentTexts.ts";
 import { MBIT_RATE } from "../../packages/core/src/speedUnit.ts";
 import { VPN_MARKS } from "../../packages/core/src/vpnMarks.ts";
+import { ACCENTS } from "../../packages/core/src/appearance.ts";
 import { contrast, relook } from "./page";
 import { bandDays } from "../src/runsData";
 
@@ -86,6 +87,27 @@ const settled = (el: Locator) =>
     await frame();
     await Promise.all(e.getAnimations().map((a) => a.finished));
   });
+
+// Every preset accent in both themes where a glyph lit under the pointer
+// stands under 3:1 on the ground lit with it. The accent goes onto the root
+// alone, since the hover and the glyph are both worked out from it there.
+async function litGlyphMisses(target: Locator, glyph: Locator) {
+  const misses: string[] = [];
+  await centre(target);
+  for (const theme of ["light", "dark"]) {
+    for (const { name, hex } of ACCENTS) {
+      await target.page().evaluate(([theme, hex]) => {
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.setProperty("--accent", hex);
+      }, [theme, hex]);
+      await target.hover();
+      await target.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished)));
+      const ratio = await contrast(glyph);
+      if (ratio < 3) misses.push(`${name} on ${theme}: ${ratio.toFixed(2)}:1`);
+    }
+  }
+  return misses;
+}
 
 // Zag moves focus into an open list on the next frame; nobody types faster than that.
 const listHasFocus = (page: Page) => page.evaluate(() => !!document.activeElement?.closest('[role="listbox"], [role="menu"]'));
@@ -314,6 +336,14 @@ test.describe("Button", () => {
       await button.hover();
       await expect.poll(ground).not.toBe(rest);
       await expect.poll(ink).toBe(tint);
+    }
+  });
+
+  test("[button-tint-contrast] the glyph under the pointer keeps 3:1 on the lit ground for every preset accent in both themes", async ({ page }) => {
+    await open(page, "/components/button", { labels: "textGlyph" });
+    for (const name of ["Refresh", "Copy"]) {
+      const button = stage(page, "ButtonTones").getByRole("button", { name });
+      expect(await litGlyphMisses(button, button.locator(".glim-btn-glyph")), name).toEqual([]);
     }
   });
 });
@@ -3012,6 +3042,12 @@ test.describe("SettingsNav", () => {
         expect(seen.lastBottom).toBeLessThanOrEqual(foot + 0.5);
       });
     }
+
+    test(`[settings-glyph-contrast] the glyph under the pointer keeps 3:1 on the lit row for every preset accent in both themes, ${named}`, async ({ page }) => {
+      await open(page, "/components/settings-nav", look);
+      const target = row(page, "Look");
+      expect(await litGlyphMisses(target, target.locator("svg").first())).toEqual([]);
+    });
   }
 
   test("[settings-chosen] the chosen page looks like the chosen rail row", async ({ page }) => {
@@ -8094,7 +8130,14 @@ test.describe("glim-hue-icon", () => {
         item.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M2 2h20v20H2z" fill="currentColor"/></svg>';
         item.id = "hue-probe";
         document.body.append(item);
-        return { muted: paint("var(--stone-text-muted)"), lit: paint(document.documentElement.dataset.rainbow ? "#c81e1e" : "var(--accent-glyph)") };
+        // A glyph lit in the hue takes the hue's lit step, which an item that owns the hue works out the same way.
+        const hued = document.createElement("div");
+        hued.className = "glim-hue-own";
+        hued.style.cssText = "--item-hue: #c81e1e; --item-hue-glyph: #c81e1e";
+        document.body.append(hued);
+        const lit = document.documentElement.dataset.rainbow ? getComputedStyle(hued).getPropertyValue("--accent-glyph-lit") : "var(--accent-glyph-lit)";
+        hued.remove();
+        return { muted: paint("var(--stone-text-muted)"), lit: paint(lit) };
       });
       const glyph = page.locator("#hue-probe svg");
       await page.mouse.move(0, 0);

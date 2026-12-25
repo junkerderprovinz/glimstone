@@ -79,9 +79,9 @@ const ruleFor = (selector: string) => rules.find((r) => r.selector.startsWith(se
 
 test('a menu row, a list option and a tree row rest their glyph grey and light it', () => {
   for (const [resting, reached, ink] of [
-    ['.glim-menu-glyph', '.glim-menu-item--current > .glim-menu-glyph', /(?<![\w-])color:\s*var\(--accent-glyph\)/],
+    ['.glim-menu-glyph', '.glim-menu-item--current > .glim-menu-glyph', /(?<![\w-])color:\s*var\(--accent-glyph-lit\)/],
     ['.glim-select-item .glim-select-glyph', '.glim-select-item[data-highlighted]:not([data-disabled]) :is(.glim-select-glyph', /(?<![\w-])color:\s*inherit/],
-    ['.glim-tree-glyph', '.glim-tree-row:not([aria-selected="true"]):is(:hover, :focus-visible) > .glim-tree-glyph', /(?<![\w-])color:\s*var\(--accent-glyph\)/],
+    ['.glim-tree-glyph', '.glim-tree-row:not([aria-selected="true"]):is(:hover, :focus-visible) > .glim-tree-glyph', /(?<![\w-])color:\s*var\(--accent-glyph-lit\)/],
   ] as const) {
     assert.match(rules.find((r) => r.selector === resting)?.body ?? '', /(?<![\w-])color:\s*var\(--stone-text-muted\)/, resting);
     assert.match(ruleFor(reached), ink, reached);
@@ -101,7 +101,18 @@ test('a dropdown entry under the pointer or the keys fills with the accent', () 
 });
 
 test('a selector segment that is not chosen lights its glyph in the accent', () => {
-  assert.match(css, /\.glim-sel-seg:not\(\.glim-active, :disabled\):is\(:hover, :focus-visible\) > svg,[^{]*\{\s*color: var\(--accent-glyph\);/);
+  assert.match(css, /\.glim-sel-seg:not\(\.glim-active, :disabled\):is\(:hover, :focus-visible\) > svg,[^{]*\{\s*color: var\(--accent-glyph-lit\);/);
+});
+
+// On the light ramp the hover and the accent's wash stand about as light as
+// the clean accent, which a glyph on them would vanish into.
+test('a glyph that lights up, or stands on the accent\'s wash, takes the lit glyph', () => {
+  const lighting = rules.filter(({ selector, body }) => /:hover|:focus-visible|:focus-within|aria-pressed|--current|data-dragging/.test(selector) && /(?<![\w-])color:\s*var\(--accent-glyph\)/.test(body));
+  assert.deepEqual(lighting.map((r) => r.selector), []);
+  for (const selector of ['.glim-icon-btn[aria-pressed="true"]', '.glim-backup-lock', '.glim-upload-drop[data-dragging] > svg', '.glim-menu-tick']) {
+    assert.match(rules.find((r) => r.selector === selector)?.body ?? '', /(?<![\w-])color:\s*var\(--accent-glyph-lit\)/, selector);
+  }
+  assert.match(css, /\.glim-btn-bare \{\s*--btn-tint: var\(--accent-glyph-lit\);/);
 });
 
 test('an empty state inside a card keeps one low height', () => {

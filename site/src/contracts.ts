@@ -39,6 +39,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "button-width", when: "The label mode changes between text and text with glyph", then: "The button keeps its width to the pixel, since its stage counts the glyph; the modes that hide the words hug the glyph." },
       { id: "button-busy", when: "busy turns on", then: "The width stays and the button announces it is busy." },
       { id: "button-tint", when: "The pointer rests on a neutral or subtle button", then: "Its ground takes a little of the accent and its glyph all of it." },
+      { id: "button-tint-contrast", when: "The pointer rests on a neutral or subtle button, in either theme and with any of the preset accents", then: "Its glyph stands at 3:1 or more against the lit ground." },
     ],
   },
   Toggle: {
@@ -314,6 +315,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "settings-current", when: "A page is showing", then: "Its row is a link with aria-current=\"page\", and no other row has it." },
       { id: "settings-chosen", when: "A page is showing without cards", then: "Its row wears the rail's chosen look, from the same rule." },
       { id: "settings-glyph", when: "A row rests", then: "Its glyph is muted, and it takes its colour under the pointer." },
+      { id: "settings-glyph-contrast", when: "The pointer rests on a row, in either theme and with any of the preset accents", then: "Its glyph stands at 3:1 or more against the lit row." },
       { id: "settings-group", when: "The layout is without cards", then: "Each group is a group named by its title, and the list is a navigation named by the label." },
       { id: "settings-tiles", when: "The layout is with cards", then: "The pages stand as one column of tiles 48px high with no group titles, in the order given. Each wears a card's surface and lift, and the chosen one a chosen tile's tint." },
       { id: "settings-open", when: "A row is clicked", then: "onChange hears its page. A modified click is left to the browser, which opens the address beside the current page." },

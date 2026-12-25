@@ -699,6 +699,14 @@
      and darker on the light one, and the text and the secondary text keep 4.5:1
      on it. */
   --hover-raised: light-dark(oklab(from var(--accent) 0.86 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))), oklab(from var(--accent) 0.41 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))));
+
+  /* The accent as a glyph that lights up: under the pointer or the keyboard,
+     where its ground takes the hover, or on the accent's soft wash. On the
+     light ramp those grounds stand about as light as the clean accent, so there
+     the glyph comes down to the ink's step and stands at 3:1 or more on them.
+     The dark ramps already give a glyph the ink. Declared beside the hover, so
+     a rainbow position lights its glyph in its own hue. */
+  --accent-glyph-lit: light-dark(oklab(from var(--accent) min(l, var(--ink-l-light)) calc(a * min(1, var(--ink-l-light) / l)) calc(b * min(1, var(--ink-l-light) / l))), var(--accent-glyph));
 }
 
 /* OLED moves surface3 a little down, and the hover with it. */
@@ -1278,7 +1286,7 @@
     color: var(--stone-text-muted);
   }
   .glim-hue-icon:not(.glim-active, .glim-sel-seg, .glim-sel-tile, .glim-nav-row):is(:hover, :focus-visible) svg {
-    color: var(--accent-glyph);
+    color: var(--accent-glyph-lit);
   }
 
   /* The row is washed with its hue rather than ruled with an edge line, since a
@@ -1365,6 +1373,7 @@
     --focus-ring: var(--item-hue-ring);
     --hover: light-dark(oklab(from var(--accent) 0.885 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))), oklab(from var(--accent) 0.345 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))));
     --hover-raised: light-dark(oklab(from var(--accent) 0.86 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))), oklab(from var(--accent) 0.41 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))));
+    --accent-glyph-lit: light-dark(oklab(from var(--accent) min(l, var(--ink-l-light)) calc(a * min(1, var(--ink-l-light) / l)) calc(b * min(1, var(--ink-l-light) / l))), var(--accent-glyph));
   }
   :root[data-oled] :is(.glim-hue-own, .glim-hue-own .glim-hue) {
     --hover: light-dark(oklab(from var(--accent) 0.885 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))), oklab(from var(--accent) 0.315 calc(a * var(--hover-chroma)) calc(b * var(--hover-chroma))));
@@ -3008,7 +3017,7 @@
     cursor: pointer;
     transition: color var(--motion-control-dur) var(--motion-ease);
   }
-  .glim-num-step:hover:not(:disabled) { color: var(--accent-glyph); }
+  .glim-num-step:hover:not(:disabled) { color: var(--accent-glyph-lit); }
   .glim-num-step:disabled {
     /* A control that looks pressable and does nothing is worse. */
     opacity: .35;
@@ -3181,12 +3190,12 @@
      menu entry and a tile take under the pointer, and its glyph turns to the
      tint; its words keep the text colour, which the accent on a lit ground
      would not be legible against. A bare glyph button has no ground to light.
-     `--btn-tint` reads `--accent-glyph`; under rainbow takePageHue() sets it
-     inline to the button's own position on the page. */
+     `--btn-tint` reads `--accent-glyph-lit`; under rainbow takePageHue() sets
+     it inline to the button's own position on the page. */
   .glim-btn-neutral,
   .glim-btn-subtle,
   .glim-btn-bare {
-    --btn-tint: var(--accent-glyph);
+    --btn-tint: var(--accent-glyph-lit);
   }
   :is(.glim-btn-neutral, .glim-btn-subtle):not(:disabled):is(:hover, :focus-visible) {
     background-color: var(--hover);
@@ -5353,12 +5362,13 @@
     max-width: none;
   }
   /* The protection band takes the accent as a tint, and the warning hue for
-     an app that leaves the copies unlocked. */
+     an app that leaves the copies unlocked. On the tint the clean accent
+     would barely show, so the lock takes the lit glyph. */
   .glim-backup-guard { background-color: color-mix(in oklab, var(--accent) 12%, var(--stone-surface2)); }
   .glim-backup-guard--warn { background-color: color-mix(in oklab, var(--status-warn-solid) 12%, var(--stone-surface2)); }
   .glim-backup-lock {
     flex: none;
-    color: var(--accent-glyph);
+    color: var(--accent-glyph-lit);
   }
   .glim-backup-guard--warn .glim-backup-lock { color: var(--status-warn-solid); }
   .glim-backup-guard-text {
@@ -6889,7 +6899,7 @@
   .glim-sel-tile:not(.glim-active):is(:hover, :focus-visible) > svg,
   .glim-nav-row:not(.glim-active):is(:hover, :focus-within) > svg,
   .glim-nav-row:not(.glim-active):is(:hover, :focus-within) > .glim-nav-row-main > svg {
-    color: var(--accent-glyph);
+    color: var(--accent-glyph-lit);
   }
 
   /* The selector's second form, the column of tiles ("Vertical tiles"). No box
@@ -7167,7 +7177,7 @@
   }
   /* A resting glyph steps back, so the words carry the list. */
   .glim-settings-row:not(.glim-active) > svg { color: var(--stone-text-muted); }
-  .glim-settings-row:not(.glim-active):hover > svg { color: var(--accent-glyph); }
+  .glim-settings-row:not(.glim-active):hover > svg { color: var(--accent-glyph-lit); }
   .glim-settings-chevron { display: none; }
   .glim-settings-page {
     flex: 1 1 auto;
@@ -8379,7 +8389,7 @@
     height: var(--glyph-m);
     color: var(--stone-text-muted);
   }
-  .glim-menu-item--current > .glim-menu-glyph { color: var(--accent-glyph); }
+  .glim-menu-item--current > .glim-menu-glyph { color: var(--accent-glyph-lit); }
   .glim-menu-item:disabled > .glim-menu-glyph { color: inherit; }
   .glim-menu-glyph > svg {
     width: 100%;
@@ -8415,7 +8425,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .glim-menu-tick { color: var(--accent-glyph); }
+  .glim-menu-tick { color: var(--accent-glyph-lit); }
   .glim-menu-count {
     padding-inline-start: var(--space-9);
     font-size: var(--text-meta);
@@ -8467,7 +8477,10 @@
     cursor: pointer;
   }
   .glim-menu-head-edit:hover,
-  .glim-menu:not([data-pointer]) .glim-menu-head-edit:focus-visible { background-color: var(--hover); }
+  .glim-menu:not([data-pointer]) .glim-menu-head-edit:focus-visible {
+    background-color: var(--hover);
+    color: var(--accent-glyph-lit);
+  }
   .glim-menu-head-edit svg {
     width: 0.85rem;
     height: 0.85rem;
@@ -8903,7 +8916,7 @@
     height: 1.05rem;
     color: var(--stone-text-muted);
   }
-  .glim-tree-row:not([aria-selected="true"]):is(:hover, :focus-visible) > .glim-tree-glyph { color: var(--accent-glyph); }
+  .glim-tree-row:not([aria-selected="true"]):is(:hover, :focus-visible) > .glim-tree-glyph { color: var(--accent-glyph-lit); }
   .glim-tree-glyph > svg {
     width: 100%;
     height: 100%;
@@ -9023,7 +9036,10 @@
     border-radius: var(--radius-control);
     color: var(--accent-glyph);
   }
-  .glim-list-group-fold:hover { background-color: var(--hover); }
+  .glim-list-group-fold:hover {
+    background-color: var(--hover);
+    color: var(--accent-glyph-lit);
+  }
   .glim-list-group-fold svg {
     width: var(--glyph-m);
     height: var(--glyph-m);
@@ -9461,7 +9477,7 @@
   }
   .glim-icon-btn[aria-pressed="true"] {
     background-color: var(--accent-soft);
-    color: var(--accent-glyph);
+    color: var(--accent-glyph-lit);
   }
   .glim-icon-btn-gap {
     flex: none;
@@ -9496,7 +9512,7 @@
     color: var(--stone-text-muted);
     cursor: pointer;
   }
-  .glim-secret-eye:hover { color: var(--accent-glyph); }
+  .glim-secret-eye:hover { color: var(--accent-glyph-lit); }
   .glim-secret-eye > svg {
     width: 0.95rem;
     height: 0.95rem;
@@ -11736,7 +11752,7 @@
     color: var(--stone-text);
   }
   .glim-upload-drop[data-dragging] > svg {
-    color: var(--accent-glyph);
+    color: var(--accent-glyph-lit);
     translate: 0 -4px;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -12943,6 +12959,7 @@
   [data-oled][data-rainbow] .glim-hue {
     --hover: light-dark(color-mix(in oklab, var(--stone-surface3), var(--accent) 10%), color-mix(in oklab, var(--stone-surface2), var(--accent) 10%));
     --hover-raised: light-dark(color-mix(in oklab, var(--stone-hover-raised), var(--accent) 10%), color-mix(in oklab, var(--stone-surface3), var(--accent) 10%));
+    --accent-glyph-lit: light-dark(color-mix(in oklab, var(--accent), black 42%), var(--accent-glyph));
   }
 
   @layer components {
@@ -12950,6 +12967,7 @@
     :root[data-oled] :is(.glim-hue-own, .glim-hue-own .glim-hue) {
       --hover: light-dark(color-mix(in oklab, var(--stone-surface3), var(--accent) 10%), color-mix(in oklab, var(--stone-surface2), var(--accent) 10%));
       --hover-raised: light-dark(color-mix(in oklab, var(--stone-hover-raised), var(--accent) 10%), color-mix(in oklab, var(--stone-surface3), var(--accent) 10%));
+      --accent-glyph-lit: light-dark(color-mix(in oklab, var(--accent), black 42%), var(--accent-glyph));
     }
     .glim-art {
       --art-accent-shade: light-dark(color-mix(in oklab, var(--accent), color-mix(in oklab, var(--accent-ink), black 20%)), color-mix(in oklab, var(--art-accent) 76%, black));

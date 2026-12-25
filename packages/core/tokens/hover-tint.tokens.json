@@ -49,6 +49,17 @@
           "tailwindNote": "The hover of a control that rests on surface3: hover:bg-hoverRaised."
         }
       }
+    },
+    "accent-glyph-lit": {
+      "$description": "The accent as a glyph that lights up: under the pointer or the keyboard, where its ground takes the hover, or on the accent's soft wash. On the light ramp those grounds stand about as light as the clean accent, so there the glyph comes down to the ink's step and stands at 3:1 or more on them. The dark ramps already give a glyph the ink. Declared beside the hover, so a rainbow position lights its glyph in its own hue.",
+      "$value": "oklab(from {colour.accent} min(l, {colour.ink-l-light}) calc(a * min(1, {colour.ink-l-light} / l)) calc(b * min(1, {colour.ink-l-light} / l)))",
+      "$extensions": {
+        "org.glimstone": {
+          "dark": "{colour.accent-glyph}",
+          "tailwind": "color-accentGlyphLit",
+          "tailwindNote": "The glyph of whatever the pointer is over: group-hover:text-accentGlyphLit beside hover:bg-hover."
+        }
+      }
     }
   }
 }

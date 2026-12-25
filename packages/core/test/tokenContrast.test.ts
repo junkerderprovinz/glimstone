@@ -581,7 +581,7 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
 
   test(`a button, a row and a tile light up in the same colour for ${SWEEP.length} picked accents on ${themeName}`, () => {
     const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
-      const scope = { ...withAccent(theme, accent), '--btn-tint': 'var(--accent-glyph)' };
+      const scope = { ...withAccent(theme, accent), '--btn-tint': 'var(--accent-glyph-lit)' };
       const colours = Object.entries(HOVERED).map(([what, ground]) => [what, hex(resolve(ground!, scope))] as const);
       return colours.filter(([, c]) => c !== colours[0]![1]).map(([what, c]) => `${accent} ${what} ${c}, not ${colours[0]![1]}`);
     });
@@ -606,6 +606,17 @@ for (const [themeName, theme] of Object.entries(THEMES)) {
           .filter(([, r]) => r < MIN_TEXT_CONTRAST)
           .map(([ink, r]) => `${accent} ${ink} on ${hover}: ${r.toFixed(2)}:1`),
       );
+    });
+    assert.deepEqual(misses, []);
+  });
+
+  test(`a glyph that lights up reads at 3:1 on the hover and on the accent's wash for ${SWEEP.length} picked accents on ${themeName}`, () => {
+    const misses = [...ACCENTS.map((a) => a.hex), ...SWEEP].flatMap((accent) => {
+      const scope = withAccent(theme, accent);
+      return ['--hover', '--hover-raised', '--accent-soft']
+        .map((ground) => [ground, pairRatio('--accent-glyph-lit', ground, scope)] as const)
+        .filter(([, r]) => r < MIN_GRAPHIC_CONTRAST)
+        .map(([ground, r]) => `${accent} on ${ground}: ${r.toFixed(2)}:1`);
     });
     assert.deepEqual(misses, []);
   });
