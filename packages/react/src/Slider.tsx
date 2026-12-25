@@ -1,6 +1,7 @@
-import { useId } from "react";
+import { useId, useMemo } from "react";
 import * as slider from "@zag-js/slider";
 import { normalizeProps, useMachine } from "@zag-js/react";
+import { sliderWidest } from "@glimstone/core";
 import { useFieldName } from "./fieldName.ts";
 
 // A value on a range, for numbers people adjust rather than type. The value
@@ -33,6 +34,7 @@ export function Slider({ label, value, onChange, min, max, step = 1, format, dis
     getAriaValueText: (d) => format(d.value),
   });
   const api = slider.connect(service, normalizeProps);
+  const widest = useMemo(() => sliderWidest(min, max, step, format), [min, max, step, format]);
 
   return (
     <div data-glim="Slider" {...api.getRootProps()} className="glim-slider">
@@ -40,9 +42,16 @@ export function Slider({ label, value, onChange, min, max, step = 1, format, dis
         <label {...api.getLabelProps()} className={label === undefined ? "glim-sr-only" : "glim-field-label"}>
           {name}
         </label>
-        <output {...api.getValueTextProps()} className="glim-slider-value">
-          {format(api.value[0]!)}
-        </output>
+        <span className="glim-slider-value-box">
+          <output {...api.getValueTextProps()} className="glim-slider-value">
+            {format(api.value[0]!)}
+          </output>
+          {widest.map((words) => (
+            <span key={words} className="glim-slider-value-room" aria-hidden="true">
+              {words}
+            </span>
+          ))}
+        </span>
       </div>
       <div {...api.getControlProps()} className="glim-slider-control">
         <div {...api.getTrackProps()} className="glim-slider-track">

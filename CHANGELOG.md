@@ -18,6 +18,7 @@ On a phone you set a time with two wheels now. The sign-in card starts empty and
 - **Map `passkey` to `IconPasskey`** in your own glyph resolver, so the passkey rows and the "Sign in with a passkey" button wear the phone with the key. An unlock row of your own wears `IconFingerprint`.
 - **A settings row label of your own size goes.** `.glim-field-row-label` is 14 px everywhere, so drop any `font-size` you set on it.
 - **A way in of your own that sits among the settings rows,** such as unlocking with a fingerprint or face, moves to `ways` as a `ConnectionRow` with `IconFingerprint` as its mark and its `Toggle` as `control`. Its button for the empty card goes to `addWays`.
+- **An instance grid you draw yourself goes inside a `.glim-instance-room`.** The room's width decides when the cards share one height.
 - **`PickItem` and `FolderPlace` drop `sub`.** Put what kind of thing a tile is into `terms`, so the search still finds it.
 - **A cancelled password question answers `reauthCancelled`,** not `signInAgain`. If your own code calls the sign-in client, let it pass without a message.
 
@@ -42,7 +43,8 @@ On a phone you set a time with two wheels now. The sign-in card starts empty and
 - **A logo on an instance card is black or white,** whatever colours its file has. An app from elsewhere gets a tile in its logo's colour, and the house's own apps keep the accent.
 - **A long page title wraps on a phone,** so you can read all of it.
 - **The button of a status summary is only as wide as its word.** The sentence beside it gets the room.
-- **Instance cards one below another are each as tall as what they hold.** Side by side they still line up.
+- **Instance cards one below another are each as tall as what they hold,** beside a settings list too. Side by side they still line up.
+- **A slider's track is a band, and its thumb has the band's rounded shape.**
 - **A narrow instance card without rows has the same room under its buttons** as one with rows.
 
 ## 🐛 Fixed
@@ -61,6 +63,8 @@ On a phone you set a time with two wheels now. The sign-in card starts empty and
 - **Too many wrong passwords in the password question say to wait a minute.**
 - **A passkey without a name is called Passkey,** and you can rename it with the field left empty.
 - **Cancel in the password question closes it quietly.**
+- **A slider's value stays on one line beside its track.** Words like "No limit" no longer run into it, and the track keeps its length while you drag.
+- **The buttons of an empty sign-in card stay centred on a phone,** also when the app puts its own rows above them.
 
 ## 5.3.6 - 2026-12-24
 

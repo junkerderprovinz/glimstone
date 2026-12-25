@@ -24,11 +24,13 @@ const wide = computed(() => props.sidebar ?? media.value);
 </script>
 
 <template>
-  <div v-if="wide" data-glim="InstanceGroup" class="glim-instance-grid">
+  <div v-if="wide" data-glim="InstanceGroup" class="glim-instance-room">
     <h2 class="glim-sr-only">{{ title }}</h2>
-    <slot />
+    <div class="glim-instance-grid"><slot /></div>
   </div>
   <Card v-else data-glim="InstanceGroup" :title="title" :hint="hint" :hue-index="hueIndex">
-    <div class="glim-instance-grid"><slot /></div>
+    <div class="glim-instance-room">
+      <div class="glim-instance-grid"><slot /></div>
+    </div>
   </Card>
 </template>

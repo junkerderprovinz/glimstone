@@ -23,15 +23,17 @@ export function InstanceGroup({ title, hint, sidebar, hueIndex, children }: Inst
   const media = useMedia(DESKTOP_QUERY);
   if (sidebar ?? media) {
     return (
-      <div data-glim="InstanceGroup" className="glim-instance-grid">
+      <div data-glim="InstanceGroup" className="glim-instance-room">
         <h2 className="glim-sr-only">{title}</h2>
-        {children}
+        <div className="glim-instance-grid">{children}</div>
       </div>
     );
   }
   return (
     <Card data-glim="InstanceGroup" title={title} hint={hint} hueIndex={hueIndex}>
-      <div className="glim-instance-grid">{children}</div>
+      <div className="glim-instance-room">
+        <div className="glim-instance-grid">{children}</div>
+      </div>
     </Card>
   );
 }

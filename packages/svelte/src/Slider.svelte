@@ -16,6 +16,7 @@
 <script lang="ts">
   import * as slider from "@zag-js/slider";
   import { normalizeProps, useMachine } from "@zag-js/svelte";
+  import { sliderWidest } from "@glimstone/core";
   import { useFieldName } from "./fieldName.js";
 
   // A value on a range, for numbers people adjust rather than type. The value
@@ -40,12 +41,18 @@
     getAriaValueText: (d: { value: number }) => format(d.value),
   }));
   const api = $derived(slider.connect(service, normalizeProps));
+  const widest = $derived(sliderWidest(min, max, step, format));
 </script>
 
 <div data-glim="Slider" {...api.getRootProps()} class="glim-slider">
   <div class="glim-slider-head">
     <label {...api.getLabelProps()} class={label === undefined ? "glim-sr-only" : "glim-field-label"}>{name()}</label>
-    <output {...api.getValueTextProps()} class="glim-slider-value">{format(api.value[0]!)}</output>
+    <span class="glim-slider-value-box">
+      <output {...api.getValueTextProps()} class="glim-slider-value">{format(api.value[0]!)}</output>
+      {#each widest as words (words)}
+        <span class="glim-slider-value-room" aria-hidden="true">{words}</span>
+      {/each}
+    </span>
   </div>
   <div {...api.getControlProps()} class="glim-slider-control">
     <div {...api.getTrackProps()} class="glim-slider-track">

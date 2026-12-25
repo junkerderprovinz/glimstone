@@ -27,13 +27,15 @@ export function InstanceGroup(props: InstanceGroupProps) {
       when={wide()}
       fallback={
         <Card data-glim="InstanceGroup" title={props.title} hint={props.hint} hueIndex={props.hueIndex}>
-          <div class="glim-instance-grid">{props.children}</div>
+          <div class="glim-instance-room">
+            <div class="glim-instance-grid">{props.children}</div>
+          </div>
         </Card>
       }
     >
-      <div data-glim="InstanceGroup" class="glim-instance-grid">
+      <div data-glim="InstanceGroup" class="glim-instance-room">
         <h2 class="glim-sr-only">{props.title}</h2>
-        {props.children}
+        <div class="glim-instance-grid">{props.children}</div>
       </div>
     </Show>
   );

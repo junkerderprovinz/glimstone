@@ -70,7 +70,7 @@
     <TimePicker label="To" bind:value={to} minuteStep={15} />
   </FieldRow>
   <FieldRow label="Volume">
-    <Slider bind:value={volume} min={0} max={100} format={(v) => `${v}%`} />
+    <Slider bind:value={volume} min={0} max={100} format={(v) => (v === 100 ? "Full volume" : `${v}%`)} />
   </FieldRow>
   <FieldRow label="Zone">
     <Combobox options={ZONES} bind:value={zone} empty="No match" toggleLabel="Show all zones" />

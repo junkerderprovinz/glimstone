@@ -75,7 +75,7 @@ export default function FieldRowBasic() {
         <TimePicker label="To" value={to()} onChange={setTo} minuteStep={15} />
       </FieldRow>
       <FieldRow label="Volume">
-        <Slider value={volume()} onChange={setVolume} min={0} max={100} format={(v) => `${v}%`} />
+        <Slider value={volume()} onChange={setVolume} min={0} max={100} format={(v) => (v === 100 ? "Full volume" : `${v}%`)} />
       </FieldRow>
       <FieldRow label="Zone">
         <Combobox options={ZONES} value={zone()} onChange={setZone} empty="No match" toggleLabel="Show all zones" />

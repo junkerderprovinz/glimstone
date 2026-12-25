@@ -202,6 +202,10 @@ export function SliderPage() {
       <ul>
         <li>The value stands beside the label in words ("30 days", not "30"), and a screen reader hears the same words.</li>
         <li>While the thumb is dragged, its value stands in a bubble over it.</li>
+        <li>
+          The track is a band, and the thumb has the band&apos;s rounded shape. The value keeps room for its longest words,
+          so it never runs into the band and the band keeps its length while the thumb moves.
+        </li>
         <li>Where the exact number matters, pair the slider with a number field.</li>
       </ul>
       <H2>Behaviour</H2>

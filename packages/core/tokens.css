@@ -4495,15 +4495,17 @@
     font-size: var(--text-subline);
   }
 
+  /* A band, not a line, and a thumb of the band's rounded shape, a little
+     taller and wider, so it reads as a part of the band that moves. */
   .glim-slider-control {
     position: relative;
     display: flex;
     align-items: center;
-    height: 1.25rem;
+    height: 1.5rem;
   }
   .glim-slider-track {
     flex: 1;
-    height: 0.25rem;
+    height: 0.5rem;
     border-radius: var(--radius-pill);
     background: var(--stone-surface3);
   }
@@ -4514,8 +4516,8 @@
   }
   /* The ring in the ground's colour lifts the thumb off the range it sits on. */
   .glim-slider-thumb {
-    width: 1rem;
-    height: 1rem;
+    width: 1.75rem;
+    height: 1.125rem;
     border-radius: var(--radius-pill);
     background: var(--accent);
     box-shadow: 0 0 0 3px var(--stone-ground);
@@ -4553,12 +4555,23 @@
     .glim-slider-bubble { transition: opacity var(--motion-content-dur) var(--motion-ease), translate var(--motion-check-dur) var(--motion-spring); }
   }
   .glim-slider-thumb[data-disabled] { opacity: 0.5; cursor: default; }
-  .glim-slider-value {
+  /* The value keeps room for its longest words, laid unseen in the same cell,
+     so it never wraps and the track keeps its length while the thumb moves. */
+  .glim-slider-value-box {
+    display: grid;
+    justify-items: end;
     margin-inline-start: auto;
+  }
+  .glim-slider-value-box > * {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+  :is(.glim-slider-value, .glim-slider-value-room) {
     color: var(--stone-text);
     font-size: var(--text-body);
     font-variant-numeric: tabular-nums;
   }
+  .glim-slider-value-room { visibility: hidden; }
 
   @media (prefers-reduced-motion: no-preference) {
     .glim-select-indicator { transition: rotate var(--motion-control-dur) var(--motion-ease); }
@@ -7455,10 +7468,10 @@
     justify-content: flex-end;
     gap: var(--space-4);
   }
-  .glim-empty:not(.glim-card) + .glim-empty-foot { justify-content: center; }
+  .glim-empty:not(.glim-card) ~ .glim-empty-foot { justify-content: center; }
   .glim-panel:has(.glim-empty:not(.glim-card) + .glim-empty-foot:last-child) { container: empty-card / inline-size; }
   @media (min-width: 40rem) {
-    .glim-empty:not(.glim-card) + .glim-empty-foot { justify-content: flex-end; }
+    .glim-empty:not(.glim-card) ~ .glim-empty-foot { justify-content: flex-end; }
     :is(.glim-panel, .glim-panel > *):has(> .glim-empty:not(.glim-card):first-child + .glim-empty-foot:last-child):not(:has(> :not(.glim-empty:not(.glim-card), .glim-empty-foot))),
     .glim-panel:has(> .glim-panel-heading:first-child + .glim-empty:not(.glim-card):last-child):not(:has(> :not(.glim-panel-heading, .glim-empty:not(.glim-card)))),
     .glim-panel:has(> .glim-panel-heading:first-child + .glim-empty:not(.glim-card) + .glim-empty-foot:last-child):not(:has(> :not(.glim-panel-heading, .glim-empty:not(.glim-card), .glim-empty-foot))),
@@ -8735,7 +8748,7 @@
     order: 2;
     flex: none;
     justify-content: flex-end;
-    width: 2.75rem;
+    min-width: 2.75rem;
   }
   .glim-field-row > .glim-slider > .glim-slider-control { flex: 1; }
 
@@ -10003,14 +10016,17 @@
   }
 
   /* The cards of one app. Side by side, every row takes the tallest card's height,
-     so the cards line up, and each app's grid keeps a height of its own. */
+     so the cards line up, and each app's grid keeps a height of its own. The room
+     around the grid decides, not the window: beside a settings list a wide window
+     can still leave space for one column, where the same height for all would
+     only leave holes. Two columns need 2 × 24rem and the gap. */
+  .glim-instance-room { container: instance-room / inline-size; }
   .glim-instance-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
     gap: var(--space-8);
   }
-  /* In a single column the same height for all would only leave holes. */
-  @media (min-width: 68rem) {
+  @container instance-room (width >= 49rem) {
     .glim-instance-grid { grid-auto-rows: 1fr; }
   }
 

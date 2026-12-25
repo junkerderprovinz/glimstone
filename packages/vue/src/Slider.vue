@@ -2,6 +2,7 @@
 import { computed, useId } from "vue";
 import * as slider from "@zag-js/slider";
 import { normalizeProps, useMachine } from "@zag-js/vue";
+import { sliderWidest } from "@glimstone/core";
 import { useFieldName } from "./fieldName";
 
 // A value on a range, for numbers people adjust rather than type, bound with
@@ -38,13 +39,17 @@ const service = useMachine(
   })),
 );
 const api = computed(() => slider.connect(service, normalizeProps));
+const widest = computed(() => sliderWidest(props.min, props.max, props.step, props.format));
 </script>
 
 <template>
   <div data-glim="Slider" v-bind="api.getRootProps()" class="glim-slider">
     <div class="glim-slider-head">
       <label v-bind="api.getLabelProps()" :class="label === undefined ? 'glim-sr-only' : 'glim-field-label'">{{ name }}</label>
-      <output v-bind="api.getValueTextProps()" class="glim-slider-value">{{ format(api.value[0]!) }}</output>
+      <span class="glim-slider-value-box">
+        <output v-bind="api.getValueTextProps()" class="glim-slider-value">{{ format(api.value[0]!) }}</output>
+        <span v-for="words in widest" :key="words" class="glim-slider-value-room" aria-hidden="true">{{ words }}</span>
+      </span>
     </div>
     <div v-bind="api.getControlProps()" class="glim-slider-control">
       <div v-bind="api.getTrackProps()" class="glim-slider-track">

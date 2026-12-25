@@ -3617,8 +3617,9 @@ import { Badge, InstanceCard, InstanceGroup, RoleToggle } from "@glimstone/react
           or past runs live behind Open, not on the card.
         </li>
         <li>
-          A card is as tall as its content. The cards of one app stand in one <code>glim-instance-grid</code>, where every
-          card takes the height of the tallest. Each app has a grid of its own, so no app&apos;s height reaches another.
+          A card is as tall as its content. The cards of one app stand in one <code>glim-instance-grid</code>, and side by
+          side every card takes the height of the tallest. In a single column each keeps its own. Each app has a grid of its
+          own, so no app&apos;s height reaches another.
         </li>
         <li>Badges: This instance on the card of the instance showing the page, the state on the others.</li>
         <li>It looks the same on the web and in the phone app, whose words and eyebrow come from the core.</li>

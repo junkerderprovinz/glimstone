@@ -5,6 +5,7 @@ export * from "./encryptionCard.ts";
 export * from "./appPasswordCard.ts";
 export * from "./announce.ts";
 export * from "./angleSlider.ts";
+export * from "./slider.ts";
 export * from "./appearance.ts";
 export * from "./appMarks.ts";
 export * from "./avatar.ts";

@@ -178,7 +178,7 @@ test('the line under a repeated password stands at the end of the row, as the on
 });
 
 test('a card that fills drops the layout of the empty one in a WebKit that keeps a stale :has()', () => {
-  const layout = css.match(/@media \(min-width: 40rem\) \{\n    \.glim-empty:not\(\.glim-card\) \+ \.glim-empty-foot[\s\S]*?\n  \}/)![0];
+  const layout = css.match(/@media \(min-width: 40rem\) \{\n    \.glim-empty:not\(\.glim-card\) ~ \.glim-empty-foot[\s\S]*?\n  \}/)![0];
   const shapes = layout.split('\n').filter((line) => line.includes(':first-child + '));
   assert.equal(shapes.length, 10);
   for (const shape of shapes) assert.match(shape, /:not\(:has\(> .*:not\(.*\.glim-empty:not\(\.glim-card\).*\)\)\)[,{ ]*$/, shape);

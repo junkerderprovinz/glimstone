@@ -73,7 +73,7 @@ const to = ref<string | null>("17:00");
       <TimePicker v-model="to" label="To" :minute-step="15" />
     </FieldRow>
     <FieldRow label="Volume">
-      <Slider v-model="volume" :min="0" :max="100" :format="(v: number) => `${v}%`" />
+      <Slider v-model="volume" :min="0" :max="100" :format="(v: number) => (v === 100 ? 'Full volume' : `${v}%`)" />
     </FieldRow>
     <FieldRow label="Zone">
       <Combobox v-model="zone" :options="ZONES" empty="No match" toggle-label="Show all zones" />

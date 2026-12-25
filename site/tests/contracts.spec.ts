@@ -1573,6 +1573,38 @@ test.describe("Slider", () => {
   });
 });
 
+test.describe("Slider in a row", () => {
+  test("[slider-row-value] the value stands on one line clear of the track, and the track keeps its length from end to end", async ({ page }) => {
+    await open(page, "/components/field-row");
+    const row = stage(page, "FieldRowBasic").locator(".glim-field-row", { hasText: /^Volume/ });
+    const thumb = row.getByRole("slider", { name: "Volume" });
+    const measure = () =>
+      row.evaluate((r) => {
+        const track = r.querySelector(".glim-slider-track")!.getBoundingClientRect();
+        const value = r.querySelector(".glim-slider-value")!;
+        const box = value.getBoundingClientRect();
+        const ltr = getComputedStyle(r).direction === "ltr";
+        return {
+          track: Math.round(track.width),
+          clear: Math.round(ltr ? box.left - track.right : track.left - box.right),
+          oneLine: box.height < parseFloat(getComputedStyle(value).fontSize) * 1.9,
+        };
+      });
+    const start = await measure();
+    await thumb.focus();
+    await page.keyboard.press("End");
+    await expect(row.locator(".glim-slider-value")).toHaveText("Full volume");
+    const end = await measure();
+    await page.keyboard.press("Home");
+    const first = await measure();
+    for (const at of [start, end, first]) {
+      expect(at.oneLine).toBe(true);
+      expect(at.clear).toBeGreaterThanOrEqual(12);
+      expect(at.track).toBe(start.track);
+    }
+  });
+});
+
 test.describe("InfoBubble", () => {
   const info = (page: Page) => stage(page, "InfoBubbleBasic").locator('span[tabindex="0"][aria-label]');
 
@@ -9793,6 +9825,18 @@ test.describe("SignInTile", () => {
     await expect(footOf(page, name).getByRole("button", { name: "Set a password" })).toBeFocused();
   });
 
+  test("[signin-tile-nothing] on a phone the buttons stand in the middle with the app's own rows above them too", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/sign-in-tile");
+    const name = "SignInTileSwitch";
+    await rowOf(page, "password", name).getByRole("button", { name: "Remove password" }).click();
+    const ask = dialog(page, "Remove the password?");
+    await ask.getByLabel("Current password", { exact: true }).fill("letmein");
+    await ask.getByRole("button", { name: "Remove password" }).click();
+    await expect(cardOf(page, "signIn", name).locator(".glim-signin-tile-body > .glim-field-row-group")).toBeVisible();
+    await expect(footOf(page, name)).toHaveCSS("justify-content", "center");
+  });
+
   test("[signin-tile-open] without a password the first one is offered and the rest says what it waits for", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const name = "SignInTileOpen";
@@ -11918,13 +11962,23 @@ test.describe("InstanceCard", () => {
   });
 
   test("[instance-grid] the cards of one app are as tall as the tallest, the foot at the bottom", async ({ page }) => {
+    await page.setViewportSize({ width: 2029, height: 1100 });
     await open(page, "/components/instance-card");
+    await card(page, "atlas").evaluate((c) => ((c.closest(".glim-instance-grid")!.parentElement as HTMLElement).style.width = "60rem"));
     const [atlas, cellar] = [await box(card(page, "atlas")), await box(card(page, "cellar"))];
+    expect(Math.round(cellar.y)).toBe(Math.round(atlas.y));
     expect(Math.round(cellar.height)).toBe(Math.round(atlas.height));
     const foot = await box(card(page, "cellar").locator(".glim-instance-acts"));
     expect(cellar.y + cellar.height - (foot.y + foot.height)).toBeLessThan(32);
-    const [tower, laptop] = [await box(card(page, "tower")), await box(card(page, "laptop"))];
-    expect(Math.round(laptop.height)).toBe(Math.round(tower.height));
+  });
+
+  test("[instance-grid-column] where the grid has room for one column only, each card is as tall as what it holds", async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 1100 });
+    await open(page, "/components/instance-card");
+    await card(page, "atlas").evaluate((c) => ((c.closest(".glim-instance-grid")!.parentElement as HTMLElement).style.width = "40rem"));
+    const [atlas, cellar] = [await box(card(page, "atlas")), await box(card(page, "cellar"))];
+    expect(cellar.y).toBeGreaterThan(atlas.y + atlas.height);
+    expect(Math.round(cellar.height)).toBeLessThan(Math.round(atlas.height));
   });
 
   test("[instance-width] a page takes as many cards side by side as fit at 24rem and fills them to its right edge", async ({ page }) => {

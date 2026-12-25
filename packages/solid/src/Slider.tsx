@@ -1,6 +1,7 @@
-import { createMemo, createUniqueId, Index, mergeProps } from "solid-js";
+import { createMemo, createUniqueId, For, Index, mergeProps } from "solid-js";
 import * as slider from "@zag-js/slider";
 import { normalizeProps, useMachine } from "@zag-js/solid";
+import { sliderWidest } from "@glimstone/core";
 import { useFieldName } from "./fieldName.ts";
 
 // A value on a range, for numbers people adjust rather than type. The value
@@ -35,6 +36,7 @@ export function Slider(raw: SliderProps) {
     getAriaValueText: (d: { value: number }) => props.format(d.value),
   }));
   const api = createMemo(() => slider.connect(service, normalizeProps));
+  const widest = createMemo(() => sliderWidest(props.min, props.max, props.step, props.format));
 
   return (
     <div data-glim="Slider" {...api().getRootProps()} class="glim-slider">
@@ -42,9 +44,18 @@ export function Slider(raw: SliderProps) {
         <label {...api().getLabelProps()} class={props.label === undefined ? "glim-sr-only" : "glim-field-label"}>
           {name()}
         </label>
-        <output {...api().getValueTextProps()} class="glim-slider-value">
-          {props.format(api().value[0]!)}
-        </output>
+        <span class="glim-slider-value-box">
+          <output {...api().getValueTextProps()} class="glim-slider-value">
+            {props.format(api().value[0]!)}
+          </output>
+          <For each={widest()}>
+            {(words) => (
+              <span class="glim-slider-value-room" aria-hidden="true">
+                {words}
+              </span>
+            )}
+          </For>
+        </span>
       </div>
       <div {...api().getControlProps()} class="glim-slider-control">
         <div {...api().getTrackProps()} class="glim-slider-track">

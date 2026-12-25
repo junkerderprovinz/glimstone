@@ -161,6 +161,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "slider-page", keys: ["PageUp", "PageDown"], when: "The thumb has focus", then: "The value moves by a large step, ten by default." },
       { id: "slider-home-end", keys: ["Home", "End"], when: "The thumb has focus", then: "The value jumps to the minimum or maximum." },
       { id: "slider-bubble", when: "The thumb is dragged", then: "Its value stands in a bubble over it, in the words format gives, and the bubble goes when the thumb is let go." },
+      { id: "slider-row-value", when: "The slider stands in a FieldRow and its words grow, such as \"No limit\" at the end", then: "The value stays on one line, clear of the track, and the track keeps its length from one end to the other." },
     ],
   },
   InfoBubble: {
@@ -803,7 +804,8 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "instance-eyebrow", when: "The card has a kind and a system", then: "The eyebrow names both, joined with a dot, such as \"Container · Unraid\". Without a system it names the kind alone." },
       { id: "instance-foot", when: "The card has a note and onOpen", then: "Its foot holds the note at the start and one Open at the end, in the same row, and no other button." },
       { id: "instance-open", keys: ["Enter"], when: "Open is pressed", then: "onOpen is called, and the app shows the instance's details." },
-      { id: "instance-grid", when: "The cards of one app stand in a glim-instance-grid", then: "They are all as tall as the tallest of them, and the foot of a shorter card sits at its bottom." },
+      { id: "instance-grid", when: "The cards of one app stand side by side in a glim-instance-grid", then: "They are all as tall as the tallest of them, and the foot of a shorter card sits at its bottom." },
+      { id: "instance-grid-column", when: "The grid has room for one column only, even in a wide window", then: "Each card is as tall as what it holds." },
       { id: "instance-width", when: "The cards of one app stand in a glim-instance-grid", then: "As many cards as fit at 24rem stand side by side, all of one width, and a full row ends at the page's right edge. In a column narrower than 24rem the card takes the whole width." },
       { id: "instance-figures", when: "A figure such as 14 / 15 stands in right-to-left text", then: "It keeps its own order." },
       { id: "instance-own-height", when: "Two apps stand side by side, each in its own grid", then: "Each grid takes the height of its own tallest card, so no app's height reaches another." },

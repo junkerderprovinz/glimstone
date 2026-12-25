@@ -29,12 +29,14 @@
 </script>
 
 {#if wide}
-  <div data-glim="InstanceGroup" class="glim-instance-grid">
+  <div data-glim="InstanceGroup" class="glim-instance-room">
     <h2 class="glim-sr-only">{title}</h2>
-    {@render children()}
+    <div class="glim-instance-grid">{@render children()}</div>
   </div>
 {:else}
   <Card data-glim="InstanceGroup" {title} {hint} {hueIndex}>
-    <div class="glim-instance-grid">{@render children()}</div>
+    <div class="glim-instance-room">
+      <div class="glim-instance-grid">{@render children()}</div>
+    </div>
   </Card>
 {/if}
