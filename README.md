@@ -14,7 +14,7 @@
   <a href="https://www.npmjs.com/package/@glimstone/vue"><img src="https://img.shields.io/npm/v/@glimstone/vue?style=for-the-badge&logo=vuedotjs&logoColor=white&label=vue&color=cb3837" alt="@glimstone/vue on npm" height="36"></a>&nbsp;
   <a href="https://www.npmjs.com/package/@glimstone/solid"><img src="https://img.shields.io/npm/v/@glimstone/solid?style=for-the-badge&logo=solid&logoColor=white&label=solid&color=cb3837" alt="@glimstone/solid on npm" height="36"></a>&nbsp;
   <a href="https://www.npmjs.com/package/@glimstone/svelte"><img src="https://img.shields.io/npm/v/@glimstone/svelte?style=for-the-badge&logo=svelte&logoColor=white&label=svelte&color=cb3837" alt="@glimstone/svelte on npm" height="36"></a>&nbsp;
-  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" height="36"></a>&nbsp;
+  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/Language-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge&logo=gnu&logoColor=white" alt="License: AGPL-3.0" height="36"></a>
 </p>
 
