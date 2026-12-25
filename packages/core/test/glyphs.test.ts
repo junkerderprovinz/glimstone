@@ -29,6 +29,16 @@ test('a passkey has a glyph of its own, apart from the key', () => {
   assert.match(mapped, /\| Sign in with a passkey \| `IconPasskey` \|/);
 });
 
+test('a passkey is a phone holding the password\'s key, and the fingerprint unlocks', () => {
+  const by = (name: string) => glyphs.find((g) => g.name === name)!;
+  assert.match(by('IconKey').source, /Font Awesome Free key/);
+  assert.match(by('IconPasskey').source, /cellphone/);
+  assert.match(by('IconPasskey').source, /Font Awesome Free key/);
+  assert.match(by('IconFingerprint').source, /fingerprint-2/);
+  assert.match(mapped, /\| Unlock with a fingerprint or face \| `IconFingerprint` \|/);
+  assert.match(by('IconKeyRevoke').source, /top right/);
+});
+
 test('every glyph is a filled shape, never a stroke', () => {
   for (const g of glyphs) assert.doesNotMatch(g.svg, /stroke="currentColor"/, g.name);
 });

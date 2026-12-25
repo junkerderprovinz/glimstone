@@ -101,9 +101,10 @@ Two meanings never share a drawing. `IconCloud` and `IconTabOffsite` are the one
 | `IconUndo` | Undo | Streamline `computer-devices/return-2.svg` |
 | `IconLink` | Connect, pair | Streamline `interface-essential/link-chain.svg` |
 | `IconUnlink` | Unlink, drop a connection | Streamline `interface-essential/broken-link-2.svg` |
-| `IconKey` | Credentials, key, set a password | Streamline `interface-essential/key.svg` |
-| `IconPasskey` | Sign in with a passkey, a passkey made so far | Streamline `interface-essential/fingerprint-2.svg` |
-| `IconKeyRevoke` | Revoke a key, remove a password or passkey | Streamline `key` with a bar cut through it |
+| `IconKey` | Credentials, key, set a password | Font Awesome Free `key`, mirrored so the bow is at the top left |
+| `IconPasskey` | Sign in with a passkey, a passkey made so far | Material Design Icons `cellphone` frame holding `IconKey` |
+| `IconFingerprint` | Unlock with a fingerprint or face | Streamline `interface-essential/fingerprint-2.svg` |
+| `IconKeyRevoke` | Revoke a key, remove a password or passkey | `IconKey` with a bar cut through it from the top right |
 | `IconForgotPassword` | Forgot password | Streamline `interface-essential/lock-rotation.svg` |
 | `IconSignIn` | Sign in | Streamline `interface-essential/login-1.svg` turned half a turn, so the arrow points into the door |
 | `IconSignOut` | Sign out | Streamline `interface-essential/logout-1.svg` |
@@ -309,7 +310,7 @@ The Design selector's Dark and Light segments wear `IconMoon` and `IconSun` from
 
 **Pairs share one drawing turned or mirrored.** `IconFirst` is `IconLatest` mirrored top to bottom, `IconMoveDown` is `IconMoveUp` mirrored and `IconReject`, the thumb down, is `IconConfirm` mirrored, so the two halves of each pair cannot drift apart. `IconEye` and `IconEyeOff` are Streamline's `visible` and `invisible-1`, and a Show phrase button and the reveal toggle in a password field wear the same two. `IconMail` rests on a mail button and `IconMailOpen` takes its place under the pointer or a finger; `MAIL_SVG` in `appMarks.ts` carries the pair. `IconManual`, the closed book, and `IconManualOpen` do the same on the manual button, and `MANUAL_SVG` carries them.
 
-**Taking something away draws a slash through it.** `IconEyeOff`, `IconKeyRevoke`, `IconShieldOff` and `IconUnlink` are an eye, a key, a shield and a chain link with one bar from the top left to the bottom right, so the undoing reads the same on every one of them.
+**Taking something away draws a slash through it.** `IconEyeOff`, `IconShieldOff` and `IconUnlink` are an eye, a shield and a chain link with one bar from the top left to the bottom right, so the undoing reads the same on every one of them. `IconKeyRevoke` takes its bar from the top right, since the key itself lies along the other diagonal and would swallow it.
 
 **Close meanings wear different drawings.** `IconRetry` tries again, reloads or refreshes, and `IconRefresh` goes back to the default whatever its name says. `IconResetArrow` does the same for one row inside a colour card, where a full-size reset beside the swatches would read as resetting the card. `IconQueued` waits its turn, and `IconHourglass` marks a file that is a backup copy or not finished yet. `IconUpload` and `IconDownload` move a file to or from somewhere else, while `IconImport` and `IconExport` read a list or settings in and write them out. `IconCheck` marks a test and the success it reports, and `IconConfirm` is a person agreeing: Done, Confirm, Got it. `IconApply` takes something over in place of what was there, which is not saving. `IconCompressAuto` marks anything the app chooses by itself, the compression as well as the order of the providers, and keeps its name for the apps that generate from this list. Its wand and spark are Streamline's, and `IconAccentSystem` draws its own with three sparks, since taking the device's colour is a different meaning. `IconSync` checks for an update and fetches it, and `IconUpdate` marks an updates tab or section, where its cloud has room to read. The check answers with `IconUpToDate` when there was none to fetch, the cloud with a tick, and with `IconUpdateAvailable` when there is. `IconSchedules` stands for schedules and automation, and `IconClock` for one time of day. Its hands stand at three, so the two clocks read apart. `IconMoon` is the dark look and nothing else; a disk spinning down, a machine going to rest and a VM put into hibernation wear `IconSleep`.
 

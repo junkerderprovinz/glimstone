@@ -47,6 +47,7 @@
 | Forgot password | `IconForgotPassword` |
 | Sign in | `IconSignIn` |
 | Sign in with a passkey | `IconPasskey` |
+| Unlock with a fingerprint or face | `IconFingerprint` |
 | Sign out | `IconSignOut` |
 | Information | `IconInfo` |
 | Help | `IconHelp` |
