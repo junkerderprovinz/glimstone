@@ -101,7 +101,8 @@ Two meanings never share a drawing. `IconCloud` and `IconTabOffsite` are the one
 | `IconUndo` | Undo | Streamline `computer-devices/return-2.svg` |
 | `IconLink` | Connect, pair | Streamline `interface-essential/link-chain.svg` |
 | `IconUnlink` | Unlink, drop a connection | Streamline `interface-essential/broken-link-2.svg` |
-| `IconKey` | Credentials, key, set a password, sign in with a passkey | Streamline `interface-essential/key.svg` |
+| `IconKey` | Credentials, key, set a password | Streamline `interface-essential/key.svg` |
+| `IconPasskey` | Sign in with a passkey, a passkey made so far | Streamline `interface-essential/fingerprint-2.svg` |
 | `IconKeyRevoke` | Revoke a key, remove a password or passkey | Streamline `key` with a bar cut through it |
 | `IconForgotPassword` | Forgot password | Streamline `interface-essential/lock-rotation.svg` |
 | `IconSignIn` | Sign in | Streamline `interface-essential/login-1.svg` turned half a turn, so the arrow points into the door |

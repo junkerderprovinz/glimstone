@@ -42,11 +42,11 @@
 | Undo | `IconUndo` |
 | Connect, pair | `IconLink` |
 | Unlink, drop a connection | `IconUnlink` |
-| Credentials, key, set a password, sign in with a passkey | `IconKey` |
+| Credentials, key, set a password | `IconKey` |
 | Revoke a key, remove a password or passkey | `IconKeyRevoke` |
 | Forgot password | `IconForgotPassword` |
 | Sign in | `IconSignIn` |
-| Sign in with a passkey | `IconKey` |
+| Sign in with a passkey | `IconPasskey` |
 | Sign out | `IconSignOut` |
 | Information | `IconInfo` |
 | Help | `IconHelp` |

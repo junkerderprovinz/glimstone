@@ -9826,6 +9826,12 @@ test.describe("SignInTile", () => {
     await expect(cardOf(page, "tokens", name).locator(".glim-connection-status")).toContainText("ends when the app closes");
   });
 
+  test("[signin-tile-marks] the password and the passkeys wear glyphs of their own", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const mark = (row: string) => rowOf(page, row).first().locator(".glim-connection-mark svg").innerHTML();
+    expect(await mark("passkeys")).not.toBe(await mark("password"));
+  });
+
   test("[signin-tile-ways] the ways in that are set up are rows of one card, the others buttons in its foot, and the switches stand in one group between", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const card = cardOf(page, "signIn");

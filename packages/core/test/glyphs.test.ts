@@ -22,6 +22,13 @@ test('every glyph has a name of its own', () => {
   assert.equal(new Set(glyphs.map((g) => g.name)).size, glyphs.length);
 });
 
+test('a passkey has a glyph of its own, apart from the key', () => {
+  const passkey = glyphs.find((g) => g.name === 'IconPasskey');
+  assert.ok(passkey);
+  assert.notEqual(passkey.svg, glyphs.find((g) => g.name === 'IconKey')!.svg);
+  assert.match(mapped, /\| Sign in with a passkey \| `IconPasskey` \|/);
+});
+
 test('every glyph is a filled shape, never a stroke', () => {
   for (const g of glyphs) assert.doesNotMatch(g.svg, /stroke="currentColor"/, g.name);
 });

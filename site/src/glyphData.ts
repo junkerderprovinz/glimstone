@@ -62,7 +62,7 @@ const KEYS: Record<string, string> = {
   revoke: "IconKeyRevoke",
   block: "IconStop",
   unblock: "IconUnlock",
-  passkey: "IconKey",
+  passkey: "IconPasskey",
   apiToken: "IconCode",
   account: "IconAccounts",
 };

@@ -13,6 +13,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **Check `twoFactor.setupTitle` in your `SignInTileText`.** It is the word on a button too, such as "Set up two-factor".
 - **An `InstanceCard` logo given as an address shows as its shape in black or white.** Hand in a logo cut out of its background, or its tile turns into a solid block. For an app that is not one of yours, pass its logo's colour as `brand` (on `FortressApp` too).
 - **Give the sign-in tile its new words.** `SignInTileText` takes `twoFactor.offCode` ("Code from the app or a recovery code") and `errors.passkeyExists`, and drops `twoFactor.scan`. `SignInReauthText` takes `throttled`.
+- **Map `passkey` to `IconPasskey`** in your own glyph resolver, so the passkey rows and the "Sign in with a passkey" button wear the fingerprint.
 - **A settings row label of your own size goes.** `.glim-field-row-label` is 14 px everywhere, so drop any `font-size` you set on it.
 - **A cancelled password question answers `reauthCancelled`,** not `signInAgain`. If your own code calls the sign-in client, let it pass without a message.
 
@@ -27,6 +28,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **The two-factor window is calmer.** The key to type in stands centred under the QR code without a label, with Copy beside it where there is room, and the sentence above the code is gone.
 - **A passkey row is as wide as the rows around it,** no longer indented under Passkeys.
+- **A passkey wears a fingerprint of its own,** so the password keeps the key and two-factor the shield. It is `IconPasskey` (Streamline `fingerprint-2`), filled and as a line drawing, in Compose and Flutter too.
 - **Every settings row reads at 14 px,** in a card or straight on a page, so a row outside a card no longer stands bigger than the rows in one.
 - **The sign-in card is empty until you set something up,** with a picture and three buttons: Set a password, Set up two-factor and Add a passkey. Each one gets its row once it is set up.
 - **Settings stay readable in a very wide window.** A page of settings grows to 1100 px and leaves the rest free, so a switch stands near its name. Lists still use the whole width.

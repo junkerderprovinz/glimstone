@@ -24,7 +24,7 @@ const LINE = {
   Export: "file-output", Search: "search", Play: "play", Pause: "pause", Resume: "step-forward", Stop: "square", Power: "power", Sleep: "moon-star",
   Trash: "trash-2", TrashFiles: "file-x", Empty: "list-x", Add: "plus", Close: "x", WindowMinimise: "minus", WindowMaximise: "square",
   WindowRestore: "copy", Pencil: "pencil", Note: "sticky-note", Copy: "copy", Check: "check", Confirm: "circle-check", Reject: "circle-x", Apply: "check-check",
-  Undo: "undo-2", Link: "link", Unlink: "unlink", Key: "key-round", KeyRevoke: "key-square", ForgotPassword: "key-round", SignIn: "log-in",
+  Undo: "undo-2", Link: "link", Unlink: "unlink", Key: "key-round", Passkey: "fingerprint", KeyRevoke: "key-square", ForgotPassword: "key-round", SignIn: "log-in",
   SignOut: "log-out", Info: "info", Help: "circle-help", More: "ellipsis", Menu: "menu", Save: "save", Unlock: "lock-open", Prune: "scissors",
   Compact: "shrink", Compute: "calculator", Back: "arrow-left", Forward: "arrow-right", Latest: "chevrons-down", First: "chevrons-up",
   MoveUp: "arrow-up", MoveDown: "arrow-down", Move: "move", Expand: "chevron-down", Collapse: "chevron-up", SelectAll: "square-check-big",
