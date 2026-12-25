@@ -1009,3 +1009,7 @@ The button for new codes stood in the card's foot under the row that counts them
 ## Disabled controls shake when pressed
 
 A greyed button took a press without any sign, and nobody could tell whether the page had noticed. Junker asked on 2026-12-25, about the sign-in card's greyed buttons: „wenn man auf deaktivierte buttons/elemente klickt sollen die immer kurz wackeln. in gesamt GS“. The shake is the `glim-shake` a refused action already plays, so the motion level and reduced motion apply to it. One listener on the document covers every control, including the ones an app draws itself, which a prop per component would miss. The refused switch gave up its own shake for it.
+
+## Instance cards: the accent for the house's apps, the logo's colour for the others
+
+An app from elsewhere, such as ShipLog in a fortress, stood on the accent with its logo in its own colours, where the house's own apps had a black or white logo on the accent. Junker decided on 2026-12-25: „wenn es fremde logos sind soll der balken die farbe des logos haben. nur bei den programm eigenen logos (BV, AL, etc) soll der balken die akzentfarbe haben“. Whether an app is one of the house's is something only the app showing the card knows, so it says so by naming the stranger's colour in `brand`. A logo handed in as an address is drawn as a mask in the tile's ink on either ground, so no colours of its own clash with the tile.

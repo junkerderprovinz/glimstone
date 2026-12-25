@@ -14,7 +14,8 @@ import {
 } from "@glimstone/core";
 
 export function mark(letter: string, fill: string) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${fill}"/><text x="32" y="43" font-family="sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#161616">${letter}</text></svg>`;
+  // The letter is cut out, so the shape still reads where a tile draws the logo in one colour.
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><mask id="m"><rect width="64" height="64" fill="#fff"/><text x="32" y="43" font-family="sans-serif" font-size="30" font-weight="700" text-anchor="middle" fill="#000">${letter}</text></mask><rect width="64" height="64" rx="16" fill="${fill}" mask="url(#m)"/></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
@@ -53,6 +54,7 @@ export const APPS: FortressApp[] = [
     id: "echo",
     name: "Echo",
     logo: mark("E", "#3DDBD9"),
+    brand: "#3DDBD9",
     instances: [{ id: "e1", device: "Wanderer", deviceKind: "laptop", form: "desktop", version: "1.4.1", presence: "away", lastSeen: "yesterday" }],
   },
 ];
@@ -159,6 +161,7 @@ export const OPEN_APPS: FortressApp[] = [
     id: "echo",
     name: "Echo",
     logo: mark("E", "#3DDBD9"),
+    brand: "#3DDBD9",
     instances: [{ id: "e1", device: "Wanderer", deviceKind: "laptop", form: "container", version: "1.4.1", presence: "connected", relay: true, open: {} }],
   },
 ];

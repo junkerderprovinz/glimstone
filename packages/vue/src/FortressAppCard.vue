@@ -45,7 +45,7 @@ function open(instance: FortressInstance) {
 </script>
 
 <template>
-  <InstanceCard v-bind="$attrs" data-glim="FortressAppCard" :data-fortress-app="app.id" :logo="app.logo" :name="app.name" :eyebrow="view.eyebrow" :facts="view.facts" :hue-index="hueIndex">
+  <InstanceCard v-bind="$attrs" data-glim="FortressAppCard" :data-fortress-app="app.id" :logo="app.logo" :brand="app.brand" :name="app.name" :eyebrow="view.eyebrow" :facts="view.facts" :hue-index="hueIndex">
     <template #badges>
       <Badge v-if="view.doubt" tone="warn">{{ view.doubt.label }}<InfoBubble :tip="view.doubt.tip" on-accent /></Badge>
       <Badge v-if="view.needs" tone="warn">{{ view.needs }}</Badge>

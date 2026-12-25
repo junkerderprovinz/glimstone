@@ -1001,6 +1001,8 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "fortress-others", keys: ["Space"], when: "The switch for the other apps is flipped", then: "Their cards and the permissions appear under it, and go again when it is flipped back. A reload on the same device keeps the choice." },
       { id: "fortress-others-line", when: "Always", then: "The switch names how many other apps run on how many devices, each app once however many places it runs in, and its (i) says what a fortress is." },
       { id: "fortress-app-card", when: "An app runs in several places", then: "Its card has a row per instance with the device, the form, the version and the state, Connected or Not reachable, and an instance that is away says when it was last seen." },
+      { id: "fortress-app-logo", when: "An app brings its own logo, in its own colours", then: "Its tile shows the logo's shape in the tile's ink, black or white." },
+      { id: "fortress-app-brand", when: "The app is not one of the house's and names its logo's colour", then: "Its tile takes that colour with the ink that reads on it, where the house's own apps stand on the accent." },
       { id: "fortress-open-none", when: "An instance has nothing to open", then: "Its card offers no Open and says nothing in its place." },
       { id: "fortress-open-row", when: "An app runs in several places and some of them open", then: "Every row that opens ends in a quiet Open with the open glyph, named by app and device, and a row that does not has none." },
       { id: "fortress-open-call", when: "Open is pressed, on the card or in a row", then: "The app's onOpen gets the app and that one instance, wherever it runs." },

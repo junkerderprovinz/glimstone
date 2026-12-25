@@ -6,7 +6,7 @@
   export type { InstanceFigure } from "@glimstone/core";
 
   export interface InstanceCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "class"> {
-    /** The app's logo on every card of the app: an inline `<svg>` in `currentColor`, which takes the ink of the tile, or an address, which keeps its colours. */
+    /** The app's logo on every card of the app: an inline `<svg>` in `currentColor` or an address. Either way its shape stands in the ink of the tile. */
     logo?: string | Snippet;
     /** The device's name for an instance of this app, the app's name for another app. */
     name: string;
@@ -38,12 +38,14 @@
     opensWhole?: boolean;
     /** The card's position in the rainbow, counted over the cards on the page. */
     hueIndex?: number;
+    /** The colour of the logo of an app that is not one of the house's. Its tile takes it, with its logo in the ink that reads on it. */
+    brand?: string;
     class?: string;
   }
 </script>
 
 <script lang="ts">
-  import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, watchButtonRowFit } from "@glimstone/core";
+  import { brandTileVars, hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, logoMask, pressesCard, watchButtonRowFit } from "@glimstone/core";
   import Button from "./Button.svelte";
   import { css } from "./style.js";
 
@@ -51,11 +53,11 @@
   // fortress with a row for each place it runs ("The fortress" in the design
   // language). The app's logo stands at the start, the name with its badges
   // beside it, and the foot holds one line and Open, which leads to the details.
-  let { logo, name, eyebrow, system, badges, facts, figures, children, note, onOpen, text = INSTANCE_CARD_TEXT, actions, problem, lit, opensWhole, hueIndex, class: className, style, onclick, ...rest }: InstanceCardProps = $props();
+  let { logo, name, eyebrow, system, badges, facts, figures, children, note, onOpen, text = INSTANCE_CARD_TEXT, actions, problem, lit, opensWhole, hueIndex, brand, class: className, style, onclick, ...rest }: InstanceCardProps = $props();
 
   const shown = $derived(facts?.filter(Boolean) ?? []);
   const brow = $derived(instanceEyebrow(eyebrow, system));
-  const styleText = $derived(hueIndex !== undefined ? [css(hueVars(hueIndex)), style].filter(Boolean).join("; ") : style);
+  const styleText = $derived([hueIndex !== undefined && css(hueVars(hueIndex)), brand && css(brandTileVars(brand)), style].filter(Boolean).join("; ") || undefined);
 </script>
 
 {#snippet acts()}
@@ -84,7 +86,7 @@
 >
   <div class="glim-instance-top">
     {#if typeof logo === "string"}
-      <img class="glim-instance-mark" src={logo} alt="" draggable="false" />
+      <span class="glim-instance-mark" aria-hidden="true"><span class="glim-instance-logo" style:mask-image={logoMask(logo)}></span></span>
     {:else if logo}
       <span class="glim-instance-mark" aria-hidden="true">{@render logo()}</span>
     {/if}

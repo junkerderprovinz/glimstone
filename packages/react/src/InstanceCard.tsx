@@ -1,5 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, watchButtonRowFit, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
+import { brandTileVars, hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, logoMask, pressesCard, watchButtonRowFit, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 
 export type { InstanceFigure } from "@glimstone/core";
@@ -10,7 +10,7 @@ export type { InstanceFigure } from "@glimstone/core";
 // beside it, and the foot holds one line and Open, which leads to the details.
 
 export interface InstanceCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
-  /** The app's logo on every card of the app: an inline `<svg>` in `currentColor`, which takes the ink of the tile, or an address, which keeps its colours. */
+  /** The app's logo on every card of the app: an inline `<svg>` in `currentColor` or an address. Either way its shape stands in the ink of the tile. */
   logo?: string | ReactNode;
   /** The device's name for an instance of this app, the app's name for another app. */
   name: string;
@@ -42,9 +42,11 @@ export interface InstanceCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   opensWhole?: boolean;
   /** The card's position in the rainbow, counted over the cards on the page. */
   hueIndex?: number;
+  /** The colour of the logo of an app that is not one of the house's. Its tile takes it, with its logo in the ink that reads on it. */
+  brand?: string;
 }
 
-export function InstanceCard({ logo, name, eyebrow, system, badges, facts, figures, children, note, onOpen, text = INSTANCE_CARD_TEXT, actions, problem, lit, opensWhole, hueIndex, className, style, onClick, ...rest }: InstanceCardProps) {
+export function InstanceCard({ logo, name, eyebrow, system, badges, facts, figures, children, note, onOpen, text = INSTANCE_CARD_TEXT, actions, problem, lit, opensWhole, hueIndex, brand, className, style, onClick, ...rest }: InstanceCardProps) {
   const shown = facts?.filter(Boolean) ?? [];
   const brow = instanceEyebrow(eyebrow, system);
   const acts = (note || actions || onOpen) && (
@@ -66,11 +68,13 @@ export function InstanceCard({ logo, name, eyebrow, system, badges, facts, figur
         if (opensWhole && pressesCard(e.target)) onOpen?.();
       }}
       className={["glim-card glim-instance", hueIndex !== undefined && "glim-hue", className].filter(Boolean).join(" ")}
-      style={hueIndex !== undefined ? ({ ...hueVars(hueIndex), ...style } as CSSProperties) : style}
+      style={{ ...(hueIndex !== undefined && hueVars(hueIndex)), ...(brand && brandTileVars(brand)), ...style } as CSSProperties}
     >
       <div className="glim-instance-top">
         {typeof logo === "string" ? (
-          <img className="glim-instance-mark" src={logo} alt="" draggable={false} />
+          <span className="glim-instance-mark" aria-hidden="true">
+            <span className="glim-instance-logo" style={{ maskImage: logoMask(logo) }} />
+          </span>
         ) : (
           logo && (
             <span className="glim-instance-mark" aria-hidden="true">

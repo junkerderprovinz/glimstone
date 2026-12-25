@@ -9844,9 +9844,8 @@
     min-height: calc(var(--instance-logo) + 2 * var(--space-6));
     margin: 0;
     padding: var(--space-6) calc((var(--instance-tile) - var(--instance-logo)) / 2);
-    background: var(--accent);
-    color: var(--accent-contrast);
-    object-fit: contain;
+    background: var(--instance-brand, var(--accent));
+    color: var(--instance-brand-ink, var(--accent-contrast));
   }
   span.glim-instance-mark {
     display: grid;
@@ -9855,6 +9854,14 @@
   span.glim-instance-mark > svg {
     width: var(--instance-logo);
     height: var(--instance-logo);
+  }
+  .glim-instance-logo {
+    width: var(--instance-logo);
+    height: var(--instance-logo);
+    background-color: currentColor;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
   }
   .glim-instance-main,
   .glim-instance-body,

@@ -10241,6 +10241,34 @@ test.describe("Fortress", () => {
     expect(await drawn("b3")).toBe(path("IconPhone"));
   });
 
+  test("[fortress-app-logo] an app's own logo stands on its tile in the tile's ink", async ({ page }) => {
+    await open(page, "/components/fortress");
+    await showOthers(page);
+    const bravo = inside(page).locator('[data-fortress-app="bravo"]');
+    await expect(bravo.locator("img")).toHaveCount(0);
+    const [ink, drawn, mask] = await bravo.locator(".glim-instance-mark").evaluate((m) => {
+      const logo = getComputedStyle(m.querySelector(".glim-instance-logo")!);
+      return [getComputedStyle(m).color, logo.backgroundColor, logo.maskImage];
+    });
+    expect(drawn).toBe(ink);
+    expect(mask).toMatch(/^url\(/);
+  });
+
+  test("[fortress-app-brand] an app from elsewhere stands on its logo's colour, the house's own on the accent", async ({ page }) => {
+    await open(page, "/components/fortress");
+    await showOthers(page);
+    const tile = (id: string) =>
+      inside(page).locator(`[data-fortress-app="${id}"] .glim-instance-mark`).evaluate((m) => {
+        const style = getComputedStyle(m);
+        return { fill: style.backgroundColor, ink: style.color, logo: getComputedStyle(m.querySelector(".glim-instance-logo")!).backgroundColor };
+      });
+    const echo = await tile("echo");
+    expect(echo.fill).toBe("rgb(61, 219, 217)");
+    expect(echo.logo).toBe(echo.ink);
+    expect(echo.ink).not.toBe("rgb(255, 255, 255)");
+    expect((await tile("bravo")).fill).not.toBe(echo.fill);
+  });
+
   test("[fortress-open-none] an instance with nothing to open offers nothing and says nothing", async ({ page }) => {
     await open(page, "/components/fortress");
     await showOthers(page);

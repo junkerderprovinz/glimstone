@@ -10,6 +10,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **An app with its own words for `TimePicker`** adds `cancel` and `apply`.
 - **`SettingsNav` caps its page by itself.** Give `.glim-settings-column` to any other page made of labels and controls, and drop a width of your own.
 - **Check `twoFactor.setupTitle` in your `SignInTileText`.** It is the word on a button too, such as "Set up two-factor".
+- **An `InstanceCard` logo given as an address shows as its shape in black or white.** Hand in a logo cut out of its background, or its tile turns into a solid block. For an app that is not one of yours, pass its logo's colour as `brand` (on `FortressApp` too).
 
 ## ✨ Added
 
@@ -22,6 +23,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **The sign-in card is empty until you set something up,** with a picture and three buttons: Set a password, Set up two-factor and Add a passkey. Each one gets its row once it is set up.
 - **Settings stay readable in a very wide window.** A page of settings grows to 1100 px and leaves the rest free, so a switch stands near its name. Lists still use the whole width.
 - **A greyed control shakes when you press it,** a button, a switch with its words or a field. Nothing else happens, since nothing was sent.
+- **A logo on an instance card is black or white,** whatever colours its file has. An app from elsewhere gets a tile in its logo's colour, and the house's own apps keep the accent.
 - **A long page title wraps on a phone,** so you can read all of it.
 - **The button of a status summary is only as wide as its word.** The sentence beside it gets the room.
 - **Instance cards one below another are each as tall as what they hold.** Side by side they still line up.

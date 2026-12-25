@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, leavingRef, pressesCard, watchButtonRowFit, type InstanceCardText } from "@glimstone/core";
+import { brandTileVars, hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, leavingRef, logoMask, pressesCard, watchButtonRowFit, type InstanceCardText } from "@glimstone/core";
 import Button from "./Button.vue";
 
 // One instance as a card on an app's Instances page, or one app of the
@@ -10,7 +10,7 @@ import Button from "./Button.vue";
 // foot holds the note, the `actions` slot and Open.
 const props = withDefaults(
   defineProps<{
-    /** The address of the app's logo, on every card of the app. It keeps its colours, so a drawing in `currentColor` goes into the slot, where it takes the ink of the tile. */
+    /** The address of the app's logo, on every card of the app. Its shape stands in the ink of the tile, as a drawing in the slot does. */
     logo?: string;
     /** The device's name for an instance of this app, the app's name for another app. */
     name: string;
@@ -36,6 +36,8 @@ const props = withDefaults(
     opensWhole?: boolean;
     /** The card's position in the rainbow, counted over the cards on the page. */
     hueIndex?: number;
+    /** The colour of the logo of an app that is not one of the house's. Its tile takes it, with its logo in the ink that reads on it. */
+    brand?: string;
   }>(),
   { text: () => INSTANCE_CARD_TEXT },
 );
@@ -45,7 +47,7 @@ const brow = computed(() => instanceEyebrow(props.eyebrow, props.system));
 function press(e: MouseEvent) {
   if (props.opensWhole && pressesCard(e.target)) props.onOpen?.();
 }
-const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIndex) : undefined));
+const style = computed(() => ({ ...(props.hueIndex !== undefined && hueVars(props.hueIndex)), ...(props.brand && brandTileVars(props.brand)) }));
 const fitRow = leavingRef(watchButtonRowFit);
 </script>
 
@@ -53,7 +55,7 @@ const fitRow = leavingRef(watchButtonRowFit);
   <div data-glim="InstanceCard" :data-glim-title="name" :data-lit="lit ? '' : undefined" :data-opens="opensWhole && onOpen ? '' : undefined" :class="['glim-card glim-instance', hueIndex !== undefined && 'glim-hue']" :style="style" @click="press">
     <div class="glim-instance-top">
       <span v-if="$slots.logo" class="glim-instance-mark" aria-hidden="true"><slot name="logo" /></span>
-      <img v-else-if="logo" class="glim-instance-mark" :src="logo" alt="" draggable="false" />
+      <span v-else-if="logo" class="glim-instance-mark" aria-hidden="true"><span class="glim-instance-logo" :style="{ maskImage: logoMask(logo) }" /></span>
       <div class="glim-instance-main">
         <div class="glim-instance-name">
           <h3 class="glim-instance-title">{{ name }}</h3>

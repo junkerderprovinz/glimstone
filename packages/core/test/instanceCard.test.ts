@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { INSTANCE_CARD_TEXT, instanceEyebrow } from '../src/instanceCard.ts';
+import { brandTileVars, INSTANCE_CARD_TEXT, instanceEyebrow, logoMask } from '../src/instanceCard.ts';
+import { contrastOn } from '../src/contrast.ts';
 import { COMPONENT_LANGUAGES, componentText } from '../src/componentTexts.ts';
 
 const CSS = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -31,8 +32,17 @@ test('cards side by side share the tallest card\'s height, and in a single colum
 
 test('the tile is the full accent and a logo in currentColor takes the ink that reads on it', () => {
   const tile = CSS.match(/\n  \.glim-instance-mark \{([^}]*)\}/)![1]!;
-  assert.match(tile, /background: var\(--accent\);/);
-  assert.match(tile, /[^-]color: var\(--accent-contrast\);/);
+  assert.match(tile, /background: var\(--instance-brand, var\(--accent\)\);/);
+  assert.match(tile, /[^-]color: var\(--instance-brand-ink, var\(--accent-contrast\)\);/);
+});
+
+test('an app from elsewhere takes its logo\'s colour with the ink that reads on it', () => {
+  assert.deepEqual(brandTileVars('#3DDBD9'), { '--instance-brand': '#3DDBD9', '--instance-brand-ink': contrastOn('#3DDBD9') });
+  assert.equal(brandTileVars('#1A1A1A')['--instance-brand-ink'], '#FFFFFF');
+});
+
+test('a logo at an address becomes a mask, quoted so any address survives', () => {
+  assert.equal(logoMask('data:image/svg+xml,a"b'), 'url("data:image/svg+xml,a\\"b")');
 });
 
 test('the foot holds the line at the start and the button at the end', () => {

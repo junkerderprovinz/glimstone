@@ -56,6 +56,8 @@ export interface FortressApp {
   name: string;
   /** The address of the app's mark, a data URI included. */
   logo?: string;
+  /** The colour of the logo of an app that is not one of the house's, as a hex. Its tile takes it, where the house's own apps stand on the accent. */
+  brand?: string;
   instances: FortressInstance[];
 }
 

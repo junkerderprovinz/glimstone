@@ -1,5 +1,5 @@
 import { children, For, mergeProps, onCleanup, onMount, Show, splitProps, type JSX } from "solid-js";
-import { hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, pressesCard, watchButtonRowFit, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
+import { brandTileVars, hueVars, INSTANCE_CARD_TEXT, instanceEyebrow, logoMask, pressesCard, watchButtonRowFit, type InstanceCardText, type InstanceFigure } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { css } from "./style.ts";
 
@@ -11,7 +11,7 @@ export type { InstanceFigure } from "@glimstone/core";
 // beside it, and the foot holds one line and Open, which leads to the details.
 
 export interface InstanceCardProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "children" | "class" | "style"> {
-  /** The app's logo on every card of the app: an inline `<svg>` in `currentColor`, which takes the ink of the tile, or an address, which keeps its colours. */
+  /** The app's logo on every card of the app: an inline `<svg>` in `currentColor` or an address. Either way its shape stands in the ink of the tile. */
   logo?: string | JSX.Element;
   /** The device's name for an instance of this app, the app's name for another app. */
   name: string;
@@ -43,13 +43,15 @@ export interface InstanceCardProps extends Omit<JSX.HTMLAttributes<HTMLDivElemen
   opensWhole?: boolean;
   /** The card's position in the rainbow, counted over the cards on the page. */
   hueIndex?: number;
+  /** The colour of the logo of an app that is not one of the house's. Its tile takes it, with its logo in the ink that reads on it. */
+  brand?: string;
   class?: string;
   style?: JSX.CSSProperties;
 }
 
 export function InstanceCard(props: InstanceCardProps) {
   const merged = mergeProps({ text: INSTANCE_CARD_TEXT }, props);
-  const [own, rest] = splitProps(merged, ["logo", "name", "eyebrow", "system", "badges", "facts", "figures", "children", "note", "onOpen", "text", "actions", "problem", "lit", "opensWhole", "hueIndex", "class", "style", "onClick"]);
+  const [own, rest] = splitProps(merged, ["logo", "name", "eyebrow", "system", "badges", "facts", "figures", "children", "note", "onOpen", "text", "actions", "problem", "lit", "opensWhole", "hueIndex", "brand", "class", "style", "onClick"]);
   const shown = () => own.facts?.filter(Boolean) ?? [];
   const brow = () => instanceEyebrow(own.eyebrow, own.system);
   const logo = children(() => own.logo);
@@ -79,7 +81,7 @@ export function InstanceCard(props: InstanceCardProps) {
         if (own.opensWhole && pressesCard(e.target)) own.onOpen?.();
       }}
       class={["glim-card glim-instance", own.hueIndex !== undefined && "glim-hue", own.class].filter(Boolean).join(" ")}
-      style={own.hueIndex !== undefined ? { ...css(hueVars(own.hueIndex)), ...own.style } : own.style}
+      style={{ ...(own.hueIndex !== undefined && css(hueVars(own.hueIndex))), ...(own.brand && css(brandTileVars(own.brand))), ...own.style }}
     >
       <div class="glim-instance-top">
         <Show
@@ -92,7 +94,9 @@ export function InstanceCard(props: InstanceCardProps) {
             </Show>
           }
         >
-          <img class="glim-instance-mark" src={own.logo as string} alt="" draggable="false" />
+          <span class="glim-instance-mark" aria-hidden="true">
+            <span class="glim-instance-logo" style={{ "mask-image": logoMask(own.logo as string) }} />
+          </span>
         </Show>
         <div class="glim-instance-main">
           <div class="glim-instance-name">

@@ -100,6 +100,7 @@ export function FortressAppCard({ app, text, lang, hueIndex, onOpen, onRemove, r
         data-glim="FortressAppCard"
         data-fortress-app={app.id}
         logo={app.logo}
+        brand={app.brand}
         name={app.name}
         eyebrow={view.eyebrow}
         hueIndex={hueIndex}

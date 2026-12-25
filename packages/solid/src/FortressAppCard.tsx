@@ -104,6 +104,7 @@ export function FortressAppCard(props: FortressAppCardProps) {
         data-glim="FortressAppCard"
         data-fortress-app={merged.app.id}
         logo={merged.app.logo}
+        brand={merged.app.brand}
         name={merged.app.name}
         eyebrow={view().eyebrow}
         hueIndex={merged.hueIndex}
