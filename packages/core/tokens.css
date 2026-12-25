@@ -8697,6 +8697,8 @@
     gap: var(--space-3);
     min-width: 0;
   }
+  /* Every settings row in the house reads at body size, in a card or straight on a page. */
+  .glim-field-row-label { font-size: var(--text-body); }
   .glim-field-row-label small {
     font-size: var(--text-meta);
     color: var(--stone-text-muted);

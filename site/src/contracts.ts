@@ -436,6 +436,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "row-long-name", when: "The label of a switch is longer than its row", then: "It runs onto a second line and the switch stays beside it." },
       { id: "row-group-error", when: "A field in a FieldRowGroup shows an error under it", then: "The name stays on the field's line." },
       { id: "row-group-columns", when: "A FieldRowGroup has two columns", then: "Each column lines up its own names, and a wide row spans both." },
+      { id: "row-text", when: "A settings row stands in a card or straight on a page", then: "Its label is body size, 14 px, the same everywhere in the house." },
       { id: "row-narrow", when: "A row on its own has no room for both", then: "The control moves under the label and takes the whole line, and it comes back once there is room." },
     ],
   },
