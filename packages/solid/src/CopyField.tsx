@@ -1,5 +1,5 @@
-import { createSignal, mergeProps, onCleanup } from "solid-js";
-import { COPIED_MS, copyText, fieldWidthClass, type FieldWidth } from "@glimstone/core";
+import { createSignal, mergeProps, onCleanup, Show } from "solid-js";
+import { COPIED_MS, copyText, fieldWidthClass, selectCopyValue, type FieldWidth } from "@glimstone/core";
 import { Button } from "./Button.tsx";
 import { useFieldName } from "./fieldName.ts";
 import { IconCheck, IconCopy } from "./glyphs.tsx";
@@ -14,6 +14,8 @@ export interface CopyFieldProps {
   /** The field's accessible name, such as "Token". Inside a FieldRow the row gives it. */
   label?: string;
   width?: FieldWidth;
+  /** The value breaks onto more lines, centred over its button, instead of scrolling in its field, for one that has to show whole, such as a key to type in. */
+  wrap?: boolean;
   /** The button's words, before and for a moment after it copied. */
   text?: { copy: string; copied: string };
   /** Called after every press, with whether the value reached the clipboard. */
@@ -26,7 +28,7 @@ export function CopyField(props: CopyFieldProps) {
   const merged = mergeProps({ text: { copy: "Copy", copied: "Copied" } }, props);
   const name = useFieldName(() => merged.label);
   const [copied, setCopied] = createSignal(false);
-  let field!: HTMLInputElement;
+  let field!: HTMLElement;
   let timer: number | undefined;
   onCleanup(() => clearTimeout(timer));
 
@@ -34,8 +36,7 @@ export function CopyField(props: CopyFieldProps) {
     const done = await copyText(merged.value);
     merged.onCopy?.(done);
     if (!done) {
-      field.focus();
-      field.select();
+      selectCopyValue(field);
       return;
     }
     setCopied(true);
@@ -44,8 +45,12 @@ export function CopyField(props: CopyFieldProps) {
   }
 
   return (
-    <span data-glim="CopyField" class={["glim-copy", fieldWidthClass(merged.width), merged.class].filter(Boolean).join(" ")}>
-      <input ref={field} readonly value={merged.value} aria-label={name()} spellcheck={false} class="glim-input glim-input--mono" />
+    <span data-glim="CopyField" class={["glim-copy", merged.wrap && "glim-copy--wrap", fieldWidthClass(merged.width), merged.class].filter(Boolean).join(" ")}>
+      <Show when={merged.wrap} fallback={<input ref={(el) => (field = el)} readonly value={merged.value} aria-label={name()} spellcheck={false} class="glim-input glim-input--mono" />}>
+        <span ref={(el) => (field = el)} role="textbox" aria-readonly="true" aria-label={name()} tabindex="0" class="glim-input glim-input--mono glim-copy-value">
+          {merged.value}
+        </span>
+      </Show>
       <Button
         label={copied() ? merged.text.copied : merged.text.copy}
         labelKey={copied() ? "copied" : "copy"}

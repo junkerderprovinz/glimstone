@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref, shallowRef } from "vue";
-import { COPIED_MS, copyText, fieldWidthClass, type FieldWidth } from "@glimstone/core";
+import { COPIED_MS, copyText, fieldWidthClass, selectCopyValue, type FieldWidth } from "@glimstone/core";
 import Button from "./Button.vue";
 import { useFieldName } from "./fieldName";
 import { IconCheck, IconCopy } from "./glyphs";
@@ -15,6 +15,8 @@ const props = withDefaults(
     /** The field's accessible name, such as "Token". Inside a FieldRow the row gives it. */
     label?: string;
     width?: FieldWidth;
+    /** The value breaks onto more lines, centred over its button, instead of scrolling in its field, for one that has to show whole, such as a key to type in. */
+    wrap?: boolean;
     /** The button's words, before and for a moment after it copied. */
     text?: { copy: string; copied: string };
   }>(),
@@ -25,7 +27,7 @@ const emit = defineEmits<{ copy: [done: boolean] }>();
 
 const name = useFieldName(() => props.label);
 const copied = ref(false);
-const field = shallowRef<HTMLInputElement | null>(null);
+const field = shallowRef<HTMLElement | null>(null);
 let timer: number | undefined;
 onBeforeUnmount(() => clearTimeout(timer));
 
@@ -33,8 +35,7 @@ async function copy() {
   const done = await copyText(props.value);
   emit("copy", done);
   if (!done) {
-    field.value?.focus();
-    field.value?.select();
+    if (field.value) selectCopyValue(field.value);
     return;
   }
   copied.value = true;
@@ -44,8 +45,9 @@ async function copy() {
 </script>
 
 <template>
-  <span data-glim="CopyField" :class="['glim-copy', fieldWidthClass(width)]">
-    <input ref="field" readonly :value="value" :aria-label="name" spellcheck="false" class="glim-input glim-input--mono" />
+  <span data-glim="CopyField" :class="['glim-copy', wrap && 'glim-copy--wrap', fieldWidthClass(width)]">
+    <span v-if="wrap" ref="field" role="textbox" aria-readonly="true" :aria-label="name" tabindex="0" class="glim-input glim-input--mono glim-copy-value">{{ value }}</span>
+    <input v-else ref="field" readonly :value="value" :aria-label="name" spellcheck="false" class="glim-input glim-input--mono" />
     <Button
       :label="copied ? text.copied : text.copy"
       :label-key="copied ? 'copied' : 'copy'"

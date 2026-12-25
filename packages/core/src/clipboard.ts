@@ -29,3 +29,10 @@ export async function copyText(text: string): Promise<boolean> {
   back?.focus();
   return done;
 }
+
+/** Selects a CopyField's value where the browser refused to copy it, so Ctrl+C still works. */
+export function selectCopyValue(el: HTMLElement): void {
+  el.focus();
+  if (el instanceof HTMLInputElement) el.select();
+  else getSelection()?.selectAllChildren(el);
+}

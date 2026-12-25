@@ -6,6 +6,8 @@
     /** The field's accessible name, such as "Token". Inside a FieldRow the row gives it. */
     label?: string;
     width?: FieldWidth;
+    /** The value breaks onto more lines, centred over its button, instead of scrolling in its field, for one that has to show whole, such as a key to type in. */
+    wrap?: boolean;
     /** The button's words, before and for a moment after it copied. */
     text?: { copy: string; copied: string };
     /** Called after every press, with whether the value reached the clipboard. */
@@ -16,7 +18,7 @@
 </script>
 
 <script lang="ts">
-  import { COPIED_MS, copyText, fieldWidthClass } from "@glimstone/core";
+  import { COPIED_MS, copyText, fieldWidthClass, selectCopyValue } from "@glimstone/core";
   import Button from "./Button.svelte";
   import { useFieldName } from "./fieldName.js";
   import { IconCheck, IconCopy } from "./glyphs.js";
@@ -25,11 +27,11 @@
   // address: the value in monospace and a button that copies it and says so for
   // a moment. Where the browser refuses to copy, the value is selected instead,
   // so Ctrl+C still works.
-  let { value, label, width, text = { copy: "Copy", copied: "Copied" }, onCopy, class: className }: CopyFieldProps = $props();
+  let { value, label, width, wrap, text = { copy: "Copy", copied: "Copied" }, onCopy, class: className }: CopyFieldProps = $props();
 
   const name = useFieldName(() => label);
   let copied = $state(false);
-  let field: HTMLInputElement;
+  let field = $state<HTMLElement>();
   let timer: number | undefined;
   $effect(() => () => clearTimeout(timer));
 
@@ -37,8 +39,7 @@
     const done = await copyText(value);
     onCopy?.(done);
     if (!done) {
-      field.focus();
-      field.select();
+      selectCopyValue(field!);
       return;
     }
     copied = true;
@@ -47,8 +48,12 @@
   }
 </script>
 
-<span data-glim="CopyField" class={["glim-copy", fieldWidthClass(width), className].filter(Boolean).join(" ")}>
-  <input bind:this={field} readonly {value} aria-label={name()} spellcheck={false} class="glim-input glim-input--mono" />
+<span data-glim="CopyField" class={["glim-copy", wrap && "glim-copy--wrap", fieldWidthClass(width), className].filter(Boolean).join(" ")}>
+  {#if wrap}
+    <span bind:this={field} role="textbox" aria-readonly="true" aria-label={name()} tabindex="0" class="glim-input glim-input--mono glim-copy-value">{value}</span>
+  {:else}
+    <input bind:this={field} readonly {value} aria-label={name()} spellcheck={false} class="glim-input glim-input--mono" />
+  {/if}
   <Button
     label={copied ? text.copied : text.copy}
     labelKey={copied ? "copied" : "copy"}

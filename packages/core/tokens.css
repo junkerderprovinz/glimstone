@@ -9556,6 +9556,23 @@
     min-width: 0;
   }
   .glim-copy > .glim-input { flex: 1; }
+  /* A value that has to show whole, such as a key to type in (`wrap`), breaks
+     between its groups rather than scrolling. Its button goes under it, since
+     a button beside it would push the value off the middle by its own width,
+     which changes with the label mode. */
+  .glim-copy--wrap {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .glim-copy > .glim-copy-value {
+    flex: none;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    padding-block: var(--space-3);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
 
   /* A confirm button (ConfirmButton) rests in the tone of the buttons around it.
      Armed by its first press it takes the solid danger hue, so the next
