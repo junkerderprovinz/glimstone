@@ -29,7 +29,7 @@ export const TILE_TEXT = { ...signInTileTextEn, roles: { admin: "Admin", user: "
 /** Where people reach the demos' app, for the row an app adds to the sign-in card. */
 export const DEMO_ADDRESS = "https://bravo.example";
 
-export const UNLOCK = { name: "Biometric unlock", status: "Opens Bravo on this phone with your fingerprint or face", glyph: "IconFingerprint" };
+export const UNLOCK = { name: "Biometric unlock", add: "Set up biometric unlock", status: "Opens Bravo on this phone with your fingerprint or face", glyph: "IconFingerprint" };
 
 const FORMAT = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
 

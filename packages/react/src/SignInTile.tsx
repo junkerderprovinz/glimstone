@@ -108,6 +108,8 @@ export interface SignInTileProps {
   children?: ReactNode;
   /** Ways in of the app's own, such as unlocking with a fingerprint or face, as rows after the passkeys. */
   ways?: ReactNode;
+  /** Buttons that set up those ways, at the end of the empty card's foot. One that has to wait is greyed, with its reason. */
+  addWays?: ReactNode;
   /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
   belowSignIn?: ReactNode;
   /** The rainbow position the first card takes. */
@@ -179,7 +181,7 @@ export function SignInTile(props: SignInTileProps) {
   return (
     <div ref={root} data-glim="SignInTile" className="glim-signin-tile">
       {waysIn.length > 0 && (
-        <WaysInCard ctx={ctx} shown={waysIn} hue={hueStart} app={app} ways={props.ways}>
+        <WaysInCard ctx={ctx} shown={waysIn} hue={hueStart} app={app} ways={props.ways} addWays={props.addWays}>
           {props.children}
         </WaysInCard>
       )}
@@ -220,7 +222,7 @@ function waitingButton({ s, text, keys }: Ctx, card: SignInWaitingCard) {
   return w && { label: w.label, labelKey: keys[w.key] };
 }
 
-function WaysInCard({ ctx, shown, hue, app, ways, children }: { ctx: Ctx; shown: readonly SignInTileCard[]; hue: number; app?: string; ways?: ReactNode; children?: ReactNode }) {
+function WaysInCard({ ctx, shown, hue, app, ways, addWays, children }: { ctx: Ctx; shown: readonly SignInTileCard[]; hue: number; app?: string; ways?: ReactNode; addWays?: ReactNode; children?: ReactNode }) {
   const { empty, hint, line, rows, form, asks, foot } = signInWaysIn(ctx, shown);
   return (
     <Card title={componentText(ctx.lang).signInSwitch.title} hint={hint} hueIndex={hue} data-signin-card="signIn">
@@ -248,6 +250,7 @@ function WaysInCard({ ctx, shown, hue, app, ways, children }: { ctx: Ctx; shown:
             {foot.map((b) => (
               <Button key={b.id} label={b.label} labelKey={b.labelKey} busy={b.busy} disabled={b.disabled} title={b.title} data-signin-tile={b.id} onClick={b.onClick} />
             ))}
+            {empty && addWays}
           </div>
         )}
       </div>

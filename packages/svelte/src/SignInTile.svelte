@@ -31,6 +31,8 @@
     children?: Snippet;
     /** Ways in of the app's own, such as unlocking with a fingerprint or face, as rows after the passkeys. */
     ways?: Snippet;
+    /** Buttons that set up those ways, at the end of the empty card's foot. One that has to wait is greyed, with its reason. */
+    addWays?: Snippet;
     /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
     belowSignIn?: Snippet;
     /** The rainbow position the first card takes. */
@@ -111,6 +113,7 @@
     time,
     children,
     ways,
+    addWays,
     belowSignIn,
     hueStart = 0,
     labelKeys,
@@ -322,6 +325,7 @@
             {#each card.foot as b (b.id)}
               <Button label={b.label} labelKey={b.labelKey} busy={b.busy} disabled={b.disabled} title={b.title} data-signin-tile={b.id} onClick={b.onClick} />
             {/each}
+            {#if card.empty}{@render addWays?.()}{/if}
           </div>
         {/if}
       </div>

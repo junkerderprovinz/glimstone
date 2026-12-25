@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ConnectionRow, CopyField, FieldRow, SignInReauthWindow, SignInTile, Toggle, type SignInTileCard } from "@glimstone/react";
+import { Button, ConnectionRow, CopyField, FieldRow, SignInReauthWindow, SignInTile, Toggle, type SignInTileCard } from "@glimstone/react";
 import { signInReauthTextEn } from "@glimstone/core";
 import { CONNECTION_TEXT } from "../connectionData";
 import { Glyph } from "../glyph";
@@ -27,6 +27,7 @@ export default function SignInTileSwitch() {
             control={<Toggle checked={unlock} onChange={setUnlock} label={UNLOCK.name} hideLabel />}
           />
         }
+        addWays={<Button label={UNLOCK.add} labelKey={null} glyph={<Glyph name={UNLOCK.glyph} />} disabled title={TILE_TEXT.needsPassword.title} />}
       >
         <FieldRow label="Address">
           <CopyField value={DEMO_ADDRESS} />

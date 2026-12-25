@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { ConnectionRow, CopyField, FieldRow, SignInReauthWindow, SignInTile, Toggle, type SignInTileCard } from "@glimstone/vue";
+import { Button, ConnectionRow, CopyField, FieldRow, SignInReauthWindow, SignInTile, Toggle, type SignInTileCard } from "@glimstone/vue";
 import { signInReauthTextEn } from "@glimstone/core";
 import { CONNECTION_TEXT } from "../connectionData";
 import { glyph } from "../vue/glyph";
@@ -26,6 +26,9 @@ const unlock = ref(true);
             <Toggle v-model="unlock" :label="UNLOCK.name" hide-label />
           </template>
         </ConnectionRow>
+      </template>
+      <template #add-ways>
+        <Button :label="UNLOCK.add" :label-key="null" :glyph="glyph(UNLOCK.glyph)" disabled :title="TILE_TEXT.needsPassword.title" />
       </template>
       <FieldRow label="Address">
         <CopyField :value="DEMO_ADDRESS" />

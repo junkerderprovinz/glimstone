@@ -9783,6 +9783,12 @@ test.describe("SignInTile", () => {
     await expect(body.locator("> .glim-empty .glim-empty-title")).toHaveText("No password yet");
     await expect(body.locator("> .glim-field-row-group .glim-field-row-label")).toHaveText(["Address"]);
     await expect(body.getByRole("switch", { name: "Biometric unlock" })).toHaveCount(0);
+    await expect(footOf(page, name).getByRole("button")).toHaveText(["Set a password", "Add a passkey", "Set up biometric unlock"]);
+    const own = footOf(page, name).getByRole("button", { name: "Set up biometric unlock" });
+    await expect(own).toBeDisabled();
+    await centre(own);
+    await own.hover({ force: true });
+    await expect(page.locator(".glim-bubble", { hasText: "Ready once there’s a password" })).toBeVisible();
     expect(await body.evaluate((e) => [...e.children].map((c) => c.classList[0]))).toEqual(["glim-empty", "glim-field-row-group", "glim-signin-tile-foot"]);
     await expect(footOf(page, name).getByRole("button", { name: "Set a password" })).toBeFocused();
   });
@@ -9863,6 +9869,7 @@ test.describe("SignInTile", () => {
     await expect(own).toHaveCount(1);
     expect(await rows.evaluate((r) => r.lastElementChild?.getAttribute("aria-label"))).toBe("Biometric unlock");
     await expect(own.getByRole("switch")).toHaveCount(1);
+    await expect(footOf(page, "SignInTileSwitch").getByRole("button", { name: "Set up biometric unlock" })).toHaveCount(0);
     const tile = async (l: Locator) => l.locator(".glim-connection-tile").first().evaluate((e) => e.getBoundingClientRect().width);
     expect(await tile(own)).toBe(await tile(rowOf(page, "passkeys", "SignInTileSwitch")));
   });

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ConnectionRow, CopyField, FieldRow, SignInReauthWindow, SignInTile, Toggle, type SignInTileCard } from "@glimstone/svelte";
+  import { Button, ConnectionRow, CopyField, FieldRow, SignInReauthWindow, SignInTile, Toggle, type SignInTileCard } from "@glimstone/svelte";
   import { signInReauthTextEn } from "@glimstone/core";
   import { CONNECTION_TEXT } from "../connectionData";
   import { glyph } from "../svelte/glyph";
@@ -24,6 +24,9 @@
           <Toggle bind:checked={unlock} label={UNLOCK.name} hideLabel />
         {/snippet}
       </ConnectionRow>
+    {/snippet}
+    {#snippet addWays()}
+      <Button label={UNLOCK.add} labelKey={null} glyph={glyph(UNLOCK.glyph)} disabled title={TILE_TEXT.needsPassword.title} />
     {/snippet}
     <FieldRow label="Address">
       <CopyField value={DEMO_ADDRESS} />

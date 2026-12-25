@@ -112,6 +112,8 @@ export interface SignInTileProps {
   children?: JSX.Element;
   /** Ways in of the app's own, such as unlocking with a fingerprint or face, as rows after the passkeys. */
   ways?: JSX.Element;
+  /** Buttons that set up those ways, at the end of the empty card's foot. One that has to wait is greyed, with its reason. */
+  addWays?: JSX.Element;
   /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
   belowSignIn?: JSX.Element;
   /** The rainbow position the first card takes. */
@@ -270,6 +272,7 @@ function WaysInCard(props: CardProps & { shown: readonly SignInTileCard[] }) {
                 return <Button label={b().label} labelKey={b().labelKey} busy={b().busy} disabled={b().disabled} title={b().title} data-signin-tile={id} onClick={b().onClick} />;
               }}
             </For>
+            <Show when={view().empty}>{own.addWays}</Show>
           </div>
         </Show>
       </div>
