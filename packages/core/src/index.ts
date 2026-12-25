@@ -31,6 +31,7 @@ export * from "./controls.ts";
 export * from "./crypto.ts";
 export * from "./datePicker.ts";
 export * from "./dialog.ts";
+export * from "./disabledShake.ts";
 export * from "./disco.ts";
 export * from "./discoLoop.ts";
 export * from "./dropIndex.ts";

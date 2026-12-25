@@ -1005,3 +1005,7 @@ Three grey rows stood on the card of an app nobody had set up yet, beside other 
 ## Encryption card: a picture and the app's own rows
 
 The button for new codes stood in the card's foot under the row that counts them, and an app with one more switch on the subject, such as whether its backups are encrypted, had only a second card to put it in. The button moved into the row, the app's rows follow in the same group, and a picture on top shows what the password opens.
+
+## Disabled controls shake when pressed
+
+A greyed button took a press without any sign, and nobody could tell whether the page had noticed. Junker asked on 2026-12-25, about the sign-in card's greyed buttons: „wenn man auf deaktivierte buttons/elemente klickt sollen die immer kurz wackeln. in gesamt GS“. The shake is the `glim-shake` a refused action already plays, so the motion level and reduced motion apply to it. One listener on the document covers every control, including the ones an app draws itself, which a prop per component would miss. The refused switch gave up its own shake for it.

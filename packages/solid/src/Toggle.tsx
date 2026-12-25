@@ -1,5 +1,4 @@
-import { createUniqueId, mergeProps, onCleanup, Show, splitProps, type JSX } from "solid-js";
-import { shake } from "@glimstone/core";
+import { createUniqueId, mergeProps, Show, splitProps, type JSX } from "solid-js";
 import { useFieldName } from "./fieldName.ts";
 import { useTipBubble } from "./useTipBubble.tsx";
 
@@ -41,14 +40,10 @@ export function Toggle(props: ToggleProps) {
   const tip = useTipBubble(() => own.refused);
   const reason = createUniqueId();
   let frame!: HTMLSpanElement;
-  let stopShake: (() => void) | undefined;
-  onCleanup(() => stopShake?.());
 
   const press: JSX.EventHandler<HTMLButtonElement, MouseEvent> = (e) => {
     if (typeof own.onClick === "function") own.onClick(e);
-    if (!own.refused) return own.onChange(!own.checked);
-    stopShake?.();
-    stopShake = shake(frame);
+    if (!own.refused) own.onChange(!own.checked);
   };
 
   return (

@@ -5,7 +5,7 @@
 // say; TipBubble.vue draws the bubble, and the core places and dismisses it.
 
 import { computed, onScopeDispose, ref, shallowRef, useId, watch, type ComputedRef, type Ref } from "vue";
-import { dismissBubbleOn, placeBubble, pointerWasLast, restTimer, trackInputModality, type BubbleKind } from "@glimstone/core";
+import { dismissBubbleOn, placeBubble, pointerWasLast, restTimer, shakeDisabledControls, trackInputModality, type BubbleKind } from "@glimstone/core";
 
 export interface TipBubble {
   /** The trigger the bubble is placed against. */
@@ -47,6 +47,7 @@ export function useTipBubble(tip: () => string | undefined, disabled: () => bool
   watch(disabled, () => (open.value = false));
 
   trackInputModality();
+  shakeDisabledControls();
   const show = () => {
     if (text.value) timer.rest(() => (open.value = true));
   };

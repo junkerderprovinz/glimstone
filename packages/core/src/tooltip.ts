@@ -2,6 +2,7 @@
 // bubble"): one floating bubble, placed from the trigger's bounding box, shared
 // by every hover tooltip and every "(i)" info icon.
 
+import { shakeDisabledControls } from './disabledShake.ts';
 import { pointerWasLast, trackInputModality } from './inputModality.ts';
 import { svgNode } from './svgNode.ts';
 import { restTimer } from './tipBubble.ts';
@@ -135,6 +136,7 @@ export function wireTooltips(): void {
   document.addEventListener('focusin', over);
   document.addEventListener('focusout', out);
   trackInputModality();
+  shakeDisabledControls();
   // A press means the person is acting, not reading, except on an "(i)",
   // which is there to be read.
   document.addEventListener(

@@ -1,4 +1,4 @@
-import { dismissBubbleOn, placeBubble, pointerWasLast, restTimer, trackInputModality, type BubbleKind } from "@glimstone/core";
+import { dismissBubbleOn, placeBubble, pointerWasLast, restTimer, shakeDisabledControls, trackInputModality, type BubbleKind } from "@glimstone/core";
 
 // The one hover and focus tooltip. The "(i)" of InfoBubble, a bare
 // IconTipButton, a Select trigger and a Button whose text the label engine
@@ -53,6 +53,7 @@ export function useTipBubble(tip: () => string | undefined, disabled: () => bool
   });
 
   trackInputModality();
+  shakeDisabledControls();
   const show = () => {
     if (text) timer.rest(() => (open = true));
   };

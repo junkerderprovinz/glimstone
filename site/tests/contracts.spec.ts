@@ -224,6 +224,16 @@ test.describe("Button", () => {
     await expect(rowDemo(page).getByRole("link", { name: "Closed page" })).toHaveCount(0);
   });
 
+  test("[button-disabled-shake] a press on a disabled button shakes it", async ({ page }) => {
+    await open(page, "/components/button");
+    const closed = rowDemo(page).getByRole("button", { name: "Closed page" });
+    await closed.evaluate((e) => {
+      new MutationObserver(() => e.classList.contains("glim-shake") && (e.dataset.shook = "")).observe(e, { attributes: true, attributeFilter: ["class"] });
+    });
+    await closed.click({ force: true });
+    await expect(closed).toHaveAttribute("data-shook", "");
+  });
+
   test("[button-slots] before and after stand around the words", async ({ page }) => {
     await open(page, "/components/button");
     const button = rowDemo(page).locator("button", { hasText: "Changes" });
@@ -400,12 +410,17 @@ test.describe("Toggle", () => {
     await expect(quiet(page)).toHaveCount(1);
   });
 
-  test("[toggle-disabled] a disabled switch ignores clicks", async ({ page }) => {
+  test("[toggle-disabled] a disabled switch ignores clicks and shakes, also from its words", async ({ page }) => {
     await open(page, "/components/toggle");
     await quiet(page).click();
     const sound = stage(page, "ToggleBasic").getByRole("switch", { name: "Play a sound" });
     await expect(sound).toBeDisabled();
+    await countShakes(sound);
     await sound.click({ force: true });
+    await expect(sound).toHaveAttribute("aria-checked", "false");
+    await shook(sound).toBe(1);
+    await sound.locator("xpath=ancestor::*[contains(@class,'glim-toggle')][1]").locator(".glim-toggle-label").click();
+    await shook(sound).toBe(2);
     await expect(sound).toHaveAttribute("aria-checked", "false");
   });
 

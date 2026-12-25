@@ -25,7 +25,6 @@
 </script>
 
 <script lang="ts">
-  import { shake } from "@glimstone/core";
   import { useFieldName } from "./fieldName.js";
   import { useTipBubble } from "./bubble.svelte.js";
   import TipBubble from "./TipBubble.svelte";
@@ -41,18 +40,12 @@
   const tip = useTipBubble(() => refused);
   const reason = $props.id();
   let frame: HTMLSpanElement;
-  let stopShake: (() => void) | undefined;
-  $effect(() => () => stopShake?.());
 
   function press(e: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }) {
     onclick?.(e);
-    if (!refused) {
-      checked = !checked;
-      onChange?.(checked);
-      return;
-    }
-    stopShake?.();
-    stopShake = shake(frame);
+    if (refused) return;
+    checked = !checked;
+    onChange?.(checked);
   }
 </script>
 

@@ -21,6 +21,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **The sign-in card is empty until you set something up,** with a picture and three buttons: Set a password, Set up two-factor and Add a passkey. Each one gets its row once it is set up.
 - **Settings stay readable in a very wide window.** A page of settings grows to 1100 px and leaves the rest free, so a switch stands near its name. Lists still use the whole width.
+- **A greyed control shakes when you press it,** a button, a switch with its words or a field. Nothing else happens, since nothing was sent.
 - **A long page title wraps on a phone,** so you can read all of it.
 - **The button of a status summary is only as wide as its word.** The sentence beside it gets the room.
 - **Instance cards one below another are each as tall as what they hold.** Side by side they still line up.

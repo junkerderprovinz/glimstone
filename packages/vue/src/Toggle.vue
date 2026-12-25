@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { computed, onScopeDispose, shallowRef, useId, type StyleValue } from "vue";
-import { shake } from "@glimstone/core";
+import { computed, shallowRef, useId, type StyleValue } from "vue";
 import { useFieldName } from "./fieldName";
 import { useTipBubble } from "./tipBubble";
 import TipBubble from "./TipBubble.vue";
@@ -36,19 +35,12 @@ const tip = useTipBubble(() => props.refused);
 const reason = useId();
 const frame = shallowRef<HTMLElement | null>(null);
 
-let stopShake: (() => void) | undefined;
-onScopeDispose(() => stopShake?.());
 // The words are part of the switch's target, as a native label's would be.
 function pressTrack() {
   frame.value?.querySelector<HTMLButtonElement>(".glim-toggle-track")?.click();
 }
 function press() {
-  if (!props.refused) {
-    checked.value = !checked.value;
-    return;
-  }
-  stopShake?.();
-  stopShake = shake(frame.value!);
+  if (!props.refused) checked.value = !checked.value;
 }
 </script>
 

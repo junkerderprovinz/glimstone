@@ -8,7 +8,7 @@
     "brotli": 1489
   },
   "@glimstone/core": {
-    "gzip": 427520,
+    "gzip": 428544,
     "brotli": 338432
   },
   "@glimstone/react": {

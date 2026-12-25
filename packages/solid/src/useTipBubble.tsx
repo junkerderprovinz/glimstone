@@ -1,5 +1,5 @@
 import { createEffect, createSignal, createUniqueId, on, onCleanup, Show, type Accessor, type JSX } from "solid-js";
-import { dismissBubbleOn, placeBubble, pointerWasLast, restTimer, trackInputModality, type BubbleKind } from "@glimstone/core";
+import { dismissBubbleOn, placeBubble, pointerWasLast, restTimer, shakeDisabledControls, trackInputModality, type BubbleKind } from "@glimstone/core";
 import { Lift } from "./Lift.tsx";
 
 // The one hover and focus tooltip, as a primitive. The "(i)" of InfoBubble, a
@@ -51,6 +51,7 @@ export function useTipBubble(tip: () => string | undefined, disabled: () => bool
 
   createEffect(on(disabled, () => setOpen(false), { defer: true }));
   trackInputModality();
+  shakeDisabledControls();
 
   const show = () => {
     if (tip()) timer.rest(() => setOpen(true));
