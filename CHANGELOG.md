@@ -2,7 +2,9 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## Unreleased
+## 5.3.7 - 2026-12-25
+
+On a phone you set a time with two wheels now. The sign-in card starts empty and gives each way in a row of its own once you set it up, and the password and the passkey have new glyphs.
 
 ## 🧩 Adopting apps
 
