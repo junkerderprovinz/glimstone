@@ -54,6 +54,8 @@
     SIGN_IN_TILE_KEYS,
     SIGN_IN_TILE_ROWS,
     signInDevice,
+    signInPasskeyName,
+    signInPasswordActions,
     signInServiceActions,
     signInServiceBadge,
     signInServiceLabel,
@@ -156,14 +158,7 @@
   // The words of a row's own buttons: a service's test, edit and remove, and a passkey's rename in place of edit.
   const rowText = (edit = text.services.edit) => ({ test: text.services.test, edit, remove: text.remove });
 
-  const passwordActions = $derived<ConnectionAction[]>(
-    s.editing
-      ? []
-      : [
-          { id: "ask-remove-password", label: text.password.remove, labelKey: keys.removePassword, onClick: flow.askRemovePassword },
-          { id: "edit-password", label: text.password.change, labelKey: keys.change, onClick: flow.editPassword },
-        ],
-  );
+  const passwordActions = $derived<ConnectionAction[]>(signInPasswordActions(text, s, keys, flow));
 
   function remove(what: SignInTileRemoval, id: string, name: string) {
     const q = removalQuestion(text, what, name);
@@ -268,13 +263,13 @@
     {#each s.passkeys as p (p.id)}
       {@const facts = passkeyFacts(text, p, when)}
       <ConnectionRow
-        name={p.name}
+        name={signInPasskeyName(text, p)}
         mark={glyph(keys.passkey)}
         status={facts.added}
         text={rowText(t.rename)}
         labelKeys={{ edit: keys.rename, remove: keys.remove }}
         onEdit={() => flow.askRenamePasskey(p.id)}
-        onRemove={() => remove("passkey", p.id, p.name)}
+        onRemove={() => remove("passkey", p.id, signInPasskeyName(text, p))}
       >
         <p class="glim-connection-status">{facts.more}</p>
       </ConnectionRow>

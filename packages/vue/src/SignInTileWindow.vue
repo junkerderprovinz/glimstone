@@ -179,19 +179,17 @@ const ownFields = computed<[SignInTileField, string][]>(() => [
     @close="flow.close()"
   >
     <div class="glim-signin-tile-body">
-      <p class="glim-signin-tile-text">{{ setup ? text.twoFactor.scan : text.twoFactor.offText }}</p>
+      <p v-if="!setup" class="glim-signin-tile-text">{{ text.twoFactor.offText }}</p>
       <svg v-if="qr" class="glim-signin-tile-qr" :viewBox="`-2 -2 ${qr.size + 4} ${qr.size + 4}`" role="img" :aria-label="text.twoFactor.qr">
         <path :d="qr.path" />
       </svg>
-      <FieldRow v-if="setup" :label="text.twoFactor.key">
-        <CopyField :value="secret" :text="{ copy: text.copy, copied: text.copied }" />
-      </FieldRow>
-      <FieldRow :label="text.twoFactor.code">
+      <CopyField v-if="setup" wrap :label="text.twoFactor.key" :value="secret" :text="{ copy: text.copy, copied: text.copied }" />
+      <FieldRow :label="setup ? text.twoFactor.code : text.twoFactor.offCode">
         <TextField
           :inputmode="setup ? 'numeric' : 'text'"
           autocomplete="one-time-code"
           spellcheck="false"
-          width="short"
+          :width="setup ? 'short' : 'medium'"
           :model-value="state.draft.code"
           :error="err('code')"
           @update:model-value="flow.set('code', $event)"
@@ -220,7 +218,13 @@ const ownFields = computed<[SignInTileField, string][]>(() => [
   >
     <div class="glim-signin-tile-body">
       <FieldRow :label="text.passkeys.name" :hint="text.passkeys.nameHint">
-        <TextField :model-value="state.draft.name" :error="err('name')" @update:model-value="flow.set('name', $event)" @keydown="onEnter($event, nameRun)" />
+        <TextField
+          :model-value="state.draft.name"
+          :placeholder="text.passkeys.fallbackName"
+          :error="err('name')"
+          @update:model-value="flow.set('name', $event)"
+          @keydown="onEnter($event, nameRun)"
+        />
       </FieldRow>
       <p v-if="state.said" :class="state.said.ok ? 'glim-signin-tile-said' : 'glim-signin-tile-said glim-signin-tile-said--fail'" :role="state.said.ok ? 'status' : 'alert'">
         {{ state.said.message }}

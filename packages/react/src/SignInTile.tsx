@@ -17,6 +17,8 @@ import {
   SIGN_IN_TILE_ROWS,
   SIGN_IN_TOKEN_LIVES,
   signInDevice,
+  signInPasskeyName,
+  signInPasswordActions,
   signInRedirectAddress,
   signInScopeItems,
   signInServiceActions,
@@ -260,14 +262,7 @@ function PasswordRow({ ctx }: { ctx: Ctx }) {
       status={fill(t.hint, { min: s.offer?.minPassword ?? 12 })}
       text={rowText(ctx)}
       data-signin-row="password"
-      actions={
-        s.editing
-          ? []
-          : [
-              { id: "ask-remove-password", label: t.remove, labelKey: keys.removePassword, onClick: flow.askRemovePassword },
-              { id: "edit-password", label: t.change, labelKey: keys.change, onClick: flow.editPassword },
-            ]
-      }
+      actions={signInPasswordActions(text, s, keys, flow)}
     />
   );
 }
@@ -364,13 +359,13 @@ function PasskeyRows({ ctx }: { ctx: Ctx }) {
           return (
             <ConnectionRow
               key={p.id}
-              name={p.name}
+              name={signInPasskeyName(text, p)}
               mark={glyphFor(keys.passkey)}
               status={facts.added}
               text={rowText(ctx, t.rename)}
               labelKeys={{ edit: keys.rename, remove: keys.remove }}
               onEdit={() => flow.askRenamePasskey(p.id)}
-              onRemove={() => ask("passkey", p.id, p.name)}
+              onRemove={() => ask("passkey", p.id, signInPasskeyName(text, p))}
             >
               <p className="glim-connection-status">{facts.more}</p>
             </ConnectionRow>
@@ -639,23 +634,19 @@ function TileWindow({ ctx, api, providers }: { ctx: Ctx; api: SignInApi; provide
     return (
       <Window title={setup ? t.setupTitle : t.offTitle} text={words} closeOnBackdrop={false} onClose={flow.close} actions={setup ? [action] : [cancel, action]}>
         <div className="glim-signin-tile-body">
-          <p className="glim-signin-tile-text">{setup ? t.scan : t.offText}</p>
+          {!setup && <p className="glim-signin-tile-text">{t.offText}</p>}
           {setup && qr && (
             <svg className="glim-signin-tile-qr" viewBox={`-2 -2 ${qr.size + 4} ${qr.size + 4}`} role="img" aria-label={t.qr}>
               <path d={qr.path} />
             </svg>
           )}
-          {setup && (
-            <FieldRow label={t.key}>
-              <CopyField value={w.secret.replace(/(.{4})(?=.)/g, "$1 ")} text={{ copy: text.copy, copied: text.copied }} />
-            </FieldRow>
-          )}
-          <FieldRow label={t.code}>
+          {setup && <CopyField wrap label={t.key} value={w.secret.replace(/(.{4})(?=.)/g, "$1 ")} text={{ copy: text.copy, copied: text.copied }} />}
+          <FieldRow label={setup ? t.code : t.offCode}>
             <TextField
               inputMode={setup ? "numeric" : "text"}
               autoComplete="one-time-code"
               spellCheck={false}
-              width="short"
+              width={setup ? "short" : "medium"}
               value={s.draft.code}
               onChange={(e) => flow.set("code", e.target.value)}
               onKeyDown={enter(() => void run())}
@@ -706,7 +697,7 @@ function TileWindow({ ctx, api, providers }: { ctx: Ctx; api: SignInApi; provide
       >
         <div className="glim-signin-tile-body">
           <FieldRow label={t.name} hint={t.nameHint}>
-            <TextField value={s.draft.name} onChange={(e) => flow.set("name", e.target.value)} onKeyDown={enter(() => void run())} error={err("name")} />
+            <TextField value={s.draft.name} placeholder={t.fallbackName} onChange={(e) => flow.set("name", e.target.value)} onKeyDown={enter(() => void run())} error={err("name")} />
           </FieldRow>
           <Said said={s.said} />
         </div>

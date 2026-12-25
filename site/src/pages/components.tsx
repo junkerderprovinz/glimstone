@@ -1976,7 +1976,8 @@ const arrived = takeSignInCode();
         </li>
         <li>
           <code>SignInReauthWindow</code> stands once beside the tiles. When a change wants a fresh sign-in, it asks
-          for the password and the change runs again. Without it the client answers <code>signInAgain</code>.
+          for the password and the change runs again. Cancel answers <code>reauthCancelled</code>, which the tile takes without a toast. Without the
+          window the client answers <code>signInAgain</code>.
         </li>
       </ul>
       <H2>Behaviour</H2>

@@ -137,23 +137,23 @@
       : [cancel, act(t.offConfirm, keys.turnOff, "two-factor-off", run, { disabled: empty })]}
   >
     <div class="glim-signin-tile-body">
-      <p class="glim-signin-tile-text">{setup ? t.scan : t.offText}</p>
+      {#if !setup}
+        <p class="glim-signin-tile-text">{t.offText}</p>
+      {/if}
       {#if qr}
         <svg class="glim-signin-tile-qr" viewBox={`-2 -2 ${qr.size + 4} ${qr.size + 4}`} role="img" aria-label={t.qr}>
           <path d={qr.path} />
         </svg>
       {/if}
       {#if w.kind === "twoFactorSetup"}
-        <FieldRow label={t.key}>
-          <CopyField value={w.secret.replace(/(.{4})(?=.)/g, "$1 ")} text={copyWords} />
-        </FieldRow>
+        <CopyField wrap label={t.key} value={w.secret.replace(/(.{4})(?=.)/g, "$1 ")} text={copyWords} />
       {/if}
-      <FieldRow label={t.code}>
+      <FieldRow label={setup ? t.code : t.offCode}>
         <TextField
           inputmode={setup ? "numeric" : "text"}
           autocomplete="one-time-code"
           spellcheck={false}
-          width="short"
+          width={setup ? "short" : "medium"}
           value={s.draft.code}
           oninput={(e) => flow.set("code", e.currentTarget.value)}
           onkeydown={enter(run)}
@@ -194,7 +194,7 @@
   >
     <div class="glim-signin-tile-body">
       <FieldRow label={t.name} hint={t.nameHint}>
-        <TextField value={s.draft.name} oninput={(e) => flow.set("name", e.currentTarget.value)} onkeydown={enter(run)} error={err("name")} />
+        <TextField value={s.draft.name} placeholder={t.fallbackName} oninput={(e) => flow.set("name", e.currentTarget.value)} onkeydown={enter(run)} error={err("name")} />
       </FieldRow>
       {@render said()}
     </div>

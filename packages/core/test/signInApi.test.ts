@@ -128,7 +128,7 @@ test('a change that wants the password waits for it, and runs again once it is c
   );
 });
 
-test('a question the person cancels leaves the change refused', async () => {
+test('a question the person cancels leaves the change refused, as their own choice rather than a stale sign-in', async () => {
   const s = server(() => [403, { error: 'signInAgain', askPassword: true }]);
   const api = createSignInApi({ fetch: s.fetch });
   api.reauth.subscribe(() => {});
@@ -136,7 +136,7 @@ test('a question the person cancels leaves the change refused', async () => {
   await new Promise((done) => setTimeout(done, 0));
   api.reauth.cancel();
   const r = await made;
-  assert.equal(r.ok, false);
+  assert.deepEqual(r, { ok: false, status: 403, error: 'reauthCancelled' });
   assert.equal(s.sent.length, 1);
 });
 
@@ -152,4 +152,88 @@ test('every code is listed once', () => {
   assert.equal(new Set(SIGN_IN_ERRORS).size, SIGN_IN_ERRORS.length);
   assert.ok(SIGN_IN_ERRORS.includes('signInAgain'));
   assert.ok(SIGN_IN_REDIRECTS.includes('testOk'));
+});
+
+// A browser with passkeys: `get` waits for its signal unless `pick` answers, and `create` does what `make` says.
+function browser(o: { pick?: () => unknown; make?: () => unknown } = {}) {
+  const offers: AbortSignal[] = [];
+  const credentials = {
+    get: ({ signal }: { signal: AbortSignal }) => {
+      offers.push(signal);
+      if (o.pick) return Promise.resolve(o.pick());
+      return new Promise((_, fail) => signal.addEventListener('abort', () => fail(new DOMException('ended', 'AbortError'))));
+    },
+    create: async () => o.make?.(),
+  };
+  const was = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  Object.defineProperty(globalThis, 'navigator', { value: { credentials }, configurable: true });
+  (globalThis as { PublicKeyCredential?: unknown }).PublicKeyCredential = { isConditionalMediationAvailable: async () => true };
+  return {
+    offers,
+    restore() {
+      if (was) Object.defineProperty(globalThis, 'navigator', was);
+      delete (globalThis as { PublicKeyCredential?: unknown }).PublicKeyCredential;
+    },
+  };
+}
+
+const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+test('the passkey offer fetches a fresh challenge before the kit\'s runs out, and stops with its signal', async (t) => {
+  const b = browser();
+  t.after(b.restore);
+  const s = server(() => [200, { publicKey: { challenge: 'AAAA', timeout: 120 } }]);
+  const stop = new AbortController();
+  const offer = createSignInApi({ fetch: s.fetch }).offerPasskey(stop.signal);
+  await wait(200);
+  assert.ok(s.sent.length >= 3, `${s.sent.length} challenges`);
+  assert.ok(b.offers.slice(0, -1).every((signal) => signal.aborted));
+  stop.abort();
+  assert.equal(await offer, null);
+  const asked = s.sent.length;
+  await wait(150);
+  assert.equal(s.sent.length, asked);
+});
+
+test('the passkey offer keeps a challenge that names no lifetime for five minutes', async (t) => {
+  const b = browser();
+  t.after(b.restore);
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const s = server(() => [200, { publicKey: { challenge: 'AAAA' } }]);
+  const stop = new AbortController();
+  const offer = createSignInApi({ fetch: s.fetch }).offerPasskey(stop.signal);
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  await new Promise((done) => setImmediate(done));
+  t.mock.timers.tick(4 * 60_000);
+  await new Promise((done) => setImmediate(done));
+  assert.equal(s.sent.length, 1);
+  t.mock.timers.tick(31_000);
+  await new Promise((done) => setImmediate(done));
+  assert.equal(s.sent.length, 2);
+  stop.abort();
+  assert.equal(await offer, null);
+});
+
+test('a device that already holds one of the passkeys answers passkeyExists', async (t) => {
+  const b = browser({
+    make: () => {
+      throw new DOMException('excluded', 'InvalidStateError');
+    },
+  });
+  t.after(b.restore);
+  const s = server(() => [200, { publicKey: { challenge: 'AAAA', user: { id: 'AAAA' } } }]);
+  const r = await createSignInApi({ fetch: s.fetch }).addPasskey('Laptop');
+  assert.deepEqual(r, { ok: false, status: 0, error: 'passkeyExists' });
+});
+
+test('a passkey prompt the person closes answers cancelled', async (t) => {
+  const b = browser({
+    make: () => {
+      throw new DOMException('closed', 'NotAllowedError');
+    },
+  });
+  t.after(b.restore);
+  const s = server(() => [200, { publicKey: { challenge: 'AAAA', user: { id: 'AAAA' } } }]);
+  const r = await createSignInApi({ fetch: s.fetch }).addPasskey('Laptop');
+  assert.deepEqual(r, { ok: false, status: 0, error: 'cancelled' });
 });

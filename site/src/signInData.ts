@@ -147,13 +147,12 @@ export function demoKit(scene: DemoScene = "signedIn"): SignInApi & { leave(url:
   // A new lasting way in wants a sign-in from moments ago.
   async function lasting<T>(work: () => SignInResult<T>): Promise<SignInResult<T>> {
     if (!fresh) {
-      const yes =
-        waiting.size > 0 &&
-        (await new Promise<boolean>((done) => {
-          resume = done;
-          tell({ asking: true });
-        }));
-      if (!yes) return no("signInAgain", 403, { askPassword: true });
+      if (waiting.size === 0) return no("signInAgain", 403, { askPassword: true });
+      const yes = await new Promise<boolean>((done) => {
+        resume = done;
+        tell({ asking: true });
+      });
+      if (!yes) return no("reauthCancelled", 403);
     }
     return work();
   }
@@ -207,7 +206,7 @@ export function demoKit(scene: DemoScene = "signedIn"): SignInApi & { leave(url:
       sessions = sessions.filter((s) => s.id !== id);
       return change({});
     },
-    startTwoFactor: () => lasting(() => ok({ secret: "JBSWY3DPEHPK3PXPJBSWY3DP", uri: "otpauth://totp/GlimStone:owner?secret=JBSWY3DPEHPK3PXPJBSWY3DP&issuer=GlimStone" })),
+    startTwoFactor: () => lasting(() => ok({ secret: "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP", uri: "otpauth://totp/GlimStone:owner?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP&issuer=GlimStone" })),
     async confirmTwoFactor(code) {
       if (code !== "123456") return no("wrongCode", 401);
       Object.assign(me, { twoFactor: true, recoveryLeft: 10 });

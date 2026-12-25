@@ -11,15 +11,19 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **`SettingsNav` caps its page by itself.** Give `.glim-settings-column` to any other page made of labels and controls, and drop a width of your own.
 - **Check `twoFactor.setupTitle` in your `SignInTileText`.** It is the word on a button too, such as "Set up two-factor".
 - **An `InstanceCard` logo given as an address shows as its shape in black or white.** Hand in a logo cut out of its background, or its tile turns into a solid block. For an app that is not one of yours, pass its logo's colour as `brand` (on `FortressApp` too).
+- **Give the sign-in tile its new words.** `SignInTileText` takes `twoFactor.offCode` ("Code from the app or a recovery code") and `errors.passkeyExists`, and drops `twoFactor.scan`. `SignInReauthText` takes `throttled`.
+- **A cancelled password question answers `reauthCancelled`,** not `signInAgain`. If your own code calls the sign-in client, let it pass without a message.
 
 ## ✨ Added
 
 - **On a phone you set a time with two wheels.** In windows up to 600 px, `TimePicker` and `TimeRangePicker` open a sheet with one wheel for the hours and one for the minutes. The new time counts once you press Apply. Wider windows keep the clock face.
 - **`GlimTimePicker` brings the same to Compose,** with wheels on a phone and the clock face on a tablet.
+- **`CopyField` can show its value whole.** With `wrap` the value breaks onto more lines, centred over its button, instead of scrolling in its field.
 - **A button that asks before it deletes tells your app when it asks.** Pass `onArm` to `ConfirmButton` or inside `ask`, in Vue also as `@arm`, and the words beside it can say what the second press does.
 
 ## 🎨 Design
 
+- **The two-factor window is calmer.** The key to type in stands centred under the QR code without a label, and the sentence above the code is gone.
 - **The sign-in card is empty until you set something up,** with a picture and three buttons: Set a password, Set up two-factor and Add a passkey. Each one gets its row once it is set up.
 - **Settings stay readable in a very wide window.** A page of settings grows to 1100 px and leaves the rest free, so a switch stands near its name. Lists still use the whole width.
 - **A greyed control shakes when you press it,** a button, a switch with its words or a field. Nothing else happens, since nothing was sent.
@@ -34,6 +38,14 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **The clock face stays on the screen in Firefox** on pages that read from right to left.
 - **Escape closes a sheet over a window first,** and the window stays open.
 - **The keyboard keeps its place in the sign-in card** when a button leaves it, such as after you set a password.
+- **Only the owner sees Remove password,** since nobody else may remove it.
+- **A passkey works on a sign-in page left open for a while.** The page fetches a fresh challenge before the old one runs out.
+- **The key for two-factor shows whole** on a phone and on a wide screen.
+- **The field that turns two-factor off has room for a recovery code,** and its label says you can use one.
+- **Adding a passkey on a device that already has one says so.**
+- **Too many wrong passwords in the password question say to wait a minute.**
+- **A passkey without a name is called Passkey,** and you can rename it with the field left empty.
+- **Cancel in the password question closes it quietly.**
 
 ## 5.3.6 - 2026-12-24
 

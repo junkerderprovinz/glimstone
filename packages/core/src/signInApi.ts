@@ -55,8 +55,12 @@ export const SIGN_IN_ERRORS = [
 ] as const;
 export type SignInErrorCode = (typeof SIGN_IN_ERRORS)[number];
 
-/** What went wrong before the kit could answer: the network, or a passkey prompt the person closed. */
-export type SignInClientError = "offline" | "cancelled";
+/**
+ * What went wrong before the kit could answer or took the change: the network,
+ * a passkey prompt the person closed, a device that already holds a passkey
+ * for the app, or the password question the person cancelled.
+ */
+export type SignInClientError = "offline" | "cancelled" | "passkeyExists" | "reauthCancelled";
 
 /** The codes a trip to a sign-in service comes back with, as `?signin=` on the return path. */
 export const SIGN_IN_REDIRECTS = [
@@ -298,7 +302,7 @@ export interface SignInReauth {
   set(password: string): void;
   /** Confirms the password, and the waiting change runs again. */
   submit(): Promise<void>;
-  /** The waiting change answers with its `signInAgain`. */
+  /** The waiting change answers `reauthCancelled`, which needs no words since the person chose it. */
   cancel(): void;
 }
 
@@ -323,7 +327,7 @@ export interface SignInApi {
   /**
    * Lets the browser offer a passkey in the password field and signs in with
    * the one picked. `null` when the browser offers none here, or the offer
-   * ended with `signal`.
+   * ended with `signal`. A fresh challenge takes over before the kit's runs out.
    */
   offerPasskey(signal: AbortSignal): Promise<SignInResult<{ visitor: SignInVisitor }> | null>;
   logout(): Promise<SignInResult<Json>>;
@@ -409,6 +413,11 @@ function toB64(b: ArrayBuffer): string {
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+/** How long the kit's passkey challenge lives where its options name no timeout. */
+const PASSKEY_OFFER_MS = 5 * 60_000;
+/** How long before the challenge runs out the offer fetches a fresh one. */
+const PASSKEY_RENEW_EARLY_MS = 30_000;
+
 const withIds = (list: unknown) => ((list as { id: string }[] | undefined) ?? []).map((c) => ({ ...c, id: fromB64(c.id) }));
 
 function credentialJson(c: PublicKeyCredential): Json {
@@ -472,13 +481,13 @@ function createReauth(confirm: (password: string) => Promise<SignInResult<Json>>
   };
   // Two changes that both want the password share one question.
   let pending: Promise<boolean> | null = null;
-  const ask = (): Promise<boolean> => {
-    if (listeners.size === 0) return Promise.resolve(false);
+  const ask = (): Promise<"confirmed" | "cancelled" | "unasked"> => {
+    if (listeners.size === 0) return Promise.resolve("unasked");
     pending ??= new Promise<boolean>((resolve) => {
       waiting = resolve;
       update({ asking: true, password: "", error: null });
     }).finally(() => (pending = null));
-    return pending;
+    return pending.then((confirmed) => (confirmed ? "confirmed" : "cancelled"));
   };
   return { reauth, ask };
 }
@@ -512,7 +521,11 @@ export function createSignInApi(options: SignInApiOptions = {}): SignInApi {
 
   async function call<T>(method: string, path: string, body?: unknown, pick: (b: Json) => T = (b) => b as T): Promise<SignInResult<T>> {
     let r = await send(method, path, body);
-    if (r.body.error === "signInAgain" && r.body.askPassword === true && path !== "me/confirm" && (await ask())) r = await send(method, path, body);
+    if (r.body.error === "signInAgain" && r.body.askPassword === true && path !== "me/confirm") {
+      const answer = await ask();
+      if (answer === "cancelled") return { ok: false, status: r.status, error: "reauthCancelled" };
+      if (answer === "confirmed") r = await send(method, path, body);
+    }
     if (r.status < 200 || r.status >= 300) return failure(r.status, r.body);
     if (method !== "GET") changed.forEach((fn) => fn());
     return { ok: true, value: pick(r.body) };
@@ -537,22 +550,34 @@ export function createSignInApi(options: SignInApiOptions = {}): SignInApi {
     loginCode: (code) => call("POST", "login/totp", { code: code.trim() }),
     async offerPasskey(signal) {
       const pk = globalThis.PublicKeyCredential;
-      if (!pk?.isConditionalMediationAvailable || !(await pk.isConditionalMediationAvailable()) || signal.aborted) return null;
-      const start = await call<{ publicKey: Json }>("POST", "login/passkey/options", {});
-      if (!start.ok || signal.aborted) return null;
-      const key = start.value.publicKey;
-      let cred: Credential | null;
-      try {
-        cred = await navigator.credentials.get({
-          mediation: "conditional",
-          signal,
-          publicKey: { ...key, challenge: fromB64(key.challenge as string), allowCredentials: withIds(key.allowCredentials) } as PublicKeyCredentialRequestOptions,
-        });
-      } catch {
-        return null;
+      if (!pk?.isConditionalMediationAvailable || !(await pk.isConditionalMediationAvailable())) return null;
+      // The kit's challenge lives as long as its timeout says, so a page left open fetches a fresh one shortly before it runs out.
+      while (!signal.aborted) {
+        const start = await call<{ publicKey: Json }>("POST", "login/passkey/options", {});
+        if (!start.ok || signal.aborted) return null;
+        const key = start.value.publicKey;
+        const life = typeof key.timeout === "number" && key.timeout > 0 ? key.timeout : PASSKEY_OFFER_MS;
+        const round = new AbortController();
+        const renew = () => round.abort();
+        signal.addEventListener("abort", renew);
+        const timer = setTimeout(renew, Math.max(life - PASSKEY_RENEW_EARLY_MS, life / 2));
+        let cred: Credential | null = null;
+        try {
+          cred = await navigator.credentials.get({
+            mediation: "conditional",
+            signal: round.signal,
+            publicKey: { ...key, challenge: fromB64(key.challenge as string), allowCredentials: withIds(key.allowCredentials) } as PublicKeyCredentialRequestOptions,
+          });
+        } catch {
+          // The round's own signal tells an offer that ran out from one the browser gave up on.
+        } finally {
+          clearTimeout(timer);
+          signal.removeEventListener("abort", renew);
+        }
+        if (cred) return call("POST", "login/passkey", credentialJson(cred as PublicKeyCredential));
+        if (!round.signal.aborted) return null;
       }
-      if (!cred) return null;
-      return call("POST", "login/passkey", credentialJson(cred as PublicKeyCredential));
+      return null;
     },
     logout: () => call("POST", "logout", {}),
     resetCode: () => call("POST", "reset-code", {}),
@@ -587,7 +612,9 @@ export function createSignInApi(options: SignInApiOptions = {}): SignInApi {
             excludeCredentials: withIds(key.excludeCredentials),
           } as PublicKeyCredentialCreationOptions,
         });
-      } catch {
+      } catch (e) {
+        // The browser refuses with InvalidStateError when one of excludeCredentials already lives on the device.
+        if (e instanceof DOMException && e.name === "InvalidStateError") return { ok: false, status: 0, error: "passkeyExists" };
         cred = null;
       }
       if (!cred) return { ok: false, status: 0, error: "cancelled" };

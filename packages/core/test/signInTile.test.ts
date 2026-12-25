@@ -24,8 +24,12 @@ import {
   signInCardGlyphKey,
   signInCardNotice,
   signInCardWaiting,
+  signInPasskeyName,
+  signInPasswordActions,
   signInPasswordAsks,
   signInPasswordElsewhere,
+  signInReauthError,
+  signInReauthTextEn,
   signInTileCards,
   signInTileTextEn as text,
   signInWaysIn,
@@ -357,6 +361,71 @@ test('a passkey the browser does not make leaves the window open with the reason
   assert.equal(flow.state().window?.kind, 'addPasskey');
   assert.deepEqual(flow.state().said, { ok: false, message: text.errors.cancelled });
   assert.equal(flow.state().refusal?.hook, 'passkey-add');
+});
+
+test('a device that already holds a passkey for the app says so under the form', async () => {
+  const { api } = kit({ addPasskey: async () => no('passkeyExists', 0) });
+  const { flow } = tile(api);
+  await flow.refresh();
+  flow.askAddPasskey();
+  await flow.addPasskey();
+  assert.deepEqual(flow.state().said, { ok: false, message: 'This device already has a passkey for this app.' });
+});
+
+test('a passkey saved without a name goes by the app\'s word for one, and renames to it when the field stays empty', async () => {
+  const renamed: string[] = [];
+  const unnamed = { id: 'p1', name: '', created: '', rpID: 'app.example', synced: false, here: true };
+  const { api } = kit({
+    passkeys: async () => ok([unnamed]),
+    renamePasskey: async (_, name) => {
+      renamed.push(name);
+      return ok({});
+    },
+  });
+  const { flow, said } = tile(api);
+  await flow.refresh();
+  assert.equal(signInPasskeyName(text, unnamed), 'Passkey');
+  flow.askRenamePasskey('p1');
+  await flow.renamePasskey();
+  assert.equal(flow.state().invalid, null);
+  assert.deepEqual(renamed, ['Passkey']);
+  assert.deepEqual(said, [['success', text.passkeys.renamed]]);
+  await flow.remove('passkey', 'p1');
+  assert.deepEqual(said.at(-1), ['success', text.passkeys.removed]);
+});
+
+test('Remove password is the owner\'s alone, and stays for everyone where the kit names no owner', async () => {
+  const ids = async (me: Partial<SignInMe>) => {
+    const { api } = kit({ me: async () => ok({ ...ME, ...me } as SignInMe) });
+    const { flow } = tile(api);
+    await flow.refresh();
+    return signInPasswordActions(text, flow.state(), SIGN_IN_TILE_KEYS, flow).map((a) => a.id);
+  };
+  assert.deepEqual(await ids({ owner: true }), ['ask-remove-password', 'edit-password']);
+  assert.deepEqual(await ids({ owner: false }), ['edit-password']);
+  assert.deepEqual(await ids({ owner: undefined }), ['ask-remove-password', 'edit-password']);
+});
+
+test('a cancelled password question leaves the change refused without a word', async () => {
+  const { api } = kit({
+    makeToken: async () => no('reauthCancelled', 403),
+    changeService: async () => no('reauthCancelled', 403),
+    services: async () => ok([{ ...SERVICE, tested: true }]),
+  });
+  const { flow, said } = tile(api);
+  await flow.refresh();
+  flow.askToken();
+  flow.set('name', 'Backup');
+  await flow.makeToken();
+  assert.equal(flow.state().window?.kind, 'newToken');
+  assert.equal(flow.state().refusal?.hook, 'token-make');
+  await flow.setServiceOn('s1', true);
+  assert.equal(flow.state().services?.[0]?.on, false);
+  assert.deepEqual(said, []);
+});
+
+test('too many tries at the password question say to wait', () => {
+  assert.equal(signInReauthError(signInReauthTextEn, 'throttled'), 'Too many tries. Wait a minute, then try again.');
 });
 
 test('a passkey row shows when it was added, and the rest goes into its bubble', () => {

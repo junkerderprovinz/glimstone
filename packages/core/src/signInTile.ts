@@ -138,11 +138,13 @@ export interface SignInTileText {
     turnOff: string;
     /** The button that sets it up, and the title of its window. */
     setupTitle: string;
-    scan: string;
     /** The QR code's name. */
     qr: string;
+    /** The name of the key under the QR code, which stands there without a visible label. */
     key: string;
     code: string;
+    /** The code field in the window that turns it off, which takes a recovery code too. */
+    offCode: string;
     confirm: string;
     sixDigits: string;
     codesTitle: string;
@@ -330,6 +332,7 @@ const ERRORS_EN = {
   setPasswordFirst: "This needs a password of the app’s own first.",
   passkeysUnavailable: "Passkeys don’t work on this address.",
   cancelled: "The browser didn’t make a passkey.",
+  passkeyExists: "This device already has a passkey for this app.",
   passkeyRefused: "The passkey didn’t work. Try again or use your password.",
   passkeyUnknown: "This passkey can’t sign you in here.",
   serviceUnreachable: "The app can’t reach the sign-in service right now.",
@@ -416,10 +419,10 @@ export const signInTileTextEn: SignInTileText = {
     newCodes: "New codes",
     turnOff: "Turn off",
     setupTitle: "Set up two-factor",
-    scan: "Scan the code with your authenticator app, then enter the six digits it shows.",
     qr: "QR code for your authenticator app",
     key: "Key to type in",
     code: "Code from the app",
+    offCode: "Code from the app or a recovery code",
     confirm: "Turn on",
     sixDigits: "The code has six digits.",
     codesTitle: "Recovery codes",
@@ -607,6 +610,8 @@ export interface SignInReauthText {
   show: string;
   hide: string;
   wrong: string;
+  /** Too many wrong passwords, so the kit wants a short wait. */
+  throttled: string;
   /** Said when an admin turned the question off since. */
   off: string;
   failed: string;
@@ -622,6 +627,7 @@ export const signInReauthTextEn: SignInReauthText = {
   show: "Show password",
   hide: "Hide password",
   wrong: "That password is wrong.",
+  throttled: "Too many tries. Wait a minute, then try again.",
   off: "This change wants a fresh sign-in. Sign out and back in, then try again.",
   failed: "That didn’t work. Please try again.",
 };
@@ -635,6 +641,7 @@ export function signInErrorText(words: { errors: SignInErrorText; failed: string
 export function signInReauthError(text: SignInReauthText, error: string | null): string | undefined {
   if (error === null) return undefined;
   if (error === "wrongPassword") return text.wrong;
+  if (error === "throttled") return text.throttled;
   if (error === "confirmOff") return text.off;
   return text.failed;
 }
@@ -1218,6 +1225,29 @@ export function signInServiceActions<G>(text: SignInTileText, s: SignInService, 
   return [{ id: "confirm", label: text.services.confirmAgain, labelKey, busy: state.busy === `service-confirm-${s.id}`, onClick: () => confirm(s.id) }];
 }
 
+/**
+ * The password row's buttons, none while its fields are open. Remove password
+ * is the owner's alone, as the kit allows it, and a kit that sends no `owner`
+ * keeps it for everyone.
+ */
+export function signInPasswordActions(
+  text: SignInTileText,
+  s: SignInTileState,
+  keys: SignInTileLabelKeys,
+  flow: Pick<SignInTileFlow, "askRemovePassword" | "editPassword">,
+): ConnectionAction<never>[] {
+  if (s.editing) return [];
+  const t = text.password;
+  const change = { id: "edit-password", label: t.change, labelKey: keys.change, onClick: flow.editPassword };
+  if (s.me?.owner === false) return [change];
+  return [{ id: "ask-remove-password", label: t.remove, labelKey: keys.removePassword, onClick: flow.askRemovePassword }, change];
+}
+
+/** A passkey's name, or the app's word for one where it was saved without a name. */
+export function signInPasskeyName(text: SignInTileText, p: Pick<SignInPasskey, "name">): string {
+  return p.name.trim() || text.passkeys.fallbackName;
+}
+
 /** What goes off with the password, for the window that removes it. */
 export function passwordGoes(text: SignInTileText, lang: string, s: SignInTileState): string[] {
   const g = text.password.goes;
@@ -1296,11 +1326,13 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
   const text = () => options().text;
   const notify = (message: string, severity: ToastSeverity = "success") => options().notify?.(message, severity);
   const say = (e: SignInFailure) => signInErrorText(text(), e);
+  // The person cancelled the password question, so the change stays refused without a word.
+  const quiet = (e: SignInFailure) => e.error === "reauthCancelled";
   const refuse = (hook: string) => ({ refusal: { hook, count: (state.refusal?.count ?? 0) + 1 } });
   const focusOn = (hook: string) => ({ focus: { hook, count: (state.focus?.count ?? 0) + 1 } });
   // A refusal says why in a toast, unless it is a field's, and shakes what sent it.
   const failed = (e: SignInFailure, hook: string) => {
-    notify(say(e), "fail");
+    if (!quiet(e)) notify(say(e), "fail");
     update(refuse(hook));
   };
   const invalid = (field: SignInTileField, message: string, hook: string) => update({ invalid: { field, message }, ...refuse(hook) });
@@ -1567,7 +1599,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
         const t = text().passkeys;
         const r = await options().api.addPasskey(state.draft.name.trim() || t.fallbackName);
         if (!r.ok) {
-          update({ said: { ok: false, message: say(r) }, ...refuse("passkey-add") });
+          update({ said: quiet(r) ? null : { ok: false, message: say(r) }, ...refuse("passkey-add") });
           return;
         }
         flow.close();
@@ -1582,9 +1614,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
       run("passkey-rename", async () => {
         const w = state.window;
         if (w?.kind !== "renamePasskey") return;
-        const name = state.draft.name.trim();
-        if (!name) return invalid("name", text().services.missing, "passkey-rename");
-        const r = await options().api.renamePasskey(w.id, name);
+        const r = await options().api.renamePasskey(w.id, state.draft.name.trim() || text().passkeys.fallbackName);
         if (!r.ok) return failed(r, "passkey-rename");
         flow.close();
         notify(text().passkeys.renamed);
@@ -1661,14 +1691,16 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
         update({ formTest: { busy: true }, said: null });
         const saved = stored === null ? await api.addService({ provider: w.provider, ...body }) : await api.changeService(stored, body);
         const report = (message: string) => update({ formTest: { tone: "danger", title: message }, said: { ok: false, message }, ...refuse("service-test") });
+        const hushed = () => update({ formTest: undefined, ...refuse("service-test") });
         if (!saved.ok) {
+          if (quiet(saved)) return hushed();
           if (saved.error === "secretAgain" || saved.error === "secretMissing") update({ invalid: { field: "secret", message: say(saved) } });
           return report(say(saved));
         }
         stored = saved.value.service.id;
         const check = await api.checkService(stored);
-        if (!check.ok) return report(check.error === "notFound" ? say(check) : fill(t.unreachable, { address: d.issuer.trim() }));
-        await testAt(stored, "service-test", d.role || state.roles.serviceRole || undefined, (e) => report(say(e)));
+        if (!check.ok) return quiet(check) ? hushed() : report(check.error === "notFound" ? say(check) : fill(t.unreachable, { address: d.issuer.trim() }));
+        await testAt(stored, "service-test", d.role || state.roles.serviceRole || undefined, (e) => (quiet(e) ? hushed() : report(say(e))));
       }),
     saveService: () =>
       run("service-save", async () => {
@@ -1696,7 +1728,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
       if (state.rowTests[id]?.busy) return;
       update({ rowTests: { ...state.rowTests, [id]: { busy: true } } });
       const role = state.services?.find((s) => s.id === id)?.role;
-      await testAt(id, `service-test-${id}`, role || undefined, (e) => update({ rowTests: { ...state.rowTests, [id]: { tone: "danger", title: say(e) } } }));
+      await testAt(id, `service-test-${id}`, role || undefined, (e) => update({ rowTests: { ...state.rowTests, [id]: quiet(e) ? {} : { tone: "danger", title: say(e) } } }));
     },
     async setServiceOn(id, on) {
       const before = state.services;
@@ -1706,7 +1738,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
       if (!r.ok) {
         update({ services: before });
         if (r.error === "serviceUntested") notify(text().services.mustTest, "warn");
-        else notify(say(r), "fail");
+        else if (!quiet(r)) notify(say(r), "fail");
         update(refuse(`service-on-${id}`));
         return;
       }

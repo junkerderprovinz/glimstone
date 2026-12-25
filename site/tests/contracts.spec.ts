@@ -9864,6 +9864,79 @@ test.describe("SignInTile", () => {
     await expect(footOf(page).locator(".glim-btn")).toHaveText(["Add a passkey"]);
   });
 
+  // Two-factor set up in the demo, whose password is "letmein" and whose code is 123456.
+  async function twoFactorSetup(page: Page) {
+    await footOf(page).getByRole("button", { name: "Set up two-factor" }).click();
+    const ask = dialog(page, "Your password, please");
+    await ask.getByLabel("Password", { exact: true }).fill("letmein");
+    await ask.getByRole("button", { name: "Continue" }).click();
+    return dialog(page, "Set up two-factor");
+  }
+
+  for (const [width, height] of [
+    [412, 915],
+    [1280, 800],
+  ] as const) {
+    test(`[signin-tile-key] the key to type in shows whole and centred under the QR code, without a visible label, at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await open(page, "/components/sign-in-tile");
+      const setup = await twoFactorSetup(page);
+      const key = setup.getByRole("textbox", { name: "Key to type in" });
+      await expect(key).toHaveText("JBSW Y3DP EHPK 3PXP JBSW Y3DP EHPK 3PXP");
+      await expect(setup.getByText("Key to type in")).toHaveCount(0);
+      await expect(setup.locator(".glim-signin-tile-text")).toHaveCount(0);
+      await expect(setup.getByRole("button", { name: "Copy" })).toBeVisible();
+      const fit = await key.evaluate((el) => {
+        const body = el.closest(".glim-signin-tile-body")!.getBoundingClientRect();
+        const box = el.getBoundingClientRect();
+        return {
+          whole: el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight,
+          inside: box.left >= body.left && box.right <= body.right,
+          off: Math.abs(box.left + box.width / 2 - (body.left + body.width / 2)),
+        };
+      });
+      expect(fit.whole).toBe(true);
+      expect(fit.inside).toBe(true);
+      expect(fit.off).toBeLessThan(1.5);
+    });
+  }
+
+  test("[signin-tile-off-code] the field that turns two-factor off names a recovery code and has room for one", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const setup = await twoFactorSetup(page);
+    await setup.getByLabel("Code from the app").fill("123456");
+    await setup.getByRole("button", { name: "Turn on" }).click();
+    await dialog(page, "Recovery codes").getByRole("button", { name: "I’ve saved the codes" }).click();
+    await rowOf(page, "twoFactor").getByRole("button", { name: "Turn off" }).click();
+    const off = dialog(page, "Turn off two-factor");
+    const code = off.getByLabel("Code from the app or a recovery code");
+    await code.fill("7K2M9-QW4XR");
+    expect(await code.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  });
+
+  test("[signin-tile-passkey-unnamed] a passkey left without a name goes by Passkey, and saving it so is no error", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    await cardOf(page, "signIn").getByRole("button", { name: "Rename" }).click();
+    const rename = dialog(page, "Rename the passkey");
+    await rename.getByRole("textbox").fill("");
+    await expect(rename.getByRole("textbox")).toHaveAttribute("placeholder", "Passkey");
+    await rename.getByRole("button", { name: "Save" }).click();
+    await expect(rename).toHaveCount(0);
+    await expect(said(page)).toHaveText("Passkey renamed.");
+    await expect(cardOf(page, "signIn").locator(".glim-signin-tile-rows--under .glim-connection-name")).toHaveText(["Passkey"]);
+  });
+
+  test("[signin-tile-reauth-cancel] Cancel in the password question leaves the change undone without a word", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    await footOf(page).getByRole("button", { name: "Set up two-factor" }).click();
+    const ask = dialog(page, "Your password, please");
+    await ask.getByRole("button", { name: "Cancel" }).click();
+    await expect(ask).toHaveCount(0);
+    await expect(dialog(page, "Set up two-factor")).toHaveCount(0);
+    await page.waitForTimeout(300);
+    await expect(said(page)).toHaveText("Nothing yet");
+  });
+
   test("[signin-tile-refused] a refused change shakes the button that sent it", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const button = footOf(page).getByRole("button", { name: "Set up two-factor" });

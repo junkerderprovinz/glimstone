@@ -18,6 +18,8 @@ import {
   SIGN_IN_TILE_ROWS,
   SIGN_IN_TOKEN_LIVES,
   signInDevice,
+  signInPasskeyName,
+  signInPasswordActions,
   signInRedirectAddress,
   signInScopeItems,
   signInServiceActions,
@@ -284,14 +286,7 @@ function PasswordRow(props: RowProps) {
       status={fill(t().hint, { min: s().offer?.minPassword ?? 12 })}
       text={rowText(own.text)}
       data-signin-row="password"
-      actions={
-        s().editing
-          ? []
-          : [
-              { id: "ask-remove-password", label: t().remove, labelKey: keys().removePassword, onClick: flow.askRemovePassword },
-              { id: "edit-password", label: t().change, labelKey: keys().change, onClick: flow.editPassword },
-            ]
-      }
+      actions={signInPasswordActions(own.text, s(), keys(), flow)}
     />
   );
 }
@@ -392,13 +387,13 @@ function PasskeyRows(props: RowProps) {
         <For each={s().passkeys}>
           {(p) => (
             <ConnectionRow
-              name={p.name}
+              name={signInPasskeyName(own.text, p)}
               mark={glyphFor(keys().passkey)}
               status={passkeyFacts(own.text, p, when).added}
               text={rowText(own.text, t().rename)}
               labelKeys={{ edit: keys().rename, remove: keys().remove }}
               onEdit={() => flow.askRenamePasskey(p.id)}
-              onRemove={() => ask("passkey", p.id, p.name)}
+              onRemove={() => ask("passkey", p.id, signInPasskeyName(own.text, p))}
             >
               <p class="glim-connection-status">{passkeyFacts(own.text, p, when).more}</p>
             </ConnectionRow>
@@ -704,7 +699,9 @@ function TileWindow(props: { ctx: Ctx }) {
           return (
             <Window title={setup() ? t().setupTitle : t().offTitle} text={words()} closeOnBackdrop={false} onClose={flow.close} actions={actions()}>
               <div class="glim-signin-tile-body">
-                <p class="glim-signin-tile-text">{setup() ? t().scan : t().offText}</p>
+                <Show when={!setup()}>
+                  <p class="glim-signin-tile-text">{t().offText}</p>
+                </Show>
                 <Show when={qr()}>
                   {(code) => (
                     <svg class="glim-signin-tile-qr" viewBox={`-2 -2 ${code().size + 4} ${code().size + 4}`} role="img" aria-label={t().qr}>
@@ -712,19 +709,13 @@ function TileWindow(props: { ctx: Ctx }) {
                     </svg>
                   )}
                 </Show>
-                <Show when={setupWindow()}>
-                  {(v) => (
-                    <FieldRow label={t().key}>
-                      <CopyField value={v().secret.replace(/(.{4})(?=.)/g, "$1 ")} text={copyText()} />
-                    </FieldRow>
-                  )}
-                </Show>
-                <FieldRow label={t().code}>
+                <Show when={setupWindow()}>{(v) => <CopyField wrap label={t().key} value={v().secret.replace(/(.{4})(?=.)/g, "$1 ")} text={copyText()} />}</Show>
+                <FieldRow label={setup() ? t().code : t().offCode}>
                   <TextField
                     inputmode={setup() ? "numeric" : "text"}
                     autocomplete="one-time-code"
                     spellcheck={false}
-                    width="short"
+                    width={setup() ? "short" : "medium"}
                     value={s().draft.code}
                     onInput={(e) => flow.set("code", e.currentTarget.value)}
                     onKeyDown={enter(() => void run())}
@@ -777,7 +768,7 @@ function TileWindow(props: { ctx: Ctx }) {
             >
               <div class="glim-signin-tile-body">
                 <FieldRow label={t().name} hint={t().nameHint}>
-                  <TextField value={s().draft.name} onInput={(e) => flow.set("name", e.currentTarget.value)} onKeyDown={enter(() => void run())} error={err("name")} />
+                  <TextField value={s().draft.name} placeholder={t().fallbackName} onInput={(e) => flow.set("name", e.currentTarget.value)} onKeyDown={enter(() => void run())} error={err("name")} />
                 </FieldRow>
                 <Said said={s().said} />
               </div>

@@ -16,6 +16,8 @@ import {
   SIGN_IN_TILE_KEYS,
   SIGN_IN_TILE_ROWS,
   signInDevice,
+  signInPasskeyName,
+  signInPasswordActions,
   signInServiceActions,
   signInServiceBadge,
   signInServiceLabel,
@@ -142,14 +144,7 @@ const glyph = (key: string) => glyphFor(key) as Component;
 // The words of a row's own buttons: a service's test, edit and remove, and a passkey's rename in place of edit.
 const rowText = (edit = props.text.services.edit) => ({ test: props.text.services.test, edit, remove: props.text.remove });
 
-const passwordActions = computed<ConnectionAction[]>(() => {
-  if (s.value.editing) return [];
-  const t = props.text.password;
-  return [
-    { id: "ask-remove-password", label: t.remove, labelKey: keys.value.removePassword, onClick: flow.askRemovePassword },
-    { id: "edit-password", label: t.change, labelKey: keys.value.change, onClick: flow.editPassword },
-  ];
-});
+const passwordActions = computed<ConnectionAction[]>(() => signInPasswordActions(props.text, s.value, keys.value, flow));
 const twoFactorActions = computed<ConnectionAction[]>(() => {
   const t = props.text.twoFactor;
   return [
@@ -241,13 +236,13 @@ const fitFoot = leavingRef(watchButtonRowFit);
               <ConnectionRow
                 v-for="p in s.passkeys"
                 :key="p.id"
-                :name="p.name"
+                :name="signInPasskeyName(text, p)"
                 :mark="glyph(keys.passkey)"
                 :status="passkeyFacts(text, p, when).added"
                 :text="rowText(text.passkeys.rename)"
                 :label-keys="{ edit: keys.rename, remove: keys.remove }"
                 :on-edit="() => flow.askRenamePasskey(p.id)"
-                :on-remove="() => ask('passkey', p.id, p.name)"
+                :on-remove="() => ask('passkey', p.id, signInPasskeyName(text, p))"
               >
                 <p class="glim-connection-status">{{ passkeyFacts(text, p, when).more }}</p>
               </ConnectionRow>
