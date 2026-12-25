@@ -110,7 +110,7 @@ export interface SignInTileProps {
   time?: (iso: string) => string;
   /** Rows of the app's own at the end of the sign-in card, such as the address people reach it at. */
   children?: JSX.Element;
-  /** Ways in of the app's own, such as unlocking with a fingerprint, as rows after the passkeys. */
+  /** Ways in of the app's own, such as unlocking with a fingerprint or face, as rows after the passkeys. */
   ways?: JSX.Element;
   /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
   belowSignIn?: JSX.Element;

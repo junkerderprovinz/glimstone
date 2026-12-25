@@ -9782,7 +9782,7 @@ test.describe("SignInTile", () => {
     const body = cardOf(page, "signIn", name).locator(".glim-signin-tile-body");
     await expect(body.locator("> .glim-empty .glim-empty-title")).toHaveText("No password yet");
     await expect(body.locator("> .glim-field-row-group .glim-field-row-label")).toHaveText(["Address"]);
-    await expect(body.locator("> .glim-signin-tile-rows > .glim-connection")).toHaveAttribute("aria-label", "Unlock with fingerprint");
+    await expect(body.locator("> .glim-signin-tile-rows > .glim-connection")).toHaveAttribute("aria-label", "Biometric unlock");
     expect(await body.evaluate((e) => [...e.children].map((c) => c.classList[0]))).toEqual(["glim-empty", "glim-signin-tile-rows", "glim-field-row-group", "glim-signin-tile-foot"]);
     await expect(footOf(page, name).getByRole("button", { name: "Set a password" })).toBeFocused();
   });
@@ -9859,9 +9859,9 @@ test.describe("SignInTile", () => {
   test("[signin-tile-own-ways] a way in of the app's own is a row after the passkeys", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const rows = cardOf(page, "signIn", "SignInTileSwitch").locator(".glim-signin-tile-rows").first();
-    const own = rows.locator("> .glim-connection", { hasText: "Unlock with fingerprint" });
+    const own = rows.locator("> .glim-connection", { hasText: "Biometric unlock" });
     await expect(own).toHaveCount(1);
-    expect(await rows.evaluate((r) => r.lastElementChild?.getAttribute("aria-label"))).toBe("Unlock with fingerprint");
+    expect(await rows.evaluate((r) => r.lastElementChild?.getAttribute("aria-label"))).toBe("Biometric unlock");
     await expect(own.getByRole("switch")).toHaveCount(1);
     const tile = async (l: Locator) => l.locator(".glim-connection-tile").first().evaluate((e) => e.getBoundingClientRect().width);
     expect(await tile(own)).toBe(await tile(rowOf(page, "passkeys", "SignInTileSwitch")));

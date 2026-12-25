@@ -65,7 +65,7 @@ import type { ConnectionAction } from "./windowParts";
 // tile reads what it shows itself; the app hands in the client and its words.
 // The default slot holds rows of the app's own at the end of the sign-in card,
 // such as the address people reach it at. The slot `ways` holds ways in of the
-// app's own, such as unlocking with a fingerprint, as rows after the passkeys.
+// app's own, such as unlocking with a fingerprint or face, as rows after the passkeys.
 // The slot `below-sign-in` holds a card
 // of the app's own right under it, such as its encryption, and the cards after
 // it move one hue on.

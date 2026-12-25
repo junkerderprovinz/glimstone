@@ -15,7 +15,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **Give the sign-in tile its new words.** `SignInTileText` takes `twoFactor.offCode` ("Code from the app or a recovery code") and `errors.passkeyExists`, and drops `twoFactor.scan`. `SignInReauthText` takes `throttled`.
 - **Map `passkey` to `IconPasskey`** in your own glyph resolver, so the passkey rows and the "Sign in with a passkey" button wear the phone with the key. An unlock row of your own wears `IconFingerprint`.
 - **A settings row label of your own size goes.** `.glim-field-row-label` is 14 px everywhere, so drop any `font-size` you set on it.
-- **A way in of your own that sits among the settings rows,** such as unlocking with a fingerprint, moves to `ways` as a `ConnectionRow` with `IconFingerprint` as its mark and its `Toggle` as `control`.
+- **A way in of your own that sits among the settings rows,** such as unlocking with a fingerprint or face, moves to `ways` as a `ConnectionRow` with `IconFingerprint` as its mark and its `Toggle` as `control`.
 - **A cancelled password question answers `reauthCancelled`,** not `signInAgain`. If your own code calls the sign-in client, let it pass without a message.
 
 ## ✨ Added
@@ -23,7 +23,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **On a phone you set a time with two wheels.** In windows up to 600 px, `TimePicker` and `TimeRangePicker` open a sheet with one wheel for the hours and one for the minutes. The new time counts once you press Apply. Wider windows keep the clock face.
 - **`GlimTimePicker` brings the same to Compose,** with wheels on a phone and the clock face on a tablet.
 - **`CopyField` can show its value whole.** With `wrap` the value breaks onto more lines instead of scrolling in its field. Its button stands beside it where the line has room and under it where it has not, and the line stays in the middle.
-- **The sign-in card takes ways in of your own.** Hand rows to `ways` on `SignInTile` (in Vue the slot `ways`, in Svelte the snippet `ways`), such as unlocking with a fingerprint, and they stand after the passkeys in the same shape.
+- **The sign-in card takes ways in of your own.** Hand rows to `ways` on `SignInTile` (in Vue the slot `ways`, in Svelte the snippet `ways`), such as unlocking with a fingerprint or face, and they stand after the passkeys in the same shape.
 - **A button that asks before it deletes tells your app when it asks.** Pass `onArm` to `ConfirmButton` or inside `ask`, in Vue also as `@arm`, and the words beside it can say what the second press does.
 
 ## 🎨 Design
