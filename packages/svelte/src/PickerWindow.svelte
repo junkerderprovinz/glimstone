@@ -182,7 +182,7 @@
                 <li style={css(pickTileStyle(item.mark))}>
                   <ReadmeButton
                     brand="house"
-                    parts={[{ name: item.label, sub: item.sub, onClick: item.status ? undefined : () => onPick(item.id) }]}
+                    parts={[{ name: item.label, onClick: item.status ? undefined : () => onPick(item.id) }]}
                     soonLabel={item.status}
                     current={item.id === selected}
                     mark={isTileMark(item.mark) ? brand : (item.mark as Snippet | undefined)}

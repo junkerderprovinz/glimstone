@@ -6,10 +6,10 @@ import { FOLDER_ELSEWHERE, FOLDER_SILENT, FOLDER_START, browseFolders, makeFolde
 import { glyph } from "../vue/glyph";
 
 const PLACES: FolderWindowPlace[] = [
-  { path: "volume:wd-8f3a/", label: "Backup disk", sub: "USB drive", mark: glyph("IconTabStorage") },
-  { path: "nas:", label: "Family NAS", sub: "SFTP", mark: glyph("IconServer") },
-  { path: "cabin:", label: "Cabin Pi", sub: "SFTP", mark: glyph("IconServer") },
-  { path: "/mnt/disks/usb", label: "USB stick", sub: "Not plugged in", mark: glyph("IconTabStorage"), whole: true },
+  { path: "volume:wd-8f3a/", label: "Backup disk", mark: glyph("IconTabStorage") },
+  { path: "nas:", label: "Family NAS", mark: glyph("IconServer") },
+  { path: "cabin:", label: "Cabin Pi", mark: glyph("IconServer") },
+  { path: "/mnt/disks/usb", label: "USB stick", mark: glyph("IconTabStorage"), whole: true },
 ];
 
 const start = ref<string | null>(null);

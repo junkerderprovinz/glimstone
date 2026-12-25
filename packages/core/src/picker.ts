@@ -39,10 +39,8 @@ export interface PickGroup {
 /** One tile. `M` is the framework's own kind of glyph, for a choice that has no brand. */
 export interface PickItem<M = unknown> {
   id: string;
-  /** The short name shown, which is also the tile's accessible name with `sub`. */
+  /** The short name shown, which is also the tile's accessible name. */
   label: string;
-  /** What kind of thing it is, such as "Windows share" beside SMB, as the tile's second line under the pointer. */
-  sub?: string;
   /** A brand's TileMark, or one of the app's glyphs, which lights up in the accent. */
   mark?: M | TileMark;
   /** The group it stands in. Without one it stands after the groups. */
@@ -99,8 +97,8 @@ export function pickMatches(query: string, names: readonly string[]): boolean {
 /**
  * The sections a picker shows for a query: one per group in the order given,
  * an untitled one after them for tiles outside every group, and only those
- * the query leaves a tile in. The search reads the name and its second line,
- * the id and the item's own words.
+ * the query leaves a tile in. The search reads the name, the id and the
+ * item's own words.
  */
 export function pickSections<I extends PickItem>(
   items: readonly I[],
@@ -110,7 +108,7 @@ export function pickSections<I extends PickItem>(
 ): PickSection<I>[] {
   const order = (a: I, b: I) =>
     Number(!!a.last) - Number(!!b.last) || a.label.localeCompare(b.label, lang, { sensitivity: "base" });
-  const found = items.filter((item) => pickMatches(query, [item.label, item.sub ?? "", item.id, ...(item.terms ?? [])]));
+  const found = items.filter((item) => pickMatches(query, [item.label, item.id, ...(item.terms ?? [])]));
   const known = new Set(groups.map((g) => g.id));
   const sections: PickSection<I>[] = groups.map((g) => ({
     id: g.id,

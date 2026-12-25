@@ -75,10 +75,10 @@ test("a provider wears its brand's mark, and one without the app's glyph", () =>
   assert.equal(items[1]!.mark, 'glyph:wire');
 });
 
-test('the name, its kind and the search words carry over into the tile', () => {
+test('the name and the search words carry over into the tile, and its kind joins the search words', () => {
   const { items } = catalogPicker(tunnels, { ids: ['aero', 'wire'], titles, glyph, lang: 'en' });
   assert.deepEqual(items[0], { id: 'aero', label: 'Aero', group: 'commercial', terms: ['aeronet'], mark: 'glyph:aero' });
-  assert.equal(items[1]!.sub, 'Tunnel');
+  assert.deepEqual(items[1]!.terms, ['Tunnel']);
 });
 
 test("the app's own words win, and the catalog's name stays findable beside a translated one", () => {

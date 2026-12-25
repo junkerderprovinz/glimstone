@@ -625,7 +625,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "picker-pick", keys: ["Enter"], when: "A tile is clicked, or Enter is pressed in a search that leaves one tile", then: "onPick receives that tile's id." },
       { id: "picker-arrows", keys: ["ArrowDown", "ArrowRight", "ArrowUp", "Home", "End"], when: "Focus is in the search or on a tile", then: "ArrowDown goes from the search to the first tile, the arrows move across the grid, and up from the first row goes back to the search." },
       { id: "picker-form", when: "The app passes a form after a pick", then: "The form takes the tiles' place with its first field focused, and Cancel, Back and the form's actions stand in the foot. Back brings the tiles back." },
-      { id: "picker-sub", when: "A tile has a second line", then: "The short name stands alone at rest, the second line joins it under the pointer, and both are the button's name." },
+      { id: "picker-sub", when: "A tile is shown", then: "It carries its mark and its short name and no second line. What kind of thing it is goes into the words the search finds it by." },
       { id: "picker-tip", when: "A tile has a tooltip and no hint", then: "The words show in the bubble under the pointer and on keyboard focus, with no (i) on the tile." },
       { id: "picker-search-clear", when: "The search holds a query", then: "A grey button of its own empties it and gives the focus back, and the browser's own clear button is hidden." },
       { id: "picker-search-fits", when: "The placeholder is longer than the field", then: "It ends in an ellipsis inside the field." },

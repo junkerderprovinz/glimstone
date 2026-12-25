@@ -874,10 +874,11 @@ test('a removal goes by its id and says so by name', async () => {
   assert.deepEqual(said, [['success', text.tokens.revoked]]);
 });
 
-test('the picker marks a service that is set up and puts the other service last', () => {
+test('the picker marks a service that is set up in its tooltip and puts the other service last', () => {
   const catalog = { groups: ['selfHosted'], entries: [{ id: 'pocket-id', name: 'Pocket ID', group: 'selfHosted' }, { id: 'authelia', name: 'Authelia', group: 'selfHosted' }] };
   const { items } = signInServicePicker(catalog, text, 'en', [SERVICE], (e) => e?.id ?? 'glyph');
-  assert.deepEqual(items.map((i) => [i.id, i.sub]), [['authelia', undefined], ['pocket-id', 'set up'], ['custom', 'OpenID Connect']]);
+  assert.deepEqual(items.map((i) => [i.id, i.tip]), [['authelia', undefined], ['pocket-id', 'set up'], ['custom', undefined]]);
+  assert.deepEqual(items[2]!.terms, ['OpenID Connect']);
   assert.equal(items[2]!.last, true);
 });
 

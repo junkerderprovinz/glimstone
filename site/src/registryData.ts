@@ -32,7 +32,10 @@ export function registryPicker<M>(glyph: (name: string) => M) {
     titles: TITLES,
     glyph: (entry) => glyph(entry.glyph ?? "IconDatabase"),
     lang: "en",
-    own: (entry) => ({ sub: HOSTS[entry.id] ?? "Your own address", last: entry.id === "other" }),
+    own: (entry) => {
+      const host = HOSTS[entry.id];
+      return { ...(host && { terms: [host] }), last: entry.id === "other" };
+    },
   });
 }
 

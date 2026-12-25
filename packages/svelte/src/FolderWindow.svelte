@@ -218,7 +218,7 @@
         <li style={css(pickTileStyle(p.mark))}>
           <ReadmeButton
             brand="house"
-            parts={[{ name: p.label, sub: p.sub, onClick: () => (p.whole ? onPick(p.path) : void go(p.path)) }]}
+            parts={[{ name: p.label, onClick: () => (p.whole ? onPick(p.path) : void go(p.path)) }]}
             mark={isTileMark(p.mark) ? brand : (p.mark as Snippet | undefined)}
             markClass={pickMarkClass(p.mark)}
           />

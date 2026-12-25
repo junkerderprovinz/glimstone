@@ -50,11 +50,11 @@ export const NIMBO_MARK: TileMark = {
 /** The places, with the framework's own glyphs for the tiles without a brand. */
 export function storageItems<M>(glyph: (name: string) => M) {
   return [
-    { id: "folder", label: "Folder", sub: "On this server's disks", group: "server", mark: FOLDER_MARK },
+    { id: "folder", label: "Folder", group: "server", mark: FOLDER_MARK },
     { id: "usb", label: "USB disk", group: "server", status: "Not plugged in", mark: glyph("IconServer") },
-    { id: "smb", label: "SMB", sub: "Windows share", group: "network", mark: glyph("IconNetwork") },
-    { id: "nfs", label: "NFS", sub: "Unix share", group: "network", mark: glyph("IconNetwork") },
-    { id: "nimbo", label: "Nimbo", sub: "Cloud drive", group: "cloud", mark: NIMBO_MARK },
+    { id: "smb", label: "SMB", group: "network", mark: glyph("IconNetwork") },
+    { id: "nfs", label: "NFS", group: "network", mark: glyph("IconNetwork") },
+    { id: "nimbo", label: "Nimbo", group: "cloud", mark: NIMBO_MARK },
     { id: "webdav", label: "WebDAV", group: "cloud", status: "Needs a direct address", mark: glyph("IconCloud") },
     { id: "s3", label: "Custom S3", group: "cloud", last: true, mark: glyph("IconCloud") },
   ];

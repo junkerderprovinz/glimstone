@@ -189,7 +189,7 @@ export function FolderWindow(props: FolderWindowProps) {
               <li style={pickTileStyle(p.mark) as JSX.CSSProperties | undefined}>
                 <ReadmeButton
                   brand="house"
-                  parts={[{ name: p.label, sub: p.sub, onClick: () => (p.whole ? props.onPick(p.path) : void go(p.path)) }]}
+                  parts={[{ name: p.label, onClick: () => (p.whole ? props.onPick(p.path) : void go(p.path)) }]}
                   mark={isTileMark(p.mark) ? <BrandMark svg={p.mark.svg} hover={p.mark.hover} /> : (p.mark as JSX.Element)}
                   markClass={pickMarkClass(p.mark)}
                 />

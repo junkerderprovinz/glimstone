@@ -34,7 +34,7 @@ test.describe("PickerWindow", () => {
       );
     expect(sections).toEqual([
       { title: "Services", names: ["Apprise", "Discord", "Gotify", "Healthchecks.io", "Matrix", "ntfy", "Shoutrrr", "Slack"] },
-      { title: "Email and webhooks", names: ["Email SMTP", "Webhook"] },
+      { title: "Email and webhooks", names: ["Email", "Webhook"] },
     ]);
   });
 
@@ -69,7 +69,7 @@ test.describe("PickerWindow", () => {
       probe.remove();
       return colour;
     });
-    expect(await fill("Email SMTP")).toBe(accent);
+    expect(await fill("Email")).toBe(accent);
   });
 
   test("[picker-still] no sheen crosses a lit tile", async ({ page }) => {
@@ -84,9 +84,9 @@ test.describe("PickerWindow", () => {
     await show(page);
     const height = await picker(page).evaluate((card) => card.getBoundingClientRect().height);
     await search(page).fill("mail");
-    await expect.poll(() => names(page)).toEqual(["Email SMTP"]);
+    await expect.poll(() => names(page)).toEqual(["Email"]);
     await search(page).fill("smtp");
-    await expect.poll(() => names(page)).toEqual(["Email SMTP"]);
+    await expect.poll(() => names(page)).toEqual(["Email"]);
     await search(page).fill("pushover");
     await expect.poll(() => names(page)).toEqual(["Shoutrrr"]);
     expect(await picker(page).evaluate((card) => card.getBoundingClientRect().height)).toBeCloseTo(height, 0);
@@ -156,11 +156,11 @@ test.describe("PickerWindow", () => {
     await expect(stage(page, "PickerWindowForm").locator("output")).toHaveText("Saved: Gotify at https://push.example.org");
   });
 
-  test("[picker-sub] a tile's second line names what kind of thing it is, under the pointer", async ({ page }) => {
+  test("[picker-sub] a tile carries its mark and its name, and no second line", async ({ page }) => {
     await show(page);
-    const email = picker(page).getByRole("button", { name: "Email SMTP", exact: true });
+    const email = picker(page).getByRole("button", { name: "Email", exact: true });
     await expect(email.locator(".glim-readme-btn-name")).toHaveText("Email");
-    await expect(email.locator(".glim-readme-btn-sub")).toHaveText("SMTP");
+    await expect(picker(page).locator(".glim-readme-btn-sub")).toHaveCount(0);
   });
 
   test("[picker-tip] a tile with a tooltip shows it under the pointer and carries no (i)", async ({ page }) => {
@@ -410,18 +410,18 @@ test.describe("PickerWindow states", () => {
 
     await places(page).getByRole("searchbox").fill("");
     await page.keyboard.press("ArrowDown");
-    expect(await focused(page)).toBe("Folder On this server's disks");
+    expect(await focused(page)).toBe("Folder");
     await page.keyboard.press("ArrowRight");
-    expect(await focused(page)).toBe("NFS Unix share");
+    expect(await focused(page)).toBe("NFS");
   });
 
   test("[picker-selected] Back from the form marks the tile picked before and puts the focus on it", async ({ page }) => {
     await showPlaces(page);
-    await places(page).getByRole("button", { name: "SMB Windows share" }).click();
+    await places(page).getByRole("button", { name: "SMB", exact: true }).click();
     const form = page.getByRole("dialog", { name: "SMB" });
     await expect(form.getByRole("textbox", { name: "Path" })).toBeVisible();
     await form.getByRole("button", { name: "Back" }).click();
-    const smb = places(page).getByRole("button", { name: "SMB Windows share" });
+    const smb = places(page).getByRole("button", { name: "SMB", exact: true });
     await expect(smb).toHaveAttribute("aria-current", "true");
     await expect(smb).toBeFocused();
     await expect(places(page).locator('[aria-current="true"]')).toHaveCount(1);
@@ -429,7 +429,7 @@ test.describe("PickerWindow states", () => {
 
   test("[picker-mark-hover] a mark brings its own class and shows its hover drawing on the lit tile", async ({ page }) => {
     await showPlaces(page);
-    const folder = places(page).getByRole("button", { name: "Folder On this server's disks" });
+    const folder = places(page).getByRole("button", { name: "Folder", exact: true });
     const box = folder.locator(".glim-readme-btn-mark");
     await expect(box).toHaveClass(/glim-demo-folder-mark/);
     await expect(box.locator(".glim-mark-rest")).toBeVisible();
@@ -441,7 +441,7 @@ test.describe("PickerWindow states", () => {
 
   test("[picker-wordmark] a wordmark stands alone where a tile's mark starts, and the tile keeps its name for the search and the screen reader", async ({ page }) => {
     await showPlaces(page);
-    const nimbo = places(page).getByRole("button", { name: "Nimbo Cloud drive", exact: true });
+    const nimbo = places(page).getByRole("button", { name: "Nimbo", exact: true });
     await expect(nimbo.locator(".glim-readme-btn-name")).toBeHidden();
     await expect(nimbo.locator(".glim-readme-btn-mark")).toHaveClass(/glim-readme-btn-mark--wordmark/);
     for (const dir of ["ltr", "rtl"]) {
@@ -458,7 +458,7 @@ test.describe("PickerWindow states", () => {
       expect(box.width, dir).toBeGreaterThan(tile.width * 0.8);
     }
     await places(page).getByRole("searchbox").fill("nimbo");
-    await expect(places(page).locator(".glim-provider-pick button.glim-readme-btn")).toHaveAccessibleName("Nimbo Cloud drive");
+    await expect(places(page).locator(".glim-provider-pick button.glim-readme-btn")).toHaveAccessibleName("Nimbo");
   });
 
   test("[picker-mark-edge] a mark drawn to the edge of its box keeps the soft edge its box would shave", async ({ page }) => {
@@ -469,34 +469,27 @@ test.describe("PickerWindow states", () => {
     expect(await best.locator(".glim-readme-btn-mark svg").first().evaluate((svg) => getComputedStyle(svg).overflow)).toBe("visible");
   });
 
-  test("[picker-wordmark-lit] a wordmark tile lights up in its colour, and its wordmark rises in the tile's ink above the second line", async ({ page }) => {
+  test("[picker-wordmark-lit] a wordmark tile lights up in its colour, and its wordmark turns the tile's ink where it stands", async ({ page }) => {
     await open(page, "/components/picker-window", { motion: "off" });
     await stage(page, "PickerWindowStates").getByRole("button", { name: "Choose a place" }).click();
-    const nimbo = places(page).getByRole("button", { name: "Nimbo Cloud drive", exact: true });
+    const nimbo = places(page).getByRole("button", { name: "Nimbo", exact: true });
     const rest = await drawn(nimbo);
     await nimbo.hover();
-    await expect(nimbo.locator(".glim-readme-btn-sub")).toHaveCSS("opacity", "0.9");
     expect(await nimbo.evaluate((b) => getComputedStyle(b).backgroundColor)).toBe("rgb(11, 107, 203)");
     expect(await nimbo.locator("svg").evaluate((svg) => getComputedStyle(svg).stroke)).toBe("rgb(255, 255, 255)");
     const lit = await drawn(nimbo);
-    expect(lit.mark.top).toBeLessThan(rest.mark.top);
+    expect(Math.abs(lit.mark.top - rest.mark.top)).toBeLessThan(1.5);
     expect(Math.abs(lit.mark.left - rest.mark.left)).toBeLessThan(1.5);
-    expect(lit.mark.bottom).toBeLessThanOrEqual(lit.sub.top);
-    expect(lit.mark.top).toBeGreaterThanOrEqual(lit.tile.top);
   });
 });
 
-/** Where a tile's wordmark is drawn, its box, and the line of its second line, in page pixels. */
+/** Where a tile's wordmark is drawn, and its box, in page pixels. */
 const drawn = (tile: Locator) =>
   tile.evaluate((b) => {
     const rect = (el: Element) => {
       const { left, right, top, bottom, width } = el.getBoundingClientRect();
       return { left, right, top, bottom, width };
     };
-    // The second line's box reaches past its line to keep the descenders, so its line starts below the padding.
-    const sub = b.querySelector(".glim-readme-btn-sub")!;
-    const line = rect(sub);
-    line.top += parseFloat(getComputedStyle(sub).paddingTop);
     // Firefox bounds a stroked path generously, so the drawing is placed from its own box in the viewBox,
     // which the SVG scales into its element as preserveAspectRatio's default does.
     const svg = b.querySelector<SVGSVGElement>(".glim-readme-btn-mark svg")!;
@@ -516,7 +509,7 @@ const drawn = (tile: Locator) =>
       top: top + (own.y - half - view.y) * scale,
       bottom: top + (own.y + own.height + half - view.y) * scale,
     };
-    return { tile: rect(b), box: rect(b.querySelector(".glim-readme-btn-mark")!), mark, sub: line };
+    return { tile: rect(b), box: rect(b.querySelector(".glim-readme-btn-mark")!), mark };
   });
 
 test.describe("PickerWindow geometry", () => {

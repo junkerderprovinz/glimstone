@@ -5,10 +5,10 @@ import { FOLDER_ELSEWHERE, FOLDER_SILENT, FOLDER_START, browseFolders, makeFolde
 import { Glyph } from "../glyph";
 
 const PLACES: FolderWindowPlace[] = [
-  { path: "volume:wd-8f3a/", label: "Backup disk", sub: "USB drive", mark: <Glyph name="IconTabStorage" /> },
-  { path: "nas:", label: "Family NAS", sub: "SFTP", mark: <Glyph name="IconServer" /> },
-  { path: "cabin:", label: "Cabin Pi", sub: "SFTP", mark: <Glyph name="IconServer" /> },
-  { path: "/mnt/disks/usb", label: "USB stick", sub: "Not plugged in", mark: <Glyph name="IconTabStorage" />, whole: true },
+  { path: "volume:wd-8f3a/", label: "Backup disk", mark: <Glyph name="IconTabStorage" /> },
+  { path: "nas:", label: "Family NAS", mark: <Glyph name="IconServer" /> },
+  { path: "cabin:", label: "Cabin Pi", mark: <Glyph name="IconServer" /> },
+  { path: "/mnt/disks/usb", label: "USB stick", mark: <Glyph name="IconTabStorage" />, whole: true },
 ];
 
 export default function FolderWindowBasic() {

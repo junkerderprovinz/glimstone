@@ -193,7 +193,7 @@ function openPlace(place: FolderWindowPlace) {
     <!-- Drives and remotes cannot be walked to, so they stand as tiles and open like any folder. -->
     <ul v-if="places.length > 0" class="glim-provider-pick" :aria-label="text.places">
       <li v-for="p in places" :key="p.path" :style="pickTileStyle(p.mark)">
-        <ReadmeButton brand="house" :parts="[{ name: p.label, sub: p.sub, onClick: () => openPlace(p) }]" :mark-class="pickMarkClass(p.mark)">
+        <ReadmeButton brand="house" :parts="[{ name: p.label, onClick: () => openPlace(p) }]" :mark-class="pickMarkClass(p.mark)">
           <template v-if="p.mark" #mark>
             <BrandMark v-if="isTileMark(p.mark)" :svg="p.mark.svg" :hover="p.mark.hover" />
             <component :is="p.mark" v-else />

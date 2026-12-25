@@ -183,7 +183,7 @@ export function PickerWindow({
                       <li key={item.id} style={pickTileStyle(item.mark) as CSSProperties | undefined}>
                         <ReadmeButton
                           brand="house"
-                          parts={[{ name: item.label, sub: item.sub, onClick: item.status ? undefined : () => onPick(item.id) }]}
+                          parts={[{ name: item.label, onClick: item.status ? undefined : () => onPick(item.id) }]}
                           soonLabel={item.status}
                           current={item.id === selected}
                           mark={isTileMark(item.mark) ? <BrandMark svg={item.mark.svg} hover={item.mark.hover} /> : item.mark}

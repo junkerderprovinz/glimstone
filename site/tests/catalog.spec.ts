@@ -77,12 +77,12 @@ test.describe("A catalog in a PickerWindow", () => {
     expect(await fill("WebDAV")).toBe(accent);
   });
 
-  test("[catalog-search] the search finds providers by their own words across groups, and a kind stands as the second line", async ({ page }) => {
+  test("[catalog-search] the search finds providers by their own words across groups and by their kind", async ({ page }) => {
     await show(page);
     await search(page).fill("webdav");
     await expect.poll(() => names(page)).toEqual(["Nextcloud", "OpenCloud", "ownCloud", "OxiCloud", "WebDAV"]);
     await search(page).fill("windows");
-    await expect.poll(() => names(page)).toEqual(["SMB Windows share"]);
+    await expect.poll(() => names(page)).toEqual(["SMB"]);
   });
 
   test("[catalog-pick] a pick closes the window and hands back the provider's id", async ({ page }) => {
@@ -153,12 +153,12 @@ test.describe("The registry catalog in a PickerWindow", () => {
       { title: "In a cloud account", count: count("cloud") },
       { title: "Self-hosted", count: count("selfHosted") },
     ]);
-    expect(found.at(-1)?.names.at(-1)).toBe("Other registry Your own address");
+    expect(found.at(-1)?.names.at(-1)).toBe("Other registry");
   });
 
   test("[registry-hover] a multicoloured logo shows its one-colour drawing on the lit tile", async ({ page }) => {
     await show(page);
-    const tile = picker(page).getByRole("button", { name: "GitLab registry.gitlab.com", exact: true });
+    const tile = picker(page).getByRole("button", { name: "GitLab", exact: true });
     await expect(tile.locator(".glim-mark-hover")).toBeHidden();
     await tile.hover();
     await expect(tile.locator(".glim-mark-hover")).toBeVisible();
@@ -169,7 +169,7 @@ test.describe("The registry catalog in a PickerWindow", () => {
   test("[registry-search] a registry is found by its host, and a pick hands back its id", async ({ page }) => {
     const search = await show(page);
     await search.fill("ghcr.io");
-    await expect.poll(() => names(page)).toEqual(["GitHub ghcr.io"]);
+    await expect.poll(() => names(page)).toEqual(["GitHub"]);
     await search.press("Enter");
     await expect(picker(page)).toHaveCount(0);
     await expect(stage(page, "PickerWindowRegistries").locator("output")).toHaveText("Picked: GitHub");

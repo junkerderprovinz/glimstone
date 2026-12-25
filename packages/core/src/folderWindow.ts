@@ -33,8 +33,6 @@ export interface FolderListing {
 export interface FolderPlace<M = unknown> {
   path: string;
   label: string;
-  /** What kind of place it is, as the tile's second line under the pointer. */
-  sub?: string;
   mark?: M | TileMark;
   /** Picked as it is instead of opened, such as a drive that is not plugged in. */
   whole?: boolean;

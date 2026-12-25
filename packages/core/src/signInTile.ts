@@ -924,9 +924,9 @@ export function signInServicePicker<M>(
     titles: Object.fromEntries(catalog.groups.map((g) => [g, t.group])),
     glyph,
     lang,
-    own: (e) => (setUp.has(e.id) ? { sub: t.saved } : undefined),
+    own: (e) => (setUp.has(e.id) ? { tip: t.saved } : undefined),
   });
-  const own: PickItem<M> = { id: OWN_SIGN_IN_SERVICE, label: t.own, sub: t.ownSub, hint: t.ownHint, mark: glyph(null), last: true };
+  const own: PickItem<M> = { id: OWN_SIGN_IN_SERVICE, label: t.own, terms: [t.ownSub], hint: t.ownHint, mark: glyph(null), last: true };
   if (catalog.groups[0] !== undefined) own.group = catalog.groups[0];
   return { items: [...items, own], groups };
 }

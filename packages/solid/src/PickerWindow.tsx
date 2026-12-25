@@ -175,7 +175,7 @@ export function PickerWindow(props: PickerWindowProps) {
                         <li style={pickTileStyle(item.mark) as JSX.CSSProperties | undefined}>
                           <ReadmeButton
                             brand="house"
-                            parts={[{ name: item.label, sub: item.sub, onClick: item.status ? undefined : () => props.onPick(item.id) }]}
+                            parts={[{ name: item.label, onClick: item.status ? undefined : () => props.onPick(item.id) }]}
                             soonLabel={item.status}
                             current={item.id === props.selected}
                             mark={isTileMark(item.mark) ? <BrandMark svg={item.mark.svg} hover={item.mark.hover} /> : (item.mark as JSX.Element)}

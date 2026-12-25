@@ -154,7 +154,7 @@ const onTileKey = (e: KeyboardEvent) => {
               <li v-for="item in s.items" :key="item.id" :style="pickTileStyle(item.mark)">
                 <ReadmeButton
                   brand="house"
-                  :parts="[{ name: item.label, sub: item.sub, onClick: item.status ? undefined : () => emit('pick', item.id) }]"
+                  :parts="[{ name: item.label, onClick: item.status ? undefined : () => emit('pick', item.id) }]"
                   :soon-label="item.status"
                   :current="item.id === selected"
                   :mark-class="pickMarkClass(item.mark)"
