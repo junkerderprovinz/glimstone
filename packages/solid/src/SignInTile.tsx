@@ -110,6 +110,8 @@ export interface SignInTileProps {
   time?: (iso: string) => string;
   /** Rows of the app's own at the end of the sign-in card, such as the address people reach it at. */
   children?: JSX.Element;
+  /** Ways in of the app's own, such as unlocking with a fingerprint, as rows after the passkeys. */
+  ways?: JSX.Element;
   /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
   belowSignIn?: JSX.Element;
   /** The rainbow position the first card takes. */
@@ -230,7 +232,7 @@ function WaysInCard(props: CardProps & { shown: readonly SignInTileCard[] }) {
     <Card title={componentText(own.lang).signInSwitch.title} hint={view().hint} hueIndex={props.hue} data-signin-card="signIn">
       <div class="glim-signin-tile-body">
         <Show when={view().empty}>{(empty) => <EmptyState nested art={empty().art} title={empty().title} />}</Show>
-        <Show when={view().line || view().form || view().rows.length > 0}>
+        <Show when={view().line || view().form || view().rows.length > 0 || "ways" in own}>
           <div class="glim-signin-tile-rows">
             <Show when={view().line}>{(line) => <p class="glim-signin-tile-text">{line()}</p>}</Show>
             <Show when={has("password")}>
@@ -245,6 +247,7 @@ function WaysInCard(props: CardProps & { shown: readonly SignInTileCard[] }) {
             <Show when={has("passkeys")}>
               <PasskeyRows ctx={props.ctx} />
             </Show>
+            {own.ways}
           </div>
         </Show>
         <Show when={view().asks || props.shown.includes("signIn") || "children" in own}>

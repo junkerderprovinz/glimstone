@@ -64,7 +64,9 @@ import type { ConnectionAction } from "./windowParts";
 // The flow lives in the core and talks to the kit through the client, so the
 // tile reads what it shows itself; the app hands in the client and its words.
 // The default slot holds rows of the app's own at the end of the sign-in card,
-// such as the address people reach it at. The slot `below-sign-in` holds a card
+// such as the address people reach it at. The slot `ways` holds ways in of the
+// app's own, such as unlocking with a fingerprint, as rows after the passkeys.
+// The slot `below-sign-in` holds a card
 // of the app's own right under it, such as its encryption, and the cards after
 // it move one hue on.
 const props = withDefaults(
@@ -170,7 +172,7 @@ const fitFoot = leavingRef(watchButtonRowFit);
     <Card v-if="waysIn.length > 0" :title="switchText.title" :hint="card.hint" :hue-index="hueStart" data-signin-card="signIn">
       <div class="glim-signin-tile-body">
         <EmptyState v-if="card.empty" nested :art="card.empty.art" :title="card.empty.title" />
-        <div v-if="card.line || card.form || card.rows.length > 0" class="glim-signin-tile-rows">
+        <div v-if="card.line || card.form || card.rows.length > 0 || $slots.ways" class="glim-signin-tile-rows">
           <p v-if="card.line" class="glim-signin-tile-text">{{ card.line }}</p>
           <ConnectionRow
             v-if="had"
@@ -248,6 +250,7 @@ const fitFoot = leavingRef(watchButtonRowFit);
               </ConnectionRow>
             </div>
           </template>
+          <slot name="ways" />
         </div>
         <FieldRowGroup v-if="card.asks || waysIn.includes('signIn') || $slots.default">
           <FieldRow v-if="card.asks" :label="text.askPassword.label" :hint="text.askPassword.when" data-signin-row="askPassword">

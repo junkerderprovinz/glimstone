@@ -29,6 +29,8 @@
     time?: (iso: string) => string;
     /** Rows of the app's own at the end of the sign-in card, such as the address people reach it at. */
     children?: Snippet;
+    /** Ways in of the app's own, such as unlocking with a fingerprint, as rows after the passkeys. */
+    ways?: Snippet;
     /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
     belowSignIn?: Snippet;
     /** The rainbow position the first card takes. */
@@ -108,6 +110,7 @@
     onLeave,
     time,
     children,
+    ways,
     belowSignIn,
     hueStart = 0,
     labelKeys,
@@ -293,13 +296,14 @@
         {#if card.empty}
           <EmptyState nested art={card.empty.art} title={card.empty.title} />
         {/if}
-        {#if card.line || card.form || card.rows.length > 0}
+        {#if card.line || card.form || card.rows.length > 0 || ways}
           <div class="glim-signin-tile-rows">
             {#if card.line}<p class="glim-signin-tile-text">{card.line}</p>{/if}
             {#if had}{@render passwordRow()}{/if}
             {#if card.form}{@render passwordForm()}{/if}
             {#if card.rows.includes("twoFactor")}{@render twoFactorRow()}{/if}
             {#if card.rows.includes("passkeys")}{@render passkeyRows()}{/if}
+            {@render ways?.()}
           </div>
         {/if}
         {#if card.asks || waysIn.includes("signIn") || children}

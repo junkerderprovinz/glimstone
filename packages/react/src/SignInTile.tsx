@@ -106,6 +106,8 @@ export interface SignInTileProps {
   time?: (iso: string) => string;
   /** Rows of the app's own at the end of the sign-in card, such as the address people reach it at. */
   children?: ReactNode;
+  /** Ways in of the app's own, such as unlocking with a fingerprint, as rows after the passkeys. */
+  ways?: ReactNode;
   /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
   belowSignIn?: ReactNode;
   /** The rainbow position the first card takes. */
@@ -177,7 +179,7 @@ export function SignInTile(props: SignInTileProps) {
   return (
     <div ref={root} data-glim="SignInTile" className="glim-signin-tile">
       {waysIn.length > 0 && (
-        <WaysInCard ctx={ctx} shown={waysIn} hue={hueStart} app={app}>
+        <WaysInCard ctx={ctx} shown={waysIn} hue={hueStart} app={app} ways={props.ways}>
           {props.children}
         </WaysInCard>
       )}
@@ -218,19 +220,20 @@ function waitingButton({ s, text, keys }: Ctx, card: SignInWaitingCard) {
   return w && { label: w.label, labelKey: keys[w.key] };
 }
 
-function WaysInCard({ ctx, shown, hue, app, children }: { ctx: Ctx; shown: readonly SignInTileCard[]; hue: number; app?: string; children?: ReactNode }) {
+function WaysInCard({ ctx, shown, hue, app, ways, children }: { ctx: Ctx; shown: readonly SignInTileCard[]; hue: number; app?: string; ways?: ReactNode; children?: ReactNode }) {
   const { empty, hint, line, rows, form, asks, foot } = signInWaysIn(ctx, shown);
   return (
     <Card title={componentText(ctx.lang).signInSwitch.title} hint={hint} hueIndex={hue} data-signin-card="signIn">
       <div className="glim-signin-tile-body">
         {empty && <EmptyState nested art={empty.art} title={empty.title} />}
-        {(line || form || rows.length > 0) && (
+        {(line || form || rows.length > 0 || ways) && (
           <div className="glim-signin-tile-rows">
             {line && <p className="glim-signin-tile-text">{line}</p>}
             {rows.includes("password") && <PasswordRow ctx={ctx} />}
             {form && <PasswordForm ctx={ctx} had={rows.includes("password")} />}
             {rows.includes("twoFactor") && <TwoFactorRow ctx={ctx} />}
             {rows.includes("passkeys") && <PasskeyRows ctx={ctx} />}
+            {ways}
           </div>
         )}
         {(asks || shown.includes("signIn") || children) && (
