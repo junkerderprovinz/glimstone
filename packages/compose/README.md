@@ -115,7 +115,8 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   a phone a press opens a sheet with a wheel for the hours and one for the
   minutes, and Apply hands the time over. In a window from 600dp on it opens a
   clock face under the field. `minuteStep` sets how far the minutes move, and a
-  screen reader sets each wheel without the swipe.
+  screen reader sets each wheel without the swipe. The label is also the
+  sheet's title, so give the picker one that names the thing, such as "Time".
 - `GlimConfirmButton` asks before an action that cannot be undone: the first
   press turns its words into the question, the second does it, and it falls
   back by itself after four seconds. It rests like the buttons around it.

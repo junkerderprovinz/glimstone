@@ -5,7 +5,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -17,6 +16,7 @@ import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -24,6 +24,12 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
+import androidx.compose.ui.node.DrawModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.currentValueOf
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
@@ -111,7 +117,8 @@ fun Modifier.glimSurface(
 /**
  * The focus ring: [width] of [color] standing [gap] off the outline, as
  * `outline-offset` draws it. The corner follows the shape out by the offset,
- * and a square corner stays square.
+ * and a square corner stays square. It shows only while the keys are in use,
+ * as `:focus-visible` does.
  */
 fun Modifier.glimFocusRing(
     visible: Boolean,
@@ -119,11 +126,30 @@ fun Modifier.glimFocusRing(
     color: Color,
     width: Dp = GlimFocusRingWidth,
     gap: Dp = 2.dp,
-): Modifier = if (!visible) this else drawWithContent {
-    drawContent()
-    val out = gap.toPx() + width.toPx() / 2
-    val ring = glimOutline(if (radius > 0) radius + out.toDp().value else 0f)
-    translate(-out, -out) {
-        drawPath(outline(ring, Size(size.width + out * 2, size.height + out * 2)), color, style = Stroke(width.toPx()))
+): Modifier = if (!visible) this else this then FocusRingElement(radius, color, width, gap)
+
+private data class FocusRingElement(val radius: Float, val color: Color, val width: Dp, val gap: Dp) :
+    ModifierNodeElement<FocusRingNode>() {
+    override fun create() = FocusRingNode(radius, color, width, gap)
+
+    override fun update(node: FocusRingNode) {
+        node.radius = radius
+        node.color = color
+        node.width = width
+        node.gap = gap
+    }
+}
+
+private class FocusRingNode(var radius: Float, var color: Color, var width: Dp, var gap: Dp) :
+    Modifier.Node(), DrawModifierNode, CompositionLocalConsumerModifierNode {
+    override fun ContentDrawScope.draw() {
+        drawContent()
+        // A window hands focus to its first control when a finger opens it, and that is no reason for a ring.
+        if (currentValueOf(LocalInputModeManager).inputMode != InputMode.Keyboard) return
+        val out = gap.toPx() + width.toPx() / 2
+        val ring = glimOutline(if (radius > 0) radius + out.toDp().value else 0f)
+        translate(-out, -out) {
+            drawPath(outline(ring, Size(size.width + out * 2, size.height + out * 2)), color, style = Stroke(width.toPx()))
+        }
     }
 }
