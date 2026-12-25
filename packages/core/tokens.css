@@ -5145,7 +5145,6 @@
     flex-direction: column;
     gap: var(--space-2);
   }
-  .glim-signin-tile-rows--under { padding-inline-start: var(--space-10); }
   .glim-signin-tile-rows > .glim-field-row-group { padding-block: var(--space-4) var(--space-6); }
   /* A person's passkeys and devices often start alike, "iPhone von ...", so
      their names wrap rather than end in an ellipsis. */
@@ -9576,11 +9575,12 @@
   }
   .glim-copy > .glim-input { flex: 1; }
   /* A value that has to show whole, such as a key to type in (`wrap`), breaks
-     between its groups rather than scrolling. Its button goes under it, since
-     a button beside it would push the value off the middle by its own width,
-     which changes with the label mode. */
+     between its groups rather than scrolling. Its button stands beside it where
+     the line has room and goes under it where it does not, and either way the
+     line stands in the middle. */
   .glim-copy--wrap {
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-4);
   }
   .glim-copy > .glim-copy-value {

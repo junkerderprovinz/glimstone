@@ -232,7 +232,7 @@ const fitFoot = leavingRef(watchButtonRowFit);
           </ConnectionRow>
           <template v-if="card.rows.includes('passkeys')">
             <ConnectionRow :name="text.passkeys.title" :mark="glyph(keys.passkey)" :status="text.passkeys.hint" :text="rowText()" data-signin-row="passkeys" />
-            <div class="glim-signin-tile-rows glim-signin-tile-rows--under">
+            <div class="glim-signin-tile-rows" data-signin-list="passkeys">
               <ConnectionRow
                 v-for="p in s.passkeys"
                 :key="p.id"

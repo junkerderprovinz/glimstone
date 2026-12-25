@@ -19,12 +19,13 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **On a phone you set a time with two wheels.** In windows up to 600 px, `TimePicker` and `TimeRangePicker` open a sheet with one wheel for the hours and one for the minutes. The new time counts once you press Apply. Wider windows keep the clock face.
 - **`GlimTimePicker` brings the same to Compose,** with wheels on a phone and the clock face on a tablet.
-- **`CopyField` can show its value whole.** With `wrap` the value breaks onto more lines, centred over its button, instead of scrolling in its field.
+- **`CopyField` can show its value whole.** With `wrap` the value breaks onto more lines instead of scrolling in its field. Its button stands beside it where the line has room and under it where it has not, and the line stays in the middle.
 - **A button that asks before it deletes tells your app when it asks.** Pass `onArm` to `ConfirmButton` or inside `ask`, in Vue also as `@arm`, and the words beside it can say what the second press does.
 
 ## 🎨 Design
 
-- **The two-factor window is calmer.** The key to type in stands centred under the QR code without a label, and the sentence above the code is gone.
+- **The two-factor window is calmer.** The key to type in stands centred under the QR code without a label, with Copy beside it where there is room, and the sentence above the code is gone.
+- **A passkey row is as wide as the rows around it,** no longer indented under Passkeys.
 - **The sign-in card is empty until you set something up,** with a picture and three buttons: Set a password, Set up two-factor and Add a passkey. Each one gets its row once it is set up.
 - **Settings stay readable in a very wide window.** A page of settings grows to 1100 px and leaves the rest free, so a switch stands near its name. Lists still use the whole width.
 - **A greyed control shakes when you press it,** a button, a switch with its words or a field. Nothing else happens, since nothing was sent.

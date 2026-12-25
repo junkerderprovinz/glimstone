@@ -353,7 +353,7 @@ function PasskeyRows({ ctx }: { ctx: Ctx }) {
   return (
     <>
       <ConnectionRow name={t.title} mark={glyphFor(keys.passkey)} status={t.hint} text={rowText(ctx)} data-signin-row="passkeys" />
-      <div className="glim-signin-tile-rows glim-signin-tile-rows--under">
+      <div className="glim-signin-tile-rows" data-signin-list="passkeys">
         {s.passkeys.map((p) => {
           const facts = passkeyFacts(text, p, when);
           return (

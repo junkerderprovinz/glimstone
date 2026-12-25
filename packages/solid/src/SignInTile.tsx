@@ -383,7 +383,7 @@ function PasskeyRows(props: RowProps) {
   return (
     <>
       <ConnectionRow name={t().title} mark={glyphFor(keys().passkey)} status={t().hint} text={rowText(own.text)} data-signin-row="passkeys" />
-      <div class="glim-signin-tile-rows glim-signin-tile-rows--under">
+      <div class="glim-signin-tile-rows" data-signin-list="passkeys">
         <For each={s().passkeys}>
           {(p) => (
             <ConnectionRow

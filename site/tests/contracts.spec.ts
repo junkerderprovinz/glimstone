@@ -9818,7 +9818,11 @@ test.describe("SignInTile", () => {
     await expect(footOf(page).locator(".glim-btn")).toHaveText(["Set up two-factor", "Add a passkey"]);
     await expect(rowOf(page, "passkeys").locator(".glim-btn")).toHaveCount(0);
     await expect(card.locator(".glim-signin-tile-body > .glim-field-row-group > [data-signin-row]")).toHaveCount(1);
-    await expect(card.locator(".glim-signin-tile-rows--under").getByRole("group", { name: "Firefox on Windows" })).toBeVisible();
+    const passkey = card.locator('[data-signin-list="passkeys"]').getByRole("group", { name: "Firefox on Windows" });
+    await expect(passkey).toBeVisible();
+    const [made, password] = [(await passkey.boundingBox())!, (await rowOf(page, "password").boundingBox())!];
+    expect(Math.abs(made.x - password.x)).toBeLessThan(0.5);
+    expect(Math.abs(made.width - password.width)).toBeLessThan(0.5);
     await expect(card.locator(".glim-empty")).toHaveCount(0);
   });
 
@@ -9952,7 +9956,7 @@ test.describe("SignInTile", () => {
     [412, 915],
     [1280, 800],
   ] as const) {
-    test(`[signin-tile-key] the key to type in shows whole and centred under the QR code, without a visible label, at ${width} px`, async ({ page }) => {
+    test(`[signin-tile-key] the key to type in shows whole and centred under the QR code, without a visible label, its Copy beside it where the line has room, at ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await open(page, "/components/sign-in-tile");
       const setup = await twoFactorSetup(page);
@@ -9964,15 +9968,25 @@ test.describe("SignInTile", () => {
       const fit = await key.evaluate((el) => {
         const body = el.closest(".glim-signin-tile-body")!.getBoundingClientRect();
         const box = el.getBoundingClientRect();
+        const copy = el.parentElement!.querySelector(".glim-btn")!.getBoundingClientRect();
+        const beside = copy.top < box.bottom;
+        // Side by side the pair stands in the middle, one under the other each does.
+        const [left, right] = beside ? [box.left, copy.right] : [box.left, box.right];
+        const line = el.parentElement!;
+        const gap = parseFloat(getComputedStyle(line).columnGap) || 0;
         return {
           whole: el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight,
           inside: box.left >= body.left && box.right <= body.right,
-          off: Math.abs(box.left + box.width / 2 - (body.left + body.width / 2)),
+          off: Math.abs((left + right) / 2 - (body.left + body.width / 2)),
+          beside,
+          room: box.width + gap + copy.width <= line.getBoundingClientRect().width + 0.5,
         };
       });
       expect(fit.whole).toBe(true);
       expect(fit.inside).toBe(true);
       expect(fit.off).toBeLessThan(1.5);
+      expect(fit.beside).toBe(fit.room);
+      if (width >= 1280) expect(fit.beside).toBe(true);
     });
   }
 
@@ -9998,7 +10012,7 @@ test.describe("SignInTile", () => {
     await rename.getByRole("button", { name: "Save" }).click();
     await expect(rename).toHaveCount(0);
     await expect(said(page)).toHaveText("Passkey renamed.");
-    await expect(cardOf(page, "signIn").locator(".glim-signin-tile-rows--under .glim-connection-name")).toHaveText(["Passkey"]);
+    await expect(cardOf(page, "signIn").locator('[data-signin-list="passkeys"] .glim-connection-name')).toHaveText(["Passkey"]);
   });
 
   test("[signin-tile-reauth-cancel] Cancel in the password question leaves the change undone without a word", async ({ page }) => {
@@ -10159,7 +10173,7 @@ test.describe("SignInTile", () => {
     await expect(rowOf(page, "passkeys")).toHaveCount(0);
     await expect(footOf(page).getByRole("button", { name: "Add a passkey" })).toBeEnabled();
     await expect(footOf(page).getByRole("button", { name: "Add a passkey" })).toBeFocused();
-    await expect(card.locator(".glim-signin-tile-rows--under")).toHaveCount(0);
+    await expect(card.locator('[data-signin-list="passkeys"]')).toHaveCount(0);
   });
 
   // Plain http on any name but localhost refuses passkeys, and a name under
