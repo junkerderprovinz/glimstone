@@ -28,7 +28,10 @@ import {
   signInPasswordElsewhere,
   signInTileCards,
   signInTileTextEn as text,
+  signInWaysIn,
   SIGN_IN_TILE_CARDS,
+  SIGN_IN_TILE_KEYS,
+  type SignInTileCard,
   type SignInTileOptions,
   type SignInTileState,
 } from '../src/signInTile.ts';
@@ -545,6 +548,146 @@ test('an open app keeps the button of two-factor, passkeys and sessions, greyed,
   const other = tile(signed);
   await other.flow.refresh();
   assert.equal(signInCardWaiting(text, other.flow.state(), 'twoFactor'), null);
+});
+
+// The sign-in card as the tile draws it for an account, out of the cards it is handed.
+async function waysIn(over: Partial<SignInApi> = {}, cards: readonly SignInTileCard[] = SIGN_IN_TILE_CARDS) {
+  const { flow } = tile(kit(over).api, { cards });
+  await flow.refresh();
+  const view = () => signInWaysIn({ text, s: flow.state(), cards, keys: SIGN_IN_TILE_KEYS, flow }, signInTileCards(flow.state(), cards, 'Bravo'));
+  const foot = () => view().foot.map((b) => [b.id, b.label, b.disabled ? b.title : 'ready']);
+  return { flow, view, foot };
+}
+const OPEN: Partial<SignInApi> = { me: async () => ok({ ...ME, via: 'open', password: false, account: undefined }), settings: async () => no('setPasswordFirst', 409) };
+const PASSKEY = { id: 'p1', name: 'Phone', created: '', rpID: 'app.example', synced: false, here: true };
+
+test('a sign-in card with nothing set up shows its picture over a button for each way in', async () => {
+  const { view, foot } = await waysIn(OPEN);
+  assert.deepEqual(view().rows, []);
+  assert.deepEqual(view().empty, { art: 'signin-password', title: 'No password yet' });
+  assert.equal(view().hint, text.password.openHint);
+  assert.equal(view().asks, false);
+  assert.deepEqual(foot(), [
+    ['edit-password', 'Set a password', 'ready'],
+    ['two-factor-set-up', 'Set up two-factor', text.needsPassword.title],
+    ['passkey-ask-add', 'Add a passkey', text.needsPassword.title],
+  ]);
+});
+
+test('a way in moves from the foot to its row once it is set up, and another passkey can always be added', async () => {
+  const password = await waysIn();
+  assert.deepEqual(password.view().rows, ['password']);
+  assert.equal(password.view().empty, null);
+  assert.equal(password.view().hint, undefined);
+  assert.equal(password.view().asks, true);
+  assert.deepEqual(password.foot().map(([id]) => id), ['two-factor-set-up', 'passkey-ask-add']);
+  const both = await waysIn({ me: async () => ok({ ...ME, twoFactor: true }) });
+  assert.deepEqual(both.view().rows, ['password', 'twoFactor']);
+  assert.deepEqual(both.foot().map(([id]) => id), ['passkey-ask-add']);
+  const all = await waysIn({ me: async () => ok({ ...ME, twoFactor: true }), passkeys: async () => ok([PASSKEY]) });
+  assert.deepEqual(all.view().rows, ['password', 'twoFactor', 'passkeys']);
+  assert.deepEqual(all.foot(), [['passkey-ask-add', 'Add a passkey', 'ready']]);
+});
+
+test('an address that refuses passkeys greys Add a passkey with the reason', async () => {
+  const { foot } = await waysIn({ options: async () => ok({ open: false, owner: true, minPassword: 12, signedIn: true, passkeys: false, services: [] }) });
+  assert.deepEqual(foot().at(-1), ['passkey-ask-add', 'Add a passkey', text.passkeys.unavailable]);
+});
+
+test('the open password fields take the place of the empty state and the foot', async () => {
+  const { flow, view } = await waysIn(OPEN);
+  flow.editPassword();
+  assert.equal(view().empty, null);
+  assert.deepEqual(view().foot, []);
+  assert.equal(view().form, true);
+  flow.cancelPassword();
+  assert.equal(view().foot.length, 3);
+  assert.notEqual(view().empty, null);
+});
+
+test('an account from a sign-in service finds its line over the greyed buttons, and none for a password', async () => {
+  const me = async () => ok({ ...ME, via: 'service' as const, service: 's1', password: false, owner: false });
+  const services = async () => ok([{ ...SERVICE, on: true, tested: true }]);
+  const line = 'You sign in through Pocket ID, so this account has no password here.';
+  const { view, foot } = await waysIn({ me, services });
+  assert.equal(view().empty?.title, line);
+  assert.equal(view().line, null);
+  assert.deepEqual(foot(), [
+    ['two-factor-set-up', 'Set up two-factor', text.notLocal.title],
+    ['passkey-ask-add', 'Add a passkey', text.notLocal.title],
+  ]);
+  const kept = await waysIn({ me, services, passkeys: async () => ok([PASSKEY]) });
+  assert.equal(kept.view().line, line);
+  assert.equal(kept.view().empty, null);
+  assert.deepEqual(kept.view().rows, ['passkeys']);
+});
+
+test('a tile without the password takes the title and the picture of the first way in it draws', async () => {
+  const cards = ['twoFactor', 'passkeys'] as const;
+  assert.deepEqual((await waysIn({}, cards)).view().empty, { art: 'signin-two-factor', title: 'Not set up yet' });
+  assert.deepEqual((await waysIn({}, ['passkeys'])).view().empty, { art: 'signin-passkeys', title: 'No passkeys yet' });
+  assert.deepEqual((await waysIn(OPEN, cards)).view().empty, { art: 'signin-two-factor-waiting', title: text.needsPassword.title });
+});
+
+test('a tile with only the question shows its switch once there is a password, and waits for one until then', async () => {
+  const signed = (await waysIn({}, ['askPassword'])).view();
+  assert.equal(signed.asks, true);
+  assert.equal(signed.empty, null);
+  const open = (await waysIn(OPEN, ['askPassword'])).view();
+  assert.equal(open.asks, false);
+  assert.deepEqual(open.empty, { art: 'signin-password-waiting', title: text.needsPassword.title });
+});
+
+test('with the sign-in off the card holds the password and the switch, with no foot', async () => {
+  const settings = async () => ok({ askPassword: true, signIn: false });
+  const off = (await waysIn({ me: async () => ok({ ...ME, via: 'noSignIn' }), settings })).view();
+  assert.deepEqual([off.rows, off.foot, off.empty, off.asks], [['password'], [], null, false]);
+  const bare = (await waysIn({ me: async () => ok({ ...ME, via: 'noSignIn', password: false }), settings })).view();
+  assert.deepEqual([bare.rows, bare.foot, bare.empty], [[], [], null]);
+});
+
+test('a first password closes its fields in the same step that brings its row', async () => {
+  let password = false;
+  const { flow } = tile(kit({ me: async () => ok(password ? ME : { ...ME, via: 'open', password }), setPassword: async () => ((password = true), ok({})) }).api);
+  await flow.refresh();
+  flow.editPassword();
+  flow.set('next', 'a long password');
+  flow.setConfirmed(true);
+  const seen = new Set<string>();
+  flow.subscribe(() => seen.add(`${flow.state().editing} ${flow.state().me?.password}`));
+  await flow.savePassword();
+  assert.deepEqual([...seen], ['true false', 'false true']);
+});
+
+test('what replaces a control that left takes the focus', async () => {
+  let me: SignInMe = ME;
+  const { flow } = tile(kit({ me: async () => ok(me), passkeys: async () => ok([PASSKEY]) }).api);
+  await flow.refresh();
+  const next = () => flow.state().focus?.hook;
+  flow.editPassword();
+  assert.equal(next(), 'current-password');
+  flow.cancelPassword();
+  assert.equal(next(), 'edit-password');
+  await flow.setUpTwoFactor();
+  flow.set('code', '123456');
+  me = { ...ME, twoFactor: true };
+  await flow.confirmTwoFactor();
+  flow.codesSaved();
+  assert.equal(next(), 'two-factor-codes');
+  flow.askTwoFactorOff();
+  flow.set('code', '123456');
+  me = ME;
+  await flow.turnTwoFactorOff();
+  assert.equal(next(), 'two-factor-set-up');
+  await flow.remove('passkey', 'p1');
+  assert.equal(next(), 'passkey-ask-add');
+  flow.askRemovePassword();
+  flow.set('current', 'letmein');
+  me = { ...ME, via: 'open', password: false };
+  await flow.removePassword();
+  assert.equal(next(), 'edit-password');
+  flow.editPassword();
+  assert.equal(next(), 'new-password');
 });
 
 test('a new service hands its newcomers the app\'s ordinary role, and the role goes with the save', async () => {

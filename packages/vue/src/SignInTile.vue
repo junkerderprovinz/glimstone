@@ -10,6 +10,7 @@ import {
   plural,
   removalQuestion,
   sessionFacts,
+  showTileFocus,
   showTileRefusal,
   SIGN_IN_TILE_CARDS,
   SIGN_IN_TILE_KEYS,
@@ -24,9 +25,8 @@ import {
   signInCardArt,
   signInCardNotice,
   signInCardWaiting,
-  signInPasswordAsks,
-  signInPasswordElsewhere,
   signInShortHint,
+  signInWaysIn,
   tokenFacts,
   watchButtonRowFit,
   withApp,
@@ -116,6 +116,12 @@ watch(
   (_, __, onCleanup) => onCleanup(showTileRefusal(s.value.refusal)),
   { flush: "post" },
 );
+const root = shallowRef<HTMLElement | null>(null);
+watch(
+  () => s.value.focus?.count,
+  () => showTileFocus(root.value, s.value.focus),
+  { flush: "post" },
+);
 
 const keys = computed<SignInTileLabelKeys>(() => ({ ...SIGN_IN_TILE_KEYS, ...props.labelKeys }));
 const when = computed(() => props.time ?? signInWhen(props.lang));
@@ -130,9 +136,8 @@ const listHue = computed(() => props.hueStart + (waysIn.value.length > 0 ? 1 : 0
 const notice = (card: SignInWaitingCard) => signInCardNotice(props.text, s.value, card);
 const waiting = (card: SignInWaitingCard) => signInCardWaiting(props.text, s.value, card);
 const switchText = computed(() => componentText(props.lang).signInSwitch);
-const elsewhere = computed(() => signInPasswordElsewhere(props.text, s.value));
-const had = computed(() => !!s.value.me?.password);
-const asks = computed(() => waysIn.value.includes("askPassword") || signInPasswordAsks(s.value, props.cards));
+const card = computed(() => signInWaysIn({ text: props.text, s: s.value, cards: props.cards, keys: keys.value, flow }, waysIn.value));
+const had = computed(() => card.value.rows.includes("password"));
 const glyph = (key: string) => glyphFor(key) as Component;
 // The words of a row's own buttons: a service's test, edit and remove, and a passkey's rename in place of edit.
 const rowText = (edit = props.text.services.edit) => ({ test: props.text.services.test, edit, remove: props.text.remove });
@@ -140,22 +145,18 @@ const rowText = (edit = props.text.services.edit) => ({ test: props.text.service
 const passwordActions = computed<ConnectionAction[]>(() => {
   if (s.value.editing) return [];
   const t = props.text.password;
-  const edit = { id: "edit-password", label: had.value ? t.change : t.add, labelKey: had.value ? keys.value.change : keys.value.setPassword, onClick: flow.editPassword };
-  return had.value ? [{ id: "ask-remove-password", label: t.remove, labelKey: keys.value.removePassword, onClick: flow.askRemovePassword }, edit] : [edit];
+  return [
+    { id: "ask-remove-password", label: t.remove, labelKey: keys.value.removePassword, onClick: flow.askRemovePassword },
+    { id: "edit-password", label: t.change, labelKey: keys.value.change, onClick: flow.editPassword },
+  ];
 });
-const twoFactor = computed(() => {
+const twoFactorActions = computed<ConnectionAction[]>(() => {
   const t = props.text.twoFactor;
-  const why = notice("twoFactor")?.title;
-  const on = !!s.value.me?.twoFactor;
-  const actions: ConnectionAction[] = on
-    ? [
-        { id: "two-factor-codes", label: t.newCodes, labelKey: keys.value.newCodes, busy: s.value.busy === "two-factor-codes", onClick: () => void flow.newCodes() },
-        { id: "ask-two-factor-off", label: t.turnOff, labelKey: keys.value.turnOff, onClick: flow.askTwoFactorOff },
-      ]
-    : [{ id: "two-factor-set-up", label: t.setUp, labelKey: keys.value.setUp, busy: s.value.busy === "two-factor-set-up", disabled: !!why, onClick: () => void flow.setUpTwoFactor() }];
-  return { on, actions, status: why ?? (on ? `${t.codesLeft}: ${plural(props.lang, t.codesLeftValue, s.value.me?.recoveryLeft ?? 0)}` : t.hint) };
+  return [
+    { id: "two-factor-codes", label: t.newCodes, labelKey: keys.value.newCodes, busy: s.value.busy === "two-factor-codes", onClick: () => void flow.newCodes() },
+    { id: "ask-two-factor-off", label: t.turnOff, labelKey: keys.value.turnOff, onClick: flow.askTwoFactorOff },
+  ];
 });
-const noPasskeys = computed(() => notice("passkeys")?.title ?? (s.value.passkeysHere ? undefined : props.text.passkeys.unavailable));
 
 const { confirm, ConfirmHost } = useConfirm({ title: props.text.confirm, cancel: props.text.cancel, confirm: props.text.confirm });
 function ask(what: SignInTileRemoval, id: string, name: string) {
@@ -166,80 +167,77 @@ function ask(what: SignInTileRemoval, id: string, name: string) {
 }
 
 const fitPasswordRow = leavingRef(watchButtonRowFit);
+const fitFoot = leavingRef(watchButtonRowFit);
 </script>
 
 <template>
-  <div data-glim="SignInTile" class="glim-signin-tile">
-    <Card v-if="waysIn.length > 0" :title="switchText.title" :hue-index="hueStart" data-signin-card="signIn">
+  <div ref="root" data-glim="SignInTile" class="glim-signin-tile">
+    <Card v-if="waysIn.length > 0" :title="switchText.title" :hint="card.hint" :hue-index="hueStart" data-signin-card="signIn">
       <div class="glim-signin-tile-body">
-        <div v-if="waysIn.some((c) => c !== 'askPassword' && c !== 'signIn')" class="glim-signin-tile-rows">
-          <template v-if="waysIn.includes('password')">
-            <p v-if="elsewhere" class="glim-signin-tile-text">{{ elsewhere }}</p>
-            <template v-else>
-              <ConnectionRow
-                :name="text.password.title"
-                :mark="glyph(keys.setPassword)"
-                :status="s.me?.via === 'open' ? text.password.openHint : fill(text.password.hint, { min: s.offer?.minPassword ?? 12 })"
-                :text="rowText()"
-                data-signin-row="password"
-                :class="{ 'glim-connection--idle': !had }"
-                :actions="passwordActions"
-              />
-              <FieldRowGroup v-if="s.editing">
-                <FieldRow v-if="had" :label="text.password.current">
-                  <PasswordField autocomplete="current-password" :model-value="s.draft.current" :text="eye" :error="err('current')" @update:model-value="flow.set('current', $event)" />
-                </FieldRow>
-                <FieldRow :label="text.password.next">
-                  <PasswordField
-                    confirm
-                    :model-value="s.draft.next"
-                    :text="eye"
-                    :error="err('next')"
-                    :note="signInShortHint(text.password.shortHint, s.draft.next, s.offer?.minPassword ?? 12)"
-                    @update:model-value="flow.set('next', $event)"
-                    @confirmed-change="flow.setConfirmed"
-                  />
-                </FieldRow>
-                <div :ref="fitPasswordRow" class="glim-signin-tile-foot">
-                  <Button :label="text.cancel" label-key="common.cancel" :glyph="IconCancel" @click="flow.cancelPassword()" />
-                  <Button
-                    :label="text.password.save"
-                    :label-key="keys.savePassword"
-                    tone="accent"
-                    :busy="s.busy === 'save-password'"
-                    :disabled="!s.confirmed || (had && s.draft.current === '')"
-                    data-signin-tile="save-password"
-                    @click="flow.savePassword()"
-                  />
-                </div>
-              </FieldRowGroup>
-            </template>
-          </template>
+        <EmptyState v-if="card.empty" nested :art="card.empty.art" :title="card.empty.title" />
+        <div v-if="card.line || card.form || card.rows.length > 0" class="glim-signin-tile-rows">
+          <p v-if="card.line" class="glim-signin-tile-text">{{ card.line }}</p>
           <ConnectionRow
-            v-if="waysIn.includes('twoFactor')"
+            v-if="had"
+            :name="text.password.title"
+            :mark="glyph(keys.setPassword)"
+            :status="fill(text.password.hint, { min: s.offer?.minPassword ?? 12 })"
+            :text="rowText()"
+            data-signin-row="password"
+            :actions="passwordActions"
+          />
+          <FieldRowGroup v-if="card.form">
+            <FieldRow v-if="had" :label="text.password.current">
+              <PasswordField
+                autocomplete="current-password"
+                :model-value="s.draft.current"
+                :text="eye"
+                :error="err('current')"
+                data-signin-tile="current-password"
+                @update:model-value="flow.set('current', $event)"
+              />
+            </FieldRow>
+            <FieldRow :label="text.password.next">
+              <PasswordField
+                confirm
+                :model-value="s.draft.next"
+                :text="eye"
+                :error="err('next')"
+                :note="signInShortHint(text.password.shortHint, s.draft.next, s.offer?.minPassword ?? 12)"
+                data-signin-tile="new-password"
+                @update:model-value="flow.set('next', $event)"
+                @confirmed-change="flow.setConfirmed"
+              />
+            </FieldRow>
+            <div :ref="fitPasswordRow" class="glim-signin-tile-foot">
+              <Button :label="text.cancel" label-key="common.cancel" :glyph="IconCancel" @click="flow.cancelPassword()" />
+              <Button
+                :label="text.password.save"
+                :label-key="keys.savePassword"
+                tone="accent"
+                :busy="s.busy === 'save-password'"
+                :disabled="!s.confirmed || (had && s.draft.current === '')"
+                data-signin-tile="save-password"
+                @click="flow.savePassword()"
+              />
+            </div>
+          </FieldRowGroup>
+          <ConnectionRow
+            v-if="card.rows.includes('twoFactor')"
             :name="text.twoFactor.title"
             :mark="glyph(keys.setUp)"
-            :status="twoFactor.status"
+            :status="`${text.twoFactor.codesLeft}: ${plural(lang, text.twoFactor.codesLeftValue, s.me?.recoveryLeft ?? 0)}`"
             :text="rowText()"
             data-signin-row="twoFactor"
-            :class="{ 'glim-connection--idle': !twoFactor.on }"
-            :actions="twoFactor.actions"
+            :actions="twoFactorActions"
           >
-            <template v-if="twoFactor.on" #badges>
+            <template #badges>
               <Badge size="small" tone="ok">{{ text.twoFactor.on }}</Badge>
             </template>
           </ConnectionRow>
-          <template v-if="waysIn.includes('passkeys')">
-            <ConnectionRow
-              :name="text.passkeys.title"
-              :mark="glyph(keys.passkey)"
-              :status="noPasskeys ?? text.passkeys.hint"
-              :text="rowText()"
-              data-signin-row="passkeys"
-              :class="{ 'glim-connection--idle': s.passkeys.length === 0 }"
-              :actions="[{ id: 'passkey-ask-add', label: text.passkeys.add, labelKey: keys.add, disabled: !!noPasskeys, onClick: () => flow.askAddPasskey() }]"
-            />
-            <div v-if="s.passkeys.length > 0" class="glim-signin-tile-rows glim-signin-tile-rows--under">
+          <template v-if="card.rows.includes('passkeys')">
+            <ConnectionRow :name="text.passkeys.title" :mark="glyph(keys.passkey)" :status="text.passkeys.hint" :text="rowText()" data-signin-row="passkeys" />
+            <div class="glim-signin-tile-rows glim-signin-tile-rows--under">
               <ConnectionRow
                 v-for="p in s.passkeys"
                 :key="p.id"
@@ -256,9 +254,9 @@ const fitPasswordRow = leavingRef(watchButtonRowFit);
             </div>
           </template>
         </div>
-        <FieldRowGroup v-if="asks || waysIn.includes('signIn') || $slots.default">
-          <FieldRow v-if="asks" :label="text.askPassword.label" :hint="text.askPassword.when" data-signin-row="askPassword">
-            <Toggle :model-value="!!s.settings?.askPassword" :refused="notice('askPassword')?.title" data-signin-tile="ask-password" @update:model-value="flow.setAskPassword($event)" />
+        <FieldRowGroup v-if="card.asks || waysIn.includes('signIn') || $slots.default">
+          <FieldRow v-if="card.asks" :label="text.askPassword.label" :hint="text.askPassword.when" data-signin-row="askPassword">
+            <Toggle :model-value="!!s.settings?.askPassword" data-signin-tile="ask-password" @update:model-value="flow.setAskPassword($event)" />
           </FieldRow>
           <template v-if="waysIn.includes('signIn')">
             <FieldRow :label="switchText.label" :hint="withApp(switchText.hint, app!)" data-signin-row="signIn">
@@ -268,6 +266,9 @@ const fitPasswordRow = leavingRef(watchButtonRowFit);
           </template>
           <slot />
         </FieldRowGroup>
+        <div v-if="card.foot.length > 0" :ref="fitFoot" class="glim-signin-tile-foot glim-empty-foot">
+          <Button v-for="b in card.foot" :key="b.id" :label="b.label" :label-key="b.labelKey" :busy="b.busy" :disabled="b.disabled" :title="b.title" :data-signin-tile="b.id" @click="b.onClick()" />
+        </div>
       </div>
     </Card>
     <slot name="below-sign-in" />

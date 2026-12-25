@@ -350,6 +350,10 @@ An either-or version, where pinning moved a module's page out of Settings, made 
 
 The rule used to read "A settings form page is capped at 880px; the overview and lists stay wide." The cap was meant to keep a control near its label, which the row form does on its own. One app had grown a 1152px cap for every page instead, and on a wide window its settings stood in a column with a broad empty band beside it, while an app without a cap used the room.
 
+## The content column: settings stop at 1100px
+
+Without a cap the rows grew with the window. On one 2544px wide a label stood at the left and its switch almost 1900px further right. Junker decided on 2026-12-25 that a page of settings grows to about 1100px and leaves the rest free, while lists keep the whole width. The old cap of 880px was too narrow for the cards of today, and the 1152px one caught every page, the lists too.
+
 ## The tab-strip colour rule: idle colour outside Reactive mode
 
 The rule was asked for live against both the horizontal selector's Settings tab strip and the sidebar's main nav. It was first implemented as the Settings tab strip's `.glim-hue-icon` and a separate, analogous rule for the sidebar. That first pass wired the icon's coloured declaration to `:hover`/`:focus-within` directly and dropped every mode gate, reasoning that `--accent`'s own per-mode value would cover every case for free. It did, but only once the icon read `--accent`, and gating that read behind hover left every idle tab colourless in Normal and Rainbow mode as well as Reactive. It was corrected one round later: the coloured declaration became unconditional, and the rest/hover swap moved into a Reactive-only override.
@@ -993,6 +997,10 @@ A button that asks had a line of its own above the others in a tight foot, so th
 The rule was "Separate cards for separate decisions", and the test was whether somebody could want one thing without the other. By that test the password, the question before sensitive changes, the switch for the sign-in, two-factor and the passkeys were five cards. That made a page of titles, two of them over a single switch. The five then stood as rows of one card in an app's settings, and that look was accepted for every app. The rule became "Settings that belong together share one card, and a single switch never gets a card of its own".
 
 A way in that is not set up lost its empty state with it, since a picture of 120px belongs to an empty list and not to a row. The notice about an address that refuses passkeys had a cross and came back per address. It is the quiet line of the passkeys' row, which takes no room of its own, so there is nothing left to dismiss.
+
+## Sign-in tile: an empty card until something is set up
+
+Three grey rows stood on the card of an app nobody had set up yet, beside other cards that were simply empty. Junker asked on 2026-12-25: „können wir die card solange nichts eingerichtet ist auch leer anzeigen wie die anderen und die kacheln erst wenn sie eingerichtet sind? unten einfach drei hinzufügen buttons“. The rows had stayed so that people would know the ways in exist, and the three buttons do that in less room. What each row said about itself moved to where it is needed: why a button waits into its bubble, and what an open app means into the (i) at the title.
 
 ## Encryption card: a picture and the app's own rows
 

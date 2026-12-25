@@ -767,6 +767,11 @@ const groups = [
           no heading and no search above it, and stays there while the page scrolls. Its first page lines up with the
           edge of the page's first card, and it stands 2rem from the page, as far as the rail stands from it.
         </li>
+        <li>
+          The page grows to 1100px (<code>--page-settings-width</code>) and stays beside the list, so a control never
+          stands far from its label. Another page of labels and controls gets the same width from{" "}
+          <code>.glim-settings-column</code>.
+        </li>
         <li>A glyph is muted at rest and takes its colour under the pointer.</li>
       </ul>
       <H2>With cards</H2>
@@ -1901,14 +1906,14 @@ const arrived = takeSignInCode();
       </p>
       <H2>Without a password</H2>
       <p>
-        While the app is open, everyone who reaches it is an admin. The password's row offers the first one, and
-        two-factor and passkeys say in theirs that they wait for it.
+        While the app is open, everyone who reaches it is an admin. The sign-in card is empty and offers the first
+        password, and the buttons for two-factor and passkeys beside it say in their bubble that they wait for it.
       </p>
       <Demo name="SignInTileOpen" />
       <H2>An account from a sign-in service</H2>
       <p>
-        An account that signs in through a sign-in service has no password here. A line in its place says where it
-        signs in, and two-factor and passkeys point to the service, while its API tokens work as for anyone.
+        An account that signs in through a sign-in service has no password here. The empty card says where it signs
+        in, and the buttons for two-factor and passkeys point to the service, while its API tokens work as for anyone.
       </p>
       <Demo name="SignInTileService" />
       <H2>Without a sign-in</H2>
@@ -1933,16 +1938,17 @@ const arrived = takeSignInCode();
       <H2>Rules</H2>
       <ul>
         <li>
-          Settings that belong together share one card. The ways in are rows of the card "Sign-in", and a single
-          switch never gets a card of its own.
+          Settings that belong together share one card. The ways in stand on the card "Sign-in", and a single switch
+          never gets a card of its own.
         </li>
         <li>
           The question before sensitive changes and the switch for the sign-in stand in one group under the ways in,
           with the app's own rows after them.
         </li>
         <li>
-          A way in that is not set up keeps its row, with its mark on grey and the button that sets it up. One that
-          waits for a password, or that belongs to the sign-in service, says so in its quiet line and greys the button.
+          A way in gets its row once it is set up. Until then it is a button in the card's foot, and a card with
+          nothing set up is an empty card with three buttons. A button that waits for a password, or whose way in
+          belongs to the sign-in service, is greyed and says why in its bubble.
         </li>
         <li>
           A list with nothing in it, such as no sign-in service yet, shows the empty state over its button. One that
@@ -1957,8 +1963,8 @@ const arrived = takeSignInCode();
           a question that names it. Nothing that removes, blocks or switches off is red.
         </li>
         <li>
-          Passkeys are offered only where the address allows them. Elsewhere their row says why, and the passkeys
-          made for another address stay listed with the address they answer on.
+          Passkeys are offered only where the address allows them. Elsewhere Add a passkey is greyed and says why, and
+          the passkeys made for another address stay listed with the address they answer on.
         </li>
         <li>
           Without a sign-in service the card is one row with "Add a sign-in service". The picker takes the catalog,

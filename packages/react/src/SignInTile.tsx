@@ -10,6 +10,7 @@ import {
   qrCode,
   removalQuestion,
   sessionFacts,
+  showTileFocus,
   showTileRefusal,
   SIGN_IN_TILE_CARDS,
   SIGN_IN_TILE_KEYS,
@@ -33,8 +34,7 @@ import {
   signInCardNotice,
   signInCardWaiting,
   signInShortHint,
-  signInPasswordAsks,
-  signInPasswordElsewhere,
+  signInWaysIn,
   tokenFacts,
   watchButtonRowFit,
   withApp,
@@ -145,6 +145,8 @@ export function SignInTile(props: SignInTileProps) {
     if (arrived) flow.arrive(arrived);
   }, [arrived]);
   useEffect(() => showTileRefusal(s.refusal), [s.refusal?.count]);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => showTileFocus(root.current, s.focus), [s.focus?.count]);
   const { confirm, confirmDialog } = useConfirm({ title: text.confirm, cancel: text.cancel, confirm: text.confirm });
 
   const ctx: Ctx = {
@@ -171,7 +173,7 @@ export function SignInTile(props: SignInTileProps) {
   const lists = shown.filter((c) => !SIGN_IN_TILE_ROWS.includes(c));
 
   return (
-    <div data-glim="SignInTile" className="glim-signin-tile">
+    <div ref={root} data-glim="SignInTile" className="glim-signin-tile">
       {waysIn.length > 0 && (
         <WaysInCard ctx={ctx} shown={waysIn} hue={hueStart} app={app}>
           {props.children}
@@ -215,17 +217,18 @@ function waitingButton({ s, text, keys }: Ctx, card: SignInWaitingCard) {
 }
 
 function WaysInCard({ ctx, shown, hue, app, children }: { ctx: Ctx; shown: readonly SignInTileCard[]; hue: number; app?: string; children?: ReactNode }) {
-  const { s, lang } = ctx;
-  const t = componentText(lang).signInSwitch;
-  const asks = shown.includes("askPassword") || signInPasswordAsks(s, ctx.cards);
+  const { empty, hint, line, rows, form, asks, foot } = signInWaysIn(ctx, shown);
   return (
-    <Card title={t.title} hueIndex={hue} data-signin-card="signIn">
+    <Card title={componentText(ctx.lang).signInSwitch.title} hint={hint} hueIndex={hue} data-signin-card="signIn">
       <div className="glim-signin-tile-body">
-        {shown.some((c) => c !== "askPassword" && c !== "signIn") && (
+        {empty && <EmptyState nested art={empty.art} title={empty.title} />}
+        {(line || form || rows.length > 0) && (
           <div className="glim-signin-tile-rows">
-            {shown.includes("password") && <PasswordRow ctx={ctx} />}
-            {shown.includes("twoFactor") && <TwoFactorRow ctx={ctx} />}
-            {shown.includes("passkeys") && <PasskeyRows ctx={ctx} />}
+            {line && <p className="glim-signin-tile-text">{line}</p>}
+            {rows.includes("password") && <PasswordRow ctx={ctx} />}
+            {form && <PasswordForm ctx={ctx} had={rows.includes("password")} />}
+            {rows.includes("twoFactor") && <TwoFactorRow ctx={ctx} />}
+            {rows.includes("passkeys") && <PasskeyRows ctx={ctx} />}
           </div>
         )}
         {(asks || shown.includes("signIn") || children) && (
@@ -235,6 +238,13 @@ function WaysInCard({ ctx, shown, hue, app, children }: { ctx: Ctx; shown: reado
             {children}
           </FieldRowGroup>
         )}
+        {foot.length > 0 && (
+          <div ref={watchButtonRowFit} className="glim-signin-tile-foot glim-empty-foot">
+            {foot.map((b) => (
+              <Button key={b.id} label={b.label} labelKey={b.labelKey} busy={b.busy} disabled={b.disabled} title={b.title} data-signin-tile={b.id} onClick={b.onClick} />
+            ))}
+          </div>
+        )}
       </div>
     </Card>
   );
@@ -243,29 +253,22 @@ function WaysInCard({ ctx, shown, hue, app, children }: { ctx: Ctx; shown: reado
 function PasswordRow({ ctx }: { ctx: Ctx }) {
   const { s, flow, text, keys } = ctx;
   const t = text.password;
-  const had = !!s.me?.password;
-  const elsewhere = signInPasswordElsewhere(text, s);
-  if (elsewhere) return <p className="glim-signin-tile-text">{elsewhere}</p>;
   return (
-    <>
-      <ConnectionRow
-        name={t.title}
-        mark={glyphFor(keys.setPassword)}
-        status={s.me?.via === "open" ? t.openHint : fill(t.hint, { min: s.offer?.minPassword ?? 12 })}
-        text={rowText(ctx)}
-        data-signin-row="password"
-        className={had ? undefined : "glim-connection--idle"}
-        actions={
-          s.editing
-            ? []
-            : [
-                ...(had ? [{ id: "ask-remove-password", label: t.remove, labelKey: keys.removePassword, onClick: flow.askRemovePassword }] : []),
-                { id: "edit-password", label: had ? t.change : t.add, labelKey: had ? keys.change : keys.setPassword, onClick: flow.editPassword },
-              ]
-        }
-      />
-      {s.editing && <PasswordForm ctx={ctx} had={had} />}
-    </>
+    <ConnectionRow
+      name={t.title}
+      mark={glyphFor(keys.setPassword)}
+      status={fill(t.hint, { min: s.offer?.minPassword ?? 12 })}
+      text={rowText(ctx)}
+      data-signin-row="password"
+      actions={
+        s.editing
+          ? []
+          : [
+              { id: "ask-remove-password", label: t.remove, labelKey: keys.removePassword, onClick: flow.askRemovePassword },
+              { id: "edit-password", label: t.change, labelKey: keys.change, onClick: flow.editPassword },
+            ]
+      }
+    />
   );
 }
 
@@ -276,12 +279,13 @@ function PasswordForm({ ctx, had }: { ctx: Ctx; had: boolean }) {
     <FieldRowGroup>
       {had && (
         <FieldRow label={t.current}>
-          <PasswordField autoComplete="current-password" value={s.draft.current} onChange={(e) => flow.set("current", e.target.value)} text={eye} error={err("current")} />
+          <PasswordField autoComplete="current-password" value={s.draft.current} onChange={(e) => flow.set("current", e.target.value)} text={eye} error={err("current")} data-signin-tile="current-password" />
         </FieldRow>
       )}
       <FieldRow label={t.next}>
         <PasswordField
           confirm
+          data-signin-tile="new-password"
           value={s.draft.next}
           onChange={(e) => flow.set("next", e.target.value)}
           onConfirmedChange={flow.setConfirmed}
@@ -308,10 +312,9 @@ function PasswordForm({ ctx, had }: { ctx: Ctx; had: boolean }) {
 
 function AskPasswordRow({ ctx }: { ctx: Ctx }) {
   const { s, flow, text } = ctx;
-  const notice = signInCardNotice(text, s, "askPassword");
   return (
     <FieldRow label={text.askPassword.label} hint={text.askPassword.when} data-signin-row="askPassword">
-      <Toggle checked={!!s.settings?.askPassword} refused={notice?.title} onChange={(on) => void flow.setAskPassword(on)} data-signin-tile="ask-password" />
+      <Toggle checked={!!s.settings?.askPassword} onChange={(on) => void flow.setAskPassword(on)} data-signin-tile="ask-password" />
     </FieldRow>
   );
 }
@@ -333,25 +336,18 @@ function SignInSwitchRow({ ctx, app }: { ctx: Ctx; app: string }) {
 function TwoFactorRow({ ctx }: { ctx: Ctx }) {
   const { s, flow, text, lang, keys } = ctx;
   const t = text.twoFactor;
-  const notice = signInCardNotice(text, s, "twoFactor");
-  const on = !!s.me?.twoFactor;
   return (
     <ConnectionRow
       name={t.title}
       mark={glyphFor(keys.setUp)}
-      status={notice?.title ?? (on ? `${t.codesLeft}: ${plural(lang, t.codesLeftValue, s.me!.recoveryLeft ?? 0)}` : t.hint)}
-      badges={on && <Badge size="small" tone="ok">{t.on}</Badge>}
+      status={`${t.codesLeft}: ${plural(lang, t.codesLeftValue, s.me?.recoveryLeft ?? 0)}`}
+      badges={<Badge size="small" tone="ok">{t.on}</Badge>}
       text={rowText(ctx)}
       data-signin-row="twoFactor"
-      className={on ? undefined : "glim-connection--idle"}
-      actions={
-        on
-          ? [
-              { id: "two-factor-codes", label: t.newCodes, labelKey: keys.newCodes, busy: s.busy === "two-factor-codes", onClick: () => void flow.newCodes() },
-              { id: "ask-two-factor-off", label: t.turnOff, labelKey: keys.turnOff, onClick: flow.askTwoFactorOff },
-            ]
-          : [{ id: "two-factor-set-up", label: t.setUp, labelKey: keys.setUp, busy: s.busy === "two-factor-set-up", disabled: !!notice, onClick: () => void flow.setUpTwoFactor() }]
-      }
+      actions={[
+        { id: "two-factor-codes", label: t.newCodes, labelKey: keys.newCodes, busy: s.busy === "two-factor-codes", onClick: () => void flow.newCodes() },
+        { id: "ask-two-factor-off", label: t.turnOff, labelKey: keys.turnOff, onClick: flow.askTwoFactorOff },
+      ]}
     />
   );
 }
@@ -359,39 +355,28 @@ function TwoFactorRow({ ctx }: { ctx: Ctx }) {
 function PasskeyRows({ ctx }: { ctx: Ctx }) {
   const { s, flow, text, keys, when, ask } = ctx;
   const t = text.passkeys;
-  const why = signInCardNotice(text, s, "passkeys")?.title ?? (s.passkeysHere ? undefined : t.unavailable);
   return (
     <>
-      <ConnectionRow
-        name={t.title}
-        mark={glyphFor(keys.passkey)}
-        status={why ?? t.hint}
-        text={rowText(ctx)}
-        data-signin-row="passkeys"
-        className={s.passkeys.length > 0 ? undefined : "glim-connection--idle"}
-        actions={[{ id: "passkey-ask-add", label: t.add, labelKey: keys.add, disabled: !!why, onClick: () => flow.askAddPasskey() }]}
-      />
-      {s.passkeys.length > 0 && (
-        <div className="glim-signin-tile-rows glim-signin-tile-rows--under">
-          {s.passkeys.map((p) => {
-            const facts = passkeyFacts(text, p, when);
-            return (
-              <ConnectionRow
-                key={p.id}
-                name={p.name}
-                mark={glyphFor(keys.passkey)}
-                status={facts.added}
-                text={rowText(ctx, t.rename)}
-                labelKeys={{ edit: keys.rename, remove: keys.remove }}
-                onEdit={() => flow.askRenamePasskey(p.id)}
-                onRemove={() => ask("passkey", p.id, p.name)}
-              >
-                <p className="glim-connection-status">{facts.more}</p>
-              </ConnectionRow>
-            );
-          })}
-        </div>
-      )}
+      <ConnectionRow name={t.title} mark={glyphFor(keys.passkey)} status={t.hint} text={rowText(ctx)} data-signin-row="passkeys" />
+      <div className="glim-signin-tile-rows glim-signin-tile-rows--under">
+        {s.passkeys.map((p) => {
+          const facts = passkeyFacts(text, p, when);
+          return (
+            <ConnectionRow
+              key={p.id}
+              name={p.name}
+              mark={glyphFor(keys.passkey)}
+              status={facts.added}
+              text={rowText(ctx, t.rename)}
+              labelKeys={{ edit: keys.rename, remove: keys.remove }}
+              onEdit={() => flow.askRenamePasskey(p.id)}
+              onRemove={() => ask("passkey", p.id, p.name)}
+            >
+              <p className="glim-connection-status">{facts.more}</p>
+            </ConnectionRow>
+          );
+        })}
+      </div>
     </>
   );
 }

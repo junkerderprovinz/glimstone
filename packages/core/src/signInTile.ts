@@ -9,6 +9,7 @@ import { copyText } from "./clipboard.ts";
 import type { EmptyArtName } from "./emptyArt.ts";
 import type { ComponentWords } from "./componentWords.ts";
 import type { ConnectionAction, ConnectionTest } from "./connectionRow.ts";
+import { focusedAsker } from "./dialog.ts";
 import { fill, listOf, plural, type Plural } from "./fortressText.ts";
 import type { PickGroup, PickItem, TileMark } from "./picker.ts";
 import { shake } from "./selectModel.ts";
@@ -83,9 +84,9 @@ export interface SignInTileText {
   };
   password: {
     title: string;
-    /** The (i): how long a password has to be, and that a change ends the other sessions. */
+    /** The row's quiet line: how long a password has to be, and that a change ends the other sessions. */
     hint: string;
-    /** The (i) while the app is open. */
+    /** The (i) at the card's title while the app has no password. */
     openHint: string;
     /** In place of the card's controls for an account that signs in through a sign-in service, `{name}`. */
     viaService: string;
@@ -135,6 +136,7 @@ export interface SignInTileText {
     codesLeftValue: Plural;
     newCodes: string;
     turnOff: string;
+    /** The button that sets it up, and the title of its window. */
     setupTitle: string;
     scan: string;
     /** The QR code's name. */
@@ -711,6 +713,8 @@ export interface SignInTileState {
   busy: string | null;
   /** The control that shakes, by its `data-signin-tile` hook or its row's `data-connection`. `count` grows with every refusal. */
   refusal: { hook: string; count: number } | null;
+  /** The control that takes the focus when the one that had it leaves the card, by the same hooks. `count` grows every time. */
+  focus: { hook: string; count: number } | null;
 }
 
 export interface SignInTileOptions {
@@ -827,6 +831,7 @@ const START: SignInTileState = {
   rowTests: {},
   busy: null,
   refusal: null,
+  focus: null,
 };
 
 /** The draft a recovery code or an authenticator code may take: six digits, or ten characters. */
@@ -1057,6 +1062,70 @@ export function signInPasswordElsewhere(text: SignInTileText, s: SignInTileState
   return fill(text.password.viaService, { name: serviceOfMe(s) });
 }
 
+/** A way to sign in: a button in the first card's foot until it is set up, and a row after that. */
+export type SignInWay = "password" | "twoFactor" | "passkeys";
+
+const WAYS: readonly SignInWay[] = ["password", "twoFactor", "passkeys"];
+
+/** What the first card, "Sign-in", draws. */
+export interface SignInWaysIn {
+  /** What the card says in place of its rows while no way in is set up. */
+  empty: { art: EmptyArtName; title: string } | null;
+  /** The (i) at the card's title. */
+  hint: string | undefined;
+  /** The line in the password's place, above the rows, for an account that signs in through a sign-in service. */
+  line: string | null;
+  rows: SignInWay[];
+  /** The password's fields are open. */
+  form: boolean;
+  /** The switch for the question before sensitive changes. */
+  asks: boolean;
+  /** The buttons at the card's end. One that has to wait is greyed, with the reason as its `title`. */
+  foot: ConnectionAction<never>[];
+}
+
+function emptyTitle(text: SignInTileText, s: SignInTileState, lead: SignInWay | "askPassword"): string {
+  if (lead === "password") return signInPasswordElsewhere(text, s) ?? text.password.none;
+  return signInCardNotice(text, s, lead)?.title ?? (lead === "twoFactor" ? text.twoFactor.none : text.passkeys.none);
+}
+
+export function signInWaysIn(
+  tile: { text: SignInTileText; s: SignInTileState; cards: readonly SignInTileCard[]; keys: SignInTileLabelKeys; flow: Pick<SignInTileFlow, "editPassword" | "setUpTwoFactor" | "askAddPasskey"> },
+  shown: readonly SignInTileCard[],
+): SignInWaysIn {
+  const { text, s, keys, flow } = tile;
+  const open = s.me?.via === "open";
+  const ways = WAYS.filter((w) => shown.includes(w));
+  const setUp: Record<SignInWay, boolean> = { password: !!s.me?.password, twoFactor: !!s.me?.twoFactor, passkeys: s.passkeys.length > 0 };
+  const rows = ways.filter((w) => setUp[w]);
+  const form = s.editing && ways.includes("password");
+  const line = ways.includes("password") ? signInPasswordElsewhere(text, s) : null;
+  const asks = (shown.includes("askPassword") && !open) || signInPasswordAsks(s, tile.cards);
+
+  // A tile with nothing but the question has its switch, unless the app is open.
+  const lead = ways[0] ?? (shown.includes("askPassword") && open ? "askPassword" : null);
+  // The password has no picture for an account from a sign-in service, so the passkeys' one stands in.
+  const empty = lead && !form && rows.length === 0 ? { art: signInCardArt(line ? "passkeys" : lead, s), title: emptyTitle(text, s, lead) } : null;
+
+  const button = (id: string, label: string, labelKey: string, onClick: () => void, why?: string) => ({ id, label, labelKey, busy: s.busy === id, disabled: !!why, title: why, onClick });
+  const add: Record<SignInWay, () => ConnectionAction<never>> = {
+    password: () => button("edit-password", text.password.add, keys.setPassword, flow.editPassword),
+    twoFactor: () => button("two-factor-set-up", text.twoFactor.setupTitle, keys.setUp, () => void flow.setUpTwoFactor(), signInCardNotice(text, s, "twoFactor")?.title),
+    passkeys: () => button("passkey-ask-add", text.passkeys.add, keys.add, () => flow.askAddPasskey(), signInCardNotice(text, s, "passkeys")?.title ?? (s.passkeysHere ? undefined : text.passkeys.unavailable)),
+  };
+  const missing = ways.filter((w) => w === "passkeys" || (!setUp[w] && !(w === "password" && line)));
+
+  return {
+    empty,
+    hint: open && ways.includes("password") ? text.password.openHint : undefined,
+    line: empty ? null : line,
+    rows,
+    form,
+    asks,
+    foot: form ? [] : missing.map((w) => add[w]()),
+  };
+}
+
 /** The browser and the system in an agent string, as "Firefox on Windows". */
 export function signInDevice(agent: string | undefined, text: Pick<SignInTileText["sessions"], "on" | "browser">): { name: string; phone: boolean } {
   const a = agent ?? "";
@@ -1200,11 +1269,17 @@ export function signInServiceMissing(d: SignInTileDraft, editing: boolean): Sign
   return null;
 }
 
+const controlOf = (root: ParentNode, hook: string) => root.querySelector<HTMLElement>(`[data-signin-tile="${hook}"], [data-signin-row] [data-connection="${hook}"]`);
+
 /** Puts the shake on the refused control, wherever its window stands. */
 export function showTileRefusal(refusal: { hook: string } | null): () => void {
-  if (!refusal) return () => {};
-  const el = document.querySelector<HTMLElement>(`[data-signin-tile="${refusal.hook}"], [data-signin-row] [data-connection="${refusal.hook}"]`);
+  const el = refusal && controlOf(document, refusal.hook);
   return el ? shake(el) : () => {};
+}
+
+/** Hands the focus to the control the flow names, unless another one has it by then. */
+export function showTileFocus(tile: HTMLElement | null, focus: { hook: string } | null): void {
+  if (tile && focus && !focusedAsker()) controlOf(tile, focus.hook)?.focus();
 }
 
 /**
@@ -1222,6 +1297,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
   const notify = (message: string, severity: ToastSeverity = "success") => options().notify?.(message, severity);
   const say = (e: SignInFailure) => signInErrorText(text(), e);
   const refuse = (hook: string) => ({ refusal: { hook, count: (state.refusal?.count ?? 0) + 1 } });
+  const focusOn = (hook: string) => ({ focus: { hook, count: (state.focus?.count ?? 0) + 1 } });
   // A refusal says why in a toast, unless it is a field's, and shakes what sent it.
   const failed = (e: SignInFailure, hook: string) => {
     notify(say(e), "fail");
@@ -1243,6 +1319,9 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
       update({ busy: null });
     }
   }
+
+  // What a saved password changes waits for the read that knows about it, so the card never shows itself empty in between.
+  let saved: Partial<SignInTileState> = {};
 
   async function read() {
     const { api, cards } = options();
@@ -1275,7 +1354,9 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
         .filter((x, i, all) => all.findIndex((y) => y.id === x.id) === i)
         .map((x) => ({ id: x.id, name: signInServiceLabel(x, options().providers, options().text).name })),
       passkeysHere: (offer.ok && offer.value.passkeys) || (typeof location !== "undefined" && passkeysAllowedAt(location)),
+      ...saved,
     });
+    saved = {};
   }
 
   // A read asked for while one runs waits for the next, which sees the change.
@@ -1363,8 +1444,9 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
       void refresh();
     },
 
-    editPassword: () => update({ editing: true, draft: { ...state.draft, current: "", next: "" }, invalid: null, confirmed: false }),
-    cancelPassword: () => update({ editing: false, draft: { ...state.draft, current: "", next: "" }, invalid: null }),
+    editPassword: () =>
+      update({ editing: true, draft: { ...state.draft, current: "", next: "" }, invalid: null, confirmed: false, ...focusOn(state.me?.password ? "current-password" : "new-password") }),
+    cancelPassword: () => update({ editing: false, draft: { ...state.draft, current: "", next: "" }, invalid: null, ...focusOn("edit-password") }),
     async savePassword() {
       const t = text().password;
       const had = !!state.me?.password;
@@ -1378,7 +1460,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
           if (r.error === "passwordShort") return invalid("next", signInErrorText(text(), r), "save-password");
           return failed(r, "save-password");
         }
-        update({ editing: false, draft: { ...state.draft, current: "", next: "" } });
+        saved = { editing: false, draft: { ...state.draft, current: "", next: "" }, ...focusOn("edit-password") };
         const said = had ? t.saved : t.first;
         notify(r.value.short ? `${said} ${t.shortSaved}` : said);
         await refresh();
@@ -1397,6 +1479,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
         flow.close();
         notify(t.removed, "warn");
         await refresh();
+        update(focusOn("edit-password"));
       });
     },
     async setAskPassword(on) {
@@ -1455,7 +1538,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
     },
     codesSaved() {
       const w = state.window;
-      update({ window: null, draft: EMPTY_DRAFT });
+      update({ window: null, draft: EMPTY_DRAFT, ...focusOn("two-factor-codes") });
       if (w?.kind === "recoveryCodes") notify(w.fresh ? text().twoFactor.turnedOn : text().twoFactor.newCodesReady);
     },
     askTwoFactorOff: () => open({ kind: "twoFactorOff" }, { code: "" }),
@@ -1472,6 +1555,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
         flow.close();
         notify(t.turnedOff);
         await refresh();
+        update(focusOn("two-factor-set-up"));
       });
     },
 
@@ -1671,6 +1755,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
         const said = { passkey: t.passkeys.removed, token: t.tokens.revoked, service: t.services.removed, account: t.accounts.removed }[what];
         notify(fill(said, { name: name ?? "" }));
         await refresh();
+        if (what === "passkey") update(focusOn("passkey-ask-add"));
       }),
   };
   return flow;

@@ -3039,6 +3039,47 @@ test.describe("SettingsNav", () => {
     await expect.poll(() => names(page)).toEqual(DEFAULT_ORDER);
   });
 
+  // The site's own column is narrower than an app's page, so the demo gets the window to itself.
+  async function wideOpen(page: Page, width: number) {
+    await page.setViewportSize({ width, height: 1200 });
+    await open(page, "/components/settings-nav");
+    return stage(page, "SettingsNavBasic").evaluate((column) => {
+      document.body.append(column);
+      column.style.cssText = "display: block; position: absolute; inset: 0 0 auto; padding: 0";
+      const page = column.querySelector(".glim-settings-page")!;
+      const bar = document.createElement("div");
+      bar.style.cssText = "position: sticky; bottom: 0; height: 2rem";
+      page.append(bar);
+      const other = document.createElement("div");
+      other.className = "glim-settings-column";
+      other.style.height = "2rem";
+      column.append(other);
+      const box = (e: Element) => (({ left, right, width }) => ({ left, right, width }))(e.getBoundingClientRect());
+      return { all: box(column), nav: box(column.querySelector(".glim-settings-nav > *")!), page: box(page), card: box(page.querySelector(".glim-panel")!), bar: box(bar), other: box(other) };
+    });
+  }
+
+  test("[settings-width] the page stops at 1100px beside the list, and what stands in it ends with its cards", async ({ page }) => {
+    const wide = await wideOpen(page, 2544);
+    expect(wide.page.width).toBe(1100);
+    expect(wide.page.left - wide.nav.right).toBe(32);
+    expect(wide.nav.left).toBe(wide.all.left);
+    expect([wide.card.right, wide.bar.right]).toEqual([wide.page.right, wide.page.right]);
+    expect(wide.other).toEqual({ left: wide.all.left, right: wide.all.left + 1100, width: 1100 });
+    const narrow = await wideOpen(page, 1280);
+    expect(narrow.page.right).toBe(narrow.all.right);
+    expect(narrow.page.left - narrow.nav.right).toBe(32);
+  });
+
+  test("[settings-width] from right to left the page stays beside the list on the right", async ({ page }) => {
+    await rightToLeft(page);
+    const wide = await wideOpen(page, 2544);
+    expect(wide.nav.right).toBe(wide.all.right);
+    expect(wide.nav.left - wide.page.right).toBe(32);
+    expect(wide.page.width).toBe(1100);
+    expect(wide.other.right).toBe(wide.all.right);
+  });
+
   test("[settings-move-keys] with cards Alt and an arrow move the focused tile one place", async ({ page }) => {
     await open(page, "/components/settings-nav");
     await row(page, "Look").focus();
@@ -3156,7 +3197,7 @@ test.describe("EmptyState", () => {
     const heights = await open_.locator("[data-signin-card] .glim-empty").evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().height)));
     expect(heights.length).toBeGreaterThan(2);
     expect(new Set(heights)).toEqual(new Set([120]));
-    const cards = await open_.locator("[data-signin-card]:has(.glim-empty)").evaluateAll((all) => all.map((c) => Math.round(c.getBoundingClientRect().height)));
+    const cards = await open_.locator('[data-signin-card]:not([data-signin-card="signIn"]):has(.glim-empty)').evaluateAll((all) => all.map((c) => Math.round(c.getBoundingClientRect().height)));
     expect(new Set(cards)).toEqual(new Set([160]));
   });
 
@@ -9576,6 +9617,7 @@ test.describe("SignInTile", () => {
   const demo = (page: Page, name = "SignInTileBasic") => stage(page, name);
   const cardOf = (page: Page, card: string, name?: string) => demo(page, name).locator(`[data-signin-card="${card}"]`);
   const rowOf = (page: Page, row: string, name?: string) => demo(page, name).locator(`[data-signin-row="${row}"]`);
+  const footOf = (page: Page, name?: string) => cardOf(page, "signIn", name).locator(".glim-signin-tile-body > .glim-empty-foot");
   const said = (page: Page, name?: string) => demo(page, name).locator('[data-hook="said"]');
   const dialog = (page: Page, name: string) => page.getByRole("dialog", { name });
 
@@ -9596,15 +9638,62 @@ test.describe("SignInTile", () => {
     for (const card of await demo(page).locator("[data-signin-card]").all()) await expect(card.locator(".glim-panel-heading")).toHaveCount(1);
   });
 
-  test("[signin-tile-open] without a password every row and card stays and says what a password adds", async ({ page }) => {
+  test("[signin-tile-nothing] a sign-in card with nothing set up is an empty card with three buttons in one line", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const name = "SignInTileOpen";
+    const card = cardOf(page, "signIn", name);
+    await expect(card.locator(".glim-empty-title")).toHaveText("No password yet");
+    await expect(card.locator('.glim-empty-art svg [id^="signin-password-clip-"]').first()).toBeAttached();
+    await expect(card.locator('[data-signin-row], [role="switch"], .glim-field-row-group')).toHaveCount(0);
+    const buttons = footOf(page, name).locator(".glim-btn");
+    await expect(buttons).toHaveText(["Set a password", "Set up two-factor", "Add a passkey"]);
+    const boxes = (l: Locator) => l.evaluateAll((all) => all.map((e) => e.getBoundingClientRect()).map(({ x, y, right, bottom }) => ({ x, y, right, bottom })));
+    const [whole] = await boxes(card);
+    const [title] = await boxes(card.locator(".glim-empty-title"));
+    const row = await boxes(buttons);
+    expect(new Set(row.map((b) => b.y)).size).toBe(1);
+    expect(row[0]!.y).toBeGreaterThanOrEqual(title!.bottom);
+    expect(whole!.right - row[2]!.right).toBeLessThan(26);
+    expect(whole!.bottom - row[2]!.bottom).toBeLessThan(26);
+    await page.setViewportSize({ width: 620, height: 700 });
+    const [narrow] = await boxes(card);
+    const line = await boxes(buttons);
+    expect(new Set(line.map((b) => b.y)).size).toBe(1);
+    expect(Math.abs(line[0]!.x - narrow!.x - (narrow!.right - line[2]!.right))).toBeLessThan(2);
+    await page.setViewportSize({ width: 320, height: 700 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
+  });
+
+  test("[signin-tile-nothing] the app's own rows stand between the picture and the buttons", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const name = "SignInTileSwitch";
+    await rowOf(page, "password", name).getByRole("button", { name: "Remove password" }).click();
+    const ask = dialog(page, "Remove the password?");
+    await ask.getByLabel("Current password", { exact: true }).fill("letmein");
+    await ask.getByRole("button", { name: "Remove password" }).click();
+    const body = cardOf(page, "signIn", name).locator(".glim-signin-tile-body");
+    await expect(body.locator("> .glim-empty .glim-empty-title")).toHaveText("No password yet");
+    await expect(body.locator("> .glim-field-row-group .glim-field-row-label")).toHaveText(["Address"]);
+    expect(await body.evaluate((e) => [...e.children].map((c) => c.classList[0]))).toEqual(["glim-empty", "glim-field-row-group", "glim-signin-tile-foot"]);
+    await expect(footOf(page, name).getByRole("button", { name: "Set a password" })).toBeFocused();
+  });
+
+  test("[signin-tile-open] without a password the first one is offered and the rest says what it waits for", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const name = "SignInTileOpen";
     const ready = "Ready once there’s a password";
-    await expect(rowOf(page, "password", name).getByRole("button", { name: "Set a password" })).toBeEnabled();
-    await expect(rowOf(page, "askPassword", name)).toHaveCount(0);
-    for (const [row, label] of Object.entries({ twoFactor: "Set up", passkeys: "Add a passkey" })) {
-      await expect(rowOf(page, row, name).locator(".glim-connection-status")).toHaveText(ready);
-      await expect(rowOf(page, row, name).getByRole("button", { name: label })).toBeDisabled();
+    const signIn = cardOf(page, "signIn", name);
+    await expect(footOf(page, name).getByRole("button", { name: "Set a password" })).toBeEnabled();
+    await expect(signIn).not.toContainText(ready);
+    await expect(signIn.locator('.glim-panel-heading [data-glim="InfoBubble"]')).toHaveAttribute("aria-label", /everyone who reaches it is an admin/);
+    for (const label of ["Set up two-factor", "Add a passkey"]) {
+      const waiting = footOf(page, name).getByRole("button", { name: label });
+      await expect(waiting).toBeDisabled();
+      await centre(waiting);
+      await waiting.hover({ force: true });
+      await expect(page.locator(".glim-bubble", { hasText: ready })).toBeVisible();
+      await page.mouse.move(0, 0);
+      await expect(page.locator(".glim-bubble", { hasText: ready })).toHaveCount(0);
     }
     const sessions = cardOf(page, "sessions", name);
     await expect(sessions.locator(".glim-empty-title")).toHaveText(ready);
@@ -9629,12 +9718,13 @@ test.describe("SignInTile", () => {
     await expect(cardOf(page, "tokens", name).locator(".glim-connection-status")).toContainText("ends when the app closes");
   });
 
-  test("[signin-tile-ways] the ways in are rows of one card, and the switches stand in one group under them", async ({ page }) => {
+  test("[signin-tile-ways] the ways in that are set up are rows of one card, the others buttons in its foot, and the switches stand in one group between", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const card = cardOf(page, "signIn");
-    await expect(card.locator(".glim-signin-tile-body > .glim-signin-tile-rows > [data-signin-row]")).toHaveCount(3);
     const names = card.locator(".glim-signin-tile-body > .glim-signin-tile-rows > [data-signin-row] .glim-connection-name");
-    await expect(names).toHaveText(["Password", "Two-factor authentication", "Passkeys"]);
+    await expect(names).toHaveText(["Password", "Passkeys"]);
+    await expect(footOf(page).locator(".glim-btn")).toHaveText(["Set up two-factor", "Add a passkey"]);
+    await expect(rowOf(page, "passkeys").locator(".glim-btn")).toHaveCount(0);
     await expect(card.locator(".glim-signin-tile-body > .glim-field-row-group > [data-signin-row]")).toHaveCount(1);
     await expect(card.locator(".glim-signin-tile-rows--under").getByRole("group", { name: "Firefox on Windows" })).toBeVisible();
     await expect(card.locator(".glim-empty")).toHaveCount(0);
@@ -9653,17 +9743,50 @@ test.describe("SignInTile", () => {
     const form = cardOf(page, "signIn").locator(".glim-signin-tile-rows > .glim-field-row-group");
     await expect(form).toHaveCount(0);
     await row.getByRole("button", { name: "Change", exact: true }).click();
-    await expect(form.getByLabel("Current password", { exact: true })).toBeVisible();
+    await expect(form.getByLabel("Current password", { exact: true })).toBeFocused();
     await expect(row.locator(".glim-btn")).toHaveCount(0);
+    await expect(footOf(page)).toHaveCount(0);
     await form.getByRole("button", { name: "Cancel" }).click();
     await expect(form).toHaveCount(0);
     await expect(row.getByRole("button", { name: "Remove password" })).toBeVisible();
+    await expect(row.getByRole("button", { name: "Change", exact: true })).toBeFocused();
+    await expect(footOf(page)).toBeVisible();
+  });
+
+  test("[signin-tile-focus] the focus follows what is set up and taken away instead of falling off the card", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const name = "SignInTileOpen";
+    const card = cardOf(page, "signIn", name);
+    const add = footOf(page, name).getByRole("button", { name: "Set a password" });
+    await add.press("Enter");
+    await expect(card.getByLabel("New password", { exact: true })).toBeFocused();
+    await expect(card.locator(".glim-empty")).toHaveCount(0);
+    await expect(footOf(page, name)).toHaveCount(0);
+    await card.getByRole("button", { name: "Cancel" }).press("Enter");
+    await expect(add).toBeFocused();
+    await add.press("Enter");
+    await page.keyboard.type("a longer password");
+    await card.getByLabel("Confirm password", { exact: true }).fill("a longer password");
+    await card.getByRole("button", { name: "Save password" }).press("Enter");
+    await expect(rowOf(page, "password", name).getByRole("button", { name: "Change", exact: true })).toBeFocused();
+    const setUp = footOf(page, name).getByRole("button", { name: "Set up two-factor" });
+    await setUp.press("Enter");
+    const setup = dialog(page, "Set up two-factor");
+    await setup.getByLabel("Code from the app").fill("123456");
+    await setup.getByRole("button", { name: "Turn on" }).click();
+    await dialog(page, "Recovery codes").getByRole("button", { name: "I’ve saved the codes" }).press("Enter");
+    await expect(rowOf(page, "twoFactor", name).getByRole("button", { name: "New codes" })).toBeFocused();
+    await rowOf(page, "twoFactor", name).getByRole("button", { name: "Turn off" }).press("Enter");
+    const off = dialog(page, "Turn off two-factor");
+    await off.getByLabel("Code from the app").fill("123456");
+    await off.getByRole("button", { name: "Turn off" }).press("Enter");
+    await expect(setUp).toBeFocused();
   });
 
   test("[signin-tile-short] a short new password gets a quiet hint and still saves", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const name = "SignInTileOpen";
-    await rowOf(page, "password", name).getByRole("button", { name: "Set a password" }).click();
+    await footOf(page, name).getByRole("button", { name: "Set a password" }).click();
     const box = cardOf(page, "signIn", name);
     await box.getByLabel("New password", { exact: true }).fill("short");
     await expect(box.locator(".glim-field-note")).toHaveText("Under 12 characters. That works, though a longer password is harder to guess.");
@@ -9702,7 +9825,7 @@ test.describe("SignInTile", () => {
 
   test("[signin-tile-codes] the recovery codes leave only through their acknowledgement", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
-    await rowOf(page, "twoFactor").getByRole("button", { name: "Set up" }).click();
+    await footOf(page).getByRole("button", { name: "Set up two-factor" }).click();
     const ask = dialog(page, "Your password, please");
     await ask.getByLabel("Password", { exact: true }).fill("letmein");
     await ask.getByRole("button", { name: "Continue" }).click();
@@ -9721,11 +9844,12 @@ test.describe("SignInTile", () => {
     await expect(rowOf(page, "twoFactor").locator(".glim-badge")).toHaveText("On");
     await expect(rowOf(page, "twoFactor").locator(".glim-connection-status")).toHaveText("Recovery codes: 10 left");
     await expect(rowOf(page, "twoFactor").getByRole("button", { name: "Turn off" })).toBeVisible();
+    await expect(footOf(page).locator(".glim-btn")).toHaveText(["Add a passkey"]);
   });
 
-  test("[signin-tile-refused] a refused change shakes the button of its row", async ({ page }) => {
+  test("[signin-tile-refused] a refused change shakes the button that sent it", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
-    const button = rowOf(page, "twoFactor").getByRole("button", { name: "Set up" });
+    const button = footOf(page).getByRole("button", { name: "Set up two-factor" });
     await button.evaluate((el) => {
       const seen = window as unknown as { shaken?: boolean };
       new MutationObserver(() => (seen.shaken ||= el.classList.contains("glim-shake"))).observe(el, { attributes: true, attributeFilter: ["class"] });
@@ -9812,13 +9936,14 @@ test.describe("SignInTile", () => {
     await expect(cardOf(page, "askPassword")).toHaveCount(0);
   });
 
-  test("[signin-tile-empty] a way in that is not set up keeps its mark without the accent, over the button that sets it up", async ({ page }) => {
+  test("[signin-tile-empty] a way in that is not set up has no row, only its button in the card's foot", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
-    const ground = (row: string) => rowOf(page, row).locator(".glim-connection-tile").evaluate((e) => getComputedStyle(e).backgroundColor);
-    await expect(rowOf(page, "twoFactor").getByRole("button", { name: "Set up" })).toBeEnabled();
-    await expect(rowOf(page, "twoFactor").locator(".glim-badge")).toHaveCount(0);
-    expect(await ground("twoFactor")).not.toBe(await ground("password"));
-    expect(await ground("passkeys")).toBe(await ground("password"));
+    await expect(rowOf(page, "twoFactor")).toHaveCount(0);
+    await expect(cardOf(page, "signIn").getByRole("button", { name: "Set up two-factor" })).toHaveCount(1);
+    await expect(footOf(page).getByRole("button", { name: "Set up two-factor" })).toBeEnabled();
+    const [whole, last] = [(await cardOf(page, "signIn").boundingBox())!, (await footOf(page).getByRole("button", { name: "Add a passkey" }).boundingBox())!];
+    expect(whole.x + whole.width - (last.x + last.width)).toBeLessThan(26);
+    expect(whole.y + whole.height - (last.y + last.height)).toBeLessThan(26);
   });
 
   test("[signin-tile-empty-centre] an empty card's picture and title stand in its middle, its button in the corner under them, and on a phone all three stack in the middle", async ({ page }) => {
@@ -9866,13 +9991,15 @@ test.describe("SignInTile", () => {
     await row.getByRole("button", { name: "Remove" }).click();
     await page.locator('[data-glim="ConfirmDialog"]').getByRole("button", { name: "Remove" }).click();
     await expect(row).toHaveCount(0);
-    await expect(rowOf(page, "passkeys").getByRole("button", { name: "Add a passkey" })).toBeEnabled();
+    await expect(rowOf(page, "passkeys")).toHaveCount(0);
+    await expect(footOf(page).getByRole("button", { name: "Add a passkey" })).toBeEnabled();
+    await expect(footOf(page).getByRole("button", { name: "Add a passkey" })).toBeFocused();
     await expect(card.locator(".glim-signin-tile-rows--under")).toHaveCount(0);
   });
 
   // Plain http on any name but localhost refuses passkeys, and a name under
   // .localhost still reaches the preview.
-  test("[signin-tile-passkeys-address] an address that refuses passkeys says so in their row and greys Add a passkey", async ({ page, baseURL }) => {
+  test("[signin-tile-passkeys-address] an address that refuses passkeys greys Add a passkey and says why in its tip", async ({ page, baseURL }) => {
     const at = new URL(baseURL!);
     at.hostname = "passkeys.localhost";
     await page.goto(`${at.href}#/components/sign-in-tile?fw=${test.info().project.metadata.fw}`);
@@ -9880,9 +10007,11 @@ test.describe("SignInTile", () => {
     // The kit answers for passkeys itself as long as somebody has one, so the last one goes first.
     await cardOf(page, "signIn").getByRole("group", { name: "Firefox on Windows" }).getByRole("button", { name: "Remove" }).click();
     await page.locator('[data-glim="ConfirmDialog"]').getByRole("button", { name: "Remove" }).click();
-    const row = rowOf(page, "passkeys");
-    await expect(row.locator(".glim-connection-status")).toContainText("Open the app under its name over https");
-    await expect(row.getByRole("button", { name: "Add a passkey" })).toBeDisabled();
+    const add = footOf(page).getByRole("button", { name: "Add a passkey" });
+    await expect(add).toBeDisabled();
+    await centre(add);
+    await add.hover({ force: true });
+    await expect(page.locator(".glim-bubble", { hasText: "Open the app under its name over https" })).toBeVisible();
   });
 
   test("[signin-tile-switch] turning the sign-in off asks for the password and leaves the password beside the switch", async ({ page }) => {
@@ -9915,12 +10044,14 @@ test.describe("SignInTile", () => {
   test("[signin-tile-elsewhere] an account from a sign-in service is sent there for its password, two-factor and passkeys", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const name = "SignInTileService";
-    await expect(cardOf(page, "signIn", name).locator(".glim-signin-tile-text")).toHaveText("You sign in through Pocket ID, so this account has no password here.");
-    await expect(rowOf(page, "password", name)).toHaveCount(0);
-    for (const row of ["twoFactor", "passkeys"]) {
-      await expect(rowOf(page, row, name).locator(".glim-connection-status")).toHaveText("This comes from your sign-in service");
-      await expect(rowOf(page, row, name).locator(".glim-btn")).toBeDisabled();
-    }
+    await expect(cardOf(page, "signIn", name).locator(".glim-empty-title")).toHaveText("You sign in through Pocket ID, so this account has no password here.");
+    await expect(cardOf(page, "signIn", name).locator("[data-signin-row]")).toHaveCount(0);
+    const buttons = footOf(page, name).locator(".glim-btn");
+    await expect(buttons).toHaveText(["Set up two-factor", "Add a passkey"]);
+    for (const button of await buttons.all()) await expect(button).toBeDisabled();
+    await centre(buttons.first());
+    await buttons.first().hover({ force: true });
+    await expect(page.locator(".glim-bubble", { hasText: "This comes from your sign-in service" })).toBeVisible();
     await expect(cardOf(page, "tokens", name).getByRole("button", { name: "Create a token" })).toBeVisible();
   });
 

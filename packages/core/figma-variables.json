@@ -188,6 +188,13 @@
   },
   {
    "action": "CREATE",
+   "id": "variable:layout.page-settings-width",
+   "name": "layout/page-settings-width",
+   "variableCollectionId": "collection:Size",
+   "resolvedType": "FLOAT"
+  },
+  {
+   "action": "CREATE",
    "id": "variable:layout.rail-narrow",
    "name": "layout/rail-narrow",
    "variableCollectionId": "collection:Size",
@@ -1104,6 +1111,11 @@
     "type": "VARIABLE_ALIAS",
     "id": "variable:space.space-8"
    }
+  },
+  {
+   "variableId": "variable:layout.page-settings-width",
+   "modeId": "mode:Size:Value",
+   "value": 1100
   },
   {
    "variableId": "variable:layout.rail-narrow",

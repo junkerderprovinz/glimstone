@@ -76,6 +76,10 @@
      from the rail. */
   --page-gutter: var(--space-8);
 
+  /* How wide a page of labels and controls grows, such as a page of the
+     settings. Beyond it a switch stands too far from its name. */
+  --page-settings-width: 68.75rem;
+
   /* The rail's width in glyph mode. A fixed number so every app's rail is the
      same width; the brand mark fits the rail. The wide rail is 14rem, on
      Tailwind's own scale. */
@@ -7166,6 +7170,9 @@
     flex: 1 1 auto;
     min-width: 0;
   }
+  /* A page of labels and controls outside the settings takes
+     .glim-settings-column. */
+  :is(.glim-settings-page, .glim-settings-column) { max-width: var(--page-settings-width); }
   /* The badge of a page's first card rises half its height above the card,
      into the room under the link. */
   .glim-settings-back {
@@ -7465,6 +7472,10 @@
       :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card):has(+ .glim-empty-foot:last-child) { min-height: 3.625rem; }
       :is(.glim-panel, .glim-panel > *) > .glim-empty:not(.glim-card) + .glim-empty-foot:last-child { grid-row: 2; }
     }
+    /* The three buttons of the card "Sign-in" reach under its title, so they
+       take a line of their own in a wide card too. */
+    [data-signin-card="signIn"] > * > .glim-empty:not(.glim-card):has(+ .glim-empty-foot:last-child) { min-height: 3.625rem; }
+    [data-signin-card="signIn"] > * > .glim-empty:not(.glim-card) + .glim-empty-foot:last-child { grid-row: 2; }
   }
 
   /* A list card that fills its page (ListCard). */

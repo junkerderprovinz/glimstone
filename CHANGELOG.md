@@ -8,6 +8,8 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **An app with its own copy of `tokens.css` takes it again.** The wheels need the new rules.
 - **An app with its own words for `TimePicker`** adds `cancel` and `apply`.
+- **`SettingsNav` caps its page by itself.** Give `.glim-settings-column` to any other page made of labels and controls, and drop a width of your own.
+- **Check `twoFactor.setupTitle` in your `SignInTileText`.** It is the word on a button too, such as "Set up two-factor".
 
 ## ✨ Added
 
@@ -17,6 +19,8 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🎨 Design
 
+- **The sign-in card is empty until you set something up,** with a picture and three buttons: Set a password, Set up two-factor and Add a passkey. Each one gets its row once it is set up.
+- **Settings stay readable in a very wide window.** A page of settings grows to 1100 px and leaves the rest free, so a switch stands near its name. Lists still use the whole width.
 - **A long page title wraps on a phone,** so you can read all of it.
 - **The button of a status summary is only as wide as its word.** The sentence beside it gets the room.
 - **Instance cards one below another are each as tall as what they hold.** Side by side they still line up.
@@ -26,6 +30,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **The clock face stays on the screen in Firefox** on pages that read from right to left.
 - **Escape closes a sheet over a window first,** and the window stays open.
+- **The keyboard keeps its place in the sign-in card** when a button leaves it, such as after you set a password.
 
 ## 5.3.6 - 2026-12-24
 
