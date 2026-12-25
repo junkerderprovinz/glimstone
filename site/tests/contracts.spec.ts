@@ -2980,6 +2980,38 @@ test.describe("SettingsNav", () => {
       expect(Math.abs(tops.scrolled)).toBeLessThanOrEqual(1);
       expect(tops.position).toBe("sticky");
     });
+
+    // Under a head in a window 560px high the list has less room than the
+    // window is high.
+    for (const scroller of ["window", "box"] as const) {
+      test(`[settings-room] in a low window under a head the list ends at the foot of the ${scroller} and scrolls to its last page alone, ${named}`, async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 560 });
+        await open(page, "/components/settings-nav", look);
+        const column = stage(page, "SettingsNavBasic");
+        const nav = column.locator(".glim-settings-nav");
+        await column.evaluate((column, scroller) => {
+          document.body.append(column);
+          column.style.cssText =
+            scroller === "window"
+              ? "display: block; position: absolute; inset: 0 0 auto; padding: 12rem 1rem 0"
+              : "display: block; position: fixed; inset: 0; overflow-y: auto; padding: 12rem 1rem 0";
+          column.querySelector<HTMLElement>(".glim-settings-page")!.style.minHeight = "200rem";
+        }, scroller);
+        const foot = await column.evaluate((column, scroller) => (scroller === "window" ? document.documentElement.clientHeight : column.getBoundingClientRect().bottom), scroller);
+        // The room is measured on the frame after the layout moves.
+        await expect.poll(() => nav.evaluate((n) => n.getBoundingClientRect().bottom)).toBeLessThanOrEqual(foot + 0.5);
+        const seen = await nav.evaluate(async (n) => {
+          n.scrollTop = n.scrollHeight;
+          await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+          const last = [...n.querySelectorAll("a")].at(-1)!;
+          return { scrolled: document.scrollingElement!.scrollTop, overflows: n.scrollHeight > n.clientHeight, last: last.textContent!.trim(), lastBottom: last.getBoundingClientRect().bottom };
+        });
+        expect(seen.scrolled).toBe(0);
+        expect(seen.overflows).toBe(true);
+        expect(seen.last).toBe("Info");
+        expect(seen.lastBottom).toBeLessThanOrEqual(foot + 0.5);
+      });
+    }
   }
 
   test("[settings-chosen] the chosen page looks like the chosen rail row", async ({ page }) => {

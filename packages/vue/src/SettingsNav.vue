@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, useId, watch } from "vue";
-import { moveItem, opensInApp, reorderList, SETTINGS_NAV_TEXT, settingsNavTilesView, settingsNavView, type SettingsNavText } from "@glimstone/core";
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
+import { moveItem, opensInApp, reorderList, SETTINGS_NAV_TEXT, settingsNavTilesView, settingsNavView, watchSettingsNavRoom, type SettingsNavText } from "@glimstone/core";
 import { useLayout } from "./engines";
 import { IconBack, IconForward } from "./glyphs";
 import type { SettingsNavGroup } from "./settingsNavItem";
@@ -57,6 +57,11 @@ watch(
   { flush: "post" },
 );
 onBeforeUnmount(() => stop?.());
+let unroom: (() => void) | undefined;
+onMounted(() => {
+  if (nav.value) unroom = watchSettingsNavRoom(nav.value);
+});
+onBeforeUnmount(() => unroom?.());
 
 function open(e: MouseEvent, next: string | null, link: boolean) {
   const change = props["onUpdate:modelValue"];

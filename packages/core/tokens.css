@@ -7126,7 +7126,10 @@
      into inside the scroll edge. The margin gives them back, so the first
      title starts on the column's top line. A sticky box never rises above its
      line, so the list sticks as far above it as the margin reaches and keeps
-     the title on the line while the page scrolls. */
+     the title on the line while the page scrolls. The window's height would
+     reach past the foot under a head above the list, so watchSettingsNavRoom
+     measures the room from the list's top down and the list scrolls inside
+     it. */
   .glim-settings-nav {
     position: sticky;
     top: calc(-1 * var(--space-2));
@@ -7134,7 +7137,7 @@
     flex: none;
     flex-direction: column;
     width: 13.5rem;
-    max-height: 100dvh;
+    max-height: var(--glim-settings-room, 100dvh);
     margin: calc(-1 * var(--space-2));
     padding: var(--space-2);
     overflow-y: auto;

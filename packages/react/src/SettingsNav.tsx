@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type CSSProperties, type HTMLAttributes, type MouseEvent, type ReactNode } from "react";
-import { moveItem, opensInApp, reorderList, SETTINGS_NAV_TEXT, settingsNavTilesView, settingsNavView, type SettingsNavText } from "@glimstone/core";
+import { moveItem, opensInApp, reorderList, SETTINGS_NAV_TEXT, settingsNavTilesView, settingsNavView, watchSettingsNavRoom, type SettingsNavText } from "@glimstone/core";
 import { useLayout } from "./engines.ts";
 import { IconBack, IconForward } from "./glyphs.tsx";
 
@@ -76,6 +76,7 @@ export function SettingsNav({ groups, value, onChange, label, backHref, order, o
       },
     });
   }, [reorder]);
+  useEffect(() => (nav.current ? watchSettingsNavRoom(nav.current) : undefined), []);
   const open = (next: string | null, link: boolean) => (e: MouseEvent) => {
     if (!onChange || (link && !opensInApp(e))) return;
     e.preventDefault();

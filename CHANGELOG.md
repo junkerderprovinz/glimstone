@@ -8,6 +8,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **An app with its own copy of `tokens.css` takes it again.** The wheels need the new rules.
 - **An app with its own words for `TimePicker`** adds `cancel` and `apply`.
+- **A settings list you draw yourself** calls `watchSettingsNavRoom` on its `.glim-settings-nav`, so it fits the room under its top.
 - **`SettingsNav` caps its page by itself.** Give `.glim-settings-column` to any other page made of labels and controls, and drop a width of your own.
 - **Check `twoFactor.setupTitle` in your `SignInTileText`.** It is the word on a button too, such as "Set up two-factor".
 - **An `InstanceCard` logo given as an address shows as its shape in black or white.** Hand in a logo cut out of its background, or its tile turns into a solid block. For an app that is not one of yours, pass its logo's colour as `brand` (on `FortressApp` too).
@@ -35,6 +36,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🐛 Fixed
 
+- **The last page of the settings list shows in a low window.** The list ends at the foot of the window, or of the box that scrolls it, and scrolls on its own.
 - **The clock face stays on the screen in Firefox** on pages that read from right to left.
 - **Escape closes a sheet over a window first,** and the window stays open.
 - **The keyboard keeps its place in the sign-in card** when a button leaves it, such as after you set a password.

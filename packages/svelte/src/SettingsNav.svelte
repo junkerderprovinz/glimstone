@@ -48,7 +48,7 @@
 </script>
 
 <script lang="ts">
-  import { moveItem, opensInApp, reorderList, SETTINGS_NAV_TEXT, settingsNavTilesView, settingsNavView } from "@glimstone/core";
+  import { moveItem, opensInApp, reorderList, SETTINGS_NAV_TEXT, settingsNavTilesView, settingsNavView, watchSettingsNavRoom } from "@glimstone/core";
   import { useLayout } from "./engines.svelte.js";
   import { IconBack, IconForward } from "./glyphs.js";
   import { css } from "./style.js";
@@ -76,6 +76,10 @@
       onMove: (from, to) => onReorder?.(moveItem(tiles.tiles.map((t) => t.item.id), from, to)),
       moved: (from, to, count) => ({ ...SETTINGS_NAV_TEXT, ...text }).moved(tiles.tiles[from]?.item.label ?? "", to + 1, count),
     });
+  });
+
+  $effect(() => {
+    if (nav) return watchSettingsNavRoom(nav);
   });
 
   function open(e: MouseEvent, next: string | null, link: boolean) {

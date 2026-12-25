@@ -1,6 +1,6 @@
-import { createEffect, createMemo, createUniqueId, For, onCleanup, Show, splitProps, type JSX } from "solid-js";
+import { createEffect, createMemo, createUniqueId, For, onCleanup, onMount, Show, splitProps, type JSX } from "solid-js";
 import { Dynamic } from "solid-js/web";
-import { moveItem, opensInApp, reorderList, SETTINGS_NAV_TEXT, settingsNavOrder, settingsNavRow, settingsNavTile, type SettingsNavText } from "@glimstone/core";
+import { moveItem, opensInApp, reorderList, SETTINGS_NAV_TEXT, settingsNavOrder, settingsNavRow, settingsNavTile, watchSettingsNavRoom, type SettingsNavText } from "@glimstone/core";
 import { useLayout } from "./engines.ts";
 import { IconBack, IconForward } from "./glyphs.tsx";
 import { css } from "./style.ts";
@@ -89,6 +89,9 @@ export function SettingsNav(all: SettingsNavProps) {
         moved: (from, to, count) => ({ ...SETTINGS_NAV_TEXT, ...props.text }).moved(ordered()[from]?.label ?? "", to + 1, count),
       }),
     );
+  });
+  onMount(() => {
+    if (nav) onCleanup(watchSettingsNavRoom(nav));
   });
   const open = (next: string | null, link: boolean) => (e: MouseEvent) => {
     if (!props.onChange || (link && !opensInApp(e))) return;

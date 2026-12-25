@@ -120,6 +120,55 @@ export function settingsNavTilesView<Item extends { id: string }>(
   };
 }
 
+/** The box a sticky element sticks in: its nearest ancestor that scrolls, or null for the window. */
+function scrollerOf(el: HTMLElement): HTMLElement | null {
+  for (let box = el.parentElement; box && box !== document.body && box !== document.documentElement; box = box.parentElement) {
+    if (/auto|scroll|hidden/.test(getComputedStyle(box).overflowY)) return box;
+  }
+  return null;
+}
+
+/**
+ * watchSettingsNavRoom holds the list to the room it has, from its top to the
+ * foot of the window or of the box that scrolls it, as --glim-settings-room. A
+ * head above the list or a low window would otherwise leave its last pages
+ * below the edge until the page beside it scrolls as well. Returns the
+ * teardown.
+ */
+export function watchSettingsNavRoom(nav: HTMLElement): () => void {
+  let queued = 0;
+  let room = "";
+  const fit = () => {
+    queued = 0;
+    const box = scrollerOf(nav);
+    const top = box ? box.getBoundingClientRect().top + box.clientTop : 0;
+    const foot = box ? top + box.clientHeight : document.documentElement.clientHeight;
+    // A stuck list stands on its sticky line, and one carried off the top by
+    // the end of the area still has all of the room below that line.
+    const line = top + (parseFloat(getComputedStyle(nav).top) || 0);
+    const full = foot - line;
+    // A list further down the page keeps half the room, so it does not shrink
+    // to nothing before it is scrolled to.
+    const next = `${Math.floor(Math.max(foot - Math.max(nav.getBoundingClientRect().top, line), full / 2))}px`;
+    if (next !== room) nav.style.setProperty("--glim-settings-room", (room = next));
+  };
+  const ask = () => {
+    queued ||= requestAnimationFrame(fit);
+  };
+  const sizes = new ResizeObserver(ask);
+  sizes.observe(nav.parentElement ?? nav);
+  document.addEventListener("scroll", ask, { capture: true, passive: true });
+  window.addEventListener("resize", ask);
+  ask();
+  return () => {
+    cancelAnimationFrame(queued);
+    sizes.disconnect();
+    document.removeEventListener("scroll", ask, { capture: true });
+    window.removeEventListener("resize", ask);
+    nav.style.removeProperty("--glim-settings-room");
+  };
+}
+
 /** opensInApp tells a plain click, which the app answers itself, from one that
  *  asks the browser for a new tab or window. */
 export function opensInApp(e: { button: number; ctrlKey: boolean; metaKey: boolean; shiftKey: boolean; altKey: boolean }): boolean {
