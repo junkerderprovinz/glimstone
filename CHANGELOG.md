@@ -25,7 +25,7 @@ On a phone you set a time with two wheels now. The sign-in card starts empty and
 - **On a phone you set a time with two wheels.** In windows up to 600 px, `TimePicker` and `TimeRangePicker` open a sheet with one wheel for the hours and one for the minutes. The new time counts once you press Apply. Wider windows keep the clock face.
 - **`GlimTimePicker` brings the same to Compose,** with wheels on a phone and the clock face on a tablet.
 - **`CopyField` can show its value whole.** With `wrap` the value breaks onto more lines instead of scrolling in its field. Its button stands beside it where the line has room and under it where it has not, and the line stays in the middle.
-- **The sign-in card takes ways in of your own.** Hand rows to `ways` on `SignInTile` (in Vue the slot `ways`, in Svelte the snippet `ways`), such as unlocking with a fingerprint or face, and they stand after the passkeys in the same shape. While the card is empty, the buttons you hand to `addWays` stand in its foot instead, greyed with their reason while they wait.
+- **The sign-in card takes ways in of your own.** Hand rows to `ways` on `SignInTile` (in Vue the slot `ways`, in Svelte the snippet `ways`), such as unlocking with a fingerprint or face, and they stand after the passkeys in the same shape. While the card is empty, the buttons you hand to `addWays` (in Vue the slot `add-ways`) stand in its foot instead, greyed with their reason while they wait.
 - **A button that asks before it deletes tells your app when it asks.** Pass `onArm` to `ConfirmButton` or inside `ask`, in Vue also as `@arm`, and the words beside it can say what the second press does.
 
 ## 🎨 Design
