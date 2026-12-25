@@ -8682,6 +8682,8 @@
     gap: var(--space-3);
     min-width: 0;
   }
+  /* A row straight on a page has no card to give it the body size. */
+  .glim-field-row-label { font-size: var(--text-body); }
   .glim-field-row-label small {
     font-size: var(--text-meta);
     color: var(--stone-text-muted);
