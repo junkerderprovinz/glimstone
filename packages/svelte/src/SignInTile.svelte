@@ -296,7 +296,7 @@
         {#if card.empty}
           <EmptyState nested art={card.empty.art} title={card.empty.title} />
         {/if}
-        {#if card.line || card.form || card.rows.length > 0 || ways}
+        {#if card.line || card.form || card.rows.length > 0}
           <div class="glim-signin-tile-rows">
             {#if card.line}<p class="glim-signin-tile-text">{card.line}</p>{/if}
             {#if had}{@render passwordRow()}{/if}

@@ -232,7 +232,7 @@ function WaysInCard(props: CardProps & { shown: readonly SignInTileCard[] }) {
     <Card title={componentText(own.lang).signInSwitch.title} hint={view().hint} hueIndex={props.hue} data-signin-card="signIn">
       <div class="glim-signin-tile-body">
         <Show when={view().empty}>{(empty) => <EmptyState nested art={empty().art} title={empty().title} />}</Show>
-        <Show when={view().line || view().form || view().rows.length > 0 || "ways" in own}>
+        <Show when={view().line || view().form || view().rows.length > 0}>
           <div class="glim-signin-tile-rows">
             <Show when={view().line}>{(line) => <p class="glim-signin-tile-text">{line()}</p>}</Show>
             <Show when={has("password")}>

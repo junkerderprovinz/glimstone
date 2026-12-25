@@ -9782,8 +9782,8 @@ test.describe("SignInTile", () => {
     const body = cardOf(page, "signIn", name).locator(".glim-signin-tile-body");
     await expect(body.locator("> .glim-empty .glim-empty-title")).toHaveText("No password yet");
     await expect(body.locator("> .glim-field-row-group .glim-field-row-label")).toHaveText(["Address"]);
-    await expect(body.locator("> .glim-signin-tile-rows > .glim-connection")).toHaveAttribute("aria-label", "Biometric unlock");
-    expect(await body.evaluate((e) => [...e.children].map((c) => c.classList[0]))).toEqual(["glim-empty", "glim-signin-tile-rows", "glim-field-row-group", "glim-signin-tile-foot"]);
+    await expect(body.getByRole("switch", { name: "Biometric unlock" })).toHaveCount(0);
+    expect(await body.evaluate((e) => [...e.children].map((c) => c.classList[0]))).toEqual(["glim-empty", "glim-field-row-group", "glim-signin-tile-foot"]);
     await expect(footOf(page, name).getByRole("button", { name: "Set a password" })).toBeFocused();
   });
 

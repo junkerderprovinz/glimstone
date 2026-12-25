@@ -172,7 +172,7 @@ const fitFoot = leavingRef(watchButtonRowFit);
     <Card v-if="waysIn.length > 0" :title="switchText.title" :hint="card.hint" :hue-index="hueStart" data-signin-card="signIn">
       <div class="glim-signin-tile-body">
         <EmptyState v-if="card.empty" nested :art="card.empty.art" :title="card.empty.title" />
-        <div v-if="card.line || card.form || card.rows.length > 0 || $slots.ways" class="glim-signin-tile-rows">
+        <div v-if="card.line || card.form || card.rows.length > 0" class="glim-signin-tile-rows">
           <p v-if="card.line" class="glim-signin-tile-text">{{ card.line }}</p>
           <ConnectionRow
             v-if="had"

@@ -226,7 +226,7 @@ function WaysInCard({ ctx, shown, hue, app, ways, children }: { ctx: Ctx; shown:
     <Card title={componentText(ctx.lang).signInSwitch.title} hint={hint} hueIndex={hue} data-signin-card="signIn">
       <div className="glim-signin-tile-body">
         {empty && <EmptyState nested art={empty.art} title={empty.title} />}
-        {(line || form || rows.length > 0 || ways) && (
+        {(line || form || rows.length > 0) && (
           <div className="glim-signin-tile-rows">
             {line && <p className="glim-signin-tile-text">{line}</p>}
             {rows.includes("password") && <PasswordRow ctx={ctx} />}
