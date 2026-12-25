@@ -68,6 +68,21 @@ val GlimColors.accentGlyph: Color
 
 private const val GLYPH_STEP = 0.86
 
+/**
+ * The accent as a glyph that lights up, on the hover or on the accent's wash,
+ * as `--accent-glyph-lit`. Those grounds stand as light as the clean accent on
+ * a light ramp, so there it comes down to the ink's step.
+ */
+val GlimColors.accentGlyphLit: Color
+    get() {
+        if (ramp != GlimRamp.Light) return accentGlyph
+        val lab = oklab(accent)
+        val step = inkLightness.toDouble()
+        if (lab[0] <= step) return accent
+        val k = step / lab[0]
+        return srgb(step, lab[1] * k, lab[2] * k)
+    }
+
 /** The focus ring, the accent ink at full strength. */
 val GlimColors.focusRing: Color get() = accentInk
 

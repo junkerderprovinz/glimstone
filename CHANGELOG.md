@@ -38,6 +38,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **The last page of the settings list shows in a low window.** The list ends at the foot of the window, or of the box that scrolls it, and scrolls on its own.
 - **A glyph under the pointer stands out in the light theme** with every accent, on a quiet button, a row, a tile or a pressed icon button.
+- **Compose and Flutter light a glyph the same way,** on a button, a settings row and a folding row in Compose, and on a button in Flutter.
 - **The clock face stays on the screen in Firefox** on pages that read from right to left.
 - **Escape closes a sheet over a window first,** and the window stays open.
 - **The keyboard keeps its place in the sign-in card** when a button leaves it, such as after you set a password.

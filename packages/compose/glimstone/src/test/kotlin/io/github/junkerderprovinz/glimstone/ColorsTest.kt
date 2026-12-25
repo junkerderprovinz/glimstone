@@ -205,6 +205,20 @@ class ColorsTest {
     }
 
     @Test
+    fun aLitGlyphStandsOutOnTheHoverAndTheWashForEveryPresetAccent() {
+        val presets = listOf(0xFFFCC419, 0xFF1D99F3, 0xFF6FDC8C, 0xFFFF8389, 0xFFBE95FF, 0xFFFF832B, 0xFF3DDBD9, 0xFFFF7EB6)
+        for (preset in PRESETS.map { it.second }) {
+            for (accent in presets) {
+                val g = preset.withAccent(Color(accent))
+                val wash = over(g.accentSoft, g.stoneSurface)
+                assertTrue("${hex(g.accent)} on ${g.ramp}", ratio(g.accentGlyphLit, g.hover) >= 3.0 && ratio(g.accentGlyphLit, wash) >= 3.0)
+            }
+        }
+        assertEquals(GlimColors.Light.accentInk, GlimColors.Light.accentGlyphLit)
+        assertEquals(GlimColors.Dark.accentGlyph, GlimColors.Dark.accentGlyphLit)
+    }
+
+    @Test
     fun theHoverIsTheAccentASmallStepDarkerThanSurface3() {
         assertNear(0xFF423822, GlimColors.Dark.hover)
         assertNear(0xFF3A301B, GlimColors.Oled.hover)

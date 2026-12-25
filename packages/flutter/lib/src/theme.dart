@@ -53,6 +53,17 @@ extension GlimDerived on GlimTheme {
     return _srgb(_glyphStep, lab[1] * k, lab[2] * k);
   }
 
+  /// The accent as a glyph that lights up, on the hover or on the accent's
+  /// wash, as `--accent-glyph-lit`. Those grounds stand as light as the clean
+  /// accent on a light ramp, so there it comes down to the ink's step.
+  Color get accentGlyphLit {
+    if (ramp != GlimRamp.light) return accentGlyph;
+    final lab = _oklab(accent);
+    if (lab[0] <= inkLightness) return accent;
+    final k = inkLightness / lab[0];
+    return _srgb(inkLightness, lab[1] * k, lab[2] * k);
+  }
+
   /// The focus ring, the accent ink at full strength.
   Color get focusRing => accentInk;
 
