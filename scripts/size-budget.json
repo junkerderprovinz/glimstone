@@ -1,14 +1,14 @@
 {
   "tokens.css": {
-    "gzip": 108544,
-    "brotli": 86016
+    "gzip": 109056,
+    "brotli": 86528
   },
   "tailwind-theme.css": {
-    "gzip": 1779,
+    "gzip": 1796,
     "brotli": 1489
   },
   "@glimstone/core": {
-    "gzip": 428544,
+    "gzip": 429056,
     "brotli": 338432
   },
   "@glimstone/react": {
