@@ -298,6 +298,7 @@ export const sk: ComponentWords = {
   },
   accentChoice: { system: "Farba systému" },
   toneChoice: { follow: "Ako zvýraznenie" },
+  lineColorChoice: { default: "Predvolená farba" },
   colorChoice: { pick: "Vyber farbu", reset: "Obnoviť farbu" },
   notice: { dismiss: "Skryť upozornenie", restore: "Znova zobraziť skryté upozornenia" },
   confirmButton: { delete: "Naozaj vymazať?", remove: "Naozaj odobrať?", overwrite: "Naozaj prepísať?", wipe: "Naozaj všetko vymazať?", armed: "Potvrď ďalším stlačením." },

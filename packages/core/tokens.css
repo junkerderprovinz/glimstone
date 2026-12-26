@@ -5219,15 +5219,12 @@
     gap: var(--space-8);
     min-width: 0;
   }
-  /* A tile narrower than this breaks most addresses in two. */
+  /* Every tile of a list spans the card, so the eye runs down one column. */
   .glim-notify-tiles {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    display: flex;
+    flex-direction: column;
     gap: var(--space-4);
   }
-  /* Tiles in one line end at one height, so their buttons stand at their feet. */
-  .glim-notify-tiles .glim-connection-foot { flex: 1; align-items: end; }
-  .glim-notify-tiles .glim-connection-about { align-self: start; }
   .glim-notify-checks {
     display: flex;
     flex-direction: column;
@@ -8187,14 +8184,16 @@
     min-width: 0;
   }
   * + .glim-subcard--titled { margin-top: var(--space-4); }
-  .glim-subcard-head {
+  .glim-subcard-head,
+  .glim-entry-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-4) var(--space-6);
     min-height: var(--btn-h);
   }
-  .glim-subcard-title {
+  .glim-subcard-title,
+  .glim-entry-label {
     display: inline-flex;
     flex: 1 1 auto;
     align-items: center;
@@ -8207,7 +8206,8 @@
     line-height: 1.25rem;
     letter-spacing: var(--tracking-section);
   }
-  .glim-subcard-end {
+  .glim-subcard-end,
+  .glim-entry-end {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -8215,46 +8215,34 @@
     gap: var(--space-6);
     margin-inline-start: auto;
   }
+  /* Entries that each hold several fields, such as one profile or one
+     indexer, stand as cards of their own under the card they belong to. Their
+     card has no badge, and the label is the sub-card's plain line, so an entry
+     reads as part of the card above and no card ever stands inside another. */
+  .glim-entry-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .glim-entry-cards > li { min-width: 0; }
+  .glim-entry-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-width: 0;
+  }
   /* With cards, the default layout ("The layout setting"), a sub-card is a
      filled inset group in surface2 at the nested corner, so its corners run
-     alongside the card's. Its title is a section badge in the notch on its top
-     edge (rule 11), 18px tall, so the group is `relative` for the notch, keeps
-     the badge's lower half clear of its first row and stands a little further
-     from what comes before it. What belongs to the whole group stands at the
-     end of a line of its own under the notch. */
+     alongside the card's. Its title is a plain line inside the fill, with no
+     badge in a notch, so the group reads as part of its card and never as a
+     card inside one. */
   :where(:root:not([data-layout="flat"])) .glim-subcard {
-    position: relative;
     padding: var(--space-8);
     border-radius: var(--radius-nested);
     background-color: var(--stone-surface2);
-  }
-  :where(:root:not([data-layout="flat"])) .glim-subcard--titled { padding-top: var(--space-9); }
-  :where(:root:not([data-layout="flat"])) .glim-subcard-head { display: contents; }
-  :where(:root:not([data-layout="flat"])) .glim-subcard-title {
-    position: absolute;
-    top: 0;
-    z-index: var(--z-docked);
-    flex: none;
-    gap: var(--space-2);
-    max-width: calc(100% - 2 * var(--space-8));
-    min-height: 18px;
-    padding-inline: var(--space-4);
-    border-radius: var(--radius-pill);
-    background-color: var(--accent);
-    box-shadow: var(--elevation-notch);
-    color: var(--accent-contrast);
-    font-size: var(--text-meta);
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    overflow-wrap: break-word;
-    translate: 0 -50%;
-  }
-  /* The "(i)" in the badge takes its ink, as it does in a card's notch. */
-  :where(:root:not([data-layout="flat"])) .glim-subcard-title .glim-info-icon {
-    color: inherit;
-    opacity: 1;
   }
   /* What carries surface2 at rest would vanish into the filled group, so quiet
      buttons and bare selector segments step up one surface and hover one more
@@ -9115,6 +9103,9 @@
   /* The ground tone row (ToneChoice) draws the accent it follows as a ring,
      so it stands apart from the preset of the same colour beside it. */
   .glim-tone-follow > span { background: radial-gradient(closest-side, transparent 52%, var(--accent) 56%); }
+  /* A graph line's row (LineColorChoice) draws the line's default the same
+     way, in the colour the app hands it. */
+  .glim-line-color-default > span { background: radial-gradient(closest-side, transparent 52%, var(--line-default) 56%); }
 
   /* One row of a list (ListRow). Its quiet action, its More button and any
      control of its own stay in view, on a screen with a pointer and on one
@@ -11531,8 +11522,7 @@
     /* Without cards a card is no surface, so it draws no edge either. */
     :where(:root[data-layout="flat"]) :is(.glim-card, .glim-panel) { border: 0; }
     :is(.glim-input, .glim-num-field, .glim-glyph-field, .glim-combobox-control, .glim-select-trigger,
-      .glim-btn, .glim-badge, .glim-sel-seg, .glim-sel-tile, .glim-readme-btn, .glim-kbd,
-      :where(:root:not([data-layout="flat"])) .glim-subcard-title),
+      .glim-btn, .glim-badge, .glim-sel-seg, .glim-sel-tile, .glim-readme-btn, .glim-kbd),
     :is(.glim-modal-card, .glim-toast-card, .glim-popover, .glim-hovercard, .glim-fpanel) .glim-list-row-more {
       border: 1px solid ButtonText;
     }

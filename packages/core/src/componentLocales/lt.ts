@@ -302,6 +302,7 @@ export const lt: ComponentWords = {
   },
   accentChoice: { system: "Sistemos spalva" },
   toneChoice: { follow: "Kaip akcentas" },
+  lineColorChoice: { default: "Numatytoji spalva" },
   colorChoice: { pick: "Pasirinkite spalvą", reset: "Atstatyti spalvą" },
   notice: { dismiss: "Slėpti pranešimą", restore: "Vėl rodyti paslėptus pranešimus" },
   confirmButton: { delete: "Tikrai ištrinti?", remove: "Tikrai pašalinti?", overwrite: "Tikrai perrašyti?", wipe: "Tikrai viską ištrinti?", armed: "Paspausk dar kartą, kad patvirtintum." },

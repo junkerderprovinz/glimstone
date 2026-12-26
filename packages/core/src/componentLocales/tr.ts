@@ -286,6 +286,7 @@ export const tr: ComponentWords = {
   },
   accentChoice: { system: "Sistem rengi" },
   toneChoice: { follow: "Vurgu rengi gibi" },
+  lineColorChoice: { default: "Varsayılan renk" },
   colorChoice: { pick: "Bir renk seçin", reset: "Rengi sıfırla" },
   notice: { dismiss: "Bildirimi gizle", restore: "Gizlenen bildirimleri yeniden göster" },
   confirmButton: { delete: "Gerçekten silinsin mi?", remove: "Gerçekten kaldırılsın mı?", overwrite: "Gerçekten üzerine yazılsın mı?", wipe: "Gerçekten her şey silinsin mi?", armed: "Onaylamak için yeniden bas." },

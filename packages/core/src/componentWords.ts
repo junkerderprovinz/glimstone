@@ -407,6 +407,8 @@ export interface ComponentWords {
   layout: { label: string; cards: string; flat: string; hint: string };
   /** The word for the first swatch of the ground tone row, which follows the accent. The row takes the rest from hueChoice. */
   toneChoice: { follow: string };
+  /** The word for the first swatch of a graph line's colour row, the line's own default. The row takes the rest from hueChoice. */
+  lineColorChoice: { default: string };
   /** A colour with an app default of its own: the swatch's tooltip and the button back to the default. */
   colorChoice: { pick: string; reset: string };
   /** The look setting that leans the stone toward a hue, and how far. */

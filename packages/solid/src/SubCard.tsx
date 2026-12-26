@@ -2,9 +2,9 @@ import { children, createUniqueId, Show, type JSX } from "solid-js";
 import { InfoBubble } from "./InfoBubble.tsx";
 
 /**
- * A titled group that lies directly on a card or a window. It groups without a
- * second surface and takes the place of a fold-out, so nothing hides behind a
- * click.
+ * A titled group inside a card or a window, filled with cards and lying on
+ * the card without them. It takes the place of a fold-out, so nothing hides
+ * behind a click.
  */
 export function SubCard(props: {
   /** The group's name, a title above its content. */

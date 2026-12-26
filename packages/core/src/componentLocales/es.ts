@@ -302,6 +302,7 @@ export const es: ComponentWords = {
   },
   accentChoice: { system: "Color del sistema" },
   toneChoice: { follow: "Como el acento" },
+  lineColorChoice: { default: "Color predeterminado" },
   colorChoice: { pick: "Elige un color", reset: "Restablecer el color" },
   notice: { dismiss: "Ocultar el aviso", restore: "Volver a mostrar los avisos ocultos" },
   confirmButton: { delete: "¿Seguro que quieres eliminarlo?", remove: "¿Seguro que quieres quitarlo?", overwrite: "¿Seguro que quieres sobrescribirlo?", wipe: "¿Seguro que quieres borrarlo todo?", armed: "Pulsa otra vez para confirmar." },

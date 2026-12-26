@@ -291,6 +291,7 @@ export const eu: ComponentWords = {
   },
   accentChoice: { system: "Sistemaren kolorea" },
   toneChoice: { follow: "Azentuaren berdina" },
+  lineColorChoice: { default: "Kolore lehenetsia" },
   colorChoice: { pick: "Aukeratu kolore bat", reset: "Berrezarri kolorea" },
   notice: { dismiss: "Ezkutatu oharra", restore: "Erakutsi berriro ezkutatutako oharrak" },
   confirmButton: { delete: "Benetan ezabatu?", remove: "Benetan kendu?", overwrite: "Benetan gainidatzi?", wipe: "Benetan dena ezabatu?", armed: "Sakatu berriro berresteko." },

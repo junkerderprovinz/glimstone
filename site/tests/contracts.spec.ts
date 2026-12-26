@@ -3461,6 +3461,50 @@ test.describe("Notice", () => {
   });
 });
 
+test.describe("EntryCards", () => {
+  const demo = (page: Page) => stage(page, "EntryCardsBasic");
+
+  test("[entry-list] one list item per entry, each a group named by its label", async ({ page }) => {
+    await open(page, "/components/entry-cards");
+    await expect(demo(page).getByRole("list")).toHaveCount(1);
+    await expect(demo(page).getByRole("listitem")).toHaveCount(2);
+    for (const name of ["Public tracker", "Private tracker"]) await expect(demo(page).getByRole("group", { name, exact: true })).toHaveCount(1);
+  });
+
+  test("[entry-card] each entry is a card as wide as the one above, one below the other, with no badge", async ({ page }) => {
+    await open(page, "/components/entry-cards");
+    const owner = (await demo(page).locator('[data-glim="Card"][data-glim-title="Indexers"]').boundingBox())!;
+    const cards = demo(page).locator('[data-glim="EntryCard"]');
+    await expect(cards).toHaveCount(2);
+    await expect(cards.locator(".glim-panel-heading")).toHaveCount(0);
+    const boxes = await cards.evaluateAll((all) => all.map((c) => c.getBoundingClientRect()).map((r) => ({ x: r.x, y: r.y, width: r.width, bottom: r.bottom })));
+    for (const box of boxes) {
+      expect(Math.abs(box.x - owner.x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(box.width - owner.width)).toBeLessThanOrEqual(1);
+    }
+    expect(boxes[0]!.y).toBeGreaterThan(owner.y + owner.height);
+    expect(boxes[1]!.y).toBeGreaterThan(boxes[0]!.bottom);
+    const look = await cards.first().evaluate((c) => ({ ground: getComputedStyle(c).backgroundColor, radius: getComputedStyle(c).borderTopLeftRadius }));
+    const card = await demo(page).locator('[data-glim-title="Indexers"]').evaluate((c) => ({ ground: getComputedStyle(c).backgroundColor, radius: getComputedStyle(c).borderTopLeftRadius }));
+    expect(look).toEqual(card);
+  });
+
+  test("[entry-head] the label is a plain line at the section size, with its buttons at the end of that line", async ({ page }) => {
+    await open(page, "/components/entry-cards");
+    const card = demo(page).getByRole("group", { name: "Public tracker", exact: true });
+    const label = card.locator(".glim-entry-label");
+    const remove = card.getByRole("button", { name: "Remove indexer" });
+    const look = await label.evaluate((e) => ({ size: getComputedStyle(e).fontSize, weight: getComputedStyle(e).fontWeight, ground: getComputedStyle(e).backgroundColor, position: getComputedStyle(e).position }));
+    expect(look).toEqual({ size: "15px", weight: "600", ground: "rgba(0, 0, 0, 0)", position: "static" });
+    const panel = demo(page).locator('[data-glim="EntryCard"][data-glim-label="Public tracker"]');
+    const [box, words, button, field] = [await panel.boundingBox(), await label.boundingBox(), await remove.boundingBox(), await card.getByRole("textbox").first().boundingBox()];
+    expect(words!.y).toBeGreaterThanOrEqual(box!.y + 16);
+    expect(Math.abs(button!.x + button!.width - (box!.x + box!.width - 20))).toBeLessThanOrEqual(1.5);
+    expect(Math.abs(button!.y + button!.height / 2 - (words!.y + words!.height / 2))).toBeLessThanOrEqual(1.5);
+    expect(field!.y).toBeGreaterThan(button!.y + button!.height);
+  });
+});
+
 test.describe("SubCard", () => {
   const FLAT = { layout: "flat" };
   const retention = (page: Page) => stage(page, "SubCardBasic").getByRole("region", { name: "Retention", exact: true });
@@ -3491,20 +3535,17 @@ test.describe("SubCard", () => {
     await expect(stage(page, "SubCardBasic").getByRole("region", { name: "Commands", exact: true })).toHaveCount(1);
   });
 
-  test("[subcard-badge] with cards the title is a filled badge in the notch", async ({ page }) => {
+  test("[subcard-head] with cards the title is a plain line inside the fill, with no badge in a notch", async ({ page }) => {
     await open(page, "/components/sub-card");
     const sub = retention(page);
     const heading = sub.getByRole("heading", { name: "Retention" });
     const look = await heading.evaluate((h) => {
       const s = getComputedStyle(h);
-      return { size: s.fontSize, ground: s.backgroundColor, ink: s.color };
+      return { size: s.fontSize, weight: s.fontWeight, ground: s.backgroundColor, position: s.position };
     });
-    expect(look.size).toBe("12px");
-    expect(look.ground).toBe(await token(sub, "background-color", "var(--accent)"));
-    expect(look.ink).toBe(await token(sub, "color", "var(--accent-contrast)"));
+    expect(look).toEqual({ size: "15px", weight: "600", ground: "rgba(0, 0, 0, 0)", position: "static" });
     const [box, title] = [await sub.boundingBox(), await heading.boundingBox()];
-    expect(Math.abs(title!.y + title!.height / 2 - box!.y)).toBeLessThan(1.5);
-    expect(title!.height).toBeGreaterThanOrEqual(18);
+    expect(title!.y).toBeGreaterThanOrEqual(box!.y + 12);
   });
 
   test("[subcard-filled] with cards the group is filled and a quiet button in it steps up", async ({ page }) => {
@@ -3545,7 +3586,7 @@ test.describe("SubCard", () => {
     expect(end!.y + end!.height).toBeLessThanOrEqual(content!.y);
   });
 
-  test("[subcard-end] with cards the switch ends a line of its own under the notch", async ({ page }) => {
+  test("[subcard-end] with cards the end of the title's line holds the switch, inside the fill", async ({ page }) => {
     await open(page, "/components/sub-card");
     const sub = retention(page);
     const [box, title, end, content] = [
@@ -3555,7 +3596,7 @@ test.describe("SubCard", () => {
       await sub.locator(".glim-num-field").boundingBox(),
     ];
     expect(Math.abs(box!.x + box!.width - 16 - (end!.x + end!.width))).toBeLessThan(1.5);
-    expect(end!.y).toBeGreaterThanOrEqual(title!.y + title!.height);
+    expect(Math.abs(title!.y + title!.height / 2 - (end!.y + end!.height / 2))).toBeLessThan(1.5);
     expect(end!.y + end!.height).toBeLessThanOrEqual(content!.y);
   });
 
@@ -6499,6 +6540,60 @@ test.describe("ToneChoice", () => {
   });
 });
 
+test.describe("LineColorChoice", () => {
+  const demo = (page: Page) => stage(page, "LineColorChoiceBasic");
+  const row = (page: Page) => demo(page).getByRole("radiogroup", { name: "Download line" });
+  const said = (page: Page) => demo(page).locator('[data-hook="said"]');
+
+  test("[line-color-radio] the default and the presets stand as one radio group with the default in force", async ({ page }) => {
+    await open(page, "/components/line-color-choice");
+    await expect(row(page).getByRole("radio")).toHaveCount(9);
+    const ring = row(page).getByRole("radio").first();
+    await expect(ring).toHaveAttribute("aria-label", "Default colour");
+    await expect(ring).toHaveAttribute("aria-checked", "true");
+    expect(await ring.locator("span").evaluate((e) => getComputedStyle(e).backgroundImage)).toContain("rgb(32, 201, 151)");
+    await row(page).getByRole("radio", { name: "Teal" }).click();
+    await expect(said(page)).toHaveText("#3DDBD9");
+    await expect(row(page).getByRole("radio", { checked: true })).toHaveCount(1);
+  });
+
+  test("[line-color-keys] the arrow keys choose round the row", async ({ page }) => {
+    await open(page, "/components/line-color-choice");
+    await row(page).getByRole("radio", { name: "Default colour" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(said(page)).toHaveText("#FCC419");
+    await expect(row(page).getByRole("radio", { name: "Sunflower" })).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    await expect(row(page).getByRole("radio", { name: "Magenta" })).toBeFocused();
+  });
+
+  test("[line-color-default] the ring hands the line back to its default", async ({ page }) => {
+    await open(page, "/components/line-color-choice");
+    await row(page).getByRole("radio", { name: "Blue" }).click();
+    await expect(said(page)).toHaveText("#1D99F3");
+    await row(page).getByRole("radio", { name: "Default colour" }).click();
+    await expect(said(page)).toHaveText("default");
+  });
+
+  test("[line-color-own] the swatch after the presets mixes a colour of one's own, and the default mixed hands back nothing", async ({ page }) => {
+    await open(page, "/components/line-color-choice");
+    await demo(page).getByRole("button", { name: "Own colour" }).click();
+    const hex = page.getByRole("textbox", { name: "Hex" });
+    await expect(hex).toHaveValue(/20c997/i);
+    await hex.fill("#123456");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(said(page)).toHaveText("#123456");
+    const mixed = demo(page).getByRole("button", { name: "Own colour #123456" });
+    await expect(mixed).toHaveAttribute("aria-pressed", "true");
+    await expect(row(page).getByRole("radio", { checked: true })).toHaveCount(0);
+    await mixed.click();
+    await hex.fill("#20c997");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(said(page)).toHaveText("default");
+  });
+});
+
 test.describe("ConnectionRow", () => {
   const row = (page: Page, name: string) => stage(page, "ConnectionRowBasic").getByRole("group", { name, exact: true });
   const button = (page: Page, name: string, label: string) => row(page, name).getByRole("button", { name: label, exact: true });
@@ -8423,27 +8518,24 @@ test.describe("NotifyCard", () => {
     expect(new Set(buttons.map((b) => b.y)).size).toBe(1);
     expect(buttons.every((b) => b.square)).toBe(true);
     const [name, badge, knob] = [".glim-connection-name", ".glim-connection-badges", '[role="switch"]'].map((part) => row(page, "unraid").locator(part));
-    expect(Math.abs((await badge!.boundingBox())!.x - (await name!.boundingBox())!.x)).toBeLessThanOrEqual(1);
+    const middle = async (part: typeof name) => { const box = (await part!.boundingBox())!; return box.y + box.height / 2; };
+    expect(Math.abs((await middle(badge)) - (await middle(name)))).toBeLessThanOrEqual(2);
+    expect((await badge!.boundingBox())!.x).toBeGreaterThan((await name!.boundingBox())!.x + 100);
+    await page.setViewportSize({ width: 390, height: 900 });
+    await expect.poll(async () => Math.abs((await badge!.boundingBox())!.x - (await name!.boundingBox())!.x)).toBeLessThanOrEqual(1);
     expect((await badge!.boundingBox())!.y).toBeGreaterThan((await knob!.boundingBox())!.y);
   });
 
-  test("[notify-grid] tiles stand side by side in a wide card and one below the other in a narrow one", async ({ page }) => {
+  test("[notify-grid] every tile spans the card's width, one below the other, in a wide card too", async ({ page }) => {
     await page.setViewportSize({ width: 1720, height: 1000 });
     await open(page, "/components/notify-card");
-    const at = (width: number) =>
-      demo(page).locator(".glim-notify-tiles").evaluate((grid, width) => {
-        (grid as HTMLElement).style.width = `${width}px`;
-        return [...grid.children].map((c) => c.getBoundingClientRect()).map((r) => ({ x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }));
-      }, width);
-    const [a, b, c] = await at(1000);
-    expect(b!.y).toBe(a!.y);
-    expect([b!.w, b!.h]).toEqual([a!.w, a!.h]);
-    expect([c!.x, c!.w]).toEqual([a!.x, a!.w]);
-    const feet = await demo(page).locator(".glim-notify-tiles .glim-connection-actions").evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().bottom)));
-    expect([feet[1], feet[3]]).toEqual([feet[0], feet[2]]);
-    const narrow = await at(600);
-    expect(new Set(narrow.map((r) => r.x)).size).toBe(1);
-    expect(new Set(narrow.map((r) => r.y)).size).toBe(4);
+    const grid = demo(page).locator(".glim-notify-tiles");
+    await grid.evaluate((g) => { (g as HTMLElement).style.width = "1000px"; });
+    const width = (await grid.boundingBox())!.width;
+    const tiles = await grid.evaluate((g) => [...g.children].map((c) => c.getBoundingClientRect()).map((r) => ({ x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) })));
+    expect(new Set(tiles.map((t) => t.x)).size).toBe(1);
+    expect(new Set(tiles.map((t) => t.y)).size).toBe(tiles.length);
+    for (const t of tiles) expect(Math.abs(t.w - width)).toBeLessThanOrEqual(1);
   });
 
   test("[notify-switch] a switch saves on the flip, and one the kit refuses opens the form", async ({ page }) => {

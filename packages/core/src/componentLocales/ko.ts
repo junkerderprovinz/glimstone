@@ -286,6 +286,7 @@ export const ko: ComponentWords = {
   },
   accentChoice: { system: "시스템 색상" },
   toneChoice: { follow: "강조색과 같게" },
+  lineColorChoice: { default: "기본 색" },
   colorChoice: { pick: "색을 고르세요", reset: "색 초기화" },
   notice: { dismiss: "알림 숨기기", restore: "숨긴 알림 다시 보기" },
   confirmButton: { delete: "정말 삭제할까요?", remove: "정말 제거할까요?", overwrite: "정말 덮어쓸까요?", wipe: "정말 모두 지울까요?", armed: "확인하려면 한 번 더 누르세요." },

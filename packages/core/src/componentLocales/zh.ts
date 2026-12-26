@@ -286,6 +286,7 @@ export const zh: ComponentWords = {
   },
   accentChoice: { system: "系统颜色" },
   toneChoice: { follow: "跟随强调色" },
+  lineColorChoice: { default: "默认颜色" },
   colorChoice: { pick: "选择颜色", reset: "重置颜色" },
   notice: { dismiss: "隐藏提示", restore: "重新显示已隐藏的提示" },
   confirmButton: { delete: "确定删除？", remove: "确定移除？", overwrite: "确定覆盖？", wipe: "确定全部清除？", armed: "再按一次即可确认。" },

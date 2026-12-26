@@ -297,6 +297,7 @@ export const sr: ComponentWords = {
   },
   accentChoice: { system: "Боја система" },
   toneChoice: { follow: "Као наглашавање" },
+  lineColorChoice: { default: "Подразумевана боја" },
   colorChoice: { pick: "Изабери боју", reset: "Врати боју" },
   notice: { dismiss: "Сакриј обавештење", restore: "Поново прикажи скривена обавештења" },
   confirmButton: { delete: "Заиста обрисати?", remove: "Заиста уклонити?", overwrite: "Заиста преписати?", wipe: "Заиста све обрисати?", armed: "Притисни поново за потврду." },

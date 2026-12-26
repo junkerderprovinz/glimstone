@@ -16,9 +16,9 @@
 <script lang="ts">
   import InfoBubble from "./InfoBubble.svelte";
 
-  // A titled group that lies directly on a card or a window. It groups without
-  // a second surface and takes the place of a fold-out, so nothing hides behind
-  // a click.
+  // A titled group inside a card or a window, filled with cards and lying on
+  // the card without them. It takes the place of a fold-out, so nothing hides
+  // behind a click.
   let { title, hint, end, children }: SubCardProps = $props();
   const titleId = $props.id();
 </script>

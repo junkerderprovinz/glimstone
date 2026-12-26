@@ -296,6 +296,7 @@ export const gl: ComponentWords = {
   },
   accentChoice: { system: "Cor do sistema" },
   toneChoice: { follow: "Coma o acento" },
+  lineColorChoice: { default: "Cor predeterminada" },
   colorChoice: { pick: "Escolle unha cor", reset: "Restablecer a cor" },
   notice: { dismiss: "Agochar o aviso", restore: "Mostrar de novo os avisos agochados" },
   confirmButton: { delete: "Seguro que queres eliminalo?", remove: "Seguro que queres quitalo?", overwrite: "Seguro que queres sobrescribilo?", wipe: "Seguro que queres borralo todo?", armed: "Preme outra vez para confirmar." },

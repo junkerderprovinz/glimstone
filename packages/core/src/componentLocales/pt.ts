@@ -302,6 +302,7 @@ export const pt: ComponentWords = {
   },
   accentChoice: { system: "Cor do sistema" },
   toneChoice: { follow: "Como o destaque" },
+  lineColorChoice: { default: "Cor predefinida" },
   colorChoice: { pick: "Escolha uma cor", reset: "Repor a cor" },
   notice: { dismiss: "Ocultar o aviso", restore: "Mostrar de novo os avisos ocultos" },
   confirmButton: { delete: "Apagar mesmo?", remove: "Remover mesmo?", overwrite: "Substituir mesmo?", wipe: "Apagar mesmo tudo?", armed: "Prime outra vez para confirmar." },

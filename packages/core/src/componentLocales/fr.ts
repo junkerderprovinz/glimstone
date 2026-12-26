@@ -297,6 +297,7 @@ export const fr: ComponentWords = {
   },
   accentChoice: { system: "Couleur du système" },
   toneChoice: { follow: "Comme l'accent" },
+  lineColorChoice: { default: "Couleur par défaut" },
   colorChoice: { pick: "Choisissez une couleur", reset: "Réinitialiser la couleur" },
   notice: { dismiss: "Masquer le message", restore: "Afficher à nouveau les messages masqués" },
   confirmButton: { delete: "Vraiment supprimer ?", remove: "Vraiment retirer ?", overwrite: "Vraiment écraser ?", wipe: "Vraiment tout effacer ?", armed: "Appuyez de nouveau pour confirmer." },

@@ -297,6 +297,7 @@ export const lv: ComponentWords = {
   },
   accentChoice: { system: "Sistēmas krāsa" },
   toneChoice: { follow: "Kā akcents" },
+  lineColorChoice: { default: "Noklusējuma krāsa" },
   colorChoice: { pick: "Izvēlieties krāsu", reset: "Atiestatīt krāsu" },
   notice: { dismiss: "Paslēpt paziņojumu", restore: "Atkal rādīt paslēptos paziņojumus" },
   confirmButton: { delete: "Tiešām dzēst?", remove: "Tiešām noņemt?", overwrite: "Tiešām pārrakstīt?", wipe: "Tiešām dzēst visu?", armed: "Nospied vēlreiz, lai apstiprinātu." },

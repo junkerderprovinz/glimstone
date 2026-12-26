@@ -78,19 +78,13 @@ test('a root without the attribute draws cards, so an app that never sets it get
   assert.doesNotMatch(css, /\[data-layout="cards"\]/);
 });
 
-test('with cards a sub-card is a filled inset under a badge in its notch', () => {
+test('with cards a sub-card is a filled inset whose title stays a plain line inside it', () => {
   const sub = `${CARDS} .glim-subcard`;
   assert.equal(declared(sub, 'background-color'), 'var(--stone-surface2)');
   assert.equal(declared(sub, 'border-radius'), 'var(--radius-nested)');
-  assert.equal(declared(sub, 'position'), 'relative');
-  assert.equal(declared(`${CARDS} .glim-subcard--titled`, 'padding-top'), 'var(--space-9)');
-  const title = `${CARDS} .glim-subcard-title`;
-  assert.equal(declared(title, 'position'), 'absolute');
-  assert.equal(declared(title, 'translate'), '0 -50%');
-  assert.equal(declared(title, 'min-height'), '18px');
-  assert.equal(declared(title, 'background-color'), 'var(--accent)');
-  assert.equal(declared(title, 'color'), 'var(--accent-contrast)');
-  assert.equal(declared(title, 'box-shadow'), 'var(--elevation-notch)');
+  assert.equal(declared(sub, 'padding'), 'var(--space-8)');
+  assert.ok(!rules.some((r) => r.selectors.some((s) => s.startsWith(CARDS) && /glim-subcard-(title|head)/.test(s))), 'a title rule only with cards');
+  assert.equal(declared('.glim-subcard-title', 'font-size'), 'var(--text-section)');
 });
 
 test('without cards a sub-card keeps no surface of its own', () => {
@@ -123,11 +117,10 @@ function forced(): { selectors: string[]; body: string }[] {
   return [...css.slice(at, at + 4000).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, s, body]) => ({ selectors: list(s!), body: body! }));
 }
 
-test('in a contrast theme a sub-card with cards has an edge and its badge one too, and a card without cards none', () => {
+test('in a contrast theme a sub-card with cards has an edge, and a card without cards none', () => {
   const block = forced();
   const edge = (selector: string) => block.filter((r) => r.selectors.some((s) => s.includes(selector))).map((r) => r.body.match(/border:\s*([^;]+);/)?.[1]?.trim());
   assert.ok(block.some((r) => r.selectors.some((s) => s.includes(`${CARDS} .glim-subcard,`)) && /CanvasText/.test(r.body)));
-  assert.ok(edge(`${CARDS} .glim-subcard-title`).includes('1px solid ButtonText'));
   assert.ok(edge(`${FLAT} :is(.glim-card, .glim-panel)`).includes('0'));
 });
 

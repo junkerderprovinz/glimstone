@@ -291,6 +291,7 @@ export const nl: ComponentWords = {
   },
   accentChoice: { system: "Systeemkleur" },
   toneChoice: { follow: "Zoals het accent" },
+  lineColorChoice: { default: "Standaardkleur" },
   colorChoice: { pick: "Kies een kleur", reset: "Kleur herstellen" },
   notice: { dismiss: "Melding verbergen", restore: "Verborgen meldingen weer tonen" },
   confirmButton: { delete: "Echt verwijderen?", remove: "Echt weghalen?", overwrite: "Echt overschrijven?", wipe: "Echt alles wissen?", armed: "Druk nog een keer om te bevestigen." },

@@ -293,6 +293,7 @@ export const cs: ComponentWords = {
   },
   accentChoice: { system: "Barva systému" },
   toneChoice: { follow: "Jako zvýraznění" },
+  lineColorChoice: { default: "Výchozí barva" },
   colorChoice: { pick: "Vyber barvu", reset: "Obnovit barvu" },
   notice: { dismiss: "Skrýt upozornění", restore: "Znovu zobrazit skrytá upozornění" },
   confirmButton: { delete: "Opravdu smazat?", remove: "Opravdu odebrat?", overwrite: "Opravdu přepsat?", wipe: "Opravdu vše vymazat?", armed: "Potvrď dalším stisknutím." },

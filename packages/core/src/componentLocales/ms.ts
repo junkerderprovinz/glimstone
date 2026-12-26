@@ -296,6 +296,7 @@ export const ms: ComponentWords = {
   },
   accentChoice: { system: "Warna sistem" },
   toneChoice: { follow: "Seperti aksen" },
+  lineColorChoice: { default: "Warna lalai" },
   colorChoice: { pick: "Pilih warna", reset: "Set semula warna" },
   notice: { dismiss: "Sembunyikan notis", restore: "Tunjukkan semula notis yang disembunyikan" },
   confirmButton: { delete: "Betul mahu padam?", remove: "Betul mahu alih keluar?", overwrite: "Betul mahu tulis ganti?", wipe: "Betul mahu padam semua?", armed: "Tekan sekali lagi untuk mengesahkan." },

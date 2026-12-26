@@ -2059,12 +2059,50 @@ const pw = componentText(lang).passwordField;
   );
 }
 
+export function EntryCardsPage() {
+  return (
+    <>
+      <p className="lead">
+        Entries that each hold several fields, such as one indexer or one profile, as a card each under the card they
+        belong to.
+      </p>
+      <Head file="react/EntryCards.tsx" />
+      <Demo name="EntryCardsBasic" />
+      <Usage
+        code={`import { EntryCard, EntryCards } from "@glimstone/react";\n\n<Card title="Indexers" hueIndex={2}>...</Card>\n<EntryCards>\n  <EntryCard label="Public tracker" hueIndex={2} end={<IconButton tip="Remove indexer" ... />}>\n    ...\n  </EntryCard>\n</EntryCards>`}
+      />
+      <H2>Rules</H2>
+      <ul>
+        <li>
+          A card never holds another card (rule 1). Where a list's every entry is a set of fields, each entry becomes
+          a card of its own and stands under the card it belongs to, as wide as that card.
+        </li>
+        <li>
+          An entry's card has no badge in a notch. Its label is the plain line a{" "}
+          <a href="#/components/sub-card">SubCard</a> has, so the entries read as part of the card above.
+        </li>
+        <li>
+          <code>end</code>, a slot in Vue, holds what belongs to the whole entry, such as Remove, at the end of the
+          label's line.
+        </li>
+        <li>
+          Give each entry the <code>hueIndex</code> of the card it belongs to, so the cards share one hue.
+        </li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="EntryCards" />
+      <H2>API</H2>
+      <PropsTable of="EntryCard" />
+    </>
+  );
+}
+
 export function SubCardPage() {
   return (
     <>
       <p className="lead">
-        A titled group inside a card: filled under a badge with cards, lying on the card under a plain title without
-        them.
+        A titled group inside a card: filled with cards, lying on the card without them, and its title a plain line
+        either way.
       </p>
       <Head file="react/SubCard.tsx" />
       <Demo name="SubCardBasic" />
@@ -2083,8 +2121,8 @@ export function SubCardPage() {
           that each need to be seen as one, each becomes a sub-card, drawn by the layout setting on the root.
         </li>
         <li>
-          With cards, the default, it is filled in the second surface at the nested corner, its title an 18px badge in
-          the notch on its top edge. Quiet buttons, bare segments and resting tiles inside it step up one surface, and
+          With cards, the default, it is filled in the second surface at the nested corner, and its title is a plain
+          line at the top of the fill, with no badge in a notch, so it never reads as a card inside a card. Quiet buttons, bare segments and resting tiles inside it step up one surface, and
           its fields take a well's deeper steps.
         </li>
         <li>
@@ -2094,7 +2132,7 @@ export function SubCardPage() {
         <li>It replaces a fold-out. What used to hide behind a chevron stays in view.</li>
         <li>
           <code>end</code>, a slot in Vue, holds what belongs to the whole group, such as its switch: at the end of the
-          title's line without cards, at the end of a line of its own under the notch with cards. A group that needs no
+          title's line, with cards and without. A group that needs no
           name goes without one.
         </li>
       </ul>
@@ -3090,12 +3128,38 @@ export function ColorChoicePage() {
         <li>It stands in a <code>FieldRow</code> and takes the row's label as the swatch's name, with the colour after it.</li>
         <li>The setting holds nothing while the default stands. Applying the default in the picker hands back nothing too, so a default the app changes later reaches everybody who never chose a colour.</li>
         <li>Reset colour shows only while another colour is in force. A button that does nothing would sit beside every untouched swatch.</li>
-        <li>For a colour from the palette, with no colour as a choice, take <code>HueChoice</code>. For the accent and the ground tone, take <code>AccentChoice</code> and <code>ToneChoice</code>.</li>
+        <li>For a line of a graph, take <code>LineColorChoice</code>, the same row of swatches as the accent. For a colour from the palette, with no colour as a choice, take <code>HueChoice</code>. For the accent and the ground tone, take <code>AccentChoice</code> and <code>ToneChoice</code>.</li>
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="ColorChoice" />
       <H2>API</H2>
       <PropsTable of="ColorChoice" />
+    </>
+  );
+}
+
+export function LineColorChoicePage() {
+  return (
+    <>
+      <p className="lead">The colour of one line of a graph, picked in the same row as the accent: the line's default as a ring, the eight presets, and a colour of one's own.</p>
+      <Head file="react/LineColorChoice.tsx" />
+      <Demo name="LineColorChoiceBasic" />
+      <Usage code={`import { FieldRow, LineColorChoice } from "@glimstone/react";
+
+<FieldRow label={t("downloadLine")}>
+  <LineColorChoice label={t("downloadLine")} defaultValue={lines.download} value={graph.download} onChange={(download) => save({ download })} />
+</FieldRow>`} />
+      <H2>Rules</H2>
+      <ul>
+        <li>The first swatch is the line's default, drawn as a ring in its colour, since that colour is often one of the presets beside it.</li>
+        <li>The setting holds nothing while the default stands, and the ring hands back nothing. Applying the default in the picker does the same, so a default the app changes later reaches everybody who never chose a colour.</li>
+        <li>Each line of a graph gets a row of its own, one under the other, with its label before it as the accent row has.</li>
+        <li>For one colour that has no presets worth offering, take <code>ColorChoice</code>.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="LineColorChoice" />
+      <H2>API</H2>
+      <PropsTable of="LineColorChoice" />
     </>
   );
 }

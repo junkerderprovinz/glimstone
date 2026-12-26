@@ -286,6 +286,7 @@ export const de: ComponentWords = {
   },
   accentChoice: { system: "Systemfarbe" },
   toneChoice: { follow: "Wie der Akzent" },
+  lineColorChoice: { default: "Standardfarbe" },
   colorChoice: { pick: "Farbe wählen", reset: "Farbe zurücksetzen" },
   notice: { dismiss: "Hinweis ausblenden", restore: "Ausgeblendete Hinweise wieder zeigen" },
   confirmButton: { delete: "Wirklich löschen?", remove: "Wirklich entfernen?", overwrite: "Wirklich überschreiben?", wipe: "Wirklich alles löschen?", armed: "Zum Bestätigen noch einmal drücken." },

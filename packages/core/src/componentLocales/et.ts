@@ -286,6 +286,7 @@ export const et: ComponentWords = {
   },
   accentChoice: { system: "Süsteemi värv" },
   toneChoice: { follow: "Nagu rõhuvärv" },
+  lineColorChoice: { default: "Vaikevärv" },
   colorChoice: { pick: "Vali värv", reset: "Lähtesta värv" },
   notice: { dismiss: "Peida teade", restore: "Näita peidetud teateid uuesti" },
   confirmButton: { delete: "Kas tõesti kustutada?", remove: "Kas tõesti eemaldada?", overwrite: "Kas tõesti üle kirjutada?", wipe: "Kas tõesti kõik kustutada?", armed: "Kinnitamiseks vajuta uuesti." },

@@ -980,15 +980,31 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "color-choice-default", when: "The default is applied in the picker", then: "It hands back nothing, so a later default reaches the setting too, and no Reset colour shows." },
     ],
   },
+  LineColorChoice: {
+    pattern: { name: "Radio Group", url: `${APG}radio/` },
+    rows: [
+      { id: "line-color-radio", when: "It shows", then: "The line's default and the eight presets stand as one radio group named by the label, each swatch named by its colour, and the one in force is checked: the default, drawn as a ring in the line's own colour, while the setting is untouched." },
+      { id: "line-color-keys", keys: ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"], when: "A swatch has the focus", then: "The arrow keys choose the next or the previous swatch round the row and move the focus with it, left and right in the reading direction." },
+      { id: "line-color-default", when: "The ring is pressed", then: "It hands back nothing, so a default the app changes later reaches the line too." },
+      { id: "line-color-own", when: "The swatch of one's own after the presets is pressed", then: "The colour picker opens beside it on the line's colour, in the language of the row, and Apply chooses the mixed colour, which the swatch then shows and names while no preset is checked. Applying the default hands back nothing." },
+    ],
+  },
   SubCard: {
     rows: [
       { id: "subcard-region", when: "Always", then: "A region named by its title alone." },
-      { id: "subcard-badge", when: "It has a title, with cards", then: "The title is a filled section badge, 18px tall, in the notch across the group's top edge." },
+      { id: "subcard-head", when: "It has a title, with cards", then: "The title is a plain line at the section size inside the fill, with no badge in a notch, so the group reads as part of its card." },
       { id: "subcard-filled", when: "The layout is with cards", then: "It is filled in the second surface at the nested corner, so a quiet button inside it steps up one surface." },
       { id: "subcard-title", when: "It has a title, without cards", then: "The title is plain text at the 15px section size, weight 600, with no badge and no notch." },
-      { id: "subcard-end", when: "It has something at its end, such as a switch", then: "That stands at the end of a line above the group's content: the title's line without cards, a line of its own under the notch with cards." },
+      { id: "subcard-end", when: "It has something at its end, such as a switch", then: "That stands at the end of the title's line, above the group's content, with cards and without." },
       { id: "subcard-no-title", when: "It has no title", then: "It draws no heading." },
       { id: "subcard-flat", when: "The layout is without cards", then: "It has no ground, radius or shadow of its own, so a quiet button inside it keeps the card's step." },
+    ],
+  },
+  EntryCards: {
+    rows: [
+      { id: "entry-list", when: "Always", then: "A list with one item per entry, and each entry is a group named by its label." },
+      { id: "entry-card", when: "It stands under the card it belongs to", then: "Each entry is a card of its own, as wide as that card and one below the other, with no badge in a notch, so it reads as part of the card above and never as a card inside one." },
+      { id: "entry-head", when: "An entry has something at its end, such as its buttons", then: "Its label is a plain line at the section size, and the end stands at the end of the label's line, above the entry's fields." },
     ],
   },
   CryptoDonateDialog: {
@@ -1119,7 +1135,7 @@ export const CONTRACTS: Record<string, Contract> = {
   NotifyCard: {
     rows: [
       { id: "notify-tiles", when: "The app has channels", then: "Each is a tile as a connected service is: the kind's mark in its brand colour at the tile's whole height, the name over a quiet line with where it sends and when, its switch, and Test, Edit and Remove as glyphs in one line, which stay in view. A badge stands under the name in a narrow tile and before the switch in a wide one." },
-      { id: "notify-grid", when: "The card is wide enough for two tiles of 24rem", then: "The tiles stand side by side at the same width and height, their buttons at one line. In a narrower card they stand one below the other." },
+      { id: "notify-grid", when: "The card is wide enough for two tiles", then: "Each tile still spans the card's width, one below the other, as every tile of a list does." },
       { id: "notify-switch", keys: ["Space"], when: "A tile's switch is flipped", then: "It saves at once and says so. A channel the kit cannot use yet snaps back and opens its form with the reason under the field." },
       { id: "notify-test", when: "Test is pressed in a tile", then: "The tile's quiet line says how it went, and a refused test turns the button red with a cross." },
       { id: "notify-add", when: "Add channel is pressed", then: "The picker shows the services by their marks, then email and the webhook last. A pick opens the kind's form in the same window, and Save adds the channel." },

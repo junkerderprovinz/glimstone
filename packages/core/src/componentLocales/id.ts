@@ -296,6 +296,7 @@ export const id: ComponentWords = {
   },
   accentChoice: { system: "Warna sistem" },
   toneChoice: { follow: "Seperti aksen" },
+  lineColorChoice: { default: "Warna bawaan" },
   colorChoice: { pick: "Pilih warna", reset: "Atur ulang warna" },
   notice: { dismiss: "Sembunyikan pemberitahuan", restore: "Tampilkan lagi pemberitahuan yang disembunyikan" },
   confirmButton: { delete: "Yakin ingin menghapus?", remove: "Yakin ingin melepas?", overwrite: "Yakin ingin menimpa?", wipe: "Yakin ingin menghapus semuanya?", armed: "Tekan lagi untuk mengonfirmasi." },

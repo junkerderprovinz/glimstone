@@ -298,6 +298,7 @@ export const pl: ComponentWords = {
   },
   accentChoice: { system: "Kolor systemu" },
   toneChoice: { follow: "Jak akcent" },
+  lineColorChoice: { default: "Kolor domyślny" },
   colorChoice: { pick: "Wybierz kolor", reset: "Przywróć kolor" },
   notice: { dismiss: "Ukryj komunikat", restore: "Pokaż ponownie ukryte komunikaty" },
   confirmButton: { delete: "Na pewno usunąć?", remove: "Na pewno odłączyć?", overwrite: "Na pewno nadpisać?", wipe: "Na pewno wymazać wszystko?", armed: "Naciśnij ponownie, aby potwierdzić." },

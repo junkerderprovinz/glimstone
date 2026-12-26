@@ -291,6 +291,7 @@ export const vi: ComponentWords = {
   },
   accentChoice: { system: "Màu hệ thống" },
   toneChoice: { follow: "Giống màu nhấn" },
+  lineColorChoice: { default: "Màu mặc định" },
   colorChoice: { pick: "Chọn một màu", reset: "Đặt lại màu" },
   notice: { dismiss: "Ẩn thông báo", restore: "Hiện lại các thông báo đã ẩn" },
   confirmButton: { delete: "Xóa thật chứ?", remove: "Gỡ thật chứ?", overwrite: "Ghi đè thật chứ?", wipe: "Xóa sạch tất cả thật chứ?", armed: "Nhấn lần nữa để xác nhận." },

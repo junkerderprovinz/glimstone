@@ -2,9 +2,9 @@
 import { useId } from "vue";
 import InfoBubble from "./InfoBubble.vue";
 
-// A titled group that lies directly on a card or a window, in place of a card
-// inside a card or a fold-out. The `end` slot stands at the end of the title's
-// line.
+// A titled group inside a card or a window, filled with cards and lying on the
+// card without them, in place of a card inside a card or a fold-out. The `end`
+// slot stands at the end of the title's line.
 defineProps<{
   /** The group's name, a title above its content. */
   title?: string;

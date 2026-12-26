@@ -291,6 +291,7 @@ export const hu: ComponentWords = {
   },
   accentChoice: { system: "Rendszerszín" },
   toneChoice: { follow: "Mint a kiemelés" },
+  lineColorChoice: { default: "Alapértelmezett szín" },
   colorChoice: { pick: "Válassz színt", reset: "Szín visszaállítása" },
   notice: { dismiss: "Értesítés elrejtése", restore: "Elrejtett értesítések megjelenítése újra" },
   confirmButton: { delete: "Biztosan törlöd?", remove: "Biztosan eltávolítod?", overwrite: "Biztosan felülírod?", wipe: "Biztosan mindent törölsz?", armed: "A megerősítéshez nyomd meg újra." },

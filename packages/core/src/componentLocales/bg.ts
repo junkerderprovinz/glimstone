@@ -291,6 +291,7 @@ export const bg: ComponentWords = {
   },
   accentChoice: { system: "Системен цвят" },
   toneChoice: { follow: "Като акцента" },
+  lineColorChoice: { default: "Цвят по подразбиране" },
   colorChoice: { pick: "Избери цвят", reset: "Нулиране на цвета" },
   notice: { dismiss: "Скриване на известието", restore: "Показване отново на скритите известия" },
   confirmButton: { delete: "Наистина ли да се изтрие?", remove: "Наистина ли да се премахне?", overwrite: "Наистина ли да се презапише?", wipe: "Наистина ли всичко да се изтрие?", armed: "Натисни отново за потвърждение." },

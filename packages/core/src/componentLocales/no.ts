@@ -291,6 +291,7 @@ export const no: ComponentWords = {
   },
   accentChoice: { system: "Systemfarge" },
   toneChoice: { follow: "Som aksenten" },
+  lineColorChoice: { default: "Standardfarge" },
   colorChoice: { pick: "Velg en farge", reset: "Tilbakestill fargen" },
   notice: { dismiss: "Skjul meldingen", restore: "Vis skjulte meldinger igjen" },
   confirmButton: { delete: "Vil du virkelig slette?", remove: "Vil du virkelig fjerne?", overwrite: "Vil du virkelig overskrive?", wipe: "Vil du virkelig slette alt?", armed: "Trykk igjen for å bekrefte." },

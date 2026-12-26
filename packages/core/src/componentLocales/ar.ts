@@ -321,6 +321,7 @@ export const ar: ComponentWords = {
   },
   accentChoice: { system: "لون النظام" },
   toneChoice: { follow: "مثل لون التمييز" },
+  lineColorChoice: { default: "اللون الافتراضي" },
   colorChoice: { pick: "اختر لونًا", reset: "إعادة ضبط اللون" },
   notice: { dismiss: "إخفاء التنبيه", restore: "إظهار التنبيهات المخفية مجددًا" },
   confirmButton: { delete: "أتريد الحذف فعلًا؟", remove: "أتريد الإزالة فعلًا؟", overwrite: "أتريد الكتابة فوقه فعلًا؟", wipe: "أتريد مسح كل شيء فعلًا؟", armed: "اضغط مرة أخرى للتأكيد." },

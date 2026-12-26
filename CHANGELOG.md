@@ -2,9 +2,9 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## 5.3.7 - 2026-12-25
+## 5.4.0 - 2026-12-26
 
-On a phone you set a time with two wheels now. The sign-in card starts empty and gives each way in a row of its own once you set it up, and the password and the passkey have new glyphs.
+On a phone you set a time with two wheels now. The sign-in card starts empty and gives each way in a row of its own once you set it up, and the password and the passkey have new glyphs. List entries with several fields get cards of their own, and a graph line picks its colour from a row like the accent's.
 
 ## 🧩 Adopting apps
 
@@ -19,6 +19,7 @@ On a phone you set a time with two wheels now. The sign-in card starts empty and
 - **A settings row label of your own size goes.** `.glim-field-row-label` is 14 px everywhere, so drop any `font-size` you set on it.
 - **A way in of your own that sits among the settings rows,** such as unlocking with a fingerprint or face, moves to `ways` as a `ConnectionRow` with `IconFingerprint` as its mark and its `Toggle` as `control`. Its button for the empty card goes to `addWays`.
 - **An instance grid you draw yourself goes inside a `.glim-instance-room`.** The room's width decides when the cards share one height.
+- **A list whose entries sit as cards inside a card** moves them out into `EntryCards`, under the card they belong to.
 - **`PickItem` and `FolderPlace` drop `sub`.** Put what kind of thing a tile is into `terms`, so the search still finds it.
 - **A cancelled password question answers `reauthCancelled`,** not `signInAgain`. If your own code calls the sign-in client, let it pass without a message.
 
@@ -28,6 +29,8 @@ On a phone you set a time with two wheels now. The sign-in card starts empty and
 - **`GlimTimePicker` brings the same to Compose,** with wheels on a phone and the clock face on a tablet.
 - **`CopyField` can show its value whole.** With `wrap` the value breaks onto more lines instead of scrolling in its field. Its button stands beside it where the line has room and under it where it has not, and the line stays in the middle.
 - **The sign-in card takes ways in of your own.** Hand rows to `ways` on `SignInTile` (in Vue the slot `ways`, in Svelte the snippet `ways`), such as unlocking with a fingerprint or face, and they stand after the passkeys in the same shape. While the card is empty, the buttons you hand to `addWays` (in Vue the slot `add-ways`) stand in its foot instead, greyed with their reason while they wait.
+- **Entries with several fields stand as cards of their own.** `EntryCards` lists them under the card they belong to, with no badge. Each label is a plain line with the entry's buttons at its end.
+- **A graph line picks its colour from a row like the accent's** (`LineColorChoice`): the line's default as a ring, the eight presets and a colour of your own.
 - **A button that asks before it deletes tells your app when it asks.** Pass `onArm` to `ConfirmButton` or inside `ask`, in Vue also as `@arm`, and the words beside it can say what the second press does.
 
 ## 🎨 Design
@@ -46,6 +49,8 @@ On a phone you set a time with two wheels now. The sign-in card starts empty and
 - **Instance cards one below another are each as tall as what they hold,** beside a settings list too. Side by side they still line up.
 - **A slider's track is a band, and its thumb has the band's rounded shape.**
 - **A narrow instance card without rows has the same room under its buttons** as one with rows.
+- **A sub-card keeps its fill, and its title is a plain line inside it** with no badge in a notch, so the group reads as part of its card.
+- **Every tile of a list spans its card's width.** The channels of a notification card stand one below the other however wide the card is.
 
 ## 🐛 Fixed
 

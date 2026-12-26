@@ -57,8 +57,20 @@ export const GLOSSARY: GlossarySection[] = [
         components: ["SubCard"],
         rules: [1, 11],
         text: {
-          en: "A titled group inside a card or a window. With cards it is filled in the second surface under a badge in its notch, and what rests inside it steps up one surface. Without cards it lies directly on the card under a plain 15px title. end holds what belongs to the whole group, such as a switch.",
-          de: "Eine Gruppe mit Titel in einer Karte oder einem Fenster. Mit Karten ist sie in der zweiten Fläche gefüllt, unter einem Badge in ihrer Kerbe, und was darin ruht, steigt eine Fläche auf. Ohne Karten liegt sie direkt auf der Karte, unter einem schlichten Titel in 15 px. end hält, was zur ganzen Gruppe gehört, etwa einen Schalter.",
+          en: "A titled group inside a card or a window, its title a plain 15px line either way. With cards it is filled in the second surface, and what rests inside it steps up one surface. Without cards it lies directly on the card. end holds what belongs to the whole group, such as a switch.",
+          de: "Eine Gruppe mit Titel in einer Karte oder einem Fenster, ihr Titel immer eine schlichte Zeile in 15 px. Mit Karten ist sie in der zweiten Fläche gefüllt, und was darin ruht, steigt eine Fläche auf. Ohne Karten liegt sie direkt auf der Karte. end hält, was zur ganzen Gruppe gehört, etwa einen Schalter.",
+        },
+      },
+      {
+        id: "entry-card",
+        en: "Entry card",
+        de: "Eintragskarte",
+        code: ["EntryCards", "EntryCard label end", ".glim-entry-cards"],
+        components: ["EntryCards", "EntryCard"],
+        rules: [1],
+        text: {
+          en: "One entry of a list whose every entry holds several fields, such as one indexer, as a card of its own under the card it belongs to. It has no badge, and its label is the plain line of a sub-card, so it reads as part of the card above and never as a card inside one.",
+          de: "Ein Eintrag einer Liste, deren Einträge jeweils mehrere Felder haben, etwa ein Indexer, als eigene Karte unter der Karte, zu der er gehört. Sie hat kein Badge, und ihr Name ist die schlichte Zeile einer Sub-Card, so gehört sie sichtbar zur Karte darüber und steht nie als Karte in einer Karte.",
         },
       },
       {
@@ -566,6 +578,17 @@ export const GLOSSARY: GlossarySection[] = [
         text: {
           en: "A colour an app lets somebody change from its own default, such as a line of a speed graph. Its swatch opens the colour picker, and Reset colour brings the default back.",
           de: "Eine Farbe, die eine App von ihrer eigenen Vorgabe aus ändern lässt, etwa eine Linie im Geschwindigkeitsgraphen. Das Farbfeld öffnet den Farbwähler, und „Farbe zurücksetzen“ holt die Vorgabe zurück.",
+        },
+      },
+      {
+        id: "line-color-choice",
+        en: "Line colour choice",
+        de: "Linienfarbe",
+        code: ["LineColorChoice", "lineColorChoices", "lineColorChecked", "lineColorName"],
+        components: ["LineColorChoice"],
+        text: {
+          en: "The colour of one line of a graph, picked in the same row as the accent: the line's default as a ring, the eight presets and a colour of one's own.",
+          de: "Die Farbe einer Linie im Graphen, gewählt in derselben Reihe wie der Akzent: die Vorgabe der Linie als Ring, die acht Voreinstellungen und eine eigene Farbe.",
         },
       },
       {

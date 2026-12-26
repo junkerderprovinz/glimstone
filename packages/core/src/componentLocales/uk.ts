@@ -303,6 +303,7 @@ export const uk: ComponentWords = {
   },
   accentChoice: { system: "Колір системи" },
   toneChoice: { follow: "Як акцент" },
+  lineColorChoice: { default: "Типовий колір" },
   colorChoice: { pick: "Виберіть колір", reset: "Скинути колір" },
   notice: { dismiss: "Сховати сповіщення", restore: "Знову показати приховані сповіщення" },
   confirmButton: { delete: "Справді видалити?", remove: "Справді прибрати?", overwrite: "Справді перезаписати?", wipe: "Справді стерти все?", armed: "Натисни ще раз, щоб підтвердити." },

@@ -286,6 +286,7 @@ export const hi: ComponentWords = {
   },
   accentChoice: { system: "सिस्टम रंग" },
   toneChoice: { follow: "एक्सेंट जैसा" },
+  lineColorChoice: { default: "डिफ़ॉल्ट रंग" },
   colorChoice: { pick: "रंग चुनें", reset: "रंग रीसेट करें" },
   notice: { dismiss: "सूचना छिपाएँ", restore: "छिपी सूचनाएँ फिर से दिखाएँ" },
   confirmButton: { delete: "सच में हटाएँ?", remove: "सच में निकालें?", overwrite: "सच में बदल दें?", wipe: "सच में सब मिटा दें?", armed: "पुष्टि के लिए फिर से दबाएँ।" },

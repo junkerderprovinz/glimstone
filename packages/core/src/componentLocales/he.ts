@@ -292,6 +292,7 @@ export const he: ComponentWords = {
   },
   accentChoice: { system: "צבע המערכת" },
   toneChoice: { follow: "כמו צבע ההדגשה" },
+  lineColorChoice: { default: "צבע ברירת המחדל" },
   colorChoice: { pick: "בחרו צבע", reset: "איפוס הצבע" },
   notice: { dismiss: "הסתרת ההודעה", restore: "הצגה מחדש של ההודעות המוסתרות" },
   confirmButton: { delete: "באמת למחוק?", remove: "באמת להסיר?", overwrite: "באמת לשכתב?", wipe: "באמת למחוק הכול?", armed: "יש ללחוץ שוב כדי לאשר." },

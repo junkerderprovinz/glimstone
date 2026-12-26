@@ -46,7 +46,7 @@ for (const layout of LAYOUTS) {
       }
     });
 
-    test(`in a contrast theme every surface and tile of the layout has an edge, ${layout}, ${theme}`, async ({ page }) => {
+    test(`in a contrast theme every surface and tile of the layout has an edge and a sub-card title stays plain text, ${layout}, ${theme}`, async ({ page }) => {
       await page.emulateMedia({ forcedColors: "active" });
       await open(page, "/components/sub-card", { layout, ...look });
       const sub = await edges(page, '[data-demo="SubCardBasic"] .glim-subcard');
@@ -54,12 +54,12 @@ for (const layout of LAYOUTS) {
       const card = await edges(page, '[data-demo="SubCardBasic"] .glim-panel');
       if (layout === "cards") {
         expect(sub).not.toBe("none");
-        expect(title).not.toBe("none");
         expect(card).not.toBe("none");
       } else {
         expect(sub).toBe("none");
         expect(card).toBe("none");
       }
+      expect(title).toBe("none");
       await open(page, "/components/settings-nav", { layout, ...look });
       const nav = stage(page, "SettingsNavBasic").getByRole("navigation", { name: "Settings" });
       const chosen = await nav.getByRole("link", { name: "General", exact: true }).evaluate((e) => getComputedStyle(e).backgroundColor);
