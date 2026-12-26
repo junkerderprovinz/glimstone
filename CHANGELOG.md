@@ -4,246 +4,147 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 5.4.0 - 2026-12-26
 
-On a phone you set a time with two wheels now. The sign-in card starts empty and gives each way in a row of its own once you set it up, and the password and the passkey have new glyphs. List entries with several fields get cards of their own, and a graph line picks its colour from a row like the accent's.
+On a phone you set a time with two wheels now. The sign-in card starts empty and gives each way in a row of its own once you set it up, and the password and the passkey have new glyphs. An app can lock everything it keeps with one password, the cards every app kept building by hand come ready made, and Jetpack Compose catches up on glyphs, large text and the README buttons.
 
 ## 🧩 Adopting apps
 
-- **An app with its own copy of `tokens.css` takes it again.** The wheels need the new rules.
+- **An app with its own copy of `tokens.css` takes it again.** The wheels, the darker pictures, the glyph colours, the focus colour of a field and the rainbow after the sign-in need the new rules. One that keeps only the values needs both `--glyph-l-light` steps, `--accent-glyph`, `--field-focus` (also in the block for `.glim-hue`), `--brand-coffee`, `--brand-bitcoin` and `--brand-docs`. An app with its own (i) takes the new `.glim-info-icon` rules with the new drawing.
+- **An app that darkened the light pictures itself drops its own values.** `--art-stone` and `--art-deep` carry the darker tones, and so does `GlimArt` for Jetpack Compose.
+- **A glyph takes `--accent-glyph` and text takes `--accent-ink`.** In a subtree with its own hue, text that read `--item-hue-glyph` reads `--item-hue-ring`. In Compose and Flutter the glyph colour is `accentGlyph`.
+- **The About card and the giving windows have new words.** Take `about.body`, `about.coffee` and `about.donateAppeal` from the design language into every language of the app.
 - **An app with its own words for `TimePicker`** adds `cancel` and `apply`.
+- **Swap your own list card, page head and sidebar card** for `ListCard`, `PageHead` and `SidebarCard`. Instance cards go into an `InstanceGroup` on the Instances page.
+- **Keep the instances off the overview.** A `StatusSummary` says how many need a look, and its new `action` leads to their page.
+- **The bottom bar has no More.** `PageHead` puts the gear for the settings at the top of the page.
 - **A settings list you draw yourself** calls `watchSettingsNavRoom` on its `.glim-settings-nav`, so it fits the room under its top.
 - **`SettingsNav` caps its page by itself.** Give `.glim-settings-column` to any other page made of labels and controls, and drop a width of your own.
-- **Check `twoFactor.setupTitle` in your `SignInTileText`.** It is the word on a button too, such as "Set up two-factor".
-- **An `InstanceCard` logo given as an address shows as its shape in black or white.** Hand in a logo cut out of its background, or its tile turns into a solid block. For an app that is not one of yours, pass its logo's colour as `brand` (on `FortressApp` too).
-- **Give the sign-in tile its new words.** `SignInTileText` takes `twoFactor.offCode` ("Code from the app or a recovery code") and `errors.passkeyExists`, and drops `twoFactor.scan`. `SignInReauthText` takes `throttled`.
-- **Map `passkey` to `IconPasskey`** in your own glyph resolver, so the passkey rows and the "Sign in with a passkey" and "Add a passkey" buttons wear the phone with the key. An unlock row of your own wears `IconFingerprint`.
 - **A settings row label of your own size goes.** `.glim-field-row-label` is 14 px everywhere, so drop any `font-size` you set on it.
-- **A way in of your own that sits among the settings rows,** such as unlocking with a fingerprint or face, moves to `ways` as a `ConnectionRow` with `IconFingerprint` as its mark and its `Toggle` as `control`. Its button for the empty card goes to `addWays`.
+- **An `InstanceCard` logo given as an address shows as its shape in black or white.** Hand in a logo cut out of its background, or its tile turns into a solid block. For an app that is not one of yours, pass its logo's colour as `brand` (on `FortressApp` too).
 - **An instance grid you draw yourself goes inside a `.glim-instance-room`.** The room's width decides when the cards share one height.
+- **The hint of an empty state inside a card is gone.** Move what it said into the (i) at the card's title.
+- **Drop every (i) that only repeats its label.** `everyDaysHint`, `atHint` and `keepHint` of the backup card and `hint` of the version and components cards are optional, and `componentText(lang)` leaves them out.
+- **`everyDaysShort` is a plain label, "Interval",** since the field says "day" or "days" itself. An app with its own words for the backup card changes "Every … days".
+- **A question before deleting goes into the button.** Give a window's button `ask`. Its `onClick`, `onConfirm` and `useConfirm` with `run` take a promise, and the button stays busy until it is done.
+- **Put `watchButtonRowFit` on a button row of your own,** with the class `glim-button-row`.
+- **Buttons behind More and above a floating button are as wide as their words** and line up at the end edge. An app that gave them all one width takes that back.
 - **A list whose entries sit as cards inside a card** moves them out into `EntryCards`, under the card they belong to.
 - **A colour row you draw yourself,** such as a palette, takes `.glim-hue-choice` with a `.glim-hue-disc` per colour, so its colours stand as large as the accent's.
 - **`PickItem` and `FolderPlace` drop `sub`.** Put what kind of thing a tile is into `terms`, so the search still finds it.
+- **An app that shows speeds takes `SpeedUnitChoice`.** Put it under the language, keep the choice and pass it to `formatRate(bytes, lang, speed)` and to every `RateField` as `speed`. Without it both read in MB/s as before.
+- **Drop your own card around `SignInTile`.** It draws the card "Sign-in" itself, with the password, two-factor and passkeys as rows. The call stays the same.
+- **An app whose sign-in can be turned off passes `app`, its name, to `SignInTile`** and lets its kit answer `settings.signIn`. It needs ParleyPort 1.6.2 with it, since an older kit refuses the change. An app that builds the tile's text itself can add `via.noSignIn`, and one that left out the password card by itself while the sign-in is off drops that check.
+- **Give the sign-in tile its new words.** `SignInTileText` takes `twoFactor.offCode` ("Code from the app or a recovery code") and `errors.passkeyExists`, and drops `twoFactor.scan`. `SignInReauthText` takes `throttled`.
+- **Check `twoFactor.setupTitle` in your `SignInTileText`.** It is the word on a button too, such as "Set up two-factor".
+- **The second password field says "Confirm password" in every language** once the sign-in tile's text gets `again` from `componentText(lang).passwordField`.
+- **Map `passkey` to `IconPasskey`** in your own glyph resolver, so the passkey rows and the "Sign in with a passkey" and "Add a passkey" buttons wear the phone with the key. An unlock row of your own wears `IconFingerprint`.
+- **A way in of your own that sits among the settings rows,** such as unlocking with a fingerprint or face, moves to `ways` as a `ConnectionRow` with `IconFingerprint` as its mark and its `Toggle` as `control`. Its button for the empty card goes to `addWays`.
+- **Other rows of your own go inside.** Pass `FieldRow`s as children of `SignInTile` or `EncryptionCard`, in Vue through the default slot.
 - **A cancelled password question answers `reauthCancelled`,** not `signInAgain`. If your own code calls the sign-in client, let it pass without a message.
+- **An app that encrypts what it keeps takes `EncryptionCard`.** Hand in how the key is kept, the app's name and the call that makes new recovery codes. An app without a sign-in adds `AppPasswordCard` for the password itself.
+- **Put the encryption card under the sign-in card.** Pass it as `belowSignIn`, in Vue through the slot `below-sign-in`, and give it `hueStart + 1`.
+- **`onNewCodes` gets the password while the sign-in is off.** It may answer `"wrongPassword"` or `"throttled"`, and the card shows either one at the field. Signed in, it is called without one.
+- **The encryption card's words drop `codesSignIn`.** An app with its own copy of them takes `current`, `wrong`, `throttled` and `cancel` in its place.
+- **Tests need new hooks.** A sign-in row is `data-signin-row`, its button carries `data-connection` in place of `data-signin-tile`, and the card is `data-signin-card="signIn"`. `.glim-field-row-controls` is gone, and `kB`, `ko` and `кБ` are written with a capital.
+- **An Android app that built its own (i), link buttons or number field with a unit can drop them.** `GlimInfoIcon` is the (i), `GlimReadmeButtons` with `GlimReadmeButton` sets the links of an Info page, and `GlimUnitField` is the number with its unit.
+- **An Android app that turns the back or next arrow round itself for Arabic, Hebrew or Persian drops that.** `IconBack` and `IconForward` do it on their own, and a second turn would undo it.
 - **A Compose app on Android 10 to 14 makes its bars clear in its theme.** `android:Theme.Material` paints them solid even edge to edge, so dark icons in the light theme stand on black. Set `android:statusBarColor` and `android:navigationBarColor` to `@android:color/transparent` in `values` and `values-night`, and the sheet and the tour inherit it.
 
 ## ✨ Added
 
 - **On a phone you set a time with two wheels.** In windows up to 600 px, `TimePicker` and `TimeRangePicker` open a sheet with one wheel for the hours and one for the minutes. The new time counts once you press Apply. Wider windows keep the clock face.
 - **`GlimTimePicker` brings the same to Compose,** with wheels on a phone and the clock face on a tablet.
-- **`CopyField` can show its value whole.** With `wrap` the value breaks onto more lines instead of scrolling in its field. Its button stands beside it where the line has room and under it where it has not, and the line stays in the middle.
+- **`EncryptionCard`** in React, Vue, Solid and Svelte. A band with a padlock says whether everything is encrypted, and a row counts the recovery codes left. New codes show once, in a window that can copy or download them, and with the sign-in switched off the card asks for the password instead.
+- **`AppPasswordCard`** in React, Vue, Solid and Svelte sets, changes and removes the password of an app nobody signs in to, such as a desktop window.
+- **`SignInTile` can turn the sign-in off.** Its new card "Sign-in" asks for the password first. While the sign-in is off, the password card stays beside the switch, since the password also guards what the app encrypts.
 - **The sign-in card takes ways in of your own.** Hand rows to `ways` on `SignInTile` (in Vue the slot `ways`, in Svelte the snippet `ways`), such as unlocking with a fingerprint or face, and they stand after the passkeys in the same shape. While the card is empty, the buttons you hand to `addWays` (in Vue the slot `add-ways`) stand in its foot instead, greyed with their reason while they wait.
-- **Entries with several fields stand as cards of their own.** `EntryCards` lists them under the card they belong to, with no badge. Each label is a plain line with the entry's buttons at its end.
-- **A graph line picks its colour from a row like the accent's** (`LineColorChoice`): the line's default as a ring, the eight presets and a colour of your own.
-- **A button that asks before it deletes tells your app when it asks.** Pass `onArm` to `ConfirmButton` or inside `ask`, in Vue also as `@arm`, and the words beside it can say what the second press does.
-
-## 🎨 Design
-
-- **The two-factor window is calmer.** The key to type in stands centred under the QR code without a label, with Copy beside it where there is room, and the sentence above the code is gone.
-- **A passkey row is as wide as the rows around it,** no longer indented under Passkeys.
-- **The password has a new key, and a passkey is a phone holding it.** `IconKey` is the Font Awesome key with its bow at the top left, `IconPasskey` a phone with that key in it, and `IconKeyRevoke` the key with a bar from the top right. The fingerprint becomes `IconFingerprint`, for unlocking with a fingerprint or face. All of them come to Compose and Flutter too.
-- **Every settings row reads at 14 px,** in a card or straight on a page, so a row outside a card no longer stands bigger than the rows in one.
-- **The sign-in card is empty until you set something up,** with a picture and three buttons: Set a password, Set up two-factor and Add a passkey. Each one gets its row once it is set up.
-- **A picker tile shows its logo and its name, and nothing under them.** The search still finds it by its kind, such as Windows share for SMB. A sign-in service you set up says so in its tooltip.
-- **Settings stay readable in a very wide window.** A page of settings grows to 1100 px and leaves the rest free, so a switch stands near its name. Lists still use the whole width.
-- **A greyed control shakes when you press it,** a button, a switch with its words or a field. Nothing else happens, since nothing was sent.
-- **A logo on an instance card is black or white,** whatever colours its file has. An app from elsewhere gets a tile in its logo's colour, and the house's own apps keep the accent.
-- **A long page title wraps on a phone,** so you can read all of it.
-- **The button of a status summary is only as wide as its word.** The sentence beside it gets the room.
-- **Instance cards one below another are each as tall as what they hold,** beside a settings list too. Side by side they still line up.
-- **A slider's track is a band, and its thumb is a square rounded like the band,** with no frame around it.
-- **A narrow instance card without rows has the same room under its buttons** as one with rows.
-- **A sub-card keeps its fill, and its title is a plain line inside it** with no badge in a notch, so the group reads as part of its card.
-- **Every tile of a list spans its card's width.** The channels of a notification card stand one below the other however wide the card is.
-
-## 🐛 Fixed
-
-- **A slider thumb shows no focus ring while you drag it,** which Firefox drew after typing.
-- **`GlimSheet` draws a three-button navigation bar's buttons dark in the light theme.** Its light surface reaches under the bar, where the dialog window drew them white.
-- **The last page of the settings list shows in a low window.** The list ends at the foot of the window, or of the box that scrolls it, and scrolls on its own.
-- **A glyph under the pointer stands out in the light theme** with every accent, on a quiet button, a row, a tile or a pressed icon button.
-- **Compose and Flutter light a glyph the same way,** on a button, a settings row and a folding row in Compose, and on a button in Flutter.
-- **The clock face stays on the screen in Firefox** on pages that read from right to left.
-- **Escape closes a sheet over a window first,** and the window stays open.
-- **The keyboard keeps its place in the sign-in card** when a button leaves it, such as after you set a password.
-- **Only the owner sees Remove password,** since nobody else may remove it.
-- **A passkey works on a sign-in page left open for a while.** The page fetches a fresh challenge before the old one runs out.
-- **The key for two-factor shows whole** on a phone and on a wide screen.
-- **The field that turns two-factor off has room for a recovery code,** and its label says you can use one.
-- **Adding a passkey on a device that already has one says so.**
-- **Too many wrong passwords in the password question say to wait a minute.**
-- **A passkey without a name is called Passkey,** and you can rename it with the field left empty.
-- **Cancel in the password question closes it quietly.**
-- **A slider's value stays on one line beside its track.** Words like "No limit" no longer run into it, and the track keeps its length while you drag.
-- **The buttons of an empty sign-in card stay centred on a phone,** also when the app puts its own rows above them.
-
-## 5.3.6 - 2026-12-24
-
-Apps kept building the same cards by hand, and each one came out a little different. The cards now come ready made, and they brought a moving picture for every empty list.
-
-## 🧩 Adopting apps
-
-- **An app with its own copy of `tokens.css` takes it again.** With the rainbow on, the cards after the sign-in change their colour, because there are fewer of them.
-- **Swap your own list card, page head and sidebar card** for `ListCard`, `PageHead` and `SidebarCard`. Instance cards go into an `InstanceGroup` on the Instances page.
-- **Keep the instances off the overview.** A `StatusSummary` says how many need a look, and its new `action` leads to their page.
-- **The bottom bar has no More.** `PageHead` puts the gear for the settings at the top of the page.
-- **Hand in an instance card's logo as an inline `<svg>` in `currentColor`.** It then turns black or white with the tile. An address keeps its own colours.
-- **The hint of an empty state inside a card is gone.** Move what it said into the (i) at the card's title.
-- **A question before deleting goes into the button.** Give a window's button `ask`. Its `onClick`, `onConfirm` and `useConfirm` with `run` take a promise, and the button stays busy until it is done.
-- **Put `watchButtonRowFit` on a button row of your own,** with the class `glim-button-row`.
-- **Drop your own card around `SignInTile`.** It draws the card "Sign-in" itself, with the password, two-factor and passkeys as rows. The call stays the same.
-- **Rows of your own go inside.** Pass `FieldRow`s as children of `SignInTile` or `EncryptionCard`, in Vue through the default slot.
-- **Put the encryption card under the sign-in card.** Pass it as `belowSignIn`, in Vue through the slot `below-sign-in`, and give it `hueStart + 1`.
-- **`onNewCodes` gets the password while the sign-in is off.** It may answer `"wrongPassword"` or `"throttled"`, and the card shows either one at the field. Signed in, it is called without one, as before.
-- **`codesSignIn` is gone from the encryption card's words.** An app with its own copy of them takes `current`, `wrong`, `throttled` and `cancel` in its place.
-- **An app that shows speeds takes `SpeedUnitChoice`.** Put it under the language, keep the choice and pass it to `formatRate(bytes, lang, speed)` and to every `RateField` as `speed`. Without it both read in MB/s as before.
-- **Tests need new hooks.** A sign-in row is `data-signin-row`, its button carries `data-connection` in place of `data-signin-tile`, and the card is `data-signin-card="signIn"`. `.glim-field-row-controls` is gone, and `kB`, `ko` and `кБ` are written with a capital.
-
-## ✨ Added
-
+- **`SignInTile` and `EncryptionCard` take rows of your own,** and the encryption card a picture too.
 - **`ListCard`, `PageHead`, `SidebarCard` and `InstanceGroup`** in React, Vue, Solid and Svelte.
 - **An instance card says what went wrong** (`problem`), and it can open from anywhere on the card, which is handy on a phone.
-- **A selector's segment can explain itself with an (i).**
-- **`SignInTile` and `EncryptionCard` take rows of your own,** and the encryption card a picture too.
-- **New recovery codes work with the sign-in switched off.** The card asks for the password instead.
+- **Entries with several fields stand as cards of their own.** `EntryCards` lists them under the card they belong to, with no badge. Each label is a plain line with the entry's buttons at its end.
+- **A graph line picks its colour from a row like the accent's** (`LineColorChoice`): the line's default as a ring, the eight presets and a colour of your own.
 - **Speeds read in MB/s or in Mbit/s.** `SpeedUnitChoice` is a row for the look card, and sizes stay in bytes.
+- **`UnitField`** in React, Vue, Solid and Svelte is a number with its unit picked inside the same field, for a duration such as 5 minutes. **`GlimUnitField`** brings it to Jetpack Compose, with a fixed unit such as "%" or one picked from a list.
+- **`CopyField` can show its value whole.** With `wrap` the value breaks onto more lines instead of scrolling in its field. Its button stands beside it where the line has room and under it where it has not, and the line stays in the middle.
+- **A selector's segment can explain itself with an (i).**
+- **`ConfirmButton` takes `title`**, so a disabled one can say why.
+- **A button that asks before it deletes tells your app when it asks.** Pass `onArm` to `ConfirmButton` or inside `ask`, in Vue also as `@arm`, and the words beside it can say what the second press does.
+- **`GlimInfoIcon` draws the (i) for Jetpack Compose**, the same mark as on the web.
+- **`GlimReadmeButton` brings the README buttons to Jetpack Compose.** `GlimReadmeButtons` gives them all one width, as many to a line as fit. A brand's button fills with its colour under a finger, the manual opens its book, and `GlimCoffeeMark` carries Buy Me a Coffee's own lettering.
 - **A sample app shows all the shared parts together,** in a wide window and on a phone (`npm run build:example`).
 
 ## 🎨 Design
 
-- **Every empty card shows a moving house picture,** a title and its buttons.
-- **Buttons stay on one line.** When it gets tight they move closer together, then drop their glyphs, and only then wrap. A question like "Really delete?" lies over the whole row.
-- **The fields of a card are equally wide.** When one has no room beside its name, they all move under theirs.
-- **Notification channels are tiles,** like every other service.
-- **An instance card's tile takes your full accent colour.**
-- **The mark in front of a status summary follows the shape you picked.**
-- **Settings that belong together share one card.** A single switch never gets a card to itself.
-- **A way to sign in that is not set up yet has a grey mark.** You see at a glance what guards the app.
+- **The sign-in card is empty until you set something up,** with a picture and three buttons: Set a password, Set up two-factor and Add a passkey. Each one gets its row once it is set up.
 - **The encryption stands right under the sign-in card.** The password that opens the app is the one that encrypts what it keeps.
-- **KB takes a capital,** like MB and GB beside it.
-
-## 🐛 Fixed
-
-- **A number field with a unit list has no arrows any more.** They stood right beside the list's own arrow. The arrow keys and the wheel still work.
-- **A long name wraps beside its switch,** and a field with a copy button moves under its name before its value gets cut off.
-- **Two instance cards no longer leave half the page empty.**
-- **Escape in a question over a window closes only the question.**
-
-## 🌐 Translations
-
-- **All new words come in 42 languages.**
-
-## 5.3.5 - 2026-12-23
-
-The password stays within reach when an app's sign-in is switched off.
-
-## 🧩 Adopting apps
-
-- **`SignInTile` needs ParleyPort 1.6.2 with it.** An older kit shows the password card and then refuses the change.
-- **An app that leaves out the password card by itself** while the sign-in is off drops that check.
-
-## 🐛 Fixed
-
-- **The password card stays beside the switch when the sign-in is off.** The password also guards what the app encrypts, and changing it took turning the sign-in on first. The line under the switch names only passkeys and services, in every language.
-
-## 5.3.4 - 2026-12-23
-
-Large text and long words get the room they need on a phone, and the field you type in stays in sight in light mode.
-
-## 🧩 Adopting apps
-
-- **An app with its own copy of `tokens.css` takes it again** for the new focus colour of its fields. One that keeps only the values needs `--field-focus`, also in the block for `.glim-hue`.
-- **A Compose app with a number field and a separate unit takes `GlimUnitField`.**
-
-## ✨ Added
-
-- **`GlimUnitField` brings the number field with its unit inside to Jetpack Compose.** The unit is fixed, such as "%", or picked from a list, such as seconds, minutes and hours.
-
-## 🐛 Fixed
-
-- **A card keeps its distance from the title once it fills up.** In Safari and in app windows on Linux and macOS, the first entry of an empty card sat too close to the title.
-- **"The passwords do not match" stands at the end of its field,** like the other errors in a row.
-- **Large text is no longer cut off on a phone.** In Compose, buttons, badges, tabs and card titles grow with the font size. In Flutter the button does.
-- **Long words break between syllables, with a hyphen,** in Compose's text, notices and settings rows.
-- **A Compose list row keeps its name whole.** A long name wraps, and a status, value or button that would squeeze it moves under it.
-- **The buttons of a Compose window are as wide as their words,** so two of them fit side by side on a phone. One that is still too long runs onto a second line.
-- **The field you type in stays visible in light mode.** It turned white and vanished on a white card. It takes a hint of your accent colour instead, on the web, in Compose and in Flutter.
-- **A tour keeps its Next button on a phone.** With longer words, such as in German, the buttons ran out of room, in Compose and on the web. The dots have a line of their own, and buttons that do not fit side by side wrap. On the web the window also stays clear of the screen's edge.
-
-## 5.3.3 - 2026-12-23
-
-An app can lock its whole house with one password now. The key stays with you, and there are spare ones for the day you forget where you put it.
-
-## 🧩 Adopting apps
-
-- **An app that encrypts what it keeps takes `EncryptionCard`.** Hand in how the key is kept, the app's name and the call that makes new recovery codes. An app without a sign-in adds `AppPasswordCard` for the password itself.
-- **An app whose sign-in can be turned off passes `app`, its name, to `SignInTile`** and lets its kit answer `settings.signIn`. An app that builds the tile's text itself can add `via.noSignIn`.
-- **`everyDaysShort` is a plain label, "Interval",** since the field says "day" or "days" itself. An app with its own words for the backup card changes "Every … days".
-- **Drop every (i) that only repeats its label.** `everyDaysHint`, `atHint` and `keepHint` of the backup card and `hint` of the version and components cards are optional, and `componentText(lang)` leaves them out.
-- **The second password field says "Confirm password" in every language** once the sign-in tile's text gets `again` from `componentText(lang).passwordField`.
-- **A glyph takes `--accent-glyph` and text takes `--accent-ink`.** In a subtree with its own hue, text that read `--item-hue-glyph` reads `--item-hue-ring`. In Compose and Flutter the glyph colour is `accentGlyph`. An app with its own copy of `tokens.css` takes it again. One that keeps only the values needs both `--glyph-l-light` steps, `--accent-glyph`, `--brand-coffee`, `--brand-bitcoin` and `--brand-docs`.
-- **Buttons behind More and above a floating button are as wide as their words** and line up at the end edge. An app that gave them all one width takes that back.
-
-## ✨ Added
-
-- **`EncryptionCard`** in React, Vue, Solid and Svelte. A band with a padlock says whether everything is encrypted, and a row counts the recovery codes left. New codes show once, in a window that can copy or download them.
-- **`AppPasswordCard`** in React, Vue, Solid and Svelte sets, changes and removes the password of an app nobody signs in to, such as a desktop window.
-- **`SignInTile` can turn the sign-in off.** Its new card "Sign-in" asks for the password first, and while the sign-in is off it is the only card left.
-- **`UnitField`** in React, Vue, Solid and Svelte is a number with its unit picked inside the same field, for a duration such as 5 minutes.
-- **`ConfirmButton` takes `title`**, so a disabled one can say why.
-
-## 🎨 Design
-
+- **The two-factor window is calmer.** The key to type in stands centred under the QR code without a label, with Copy beside it where there is room, and the sentence above the code is gone.
+- **A passkey row is as wide as the rows around it,** no longer indented under Passkeys.
+- **The password has a new key, and a passkey is a phone holding it.** `IconKey` is the Font Awesome key with its bow at the top left, `IconPasskey` a phone with that key in it, and `IconKeyRevoke` the key with a bar from the top right. The fingerprint becomes `IconFingerprint`, for unlocking with a fingerprint or face. All of them come to Compose and Flutter too.
 - **Glyphs keep a clean accent on the light theme.** They shared the text's darker ink, which turned gold to olive. Only a very pale accent still comes down a step, so it can be seen on a white card. Buy Me a Coffee, Bitcoin and the manual follow on the About card.
+- **The (i) goes along with your look.** It is filled when the glyphs are filled and a ring when they are lines, and its outline follows the shape: a circle, a rounded square or a square.
+- **The pictures are darker on the light theme.** Their grey parts and openings lay so close to the card behind them that half a picture faded away. They stand well off it now, on the web and in Jetpack Compose. The dark and OLED themes look as before.
+- **Every empty card shows a moving house picture,** a title and its buttons.
+- **The About card tells the workshop in the knight's own words.** One knight forges {{APP}} in spare hours and earns no coin with it, and the card asks for one that keeps the forge burning and pays for the coffee or the cola. It names neither a phone nor a computer, so the same copy fits every app on every screen.
+- **Every giving window asks in the same voice as the card.** The appeal reads "Toss a coin to your knight. It really helps and keeps the fire in the forge burning. Everything I build costs nothing and shows no ads."
+- **Every settings row reads at 14 px,** in a card or straight on a page, so a row outside a card no longer stands bigger than the rows in one.
+- **Settings that belong together share one card.** A single switch never gets a card to itself.
+- **Settings stay readable in a very wide window.** A page of settings grows to 1100 px and leaves the rest free, so a switch stands near its name. Lists still use the whole width.
+- **The fields of a card are equally wide and break together.** When one has no room beside its name, they all move under theirs. A name stays on its field's line when an error opens below.
 - **The automatic backups card keeps its schedule in one row**, with interval, time and count side by side and the unit inside the field. On a phone all three go under each other. The padlock stands open until something locks the copies.
-- **The fields of a group break together.** When one has no room beside its name, they all go under theirs. A name stays on its field's line when an error opens below.
-
-## 🐛 Fixed
-
-- **A dropdown inside a field opens below that field.** Its list used to cover the number and could run past the card's edge.
-- **An empty card's title no longer runs into its buttons** in a narrow card. They get a line of their own there and otherwise stay in the lower corner.
-
-## 🌐 Translations
-
-- **All new words come in 42 languages.**
-
-## 5.3.2 - 2026-12-22
-
-Discord's mark on Android had been through the wars, and the coffee cup came out looking like it had been dropped. Both are back in one piece.
-
-## 🧩 Adopting apps
-
-- **An Android app only has to move up.** The repaired glyphs keep their names, so nothing in the app changes.
-- **An Android app that built its own (i) or its own link buttons can drop them.** `GlimInfoIcon` is the (i), and `GlimReadmeButtons` with `GlimReadmeButton` sets the links of an Info page.
-- **An app with its own copy of `tokens.css` or its own (i) takes both again.** The mark needs the new drawing and the new `.glim-info-icon` rules together.
-- **An Android app that turns the back or next arrow round itself for Arabic, Hebrew or Persian drops that.** `IconBack` and `IconForward` do it on their own, and a second turn would undo it.
-
-## ✨ Added
-
-- **`GlimInfoIcon` draws the (i) for Jetpack Compose**, the same mark as on the web.
-- **`GlimReadmeButton` brings the README buttons to Jetpack Compose.** `GlimReadmeButtons` gives them all one width, as many to a line as fit. A brand's button fills with its colour under a finger, the manual opens its book, and `GlimCoffeeMark` carries Buy Me a Coffee's own lettering.
-
-## 🎨 Design
-
-- **The (i) goes along with your look.** It is filled when the glyphs are filled and a ring when they are lines, and its outline follows the shape: a circle, a rounded square or a square. Until this release it was the one glyph that ignored both settings.
+- **Buttons stay on one line.** When it gets tight they move closer together, then drop their glyphs, and only then wrap. A question like "Really delete?" lies over the whole row.
+- **A greyed control shakes when you press it,** a button, a switch with its words or a field. Nothing else happens, since nothing was sent.
+- **A picker tile shows its logo and its name, and nothing under them.** The search still finds it by its kind, such as Windows share for SMB. A sign-in service you set up says so in its tooltip.
+- **Notification channels are tiles,** like every other service.
+- **A logo on an instance card is black or white,** whatever colours its file has. An app from elsewhere gets a tile in its logo's colour, and the house's own apps keep the accent.
+- **Instance cards one below another are each as tall as what they hold,** beside a settings list too. Side by side they still line up.
+- **A narrow instance card without rows has the same room under its buttons** as one with rows.
+- **The mark in front of a status summary follows the shape you picked.**
+- **The button of a status summary is only as wide as its word.** The sentence beside it gets the room.
+- **A long page title wraps on a phone,** so you can read all of it.
+- **A slider's track is a band, and its thumb is a square rounded like the band,** with no frame around it.
+- **A sub-card keeps its fill, and its title is a plain line inside it** with no badge in a notch, so the group reads as part of its card.
+- **Every tile of a list spans its card's width.** The channels of a notification card stand one below the other however wide the card is.
+- **KB takes a capital,** like MB and GB beside it.
 
 ## 🐛 Fixed
 
 - **Eleven glyphs are whole again in Jetpack Compose.** Discord, the coffee cup, containers, accounts, notes, the manual, NVMe, compact rows and the two window buttons were drawn with torn or missing curves. The web packages always had them right.
 - **Back and next arrows point the right way in Arabic, Hebrew and Persian** everywhere in Jetpack Compose, as they do on the web.
+- **Large text is no longer cut off on a phone.** In Compose, buttons, badges, tabs and card titles grow with the font size. In Flutter the button does.
+- **Long words break between syllables, with a hyphen,** in Compose's text, notices and settings rows.
+- **A Compose list row keeps its name whole.** A long name wraps, and a status, value or button that would squeeze it moves under it.
+- **The buttons of a Compose window are as wide as their words,** so two of them fit side by side on a phone. One that is still too long runs onto a second line.
+- **`GlimSheet` draws a three-button navigation bar's buttons dark in the light theme.** Its light surface reaches under the bar, where the dialog window drew them white.
+- **Compose and Flutter light a glyph the same way,** on a button, a settings row and a folding row in Compose, and on a button in Flutter.
+- **The field you type in stays visible in light mode.** It turned white and vanished on a white card. It takes a hint of your accent colour instead, on the web, in Compose and in Flutter.
+- **A glyph under the pointer stands out in the light theme** with every accent, on a quiet button, a row, a tile or a pressed icon button.
+- **A tour keeps its Next button on a phone.** With longer words, such as in German, the buttons ran out of room, in Compose and on the web. The dots have a line of their own, and buttons that do not fit side by side wrap. On the web the window also stays clear of the screen's edge.
+- **A card keeps its distance from the title once it fills up.** In Safari and in app windows on Linux and macOS, the first entry of an empty card sat too close to the title.
+- **An empty card's title no longer runs into its buttons** in a narrow card. They get a line of their own there and otherwise stay in the lower corner.
+- **A dropdown inside a field opens below that field.** Its list used to cover the number and could run past the card's edge.
+- **A number field with a unit list has no arrows any more.** They stood right beside the list's own arrow. The arrow keys and the wheel still work.
+- **"The passwords do not match" stands at the end of its field,** like the other errors in a row.
+- **A long name wraps beside its switch,** and a field with a copy button moves under its name before its value gets cut off.
+- **Two instance cards no longer leave half the page empty.**
+- **Escape in a question over a window closes only the question.**
+- **Escape closes a sheet over a window first,** and the window stays open.
+- **The last page of the settings list shows in a low window.** The list ends at the foot of the window, or of the box that scrolls it, and scrolls on its own.
+- **The clock face stays on the screen in Firefox** on pages that read from right to left.
+- **A slider thumb shows no focus ring while you drag it,** which Firefox drew after typing.
+- **A slider's value stays on one line beside its track.** Words like "No limit" no longer run into it, and the track keeps its length while you drag.
+- **The keyboard keeps its place in the sign-in card** when a button leaves it, such as after you set a password.
+- **The buttons of an empty sign-in card stay centred on a phone,** also when the app puts its own rows above them.
+- **Only the owner sees Remove password,** since nobody else may remove it.
+- **A passkey works on a sign-in page left open for a while.** The page fetches a fresh challenge before the old one runs out.
+- **Adding a passkey on a device that already has one says so.**
+- **A passkey without a name is called Passkey,** and you can rename it with the field left empty.
+- **The key for two-factor shows whole** on a phone and on a wide screen.
+- **The field that turns two-factor off has room for a recovery code,** and its label says you can use one.
+- **Too many wrong passwords in the password question say to wait a minute.**
+- **Cancel in the password question closes it quietly.**
 
-## 5.3.1 - 2026-12-22
+## 🌐 Translations
 
-On the light theme, half of every picture was playing hide and seek with the card behind it. Found it.
-
-## 🧩 Adopting apps
-
-- **An app that darkened the light pictures itself drops its own values.** `--art-stone` and `--art-deep` carry the darker tones, and so does `GlimArt` for Jetpack Compose. An app with its own copy of `tokens.css` takes it again.
-- **The About card and the giving windows have new words.** Take `about.body`, `about.coffee` and `about.donateAppeal` from the design language into every language of the app.
-
-## 🎨 Design
-
-- **The pictures are darker on the light theme.** Their grey parts and openings lay so close to the card behind them that half a picture faded away. They stand well off it now, on the web and in Jetpack Compose. The dark and OLED themes look as before.
-- **The About card tells the workshop in the knight's own words.** One knight forges {{APP}} in spare hours and earns no coin with it, and the card asks for one that keeps the forge burning and pays for the coffee or the cola. It names neither a phone nor a computer, so the same copy fits every app on every screen.
-- **Every giving window asks in the same voice as the card.** The appeal reads "Toss a coin to your knight. It really helps and keeps the fire in the forge burning. Everything I build costs nothing and shows no ads."
+- **All new words come in 42 languages.**
 
 ## 5.3.0 - 2026-12-21
 
