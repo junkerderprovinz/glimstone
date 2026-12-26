@@ -1,4 +1,4 @@
-## 5.3.7
+## 5.4.0
 
 - A glyph under the pointer lights up on a button as it does on the web. The password, the passkey and the revoke glyph are new, and `IconFingerprint` joins them.
 
