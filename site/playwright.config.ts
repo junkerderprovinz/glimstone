@@ -35,6 +35,8 @@ const contracts: Project[] = frameworks.flatMap((fw) => [
 
 export default defineConfig({
   testDir: "tests",
+  // contracts.spec.ts holds most of the tests, so workers and shards split them per test.
+  fullyParallel: true,
   workers: process.env.CI ? 2 : 4,
   timeout: 30_000,
   reporter: [["list"], ["json", { outputFile: "test-results/raw.json" }]],

@@ -20,7 +20,7 @@
       <EntryCard label={x.name} hueIndex={2}>
         {#snippet end()}<IconButton tip="Remove indexer" glyph={glyph("IconTrash")} onclick={() => indexers.splice(i, 1)} />{/snippet}
         <FieldRow label="Address"><TextField width="grow" mono value={x.url} /></FieldRow>
-        <FieldRow label="API key"><TextField width="grow" mono type="password" value="" /></FieldRow>
+        <FieldRow label="API key"><TextField width="grow" mono value="" /></FieldRow>
       </EntryCard>
     {/each}
   </EntryCards>

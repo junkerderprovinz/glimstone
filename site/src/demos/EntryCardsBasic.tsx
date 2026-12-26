@@ -29,7 +29,7 @@ export default function EntryCardsBasic() {
               <TextField width="grow" mono defaultValue={x.url} />
             </FieldRow>
             <FieldRow label="API key">
-              <TextField width="grow" mono type="password" defaultValue="" />
+              <TextField width="grow" mono defaultValue="" />
             </FieldRow>
           </EntryCard>
         ))}

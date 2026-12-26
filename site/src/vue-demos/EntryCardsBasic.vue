@@ -21,7 +21,7 @@ const remove = (i: number) => indexers.value.splice(i, 1);
       <EntryCard v-for="(x, i) in indexers" :key="x.name" :label="x.name" :hue-index="2">
         <template #end><IconButton tip="Remove indexer" :glyph="glyph('IconTrash')" @click="remove(i)" /></template>
         <FieldRow label="Address"><TextField width="grow" mono :model-value="x.url" /></FieldRow>
-        <FieldRow label="API key"><TextField width="grow" mono type="password" model-value="" /></FieldRow>
+        <FieldRow label="API key"><TextField width="grow" mono model-value="" /></FieldRow>
       </EntryCard>
     </EntryCards>
   </div>
