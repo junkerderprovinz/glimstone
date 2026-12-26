@@ -329,7 +329,7 @@ Hour and minute get the treatment "The user-owned axes" gives colour: never a na
 
 ## The slider
 
-- **The track is a band, and the thumb follows its shape.** The band is 8px tall with round ends, and the thumb is a pill of the same shape, a little taller and wider, with a ring in the ground's colour.
+- **The track is a band, and the thumb follows its corners.** The band is 8px tall with round ends, and the thumb is a 20px square rounded like the band, with no ring, so nothing dark frames it on a card. Its focus ring shows only while it is not being dragged.
 - **The value never touches the band.** It keeps room for the longest words it can show, so "No limit" stays on one line and the band keeps its length while the thumb moves.
 
 ## The one horizontal selector

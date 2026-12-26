@@ -1029,7 +1029,7 @@ export function signInCardWaiting(
 ): { label: string; key: keyof SignInTileLabelKeys } | null {
   if (s.me?.via !== "open") return null;
   if (card === "twoFactor") return { label: text.twoFactor.setUp, key: "setUp" };
-  if (card === "passkeys") return { label: text.passkeys.add, key: "add" };
+  if (card === "passkeys") return { label: text.passkeys.add, key: "passkey" };
   if (card === "sessions") return { label: text.sessions.endOthers, key: "endOthers" };
   return null;
 }
@@ -1118,7 +1118,7 @@ export function signInWaysIn(
   const add: Record<SignInWay, () => ConnectionAction<never>> = {
     password: () => button("edit-password", text.password.add, keys.setPassword, flow.editPassword),
     twoFactor: () => button("two-factor-set-up", text.twoFactor.setupTitle, keys.setUp, () => void flow.setUpTwoFactor(), signInCardNotice(text, s, "twoFactor")?.title),
-    passkeys: () => button("passkey-ask-add", text.passkeys.add, keys.add, () => flow.askAddPasskey(), signInCardNotice(text, s, "passkeys")?.title ?? (s.passkeysHere ? undefined : text.passkeys.unavailable)),
+    passkeys: () => button("passkey-ask-add", text.passkeys.add, keys.passkey, () => flow.askAddPasskey(), signInCardNotice(text, s, "passkeys")?.title ?? (s.passkeysHere ? undefined : text.passkeys.unavailable)),
   };
   const missing = ways.filter((w) => w === "passkeys" || (!setUp[w] && !(w === "password" && line)));
 

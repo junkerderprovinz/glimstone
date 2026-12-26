@@ -75,6 +75,14 @@ test('a slider shows its value in a bubble while it is dragged', () => {
   assert.equal(declared(body('.glim-slider-thumb:is([data-dragging], :active) > .glim-slider-bubble'), 'opacity'), '1');
 });
 
+test('a slider thumb is a square with no frame, and its focus ring waits out a drag', () => {
+  const thumb = body('.glim-slider-thumb');
+  assert.equal(declared(thumb, 'width'), declared(thumb, 'height'));
+  assert.equal(declared(thumb, 'box-shadow'), undefined);
+  assert.ok(!css.includes('.glim-slider-thumb:focus-visible {'));
+  assert.match(body('.glim-slider-thumb:focus-visible:not([data-dragging])'), /outline/);
+});
+
 test('the angle dial has a hand from the middle and its value in the middle', () => {
   assert.equal(declared(body('.glim-angle-hand'), 'background-color'), 'var(--accent)');
   assert.equal(declared(body('.glim-angle-value'), 'place-items'), 'center');

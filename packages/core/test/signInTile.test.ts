@@ -610,7 +610,7 @@ test('an open app keeps the button of two-factor, passkeys and sessions, greyed,
   const { flow } = tile(api);
   await flow.refresh();
   assert.deepEqual(signInCardWaiting(text, flow.state(), 'twoFactor'), { label: text.twoFactor.setUp, key: 'setUp' });
-  assert.deepEqual(signInCardWaiting(text, flow.state(), 'passkeys'), { label: text.passkeys.add, key: 'add' });
+  assert.deepEqual(signInCardWaiting(text, flow.state(), 'passkeys'), { label: text.passkeys.add, key: 'passkey' });
   assert.deepEqual(signInCardWaiting(text, flow.state(), 'sessions'), { label: text.sessions.endOthers, key: 'endOthers' });
   for (const card of ['askPassword', 'accounts', 'tokens', 'services'] as const) assert.equal(signInCardWaiting(text, flow.state(), card), null);
   const { api: signed } = kit({ me: async () => ok({ ...ME, password: false }) });
@@ -656,6 +656,12 @@ test('a way in moves from the foot to its row once it is set up, and another pas
   const all = await waysIn({ me: async () => ok({ ...ME, twoFactor: true }), passkeys: async () => ok([PASSKEY]) });
   assert.deepEqual(all.view().rows, ['password', 'twoFactor', 'passkeys']);
   assert.deepEqual(all.foot(), [['passkey-ask-add', 'Add a passkey', 'ready']]);
+});
+
+test('Add a passkey wears the passkey glyph, not the plain add', async () => {
+  const { view } = await waysIn(OPEN);
+  const add = view().foot.find((b) => b.id === 'passkey-ask-add')!;
+  assert.equal(add.labelKey, SIGN_IN_TILE_KEYS.passkey);
 });
 
 test('an address that refuses passkeys greys Add a passkey with the reason', async () => {

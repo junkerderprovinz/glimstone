@@ -48,6 +48,13 @@ test('a brand mark keeps its filled drawing in both styles', () => {
   for (const brand of ['IconGithub', 'IconDiscord', 'IconBitcoin']) assert.ok(!lines.some((l) => l.name === brand), brand);
 });
 
+test('every glyph but the brand marks and the Filled tile has a line drawing', () => {
+  const filledOnly = new Set(['IconGithub', 'IconDiscord', 'IconBitcoin', 'IconPayPal', 'IconGlyphsFilled']);
+  const drawn = new Set(lines.map((l) => l.name));
+  const missing = glyphs.filter((g) => !filledOnly.has(g.name) && !drawn.has(g.name)).map((g) => g.name);
+  assert.deepEqual(missing, []);
+});
+
 test('the glyph style tiles tell filled from line in both styles', () => {
   assert.ok(!lines.some((l) => l.name === 'IconGlyphsFilled'));
   assert.ok(lines.some((l) => l.name === 'IconGlyphsLine'));
