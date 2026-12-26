@@ -1,3 +1,7 @@
+## 5.4.1
+
+- No changes for Flutter. The sign-in card on the web draws each passkey as one tile.
+
 ## 5.4.0
 
 - A glyph under the pointer lights up on a button as it does on the web. The password, the passkey and the revoke glyph are new, and `IconFingerprint` joins them.

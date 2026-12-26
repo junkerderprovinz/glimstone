@@ -2,7 +2,9 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## Unreleased
+## 5.4.1 - 2026-12-27
+
+A single passkey no longer looks like two in the sign-in card.
 
 ## 🧩 Adopting apps
 
@@ -10,7 +12,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🐛 Fixed
 
-- **One passkey is one tile.** A row titled Passkeys stood over the list with the same glyph and read as a second passkey. It is gone, and what a passkey is sits in the tip of Add a passkey.
+- **One passkey is one tile.** A row titled Passkeys stood over the list with the same glyph and read as a second passkey. That row is gone, and the tip of Add a passkey says what a passkey is.
 
 ## 5.4.0 - 2026-12-26
 
