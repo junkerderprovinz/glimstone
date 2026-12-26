@@ -5,7 +5,6 @@ import android.view.WindowInsetsController
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,19 +25,6 @@ class DialogWindowTest {
     private fun lightNavigationIcons(window: Window): Boolean {
         val light = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
         return window.insetsController!!.systemBarsAppearance and light == light
-    }
-
-    @Test
-    fun aSheetLeavesTheNavigationBarClear() {
-        val window = dialogWindow(dark = true) { GlimSheet(true, "Backups", {}) {} }
-        assertFalse(window.isNavigationBarContrastEnforced)
-    }
-
-    @Test
-    fun aTourLeavesTheNavigationBarClear() {
-        val steps = listOf(GlimTourStep("Your vaults", "Every backup you keep lives here."))
-        val window = dialogWindow(dark = true) { GlimTour(rememberGlimTourState(), steps, true, {}) }
-        assertFalse(window.isNavigationBarContrastEnforced)
     }
 
     @Test

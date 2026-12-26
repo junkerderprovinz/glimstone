@@ -140,7 +140,6 @@ fun GlimSheet(
         val light = colors.isLight
         SideEffect {
             window?.setDimAmount(0f)
-            window?.clearNavigationBar()
             window?.navigationButtonsFor(light)
         }
         var height by remember { mutableIntStateOf(0) }
