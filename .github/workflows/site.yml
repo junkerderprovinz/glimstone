@@ -76,14 +76,29 @@ jobs:
         working-directory: packages/compose
 
   # One Playwright project per job, so four frameworks in two browsers run side
-  # by side instead of one after another.
+  # by side instead of one after another. Firefox takes about twice as long as
+  # Chromium, so each Firefox project runs in two shards.
   browsers:
+    name: browsers (${{ matrix.project }}${{ matrix.of > 1 && format(' {0}/{1}', matrix.shard, matrix.of) || '' }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        project: [react, vue, solid, svelte, react-firefox, vue-firefox, solid-firefox, svelte-firefox, a11y]
+        include:
+          - { project: react, shard: 1, of: 1 }
+          - { project: vue, shard: 1, of: 1 }
+          - { project: solid, shard: 1, of: 1 }
+          - { project: svelte, shard: 1, of: 1 }
+          - { project: react-firefox, shard: 1, of: 2 }
+          - { project: react-firefox, shard: 2, of: 2 }
+          - { project: vue-firefox, shard: 1, of: 2 }
+          - { project: vue-firefox, shard: 2, of: 2 }
+          - { project: solid-firefox, shard: 1, of: 2 }
+          - { project: solid-firefox, shard: 2, of: 2 }
+          - { project: svelte-firefox, shard: 1, of: 2 }
+          - { project: svelte-firefox, shard: 2, of: 2 }
+          - { project: a11y, shard: 1, of: 1 }
     env:
       BROWSER: ${{ endsWith(matrix.project, '-firefox') && 'firefox' || 'chromium' }}
     defaults:
@@ -115,11 +130,11 @@ jobs:
         timeout-minutes: 10
         run: npx playwright install-deps "$BROWSER"
       - run: npm run build
-      - run: npx playwright test --project=${{ matrix.project }}
+      - run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}/${{ matrix.of }}
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: results-${{ matrix.project }}
+          name: results-${{ matrix.project }}-${{ matrix.shard }}
           path: site/test-results/raw.json
           retention-days: 1
 
