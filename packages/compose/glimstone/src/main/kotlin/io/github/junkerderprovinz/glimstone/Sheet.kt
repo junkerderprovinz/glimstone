@@ -134,9 +134,15 @@ fun GlimSheet(
     val colors = GlimTheme.colors
     val lighting = GlimTheme.lighting
     Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        // The scrim below is the sheet's own, so the window adds no dim of its own.
+        // The scrim below is the sheet's own, so the window adds no dim of its own, and the sheet's
+        // surface reaches under the navigation bar, so the bar's buttons follow its colour.
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
-        SideEffect { window?.setDimAmount(0f) }
+        val light = colors.isLight
+        SideEffect {
+            window?.setDimAmount(0f)
+            window?.clearNavigationBar()
+            window?.navigationButtonsFor(light)
+        }
         var height by remember { mutableIntStateOf(0) }
         val pull = rememberDraggableState { delta -> drag = (drag + delta).coerceAtLeast(0f) }
 

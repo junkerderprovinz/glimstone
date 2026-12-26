@@ -23,6 +23,7 @@ On a phone you set a time with two wheels now. The sign-in card starts empty and
 - **A colour row you draw yourself,** such as a palette, takes `.glim-hue-choice` with a `.glim-hue-disc` per colour, so its colours stand as large as the accent's.
 - **`PickItem` and `FolderPlace` drop `sub`.** Put what kind of thing a tile is into `terms`, so the search still finds it.
 - **A cancelled password question answers `reauthCancelled`,** not `signInAgain`. If your own code calls the sign-in client, let it pass without a message.
+- **A Compose app on Android 10 to 14 makes its bars clear in its theme.** `android:Theme.Material` paints them solid even edge to edge, so dark icons in the light theme stand on black. Set `android:statusBarColor` and `android:navigationBarColor` to `@android:color/transparent` in `values` and `values-night`, and the sheet and the tour inherit it.
 
 ## ✨ Added
 
@@ -56,6 +57,7 @@ On a phone you set a time with two wheels now. The sign-in card starts empty and
 ## 🐛 Fixed
 
 - **A slider thumb shows no focus ring while you drag it,** which Firefox drew after typing.
+- **`GlimSheet` and `GlimTour` leave a three-button navigation bar clear** instead of laying Android's grey veil over it, and the sheet asks for dark buttons in the light theme.
 - **The last page of the settings list shows in a low window.** The list ends at the foot of the window, or of the box that scrolls it, and scrolls on its own.
 - **A glyph under the pointer stands out in the light theme** with every accent, on a quiet button, a row, a tile or a pressed icon button.
 - **Compose and Flutter light a glyph the same way,** on a button, a settings row and a folding row in Compose, and on a button in Flutter.
