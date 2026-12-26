@@ -264,7 +264,6 @@
 
 {#snippet passkeyRows()}
   {@const t = text.passkeys}
-  <ConnectionRow name={t.title} mark={glyph(keys.passkey)} status={t.hint} text={rowText()} data-signin-row="passkeys" />
   <div class="glim-signin-tile-rows" data-signin-list="passkeys">
     {#each s.passkeys as p (p.id)}
       {@const facts = passkeyFacts(text, p, when)}

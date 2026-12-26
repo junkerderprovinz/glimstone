@@ -232,24 +232,21 @@ const fitFoot = leavingRef(watchButtonRowFit);
               <Badge size="small" tone="ok">{{ text.twoFactor.on }}</Badge>
             </template>
           </ConnectionRow>
-          <template v-if="card.rows.includes('passkeys')">
-            <ConnectionRow :name="text.passkeys.title" :mark="glyph(keys.passkey)" :status="text.passkeys.hint" :text="rowText()" data-signin-row="passkeys" />
-            <div class="glim-signin-tile-rows" data-signin-list="passkeys">
-              <ConnectionRow
-                v-for="p in s.passkeys"
-                :key="p.id"
-                :name="signInPasskeyName(text, p)"
-                :mark="glyph(keys.passkey)"
-                :status="passkeyFacts(text, p, when).added"
-                :text="rowText(text.passkeys.rename)"
-                :label-keys="{ edit: keys.rename, remove: keys.remove }"
-                :on-edit="() => flow.askRenamePasskey(p.id)"
-                :on-remove="() => ask('passkey', p.id, signInPasskeyName(text, p))"
-              >
-                <p class="glim-connection-status">{{ passkeyFacts(text, p, when).more }}</p>
-              </ConnectionRow>
-            </div>
-          </template>
+          <div v-if="card.rows.includes('passkeys')" class="glim-signin-tile-rows" data-signin-list="passkeys">
+            <ConnectionRow
+              v-for="p in s.passkeys"
+              :key="p.id"
+              :name="signInPasskeyName(text, p)"
+              :mark="glyph(keys.passkey)"
+              :status="passkeyFacts(text, p, when).added"
+              :text="rowText(text.passkeys.rename)"
+              :label-keys="{ edit: keys.rename, remove: keys.remove }"
+              :on-edit="() => flow.askRenamePasskey(p.id)"
+              :on-remove="() => ask('passkey', p.id, signInPasskeyName(text, p))"
+            >
+              <p class="glim-connection-status">{{ passkeyFacts(text, p, when).more }}</p>
+            </ConnectionRow>
+          </div>
           <slot name="ways" />
         </div>
         <FieldRowGroup v-if="card.asks || waysIn.includes('signIn') || $slots.default">

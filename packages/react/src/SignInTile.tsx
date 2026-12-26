@@ -357,28 +357,25 @@ function PasskeyRows({ ctx }: { ctx: Ctx }) {
   const { s, flow, text, keys, when, ask } = ctx;
   const t = text.passkeys;
   return (
-    <>
-      <ConnectionRow name={t.title} mark={glyphFor(keys.passkey)} status={t.hint} text={rowText(ctx)} data-signin-row="passkeys" />
-      <div className="glim-signin-tile-rows" data-signin-list="passkeys">
-        {s.passkeys.map((p) => {
-          const facts = passkeyFacts(text, p, when);
-          return (
-            <ConnectionRow
-              key={p.id}
-              name={signInPasskeyName(text, p)}
-              mark={glyphFor(keys.passkey)}
-              status={facts.added}
-              text={rowText(ctx, t.rename)}
-              labelKeys={{ edit: keys.rename, remove: keys.remove }}
-              onEdit={() => flow.askRenamePasskey(p.id)}
-              onRemove={() => ask("passkey", p.id, signInPasskeyName(text, p))}
-            >
-              <p className="glim-connection-status">{facts.more}</p>
-            </ConnectionRow>
-          );
-        })}
-      </div>
-    </>
+    <div className="glim-signin-tile-rows" data-signin-list="passkeys">
+      {s.passkeys.map((p) => {
+        const facts = passkeyFacts(text, p, when);
+        return (
+          <ConnectionRow
+            key={p.id}
+            name={signInPasskeyName(text, p)}
+            mark={glyphFor(keys.passkey)}
+            status={facts.added}
+            text={rowText(ctx, t.rename)}
+            labelKeys={{ edit: keys.rename, remove: keys.remove }}
+            onEdit={() => flow.askRenamePasskey(p.id)}
+            onRemove={() => ask("passkey", p.id, signInPasskeyName(text, p))}
+          >
+            <p className="glim-connection-status">{facts.more}</p>
+          </ConnectionRow>
+        );
+      })}
+    </div>
   );
 }
 

@@ -2,6 +2,16 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🧩 Adopting apps
+
+- **An app that styled the Passkeys row above the passkeys drops that rule.** The sign-in card draws each passkey as one row in `[data-signin-list="passkeys"]` and no heading row over them, so `[data-signin-row="passkeys"]` is gone. `passkeys.title` stays in the text for an app that shows it elsewhere.
+
+## 🐛 Fixed
+
+- **One passkey is one tile.** A row titled Passkeys stood over the list with the same glyph and read as a second passkey. It is gone, and what a passkey is sits in the tip of Add a passkey.
+
 ## 5.4.0 - 2026-12-26
 
 On a phone you set a time with two wheels now. The sign-in card starts empty and gives each way in a row of its own once you set it up, and the password and the passkey have new glyphs. An app can lock everything it keeps with one password, the cards every app kept building by hand come ready made, and Jetpack Compose catches up on glyphs, large text and the README buttons.

@@ -1087,7 +1087,7 @@ export interface SignInWaysIn {
   form: boolean;
   /** The switch for the question before sensitive changes. */
   asks: boolean;
-  /** The buttons at the card's end. One that has to wait is greyed, with the reason as its `title`. */
+  /** The buttons at the card's end. One that has to wait is greyed, with the reason as its `title`, and Add a passkey otherwise says there what a passkey is. */
   foot: ConnectionAction<never>[];
 }
 
@@ -1114,11 +1114,11 @@ export function signInWaysIn(
   // The password has no picture for an account from a sign-in service, so the passkeys' one stands in.
   const empty = lead && !form && rows.length === 0 ? { art: signInCardArt(line ? "passkeys" : lead, s), title: emptyTitle(text, s, lead) } : null;
 
-  const button = (id: string, label: string, labelKey: string, onClick: () => void, why?: string) => ({ id, label, labelKey, busy: s.busy === id, disabled: !!why, title: why, onClick });
+  const button = (id: string, label: string, labelKey: string, onClick: () => void, why?: string, tip?: string) => ({ id, label, labelKey, busy: s.busy === id, disabled: !!why, title: why ?? tip, onClick });
   const add: Record<SignInWay, () => ConnectionAction<never>> = {
     password: () => button("edit-password", text.password.add, keys.setPassword, flow.editPassword),
     twoFactor: () => button("two-factor-set-up", text.twoFactor.setupTitle, keys.setUp, () => void flow.setUpTwoFactor(), signInCardNotice(text, s, "twoFactor")?.title),
-    passkeys: () => button("passkey-ask-add", text.passkeys.add, keys.passkey, () => flow.askAddPasskey(), signInCardNotice(text, s, "passkeys")?.title ?? (s.passkeysHere ? undefined : text.passkeys.unavailable)),
+    passkeys: () => button("passkey-ask-add", text.passkeys.add, keys.passkey, () => flow.askAddPasskey(), signInCardNotice(text, s, "passkeys")?.title ?? (s.passkeysHere ? undefined : text.passkeys.unavailable), text.passkeys.hint),
   };
   const missing = ways.filter((w) => w === "passkeys" || (!setUp[w] && !(w === "password" && line)));
 

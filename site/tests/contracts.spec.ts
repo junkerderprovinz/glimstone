@@ -9971,17 +9971,17 @@ test.describe("SignInTile", () => {
 
   test("[signin-tile-marks] the password and the passkeys wear glyphs of their own", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
-    const mark = (row: string) => rowOf(page, row).first().locator(".glim-connection-mark svg").innerHTML();
-    expect(await mark("passkeys")).not.toBe(await mark("password"));
+    const card = cardOf(page, "signIn");
+    const passkey = card.locator('[data-signin-list="passkeys"] .glim-connection-mark svg').first().innerHTML();
+    expect(await passkey).not.toBe(await rowOf(page, "password").locator(".glim-connection-mark svg").innerHTML());
   });
 
   test("[signin-tile-ways] the ways in that are set up are rows of one card, the others buttons in its foot, and the switches stand in one group between", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const card = cardOf(page, "signIn");
     const names = card.locator(".glim-signin-tile-body > .glim-signin-tile-rows > [data-signin-row] .glim-connection-name");
-    await expect(names).toHaveText(["Password", "Passkeys"]);
+    await expect(names).toHaveText(["Password"]);
     await expect(footOf(page).locator(".glim-btn")).toHaveText(["Set up two-factor", "Add a passkey"]);
-    await expect(rowOf(page, "passkeys").locator(".glim-btn")).toHaveCount(0);
     await expect(card.locator(".glim-signin-tile-body > .glim-field-row-group > [data-signin-row]")).toHaveCount(1);
     const passkey = card.locator('[data-signin-list="passkeys"]').getByRole("group", { name: "Firefox on Windows" });
     await expect(passkey).toBeVisible();
@@ -9989,6 +9989,18 @@ test.describe("SignInTile", () => {
     expect(Math.abs(made.x - password.x)).toBeLessThan(0.5);
     expect(Math.abs(made.width - password.width)).toBeLessThan(0.5);
     await expect(card.locator(".glim-empty")).toHaveCount(0);
+  });
+
+  test("[signin-tile-one-passkey] each passkey is one tile, and what a passkey is sits in the tip of Add a passkey", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const card = cardOf(page, "signIn");
+    await expect(card.locator('[data-signin-row="passkeys"]')).toHaveCount(0);
+    await expect(card.locator('[data-signin-list="passkeys"] > .glim-connection')).toHaveCount(1);
+    await expect(card.locator(".glim-connection", { hasText: "fingerprint, your face" })).toHaveCount(0);
+    const add = footOf(page).getByRole("button", { name: "Add a passkey" });
+    await expect(add).toBeEnabled();
+    await add.hover();
+    await expect(page.locator(".glim-bubble", { hasText: "A passkey signs you in with your fingerprint" })).toBeVisible();
   });
 
   test("[signin-tile-own-rows] the app's own rows close the sign-in card", async ({ page }) => {
@@ -10007,7 +10019,7 @@ test.describe("SignInTile", () => {
     await expect(own.getByRole("switch")).toHaveCount(1);
     await expect(footOf(page, "SignInTileSwitch").getByRole("button", { name: "Set up biometric unlock" })).toHaveCount(0);
     const tile = async (l: Locator) => l.locator(".glim-connection-tile").first().evaluate((e) => e.getBoundingClientRect().width);
-    expect(await tile(own)).toBe(await tile(rowOf(page, "passkeys", "SignInTileSwitch")));
+    expect(await tile(own)).toBe(await tile(cardOf(page, "signIn", "SignInTileSwitch").locator('[data-signin-list="passkeys"] > .glim-connection')));
   });
 
   test("[signin-tile-password] the password's form opens under its row and closes with Cancel", async ({ page }) => {
@@ -10347,7 +10359,6 @@ test.describe("SignInTile", () => {
     await row.getByRole("button", { name: "Remove" }).click();
     await page.locator('[data-glim="ConfirmDialog"]').getByRole("button", { name: "Remove" }).click();
     await expect(row).toHaveCount(0);
-    await expect(rowOf(page, "passkeys")).toHaveCount(0);
     await expect(footOf(page).getByRole("button", { name: "Add a passkey" })).toBeEnabled();
     await expect(footOf(page).getByRole("button", { name: "Add a passkey" })).toBeFocused();
     await expect(card.locator('[data-signin-list="passkeys"]')).toHaveCount(0);
@@ -10373,7 +10384,7 @@ test.describe("SignInTile", () => {
   test("[signin-tile-switch] turning the sign-in off asks for the password and leaves the password beside the switch", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const name = "SignInTileSwitch";
-    const rows = demo(page, name).locator("[data-signin-row]");
+    const rows = demo(page, name).locator("[data-signin-row], [data-signin-list]");
     await expect(rows).toHaveCount(3);
     const toggle = rowOf(page, "signIn", name).getByRole("switch", { name: "Require sign-in" });
     await toggle.press("Space");
