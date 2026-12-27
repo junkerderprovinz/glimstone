@@ -1,7 +1,7 @@
 {
   "tokens.css": {
-    "gzip": 109056,
-    "brotli": 86528
+    "gzip": 110080,
+    "brotli": 87552
   },
   "tailwind-theme.css": {
     "gzip": 1796,
@@ -21,7 +21,7 @@
   },
   "@glimstone/svelte": {
     "gzip": 104448,
-    "brotli": 78336
+    "brotli": 79360
   },
   "@glimstone/vue": {
     "gzip": 88064,

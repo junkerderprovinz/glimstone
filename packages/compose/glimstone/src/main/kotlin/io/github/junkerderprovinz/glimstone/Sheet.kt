@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -43,6 +44,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
@@ -81,6 +83,7 @@ class GlimSheetAction(
 object GlimSheetTags {
     const val PANEL = "glim-sheet-panel"
     const val HANDLE = "glim-sheet-handle"
+    const val PICTURE = "glim-sheet-picture"
 }
 
 private val HEAD = 20.dp
@@ -99,7 +102,9 @@ private const val FLING = 1200f
  * A foot with anything in it always offers a way out: without a [wayOut]
  * action it gets Cancel when an action is primary and Close otherwise, before
  * the others. Back, the scrim and the handle close it through [onClose]. With
- * motion off it appears in place.
+ * motion off it appears in place. A [picture] turns it into a sheet that asks:
+ * the picture leads on a band across its top, and [title] stands under it as
+ * the question with [sub] as one quieter line, in place of the notch.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -110,6 +115,8 @@ fun GlimSheet(
     modifier: Modifier = Modifier,
     actions: List<GlimSheetAction> = emptyList(),
     start: String? = null,
+    picture: (@Composable () -> Unit)? = null,
+    sub: String? = null,
     cancelLabel: String = "Cancel",
     closeLabel: String = "Close",
     dismissLabel: String = "Dismiss",
@@ -172,26 +179,61 @@ fun GlimSheet(
                     .pointerInput(Unit) {},
             ) {
                 Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))) {
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(HEAD)
-                            .draggable(
-                                pull,
-                                Orientation.Vertical,
-                                onDragStopped = { velocity ->
-                                    if (drag > height * LET_GO || velocity > FLING) onClose()
-                                    else animate(drag, 0f, animationSpec = tween(motion.controlDur, easing = motion.ease)) { v, _ -> drag = v }
-                                },
-                            ),
-                        contentAlignment = Alignment.Center,
+                    // A screen too short for the picture keeps the question and the foot in view.
+                    val band = picture?.takeIf { maxHeight >= 480.dp }
+                    Column(
+                        if (band != null) {
+                            Modifier
+                                .testTag(GlimSheetTags.PICTURE)
+                                .fillMaxWidth()
+                                .heightIn(min = 136.dp)
+                                .clip(RoundedCornerShape(topStart = colors.shape.card.dp, topEnd = colors.shape.card.dp))
+                                .background(colors.stoneSurface2)
+                        } else {
+                            Modifier
+                        },
                     ) {
                         Box(
                             Modifier
-                                .testTag(GlimSheetTags.HANDLE)
-                                .size(HANDLE_WIDTH, HANDLE_HEIGHT)
-                                .glimSurface(colors.toggleOff, glimOutline(colors.shape.pill)),
-                        )
+                                .fillMaxWidth()
+                                .height(HEAD)
+                                .draggable(
+                                    pull,
+                                    Orientation.Vertical,
+                                    onDragStopped = { velocity ->
+                                        if (drag > height * LET_GO || velocity > FLING) onClose()
+                                        else animate(drag, 0f, animationSpec = tween(motion.controlDur, easing = motion.ease)) { v, _ -> drag = v }
+                                    },
+                                ),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Box(
+                                Modifier
+                                    .testTag(GlimSheetTags.HANDLE)
+                                    .size(HANDLE_WIDTH, HANDLE_HEIGHT)
+                                    .glimSurface(colors.toggleOff, glimOutline(colors.shape.pill)),
+                            )
+                        }
+                        if (band != null) {
+                            Box(
+                                Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 16.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Box(Modifier.width(136.dp), contentAlignment = Alignment.Center) { band() }
+                            }
+                        }
+                    }
+                    if (picture != null) {
+                        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                title,
+                                Modifier.semantics { heading() },
+                                style = glimType(GlimMetrics.textStatus, GlimType.TRACKING_STATUS, GlimType.strong, colors.stoneText),
+                            )
+                            if (!sub.isNullOrEmpty()) {
+                                Text(sub, style = glimType(GlimMetrics.textBody, GlimType.TRACKING_BODY, color = colors.stoneTextSub))
+                            }
+                        }
                     }
                     Column(
                         Modifier
@@ -234,7 +276,7 @@ fun GlimSheet(
                         }
                     }
                 }
-                GlimNotch(title)
+                if (picture == null) GlimNotch(title)
             }
         }
     }
