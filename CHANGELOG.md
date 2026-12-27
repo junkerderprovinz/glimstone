@@ -2,6 +2,22 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.4.4 - 2026-12-28
+
+**TL;DR:** The pictures for ok, warning and failed draw in the colour of their state, and in Compose two README buttons fit side by side on a phone again. After the update, take out any colour you gave those pictures yourself.
+
+## 🧩 Adopting apps
+
+- **The status pictures bring their own colour.** `status-ok`, `status-warn` and `status-fail` no longer follow the text around them. A `color` or a `LocalContentColor` you set for one of them has no effect and can go.
+
+## 🎨 Design
+
+- **A tick is green, a warning orange and a failure red.** The three status pictures took the text colour, so a tick in an empty card stood in black or white. They read their colour from the theme, on the web and in Compose.
+
+## 🐛 Fixed
+
+- **Two README buttons share a line on a phone.** In Compose, `GlimReadmeButtons` could come out a pixel wider than its line on a 412dp screen, so every button took a line of its own and the right half stayed empty.
+
 ## 5.4.3 - 2026-12-27
 
 **TL;DR:** A new password is asked for twice from the start, a horizontal selector is only as wide as its segments, and the buttons of a connection can ask before they act. After the update, look at your selectors and at the windows that set a password, let Remove on your connections ask, take the password out of your backups card, and drop the CSS you wrote around the faults below.
