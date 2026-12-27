@@ -47,6 +47,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @OptIn(ExperimentalTestApi::class)
@@ -169,6 +170,7 @@ class NavigationTest {
     }
 
     @Test
+    @Config(qualifiers = "w360dp-h800dp")
     fun aSheetWithAPictureAsksItsQuestionUnderThePicture() {
         show {
             GlimSheet(
@@ -191,6 +193,17 @@ class NavigationTest {
         assertEquals(panel.right.value - panel.left.value, band.right.value - band.left.value, 0.5f)
         assert(band.bottom - band.top >= 136.dp)
         assert(band.bottom <= question.getBoundsInRoot().top)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h470dp")
+    fun aSheetOnAShortScreenLeavesThePictureOutAndKeepsTheQuestion() {
+        show {
+            GlimSheet(true, "Delete the backup Photos?", {}, picture = { Box(Modifier.size(40.dp).testTag("backup")) }) {}
+        }
+        compose.onNodeWithTag(GlimSheetTags.PICTURE, useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("backup", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithText("Delete the backup Photos?").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
     }
 
     @Test
