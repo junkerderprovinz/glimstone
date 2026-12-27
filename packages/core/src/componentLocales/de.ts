@@ -305,7 +305,7 @@ export const de: ComponentWords = {
     label: "Grundton",
     strength: "Stärke",
     neutral: "Neutral",
-    soft: "Leise",
+    soft: "Dezent",
     strong: "Kräftig",
     hint: "Der Grundton gibt allen Flächen einen Hauch Farbe. Er folgt dem Akzent, bis du eine eigene Farbe wählst, und die Stärke bestimmt, wie viel davon zu sehen ist.",
   },

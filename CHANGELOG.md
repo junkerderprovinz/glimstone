@@ -2,6 +2,12 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## Unreleased
+
+## 🌐 Translations
+
+- **The soft tone step reads Dezent in German.** Leise is a word for volume, and the step sets how much of the tint shows. The other 41 languages already use a word for strength.
+
 ## 5.4.1 - 2026-12-27
 
 A single passkey no longer looks like two in the sign-in card.
