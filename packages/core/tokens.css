@@ -9729,15 +9729,13 @@
     to { background-size: 0% 100%; }
   }
 
-  /* A row of buttons short of room (watchButtonRowFit). "tight" moves them
-     closer together, with a window's glyphs back at the words' size, and
-     "words" drops the glyphs beside the words as well. A busy button's ring
-     then stands over its words, so its width stays. */
-  [data-row-fit] {
-    --foot-glyph: 0.875rem;
-    gap: var(--space-4);
-  }
-  [data-row-fit] .glim-btn.glim-btn {
+  /* A row of buttons short of room (watchButtonRowFit). "glyphs" takes a
+     window's glyphs back to the words' size, "tight" moves the buttons closer
+     together too, and "words" drops the glyphs beside the words as well. A busy
+     button's ring then stands over its words, so its width stays. */
+  [data-row-fit] { --foot-glyph: 0.875rem; }
+  :is([data-row-fit="tight"], [data-row-fit="words"]) { gap: var(--space-4); }
+  :is([data-row-fit="tight"], [data-row-fit="words"]) .glim-btn.glim-btn {
     min-width: 0;
     padding-inline: var(--space-4);
     gap: var(--space-3);

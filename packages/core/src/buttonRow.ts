@@ -12,11 +12,12 @@ function onOneLine(row: HTMLElement): boolean {
 }
 
 /**
- * Keeps a row of buttons on one line while it can: `data-row-fit` moves them
- * closer together ("tight"), then drops the glyphs beside the words too
- * ("words"), and a row that neither helps wraps at its normal size. A question
- * without room in the row lies over its line (`data-row-asks`), so a second
- * press on the same spot confirms. Returns the teardown.
+ * Keeps a row of buttons on one line while it can: `data-row-fit` takes the
+ * larger glyphs of a window's foot back to the words' size ("glyphs"), moves
+ * the buttons closer together ("tight"), then drops the glyphs beside the words
+ * too ("words"), and a row that none of it helps wraps at its normal size. A
+ * question without room in the row lies over its line (`data-row-asks`), so a
+ * second press on the same spot confirms. Returns the teardown.
  */
 export function watchButtonRowFit(row: HTMLElement | null): () => void {
   if (!row) return () => {};
@@ -28,7 +29,7 @@ export function watchButtonRowFit(row: HTMLElement | null): () => void {
 
   const rest = () => {
     delete row.dataset.rowFit;
-    for (const fit of ["tight", "words"]) if (!onOneLine(row)) row.dataset.rowFit = fit;
+    for (const fit of ["glyphs", "tight", "words"]) if (!onOneLine(row)) row.dataset.rowFit = fit;
     if (!onOneLine(row)) delete row.dataset.rowFit;
     for (const wrap of row.querySelectorAll(WRAP)) {
       const { width, height } = getComputedStyle(wrap.querySelector(".glim-btn")!);

@@ -7,8 +7,8 @@ const GAP = 12;
 
 /**
  * A row of buttons at the end of a box with `room` inside its 20px padding.
- * "tight" takes 10 off each button and "words" another 20, and the last button
- * is a ConfirmButton whose question is `question` wide.
+ * "glyphs" takes 4 off each button, "tight" 10 and "words" 30, and the last
+ * button is a ConfirmButton whose question is `question` wide.
  */
 function fakeRow(widths: number[], room: number, question = 0) {
   const live = new Set<() => void>();
@@ -23,7 +23,7 @@ function fakeRow(widths: number[], room: number, question = 0) {
   const dataset: Record<string, string | undefined> = {};
   const place = new Map<string, string>();
   const covered = () => dataset.rowAsks !== undefined;
-  const less = () => (dataset.rowFit === 'words' ? 30 : dataset.rowFit === 'tight' ? 10 : 0);
+  const less = () => ({ glyphs: 4, tight: 10, words: 30 })[dataset.rowFit!] ?? 0;
   const width = (i: number) => (asking && !covered() && i === last ? question : widths[i]! - less());
   // Each button's line and where it starts on it, filled from the start of the row.
   const laid = () => {
@@ -78,6 +78,12 @@ test('buttons that fit keep their normal size', () => {
   const r = fakeRow([90, 90, 90], 318);
   watchButtonRowFit(r.row);
   assert.equal(r.fit(), undefined);
+});
+
+test('buttons a hair too wide only take smaller glyphs', () => {
+  const r = fakeRow([100, 100, 100], 315);
+  watchButtonRowFit(r.row);
+  assert.deepEqual([r.fit(), r.lines()], ['glyphs', 1]);
 });
 
 test('buttons a little too wide move closer together, and wider ones drop their glyphs', () => {

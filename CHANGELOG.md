@@ -19,7 +19,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **The giving windows lead with their logo.** Buy Me a Coffee, PayPal and the picked coin stand on a tile at the head of their window. The appeal is the line under the title, and how the payment runs is in the (i). On a short screen the logo and the QR code shrink before anything scrolls.
 - **Removing a connected service shows its logo.** The question in `NotifyCard` has the service's own mark over it.
-- **The buttons in a window's foot carry an 18px glyph.** They were 14px.
+- **The buttons in a window's foot carry an 18px glyph.** They were 14px. A foot short of room goes back to 14px before its buttons move closer together.
 
 ## 🌐 Translations
 
