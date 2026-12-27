@@ -2140,6 +2140,26 @@ test.describe("Selector", () => {
     await expect(page.getByRole("tooltip")).toHaveText("Always the dark theme");
   });
 
+  test("[sel-one-row] a strip with a glyph on every segment drops the glyphs before the words", async ({ page }) => {
+    await narrow(page);
+    const strip = row(page, "glyphs");
+    const seen: string[] = [];
+    for (let width = 900; width >= 320; width -= 20) {
+      const form = await strip.evaluate(async (s, w) => {
+        Object.assign(s.closest<HTMLElement>("[data-row]")!.parentElement!.style, { width: `${w}px`, maxWidth: "none" });
+        for (let i = 0; i < 3; i++) await new Promise((done) => requestAnimationFrame(done));
+        const shows = (sel: string) => [...s.querySelectorAll(`[data-sel-id] > ${sel}`)].every((e) => e.getBoundingClientRect().width > 1);
+        return [shows(":not([data-sel-label])") && "glyphs", shows("[data-sel-label]") && "words"].filter(Boolean).join(" and ");
+      }, width);
+      const look = await lay(strip);
+      expect(look.rows, form).toBe(1);
+      expect(look.inside, form).toBe(true);
+      expect(look.cut, form).not.toContain(true);
+      if (seen.at(-1) !== form) seen.push(form);
+    }
+    expect(seen).toEqual(["glyphs and words", "words", "glyphs"]);
+  });
+
   test("[sel-hug] a strip never holds a grid wider than its box", async ({ page }) => {
     await page.setViewportSize({ width: 1600, height: 900 });
     await open(page, "/components/selector");

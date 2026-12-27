@@ -232,7 +232,7 @@
   aria-label={listed ? undefined : name()}
   aria-orientation={listed || strip.role === "group" ? undefined : orientation}
   onkeydown={onKeyDown}
-  class={`${strip.className}${listed ? " glim-sel--listed" : ""} ${className}`.trim()}
+  class={`${strip.className}${listed ? " glim-sel--listed" : ""}${layout?.fit === "words" ? " glim-sel--words" : ""} ${className}`.trim()}
 >
   {#if gliding}<span class="glim-sel-thumb" aria-hidden="true"></span>{/if}
   {#each items as item, i (item.id)}

@@ -12,7 +12,7 @@
 import { hueVars } from "./appearance.ts";
 import { hidesLabel, labelWidth, type ControlAxis, type LabelMode } from "./controls.ts";
 import { reportStripRoom } from "./field.ts";
-import { segmentFit, type SegmentFit } from "./segmentLayout.ts";
+import { segmentFit, totalWidth, type SegmentFit } from "./segmentLayout.ts";
 
 /** "one" picks a single value, "many" toggles any number of them. */
 export type SelectMode = "one" | "many";
@@ -132,7 +132,7 @@ export interface SelectorView {
   autoSelect: boolean;
   /** Whether the segments are pinned to one width while they fit at it. */
   pinWidth: boolean;
-  /** Whether the strip may drop its labels for glyphs to keep to its row. */
+  /** Whether the strip may drop its glyphs, and then its labels for glyphs, to keep to its row. */
   canSqueeze: boolean;
   /** Whether the strip may turn into a dropdown where its labels do not fit;
    *  a dropdown holds one value, so a "many" strip cuts its labels instead. */
@@ -331,9 +331,10 @@ export function segmentView(g: SegmentInput): SegmentView {
 /**
  * How a strip holds its one row. `pinned` is the width its segments are
  * pinned to while they fit at it, or 0 for a strip that does not pin. `hug`
- * is how wide the track is with its segments side by side, as words or as
- * glyphs alone, or 0 once they do not fit and it takes the whole box. `gives`
- * says that the box is sized by its content, so the track hands it that width.
+ * is how wide the track is with its segments side by side, in words, in
+ * glyphs or in both, or 0 once they do not fit and it takes the whole box.
+ * `gives` says that the box is sized by its content, so the track hands it that
+ * width.
  */
 export interface SelectorLayout extends SegmentFit {
   pinned: number;
@@ -367,6 +368,13 @@ export function measureSegments(segs: HTMLElement[]): number[] {
   return oneLine;
 }
 
+function measureWords(track: HTMLElement, segs: HTMLElement[]): number[] {
+  track.classList.add("glim-sel--words");
+  const widths = measureSegments(segs);
+  track.classList.remove("glim-sel--words");
+  return widths;
+}
+
 /** The width of a segment that shows its glyph alone, never less than its height, so it stays a target for a thumb. */
 function measureGlyph(track: HTMLElement, segs: HTMLElement[]): number {
   const labels = Array.from(track.querySelectorAll("[data-sel-label]:not(.glim-sr-only)"));
@@ -379,9 +387,9 @@ function measureGlyph(track: HTMLElement, segs: HTMLElement[]): number {
 /**
  * Watches how the segments of `track` share its one row, at once and whenever
  * the box or a segment resizes, since a late web font changes what a label
- * needs, and hands each new layout to `onLayout`. Labels dropped for glyphs
- * and segments hidden behind the dropdown are put back for the reading, so a
- * strip sees when they fit again. Returns the teardown.
+ * needs, and hands each new layout to `onLayout`. Dropped glyphs or labels and
+ * segments hidden behind the dropdown are put back for the reading, so a strip
+ * sees when they fit again. Returns the teardown.
  */
 export function watchSelectorFit(
   track: HTMLElement,
@@ -395,8 +403,8 @@ export function watchSelectorFit(
     if (segs.length === 0 || track.getClientRects().length === 0) return;
     const hidden = Array.from(track.querySelectorAll("[data-sel-label].glim-sr-only"));
     for (const l of hidden) l.classList.remove("glim-sr-only");
-    const listed = track.classList.contains("glim-sel--listed");
-    track.classList.remove("glim-sel--listed");
+    const forms = ["glim-sel--listed", "glim-sel--words"].filter((form) => track.classList.contains(form));
+    track.classList.remove(...forms);
     // The track is only as wide as its segments; given the whole box for the
     // reading, it shows the room it could take.
     const { width, minWidth, maxWidth } = track.style;
@@ -411,14 +419,16 @@ export function watchSelectorFit(
     // track hands that width to the box.
     const open = room > 0 ? room : Infinity;
     const pinned = pinWidth ? Math.min(Math.max(...oneLine), MAX_PINNED_WIDTH) : 0;
-    const fits = segmentFit(open, pinned || null, oneLine, gap, canSqueeze, canList);
+    const words = canSqueeze ? measureWords(track, segs) : null;
+    const fits = segmentFit(open, pinned || null, oneLine, gap, words, canList);
     const alone = fits.fit === "squeezed" ? measureGlyph(track, segs) * segs.length : 0;
     const glyphs = alone + gap * (segs.length - 1) <= room ? alone : 0;
     Object.assign(track.style, { width, minWidth, maxWidth });
     for (const l of hidden) l.classList.add("glim-sr-only");
-    if (listed) track.classList.add("glim-sel--listed");
-    const byLabels = oneLine.reduce((sum, w) => sum + w, 0);
-    const row = fits.fit === "even" ? pinned * segs.length : fits.fit === "content" ? byLabels : glyphs;
+    track.classList.add(...forms);
+    const byLabels = totalWidth(oneLine);
+    const byWords = totalWidth(words ?? []);
+    const row = { even: pinned * segs.length, content: byLabels, words: byWords, squeezed: glyphs, list: 0, truncated: 0 }[fits.fit];
     // A pixel over, so rounding cannot leave the last segment short of room.
     const around = gap * (segs.length - 1) + inset + 1;
     const hug = row && row + around;
@@ -447,7 +457,7 @@ export function watchSelectorFit(
  * never overflows its box.
  *
  * The track's labels do not size it (`contain: inline-size`), so it is given
- * its width here: its segments side by side while they fit as words or as
+ * its width here: its segments side by side while they fit in words or in
  * glyphs, the whole box once they do not. A fixed width would hold a grid
  * column open as the window narrows, so it is a limit on the box's width,
  * except in a box sized by its content.

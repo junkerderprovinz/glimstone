@@ -124,6 +124,52 @@ class SelectorTest {
         assertTrue(long.right - long.left > short.right - short.left)
     }
 
+    private val pages = listOf(
+        GlimSelectorItem("day", "Day", GlimGlyphs.sun),
+        GlimSelectorItem("night", "The whole night", GlimGlyphs.moon),
+    )
+
+    private fun segmentWidths() = pages.map { compose.onNodeWithText(it.label).getBoundsInRoot().let { b -> b.right - b.left } }
+
+    @Test
+    fun aStripShortOfRoomDropsItsGlyphsBeforeItsWords() {
+        var room by mutableStateOf(600.dp)
+        show { Box(Modifier.width(room)) { GlimSelector(pages, "day", {}, label = "Time", scale = GlimSelectorScale.Small) } }
+        val whole = segmentWidths()
+        val glyph = 16.dp + GlimMetrics.space3
+        val around = GlimMetrics.space2 * 3
+        room = whole[0] + whole[1] + around - 4.dp
+        compose.waitForIdle()
+        segmentWidths().forEachIndexed { i, width -> assertEquals((whole[i] - glyph).value, width.value, 1f) }
+        room = 600.dp
+        compose.waitForIdle()
+        segmentWidths().forEachIndexed { i, width -> assertEquals(whole[i].value, width.value, 1f) }
+    }
+
+    @Test
+    fun aStripWhoseWordsDoNotFitAloneSharesTheRoom() {
+        var room by mutableStateOf(600.dp)
+        show { Box(Modifier.width(room)) { GlimSelector(pages, "day", {}, label = "Time", scale = GlimSelectorScale.Small) } }
+        val glyphs = (16.dp + GlimMetrics.space3) * 2
+        val whole = segmentWidths()
+        room = whole[0] + whole[1] - glyphs
+        compose.waitForIdle()
+        val (day, night) = segmentWidths()
+        assertEquals(day.value, night.value, 1f)
+    }
+
+    @Test
+    fun bigSegmentsTooWideToPinTakeTheirOwnWidths() {
+        var room by mutableStateOf(600.dp)
+        show { Box(Modifier.width(room)) { GlimSelector(pages, "day", {}, label = "Time") } }
+        val pinned = segmentWidths()
+        room = pinned[0] + pinned[1] + GlimMetrics.space2 * 3 - 4.dp
+        compose.waitForIdle()
+        val (day, night) = segmentWidths()
+        assertTrue(day < night)
+        assertEquals(pinned[1].value, night.value, 1f)
+    }
+
     @Test
     fun inARadioGroupTheArrowsMoveTheFocusAndSpaceChooses() {
         var selected by mutableStateOf("dark")

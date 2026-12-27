@@ -243,7 +243,7 @@ export function Selector<M extends SelectMode = "one", V extends string | number
       aria-label={listed() ? undefined : name()}
       aria-orientation={listed() || strip().role === "group" ? undefined : merged.orientation}
       onKeyDown={onKeyDown}
-      class={`${strip().className}${listed() ? " glim-sel--listed" : ""} ${merged.class}`.trim()}
+      class={`${strip().className}${listed() ? " glim-sel--listed" : ""}${layout()?.fit === "words" ? " glim-sel--words" : ""} ${merged.class}`.trim()}
       style={css(flex().track)}
     >
       <Show when={gliding()}>

@@ -238,7 +238,7 @@ export function Selector<M extends SelectMode = "one", V extends string | number
       aria-label={listed ? undefined : name}
       aria-orientation={listed || strip.role === "group" ? undefined : orientation}
       onKeyDown={onKeyDown}
-      className={`${strip.className}${listed ? " glim-sel--listed" : ""} ${className}`.trim()}
+      className={`${strip.className}${listed ? " glim-sel--listed" : ""}${layout?.fit === "words" ? " glim-sel--words" : ""} ${className}`.trim()}
       style={flex.track as CSSProperties}
     >
       {gliding && <span className="glim-sel-thumb" aria-hidden="true" />}

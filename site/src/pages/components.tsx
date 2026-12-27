@@ -455,12 +455,13 @@ export function SelectorPage() {
       <p>
         A selector never wraps and never scrolls, and a label never takes a second line. Where the segments do not fit
         at their pinned width they share the row by their labels. Where the labels do not fit either, a strip with a
-        glyph on every segment shows the glyphs alone, the whole label staying the segment's name and its bubble. Any
-        other strip of one turns into the dropdown, showing the chosen value with every label whole in its list, and
-        comes back as segments once they fit. A <code>select="many"</code> strip cuts its long labels short instead,
-        with the whole label in the bubble, since a dropdown holds one value. Narrow the window to see it. An inline
-        strip in a box sized by its content, such as the Range strip in its <code>inline-flex</code> wrapper, lays out
-        by its labels and gives the box its width.
+        glyph on every segment drops the glyphs and keeps the words. Where the words do not fit alone it shows the
+        glyphs instead, the whole label staying the segment's name and its bubble. Any other strip of one turns into
+        the dropdown, showing the chosen value with every label whole in its list, and comes back as segments once they
+        fit. A <code>select="many"</code> strip cuts its long labels short instead, with the whole label in the bubble,
+        since a dropdown holds one value. Narrow the window to see it. An inline strip in a box sized by its content,
+        such as the Range strip in its <code>inline-flex</code> wrapper, lays out by its labels and gives the box its
+        width.
       </p>
       <Demo name="SelectorOneRow" />
       <H2>A choice that explains itself</H2>

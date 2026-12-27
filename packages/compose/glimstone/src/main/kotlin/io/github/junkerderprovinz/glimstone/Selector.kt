@@ -46,6 +46,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -60,6 +61,7 @@ data class GlimSelectorItem(val id: String, val label: String, val glyph: GlimGl
 /**
  * The two scales of `Selector`. [Big] pins every segment to the widest label,
  * the page-level picker, and shares the box evenly when the strip spans one.
+ * Where they do not fit that way, each takes its own width.
  * [Small] hugs each label, the compact strip at a settings row's end.
  */
 enum class GlimSelectorScale { Big, Small }
@@ -82,9 +84,10 @@ private data class Span(val x: Int, val width: Int)
 /**
  * The one horizontal selector in its well: segments in a groove of
  * stone-surface3, and one accent thumb that glides from the old choice to the
- * new. Only the chosen segment is filled. The strip stays on one row and cuts
- * a label short rather than wrap. [label] names the strip for a screen reader,
- * and inside a [GlimFieldRow] the row's name stands in for it.
+ * new. Only the chosen segment is filled. The strip stays on one row: short of
+ * room it drops its glyphs, if every segment has one, and then cuts its labels
+ * short. [label] names the strip for a screen reader, and inside a
+ * [GlimFieldRow] the row's name stands in for it.
  */
 @Composable
 fun GlimSelector(
@@ -109,6 +112,12 @@ fun GlimSelector(
     val x = remember { Animatable(0f) }
     val width = remember { Animatable(0f) }
     var placed by remember { mutableStateOf(false) }
+    val big = scale == GlimSelectorScale.Big
+    val glyphSize = if (big) 20.dp else 16.dp
+    val glyphGap = if (big) GlimMetrics.space4 else GlimMetrics.space3
+    val allGlyphs = items.all { it.glyph != null }
+    var tight by remember { mutableStateOf(false) }
+    val wordsOnly = tight && allGlyphs
     val target = spans[index]
 
     LaunchedEffect(target) {
@@ -149,14 +158,13 @@ fun GlimSelector(
                     ),
             )
         }
-        Segments(scale) {
+        Segments(scale, dropped = if (wordsOnly) listOf(glyphSize, glyphGap) else emptyList(), onRoom = { tight = !it }) {
             items.forEachIndexed { i, item ->
                 val chosen = i == index
                 val focused by sources[i].collectIsFocusedAsState()
                 val lit = hovered[i] && !chosen && item.enabled
                 val ink by animateColorAsState(segmentInk(colors, item.enabled, chosen, lit), tween(motion.controlDur, easing = motion.ease), label = "ink")
                 val ground by animateColorAsState(if (lit) colors.hover else Color.Transparent, tween(motion.controlDur, easing = motion.ease), label = "ground")
-                val big = scale == GlimSelectorScale.Big
                 Row(
                     Modifier
                         .onPlaced { spans[i] = Span(it.positionInParent().x.roundToInt(), it.size.width) }
@@ -170,10 +178,10 @@ fun GlimSelector(
                         .selectorKeys(items, i, activation, focus, onSelect)
                         .selectable(chosen, sources[i], indication = null, enabled = item.enabled, role = if (activation == GlimActivation.Auto) Role.Tab else Role.RadioButton) { onSelect(item.id) }
                         .padding(horizontal = GlimMetrics.space6),
-                    horizontalArrangement = Arrangement.spacedBy(if (big) GlimMetrics.space4 else GlimMetrics.space3, Alignment.CenterHorizontally),
+                    horizontalArrangement = Arrangement.spacedBy(glyphGap, Alignment.CenterHorizontally),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    if (item.glyph != null) GlimGlyph(item.glyph, size = if (big) 20.dp else 16.dp, color = ink)
+                    if (item.glyph != null && !wordsOnly) GlimGlyph(item.glyph, size = glyphSize, color = ink)
                     Text(
                         item.label,
                         Modifier.weight(1f, fill = false),
@@ -191,11 +199,14 @@ fun GlimSelector(
     }
 }
 
-// The segments share the track: pinned to the widest label or hugging their
-// own, spread over the room a spanning strip gives, and shared evenly once
-// they do not fit. Under a finger every segment takes the key height.
+// The segments share the track: pinned to the widest label while they fit that
+// way or hugging their own, spread over the room a spanning strip gives, and
+// shared evenly once they do not fit. Under a finger every segment takes the
+// key height. [dropped] is what each segment has left out, and [onRoom] hears
+// whether they would fit with it. It is told while placing, since a parent that
+// asks for intrinsic sizes measures with room without end.
 @Composable
-private fun Segments(scale: GlimSelectorScale, content: @Composable () -> Unit) {
+private fun Segments(scale: GlimSelectorScale, dropped: List<Dp>, onRoom: (Boolean) -> Unit, content: @Composable () -> Unit) {
     Layout(content) { measurables, constraints ->
         val n = measurables.size
         val height = GlimMetrics.btnHKey.roundToPx()
@@ -204,9 +215,11 @@ private fun Segments(scale: GlimSelectorScale, content: @Composable () -> Unit) 
         val natural = measurables.map { it.maxIntrinsicWidth(height) }
         val room = if (constraints.hasBoundedWidth) constraints.maxWidth - gaps else Int.MAX_VALUE
         val floor = (constraints.minWidth - gaps).coerceAtLeast(0)
+        val left = dropped.sumOf { it.roundToPx() }
+        val fits = natural.sum() + left * n <= room
         val widths = when {
-            scale == GlimSelectorScale.Big && natural.max() * n <= room -> even(maxOf(natural.max() * n, floor), n)
-            scale == GlimSelectorScale.Small && natural.sum() <= room -> {
+            scale == GlimSelectorScale.Big && (natural.max() + left) * n <= room -> even(maxOf(natural.max() * n, floor), n)
+            natural.sum() <= room -> {
                 val extra = even((floor - natural.sum()).coerceAtLeast(0), n)
                 natural.mapIndexed { i, w -> w + extra[i] }
             }
@@ -214,6 +227,7 @@ private fun Segments(scale: GlimSelectorScale, content: @Composable () -> Unit) 
         }
         val placeables = measurables.mapIndexed { i, m -> m.measure(Constraints.fixed(widths[i], height)) }
         layout(widths.sum() + gaps, height) {
+            onRoom(fits)
             var at = 0
             placeables.forEach {
                 it.placeRelative(at, 0)

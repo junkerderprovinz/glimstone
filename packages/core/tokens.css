@@ -6728,6 +6728,9 @@
     background-color: transparent;
   }
   .glim-sel--listed > :not(.glim-sel-list) { display: none; }
+  /* A strip short of room drops its glyphs before its words. A segment that
+     only ever shows its glyph keeps it. */
+  .glim-sel--words .glim-sel-seg:has(> .glim-sel-label) > :not([data-sel-label]) { display: none; }
   .glim-sel-list {
     flex: 1 1 0;
     min-width: 0;

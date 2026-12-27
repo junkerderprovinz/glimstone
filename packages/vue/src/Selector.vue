@@ -214,7 +214,7 @@ function onKeydown(e: KeyboardEvent) {
     :role="listed ? undefined : strip.role"
     :aria-label="listed ? undefined : name"
     :aria-orientation="listed || strip.role === 'group' ? undefined : orientation"
-    :class="[strip.className, { 'glim-sel--listed': listed }]"
+    :class="[strip.className, { 'glim-sel--listed': listed, 'glim-sel--words': layout?.fit === 'words' }]"
     :style="flex.track"
     @keydown="onKeydown"
   >

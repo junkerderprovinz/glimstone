@@ -7,44 +7,48 @@ import { segmentView, selectorFlex, selectorView, tabSlideDir, type SegmentInput
 const GAP = 4;
 
 test('pinned segments that fit side by side keep their pinned width', () => {
-  assert.deepEqual(segmentFit(620, 200, [120, 150, 180], GAP, false, false), { fit: 'even', cut: [false, false, false] });
+  assert.deepEqual(segmentFit(620, 200, [120, 150, 180], GAP, null, false), { fit: 'even', cut: [false, false, false] });
 });
 
 test('a strip too narrow for its pinned widths stays on one row, sized by its labels', () => {
-  assert.equal(segmentFit(360, 200, [100, 110, 120], GAP, false, false).fit, 'content');
+  assert.equal(segmentFit(360, 200, [100, 110, 120], GAP, null, false).fit, 'content');
 });
 
 test('a label longer than the pinned width sizes the row by labels instead of breaking', () => {
-  assert.equal(segmentFit(900, 200, [90, 260, 90], GAP, false, false).fit, 'content');
+  assert.equal(segmentFit(900, 200, [90, 260, 90], GAP, null, false).fit, 'content');
 });
 
 test('a hugging strip whose labels fit keeps them', () => {
-  assert.equal(segmentFit(400, null, [80, 90, 100], GAP, false, false).fit, 'content');
+  assert.equal(segmentFit(400, null, [80, 90, 100], GAP, null, false).fit, 'content');
 });
 
-test('a strip whose labels do not fit drops them for glyphs when every segment has one', () => {
-  assert.deepEqual(segmentFit(300, 200, [140, 150, 160], GAP, true, false), { fit: 'squeezed', cut: [false, false, false] });
+test('a strip with a glyph on every segment drops the glyphs first and keeps its words', () => {
+  assert.deepEqual(segmentFit(400, 200, [140, 150, 160], GAP, [110, 120, 130], false), { fit: 'words', cut: [false, false, false] });
+});
+
+test('a strip whose words do not fit alone either shows its glyphs', () => {
+  assert.deepEqual(segmentFit(300, 200, [140, 150, 160], GAP, [110, 120, 130], false), { fit: 'squeezed', cut: [false, false, false] });
 });
 
 test('a strip without glyphs for every segment shares the row evenly and cuts only the labels too long for a share', () => {
   // (300 - 2 * 4) / 3 leaves each segment 97.33px.
-  assert.deepEqual(segmentFit(300, 200, [60, 150, 97], GAP, false, false), { fit: 'truncated', cut: [false, true, false] });
+  assert.deepEqual(segmentFit(300, 200, [60, 150, 97], GAP, null, false), { fit: 'truncated', cut: [false, true, false] });
 });
 
 test('a strip of one whose labels do not fit becomes a list rather than cutting them', () => {
-  assert.deepEqual(segmentFit(300, 200, [60, 150, 97], GAP, false, true), { fit: 'list', cut: [false, false, false] });
+  assert.deepEqual(segmentFit(300, 200, [60, 150, 97], GAP, null, true), { fit: 'list', cut: [false, false, false] });
 });
 
 test('a strip with glyphs on every segment drops to them before it becomes a list', () => {
-  assert.equal(segmentFit(300, 200, [140, 150, 160], GAP, true, true).fit, 'squeezed');
+  assert.equal(segmentFit(300, 200, [140, 150, 160], GAP, [110, 120, 130], true).fit, 'squeezed');
 });
 
 test('a strip whose labels fit together never becomes a list', () => {
-  assert.equal(segmentFit(360, 200, [100, 110, 120], GAP, false, true).fit, 'content');
+  assert.equal(segmentFit(360, 200, [100, 110, 120], GAP, null, true).fit, 'content');
 });
 
 test('a row that fits to the pixel is not cut short by clientWidth rounding', () => {
-  assert.equal(segmentFit(299, null, [100, 100, 99.6], 0, false, false).fit, 'content');
+  assert.equal(segmentFit(299, null, [100, 100, 99.6], 0, null, false).fit, 'content');
 });
 
 function strip(over: Partial<SelectorInput> = {}) {
@@ -81,7 +85,7 @@ test('only a horizontal strip that picks one value may become a list', () => {
 });
 
 test('the styles never wrap the track', () => {
-  for (const fit of ['even', 'content', 'squeezed', 'list', 'truncated'] as const) {
+  for (const fit of ['even', 'content', 'words', 'squeezed', 'list', 'truncated'] as const) {
     const { segment, track } = selectorFlex({ fit, pinned: 200, hug: 0, gives: false, cut: [false, false] });
     assert.equal(segment.flexWrap, undefined);
     assert.equal(track.flexWrap, undefined);
@@ -93,6 +97,10 @@ test('pinned segments hold the pinned width only while they fit at it', () => {
   const content = selectorFlex({ fit: 'content', pinned: 140, hug: 250, gives: false, cut: [] });
   assert.equal(even.segment.flex, '1 0 140px');
   assert.equal(content.segment.flex, '1 0 auto');
+});
+
+test('segments without their glyphs are as wide as their words', () => {
+  assert.equal(selectorFlex({ fit: 'words', pinned: 140, hug: 250, gives: false, cut: [] }).segment.flex, '1 0 auto');
 });
 
 test('squeezed and truncated segments share the row evenly', () => {
@@ -108,7 +116,7 @@ test('a track shown as a dropdown takes its box', () => {
 });
 
 test('a track ends where its segments do while they fit and takes its box once they do not', () => {
-  for (const fit of ['even', 'content', 'squeezed'] as const) {
+  for (const fit of ['even', 'content', 'words', 'squeezed'] as const) {
     assert.deepEqual(selectorFlex({ fit, pinned: 100, hug: 312, gives: false, cut: [] }).track, { width: '100%', maxWidth: '312px' });
   }
   assert.equal(selectorFlex({ fit: 'truncated', pinned: 0, hug: 0, gives: false, cut: [] }).track.width, '100%');
@@ -175,6 +183,11 @@ test('the stylesheet lets no horizontal selector wrap its track or its labels', 
   // Without it a grid or flex parent grows to hold the whole row, and the
   // strip never sees that it has run out of room.
   assert.match(track.body, /contain:\s*inline-size/);
+});
+
+test('a strip of words hides the glyph only where the segment has words to show', () => {
+  const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
+  assert.match(css, /\.glim-sel--words \.glim-sel-seg:has\(> \.glim-sel-label\) > :not\(\[data-sel-label\]\) \{ display: none; \}/);
 });
 
 test('a vertical tile marked iconOnly shows its glyph alone and keeps its name in the bubble', () => {
