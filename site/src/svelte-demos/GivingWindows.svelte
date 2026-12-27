@@ -13,7 +13,7 @@
 </script>
 
 {#snippet selector(p: PaypalSelectorProps)}
-  <Selector fit label={selectorName(p.labelledBy)} items={selectorItems(p.options)} value={p.value} onChange={p.onChange} />
+  <Selector equalWidth label={selectorName(p.labelledBy)} items={selectorItems(p.options)} value={p.value} onChange={p.onChange} />
 {/snippet}
 
 <Button label="Buy Me a Coffee" labelKey={null} onClick={() => (open = "coffee")} />

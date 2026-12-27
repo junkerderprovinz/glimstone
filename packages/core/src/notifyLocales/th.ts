@@ -46,6 +46,7 @@ export const th: NotifyCardText = {
   editTitle: "แก้ไข {name}",
   remove: "ลบช่องทาง",
   removeQuestion: "เอา {name} ออกไหม ช่องทางนี้จะหยุดส่งทันที",
+  removeAsk: { question: "ลบจริงไหม?", armed: "กดอีกครั้งเพื่อยืนยัน" },
   cancel: "ยกเลิก",
   close: "ปิด",
   back: "ย้อนกลับ",

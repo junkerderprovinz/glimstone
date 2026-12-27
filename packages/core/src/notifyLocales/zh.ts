@@ -46,6 +46,7 @@ export const zh: NotifyCardText = {
   editTitle: "编辑 {name}",
   remove: "移除渠道",
   removeQuestion: "移除 {name}？它会立即停止发送。",
+  removeAsk: { question: "确定移除？", armed: "再按一次即可确认。" },
   cancel: "取消",
   close: "关闭",
   back: "返回",

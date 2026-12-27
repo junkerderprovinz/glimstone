@@ -55,7 +55,6 @@ export function FortressPermissions(props: FortressPermissionsProps) {
         <Show when={narrows()}>
           <Selector
             label={props.text.permissions}
-            inline
             activation="manual"
             value={filter()}
             onChange={setFilter}

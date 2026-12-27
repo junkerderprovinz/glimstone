@@ -46,6 +46,7 @@ export const ms: NotifyCardText = {
   editTitle: "Edit {name}",
   remove: "Buang saluran",
   removeQuestion: "Alih keluar {name}? Ia berhenti menghantar serta-merta.",
+  removeAsk: { question: "Betul mahu alih keluar?", armed: "Tekan sekali lagi untuk mengesahkan." },
   cancel: "Batal",
   close: "Tutup",
   back: "Kembali",

@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
-  connectionTile,
   componentText,
   connectionTestFace,
   createNotifyCardFlow,
@@ -10,7 +9,6 @@ import {
   notifyGlyphKey,
   notifyNoticeKey,
   notifyPicker,
-  notifyRemoval,
   notifyRows,
   notifyTileButtons,
   showNotifyRefusal,
@@ -46,7 +44,6 @@ import { Selector } from "./Selector.tsx";
 import { TextArea, TextField } from "./TextField.tsx";
 import { Toggle } from "./Toggle.tsx";
 import { UnavailableNotice } from "./UnavailableNotice.tsx";
-import { useConfirm } from "./useConfirm.tsx";
 import { useDismissed } from "./useDismissed.ts";
 import { Window, type WindowAction } from "./Window.tsx";
 
@@ -104,28 +101,10 @@ export function NotifyCard(props: NotifyCardProps) {
   useEffect(() => flow.start(), [flow]);
   useEffect(() => showNotifyRefusal(s.refusal), [s.refusal?.count]);
   const keys: NotifyCardLabelKeys = { ...NOTIFY_CARD_KEYS, ...props.labelKeys };
-  const { confirm, confirmDialog } = useConfirm({ title: text.remove, cancel: text.cancel, confirm: text.remove });
   const mark = (kind: NotifyKind): ReactNode => {
     const m = providers.entries.find((e) => e.id === kind)?.mark;
     return m ? <BrandMark svg={m.svg} /> : glyphFor(notifyGlyphKey(kind, keys));
   };
-  const logo = (kind: NotifyKind) => {
-    const tile = connectionTile(providers.entries.find((e) => e.id === kind)?.mark);
-    return (
-      <span className={`glim-window-logo${tile.wordmark ? " glim-window-logo--wordmark" : ""}`} style={tile.style as CSSProperties}>
-        {tile.svg ? <BrandMark svg={tile.svg} /> : mark(kind)}
-      </span>
-    );
-  };
-
-  function ask(id: string) {
-    const c = s.channels.find((x) => x.id === id);
-    if (!c) return;
-    const q = notifyRemoval(text, c);
-    void confirm(q.message, { picture: logo(c.kind), confirmLabel: q.confirm, confirmLabelKey: keys.remove }).then((yes) => {
-      if (yes) void flow.remove(id);
-    });
-  }
 
   const rows = notifyRows(s, { text, providers, unavailable });
   return (
@@ -148,7 +127,7 @@ export function NotifyCard(props: NotifyCardProps) {
                   badges={row.idle && <Badge tone="warn">{text.idle}</Badge>}
                   control={<Toggle checked={row.enabled} label={row.name} hideLabel onChange={(on) => void flow.setEnabled(row.id, on)} data-notify={`switch-${row.id}`} />}
                   text={text}
-                  actions={notifyTileButtons(row.id, s, flow, { text, keys, glyphs: TILE_GLYPHS, onRemove: ask })}
+                  actions={notifyTileButtons(row.id, s, flow, { text, keys, glyphs: TILE_GLYPHS })}
                   data-notify-channel={row.id}
                 />
               ))}
@@ -162,7 +141,6 @@ export function NotifyCard(props: NotifyCardProps) {
         </div>
       </Card>
       <NotifyCardWindow s={s} flow={flow} text={text} app={app} lang={lang} providers={providers} kinds={kinds} events={events} checks={checks} unavailable={unavailable} keys={keys} mark={mark} />
-      {confirmDialog}
     </div>
   );
 }
@@ -263,7 +241,7 @@ function NotifyForm({ form, s, flow, text, lang, keys }: { form: NonNullable<Ret
       case "segments":
         return (
           <>
-            <Selector inline activation="manual" value={f.value} items={(f.options ?? []).map((o) => ({ id: o.value, label: o.label }))} onChange={(v) => flow.set(f.path, v)} />
+            <Selector activation="manual" value={f.value} items={(f.options ?? []).map((o) => ({ id: o.value, label: o.label }))} onChange={(v) => flow.set(f.path, v)} />
             {problem(f)}
           </>
         );

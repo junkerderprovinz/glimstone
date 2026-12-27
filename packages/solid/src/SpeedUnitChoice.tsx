@@ -18,7 +18,7 @@ export interface SpeedUnitChoiceProps {
 export function SpeedUnitChoice(props: SpeedUnitChoiceProps) {
   return (
     <FieldRow data-glim="SpeedUnitChoice" label={props.text.label} hint={props.text.info}>
-      <Selector inline activation="manual" value={props.value} onChange={props.onChange} items={speedUnitItems(props.text)} />
+      <Selector activation="manual" value={props.value} onChange={props.onChange} items={speedUnitItems(props.text)} />
     </FieldRow>
   );
 }

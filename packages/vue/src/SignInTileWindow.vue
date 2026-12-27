@@ -247,10 +247,10 @@ const ownFields = computed<[SignInTileField, string][]>(() => [
           <TextField :model-value="state.draft.name" :error="err('name')" @update:model-value="flow.set('name', $event)" @keydown="onEnter($event, flow.makeToken)" />
         </FieldRow>
         <FieldRow :label="text.tokens.scope">
-          <Selector inline activation="manual" :model-value="state.draft.scope" :items="scopeItems" @update:model-value="flow.set('scope', $event)" />
+          <Selector activation="manual" :model-value="state.draft.scope" :items="scopeItems" @update:model-value="flow.set('scope', $event)" />
         </FieldRow>
         <FieldRow :label="text.tokens.lifetime">
-          <Selector inline activation="manual" :model-value="state.draft.life" :items="lifeItems" @update:model-value="flow.set('life', $event)" />
+          <Selector activation="manual" :model-value="state.draft.life" :items="lifeItems" @update:model-value="flow.set('life', $event)" />
         </FieldRow>
       </FieldRowGroup>
     </div>
@@ -327,7 +327,7 @@ const ownFields = computed<[SignInTileField, string][]>(() => [
           />
         </FieldRow>
         <FieldRow v-if="roleItems" :label="text.services.role" data-signin-field="role">
-          <Selector inline activation="manual" :model-value="state.draft.role" :items="roleItems" @update:model-value="flow.set('role', $event)" />
+          <Selector activation="manual" :model-value="state.draft.role" :items="roleItems" @update:model-value="flow.set('role', $event)" />
         </FieldRow>
       </FieldRowGroup>
       <Accordion :items="[{ value: 'more', title: text.services.more }]">

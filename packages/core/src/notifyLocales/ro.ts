@@ -46,6 +46,7 @@ export const ro: NotifyCardText = {
   editTitle: "Editează {name}",
   remove: "Elimină canalul",
   removeQuestion: "Elimini {name}? Nu mai trimite nimic de îndată.",
+  removeAsk: { question: "Sigur elimini?", armed: "Apasă din nou ca să confirmi." },
   cancel: "Anulare",
   close: "Închide",
   back: "Înapoi",

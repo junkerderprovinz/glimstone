@@ -46,6 +46,7 @@ export const uk: NotifyCardText = {
   editTitle: "Редагувати {name}",
   remove: "Видалити канал",
   removeQuestion: "Видалити {name}? Канал одразу перестане надсилати.",
+  removeAsk: { question: "Справді видалити?", armed: "Натисни ще раз, щоб підтвердити." },
   cancel: "Скасувати",
   close: "Закрити",
   back: "Назад",

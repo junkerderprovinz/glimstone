@@ -46,6 +46,7 @@ export const ca: NotifyCardText = {
   editTitle: "Edita {name}",
   remove: "Elimina el canal",
   removeQuestion: "Vols treure {name}? Deixa d'enviar de seguida.",
+  removeAsk: { question: "Segur que vols treure-ho?", armed: "Torna a prémer per confirmar." },
   cancel: "Cancel·la",
   close: "Tanca",
   back: "Enrere",

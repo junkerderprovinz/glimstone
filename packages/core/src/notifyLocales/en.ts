@@ -46,6 +46,7 @@ export const en: NotifyCardText = {
   editTitle: "Edit {name}",
   remove: "Remove channel",
   removeQuestion: "Remove {name}? It stops sending right away.",
+  removeAsk: { question: "Really remove?", armed: "Press again to confirm." },
   cancel: "Cancel",
   close: "Close",
   back: "Back",

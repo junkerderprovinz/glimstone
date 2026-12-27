@@ -46,6 +46,7 @@ export const is: NotifyCardText = {
   editTitle: "Breyta {name}",
   remove: "Fjarlægja leið",
   removeQuestion: "Fjarlægja {name}? Hún hættir strax að senda.",
+  removeAsk: { question: "Fjarlægja í alvöru?", armed: "Ýttu aftur til að staðfesta." },
   cancel: "Hætta við",
   close: "Loka",
   back: "Til baka",

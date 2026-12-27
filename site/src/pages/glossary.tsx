@@ -288,7 +288,6 @@ export function GlossaryPage({ lang: fixed }: { lang?: Lang }) {
             <Selector
               label={t("Names first in", "Namen zuerst auf")}
               size="sm"
-              inline
               activation="manual"
               items={[
                 { id: "en", label: "English" },

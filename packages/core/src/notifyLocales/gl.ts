@@ -46,6 +46,7 @@ export const gl: NotifyCardText = {
   editTitle: "Editar {name}",
   remove: "Quitar canle",
   removeQuestion: "Quitar {name}? Deixa de enviar ao momento.",
+  removeAsk: { question: "Seguro que queres quitalo?", armed: "Preme outra vez para confirmar." },
   cancel: "Cancelar",
   close: "Pechar",
   back: "Atrás",

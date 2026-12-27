@@ -46,6 +46,7 @@ export const lv: NotifyCardText = {
   editTitle: "Rediģēt: {name}",
   remove: "Noņemt kanālu",
   removeQuestion: "Noņemt {name}? Tas uzreiz pārstāj sūtīt.",
+  removeAsk: { question: "Tiešām noņemt?", armed: "Nospied vēlreiz, lai apstiprinātu." },
   cancel: "Atcelt",
   close: "Aizvērt",
   back: "Atpakaļ",

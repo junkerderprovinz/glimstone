@@ -56,7 +56,6 @@ export function FortressPermissions({ text, app, apps, permissions, onPermission
           {narrows && (
             <Selector
               label={text.permissions}
-              inline
               activation="manual"
               value={filter}
               onChange={setFilter}

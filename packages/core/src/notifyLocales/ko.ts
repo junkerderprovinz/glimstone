@@ -46,6 +46,7 @@ export const ko: NotifyCardText = {
   editTitle: "{name} 편집",
   remove: "채널 삭제",
   removeQuestion: "{name}을(를) 제거할까요? 바로 전송이 멈춥니다.",
+  removeAsk: { question: "정말 삭제할까요?", armed: "확인하려면 한 번 더 누르세요." },
   cancel: "취소",
   close: "닫기",
   back: "뒤로",

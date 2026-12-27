@@ -46,6 +46,7 @@ export const hu: NotifyCardText = {
   editTitle: "{name} szerkesztése",
   remove: "Csatorna eltávolítása",
   removeQuestion: "Eltávolítod: {name}? Azonnal leáll a küldéssel.",
+  removeAsk: { question: "Biztosan eltávolítod?", armed: "A megerősítéshez nyomd meg újra." },
   cancel: "Mégse",
   close: "Bezárás",
   back: "Vissza",

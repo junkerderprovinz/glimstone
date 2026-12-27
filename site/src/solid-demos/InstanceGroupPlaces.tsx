@@ -15,7 +15,7 @@ export default function InstanceGroupPlaces() {
   return (
     <div style={{ display: "grid", gap: "24px", width: "100%" }}>
       <div style={{ display: "flex", "flex-wrap": "wrap", gap: "12px" }}>
-        <Selector label="Window" items={PLACES} value={place()} onChange={setPlace} activation="manual" inline />
+        <Selector label="Window" items={PLACES} value={place()} onChange={setPlace} activation="manual" />
         <Button label="Point at Tower" labelKey={null} onClick={() => setLit(!lit())} />
       </div>
       <InstanceGroup title="Instances" hint={GROUP_HINT} sidebar={place() === "wide"}>

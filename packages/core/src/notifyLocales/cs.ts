@@ -46,6 +46,7 @@ export const cs: NotifyCardText = {
   editTitle: "Upravit {name}",
   remove: "Odebrat kanál",
   removeQuestion: "Odebrat {name}? Hned přestane posílat.",
+  removeAsk: { question: "Opravdu odebrat?", armed: "Potvrď dalším stisknutím." },
   cancel: "Zrušit",
   close: "Zavřít",
   back: "Zpět",

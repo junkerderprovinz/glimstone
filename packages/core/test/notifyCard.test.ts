@@ -9,12 +9,13 @@ import {
   notifyOutgoing,
   notifyPicker,
   notifyProblemText,
-  notifyRemoval,
   notifyResultText,
   notifyRows,
   notifyTarget,
+  notifyTileButtons,
   notifyWaitsForSecret,
   placeNotifyProblems,
+  NOTIFY_CARD_KEYS,
   NOTIFY_REDACTED,
   type NotifyApi,
   type NotifyCardOptions,
@@ -316,12 +317,36 @@ test('a row\'s test reports in its line, and the form\'s under the form', async 
   assert.equal(tests.length, 3);
 });
 
-test('a removal asks by name, then saves without the channel', async () => {
+test('Remove asks on the button and says in its bubble what follows', async () => {
   const { api, saves } = app({ channels: [GOTIFY] });
   const { flow } = card(api);
   flow.start();
   await settle();
-  assert.equal(notifyRemoval(text, GOTIFY).message, 'Remove Gotify? It stops sending right away.');
+  const buttons = notifyTileButtons('gotify', flow.state(), flow, { text, keys: NOTIFY_CARD_KEYS, glyphs: { test: 't', edit: 'e', remove: 'r' } });
+  assert.deepEqual(buttons.map((b) => [b.id, !!b.ask]), [['test', false], ['edit', false], ['remove', true]]);
+  const remove = buttons[2]!;
+  assert.equal(remove.ask!.question, 'Really remove?');
+  assert.equal(remove.ask!.text!.armed, 'Press again to confirm.');
+  assert.equal(remove.title, 'It stops sending right away.');
+  await remove.onClick();
+  assert.deepEqual(saves[0]!.channels, []);
+});
+
+test('words without a question for the button ask with the channel\'s name', async () => {
+  const { api } = app({ channels: [GOTIFY] });
+  const { flow } = card(api);
+  flow.start();
+  await settle();
+  const own = { ...text, removeAsk: undefined };
+  const [, , remove] = notifyTileButtons('gotify', flow.state(), flow, { text: own, keys: NOTIFY_CARD_KEYS, glyphs: { test: 't', edit: 'e', remove: 'r' } });
+  assert.equal(remove!.ask!.question, 'Remove Gotify?');
+});
+
+test('a removal saves without the channel', async () => {
+  const { api, saves } = app({ channels: [GOTIFY] });
+  const { flow } = card(api);
+  flow.start();
+  await settle();
   await flow.remove('gotify');
   assert.deepEqual(saves[0]!.channels, []);
   assert.deepEqual(flow.state().channels, []);

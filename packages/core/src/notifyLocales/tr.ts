@@ -46,6 +46,7 @@ export const tr: NotifyCardText = {
   editTitle: "{name} düzenle",
   remove: "Kanalı kaldır",
   removeQuestion: "{name} kaldırılsın mı? Hemen göndermeyi bırakır.",
+  removeAsk: { question: "Gerçekten kaldırılsın mı?", armed: "Onaylamak için yeniden bas." },
   cancel: "İptal",
   close: "Kapat",
   back: "Geri",

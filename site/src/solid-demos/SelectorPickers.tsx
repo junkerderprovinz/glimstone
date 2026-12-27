@@ -28,7 +28,7 @@ export default function SelectorPickers() {
       </div>
       <div style={{ display: "flex", "align-items": "center", gap: "12px", "flex-wrap": "wrap" }}>
         <span style={caption}>Show</span>
-        <Selector label="Show" select="many" items={STATES} value={shown()} onChange={setShown} variant="chip" inline />
+        <Selector label="Show" select="many" items={STATES} value={shown()} onChange={setShown} variant="chip" />
       </div>
     </div>
   );

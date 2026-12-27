@@ -29,17 +29,13 @@
     /** "manual" moves the focus with the arrows and chooses on Space, Enter or a
      *  click, as a radio group; for a strip that saves a setting. */
     activation?: SelectorActivation;
-    /** Pin every segment to the widest one's measured width, at least the shared
-     *  floor where the row has room; the page-level picker. Where the pinned
-     *  widths do not fit the row, the segments share it by their labels. */
+    /** Pin every segment to the widest one's measured width, for the page-level
+     *  picker and page tabs. Where the pinned widths do not fit the row, the
+     *  segments share it by their labels. */
     equalWidth?: boolean;
-    /** Hug the segments instead of spanning the box, for a strip that shares a
-     *  toolbar row, as it does inside a FieldRow. */
+    /** @deprecated Every strip is as wide as its segments. */
     inline?: boolean;
-    /** Share the row evenly without a pinned width, for page tabs. Every strip
-     *  keeps to one row; once its labels do not fit together it shows glyphs
-     *  alone where every segment has one, a strip of one turns into a dropdown
-     *  otherwise, and a `many` strip cuts its labels short. */
+    /** @deprecated The same as `equalWidth`. */
     fit?: boolean;
     /** The button height for every segment, for a strip beside a Button. */
     buttonHeight?: boolean;
@@ -104,7 +100,6 @@
     variant = "well",
     activation = "auto",
     equalWidth = false,
-    inline: ownInline = false,
     fit = false,
     buttonHeight = false,
     hue = true,
@@ -115,7 +110,7 @@
   }: SelectorProps<M, V> = $props();
 
   const name = useFieldName(() => label);
-  const inline = $derived(ownInline || (label === undefined && name() !== undefined));
+  const equal = $derived(equalWidth || fit);
   const vertical = $derived(orientation === "vertical");
   const many = $derived(select === "many");
   // svelte-ignore state_referenced_locally
@@ -130,9 +125,7 @@
       orientation,
       size,
       variant,
-      equalWidth,
-      inline,
-      fit,
+      equalWidth: equal,
       hue,
       hueOffset,
       wide,
@@ -153,10 +146,8 @@
     [
       vertical,
       strip.pinWidth,
-      fit,
       strip.canSqueeze,
       strip.canList,
-      inline,
       items.map((it) => it.label).join("\n"),
       items.map((it) => (disabled || it.disabled ? "1" : "0")).join(""),
       size,
@@ -171,11 +162,11 @@
         return;
       }
       const { pinWidth, canSqueeze, canList } = strip;
-      return watchSelectorFit(track, { pinWidth, fit, canSqueeze, canList }, (next) => (layout = next));
+      return watchSelectorFit(track, { pinWidth, canSqueeze, canList }, (next) => (layout = next));
     });
   });
 
-  const flex = $derived(selectorFlex({ layout, inline, fit }));
+  const flex = $derived(selectorFlex(layout));
 
   // One value glides: a thumb under the segments carries the fill from the
   // old choice to the new one. Toggles in a `many` strip each keep their own.
@@ -259,7 +250,7 @@
       {orientation}
       {size}
       {variant}
-      {equalWidth}
+      equalWidth={equal}
       {buttonHeight}
       {hue}
       {hueOffset}

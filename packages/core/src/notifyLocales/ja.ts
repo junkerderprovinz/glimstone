@@ -46,6 +46,7 @@ export const ja: NotifyCardText = {
   editTitle: "{name} を編集",
   remove: "チャンネルを削除",
   removeQuestion: "{name} を削除しますか？ すぐに送信を停止します。",
+  removeAsk: { question: "本当に削除しますか？", armed: "もう一度押すと確定します。" },
   cancel: "キャンセル",
   close: "閉じる",
   back: "戻る",

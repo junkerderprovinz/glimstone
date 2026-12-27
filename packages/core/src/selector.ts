@@ -38,24 +38,8 @@ export type SelectorVariant = "chip" | "well";
 /** "vertical" is the column of tiles beside a settings area's pages. */
 export type SelectorOrientation = "horizontal" | "vertical";
 
-/**
- * The narrowest a pinned segment gets, shared by every pinned strip so the
- * pickers of a page come out at one width, and the widest one long label may
- * make it. Past that the row is laid out by its labels.
- */
-export const MIN_PINNED_WIDTH = 200;
+/** The widest a pinned segment gets. A longer label sizes its own segment. */
 export const MAX_PINNED_WIDTH = 352;
-
-/**
- * The width every pinned segment gets: the widest label within the cap, and
- * the shared floor where the row holds that many. On a phone the floor gives
- * way to an even share of the row, rounded down, since an exact share comes
- * back a hair short of fitting.
- */
-export function pinnedWidth(widest: number, count: number, room: number, gap: number): number {
-  const share = Math.floor((room - gap * (count - 1)) / count);
-  return Math.min(Math.max(widest, Math.min(MIN_PINNED_WIDTH, share)), MAX_PINNED_WIDTH);
-}
 
 /** The id of a tab in a strip that switches `panelId`; the panel names itself after it. */
 export function selectorTabId(panelId: string, itemId: string | number): string {
@@ -133,8 +117,6 @@ export interface SelectorInput {
   size: SelectorSize;
   variant: SelectorVariant;
   equalWidth: boolean;
-  inline: boolean;
-  fit: boolean;
   hue: boolean;
   hueOffset?: number;
   /** Whether the window is at least WIDE_QUERY wide. */
@@ -174,22 +156,15 @@ export function selectorView(s: SelectorInput): SelectorView {
   // rail, so it falls back to glyphs whatever the setting.
   const mode: LabelMode = vertical && !s.wide && s.mode !== "text" && allGlyphs ? "glyph" : s.mode;
 
-  // The pinned width is measured from text and floored at MIN_PINNED_WIDTH,
-  // which around a lone glyph is only empty pill. The `lg` tabs pin anyway, so
-  // a row of page tabs stays a row of equals in glyph mode.
+  // Glyphs alone are of one width, so there is nothing to pin. The `lg` tabs
+  // pin anyway, so a row of page tabs keeps its height in glyph mode.
   const labelsOffScreen = hidesLabel(mode) && allGlyphs;
-  const pinWidth = !vertical && s.equalWidth && !s.fit && !(labelsOffScreen && s.size !== "lg");
+  const pinWidth = !vertical && s.equalWidth && !(labelsOffScreen && s.size !== "lg");
 
   const perTab = s.hue && (vertical || s.hueOffset !== undefined);
   const className = vertical
     ? `glim-sel-tiles${mode === "glyph" ? " glim-sel-tiles--narrow" : ""}`
-    : [
-        "glim-sel",
-        well ? "glim-sel--well" : "glim-sel--chip",
-        s.inline && !s.fit && "glim-sel--inline",
-      ]
-        .filter(Boolean)
-        .join(" ");
+    : `glim-sel ${well ? "glim-sel--well" : "glim-sel--chip"}`;
 
   return {
     role: many ? "group" : manual ? (vertical ? "tablist" : "radiogroup") : "tablist",
@@ -398,7 +373,7 @@ export function measureSegments(segs: HTMLElement[]): number[] {
  */
 export function watchSelectorFit(
   track: HTMLElement,
-  { pinWidth, fit, canSqueeze, canList }: { pinWidth: boolean; fit: boolean; canSqueeze: boolean; canList: boolean },
+  { pinWidth, canSqueeze, canList }: { pinWidth: boolean; canSqueeze: boolean; canList: boolean },
   onLayout: (layout: SelectorLayout) => void,
 ): () => void {
   let last: SelectorLayout | null = null;
@@ -410,8 +385,8 @@ export function watchSelectorFit(
     for (const l of hidden) l.classList.remove("glim-sr-only");
     const listed = track.classList.contains("glim-sel--listed");
     track.classList.remove("glim-sel--listed");
-    // A hugging track is only as wide as its segments; given the whole box for
-    // the reading, it shows the room it could take.
+    // The track is only as wide as its segments; given the whole box for the
+    // reading, it shows the room it could take.
     const { width, minWidth } = track.style;
     Object.assign(track.style, { width: "100%", minWidth: "0" });
     const oneLine = measureSegments(segs);
@@ -423,17 +398,17 @@ export function watchSelectorFit(
     for (const l of hidden) l.classList.add("glim-sr-only");
     if (listed) track.classList.add("glim-sel--listed");
     // A box sized by its content leaves the track no room, as the labels do
-    // not size the track. The row then takes all the room it asks for, and a
-    // hugging track hands that width to the box.
+    // not size the track. The row then takes all the room it asks for, and the
+    // track hands that width to the box.
     const open = room > 0 ? room : Infinity;
-    const pinned = pinWidth ? pinnedWidth(Math.max(...oneLine), segs.length, open, gap) : 0;
-    const even = pinned || (fit && room > 0 ? Math.floor((room - gap * (segs.length - 1)) / segs.length) : null);
-    const fits = segmentFit(open, even, oneLine, gap, canSqueeze, canList);
-    const row = fits.fit === "even" ? (even ?? 0) * segs.length : fits.fit === "content" ? oneLine.reduce((sum, w) => sum + w, 0) : 0;
+    const pinned = pinWidth ? Math.min(Math.max(...oneLine), MAX_PINNED_WIDTH) : 0;
+    const fits = segmentFit(open, pinned || null, oneLine, gap, canSqueeze, canList);
+    const byLabels = oneLine.reduce((sum, w) => sum + w, 0);
+    const row = fits.fit === "even" ? pinned * segs.length : fits.fit === "content" ? byLabels : 0;
     // A pixel over, so rounding cannot leave the last segment short of room.
     const around = gap * (segs.length - 1) + inset + 1;
     const hug = row && row + around;
-    reportStripRoom(track, Math.ceil(around + (pinWidth ? pinnedWidth(Math.max(...oneLine), segs.length, Infinity, gap) * segs.length : oneLine.reduce((sum, w) => sum + w, 0))));
+    reportStripRoom(track, Math.ceil(around + (pinned ? pinned * segs.length : byLabels)));
     const next: SelectorLayout = { ...fits, pinned, hug };
     if (sameLayout(last, next)) return;
     last = next;
@@ -452,36 +427,23 @@ export function watchSelectorFit(
  * The flex style of every segment and the style of the track, from the
  * measured layout.
  *
- * Pinned segments that fit keep the pinned width as their floor and grow into
- * an even share of a spanning track; in a hugging track they start from it
- * and the track ends where they do. Segments laid out by their labels start
- * from them and share out what is left, so a long name keeps its words while
- * the short ones give up room. Squeezed or cut short, they take even shares
- * of the row, and their floor gives way so the row never overflows its box.
+ * Pinned segments start from the pinned width while they fit at it, and
+ * segments laid out by their labels start from those. Squeezed or cut short,
+ * they take even shares of the row, and their floor gives way so the row
+ * never overflows its box.
  *
- * The track's labels do not size it (`contain: inline-size`), so a hugging
- * track is given its width here: its segments side by side while they fit,
- * the whole box once they do not.
+ * The track's labels do not size it (`contain: inline-size`), so it is given
+ * its width here: its segments side by side while they fit, the whole box
+ * once they do not.
  */
-export function selectorFlex({ layout, inline, fit }: { layout: SelectorLayout | null; inline: boolean; fit: boolean }): {
-  segment: Record<string, string>;
-  track: Record<string, string>;
-} {
+export function selectorFlex(layout: SelectorLayout | null): { segment: Record<string, string>; track: Record<string, string> } {
   const mode = layout?.fit ?? "even";
   const pinned = layout?.pinned ?? 0;
-  const cap: Record<string, string> = fit ? { maxWidth: `${MAX_PINNED_WIDTH}px` } : {};
   const segment: Record<string, string> =
     mode === "squeezed" || mode === "list" || mode === "truncated"
-      ? { flex: "1 1 0", minWidth: "0", ...cap }
-      : fit
-        ? { flex: mode === "content" ? "1 0 auto" : "1 1 0", minWidth: "0", ...cap }
-        : mode === "even" && pinned > 0
-          ? inline
-            ? { flex: `1 0 ${pinned}px` }
-            : { flex: "1 1 0", minWidth: `${pinned}px` }
-          : { flex: "1 0 auto" };
-  const track: Record<string, string> = inline && layout ? { width: layout.hug ? `${layout.hug}px` : "100%" } : {};
-  return { segment, track };
+      ? { flex: "1 1 0", minWidth: "0" }
+      : { flex: mode === "even" && pinned > 0 ? `1 0 ${pinned}px` : "1 0 auto" };
+  return { segment, track: layout ? { width: layout.hug ? `${layout.hug}px` : "100%" } : {} };
 }
 
 // Under rainbow every selector that sets a value wears a colour of its own on

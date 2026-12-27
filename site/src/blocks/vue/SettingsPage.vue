@@ -58,7 +58,7 @@ const weekly = ref(false);
               <Toggle v-model="updates" />
             </FieldRow>
             <FieldRow label="Channel">
-              <Selector v-model="channel" inline :items="CHANNELS" :disabled="!updates" />
+              <Selector v-model="channel" :items="CHANNELS" :disabled="!updates" />
             </FieldRow>
           </FieldRowGroup>
         </Card>
@@ -66,7 +66,7 @@ const weekly = ref(false);
       <Card v-else-if="page === 'look'" title="Look">
         <FieldRowGroup>
           <FieldRow label="Theme">
-            <Selector v-model="theme" inline :items="THEMES" />
+            <Selector v-model="theme" :items="THEMES" />
           </FieldRow>
           <FieldRow label="OLED" hint="True black for OLED and AMOLED screens, whenever the dark look is showing.">
             <Toggle v-model="oled" :refused="oledRefusal(theme)" />

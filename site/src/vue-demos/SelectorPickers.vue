@@ -30,7 +30,7 @@ const shown = ref(["running", "paused"]);
     </div>
     <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
       <span :style="caption">Show</span>
-      <Selector v-model="shown" label="Show" select="many" :items="STATES" variant="chip" inline />
+      <Selector v-model="shown" label="Show" select="many" :items="STATES" variant="chip" />
     </div>
   </div>
 </template>

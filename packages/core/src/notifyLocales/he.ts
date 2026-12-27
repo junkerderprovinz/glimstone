@@ -46,6 +46,7 @@ export const he: NotifyCardText = {
   editTitle: "עריכת {name}",
   remove: "הסרת הערוץ",
   removeQuestion: "להסיר את {name}? הוא מפסיק לשלוח מיד.",
+  removeAsk: { question: "באמת להסיר?", armed: "יש ללחוץ שוב כדי לאשר." },
   cancel: "ביטול",
   close: "סגירה",
   back: "חזרה",

@@ -14,7 +14,7 @@ const choose = (id: number) => (level.value = id);
 
 <template>
   <div style="display: grid; gap: 8px; justify-items: start; width: 100%">
-    <Selector :model-value="level" label="Compression" :items="LEVELS" activation="manual" size="sm" inline @press="presses++" @update:model-value="choose" />
+    <Selector :model-value="level" label="Compression" :items="LEVELS" activation="manual" size="sm" @press="presses++" @update:model-value="choose" />
     <output class="glim-num">Value {{ JSON.stringify(level) }}, pressed {{ presses }}</output>
   </div>
 </template>

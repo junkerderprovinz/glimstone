@@ -2149,7 +2149,23 @@ test.describe("Selector", () => {
     await expect(page.getByRole("tooltip")).toHaveText("Finished in the last 30 days");
   });
 
-  test("[sel-hug] an inline strip in a box sized by its content shows every label whole", async ({ page }) => {
+  test("[sel-hug] a strip with room to spare ends where its segments do", async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 900 });
+    for (const [path, name] of [["selector", "SelectorPickers"], ["selector", "SelectorTabs"], ["selector", "SelectorSteps"]] as const) {
+      await open(page, `/components/${path}`);
+      const strip = stage(page, name).locator('[data-glim="Selector"]').first();
+      const { width, ends } = await strip.evaluate((s) => {
+        const last = [...s.querySelectorAll("[data-sel-id]")].at(-1)!.getBoundingClientRect();
+        const box = s.getBoundingClientRect();
+        return { width: box.width, ends: box.right - parseFloat(getComputedStyle(s).paddingRight) - last.right };
+      });
+      expect(Math.abs(ends), name).toBeLessThan(2);
+      const room = await stage(page, name).evaluate((s) => s.getBoundingClientRect().width);
+      expect(width, name).toBeLessThan(room * 0.8);
+    }
+  });
+
+  test("[sel-hug] a strip in a box sized by its content shows every label whole", async ({ page }) => {
     await open(page, "/components/selector");
     const strip = row(page, "wrapped");
     await expect.poll(() => strip.evaluate((s) => s.getBoundingClientRect().width)).toBeGreaterThan(100);
@@ -2421,12 +2437,22 @@ test.describe("Selector", () => {
     await expect(page.getByRole("tooltip")).toHaveText("Look");
   });
 
-  test("[sel-equal] pinned segments are equal and span the strip", async ({ page }) => {
+  test("[sel-equal] pinned segments are as wide as the longest label and fill the groove", async ({ page }) => {
     await open(page, "/components/selector");
     const boxes = await theme(page)
       .getByRole("radio")
       .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ left: r.left, right: r.right, width: r.width })));
     for (const b of boxes) expect(b.width).toBeCloseTo(boxes[0].width, 0);
+    const needs = await theme(page)
+      .getByRole("radio")
+      .evaluateAll((els) =>
+        els.map((e) => {
+          const s = getComputedStyle(e);
+          const parts = [...e.children].map((c) => c.getBoundingClientRect());
+          return Math.max(...parts.map((p) => p.right)) - Math.min(...parts.map((p) => p.left)) + parseFloat(s.paddingLeft) + parseFloat(s.paddingRight);
+        }),
+      );
+    expect(Math.abs(boxes[0].width - Math.max(...needs))).toBeLessThan(3);
     const track = (await theme(page).evaluate((t) => {
       const r = t.getBoundingClientRect();
       const s = getComputedStyle(t);
@@ -7295,9 +7321,9 @@ test.describe("PasswordField", () => {
 
   test("[pw-confirm-stands] both fields stand before anything is typed", async ({ page }) => {
     await open(page, "/components/password-field");
-    await expect(second(page)).toHaveCount(0);
-    await first(page).pressSequentially("h");
+    await expect(first(page)).toHaveValue("");
     await expect(second(page)).toBeVisible();
+    await expect(second(page)).toHaveAttribute("placeholder", "Once more");
     await expect(second(page)).toHaveAttribute("type", "password");
     await expect(second(page)).toHaveAttribute("autocomplete", "new-password");
     await expect(second(page).locator("xpath=..").getByRole("button")).toHaveAccessibleName("Show");
@@ -7338,7 +7364,7 @@ test.describe("PasswordField", () => {
     await set.click();
     await expect(twice(page).locator("output")).toHaveText("Password set");
     await expect(first(page)).toHaveValue("");
-    await expect(second(page)).toHaveCount(0);
+    await expect(second(page)).toHaveValue("");
     await expect(set).toBeDisabled();
   });
 
@@ -7347,10 +7373,20 @@ test.describe("PasswordField", () => {
     await first(page).fill("hunter22");
     await second(page).fill("hunter22");
     await first(page).fill("");
-    await expect(second(page)).toHaveCount(0);
-    await first(page).pressSequentially("x");
     await expect(second(page)).toHaveValue("");
     await expect(mismatch(page)).toHaveCount(0);
+  });
+
+  test("[pw-confirm-second-first] the second field filled first keeps its value and waits for the first", async ({ page }) => {
+    await open(page, "/components/password-field");
+    const set = twice(page).getByRole("button", { name: "Set password" });
+    await second(page).fill("hunter22");
+    await expect(mismatch(page)).toHaveText("The passwords do not match");
+    await expect(set).toBeDisabled();
+    await first(page).fill("hunter22");
+    await expect(second(page)).toHaveValue("hunter22");
+    await expect(mismatch(page)).toHaveCount(0);
+    await expect(set).toBeEnabled();
   });
 });
 
@@ -7376,18 +7412,6 @@ test.describe("ConfirmButton", () => {
   };
 
   test("[confirm-arm] the first press asks, in words, in the danger hue and to a screen reader", async ({ page }) => {
-
-  test("[pw-confirm-second-first] the second field filled first keeps its value and waits for the first", async ({ page }) => {
-    await open(page, "/components/password-field");
-    const set = twice(page).getByRole("button", { name: "Set password" });
-    await second(page).fill("hunter22");
-    await expect(mismatch(page)).toHaveText("The passwords do not match");
-    await expect(set).toBeDisabled();
-    await first(page).fill("hunter22");
-    await expect(second(page)).toHaveValue("hunter22");
-    await expect(mismatch(page)).toHaveCount(0);
-    await expect(set).toBeEnabled();
-  });
     await open(page, "/components/confirm-button");
     await expect(nth(page, 0)).toHaveAccessibleName("Remove location");
     await nth(page, 0).focus();
@@ -8747,9 +8771,9 @@ test.describe("NotifyCard", () => {
     expect(mark.width).toBeGreaterThan(60);
     for (const name of ["Send test", "Edit", "Remove channel"]) await expect(row(page, "ntfy").getByRole("button", { name })).toBeVisible();
     await expect(row(page, "ntfy").getByRole("switch")).toHaveAttribute("aria-checked", "true");
-    const buttons = await row(page, "ntfy").locator(".glim-connection-actions button").evaluateAll((all) => all.map((b) => b.getBoundingClientRect()).map((r) => ({ y: Math.round(r.y), square: Math.abs(r.width - r.height) <= 1 })));
-    expect(new Set(buttons.map((b) => b.y)).size).toBe(1);
-    expect(buttons.every((b) => b.square)).toBe(true);
+    const buttons = row(page, "ntfy").locator(".glim-connection-actions button");
+    await expect(buttons).toHaveText(["Send test", "Edit", "Remove channel"]);
+    expect(new Set(await buttons.evaluateAll((all) => all.map((b) => Math.round(b.getBoundingClientRect().y)))).size).toBe(1);
     const [name, badge, knob] = [".glim-connection-name", ".glim-connection-badges", '[role="switch"]'].map((part) => row(page, "unraid").locator(part));
     const middle = async (part: typeof name) => { const box = (await part!.boundingBox())!; return box.y + box.height / 2; };
     expect(Math.abs((await middle(badge)) - (await middle(name)))).toBeLessThanOrEqual(2);
@@ -8883,15 +8907,16 @@ test.describe("NotifyCard", () => {
     await expect(edit.locator(".glim-notice")).toHaveCount(0);
   });
 
-  test("[notify-remove] a channel goes only after a question that names it", async ({ page }) => {
+  test("[notify-remove] a channel goes on the second press of its own button", async ({ page }) => {
     await open(page, "/components/notify-card");
-    await row(page, "ntfy").getByRole("button", { name: "Remove channel" }).click();
-    const ask = page.getByRole("dialog", { name: "Remove ntfy?" });
-    await expect(ask.locator(".glim-window-question")).toHaveText("Remove ntfy?");
-    await expect(ask.locator(".glim-window-sub")).toHaveText("It stops sending right away.");
-    await expect(ask.locator(".glim-window-picture > .glim-window-logo svg").first()).toBeAttached();
-    await expectLogoBand(ask);
-    await ask.getByRole("button", { name: "Remove channel" }).click();
+    const remove = row(page, "ntfy").locator('[data-notify="remove-ntfy"]');
+    await remove.hover();
+    await expect(page.locator(".glim-bubble")).toHaveText("It stops sending right away.");
+    await remove.click();
+    await expect(remove).toContainText("Really remove?");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(demo(page).locator("[data-notify-channel]")).toHaveCount(4);
+    await remove.click();
     await expect(demo(page).locator("[data-notify-channel]")).toHaveCount(3);
     await expect(said(page)).toHaveText("Settings saved");
   });
@@ -9082,6 +9107,7 @@ test.describe("AppPasswordCard", () => {
   test("[app-password-set] saving waits until both fields agree", async ({ page }) => {
     await open(page, "/components/app-password-card");
     await demo(page).getByRole("button", { name: "Set a password" }).click();
+    await expect(field(page, "Confirm password")).toBeVisible();
     await expect(save(page)).toBeDisabled();
     await field(page, "New password").fill("letmein");
     await expect(save(page)).toBeDisabled();
@@ -9107,7 +9133,6 @@ test.describe("AppPasswordCard", () => {
     await expect(field(page, "Current password")).toBeVisible();
     await expect(demo(page).getByLabel("New password", { exact: true })).toHaveCount(0);
   });
-    await expect(field(page, "Confirm password")).toBeVisible();
 
   test("[app-password-wrong] a wrong current password keeps the form with the reason under the field", async ({ page }) => {
     await saved(page);
@@ -9134,6 +9159,8 @@ test.describe("AutoBackupCard", () => {
   const guard = (page: Page) => demo(page).locator(".glim-backup-guard");
   const tile = (page: Page, label: string) => demo(page).locator(".glim-backup-tile").filter({ has: page.locator(".glim-backup-tile-label", { hasText: label }) });
   const field = (page: Page) => guard(page).getByLabel("Backup password", { exact: true });
+  const again = (page: Page) => guard(page).getByLabel("Confirm password", { exact: true });
+  const setPassword = (page: Page) => guard(page).getByRole("button", { name: "Set password" });
   const remove = (page: Page) => guard(page).locator('[data-glim="ConfirmButton"] button');
   const ground = (el: ReturnType<Page["locator"]>) => el.evaluate((e) => getComputedStyle(e).backgroundColor);
 
@@ -9159,8 +9186,6 @@ test.describe("AutoBackupCard", () => {
   });
 
   test("[backup-off] the switch takes the tiles and the folder away and brings them back", async ({ page }) => {
-  const again = (page: Page) => guard(page).getByLabel("Confirm password", { exact: true });
-  const setPassword = (page: Page) => guard(page).getByRole("button", { name: "Set password" });
     await open(page, "/components/auto-backup-card");
     await expect(demo(page).locator(".glim-backup-tile")).toHaveCount(3);
     await status(page).getByRole("switch").press("Space");
@@ -9247,7 +9272,11 @@ test.describe("AutoBackupCard", () => {
     await open(page, "/components/auto-backup-card");
     await removePassword(page);
     await field(page).fill("castle-keep");
-    await again(page).fill("abc");
+    await expect(setPassword(page)).toBeDisabled();
+    await again(page).fill("castle-kee");
+    await expect(guard(page).locator(".glim-field-error")).toHaveText("The passwords do not match");
+    await expect(setPassword(page)).toBeDisabled();
+    await again(page).fill("castle-keep");
     await setPassword(page).click();
     await expect(guard(page).locator(".glim-backup-guard-title")).toHaveText("Protected by a password");
     await expect(remove(page)).toBeEnabled();
@@ -9257,14 +9286,11 @@ test.describe("AutoBackupCard", () => {
     await open(page, "/components/auto-backup-card");
     await removePassword(page);
     await field(page).fill("abc");
-    await expect(setPassword(page)).toBeDisabled();
-    await again(page).fill("castle-kee");
-    await expect(guard(page).locator(".glim-field-error")).toHaveText("The passwords do not match");
-    await expect(setPassword(page)).toBeDisabled();
-    await again(page).fill("castle-keep");
+    await again(page).fill("abc");
     await setPassword(page).click();
     await expect(guard(page).locator(".glim-field-error")).toHaveText("Use at least four characters.");
     await expect(field(page)).toHaveValue("abc");
+    await expect(again(page)).toHaveValue("abc");
   });
 
   test("[backup-password-width] both password fields are only as wide as a password needs, in one line with the button", async ({ page }) => {
@@ -9536,6 +9562,10 @@ test.describe("BackupCard", () => {
     await open(page, "/components/backup-card");
     await exportButton(page).click();
     const go = dialog(page).getByRole("button", { name: "Export settings" });
+    await dialog(page).locator('input[type="password"]').nth(1).fill("castle-keep");
+    await expect(go).toBeDisabled();
+    await dialog(page).locator('input[type="password"]').nth(1).fill("");
+    await expect(go).toBeEnabled();
     await dialog(page).locator('input[type="password"]').first().fill("castle-keep");
     await expect(go).toBeDisabled();
     await dialog(page).locator('input[type="password"]').nth(1).fill("castle-kee");
@@ -9561,10 +9591,6 @@ test.describe("BackupCard", () => {
     await expect(said(page)).toHaveText("Imported bravo-plain.json.");
   });
 
-    await dialog(page).locator('input[type="password"]').nth(1).fill("castle-keep");
-    await expect(go).toBeDisabled();
-    await dialog(page).locator('input[type="password"]').nth(1).fill("");
-    await expect(go).toBeEnabled();
   test("[backup-card-import-locked] a locked file asks for its password and asks again when it is wrong", async ({ page }) => {
     await open(page, "/components/backup-card");
     await pick(page, "bravo-locked.json", LOCKED);

@@ -46,6 +46,7 @@ export const eu: NotifyCardText = {
   editTitle: "Editatu {name}",
   remove: "Kendu kanala",
   removeQuestion: "{name} kendu? Berehala uzten dio bidaltzeari.",
+  removeAsk: { question: "Benetan kendu?", armed: "Sakatu berriro berresteko." },
   cancel: "Utzi",
   close: "Itxi",
   back: "Atzera",

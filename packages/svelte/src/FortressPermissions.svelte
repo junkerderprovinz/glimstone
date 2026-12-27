@@ -62,7 +62,6 @@
     {#if narrows}
       <Selector
         label={text.permissions}
-        inline
         activation="manual"
         value={filter}
         onChange={(next) => (filter = next)}

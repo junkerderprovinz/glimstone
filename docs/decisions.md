@@ -210,21 +210,17 @@ Found in production, live against a deployed container. The popover closed itsel
 
 An early build read "the tabs sit on the page as badges" as "bare until selected": no background at rest, and `bg-carbon-hover` only under the mouse. On a settings page with a dozen tabs the strip looked unfinished, most of it plain text.
 
-## The one horizontal selector: one app-wide floor
+## The one horizontal selector: as wide as its segments
 
-Reported live one round after the "sized to its own content" fix landed: the selectors should be wider, and as equal in width as possible, not each narrow and content-hugging in its own way.
+A strip was sized to its content first, then given a floor of 200px a segment shared by the whole app, then stretched over the whole card. Each step answered one report: strips of different widths under each other looked untidy, and a strip that stopped short of the card's edge looked unfinished.
 
-The floor was calibrated in one app. Its longest label in any equal-width selector, "Benachrichtigungen" in the Settings tab strip, measured 174px at its stage's type and padding. A round 200px floor cleared that and lifted the Theme card's two-option well (97px before, set by "Dunkel" and its icon) and the Shape card's three-option well (62px before, set by "Leicht") to the same 200px, so all three rendered identically, because none of the three call sites had a label that needed more.
-
-## The one horizontal selector: spanning the card
-
-Reported in one line: every selector should take the whole width of the card, or it does not look right. That reversed the earlier reading, which sized every strip to its content. The bullet for a selector in a settings row was added afterwards and replaced full-width segments there.
+On a wide window both turned into the larger fault. A window's two steps became two bars of 400px, and a two-option picker took a row of its own for two short words. The report that settled it: a selector is only ever as wide as it has to be. The floor and the stretch went, and with them the difference between a strip in a card, a toolbar and a settings row. `inline` and `fit` have no job left.
 
 ## The one horizontal selector: toolbars and free values
 
 The toolbar rule was found in a download list whose filter chips, strip scope, saved views and speed window all sit in such rows.
 
-The free-value field first stood beside the steps, took their width, and stopped the well short of the card's edge. That was reported in a Transform card. The pattern appeared first in a donation window, then in a rotation card.
+The free-value field first stood beside the steps and took their width. That was reported in a Transform card. The pattern appeared first in a donation window, then in a rotation card.
 
 ## The one horizontal selector: the stretched strip
 

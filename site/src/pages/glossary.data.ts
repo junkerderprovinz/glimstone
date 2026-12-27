@@ -384,7 +384,7 @@ export const GLOSSARY: GlossarySection[] = [
         en: "Small well",
         de: "Kleine Mulde",
         abbr: "HS",
-        code: ['Selector size="sm" inline'],
+        code: ['Selector size="sm"'],
         components: [],
         text: {
           en: "The same well without the width binding, so each segment hugs its words. For a selector that recurs down a page or stands in a narrow panel.",

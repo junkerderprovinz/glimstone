@@ -56,7 +56,7 @@
             <Toggle bind:checked={updates} />
           </FieldRow>
           <FieldRow label="Channel">
-            <Selector inline items={CHANNELS} bind:value={channel} disabled={!updates} />
+            <Selector items={CHANNELS} bind:value={channel} disabled={!updates} />
           </FieldRow>
         </FieldRowGroup>
       </Card>
@@ -64,7 +64,7 @@
       <Card title="Look">
         <FieldRowGroup>
           <FieldRow label="Theme">
-            <Selector inline items={THEMES} bind:value={theme} />
+            <Selector items={THEMES} bind:value={theme} />
           </FieldRow>
           <FieldRow label="OLED" hint="True black for OLED and AMOLED screens, whenever the dark look is showing.">
             <Toggle bind:checked={oled} refused={oledRefusal(theme)} />

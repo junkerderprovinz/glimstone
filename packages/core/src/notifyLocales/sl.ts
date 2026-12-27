@@ -46,6 +46,7 @@ export const sl: NotifyCardText = {
   editTitle: "Uredi {name}",
   remove: "Odstrani kanal",
   removeQuestion: "Odstranim {name}? Takoj neha pošiljati.",
+  removeAsk: { question: "Res odstraniti?", armed: "Za potrditev pritisni še enkrat." },
   cancel: "Prekliči",
   close: "Zapri",
   back: "Nazaj",

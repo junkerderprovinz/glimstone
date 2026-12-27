@@ -93,17 +93,13 @@ export interface SelectorProps<M extends SelectMode = "one", V extends string | 
   /** "manual" moves the focus with the arrows and chooses on Space, Enter or a
    *  click, as a radio group; for a strip that saves a setting. */
   activation?: SelectorActivation;
-  /** Pin every segment to the widest one's measured width, at least the shared
-   *  floor where the row has room; the page-level picker. Where the pinned
-   *  widths do not fit the row, the segments share it by their labels. */
+  /** Pin every segment to the widest one's measured width, for the page-level
+   *  picker and page tabs. Where the pinned widths do not fit the row, the
+   *  segments share it by their labels. */
   equalWidth?: boolean;
-  /** Hug the segments instead of spanning the box, for a strip that shares a
-   *  toolbar row, as it does inside a FieldRow. */
+  /** @deprecated Every strip is as wide as its segments. */
   inline?: boolean;
-  /** Share the row evenly without a pinned width, for page tabs. Every strip
-   *  keeps to one row; once its labels do not fit together it shows glyphs
-   *  alone where every segment has one, a strip of one turns into a dropdown
-   *  otherwise, and a `many` strip cuts its labels short. */
+  /** @deprecated The same as `equalWidth`. */
   fit?: boolean;
   /** The button height for every segment, for a strip beside a Button. */
   buttonHeight?: boolean;
@@ -129,7 +125,6 @@ export function Selector<M extends SelectMode = "one", V extends string | number
       variant: "well",
       activation: "auto",
       equalWidth: false,
-      inline: false,
       fit: false,
       buttonHeight: false,
       hue: true,
@@ -139,7 +134,7 @@ export function Selector<M extends SelectMode = "one", V extends string | number
     props,
   );
   const name = useFieldName(() => merged.label);
-  const inline = () => merged.inline || (merged.label === undefined && name() !== undefined);
+  const equal = () => merged.equalWidth || merged.fit;
   const vertical = () => merged.orientation === "vertical";
   const many = () => merged.select === "many";
   const appMode = useLabelMode(selectorAxis(merged.size, merged.orientation));
@@ -153,9 +148,7 @@ export function Selector<M extends SelectMode = "one", V extends string | number
       orientation: merged.orientation,
       size: merged.size,
       variant: merged.variant,
-      equalWidth: merged.equalWidth,
-      inline: inline(),
-      fit: merged.fit,
+      equalWidth: equal(),
       hue: merged.hue,
       hueOffset: merged.hueOffset,
       wide: wide(),
@@ -176,10 +169,8 @@ export function Selector<M extends SelectMode = "one", V extends string | number
     [
       vertical(),
       strip().pinWidth,
-      merged.fit,
       strip().canSqueeze,
       strip().canList,
-      inline(),
       merged.items.map((it) => it.label).join("\n"),
       merged.items.map((it) => (merged.disabled || it.disabled ? "1" : "0")).join(""),
       merged.size,
@@ -190,7 +181,7 @@ export function Selector<M extends SelectMode = "one", V extends string | number
     on(fitKey, () => {
       if (vertical()) return setLayout(null);
       const { pinWidth, canSqueeze, canList } = strip();
-      onCleanup(watchSelectorFit(track, { pinWidth, fit: merged.fit, canSqueeze, canList }, setLayout));
+      onCleanup(watchSelectorFit(track, { pinWidth, canSqueeze, canList }, setLayout));
     }),
   );
 
@@ -210,7 +201,7 @@ export function Selector<M extends SelectMode = "one", V extends string | number
     }),
   );
 
-  const flex = createMemo(() => selectorFlex({ layout: layout(), inline: inline(), fit: merged.fit }));
+  const flex = createMemo(() => selectorFlex(layout()));
   const listed = () => layout()?.fit === "list";
   const chosen = () => (many() ? (merged.value as readonly V[]) : null);
   const isOn = (id: V) => {
@@ -274,7 +265,7 @@ export function Selector<M extends SelectMode = "one", V extends string | number
             orientation={merged.orientation}
             size={merged.size}
             variant={merged.variant}
-            equalWidth={merged.equalWidth}
+            equalWidth={equal()}
             buttonHeight={merged.buttonHeight}
             hue={merged.hue}
             hueOffset={merged.hueOffset}

@@ -91,7 +91,6 @@ export function ConnectionRow({ name, mark, status, state, stateLabel, stateText
                   busy: b.busy,
                   title: b.title,
                   disabled: b.disabled,
-                  compact: b.compact,
                   compactBelow: NARROW,
                   className: face.shake ? "glim-shake" : undefined,
                   "data-connection": b.id,

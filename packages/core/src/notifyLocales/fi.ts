@@ -46,6 +46,7 @@ export const fi: NotifyCardText = {
   editTitle: "Muokkaa {name}",
   remove: "Poista kanava",
   removeQuestion: "Poistetaanko {name}? Se lakkaa lähettämästä heti.",
+  removeAsk: { question: "Poistetaanko varmasti?", armed: "Vahvista painamalla uudelleen." },
   cancel: "Peruuta",
   close: "Sulje",
   back: "Takaisin",

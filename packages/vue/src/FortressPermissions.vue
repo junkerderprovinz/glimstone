@@ -51,7 +51,7 @@ async function flip(p: FortressPermission) {
   <Card data-glim="FortressPermissions" :title="text.permissions" :hint="text.permissionsAbout" :hue-index="hueIndex">
     <EmptyState v-if="permissions.length === 0" nested art="empty-permissions" :title="text.noPermissions" />
     <template v-else>
-      <Selector v-if="narrows" v-model="filter" :label="text.permissions" inline activation="manual" :items="items" />
+      <Selector v-if="narrows" v-model="filter" :label="text.permissions" activation="manual" :items="items" />
       <ul class="glim-permissions">
         <li v-for="p in shown" :key="p.id" :class="['glim-permission', p.on && 'glim-permission--on']" :data-permission="p.id">
           <span class="glim-permission-pair" aria-hidden="true">

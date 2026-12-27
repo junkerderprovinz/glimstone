@@ -46,6 +46,7 @@ export const et: NotifyCardText = {
   editTitle: "Muuda {name}",
   remove: "Eemalda kanal",
   removeQuestion: "Kas eemaldada {name}? See lõpetab saatmise kohe.",
+  removeAsk: { question: "Kas tõesti eemaldada?", armed: "Kinnitamiseks vajuta uuesti." },
   cancel: "Loobu",
   close: "Sulge",
   back: "Tagasi",

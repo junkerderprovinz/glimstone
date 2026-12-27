@@ -5,7 +5,9 @@
 // three calls, so the card never names an app or a route of its own.
 
 import { catalogPicker, type Catalog } from "./catalog.ts";
+import { CONFIRM_BUTTON_TEXT } from "./confirmButton.ts";
 import { connectionButtons, type ConnectionAction, type ConnectionTest } from "./connectionRow.ts";
+import { splitQuestion } from "./dialog.ts";
 import { fill } from "./fortressText.ts";
 import type { NotifyGroup } from "./notifyProviders.ts";
 import type { PickGroup, PickItem, TileMark } from "./picker.ts";
@@ -128,7 +130,10 @@ export interface NotifyCardText {
   edit: string;
   editTitle: string;
   remove: string;
+  /** What a removal does. Its sentence after the question is the bubble of Remove. */
   removeQuestion: string;
+  /** What Remove asks on its first press, and what a screen reader hears after it. Without it the question comes from `removeQuestion`. */
+  removeAsk?: { question: string; armed: string };
   cancel: string;
   close: string;
   back: string;
@@ -735,13 +740,7 @@ export interface NotifyCardFlow {
   save(): Promise<void>;
   testRow(id: string): Promise<void>;
   setEnabled(id: string, on: boolean): Promise<void>;
-  /** Takes a channel away, once the person confirmed `notifyRemoval`. */
   remove(id: string): Promise<void>;
-}
-
-/** The question before a channel goes. */
-export function notifyRemoval(text: NotifyCardText, c: NotifyChannel): { message: string; confirm: string } {
-  return { message: fill(text.removeQuestion, { name: notifyChannelName(text, c) }), confirm: text.remove };
 }
 
 /** Puts the shake on the refused control, wherever its window stands. */
@@ -1038,13 +1037,15 @@ export function notifyRows(s: NotifyCardState, o: Pick<NotifyCardOptions, "text"
   }));
 }
 
-/** The buttons of a channel's tile in order: Test, which reports on itself, then Edit and Remove. */
+/** The buttons of a channel's tile in order: Test, which reports on itself, then Edit, and Remove, which asks on its first press. */
 export function notifyTileButtons<G>(
   id: string,
   s: NotifyCardState,
-  flow: Pick<NotifyCardFlow, "testRow" | "edit">,
-  o: { text: NotifyCardText; keys: NotifyCardLabelKeys; glyphs: { test: G; edit: G; remove: G }; onRemove: (id: string) => void },
+  flow: Pick<NotifyCardFlow, "testRow" | "edit" | "remove">,
+  o: { text: NotifyCardText; keys: NotifyCardLabelKeys; glyphs: { test: G; edit: G; remove: G } },
 ): ConnectionAction<G>[] {
+  const channel = s.channels.find((c) => c.id === id)!;
+  const { question, detail } = splitQuestion(fill(o.text.removeQuestion, { name: notifyChannelName(o.text, channel) }));
   return connectionButtons(
     {
       test: s.rowTests[id],
@@ -1052,8 +1053,13 @@ export function notifyTileButtons<G>(
       labelKeys: { test: o.keys.test, edit: o.keys.edit, remove: o.keys.remove },
       onTest: () => void flow.testRow(id),
       onEdit: () => flow.edit(id),
-      onRemove: () => o.onRemove(id),
+      onRemove: () => flow.remove(id),
+      removeAsk: {
+        question: o.text.removeAsk?.question ?? question,
+        text: { ...CONFIRM_BUTTON_TEXT, armed: o.text.removeAsk?.armed ?? CONFIRM_BUTTON_TEXT.armed },
+      },
+      removeHint: detail || undefined,
     },
     o.glyphs,
-  ).map((b) => ({ ...b, compact: true, busy: b.id === "remove" ? s.busy === `remove-${id}` : b.busy, attrs: { "data-notify": `${b.id}-${id}` } }));
+  ).map((b) => ({ ...b, busy: b.id === "remove" ? s.busy === `remove-${id}` : b.busy, attrs: { "data-notify": `${b.id}-${id}` } }));
 }

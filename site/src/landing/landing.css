@@ -291,7 +291,7 @@ html:has(.la) {
 .la-window-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .la-window-stack, .la-meters { display: grid; gap: 1.375rem; }
 .la-window-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
-.la-window .glim-sel--inline { width: auto !important; contain: none; }
+.la-window .glim-sel { width: auto !important; contain: none; }
 /* The gliding thumb copies the accent when it moves, so here it reads the
    walking accent directly or it would lag one colour behind. */
 .la .la-show .glim-sel-thumb { background-color: var(--scope-accent); }

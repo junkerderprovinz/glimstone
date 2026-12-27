@@ -481,7 +481,6 @@ function ChipSelectorDemo() {
       label={t("Show", "Zeigen")}
       select="many"
       variant="chip"
-      inline
       items={[
         { id: "running", label: t("Running", "Läuft") },
         { id: "stopped", label: t("Stopped", "Gestoppt") },
@@ -501,7 +500,6 @@ function SmallSelectorDemo() {
     <Selector
       label={t("Compression", "Komprimierung")}
       size="sm"
-      inline
       activation="manual"
       items={[
         { id: "fast", label: t("Fast", "Schnell") },
@@ -519,7 +517,7 @@ function ManySelectorDemo() {
   const days = t("Mo Tu We Th Fr Sa Su", "Mo Di Mi Do Fr Sa So").split(" ");
   const [v, setV] = useState(["0", "2", "4"]);
   return (
-    <Selector label={t("Weekdays", "Wochentage")} select="many" size="sm" inline items={days.map((d, i) => ({ id: String(i), label: d }))} value={v} onChange={setV} />
+    <Selector label={t("Weekdays", "Wochentage")} select="many" size="sm" items={days.map((d, i) => ({ id: String(i), label: d }))} value={v} onChange={setV} />
   );
 }
 

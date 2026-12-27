@@ -70,7 +70,7 @@ const noticeText = computed(() => componentText(props.lang).notice);
           <p v-if="f.error" class="glim-notify-problem" role="alert">{{ f.error }}</p>
         </template>
         <template v-else-if="f.control === 'segments'">
-          <Selector inline activation="manual" :model-value="f.value" :items="items(f.options)" @update:model-value="flow.set(f.path, $event as string)" />
+          <Selector activation="manual" :model-value="f.value" :items="items(f.options)" @update:model-value="flow.set(f.path, $event as string)" />
           <p v-if="f.error" class="glim-notify-problem" role="alert">{{ f.error }}</p>
         </template>
         <div v-else-if="f.control === 'checks'" class="glim-notify-checks" data-notify="events">

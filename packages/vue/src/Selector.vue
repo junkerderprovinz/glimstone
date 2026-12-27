@@ -52,12 +52,11 @@ const props = withDefaults(
     variant?: SelectorVariant;
     /** "manual" moves the focus and chooses on Space, Enter or a click, for a strip that saves a setting. */
     activation?: SelectorActivation;
-    /** Pin every segment to the widest one's measured width while they fit the row; the page-level picker. */
+    /** Pin every segment to the widest one's measured width while they fit the row, for the page-level picker and page tabs. */
     equalWidth?: boolean;
-    /** Hug the segments, for a strip that shares a toolbar row, as it does inside a FieldRow. */
+    /** @deprecated Every strip is as wide as its segments. */
     inline?: boolean;
-    /** Share the row evenly without a pinned width, for page tabs. Every strip keeps to one row, a strip of one
-     *  turning into a dropdown where its labels do not fit and not every segment has a glyph. */
+    /** @deprecated The same as `equalWidth`. */
     fit?: boolean;
     /** The button height for every segment, for a strip beside a Button. */
     buttonHeight?: boolean;
@@ -75,7 +74,6 @@ const props = withDefaults(
     variant: "well",
     activation: "auto",
     equalWidth: false,
-    inline: false,
     fit: false,
     buttonHeight: false,
     hue: true,
@@ -87,7 +85,7 @@ const emit = defineEmits<{ "update:modelValue": [value: M extends "many" ? V[] :
 const model = computed(() => props.modelValue as V | null | V[]);
 
 const name = useFieldName(() => props.label);
-const inline = computed(() => props.inline || (props.label === undefined && name.value !== undefined));
+const equal = computed(() => props.equalWidth || props.fit);
 const mode = useLabelMode(selectorAxis(props.size, props.orientation));
 const wide = useMedia(WIDE_QUERY);
 const strip = computed(() =>
@@ -98,9 +96,7 @@ const strip = computed(() =>
     orientation: props.orientation,
     size: props.size,
     variant: props.variant,
-    equalWidth: props.equalWidth,
-    inline: inline.value,
-    fit: props.fit,
+    equalWidth: equal.value,
     hue: props.hue,
     hueOffset: props.hueOffset,
     wide: wide.value,
@@ -135,10 +131,8 @@ measured(
     [
       props.orientation,
       strip.value.pinWidth,
-      props.fit,
       strip.value.canSqueeze,
       strip.value.canList,
-      inline.value,
       itemsKey.value,
       disabledKey.value,
       props.size,
@@ -150,7 +144,7 @@ measured(
       return;
     }
     const { pinWidth, canSqueeze, canList } = strip.value;
-    return watchSelectorFit(el, { pinWidth, fit: props.fit, canSqueeze, canList }, (l) => (layout.value = l));
+    return watchSelectorFit(el, { pinWidth, canSqueeze, canList }, (l) => (layout.value = l));
   },
 );
 
@@ -172,7 +166,7 @@ watch(
   { flush: "post" },
 );
 
-const flex = computed(() => selectorFlex({ layout: layout.value, inline: inline.value, fit: props.fit }));
+const flex = computed(() => selectorFlex(layout.value));
 const listed = computed(() => layout.value?.fit === "list");
 const options = computed(() =>
   props.items.map((it, i) => ({ value: String(it.id), label: it.label, glyph: it.glyph, disabled: disabledFlags.value[i] })),
@@ -241,7 +235,7 @@ function onKeydown(e: KeyboardEvent) {
       :orientation="orientation"
       :size="size"
       :variant="variant"
-      :equal-width="equalWidth"
+      :equal-width="equal"
       :button-height="buttonHeight"
       :hue="hue"
       :hue-offset="hueOffset"

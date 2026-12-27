@@ -50,11 +50,11 @@ export default function SelectorOneRow() {
         <Selector label="Theme" items={THEMES} value={a} onChange={setA} activation="manual" />
       </div>
       <div data-row="list-inline">
-        <Selector label="Theme, inline" items={THEMES} value={b} onChange={setB} activation="manual" size="sm" inline buttonHeight />
+        <Selector label="Theme, inline" items={THEMES} value={b} onChange={setB} activation="manual" size="sm" buttonHeight />
       </div>
       <div data-row="wrapped">
         <div style={{ display: "inline-flex" }}>
-          <Selector label="Range" items={RANGES} value={range} onChange={setRange} activation="manual" size="sm" inline />
+          <Selector label="Range" items={RANGES} value={range} onChange={setRange} activation="manual" size="sm" />
         </div>
       </div>
       <div data-row="cut">

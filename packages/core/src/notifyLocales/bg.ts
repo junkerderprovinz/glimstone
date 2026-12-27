@@ -46,6 +46,7 @@ export const bg: NotifyCardText = {
   editTitle: "Редактирай {name}",
   remove: "Премахни канала",
   removeQuestion: "Да се премахне ли {name}? Каналът спира да изпраща веднага.",
+  removeAsk: { question: "Наистина ли да се премахне?", armed: "Натисни отново за потвърждение." },
   cancel: "Отказ",
   close: "Затвори",
   back: "Назад",

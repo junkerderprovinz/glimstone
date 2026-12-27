@@ -24,5 +24,5 @@
 </script>
 
 <FieldRow data-glim="SpeedUnitChoice" label={text.label} hint={text.info}>
-  <Selector inline activation="manual" bind:value {onChange} items={speedUnitItems(text)} />
+  <Selector activation="manual" bind:value {onChange} items={speedUnitItems(text)} />
 </FieldRow>

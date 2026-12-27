@@ -86,7 +86,6 @@ function BlockDemo({ name }: { name: string }) {
       <div className="demo-bar block-bar">
         <Selector
           label="Framework"
-          inline
           activation="manual"
           value={framework}
           onChange={setFramework}
@@ -95,7 +94,6 @@ function BlockDemo({ name }: { name: string }) {
         <span style={{ flex: 1 }} />
         <Selector<"one", "preview" | "code">
           label="View"
-          inline
           activation="manual"
           value={view}
           onChange={setView}

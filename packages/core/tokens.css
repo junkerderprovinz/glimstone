@@ -5428,7 +5428,7 @@
     display: flex;
     flex: 0 1 auto;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--space-4) var(--space-6);
     min-width: 0;
   }
@@ -6718,12 +6718,12 @@
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
+    /* selectorFlex sets the width: the segments side by side, or the whole
+       box once they do not fit. */
     width: 100%;
+    max-width: 100%;
     contain: inline-size;
   }
-  /* selectorFlex sets the width: the segments side by side, or the whole box
-     once they do not fit. */
-  .glim-sel--inline { max-width: 100%; }
   /* The groove is surface3, one step off both parents a well may sit on, a
      card and a well; 4px is the thinnest ring that still reads as a
      groove. */

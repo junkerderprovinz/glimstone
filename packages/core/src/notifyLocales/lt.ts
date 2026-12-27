@@ -46,6 +46,7 @@ export const lt: NotifyCardText = {
   editTitle: "Redaguoti: {name}",
   remove: "Pašalinti kanalą",
   removeQuestion: "Pašalinti {name}? Siuntimas iš karto nutrūksta.",
+  removeAsk: { question: "Tikrai pašalinti?", armed: "Paspausk dar kartą, kad patvirtintum." },
   cancel: "Atšaukti",
   close: "Uždaryti",
   back: "Atgal",

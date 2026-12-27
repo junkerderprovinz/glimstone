@@ -50,11 +50,11 @@
     <Selector label="Theme" items={THEMES} bind:value={a} activation="manual" />
   </div>
   <div data-row="list-inline">
-    <Selector label="Theme, inline" items={THEMES} bind:value={b} activation="manual" size="sm" inline buttonHeight />
+    <Selector label="Theme, inline" items={THEMES} bind:value={b} activation="manual" size="sm" buttonHeight />
   </div>
   <div data-row="wrapped">
     <div style="display: inline-flex">
-      <Selector label="Range" items={RANGES} bind:value={range} activation="manual" size="sm" inline />
+      <Selector label="Range" items={RANGES} bind:value={range} activation="manual" size="sm" />
     </div>
   </div>
   <div data-row="cut">

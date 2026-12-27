@@ -32,7 +32,7 @@
 
 <script lang="ts">
   import { onDestroy, onMount, untrack, type Snippet } from "svelte";
-  import { connectionTile, createNotifyCardFlow, fill, notifyGlyphKey, notifyRemoval, notifyRows, notifyTileButtons, showNotifyRefusal, NOTIFY_CARD_KEYS, NOTIFY_KINDS } from "@glimstone/core";
+  import { createNotifyCardFlow, fill, notifyGlyphKey, notifyRows, notifyTileButtons, showNotifyRefusal, NOTIFY_CARD_KEYS, NOTIFY_KINDS } from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
@@ -41,8 +41,6 @@
   import EmptyState from "./EmptyState.svelte";
   import NotifyCardWindow from "./NotifyCardWindow.svelte";
   import Toggle from "./Toggle.svelte";
-  import { useConfirm } from "./confirm.svelte.js";
-  import { css } from "./style.js";
   import { glyphFor, IconCheck, IconPencil, IconTrash } from "./glyphs.js";
 
   // The settings card "Notifications" ("The notification card" in the design
@@ -60,40 +58,11 @@
     void refusals;
     return untrack(() => showNotifyRefusal(s.refusal));
   });
-  const ask = useConfirm({
-    get title() {
-      return text.remove;
-    },
-    get cancel() {
-      return text.cancel;
-    },
-    get confirm() {
-      return text.remove;
-    },
-  });
 
   const keys = $derived<NotifyCardLabelKeys>({ ...NOTIFY_CARD_KEYS, ...labelKeys });
   const rows = $derived(notifyRows(s, { text, providers, unavailable }));
   const glyph = (kind: NotifyKind): Snippet => glyphFor(notifyGlyphKey(kind, keys))!;
-
-  let leaving = $state.raw<NotifyKind>("webhook");
-  const leavingTile = $derived(connectionTile(providers.entries.find((e) => e.id === leaving)?.mark));
-  function remove(id: string) {
-    const c = s.channels.find((x) => x.id === id);
-    if (!c) return;
-    leaving = c.kind;
-    const q = notifyRemoval(text, c);
-    void ask.confirm(q.message, { picture: logo, confirmLabel: q.confirm, confirmLabelKey: keys.remove }).then((yes) => {
-      if (yes) void flow.remove(id);
-    });
-  }
 </script>
-
-{#snippet logo()}
-  <span class={["glim-window-logo", leavingTile.wordmark && "glim-window-logo--wordmark"]} style={css(leavingTile.style)}>
-    {#if leavingTile.svg}<BrandMark svg={leavingTile.svg} />{:else}{@render glyph(leaving)()}{/if}
-  </span>
-{/snippet}
 
 <div data-glim="NotifyCard">
   <Card title={text.title} hint={text.hint} {hueIndex}>
@@ -111,7 +80,7 @@
               status={row.meta}
               badges={row.idle ? idle : undefined}
               {text}
-              actions={notifyTileButtons(row.id, s, flow, { text, keys, glyphs: { test: IconCheck, edit: IconPencil, remove: IconTrash }, onRemove: remove })}
+              actions={notifyTileButtons(row.id, s, flow, { text, keys, glyphs: { test: IconCheck, edit: IconPencil, remove: IconTrash } })}
               data-notify-channel={row.id}
             >
               {#snippet control()}<Toggle bind:checked={() => row.enabled, (on) => void flow.setEnabled(row.id, on)} label={row.name} hideLabel data-notify={`switch-${row.id}`} />{/snippet}
@@ -129,5 +98,4 @@
   {#if s.window}
     <NotifyCardWindow {flow} flowState={s} {text} {app} {lang} {providers} {kinds} {events} {checks} {unavailable} {keys} {glyph} />
   {/if}
-  <ask.confirmDialog />
 </div>

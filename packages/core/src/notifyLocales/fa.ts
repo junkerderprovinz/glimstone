@@ -46,6 +46,7 @@ export const fa: NotifyCardText = {
   editTitle: "ویرایش {name}",
   remove: "حذف کانال",
   removeQuestion: "{name} حذف شود؟ ارسال آن بلافاصله متوقف می‌شود.",
+  removeAsk: { question: "واقعاً حذف شود؟", armed: "برای تأیید دوباره بزن." },
   cancel: "انصراف",
   close: "بستن",
   back: "بازگشت",

@@ -719,10 +719,10 @@ function TileWindow({ ctx, api, providers }: { ctx: Ctx; api: SignInApi; provide
               <TextField value={s.draft.name} onChange={(e) => flow.set("name", e.target.value)} onKeyDown={enter(() => void flow.makeToken())} error={err("name")} />
             </FieldRow>
             <FieldRow label={t.scope}>
-              <Selector inline activation="manual" value={s.draft.scope} onChange={(v) => flow.set("scope", v)} items={signInScopeItems(scopes, t.scopes)} />
+              <Selector activation="manual" value={s.draft.scope} onChange={(v) => flow.set("scope", v)} items={signInScopeItems(scopes, t.scopes)} />
             </FieldRow>
             <FieldRow label={t.lifetime}>
-              <Selector inline activation="manual" value={s.draft.life} onChange={(v) => flow.set("life", v)} items={SIGN_IN_TOKEN_LIVES.map((id) => ({ id, label: t.lifetimes[id] }))} />
+              <Selector activation="manual" value={s.draft.life} onChange={(v) => flow.set("life", v)} items={SIGN_IN_TOKEN_LIVES.map((id) => ({ id, label: t.lifetimes[id] }))} />
             </FieldRow>
           </FieldRowGroup>
         </div>
@@ -804,7 +804,7 @@ function TileWindow({ ctx, api, providers }: { ctx: Ctx; api: SignInApi; provide
           {field("label", t.label, undefined, signInServiceLabel({ provider: w.provider }, providers, text).name)}
           {roleItems && (
             <FieldRow label={t.role} data-signin-field="role">
-              <Selector inline activation="manual" value={s.draft.role} onChange={(v) => flow.set("role", v)} items={roleItems} />
+              <Selector activation="manual" value={s.draft.role} onChange={(v) => flow.set("role", v)} items={roleItems} />
             </FieldRow>
           )}
         </FieldRowGroup>

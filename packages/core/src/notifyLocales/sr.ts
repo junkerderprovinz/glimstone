@@ -46,6 +46,7 @@ export const sr: NotifyCardText = {
   editTitle: "Уреди {name}",
   remove: "Уклони канал",
   removeQuestion: "Уклонити {name}? Одмах престаје да шаље.",
+  removeAsk: { question: "Заиста уклонити?", armed: "Притисни поново за потврду." },
   cancel: "Откажи",
   close: "Затвори",
   back: "Назад",

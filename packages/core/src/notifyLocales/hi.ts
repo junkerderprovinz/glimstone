@@ -46,6 +46,7 @@ export const hi: NotifyCardText = {
   editTitle: "{name} बदलें",
   remove: "चैनल हटाएँ",
   removeQuestion: "{name} हटाएँ? यह तुरंत भेजना बंद कर देगा।",
+  removeAsk: { question: "सच में हटाएँ?", armed: "पुष्टि के लिए फिर से दबाएँ।" },
   cancel: "रद्द करें",
   close: "बंद करें",
   back: "वापस",

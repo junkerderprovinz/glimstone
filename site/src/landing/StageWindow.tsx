@@ -112,17 +112,17 @@ export function StageWindow({ look, taken, onPick, toast, replay, onRun, aim, pr
                   </FieldRow>
                   <FieldRow label="Corners">
                     <div className="la-src" data-la-src="corner">
-                      <Selector<"one", Corner> inline label="Corners" labels={LABELS[look.speech]} items={asItems(CORNERS)} value={look.corner} onChange={(corner) => onPick({ corner })} />
+                      <Selector<"one", Corner> label="Corners" labels={LABELS[look.speech]} items={asItems(CORNERS)} value={look.corner} onChange={(corner) => onPick({ corner })} />
                     </div>
                   </FieldRow>
                   <FieldRow label="Motion">
                     <div className="la-src" data-la-src="pace">
-                      <Selector<"one", Pace> inline label="Motion" labels={LABELS[look.speech]} items={asItems(PACES)} value={look.pace} onChange={(pace) => onPick({ pace })} />
+                      <Selector<"one", Pace> label="Motion" labels={LABELS[look.speech]} items={asItems(PACES)} value={look.pace} onChange={(pace) => onPick({ pace })} />
                     </div>
                   </FieldRow>
                   <FieldRow label="Labels">
                     <div className="la-src" data-la-src="speech">
-                      <Selector<"one", Speech> inline label="Labels" labels={LABELS[look.speech]} items={asItems(SPEECHES)} value={look.speech} onChange={(speech) => onPick({ speech })} />
+                      <Selector<"one", Speech> label="Labels" labels={LABELS[look.speech]} items={asItems(SPEECHES)} value={look.speech} onChange={(speech) => onPick({ speech })} />
                     </div>
                   </FieldRow>
                 </FieldRowGroup>

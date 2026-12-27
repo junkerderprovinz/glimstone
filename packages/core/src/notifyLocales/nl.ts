@@ -46,6 +46,7 @@ export const nl: NotifyCardText = {
   editTitle: "{name} bewerken",
   remove: "Kanaal verwijderen",
   removeQuestion: "{name} verwijderen? Het stopt meteen met versturen.",
+  removeAsk: { question: "Echt verwijderen?", armed: "Druk nog een keer om te bevestigen." },
   cancel: "Annuleren",
   close: "Sluiten",
   back: "Terug",

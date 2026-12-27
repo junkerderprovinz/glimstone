@@ -63,7 +63,6 @@ const buttons = computed(() =>
         busy: b.busy,
         title: b.title,
         disabled: b.disabled,
-        compact: b.compact,
         compactBelow: NARROW,
         class: { "glim-shake": face.shake },
         "data-connection": b.id,

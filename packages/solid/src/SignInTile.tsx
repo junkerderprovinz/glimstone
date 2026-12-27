@@ -791,11 +791,10 @@ function TileWindow(props: { ctx: Ctx }) {
                 <TextField value={s().draft.name} onInput={(e) => flow.set("name", e.currentTarget.value)} onKeyDown={enter(() => void flow.makeToken())} error={err("name")} />
               </FieldRow>
               <FieldRow label={text().tokens.scope}>
-                <Selector inline activation="manual" value={s().draft.scope} onChange={(v) => flow.set("scope", v)} items={signInScopeItems(own.scopes, text().tokens.scopes)} />
+                <Selector activation="manual" value={s().draft.scope} onChange={(v) => flow.set("scope", v)} items={signInScopeItems(own.scopes, text().tokens.scopes)} />
               </FieldRow>
               <FieldRow label={text().tokens.lifetime}>
                 <Selector
-                  inline
                   activation="manual"
                   value={s().draft.life}
                   onChange={(v) => flow.set("life", v)}
@@ -898,7 +897,7 @@ function TileWindow(props: { ctx: Ctx }) {
                   <Show when={signInRoleItems(text(), s().roles)}>
                     {(items) => (
                       <FieldRow label={t().role} data-signin-field="role">
-                        <Selector inline activation="manual" value={s().draft.role} onChange={(v) => flow.set("role", v)} items={items()} />
+                        <Selector activation="manual" value={s().draft.role} onChange={(v) => flow.set("role", v)} items={items()} />
                       </FieldRow>
                     )}
                   </Show>

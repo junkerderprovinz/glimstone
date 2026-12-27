@@ -56,8 +56,6 @@ function strip(over: Partial<SelectorInput> = {}) {
     size: 'md',
     variant: 'well',
     equalWidth: false,
-    inline: false,
-    fit: false,
     hue: false,
     wide: true,
     items: [
@@ -84,41 +82,39 @@ test('only a horizontal strip that picks one value may become a list', () => {
 
 test('the styles never wrap the track', () => {
   for (const fit of ['even', 'content', 'squeezed', 'list', 'truncated'] as const) {
-    for (const inline of [false, true]) {
-      const { segment, track } = selectorFlex({ layout: { fit, pinned: 200, hug: 0, cut: [false, false] }, inline, fit: false });
-      assert.equal(segment.flexWrap, undefined);
-      assert.equal(track.flexWrap, undefined);
-    }
+    const { segment, track } = selectorFlex({ fit, pinned: 200, hug: 0, cut: [false, false] });
+    assert.equal(segment.flexWrap, undefined);
+    assert.equal(track.flexWrap, undefined);
   }
 });
 
 test('pinned segments hold the pinned width only while they fit at it', () => {
-  const even = selectorFlex({ layout: { fit: 'even', pinned: 200, hug: 0, cut: [] }, inline: false, fit: false });
-  const content = selectorFlex({ layout: { fit: 'content', pinned: 200, hug: 0, cut: [] }, inline: false, fit: false });
-  assert.equal(even.segment.minWidth, '200px');
-  assert.notEqual(content.segment.minWidth, '200px');
+  const even = selectorFlex({ fit: 'even', pinned: 140, hug: 288, cut: [] });
+  const content = selectorFlex({ fit: 'content', pinned: 140, hug: 250, cut: [] });
+  assert.equal(even.segment.flex, '1 0 140px');
+  assert.equal(content.segment.flex, '1 0 auto');
 });
 
 test('squeezed and truncated segments share the row evenly', () => {
   for (const fit of ['squeezed', 'truncated'] as const) {
-    const { segment } = selectorFlex({ layout: { fit, pinned: 200, hug: 0, cut: [] }, inline: false, fit: false });
+    const { segment } = selectorFlex({ fit, pinned: 200, hug: 0, cut: [] });
     assert.equal(segment.flex, '1 1 0');
     assert.equal(segment.minWidth, '0');
   }
 });
 
-test('a hugging track shown as a dropdown takes its box', () => {
-  const listed = selectorFlex({ layout: { fit: 'list', pinned: 0, hug: 0, cut: [] }, inline: true, fit: false });
-  assert.equal(listed.track.width, '100%');
+test('a track shown as a dropdown takes its box', () => {
+  assert.equal(selectorFlex({ fit: 'list', pinned: 0, hug: 0, cut: [] }).track.width, '100%');
 });
 
-test('a hugging track ends where its segments do while they fit and takes its box once they do not', () => {
-  const hugs = selectorFlex({ layout: { fit: 'content', pinned: 0, hug: 312, cut: [] }, inline: true, fit: false });
-  const full = selectorFlex({ layout: { fit: 'truncated', pinned: 0, hug: 0, cut: [] }, inline: true, fit: false });
-  const spans = selectorFlex({ layout: { fit: 'content', pinned: 0, hug: 312, cut: [] }, inline: false, fit: false });
-  assert.equal(hugs.track.width, '312px');
-  assert.equal(full.track.width, '100%');
-  assert.equal(spans.track.width, undefined);
+test('a track ends where its segments do while they fit and takes its box once they do not', () => {
+  assert.equal(selectorFlex({ fit: 'even', pinned: 100, hug: 312, cut: [] }).track.width, '312px');
+  assert.equal(selectorFlex({ fit: 'content', pinned: 0, hug: 312, cut: [] }).track.width, '312px');
+  assert.equal(selectorFlex({ fit: 'truncated', pinned: 0, hug: 0, cut: [] }).track.width, '100%');
+});
+
+test('a track that has not been measured keeps its own style', () => {
+  assert.deepEqual(selectorFlex(null).track, {});
 });
 
 function segment(over: Partial<SegmentInput> = {}) {

@@ -1,6 +1,5 @@
 import { createEffect, createMemo, createSignal, Index, Match, mergeProps, on, onCleanup, onMount, Show, Switch, type Accessor, type JSX } from "solid-js";
 import {
-  connectionTile,
   componentText,
   connectionTestFace,
   createNotifyCardFlow,
@@ -10,7 +9,6 @@ import {
   notifyGlyphKey,
   notifyNoticeKey,
   notifyPicker,
-  notifyRemoval,
   notifyRows,
   notifyTileButtons,
   showNotifyRefusal,
@@ -40,7 +38,6 @@ import { FieldRow } from "./FieldRow.tsx";
 import { FieldRowGroup } from "./FieldRowGroup.tsx";
 import { glyphFor, IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.tsx";
 import { NumberField } from "./NumberField.tsx";
-import { css } from "./style.ts";
 import { PasswordField } from "./PasswordField.tsx";
 import { PickerWindow } from "./PickerWindow.tsx";
 import { BrandMark } from "./ReadmeButton.tsx";
@@ -49,7 +46,6 @@ import { Selector } from "./Selector.tsx";
 import { TextArea, TextField } from "./TextField.tsx";
 import { Toggle } from "./Toggle.tsx";
 import { UnavailableNotice } from "./UnavailableNotice.tsx";
-import { useConfirm } from "./useConfirm.tsx";
 import { useDismissed } from "./useDismissed.ts";
 import { Window, type WindowAction } from "./Window.tsx";
 
@@ -104,29 +100,11 @@ export function NotifyCard(props: NotifyCardProps) {
   onMount(() => onCleanup(flow.start()));
   createEffect(on(() => s().refusal?.count, () => onCleanup(showNotifyRefusal(s().refusal))));
   const keys = createMemo<NotifyCardLabelKeys>(() => ({ ...NOTIFY_CARD_KEYS, ...own.labelKeys }));
-  const { confirm, confirmDialog } = useConfirm({ title: own.text.remove, cancel: own.text.cancel, confirm: own.text.remove });
   const mark = (kind: NotifyKind): JSX.Element => {
     const m = own.providers.entries.find((e) => e.id === kind)?.mark;
     return m ? <BrandMark svg={m.svg} /> : glyphFor(notifyGlyphKey(kind, keys()));
   };
-  const logo = (kind: NotifyKind) => {
-    const tile = connectionTile(own.providers.entries.find((e) => e.id === kind)?.mark);
-    return (
-      <span class={`glim-window-logo${tile.wordmark ? " glim-window-logo--wordmark" : ""}`} style={css(tile.style)}>
-        {tile.svg ? <BrandMark svg={tile.svg} /> : mark(kind)}
-      </span>
-    );
-  };
   const ctx: Ctx = { s, flow, own, keys, mark };
-
-  function ask(id: string) {
-    const c = s().channels.find((x) => x.id === id);
-    if (!c) return;
-    const q = notifyRemoval(own.text, c);
-    void confirm(q.message, { picture: logo(c.kind), confirmLabel: q.confirm, confirmLabelKey: keys().remove }).then((yes) => {
-      if (yes) void flow.remove(id);
-    });
-  }
 
   const rows = createMemo(() => notifyRows(s(), own));
   return (
@@ -149,7 +127,7 @@ export function NotifyCard(props: NotifyCardProps) {
                     badges={r().idle ? <Badge tone="warn">{own.text.idle}</Badge> : undefined}
                     control={<Toggle checked={r().enabled} label={r().name} hideLabel onChange={(on) => void flow.setEnabled(r().id, on)} data-notify={`switch-${r().id}`} />}
                     text={own.text}
-                    actions={notifyTileButtons<JSX.Element>(r().id, s(), flow, { text: own.text, keys: keys(), glyphs: { test: <IconCheck />, edit: <IconPencil />, remove: <IconTrash /> }, onRemove: ask })}
+                    actions={notifyTileButtons<JSX.Element>(r().id, s(), flow, { text: own.text, keys: keys(), glyphs: { test: <IconCheck />, edit: <IconPencil />, remove: <IconTrash /> } })}
                     data-notify-channel={r().id}
                   />
                 )}
@@ -162,7 +140,6 @@ export function NotifyCard(props: NotifyCardProps) {
         </div>
       </Card>
       <NotifyCardWindow ctx={ctx} />
-      {confirmDialog}
     </div>
   );
 }
@@ -271,7 +248,7 @@ function NotifyFormBody(props: { form: Accessor<NotifyForm>; ctx: Ctx }) {
         {problem(f)}
       </Match>
       <Match when={f().control === "segments"}>
-        <Selector inline activation="manual" value={f().value} items={(f().options ?? []).map((o) => ({ id: o.value, label: o.label }))} onChange={(v) => flow.set(f().path, v)} />
+        <Selector activation="manual" value={f().value} items={(f().options ?? []).map((o) => ({ id: o.value, label: o.label }))} onChange={(v) => flow.set(f().path, v)} />
         {problem(f)}
       </Match>
       <Match when={f().control === "checks"}>

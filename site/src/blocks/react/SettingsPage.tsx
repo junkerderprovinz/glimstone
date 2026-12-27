@@ -57,7 +57,7 @@ export default function SettingsPage() {
                   <Toggle checked={updates} onChange={setUpdates} />
                 </FieldRow>
                 <FieldRow label="Channel">
-                  <Selector inline items={CHANNELS} value={channel} onChange={setChannel} disabled={!updates} />
+                  <Selector items={CHANNELS} value={channel} onChange={setChannel} disabled={!updates} />
                 </FieldRow>
               </FieldRowGroup>
             </Card>
@@ -67,7 +67,7 @@ export default function SettingsPage() {
           <Card title="Look">
             <FieldRowGroup>
               <FieldRow label="Theme">
-                <Selector inline items={THEMES} value={theme} onChange={setTheme} />
+                <Selector items={THEMES} value={theme} onChange={setTheme} />
               </FieldRow>
               <FieldRow label="OLED" hint="True black for OLED and AMOLED screens, whenever the dark look is showing.">
                 <Toggle checked={oled} onChange={setOled} refused={oledRefusal(theme)} />

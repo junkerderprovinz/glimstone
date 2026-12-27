@@ -20,7 +20,6 @@ export default function SelectorSteps() {
         onPress={() => setPresses((n) => n + 1)}
         activation="manual"
         size="sm"
-        inline
       />
       <output className="glim-num">
         Value {JSON.stringify(level)}, pressed {presses}

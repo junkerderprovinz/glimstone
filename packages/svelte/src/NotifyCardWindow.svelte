@@ -143,7 +143,7 @@
               <Select value={f.value} options={(f.options ?? []).map((o) => ({ value: o.value, label: o.label }))} onChange={(v) => flow.set(f.path, v)} />
               {@render problem(f)}
             {:else if f.control === "segments"}
-              <Selector inline activation="manual" value={f.value} items={items(f.options)} onChange={(v) => flow.set(f.path, v)} />
+              <Selector activation="manual" value={f.value} items={items(f.options)} onChange={(v) => flow.set(f.path, v)} />
               {@render problem(f)}
             {:else if f.control === "checks"}
               <div class="glim-notify-checks" data-notify="events">

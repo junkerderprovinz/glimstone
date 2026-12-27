@@ -52,11 +52,11 @@ const jobs = ref(["running"]);
       <Selector v-model="a" label="Theme" :items="THEMES" activation="manual" />
     </div>
     <div data-row="list-inline">
-      <Selector v-model="b" label="Theme, inline" :items="THEMES" activation="manual" size="sm" inline button-height />
+      <Selector v-model="b" label="Theme, inline" :items="THEMES" activation="manual" size="sm" button-height />
     </div>
     <div data-row="wrapped">
       <div style="display: inline-flex">
-        <Selector v-model="range" label="Range" :items="RANGES" activation="manual" size="sm" inline />
+        <Selector v-model="range" label="Range" :items="RANGES" activation="manual" size="sm" />
       </div>
     </div>
     <div data-row="cut">

@@ -46,6 +46,7 @@ export const ar: NotifyCardText = {
   editTitle: "تعديل {name}",
   remove: "إزالة القناة",
   removeQuestion: "إزالة {name}؟ ستتوقف عن الإرسال فورًا.",
+  removeAsk: { question: "أتريد الإزالة فعلًا؟", armed: "اضغط مرة أخرى للتأكيد." },
   cancel: "إلغاء",
   close: "إغلاق",
   back: "رجوع",

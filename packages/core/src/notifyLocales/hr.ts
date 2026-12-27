@@ -46,6 +46,7 @@ export const hr: NotifyCardText = {
   editTitle: "Uredi {name}",
   remove: "Ukloni kanal",
   removeQuestion: "Ukloniti {name}? Odmah prestaje slati.",
+  removeAsk: { question: "Stvarno ukloniti?", armed: "Pritisni ponovno za potvrdu." },
   cancel: "Otkaži",
   close: "Zatvori",
   back: "Natrag",

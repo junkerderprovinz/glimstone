@@ -33,7 +33,7 @@ useDialogKeys(() => open.value !== null, computed(() => dialog.value?.card ?? nu
       @close="close"
     >
       <template #selector="p">
-        <Selector fit :label="selectorName(p.labelledBy)" :items="selectorItems(p.options)" :model-value="p.value" @update:model-value="(v) => p.onChange(v as string)" />
+        <Selector equal-width :label="selectorName(p.labelledBy)" :items="selectorItems(p.options)" :model-value="p.value" @update:model-value="(v) => p.onChange(v as string)" />
       </template>
     </PaypalDialog>
   </Teleport>

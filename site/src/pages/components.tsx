@@ -484,16 +484,12 @@ export function SelectorPage() {
           one groove, and only the chosen one is filled.
         </li>
         <li>
-          <code>equalWidth</code> pins every segment to the widest label, at least 200px where the row has room, so the
-          page-level pickers of a page come out at one width. Without it the segments hug their labels.
+          <code>equalWidth</code> gives every segment the width of the longest label, for page-level pickers and page
+          tabs. Without it the segments hug their labels.
         </li>
         <li>
-          A selector with the card to itself spans the card and its segments share the width. <code>inline</code> hugs
-          them, for a strip in a toolbar row.
-        </li>
-        <li>
-          <code>fit</code> shares the row evenly among page tabs without pinning them to a measured width.{" "}
-          <code>pairsOnPhone</code> went in 5.0.0, and <code>glimstone-migrate</code> drops it.
+          The strip is as wide as its segments and never stretches over its card, so <code>inline</code> has no effect
+          and <code>fit</code> means <code>equalWidth</code>. <code>pairsOnPhone</code> went in 5.0.0, and <code>glimstone-migrate</code> drops it.
         </li>
       </ul>
       <H2>Colour</H2>

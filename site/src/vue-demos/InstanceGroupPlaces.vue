@@ -16,7 +16,7 @@ const lit = ref(false);
 <template>
   <div style="display: grid; gap: 24px; width: 100%">
     <div style="display: flex; flex-wrap: wrap; gap: 12px">
-      <Selector v-model="place" label="Window" :items="PLACES" activation="manual" inline />
+      <Selector v-model="place" label="Window" :items="PLACES" activation="manual" />
       <Button label="Point at Tower" :label-key="null" @click="lit = !lit" />
     </div>
     <InstanceGroup title="Instances" :hint="GROUP_HINT" :sidebar="place === 'wide'">

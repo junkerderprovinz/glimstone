@@ -46,6 +46,7 @@ export const el: NotifyCardText = {
   editTitle: "Επεξεργασία {name}",
   remove: "Αφαίρεση καναλιού",
   removeQuestion: "Αφαίρεση του {name}; Σταματά να στέλνει αμέσως.",
+  removeAsk: { question: "Σίγουρα αφαίρεση;", armed: "Πάτησε ξανά για επιβεβαίωση." },
   cancel: "Άκυρο",
   close: "Κλείσιμο",
   back: "Πίσω",

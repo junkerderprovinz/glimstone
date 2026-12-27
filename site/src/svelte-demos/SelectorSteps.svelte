@@ -12,6 +12,6 @@
 </script>
 
 <div style="display: grid; gap: 8px; justify-items: start; width: 100%">
-  <Selector label="Compression" items={LEVELS} bind:value={level} onPress={() => presses++} activation="manual" size="sm" inline />
+  <Selector label="Compression" items={LEVELS} bind:value={level} onPress={() => presses++} activation="manual" size="sm" />
   <output class="glim-num">Value {JSON.stringify(level)}, pressed {presses}</output>
 </div>

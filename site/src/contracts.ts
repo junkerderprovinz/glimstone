@@ -219,7 +219,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "sel-numeric", when: "An item's id is a number", then: "The value comes back as that number." },
       { id: "sel-one-row", when: "The window is too narrow for the pinned widths", then: "Every strip stays on one row and every label on one line: the labels share the row while they fit, a strip with a glyph on each segment shows glyphs alone, and a many strip cuts its long labels short with the whole label in the bubble." },
-      { id: "sel-hug", when: "An inline strip stands in a box sized by its content", then: "The strip is as wide as its segments side by side, with every label whole." },
+      { id: "sel-hug", when: "Its segments fit its box", then: "The strip is as wide as its segments side by side, with every label whole, whatever room the box has left." },
       { id: "sel-list", when: "The labels of a strip of one do not fit its row and not every segment has a glyph", then: "It shows the dropdown with the chosen value and every label whole, under the strip's name; its segments stay out of sight and out of the tab order, and come back once they fit." },
       { id: "sel-press", keys: ["Space", "Enter"], when: "A segment is pressed, also the one already chosen", then: "The press is reported before the choice changes." },
       { id: "sel-hint", when: "An item has a hint", then: "An (i) stands after its label and opens the hint under the pointer. A press on it does not choose the segment." },
@@ -237,7 +237,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "sel-many", keys: ["Space"], when: "select is many", then: "Each segment is a toggle button with aria-pressed, and a press changes only that one." },
       { id: "sel-disabled", when: "A segment is disabled", then: "The arrows skip it, and its reason is its description." },
       { id: "sel-name", when: "The label mode hides the words", then: "The label stays the accessible name and shows in the bubble on keyboard focus." },
-      { id: "sel-equal", when: "equalWidth is on", then: "Every segment is as wide as the widest, and the strip spans its box." },
+      { id: "sel-equal", when: "equalWidth is on", then: "Every segment is as wide as the longest label of its own strip needs." },
       { id: "sel-colour", when: "Rainbow is on", then: "Each tab's glyph rests grey and shows a hue of its own when it is reached, and two selectors that set values fill their choices in two colours." },
       { id: "sel-glide", when: "A strip of one is chosen anew", then: "Its fill glides under the new segment as one thumb in the track, and the tab's panel comes in from that side." },
       { id: "sel-direction", when: "The page turns right to left while a strip shows", then: "The fill moves with its chosen segment to the other side." },
@@ -1154,7 +1154,7 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   NotifyCard: {
     rows: [
-      { id: "notify-tiles", when: "The app has channels", then: "Each is a tile as a connected service is: the kind's mark in its brand colour at the tile's whole height, the name over a quiet line with where it sends and when, its switch, and Test, Edit and Remove as glyphs in one line, which stay in view. A badge stands under the name in a narrow tile and before the switch in a wide one." },
+      { id: "notify-tiles", when: "The app has channels", then: "Each is a tile as a connected service is: the kind's mark in its brand colour at the tile's whole height, the name over a quiet line with where it sends and when, its switch, and Test, Edit and Remove with their words in one line, which stay in view. Below 640px they show their glyphs alone. A badge stands under the name in a narrow tile and before the switch in a wide one." },
       { id: "notify-grid", when: "The card is wide enough for two tiles", then: "Each tile still spans the card's width, one below the other, as every tile of a list does." },
       { id: "notify-switch", keys: ["Space"], when: "A tile's switch is flipped", then: "It saves at once and says so. A channel the kit cannot use yet snaps back and opens its form with the reason under the field." },
       { id: "notify-test", when: "Test is pressed in a tile", then: "The tile's quiet line says how it went, and a refused test turns the button red with a cross." },
@@ -1165,7 +1165,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "notify-events", when: "The app passes its event kinds", then: "The form lists them as boxes, all ticked for a channel that takes every kind. The last ticked box stays ticked." },
       { id: "notify-idle", when: "A kind sends nothing where the app runs", then: "Its tile wears Sends nothing here while it is on, and its form says why." },
       { id: "notify-idle-dismiss", when: "The form's notice that a kind sends nothing here is dismissed", then: "It stays away for that kind on this device, after a reload too, and the tile keeps its badge." },
-      { id: "notify-remove", when: "Remove is pressed", then: "A question under a band with the service's logo and colour names the channel first, and the channel goes only on its confirmation." },
+      { id: "notify-remove", when: "Remove is pressed", then: "The button itself asks Really remove?, and the channel goes on the second press. Its bubble says that the channel stops sending right away." },
       { id: "notify-phone", when: "The window is a phone's, 390px wide", then: "One tile stands below the other, each switch beside its channel's name, and the card and a channel's form fit without a sideways scroll." },
     ],
   },

@@ -209,11 +209,10 @@
           <TextField value={s.draft.name} oninput={(e) => flow.set("name", e.currentTarget.value)} onkeydown={enter(flow.makeToken)} error={err("name")} />
         </FieldRow>
         <FieldRow label={t.scope}>
-          <Selector inline activation="manual" value={s.draft.scope} onChange={(v) => flow.set("scope", v)} items={signInScopeItems(scopes, t.scopes)} />
+          <Selector activation="manual" value={s.draft.scope} onChange={(v) => flow.set("scope", v)} items={signInScopeItems(scopes, t.scopes)} />
         </FieldRow>
         <FieldRow label={t.lifetime}>
           <Selector
-            inline
             activation="manual"
             value={s.draft.life}
             onChange={(v) => flow.set("life", v)}
@@ -311,7 +310,7 @@
         {@const roleItems = signInRoleItems(text, s.roles)}
         {#if roleItems}
           <FieldRow label={t.role} data-signin-field="role">
-            <Selector inline activation="manual" value={s.draft.role} onChange={(v) => flow.set("role", v)} items={roleItems} />
+            <Selector activation="manual" value={s.draft.role} onChange={(v) => flow.set("role", v)} items={roleItems} />
           </FieldRow>
         {/if}
       </FieldRowGroup>

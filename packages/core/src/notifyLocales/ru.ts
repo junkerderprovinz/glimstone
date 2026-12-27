@@ -46,6 +46,7 @@ export const ru: NotifyCardText = {
   editTitle: "Изменить: {name}",
   remove: "Удалить канал",
   removeQuestion: "Удалить {name}? Канал сразу перестанет отправлять.",
+  removeAsk: { question: "Точно удалить?", armed: "Нажми ещё раз, чтобы подтвердить." },
   cancel: "Отмена",
   close: "Закрыть",
   back: "Назад",

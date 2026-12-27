@@ -46,6 +46,7 @@ export const de: NotifyCardText = {
   editTitle: "{name} bearbeiten",
   remove: "Kanal entfernen",
   removeQuestion: "{name} entfernen? Der Kanal schickt dann sofort nichts mehr.",
+  removeAsk: { question: "Wirklich entfernen?", armed: "Zum Bestätigen noch einmal drücken." },
   cancel: "Abbrechen",
   close: "Schließen",
   back: "Zurück",

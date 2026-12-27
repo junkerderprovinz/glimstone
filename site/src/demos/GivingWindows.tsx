@@ -32,7 +32,7 @@ export default function GivingWindows() {
             typed={typed}
             typedValid={Number(typed) > 0}
             onTyped={setTyped}
-            renderSelector={(p) => <Selector fit label={selectorName(p.labelledBy)} items={selectorItems(p.options)} value={p.value} onChange={p.onChange} />}
+            renderSelector={(p) => <Selector equalWidth label={selectorName(p.labelledBy)} items={selectorItems(p.options)} value={p.value} onChange={p.onChange} />}
             buttonsRef={buttons}
             status="idle"
             onClose={close}

@@ -46,6 +46,7 @@ export const sv: NotifyCardText = {
   editTitle: "Redigera {name}",
   remove: "Ta bort kanal",
   removeQuestion: "Ta bort {name}? Den slutar skicka direkt.",
+  removeAsk: { question: "Ta bort på riktigt?", armed: "Tryck igen för att bekräfta." },
   cancel: "Avbryt",
   close: "Stäng",
   back: "Tillbaka",

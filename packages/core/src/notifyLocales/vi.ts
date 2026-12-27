@@ -46,6 +46,7 @@ export const vi: NotifyCardText = {
   editTitle: "Chỉnh sửa {name}",
   remove: "Xóa kênh",
   removeQuestion: "Gỡ {name}? Kênh sẽ ngừng gửi ngay.",
+  removeAsk: { question: "Xóa thật chứ?", armed: "Nhấn lần nữa để xác nhận." },
   cancel: "Hủy",
   close: "Đóng",
   back: "Quay lại",

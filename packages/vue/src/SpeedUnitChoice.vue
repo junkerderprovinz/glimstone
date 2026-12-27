@@ -15,6 +15,6 @@ const model = defineModel<SpeedUnit>({ required: true });
 
 <template>
   <FieldRow data-glim="SpeedUnitChoice" :label="text.label" :hint="text.info">
-    <Selector v-model="model" inline activation="manual" :items="speedUnitItems(text)" />
+    <Selector v-model="model" activation="manual" :items="speedUnitItems(text)" />
   </FieldRow>
 </template>
