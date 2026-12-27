@@ -12,9 +12,9 @@ import {
   portalTarget,
 } from "@glimstone/core";
 import Badge from "./Badge.vue";
-import InfoBubble from "./InfoBubble.vue";
 import type { WindowAction } from "./windowParts";
 import WindowFootRow from "./WindowFootRow.vue";
+import WindowLead from "./WindowLead.vue";
 
 // The general window: a notch with the title, a body for anything and a foot
 // whose actions stand at the end. It owns the teleport, its place on the
@@ -100,16 +100,10 @@ function pressBeside() {
         :aria-label="$slots.title ? title : undefined"
         :class="['glim-modal-card', 'glim-window', size !== 'normal' && `glim-window--${size}`, asks && 'glim-window--picture']"
       >
-        <template v-if="asks">
-          <div class="glim-window-picture" aria-hidden="true"><slot name="picture" /></div>
-          <div class="glim-window-ask">
-            <div class="glim-window-question-row">
-              <h2 :id="titleId" class="glim-window-question"><slot name="title">{{ title }}</slot></h2>
-              <InfoBubble v-if="hint" :tip="hint" />
-            </div>
-            <p v-if="sub" class="glim-window-sub">{{ sub }}</p>
-          </div>
-        </template>
+        <WindowLead v-if="asks" :id="titleId" :title="title" :sub="sub" :hint="hint">
+          <template #picture><slot name="picture" /></template>
+          <slot name="title">{{ title }}</slot>
+        </WindowLead>
         <h2 v-else :id="titleId" class="glim-window-title">
           <Badge tone="heading" size="heading" wrap :inset-start="5"><slot name="title">{{ title }}</slot></Badge>
         </h2>

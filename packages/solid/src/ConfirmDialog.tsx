@@ -12,12 +12,15 @@ import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
 import { IconCancel, IconClose } from "./glyphs.tsx";
+import { WindowLead } from "./WindowLead.tsx";
 
 export interface ConfirmDialogProps {
   /** A generic title such as "Confirm"; the call site's own text is `message`. */
   title: string;
   /** The question or explanation, also the dialog's accessible description. */
   message: string;
+  /** What is about to happen, drawn on a band. The question then leads under it in place of the title, and what follows it is the quieter line. */
+  picture?: JSX.Element;
   confirmLabel: string;
   /** Translation key behind `confirmLabel`, so the confirm button can pick
    *  a glyph. Optional: a caller passing a composed or data label has none. */
@@ -47,6 +50,7 @@ export interface ConfirmDialogProps {
 
 export function ConfirmDialog(props: ConfirmDialogProps) {
   const extra = children(() => props.extra);
+  const picture = children(() => props.picture);
   const split = () => splitQuestion(props.message);
   let cancel: HTMLButtonElement | undefined;
   // Focus lands on Cancel, the answer that changes nothing.
@@ -66,40 +70,52 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirmdialog-title"
-        aria-describedby="confirmdialog-message"
-        class="glim-modal-card glim-window--small"
+        aria-describedby={picture() && !split().detail ? undefined : "confirmdialog-message"}
+        class={`glim-modal-card ${picture() ? "glim-window glim-window--picture" : "glim-window--small"}`}
       >
-        <div class="glim-modal-head">
-          {/* The title is a heading badge that straddles the card's top edge
-              against the outer box, which does not scroll and so does not clip it. */}
-          <h2 id="confirmdialog-title" class="glim-modal-title">
-            <Badge tone="heading" size="heading" wrap>
-              {props.title}
-            </Badge>
-          </h2>
-          <Show when={props.closeLabel !== undefined}>
-            <Button
-              label={props.closeLabel!}
-              labelKey="common.close"
-              glyph={<IconClose />}
-              tone="neutral"
-              onClick={() => props.onCancel()}
-              class="glim-modal-close"
-            />
-          </Show>
-        </div>
+        <Show
+          when={picture()}
+          fallback={
+            <>
+              <div class="glim-modal-head">
+                {/* The title is a heading badge that straddles the card's top edge
+                    against the outer box, which does not scroll and so does not clip it. */}
+                <h2 id="confirmdialog-title" class="glim-modal-title">
+                  <Badge tone="heading" size="heading" wrap>
+                    {props.title}
+                  </Badge>
+                </h2>
+                <Show when={props.closeLabel !== undefined}>
+                  <Button
+                    label={props.closeLabel!}
+                    labelKey="common.close"
+                    glyph={<IconClose />}
+                    tone="neutral"
+                    onClick={() => props.onCancel()}
+                    class="glim-modal-close"
+                  />
+                </Show>
+              </div>
 
-        <div class="glim-modal-body">
-          <div id="confirmdialog-message">
-            <p class="glim-modal-question">{split().question}</p>
-            <Show when={split().detail}>
-              <p class="glim-modal-text">{split().detail}</p>
-            </Show>
-          </div>
+              <div class="glim-modal-body">
+                <div id="confirmdialog-message">
+                  <p class="glim-modal-question">{split().question}</p>
+                  <Show when={split().detail}>
+                    <p class="glim-modal-text">{split().detail}</p>
+                  </Show>
+                </div>
+                <Show when={extra() !== undefined}>
+                  <div class="glim-modal-extra">{extra()}</div>
+                </Show>
+              </div>
+            </>
+          }
+        >
+          <WindowLead id="confirmdialog-title" subId="confirmdialog-message" picture={picture()} title={split().question} sub={split().detail} />
           <Show when={extra() !== undefined}>
-            <div class="glim-modal-extra">{extra()}</div>
+            <div class="glim-modal-body glim-window-body">{extra()}</div>
           </Show>
-        </div>
+        </Show>
 
         <div class="glim-modal-foot">
           <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-window-actions">

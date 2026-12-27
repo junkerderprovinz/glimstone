@@ -1,0 +1,17 @@
+<script lang="ts">
+  import type { Snippet } from "svelte";
+  import InfoBubble from "./InfoBubble.svelte";
+
+  // The head of a window that asks: the picture on its band, the question under
+  // it with its (i), and one quieter line.
+  let { id, subId, picture, title, drawn, sub, hint }: { id: string; subId?: string; picture: Snippet; title: string; drawn?: Snippet; sub?: string; hint?: string } = $props();
+</script>
+
+<div class="glim-window-picture" aria-hidden="true">{@render picture()}</div>
+<div class="glim-window-ask">
+  <div class="glim-window-question-row">
+    <h2 {id} class="glim-window-question">{#if drawn}{@render drawn()}{:else}{title}{/if}</h2>
+    {#if hint}<InfoBubble tip={hint} />{/if}
+  </div>
+  {#if sub}<p id={subId} class="glim-window-sub">{sub}</p>{/if}
+</div>

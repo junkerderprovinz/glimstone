@@ -18,8 +18,8 @@ import {
   portalTarget,
 } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
-import { InfoBubble } from "./InfoBubble.tsx";
 import { WindowFootRow, type WindowAction } from "./WindowFootRow.tsx";
+import { WindowLead } from "./WindowLead.tsx";
 
 export type { WindowSize } from "@glimstone/core";
 
@@ -106,20 +106,7 @@ export function Window({ title, drawn, picture, sub, hint, children, actions = [
         className={["glim-modal-card", "glim-window", size !== "normal" && `glim-window--${size}`, picture && "glim-window--picture", className].filter(Boolean).join(" ")}
       >
         {picture ? (
-          <>
-            <div className="glim-window-picture" aria-hidden="true">
-              {picture}
-            </div>
-            <div className="glim-window-ask">
-              <div className="glim-window-question-row">
-                <h2 id={titleId} className="glim-window-question">
-                  {drawn ?? title}
-                </h2>
-                {hint && <InfoBubble tip={hint} />}
-              </div>
-              {sub && <p className="glim-window-sub">{sub}</p>}
-            </div>
-          </>
+          <WindowLead id={titleId} picture={picture} title={drawn ?? title} sub={sub} hint={hint} />
         ) : (
           <h2 id={titleId} className="glim-window-title">
             <Badge tone="heading" size="heading" wrap insetStart={5}>

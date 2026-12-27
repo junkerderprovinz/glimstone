@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, h, onBeforeUnmount, shallowRef, watch, type Component } from "vue";
 import {
+  connectionTile,
   createNotifyCardFlow,
   fill,
   notifyGlyphKey,
@@ -83,13 +84,18 @@ function mark(kind: NotifyKind): Component {
   const m = props.providers.entries.find((e) => e.id === kind)?.mark;
   return m ? () => h(BrandMark, { svg: m.svg }) : (glyphFor(notifyGlyphKey(kind, keys.value)) as Component);
 }
+function logo(kind: NotifyKind): Component {
+  const tile = connectionTile(props.providers.entries.find((e) => e.id === kind)?.mark);
+  const drawn = tile.svg ? h(BrandMark, { svg: tile.svg }) : h(mark(kind));
+  return () => h("span", { class: ["glim-window-logo", tile.wordmark && "glim-window-logo--wordmark"], style: tile.style }, [drawn]);
+}
 
 const { confirm, ConfirmHost } = useConfirm({ title: props.text.remove, cancel: props.text.cancel, confirm: props.text.remove });
 function ask(id: string) {
   const c = s.value.channels.find((x) => x.id === id);
   if (!c) return;
   const q = notifyRemoval(props.text, c);
-  void confirm(q.message, { confirmLabel: q.confirm, confirmLabelKey: keys.value.remove }).then((yes) => {
+  void confirm(q.message, { picture: logo(c.kind), confirmLabel: q.confirm, confirmLabelKey: keys.value.remove }).then((yes) => {
     if (yes) void flow.remove(id);
   });
 }

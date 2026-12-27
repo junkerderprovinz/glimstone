@@ -9,8 +9,11 @@
 // selection, Escape and the portal, and passes its own horizontal selector in.
 import { Show, type JSX } from "solid-js";
 import type { GiveFrequency } from "@glimstone/core";
-import { Badge } from "./Badge.tsx";
+import { PAYPAL_SVG } from "@glimstone/core/appMarks";
 import { Button } from "./Button.tsx";
+import { IconClose } from "./glyphs.tsx";
+import { BrandMark } from "./ReadmeButton.tsx";
+import { WindowLead } from "./WindowLead.tsx";
 
 export interface PaypalSelectorProps {
   labelledBy: string;
@@ -77,20 +80,17 @@ export function PaypalDialog(props: PaypalDialogProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="paypal-window-title"
-        class="glim-modal-card glim-modal-card--wide"
+        class="glim-modal-card glim-window glim-window--picture"
       >
-        <div class="glim-modal-head">
-          <h2 id="paypal-window-title" class="glim-modal-title">
-            <Badge tone="heading" size="heading" wrap>
-              {props.text.title}
-            </Badge>
-          </h2>
-        </div>
+        <WindowLead
+          id="paypal-window-title"
+          picture={<span class="glim-window-logo glim-tile-paypal-own"><BrandMark svg={PAYPAL_SVG} /></span>}
+          title={props.text.title}
+          sub={props.text.appeal}
+          hint={props.text.intro}
+        />
 
         <div class="glim-give-body glim-give-body--scroll">
-          <p class="glim-give-appeal">{props.text.appeal}</p>
-          <p class="glim-give-intro">{props.text.intro}</p>
-
           <div class="glim-give-group">
             <span id="paypal-frequency" class="glim-eyebrow">
               {props.text.frequencyLabel}
@@ -152,8 +152,8 @@ export function PaypalDialog(props: PaypalDialogProps) {
           </Show>
         </div>
 
-        <div class="glim-give-foot">
-          <Button label={props.text.closeLabel} labelKey="common.close" tone="neutral" onClick={() => props.onClose()} />
+        <div class="glim-modal-foot">
+          <Button label={props.text.closeLabel} labelKey="common.close" glyph={<IconClose />} tone="neutral" onClick={() => props.onClose()} />
         </div>
       </div>
     </div>

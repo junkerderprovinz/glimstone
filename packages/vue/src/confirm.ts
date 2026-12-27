@@ -24,6 +24,8 @@ export interface ConfirmOptions {
   confirmLabel?: string;
   confirmLabelKey?: string;
   confirmGlyph?: Component;
+  /** What is about to happen, drawn on a band. The question then leads under it in place of the title, and what follows it is the quieter line. */
+  picture?: Component;
   /** A switch or two the answer needs, shown under the question. */
   extra?: Component;
   /** For an action that cannot be undone: Confirm asks once more before it answers. */
@@ -92,7 +94,7 @@ export function useConfirm(text: ConfirmText) {
           onConfirm: yes,
           onCancel: dismiss,
         },
-        p.extra ? { extra: () => h(p.extra!) } : undefined,
+        { ...(p.extra && { extra: () => h(p.extra!) }), ...(p.picture && { picture: () => h(p.picture!) }) },
       ),
     ]);
   });

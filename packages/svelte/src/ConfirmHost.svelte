@@ -20,6 +20,7 @@
         props: {
           title: host.text.title,
           message: p.message,
+          picture: p.picture,
           confirmLabel: p.confirmLabel ?? host.text.confirm,
           confirmLabelKey: p.confirmLabelKey,
           confirmGlyph: p.confirmGlyph,

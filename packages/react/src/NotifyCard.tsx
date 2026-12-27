@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import {
+  connectionTile,
   componentText,
   connectionTestFace,
   createNotifyCardFlow,
@@ -108,12 +109,20 @@ export function NotifyCard(props: NotifyCardProps) {
     const m = providers.entries.find((e) => e.id === kind)?.mark;
     return m ? <BrandMark svg={m.svg} /> : glyphFor(notifyGlyphKey(kind, keys));
   };
+  const logo = (kind: NotifyKind) => {
+    const tile = connectionTile(providers.entries.find((e) => e.id === kind)?.mark);
+    return (
+      <span className={`glim-window-logo${tile.wordmark ? " glim-window-logo--wordmark" : ""}`} style={tile.style as CSSProperties}>
+        {tile.svg ? <BrandMark svg={tile.svg} /> : mark(kind)}
+      </span>
+    );
+  };
 
   function ask(id: string) {
     const c = s.channels.find((x) => x.id === id);
     if (!c) return;
     const q = notifyRemoval(text, c);
-    void confirm(q.message, { confirmLabel: q.confirm, confirmLabelKey: keys.remove }).then((yes) => {
+    void confirm(q.message, { picture: logo(c.kind), confirmLabel: q.confirm, confirmLabelKey: keys.remove }).then((yes) => {
       if (yes) void flow.remove(id);
     });
   }

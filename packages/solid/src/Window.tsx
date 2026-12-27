@@ -8,9 +8,9 @@
 import { children, createUniqueId, mergeProps, onCleanup, onMount, Show, splitProps, type JSX } from "solid-js";
 import { focusedAsker, leaveBehind, menuIsOpen, returnFocus, stackWindow, windowFocusTarget, type WindowSize } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
-import { InfoBubble } from "./InfoBubble.tsx";
 import { Lift } from "./Lift.tsx";
 import { WindowFootRow, type WindowAction } from "./WindowFootRow.tsx";
+import { WindowLead } from "./WindowLead.tsx";
 
 export type { WindowSize } from "@glimstone/core";
 
@@ -109,20 +109,7 @@ export function Window(props: WindowProps) {
               </h2>
             }
           >
-            <div class="glim-window-picture" aria-hidden="true">
-              {picture()}
-            </div>
-            <div class="glim-window-ask">
-              <div class="glim-window-question-row">
-                <h2 id={titleId} class="glim-window-question">
-                  {drawn() ?? own.title}
-                </h2>
-                <Show when={own.hint}>{(tip) => <InfoBubble tip={tip()} />}</Show>
-              </div>
-              <Show when={own.sub}>
-                <p class="glim-window-sub">{own.sub}</p>
-              </Show>
-            </div>
+            <WindowLead id={titleId} picture={picture()} title={drawn() ?? own.title} sub={own.sub} hint={own.hint} />
           </Show>
           <div class="glim-modal-body glim-window-body">{own.children}</div>
           <WindowFootRow actions={own.actions} start={own.start} text={own.text} onClose={leave} />

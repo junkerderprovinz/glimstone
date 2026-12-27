@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { shallowRef } from "vue";
 import type { GiveFrequency } from "@glimstone/core";
-import Badge from "./Badge.vue";
+import { PAYPAL_SVG } from "@glimstone/core/appMarks";
+import BrandMark from "./BrandMark.vue";
 import Button from "./Button.vue";
+import { IconClose } from "./glyphs";
+import WindowLead from "./WindowLead.vue";
 
 // The window for PayPal: how often and how much in the house's own controls,
 // then PayPal's two buttons. The PayPal button opens PayPal's login popup; the
@@ -73,18 +76,14 @@ const type = (e: Event) => emit("update:typed", (e.target as HTMLInputElement).v
       role="dialog"
       aria-modal="true"
       aria-labelledby="paypal-window-title"
-      class="glim-modal-card glim-modal-card--wide"
+      class="glim-modal-card glim-window glim-window--picture"
     >
-      <div class="glim-modal-head">
-        <h2 id="paypal-window-title" class="glim-modal-title">
-          <Badge tone="heading" size="heading" wrap>{{ text.title }}</Badge>
-        </h2>
-      </div>
-
+      <WindowLead id="paypal-window-title" :title="text.title" :sub="text.appeal" :hint="text.intro">
+        <template #picture>
+          <span class="glim-window-logo glim-tile-paypal-own"><BrandMark :svg="PAYPAL_SVG" /></span>
+        </template>
+      </WindowLead>
       <div class="glim-give-body glim-give-body--scroll">
-        <p class="glim-give-appeal">{{ text.appeal }}</p>
-        <p class="glim-give-intro">{{ text.intro }}</p>
-
         <div class="glim-give-group">
           <span id="paypal-frequency" class="glim-eyebrow">{{ text.frequencyLabel }}</span>
           <slot
@@ -132,8 +131,8 @@ const type = (e: Event) => emit("update:typed", (e.target as HTMLInputElement).v
         <p v-if="status === 'failed'" class="glim-give-status glim-give-status--fail">{{ text.failed }}</p>
       </div>
 
-      <div class="glim-give-foot">
-        <Button :label="text.closeLabel" label-key="common.close" tone="neutral" @click="emit('close')" />
+      <div class="glim-modal-foot">
+        <Button :label="text.closeLabel" label-key="common.close" :glyph="IconClose" tone="neutral" @click="emit('close')" />
       </div>
     </div>
   </div>

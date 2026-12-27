@@ -220,6 +220,8 @@ export function ConfirmDialogPage() {
       <p className="lead">The window for a question whose answer needs more than a yes, such as a switch under it.</p>
       <Head file="react/ConfirmDialog.tsx" />
       <Demo name="ConfirmDelete" />
+      <p>With <code>picture</code> the question leads under a picture of what is about to happen, as in a <code>Window</code>.</p>
+      <Demo name="ConfirmPicture" />
       <Usage
         code={`import { useConfirm } from "@glimstone/react";
 
@@ -3811,6 +3813,8 @@ export function CryptoDonateDialogPage() {
       <p className="lead">The window for giving from a crypto wallet: the address on top, the currency and its network underneath.</p>
       <Head file="react/CryptoDonateDialog.tsx" />
       <Demo name="CryptoDonateDialogBasic" />
+      <p>The windows for Buy Me a Coffee and PayPal have their logo at the head as well.</p>
+      <Demo name="GivingWindows" />
       <Usage
         code={`import { CryptoDonateDialog } from "@glimstone/react";
 
@@ -3819,8 +3823,9 @@ export function CryptoDonateDialogPage() {
       <H2>Rules</H2>
       <ul>
         <li>Every network carries its own address, so a chain without a wallet behind it cannot be offered.</li>
-        <li>The currencies and the networks are drawn as buttons: the neutral button's fill and edge at rest, the accent with its sheen once chosen.</li>
-        <li>Under the pointer a currency lights up in its own colour. The chosen one keeps the accent.</li>
+        <li>The currencies and the networks are drawn as buttons: the neutral button's fill and edge at rest, the currency's own colour once chosen.</li>
+        <li>The picked currency's mark leads the window on a tile in its colour. The appeal stands under the title, and how the payment runs is in the (i).</li>
+        <li>Under the pointer a currency lights up in its own colour and keeps it once chosen.</li>
         <li>The address stands above its text as a QR code, dark on white in every theme.</li>
         <li>A currency whose id names one of the core's marks wears it above its ticker. <code>renderQr</code> and <code>renderMark</code> draw an app's own instead.</li>
       </ul>

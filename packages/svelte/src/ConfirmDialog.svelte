@@ -7,6 +7,8 @@
     title: string;
     /** The question or explanation, also the dialog's accessible description. */
     message: string;
+    /** What is about to happen, drawn on a band. The question then leads under it in place of the title, and what follows it is the quieter line. */
+    picture?: Snippet;
     confirmLabel: string;
     /** Translation key behind `confirmLabel`, so the confirm button can pick
      *  a glyph. Optional: a caller passing a composed or data label has none. */
@@ -41,6 +43,7 @@
   import Button from "./Button.svelte";
   import ConfirmButton from "./ConfirmButton.svelte";
   import { IconCancel, IconClose } from "./glyphs.js";
+  import WindowLead from "./WindowLead.svelte";
 
   // The styled confirmation dialog that replaces window.confirm(): an anchored
   // header, a scrolling message and a footer with Cancel and Confirm. A backdrop
@@ -53,6 +56,7 @@
   let {
     title,
     message,
+    picture,
     confirmLabel,
     confirmLabelKey,
     confirmGlyph,
@@ -87,29 +91,34 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="confirmdialog-title"
-    aria-describedby="confirmdialog-message"
-    class="glim-modal-card glim-window--small"
+    aria-describedby={picture && !split.detail ? undefined : "confirmdialog-message"}
+    class={`glim-modal-card ${picture ? "glim-window glim-window--picture" : "glim-window--small"}`}
   >
-    <div class="glim-modal-head">
-      <!-- The title is a heading badge that straddles the card's top edge
-           against the outer box, which does not scroll and so does not clip it. -->
-      <h2 id="confirmdialog-title" class="glim-modal-title">
-        <Badge tone="heading" size="heading" wrap>{title}</Badge>
-      </h2>
-      {#if closeLabel !== undefined}
-        <Button label={closeLabel} labelKey="common.close" glyph={IconClose} tone="neutral" onClick={onCancel} class="glim-modal-close" />
-      {/if}
-    </div>
-
-    <div class="glim-modal-body">
-      <div id="confirmdialog-message">
-        <p class="glim-modal-question">{split.question}</p>
-        {#if split.detail}<p class="glim-modal-text">{split.detail}</p>{/if}
+    {#if picture}
+      <WindowLead id="confirmdialog-title" subId="confirmdialog-message" {picture} title={split.question} sub={split.detail} />
+      {#if extra !== undefined}<div class="glim-modal-body glim-window-body">{@render extra()}</div>{/if}
+    {:else}
+      <div class="glim-modal-head">
+        <!-- The title is a heading badge that straddles the card's top edge
+             against the outer box, which does not scroll and so does not clip it. -->
+        <h2 id="confirmdialog-title" class="glim-modal-title">
+          <Badge tone="heading" size="heading" wrap>{title}</Badge>
+        </h2>
+        {#if closeLabel !== undefined}
+          <Button label={closeLabel} labelKey="common.close" glyph={IconClose} tone="neutral" onClick={onCancel} class="glim-modal-close" />
+        {/if}
       </div>
-      {#if extra !== undefined}
-        <div class="glim-modal-extra">{@render extra()}</div>
-      {/if}
-    </div>
+
+      <div class="glim-modal-body">
+        <div id="confirmdialog-message">
+          <p class="glim-modal-question">{split.question}</p>
+          {#if split.detail}<p class="glim-modal-text">{split.detail}</p>{/if}
+        </div>
+        {#if extra !== undefined}
+          <div class="glim-modal-extra">{@render extra()}</div>
+        {/if}
+      </div>
+    {/if}
 
     <div class="glim-modal-foot">
       <div {@attach watchButtonRowFit} class="glim-window-actions">

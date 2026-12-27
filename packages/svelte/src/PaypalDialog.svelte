@@ -52,8 +52,11 @@
 </script>
 
 <script lang="ts">
-  import Badge from "./Badge.svelte";
+  import { PAYPAL_SVG } from "@glimstone/core/appMarks";
+  import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
+  import { IconClose } from "./glyphs.js";
+  import WindowLead from "./WindowLead.svelte";
 
   // The window for PayPal: how often and how much in the house's own controls,
   // then PayPal's two buttons. The PayPal button opens PayPal's login popup; the
@@ -101,18 +104,15 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="paypal-window-title"
-    class="glim-modal-card glim-modal-card--wide"
+    class="glim-modal-card glim-window glim-window--picture"
   >
-    <div class="glim-modal-head">
-      <h2 id="paypal-window-title" class="glim-modal-title">
-        <Badge tone="heading" size="heading" wrap>{text.title}</Badge>
-      </h2>
-    </div>
+    <WindowLead id="paypal-window-title" title={text.title} sub={text.appeal} hint={text.intro}>
+      {#snippet picture()}
+        <span class="glim-window-logo glim-tile-paypal-own"><BrandMark svg={PAYPAL_SVG} /></span>
+      {/snippet}
+    </WindowLead>
 
     <div class="glim-give-body glim-give-body--scroll">
-      <p class="glim-give-appeal">{text.appeal}</p>
-      <p class="glim-give-intro">{text.intro}</p>
-
       <div class="glim-give-group">
         <span id="paypal-frequency" class="glim-eyebrow">{text.frequencyLabel}</span>
         {@render renderSelector({
@@ -167,8 +167,8 @@
       {#if status === "failed"}<p class="glim-give-status glim-give-status--fail">{text.failed}</p>{/if}
     </div>
 
-    <div class="glim-give-foot">
-      <Button label={text.closeLabel} labelKey="common.close" tone="neutral" onClick={onClose} />
+    <div class="glim-modal-foot">
+      <Button label={text.closeLabel} labelKey="common.close" glyph={IconClose} tone="neutral" onClick={onClose} />
     </div>
   </div>
 </div>

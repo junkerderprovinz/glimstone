@@ -32,6 +32,8 @@ export interface ConfirmOptions {
   /** Translation key behind confirmLabel, so the confirm button shows its glyph. */
   confirmLabelKey?: string;
   confirmGlyph?: JSX.Element;
+  /** What is about to happen, drawn on a band. The question then leads under it in place of the title, and what follows it is the quieter line. */
+  picture?: JSX.Element;
   /** A switch or two the answer needs, shown under the question. */
   extra?: JSX.Element;
   /** For an action that cannot be undone: Confirm asks once more before it answers. */
@@ -92,6 +94,7 @@ export function useConfirm(text: ConfirmText) {
             ref={dialog}
             title={text.title}
             message={p().message}
+            picture={p().picture}
             confirmLabel={p().confirmLabel ?? text.confirm}
             confirmLabelKey={p().confirmLabelKey}
             confirmGlyph={p().confirmGlyph}

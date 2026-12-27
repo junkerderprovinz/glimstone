@@ -1,0 +1,27 @@
+import { Show, type JSX } from "solid-js";
+import { InfoBubble } from "./InfoBubble.tsx";
+
+// The head of a window that asks: the picture on its band, the question under
+// it with its (i), and one quieter line.
+export function WindowLead(props: { id: string; subId?: string; picture: JSX.Element; title: JSX.Element; sub?: string; hint?: string }) {
+  return (
+    <>
+      <div class="glim-window-picture" aria-hidden="true">
+        {props.picture}
+      </div>
+      <div class="glim-window-ask">
+        <div class="glim-window-question-row">
+          <h2 id={props.id} class="glim-window-question">
+            {props.title}
+          </h2>
+          <Show when={props.hint}>{(tip) => <InfoBubble tip={tip()} />}</Show>
+        </div>
+        <Show when={props.sub}>
+          <p id={props.subId} class="glim-window-sub">
+            {props.sub}
+          </p>
+        </Show>
+      </div>
+    </>
+  );
+}

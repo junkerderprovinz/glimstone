@@ -42,9 +42,10 @@
   import { CRYPTO_MARKS } from "@glimstone/core/cryptoMarks";
   import { useLabelMode } from "./engines.svelte.js";
   import { css } from "./style.js";
-  import Badge from "./Badge.svelte";
   import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
+  import { IconClose } from "./glyphs.js";
+  import WindowLead from "./WindowLead.svelte";
 
   // The window for giving from a crypto wallet.
   //
@@ -75,6 +76,10 @@
   }
 </script>
 
+{#snippet mark(c: CryptoCoin)}
+  {#if renderMark}{@render renderMark(c)}{:else if MARKS[c.id]}<BrandMark svg={MARKS[c.id]!.svg} hover={MARKS[c.id]!.hover} />{/if}
+{/snippet}
+
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
   class="glim-modal-backdrop"
@@ -90,20 +95,15 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="cryptodonate-title"
-    class="glim-modal-card glim-modal-card--wide"
+    class="glim-modal-card glim-window glim-window--picture"
   >
-    <!-- Rule 15: the title is a badge straddling the top edge. No corner X,
-         since the footer already closes the window. -->
-    <div class="glim-modal-head">
-      <h2 id="cryptodonate-title" class="glim-modal-title">
-        <Badge tone="heading" size="heading" wrap>{text.title}</Badge>
-      </h2>
-    </div>
+    <WindowLead id="cryptodonate-title" title={text.title} sub={text.appeal} hint={text.intro}>
+      {#snippet picture()}
+        <span class="glim-window-logo" style={coin.tile && css({ "--tile": coin.tile.color, "--tile-ink": coin.tile.ink })}>{@render mark(coin)}</span>
+      {/snippet}
+    </WindowLead>
 
     <div class="glim-give-body glim-give-body--scroll">
-      <p class="glim-give-appeal">{text.appeal}</p>
-      <p class="glim-give-intro">{text.intro}</p>
-
       <div class="glim-give-well">
         {#if renderQr}
           {@render renderQr(network.address)}
@@ -169,7 +169,7 @@
             }`}
           >
             {#if showMark}
-              {#if renderMark}{@render renderMark(c)}{:else if MARKS[c.id]}<BrandMark svg={MARKS[c.id]!.svg} hover={MARKS[c.id]!.hover} />{/if}
+              {@render mark(c)}
             {/if}
             {#if showTicker}<span class="glim-give-ticker">{c.symbol}</span>{/if}
           </button>
@@ -177,8 +177,8 @@
       </div>
     </div>
 
-    <div class="glim-give-foot">
-      <Button label={text.closeLabel} labelKey="common.close" tone="neutral" onClick={onClose} />
+    <div class="glim-modal-foot">
+      <Button label={text.closeLabel} labelKey="common.close" glyph={IconClose} tone="neutral" onClick={onClose} />
     </div>
   </div>
 </div>

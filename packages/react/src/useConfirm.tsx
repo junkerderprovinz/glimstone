@@ -33,6 +33,8 @@ export interface ConfirmOptions {
   /** Translation key behind confirmLabel, so the confirm button shows its glyph. */
   confirmLabelKey?: string;
   confirmGlyph?: ReactNode;
+  /** What is about to happen, drawn on a band. The question then leads under it in place of the title, and what follows it is the quieter line. */
+  picture?: ReactNode;
   /** A switch or two the answer needs, shown under the question. */
   extra?: ReactNode;
   /** For an action that cannot be undone: Confirm asks once more before it answers. */
@@ -95,6 +97,7 @@ export function useConfirm(text: ConfirmText) {
           confirmGlyph={pending.confirmGlyph}
           cancelLabel={text.cancel}
           extra={pending.extra}
+          picture={pending.picture}
           confirmAsk={pending.confirmAsk}
           busy={busy}
           onConfirm={yes}

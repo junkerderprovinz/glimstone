@@ -2,9 +2,10 @@
 import { computed, shallowRef, type StyleValue } from "vue";
 import { hueVars, qrCode, type CryptoCoin, type CryptoNetwork, type TileMark } from "@glimstone/core";
 import { CRYPTO_MARKS } from "@glimstone/core/cryptoMarks";
-import Badge from "./Badge.vue";
 import BrandMark from "./BrandMark.vue";
 import Button from "./Button.vue";
+import { IconClose } from "./glyphs";
+import WindowLead from "./WindowLead.vue";
 import { useLabelMode } from "./engines";
 
 // The window for giving from a crypto wallet.
@@ -90,20 +91,18 @@ function networkClass(n: CryptoNetwork) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="cryptodonate-title"
-      class="glim-modal-card glim-modal-card--wide"
+      class="glim-modal-card glim-window glim-window--picture"
     >
-      <!-- Rule 15: the title is a badge straddling the top edge. No corner X,
-           since the footer already closes the window. -->
-      <div class="glim-modal-head">
-        <h2 id="cryptodonate-title" class="glim-modal-title">
-          <Badge tone="heading" size="heading" wrap>{{ text.title }}</Badge>
-        </h2>
-      </div>
-
+      <WindowLead id="cryptodonate-title" :title="text.title" :sub="text.appeal" :hint="text.intro">
+        <template #picture>
+          <span class="glim-window-logo" :style="coin.tile && { '--tile': coin.tile.color, '--tile-ink': coin.tile.ink }">
+            <slot name="mark" :coin="coin">
+              <BrandMark v-if="MARKS[coin.id]" :svg="MARKS[coin.id]!.svg" :hover="MARKS[coin.id]!.hover" />
+            </slot>
+          </span>
+        </template>
+      </WindowLead>
       <div class="glim-give-body glim-give-body--scroll">
-        <p class="glim-give-appeal">{{ text.appeal }}</p>
-        <p class="glim-give-intro">{{ text.intro }}</p>
-
         <div class="glim-give-well">
           <slot name="qr" :value="network.address">
             <!-- A camera reads dark modules on a light ground, so these two colours stay put in every theme. -->
@@ -172,8 +171,8 @@ function networkClass(n: CryptoNetwork) {
         </div>
       </div>
 
-      <div class="glim-give-foot">
-        <Button :label="text.closeLabel" label-key="common.close" tone="neutral" @click="emit('close')" />
+      <div class="glim-modal-foot">
+        <Button :label="text.closeLabel" label-key="common.close" :glyph="IconClose" tone="neutral" @click="emit('close')" />
       </div>
     </div>
   </div>

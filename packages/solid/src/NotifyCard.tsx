@@ -1,5 +1,6 @@
 import { createEffect, createMemo, createSignal, Index, Match, mergeProps, on, onCleanup, onMount, Show, Switch, type Accessor, type JSX } from "solid-js";
 import {
+  connectionTile,
   componentText,
   connectionTestFace,
   createNotifyCardFlow,
@@ -39,6 +40,7 @@ import { FieldRow } from "./FieldRow.tsx";
 import { FieldRowGroup } from "./FieldRowGroup.tsx";
 import { glyphFor, IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.tsx";
 import { NumberField } from "./NumberField.tsx";
+import { css } from "./style.ts";
 import { PasswordField } from "./PasswordField.tsx";
 import { PickerWindow } from "./PickerWindow.tsx";
 import { BrandMark } from "./ReadmeButton.tsx";
@@ -107,13 +109,21 @@ export function NotifyCard(props: NotifyCardProps) {
     const m = own.providers.entries.find((e) => e.id === kind)?.mark;
     return m ? <BrandMark svg={m.svg} /> : glyphFor(notifyGlyphKey(kind, keys()));
   };
+  const logo = (kind: NotifyKind) => {
+    const tile = connectionTile(own.providers.entries.find((e) => e.id === kind)?.mark);
+    return (
+      <span class={`glim-window-logo${tile.wordmark ? " glim-window-logo--wordmark" : ""}`} style={css(tile.style)}>
+        {tile.svg ? <BrandMark svg={tile.svg} /> : mark(kind)}
+      </span>
+    );
+  };
   const ctx: Ctx = { s, flow, own, keys, mark };
 
   function ask(id: string) {
     const c = s().channels.find((x) => x.id === id);
     if (!c) return;
     const q = notifyRemoval(own.text, c);
-    void confirm(q.message, { confirmLabel: q.confirm, confirmLabelKey: keys().remove }).then((yes) => {
+    void confirm(q.message, { picture: logo(c.kind), confirmLabel: q.confirm, confirmLabelKey: keys().remove }).then((yes) => {
       if (yes) void flow.remove(id);
     });
   }

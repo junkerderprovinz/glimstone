@@ -621,6 +621,21 @@ test.describe("ConfirmDialog", () => {
     expect(await dialog.evaluate((e) => e.getBoundingClientRect().width)).toBeCloseTo(400, 0);
   });
 
+  test("[dialog-picture] the question leads under its picture and names the window", async ({ page }) => {
+    await open(page, "/components/confirm-dialog");
+    await stage(page, "ConfirmPicture").getByRole("button", { name: "Delete with a picture" }).click();
+    const dialog = page.getByRole("dialog", { name: "Delete the snapshot from 14 October?" });
+    await expect(dialog).toHaveAccessibleDescription("The archive on the target stays.");
+    await expect(page.getByRole("button", { name: "Cancel" })).toBeFocused();
+    await expect(dialog.locator(".glim-window-sub")).toHaveText("The archive on the target stays.");
+    await expect(dialog.locator(".glim-badge--heading")).toHaveCount(0);
+    const card = (await dialog.boundingBox())!;
+    const band = (await dialog.locator(".glim-window-picture").boundingBox())!;
+    expect(band.width).toBeCloseTo(card.width, 0);
+    expect(card.width).toBeCloseTo(592, 0);
+    await expect(dialog.getByRole("heading")).toHaveCSS("font-size", "22px");
+  });
+
   test("[dialog-ask] Confirm asks once more before it answers", async ({ page }) => {
     await openDialog(page);
     const dialog = page.getByRole("dialog", { name: "Confirm" });
@@ -8735,9 +8750,10 @@ test.describe("NotifyCard", () => {
   test("[notify-remove] a channel goes only after a question that names it", async ({ page }) => {
     await open(page, "/components/notify-card");
     await row(page, "ntfy").getByRole("button", { name: "Remove channel" }).click();
-    const ask = page.getByRole("alertdialog").or(page.getByRole("dialog", { name: "Remove channel" }));
-    await expect(ask.locator(".glim-modal-question")).toHaveText("Remove ntfy?");
-    await expect(ask).toContainText("It stops sending right away.");
+    const ask = page.getByRole("dialog", { name: "Remove ntfy?" });
+    await expect(ask.locator(".glim-window-question")).toHaveText("Remove ntfy?");
+    await expect(ask.locator(".glim-window-sub")).toHaveText("It stops sending right away.");
+    await expect(ask.locator(".glim-window-picture > .glim-window-logo svg").first()).toBeAttached();
     await ask.getByRole("button", { name: "Remove channel" }).click();
     await expect(demo(page).locator("[data-notify-channel]")).toHaveCount(3);
     await expect(said(page)).toHaveText("Settings saved");
@@ -11860,6 +11876,32 @@ test.describe("CryptoDonateDialog", () => {
     await expect(sui).toContainText("SUI");
   });
 
+  test("[crypto-logo] the picked coin's mark leads the window on its own colour", async ({ page }) => {
+    await open(page, "/components/crypto-donate-dialog");
+    const logo = card(page).locator(".glim-window-picture > .glim-window-logo");
+    await expect(logo.locator("svg:visible")).toHaveCount(1);
+    await expect(logo).toHaveCSS("background-color", hexToRgb("#f7931a"));
+    await card(page).getByRole("option", { name: "ETH, Ether" }).click();
+    await expect(logo).toHaveCSS("background-color", hexToRgb("#627eea"));
+    await expect(logo).toHaveCSS("color", hexToRgb("#ffffff"));
+    await expect(logo.locator("svg:visible")).toHaveCount(1);
+  });
+
+  test("[give-logo] the coffee and PayPal windows lead with the provider's logo", async ({ page }) => {
+    await open(page, "/components/crypto-donate-dialog");
+    for (const [name, colour] of [["Buy Me a Coffee", "#ffdd00"], ["PayPal", "#ffffff"]] as const) {
+      await stage(page, "GivingWindows").getByRole("button", { name }).click();
+      const dialog = page.getByRole("dialog", { name, exact: true }).and(page.locator('[data-glim="CoffeeDialog"], [data-glim="PaypalDialog"]'));
+      const logo = dialog.locator(".glim-window-picture > .glim-window-logo");
+      await expect(logo.locator("svg")).toBeVisible();
+      await expect(logo).toHaveCSS("background-color", hexToRgb(colour));
+      await expect(dialog.locator(".glim-window-sub")).toContainText("Toss a coin to your knight.");
+      await expect(dialog.getByRole("img", { name: /^The payment runs through/ })).toBeVisible();
+      await dialog.getByRole("button", { name: "Close" }).click();
+      await expect(dialog).toHaveCount(0);
+    }
+  });
+
   test("[crypto-coin-own] a chosen coin fills with its own colour in every look", async ({ page }) => {
     const looks: Record<string, unknown>[] = [
       { rainbow: "on" },
@@ -11904,12 +11946,25 @@ test.describe("CryptoDonateDialog", () => {
     }
   });
 
+  test("[crypto-fits] at its full width and with an appeal of three lines it needs no scrolling either", async ({ page }) => {
+    for (const height of [950, 860]) {
+      await page.setViewportSize({ width: 1918, height });
+      await open(page, "/components/crypto-donate-dialog");
+      const sub = card(page).locator(".glim-window-sub");
+      await stage(page, "CryptoDonateDialogBasic").locator(".glim-modal-backdrop").evaluate((b) => (b.parentElement!.style.width = "40rem"));
+      await sub.evaluate((s) => (s.textContent = "Wirf deinem Ritter eine Währung zu. Das hilft mir wirklich und hält das Feuer in der Schmiede am Brennen. Alles, was ich baue, kostet nichts und zeigt keine Werbung."));
+      expect(await sub.evaluate((s) => Math.round(s.clientHeight / parseFloat(getComputedStyle(s).lineHeight)))).toBe(3);
+      const body = card(page).locator(".glim-give-body");
+      expect(await body.evaluate((b) => b.scrollHeight - b.clientHeight), `${height}px`).toBeLessThanOrEqual(1);
+    }
+  });
+
   test("[crypto-window-short] in a space too short for it the crypto window keeps its title and its foot inside", async ({ page }) => {
     await open(page, "/components/crypto-donate-dialog");
     const backdrop = stage(page, "CryptoDonateDialogBasic").locator(".glim-modal-backdrop");
     await backdrop.evaluate((b) => (b.parentElement!.style.height = "520px"));
     const room = (await backdrop.boundingBox())!;
-    const chip = (await card(page).locator(".glim-modal-title").boundingBox())!;
+    const chip = (await card(page).locator(".glim-window-question").boundingBox())!;
     const window = (await card(page).boundingBox())!;
     expect(chip.y).toBeGreaterThanOrEqual(room.y);
     expect(window.y + window.height).toBeLessThanOrEqual(room.y + room.height);

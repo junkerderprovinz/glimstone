@@ -17,8 +17,11 @@
 </script>
 
 <script lang="ts">
-  import Badge from "./Badge.svelte";
+  import { COFFEE_CUP_SVG } from "@glimstone/core/appMarks";
+  import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
+  import { IconClose } from "./glyphs.js";
+  import WindowLead from "./WindowLead.svelte";
 
   // The window for Buy Me a Coffee: the maker's own BMAC widget inside a house
   // window, so a donor pays without leaving the app.
@@ -47,24 +50,22 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="coffee-title"
-    class="glim-modal-card glim-modal-card--wide glim-modal-card--tall"
+    class="glim-modal-card glim-window glim-window--picture glim-modal-card--tall"
   >
-    <div class="glim-modal-head">
-      <h2 id="coffee-title" class="glim-modal-title">
-        <Badge tone="heading" size="heading" wrap>{text.title}</Badge>
-      </h2>
-    </div>
+    <WindowLead id="coffee-title" title={text.title} sub={text.appeal} hint={text.intro}>
+      {#snippet picture()}
+        <span class="glim-window-logo glim-tile-coffee"><BrandMark svg={COFFEE_CUP_SVG} /></span>
+      {/snippet}
+    </WindowLead>
 
     <div class="glim-give-body">
-      <p class="glim-give-appeal">{text.appeal}</p>
-      <p class="glim-give-intro">{text.intro}</p>
       <div class="glim-give-frame">
         <iframe src={widgetUrl} title={text.title} allow="payment" class="glim-give-iframe"></iframe>
       </div>
     </div>
 
-    <div class="glim-give-foot">
-      <Button label={text.closeLabel} labelKey="common.close" tone="neutral" onClick={onClose} />
+    <div class="glim-modal-foot">
+      <Button label={text.closeLabel} labelKey="common.close" glyph={IconClose} tone="neutral" onClick={onClose} />
     </div>
   </div>
 </div>

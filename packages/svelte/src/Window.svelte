@@ -45,9 +45,9 @@
   import { onMount } from "svelte";
   import { focusedAsker, leaveBehind, menuIsOpen, returnFocus, stackWindow, windowFocusTarget } from "@glimstone/core";
   import Badge from "./Badge.svelte";
-  import InfoBubble from "./InfoBubble.svelte";
   import { lift } from "./lift.js";
   import WindowFootRow from "./WindowFootRow.svelte";
+  import WindowLead from "./WindowLead.svelte";
 
   // The general window: a notch with the title, a body for anything and a foot
   // whose actions stand at the end. It owns the portal, its place on the stack,
@@ -116,14 +116,7 @@
       class={["glim-modal-card", "glim-window", size !== "normal" && `glim-window--${size}`, picture && "glim-window--picture", className].filter(Boolean).join(" ")}
     >
       {#if picture}
-        <div class="glim-window-picture" aria-hidden="true">{@render picture()}</div>
-        <div class="glim-window-ask">
-          <div class="glim-window-question-row">
-            <h2 id={titleId} class="glim-window-question">{#if drawn}{@render drawn()}{:else}{title}{/if}</h2>
-            {#if hint}<InfoBubble tip={hint} />{/if}
-          </div>
-          {#if sub}<p class="glim-window-sub">{sub}</p>{/if}
-        </div>
+        <WindowLead id={titleId} {picture} {title} {drawn} {sub} {hint} />
       {:else}
         <h2 id={titleId} class="glim-window-title">
           <Badge tone="heading" size="heading" wrap insetStart={5}>{#if drawn}{@render drawn()}{:else}{title}{/if}</Badge>

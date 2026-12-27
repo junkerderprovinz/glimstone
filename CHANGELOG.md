@@ -7,10 +7,19 @@ All notable changes to the GlimStone design language are documented here. Versio
 ## 🧩 Adopting apps
 
 - **A window that asks moves onto `picture`.** A question that deletes, moves or connects something passes a picture of it, or the service's logo, puts one line in `sub` and the rest in `hint`, and sets an option such as Don't ask again in `start` as a checkbox.
+- **The giving windows keep their props and change their markup.** An app that styled `.glim-give-appeal`, `.glim-give-intro` or `.glim-give-foot` drops those rules, since the classes are gone. A test that looks for a giving window's title finds it in `.glim-window-question`.
 
 ## ✨ Added
 
 - **A window can lead with a picture.** `picture` draws what is about to happen on a band across the top of the card, and the title stands under it as the question, with `sub` for one quieter line and `hint` for the (i) beside it. Such a window is 37rem wide and leaves the picture out on a screen under 30rem tall. On a phone `GlimSheet` takes `picture` and `sub` the same way.
+- **`confirm()` takes a picture too.** The question stands under it, and what follows the question becomes the quieter line. Without `picture` a confirmation looks as it did.
+- **A tile for a service's logo at the head of a window.** Put the mark in a `.glim-window-logo` with the service's tile class or `--tile` and `--tile-ink`, and add `.glim-window-logo--wordmark` for a wordmark. The core also exports `COFFEE_CUP_SVG` and `PAYPAL_SVG`.
+
+## 🎨 Design
+
+- **The giving windows lead with their logo.** Buy Me a Coffee, PayPal and the picked coin stand on a tile at the head of their window. The appeal is the line under the title, and how the payment runs is in the (i). On a short screen the logo and the QR code shrink before anything scrolls.
+- **Removing a connected service shows its logo.** The question in `NotifyCard` has the service's own mark over it.
+- **The buttons in a window's foot carry an 18px glyph.** They were 14px.
 
 ## 🌐 Translations
 
