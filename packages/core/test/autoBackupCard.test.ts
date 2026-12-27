@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import { AUTO_BACKUP_CARD_KEYS, AUTO_BACKUP_CARD_TEXT, AUTO_BACKUP_DEFAULTS, backupCount, backupCredentialsRow, backupGuard, backupKept, backupPasswordRow, backupShackle, backupSlots, backupStatusLine, dayUnit, nextBackup } from '../src/autoBackupCard.ts';
 import { componentText } from '../src/componentTexts.ts';
 
-test('a typed password can be set, and a set password can go', () => {
-  assert.deepEqual(backupPasswordRow(false, 'hunter2'), { canSave: true, canRemove: false });
-  assert.deepEqual(backupPasswordRow(true, ''), { canSave: false, canRemove: true });
-  assert.deepEqual(backupPasswordRow(false, ''), { canSave: false, canRemove: false });
+test('a password typed twice can be set, and a set password can go', () => {
+  assert.deepEqual(backupPasswordRow(false, true), { canSave: true, canRemove: false });
+  assert.deepEqual(backupPasswordRow(true, false), { canSave: false, canRemove: true });
+  assert.deepEqual(backupPasswordRow(false, false), { canSave: false, canRemove: false });
 });
 
 test('while the password is being written neither button takes a press', () => {
-  assert.deepEqual(backupPasswordRow(true, 'hunter2', true), { canSave: false, canRemove: false });
+  assert.deepEqual(backupPasswordRow(true, true, true), { canSave: false, canRemove: false });
 });
 
 test('the English words are the English table, with the field and the clock beside them', () => {

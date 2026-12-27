@@ -1,6 +1,5 @@
 import { useRef, useState, type ReactNode } from "react";
 import {
-  backupExportReady,
   backupExtension,
   backupFileName,
   backupImportQuestion,
@@ -174,7 +173,7 @@ export function BackupCard({
               label: text.export,
               labelKey: keys.export,
               primary: true,
-              disabled: !sealed && !backupExportReady(password, confirmed),
+              disabled: !sealed && !confirmed,
               onClick: () => runExport(sealed ? "" : password, sealed),
             },
           ]}
@@ -194,6 +193,7 @@ export function BackupCard({
                   autoComplete="new-password"
                   text={text.passwordField}
                   confirm
+                  optional
                   onConfirmedChange={setConfirmed}
                   onChange={(e) => setPassword(e.currentTarget.value)}
                 />

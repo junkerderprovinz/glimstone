@@ -36,9 +36,9 @@ export function autoBackupCardText(w: ComponentWords): AutoBackupCardText {
 
 export const AUTO_BACKUP_CARD_TEXT: AutoBackupCardText = autoBackupCardText(en);
 
-/** What the password buttons can do: set a typed password, or take the set one away. */
-export function backupPasswordRow(locked: boolean, typed: string, busy = false): { canSave: boolean; canRemove: boolean } {
-  return { canSave: typed !== "" && !busy, canRemove: locked && !busy };
+/** What the password buttons can do: set a password typed the same twice, or take the set one away. */
+export function backupPasswordRow(locked: boolean, confirmed: boolean, busy = false): { canSave: boolean; canRemove: boolean } {
+  return { canSave: confirmed && !busy, canRemove: locked && !busy };
 }
 
 /** How the copies are locked, which the protection band reads from. */

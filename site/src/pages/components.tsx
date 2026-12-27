@@ -2713,9 +2713,9 @@ export function PasswordFieldPage() {
       />
       <ul>
         <li>
-          With <code>confirm</code>, a second field with its own label stands under the first once the first holds a
-          character, and goes again, emptied, when the first is emptied. A slip of the finger then never becomes a
-          password nobody can sign in with.
+          With <code>confirm</code>, a second field with its own label stands under the first from the start, and
+          empties when the first is emptied. A slip of the finger then never becomes a password nobody can sign in
+          with. Where the password may stay empty, <code>optional</code> lets two empty fields agree.
         </li>
         <li>The empty second field asks for the password again in words, so it never reads as a secret already typed.</li>
         <li>

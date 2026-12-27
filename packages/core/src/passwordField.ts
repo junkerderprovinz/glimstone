@@ -1,7 +1,7 @@
-// A new password is typed twice ("The reveal eye" in the design language). The
-// second field stands once the first holds something, and the app sets the
-// password only while both agree, so a slip of the finger never becomes the
-// password nobody can sign in with.
+// A new password is typed twice ("The reveal eye" in the design language). Both
+// fields stand from the start, and the app sets the password only while they
+// agree, so a slip of the finger never becomes the password nobody can sign in
+// with.
 
 import { en } from "./componentLocales/en.ts";
 
@@ -20,16 +20,13 @@ export interface PasswordFieldText {
 export const PASSWORD_FIELD_TEXT: PasswordFieldText = en.passwordField;
 
 export interface PasswordConfirmView {
-  /** The second field stands. */
-  shown: boolean;
   /** The second field holds something other than the first, so its line says so. */
   mismatch: boolean;
-  /** Both hold the same password, and the app may set it. */
+  /** Both hold the same password, and the app may go on with it. */
   confirmed: boolean;
 }
 
-/** What a field that asks twice shows for the password and its repetition. */
-export function passwordConfirmView(password: string, repeat: string): PasswordConfirmView {
-  const shown = password !== "";
-  return { shown, mismatch: shown && repeat !== "" && repeat !== password, confirmed: shown && repeat === password };
+/** What a field that asks twice says about the password and its repetition. An optional one may stay empty in both. */
+export function passwordConfirmView(password: string, repeat: string, optional = false): PasswordConfirmView {
+  return { mismatch: repeat !== "" && repeat !== password, confirmed: repeat === password && (optional || password !== "") };
 }

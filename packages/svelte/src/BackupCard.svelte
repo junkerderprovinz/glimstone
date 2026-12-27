@@ -33,7 +33,6 @@
 
 <script lang="ts">
   import {
-  backupExportReady,
   backupExtension,
   backupFileName,
   backupImportQuestion,
@@ -162,7 +161,7 @@
           label: text.export,
           labelKey: keys.export,
           primary: true,
-          disabled: !sealed && !backupExportReady(password, confirmed),
+          disabled: !sealed && !confirmed,
           onClick: () => runExport(sealed ? "" : password, sealed),
         },
       ]}
@@ -176,7 +175,7 @@
       {#if !sealed}
         <p class="glim-modal-text">{text.exportHint}</p>
         <FieldRow label={text.password}>
-          <PasswordField bind:value={password} autocomplete="new-password" text={text.passwordField} confirm onConfirmedChange={(c) => (confirmed = c)} />
+          <PasswordField bind:value={password} autocomplete="new-password" text={text.passwordField} confirm optional onConfirmedChange={(c) => (confirmed = c)} />
         </FieldRow>
       {/if}
     </Window>

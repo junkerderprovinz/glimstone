@@ -1,6 +1,5 @@
 import { createSignal, For, mergeProps, onCleanup, onMount, Show, type JSX } from "solid-js";
 import {
-  backupExportReady,
   backupExtension,
   backupFileName,
   backupImportQuestion,
@@ -163,7 +162,7 @@ export function BackupCard(props: BackupCardProps) {
               label: merged.text.export,
               labelKey: keys().export,
               primary: true,
-              disabled: !sealed() && !backupExportReady(password(), confirmed()),
+              disabled: !sealed() && !confirmed(),
               onClick: () => runExport(sealed() ? "" : password(), sealed()),
             },
           ]}
@@ -182,6 +181,7 @@ export function BackupCard(props: BackupCardProps) {
                 autocomplete="new-password"
                 text={merged.text.passwordField}
                 confirm
+                optional
                 onConfirmedChange={setConfirmed}
                 onInput={(e) => setPassword(e.currentTarget.value)}
               />

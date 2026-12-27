@@ -100,11 +100,6 @@ export function backupImportQuestion(asked: BackupAsked, text: BackupCardText, c
   return checked ? null : fill(text.importAsk, { file: asked.file.name });
 }
 
-/** An export goes without a password, or once the password has been typed the same twice. */
-export function backupExportReady(password: string, confirmed: boolean): boolean {
-  return password === "" || confirmed;
-}
-
 /** Hands the export to the browser as a download. */
 export function saveBackupFile(name: string, data: string | Blob): void {
   const blob = typeof data === "string" ? new Blob([data], { type: "application/json" }) : data;

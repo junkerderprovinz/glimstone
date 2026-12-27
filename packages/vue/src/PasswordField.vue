@@ -25,10 +25,12 @@ const props = withDefaults(
     error?: string;
     /** A quiet line under the field that only informs, such as a hint about the value. An error takes its place. */
     note?: string;
-    /** Asks for the password again in a second field, which stands once the first holds something. */
+    /** Asks for the password again in a second field. */
     confirm?: boolean;
+    /** With `confirm`: the password may stay empty, and two empty fields agree. */
+    optional?: boolean;
   }>(),
-  { disabled: false, confirm: false },
+  { disabled: false, confirm: false, optional: false },
 );
 const value = defineModel<string>({ default: "" });
 const emit = defineEmits<{
@@ -46,14 +48,11 @@ const own = useId();
 const id = computed(() => (attrs.id as string | undefined) ?? own);
 const quiet = computed(() => fieldNoteView(props.note, props.error, id.value, attrs["aria-describedby"] as string | undefined));
 const err = computed(() => fieldErrorView(props.error, id.value, quiet.value.describedBy));
-const view = computed(() => passwordConfirmView(value.value, repeat.value));
+const view = computed(() => passwordConfirmView(value.value, repeat.value, props.optional));
 const mismatch = computed(() => fieldErrorView(view.value.mismatch ? words.value.mismatch : undefined, `${id.value}-confirm`));
-watch(
-  () => view.value.shown,
-  (on) => {
-    if (!on) repeat.value = "";
-  },
-);
+watch(value, (password) => {
+  if (!password) repeat.value = "";
+});
 watch(
   () => props.confirm && view.value.confirmed,
   (confirmed) => emit("confirmedChange", confirmed),
@@ -84,7 +83,7 @@ defineExpose({ input });
   </span>
   <FieldErrorLine :id="err.errorId" :error="error" />
   <span v-if="quiet.noteId" :id="quiet.noteId" class="glim-field-note">{{ note }}</span>
-  <span v-if="confirm && view.shown" class="glim-secret-confirm">
+  <span v-if="confirm" class="glim-secret-confirm">
     <label :for="`${id}-confirm`" class="glim-secret-confirm-label">{{ words.confirm }}</label>
     <span :class="['glim-secret-confirm-box', widthClass]">
       <span class="glim-secret">

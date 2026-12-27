@@ -3,25 +3,28 @@ import assert from 'node:assert/strict';
 import { PASSWORD_FIELD_TEXT, passwordConfirmView } from '../src/passwordField.ts';
 import { signInTextEn } from '../src/signIn.ts';
 
-test('an empty password asks for nothing again and cannot be set', () => {
-  assert.deepEqual(passwordConfirmView('', ''), { shown: false, mismatch: false, confirmed: false });
+test('two empty fields say nothing and set nothing', () => {
+  assert.deepEqual(passwordConfirmView('', ''), { mismatch: false, confirmed: false });
 });
 
-test('the second field stands from the first character, without a complaint while it is empty', () => {
-  assert.deepEqual(passwordConfirmView('h', ''), { shown: true, mismatch: false, confirmed: false });
+test('an empty second field is no complaint yet', () => {
+  assert.deepEqual(passwordConfirmView('hunter22', ''), { mismatch: false, confirmed: false });
 });
 
 test('a repetition that differs is a mismatch and keeps the password from being set', () => {
-  assert.deepEqual(passwordConfirmView('hunter22', 'hunter2'), { shown: true, mismatch: true, confirmed: false });
-  assert.deepEqual(passwordConfirmView('hunter22', 'Hunter22'), { shown: true, mismatch: true, confirmed: false });
+  assert.deepEqual(passwordConfirmView('hunter22', 'hunter2'), { mismatch: true, confirmed: false });
+  assert.deepEqual(passwordConfirmView('hunter22', 'Hunter22'), { mismatch: true, confirmed: false });
+  assert.deepEqual(passwordConfirmView('', 'hunter22'), { mismatch: true, confirmed: false });
 });
 
 test('the same password twice may be set', () => {
-  assert.deepEqual(passwordConfirmView('hunter22', 'hunter22'), { shown: true, mismatch: false, confirmed: true });
+  assert.deepEqual(passwordConfirmView('hunter22', 'hunter22'), { mismatch: false, confirmed: true });
 });
 
-test('a repetition left over from an emptied first field hides with it', () => {
-  assert.deepEqual(passwordConfirmView('', 'hunter22'), { shown: false, mismatch: false, confirmed: false });
+test('an optional password may stay empty, as long as both fields are', () => {
+  assert.deepEqual(passwordConfirmView('', '', true), { mismatch: false, confirmed: true });
+  assert.deepEqual(passwordConfirmView('', 'hunter22', true), { mismatch: true, confirmed: false });
+  assert.deepEqual(passwordConfirmView('hunter22', '', true), { mismatch: false, confirmed: false });
 });
 
 test("the sign-in card's reset form says what the field says", () => {

@@ -20,8 +20,10 @@ export interface PasswordFieldProps extends Omit<InputHTMLAttributes<HTMLInputEl
   error?: string;
   /** A quiet line under the field that only informs, such as a hint about the value. An error takes its place. */
   note?: string;
-  /** Asks for the password again in a second field, which stands once the first holds something. */
+  /** Asks for the password again in a second field. */
   confirm?: boolean;
+  /** With `confirm`: the password may stay empty, and two empty fields agree. */
+  optional?: boolean;
   /** Whether both fields hold the same password, each time that changes. Set password waits for true. */
   onConfirmedChange?: (confirmed: boolean) => void;
   /** Classes for the wrapper, which carries the field's width. */
@@ -29,7 +31,7 @@ export interface PasswordFieldProps extends Omit<InputHTMLAttributes<HTMLInputEl
   ref?: Ref<HTMLInputElement>;
 }
 
-export function PasswordField({ width, eyeAttrs, text, error, note, confirm = false, onConfirmedChange, className, ref, disabled, "aria-label": ariaLabel, "aria-describedby": describedBy, ...rest }: PasswordFieldProps) {
+export function PasswordField({ width, eyeAttrs, text, error, note, confirm = false, optional = false, onConfirmedChange, className, ref, disabled, "aria-label": ariaLabel, "aria-describedby": describedBy, ...rest }: PasswordFieldProps) {
   const words = { ...PASSWORD_FIELD_TEXT, ...text };
   const [shown, setShown] = useState(false);
   const [repeatShown, setRepeatShown] = useState(false);
@@ -40,8 +42,14 @@ export function PasswordField({ width, eyeAttrs, text, error, note, confirm = fa
   const id = rest.id ?? own;
   const quiet = fieldNoteView(note, error, id, describedBy);
   const err = fieldErrorView(error, id, quiet.describedBy);
-  const view = passwordConfirmView(rest.value === undefined ? typed : String(rest.value), repeat);
-  if (!view.shown && repeat) setRepeat("");
+  const password = rest.value === undefined ? typed : String(rest.value);
+  const view = passwordConfirmView(password, repeat, optional);
+  const empty = password === "";
+  const [wasEmpty, setWasEmpty] = useState(empty);
+  if (empty !== wasEmpty) {
+    setWasEmpty(empty);
+    if (empty) setRepeat("");
+  }
   const repeatId = `${id}-confirm`;
   const mismatch = fieldErrorView(view.mismatch ? words.mismatch : undefined, repeatId);
   const confirmed = confirm && view.confirmed;
@@ -75,7 +83,7 @@ export function PasswordField({ width, eyeAttrs, text, error, note, confirm = fa
           {note}
         </span>
       )}
-      {confirm && view.shown && (
+      {confirm && (
         <span className="glim-secret-confirm">
           <label htmlFor={repeatId} className="glim-secret-confirm-label">
             {words.confirm}

@@ -75,12 +75,13 @@ const credentials = defineModel<boolean | undefined>("credentials", { default: u
 
 const keys = computed<AutoBackupCardLabelKeys>(() => ({ ...AUTO_BACKUP_CARD_KEYS, ...props.labelKeys }));
 const typed = ref("");
+const confirmed = ref(false);
 const busy = ref(false);
 const refused = ref<string | undefined>();
 // A count stays as typed while it is no count yet, so the field can be emptied and typed again.
 const days = ref<number | null | undefined>();
 const keep = ref<number | null | undefined>();
-const row = computed(() => backupPasswordRow(props.locked, typed.value, busy.value));
+const row = computed(() => backupPasswordRow(props.locked, confirmed.value, busy.value));
 const lockedBy = computed(() => ({ locked: props.locked, passwordCall: !!props.onPassword, sealed: props.sealed }));
 const carry = computed(() => backupCredentialsRow(!!credentials.value, lockedBy.value, props.text));
 const guard = computed(() => backupGuard(lockedBy.value, credentials.value === undefined ? undefined : carry.value.checked, props.text, props.app));
@@ -218,7 +219,7 @@ const fitRow = leavingRef(watchButtonRowFit);
           @confirm="lock('')"
         />
         <span v-else class="glim-backup-password">
-          <PasswordField v-model="typed" autocomplete="new-password" :aria-label="text.password" :text="text.passwordField" :error="refused" />
+          <PasswordField v-model="typed" confirm :aria-label="text.password" :placeholder="text.password" :text="text.passwordField" :error="refused" @confirmed-change="confirmed = $event" />
           <Button :label="text.passwordSave" :label-key="keys.save" :busy="busy" :disabled="!row.canSave" @click="lock(typed)" />
         </span>
       </template>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import {
-  backupExportReady,
   backupExtension,
   backupFileName,
   backupImportQuestion,
@@ -155,7 +154,7 @@ const fitRow = leavingRef(watchButtonRowFit);
           label: text.export,
           labelKey: keys.export,
           primary: true,
-          disabled: !sealed && !backupExportReady(password, confirmed),
+          disabled: !sealed && !confirmed,
           onClick: () => runExport(sealed ? '' : password, sealed),
         },
       ]"
@@ -168,7 +167,7 @@ const fitRow = leavingRef(watchButtonRowFit);
       <template v-if="!sealed">
         <p class="glim-modal-text">{{ text.exportHint }}</p>
         <FieldRow :label="text.password">
-          <PasswordField v-model="password" :text="text.passwordField" confirm @confirmed-change="confirmed = $event" />
+          <PasswordField v-model="password" :text="text.passwordField" confirm optional @confirmed-change="confirmed = $event" />
         </FieldRow>
       </template>
     </Window>

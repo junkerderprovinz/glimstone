@@ -20,8 +20,10 @@ export interface PasswordFieldProps extends Omit<JSX.InputHTMLAttributes<HTMLInp
   error?: string;
   /** A quiet line under the field that only informs, such as a hint about the value. An error takes its place. */
   note?: string;
-  /** Asks for the password again in a second field, which stands once the first holds something. */
+  /** Asks for the password again in a second field. */
   confirm?: boolean;
+  /** With `confirm`: the password may stay empty, and two empty fields agree. */
+  optional?: boolean;
   /** Whether both fields hold the same password, each time that changes. Set password waits for true. */
   onConfirmedChange?: (confirmed: boolean) => void;
   /** Classes for the wrapper, which carries the field's width. */
@@ -36,6 +38,7 @@ export function PasswordField(props: PasswordFieldProps) {
     "error",
     "note",
     "confirm",
+    "optional",
     "onConfirmedChange",
     "class",
     "ref",
@@ -53,10 +56,12 @@ export function PasswordField(props: PasswordFieldProps) {
   const id = () => rest.id ?? fallback;
   const quiet = () => fieldNoteView(own.note, own.error, id(), own["aria-describedby"]);
   const err = () => fieldErrorView(own.error, id(), quiet().describedBy);
-  const view = () => passwordConfirmView(rest.value === undefined ? typed() : String(rest.value), repeat());
+  const password = () => (rest.value === undefined ? typed() : String(rest.value));
+  const view = () => passwordConfirmView(password(), repeat(), own.optional);
   const mismatch = () => fieldErrorView(view().mismatch ? words().mismatch : undefined, `${id()}-confirm`);
+  const empty = createMemo(() => password() === "");
   createEffect(() => {
-    if (!view().shown) setRepeat("");
+    if (empty()) setRepeat("");
   });
   // Through a memo the callback runs only when the answer changes. A parent that
   // keeps the answer in the same state as a controlled value would loop otherwise.
@@ -93,7 +98,7 @@ export function PasswordField(props: PasswordFieldProps) {
           </span>
         )}
       </Show>
-      <Show when={own.confirm && view().shown}>
+      <Show when={own.confirm}>
         <span class="glim-secret-confirm">
           <label for={`${id()}-confirm`} class="glim-secret-confirm-label">
             {words().confirm}

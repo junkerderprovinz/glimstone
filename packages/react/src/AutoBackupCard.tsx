@@ -111,13 +111,14 @@ export function AutoBackupCard({
 }: AutoBackupCardProps) {
   const keys: AutoBackupCardLabelKeys = { ...AUTO_BACKUP_CARD_KEYS, ...labelKeys };
   const [typed, setTyped] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [refused, setRefused] = useState<string | undefined>();
   // A count stays as typed while it is no count yet, so the field can be emptied and typed again.
   const [days, setDays] = useState<string | null>(null);
   const [keep, setKeep] = useState<string | null>(null);
   const set = (part: Partial<AutoBackupSettings>) => onChange({ ...value, ...part });
-  const row = backupPasswordRow(locked, typed, busy);
+  const row = backupPasswordRow(locked, confirmed, busy);
   const lockedBy = { locked, passwordCall: !!onPassword, sealed };
   const carry = backupCredentialsRow(credentials, lockedBy, text);
   const guard = backupGuard(lockedBy, onCredentials ? carry.checked : undefined, text, app);
@@ -232,8 +233,10 @@ export function AutoBackupCard({
               <PasswordField
                 value={typed}
                 onChange={(e) => setTyped(e.currentTarget.value)}
-                autoComplete="new-password"
+                confirm
+                onConfirmedChange={setConfirmed}
                 aria-label={text.password}
+                placeholder={text.password}
                 text={text.passwordField}
                 error={refused}
               />

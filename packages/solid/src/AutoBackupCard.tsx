@@ -92,6 +92,7 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
   const merged = mergeProps({ failures: [], locked: false, sealed: true, credentials: false }, props);
   const keys = (): AutoBackupCardLabelKeys => ({ ...AUTO_BACKUP_CARD_KEYS, ...merged.labelKeys });
   const [typed, setTyped] = createSignal("");
+  const [confirmed, setConfirmed] = createSignal(false);
   const [busy, setBusy] = createSignal(false);
   const [refused, setRefused] = createSignal<string | undefined>();
   // A count stays as typed while it is no count yet, so the field can be emptied and typed again.
@@ -99,7 +100,7 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
   const [keep, setKeep] = createSignal<string | null>(null);
   const more = children(() => merged.children);
   const set = (part: Partial<AutoBackupSettings>) => merged.onChange({ ...merged.value, ...part });
-  const row = () => backupPasswordRow(merged.locked, typed(), busy());
+  const row = () => backupPasswordRow(merged.locked, confirmed(), busy());
   const lockedBy = () => ({ locked: merged.locked, passwordCall: !!merged.onPassword, sealed: merged.sealed });
   const carry = () => backupCredentialsRow(merged.credentials, lockedBy(), merged.text);
   const guard = () => backupGuard(lockedBy(), merged.onCredentials ? carry().checked : undefined, merged.text, merged.app);
@@ -249,8 +250,10 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
                 <PasswordField
                   value={typed()}
                   onInput={(e) => setTyped(e.currentTarget.value)}
-                  autocomplete="new-password"
+                  confirm
+                  onConfirmedChange={setConfirmed}
                   aria-label={merged.text.password}
+                  placeholder={merged.text.password}
                   text={merged.text.passwordField}
                   error={refused()}
                 />

@@ -88,12 +88,13 @@
 
   const keys = $derived<AutoBackupCardLabelKeys>({ ...AUTO_BACKUP_CARD_KEYS, ...labelKeys });
   let typed = $state("");
+  let confirmed = $state(false);
   let busy = $state(false);
   let refused = $state<string | undefined>();
   // A count stays as typed while it is no count yet, so the field can be emptied and typed again.
   let days = $state<number | null | undefined>();
   let keep = $state<number | null | undefined>();
-  const row = $derived(backupPasswordRow(locked, typed, busy));
+  const row = $derived(backupPasswordRow(locked, confirmed, busy));
   const lockedBy = $derived({ locked, passwordCall: !!onPassword, sealed });
   const carry = $derived(backupCredentialsRow(credentials, lockedBy, text));
   const guard = $derived(backupGuard(lockedBy, onCredentials ? carry.checked : undefined, text, app));
@@ -223,7 +224,7 @@
         <ConfirmButton label={text.passwordRemove} labelKey={keys.remove} verb="remove" text={text.confirmButton} disabled={!row.canRemove} onConfirm={() => lock("")} />
       {:else}
         <span class="glim-backup-password">
-          <PasswordField bind:value={typed} autocomplete="new-password" aria-label={text.password} text={text.passwordField} error={refused} />
+          <PasswordField bind:value={typed} confirm onConfirmedChange={(c) => (confirmed = c)} aria-label={text.password} placeholder={text.password} text={text.passwordField} error={refused} />
           <Button label={text.passwordSave} labelKey={keys.save} {busy} disabled={!row.canSave} onClick={() => lock(typed)} />
         </span>
       {/if}

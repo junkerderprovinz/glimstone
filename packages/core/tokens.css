@@ -5432,7 +5432,7 @@
     gap: var(--space-4) var(--space-6);
     min-width: 0;
   }
-  .glim-backup-password > .glim-secret {
+  .glim-backup-password > :is(.glim-secret, .glim-secret-confirm) {
     flex: 1 1 12rem;
     min-width: min(12rem, 100%);
     max-width: 16rem;
@@ -9830,6 +9830,7 @@
 
   /* Words for a screen reader alone, such as the "Copied" a copy button
      announces. */
+  .glim-backup-password .glim-secret-confirm-label,
   .glim-sr-only {
     position: absolute;
     width: 1px;

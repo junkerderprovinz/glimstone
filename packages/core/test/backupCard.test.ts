@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BACKUP_CARD_KEYS, BACKUP_CARD_TEXT, BackupPasswordError, backupExportReady, backupExtension, backupFileName, backupImportQuestion, backupSecret, isBackupPasswordError, readBackupFile, type BackupAsked } from '../src/backupCard.ts';
+import { BACKUP_CARD_KEYS, BACKUP_CARD_TEXT, BackupPasswordError, backupExtension, backupFileName, backupImportQuestion, backupSecret, isBackupPasswordError, readBackupFile, type BackupAsked } from '../src/backupCard.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 test("the file is named after the app and the day", () => {
@@ -9,15 +9,6 @@ test("the file is named after the app and the day", () => {
 
 test("an app's name with spaces or marks still makes a plain file name", () => {
   assert.equal(backupFileName('Castle Parcel!', new Date(2026, 0, 5)), 'castle-parcel-2026-01-05.json');
-});
-
-test('an export without a password goes at once', () => {
-  assert.equal(backupExportReady('', false), true);
-});
-
-test('a typed password waits until it is typed again the same', () => {
-  assert.equal(backupExportReady('castle-keep', false), false);
-  assert.equal(backupExportReady('castle-keep', true), true);
 });
 
 test('a password the file refuses is told apart from any other failure', () => {

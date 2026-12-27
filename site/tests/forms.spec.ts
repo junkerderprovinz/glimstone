@@ -525,8 +525,8 @@ test.describe("Form motion", () => {
     const first = stage(page, "PasswordFieldConfirm").locator('input[aria-label="New password"]');
     const second = stage(page, "PasswordFieldConfirm").getByLabel("Confirm password", { exact: true });
     const look = (field: Locator) => field.evaluate((e) => ({ size: parseFloat(getComputedStyle(e).fontSize), spacing: getComputedStyle(e).letterSpacing }));
-    await first.pressSequentially("hunter22");
     await expect(second).toHaveAttribute("placeholder", "Once more");
+    await first.pressSequentially("hunter22");
     const [typed, asking] = [await look(first), await look(second)];
     expect(typed.size).toBeCloseTo(asking.size * 1.15, 0);
     expect(typed.spacing).not.toBe(asking.spacing);

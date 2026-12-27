@@ -12,8 +12,10 @@
     error?: string;
     /** A quiet line under the field that only informs, such as a hint about the value. An error takes its place. */
     note?: string;
-    /** Asks for the password again in a second field, which stands once the first holds something. */
+    /** Asks for the password again in a second field. */
     confirm?: boolean;
+    /** With `confirm`: the password may stay empty, and two empty fields agree. */
+    optional?: boolean;
     /** Whether both fields hold the same password, each time that changes. Set password waits for true. */
     onConfirmedChange?: (confirmed: boolean) => void;
     /** Classes for the wrapper, which carries the field's width. */
@@ -42,6 +44,7 @@
     error,
     note,
     confirm = false,
+    optional = false,
     onConfirmedChange,
     class: className,
     ref = $bindable(null),
@@ -61,10 +64,12 @@
   const id = $derived(rest.id ?? own);
   const quiet = $derived(fieldNoteView(note, error, id, describedBy ?? undefined));
   const err = $derived(fieldErrorView(error, id, quiet.describedBy));
-  const view = $derived(passwordConfirmView(value == null ? "" : String(value), repeat));
+  const password = $derived(value == null ? "" : String(value));
+  const view = $derived(passwordConfirmView(password, repeat, optional));
   const mismatch = $derived(fieldErrorView(view.mismatch ? words.mismatch : undefined, `${id}-confirm`));
+  const empty = $derived(password === "");
   $effect(() => {
-    if (!view.shown) repeat = "";
+    if (empty) repeat = "";
   });
   const confirmed = $derived(confirm && view.confirmed);
   $effect(() => onConfirmedChange?.(confirmed));
@@ -90,7 +95,7 @@
 </span>
 <FieldErrorLine id={err.errorId} {error} />
 {#if quiet.noteId}<span id={quiet.noteId} class="glim-field-note">{note}</span>{/if}
-{#if confirm && view.shown}
+{#if confirm}
   <span class="glim-secret-confirm">
     <label for="{id}-confirm" class="glim-secret-confirm-label">{words.confirm}</label>
     <span class={["glim-secret-confirm-box", fieldWidthClass(width)].filter(Boolean).join(" ")}>
