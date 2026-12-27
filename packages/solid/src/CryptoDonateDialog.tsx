@@ -76,7 +76,7 @@ function CoinMark(props: { coin: CryptoCoin; renderMark?: (coin: CryptoCoin) => 
   );
 }
 
-// The chosen coin at the head of the window, on a tile in its own colour.
+// The chosen coin at the head of the window, on a band in its own colour.
 function CoinLogo(props: { coin: CryptoCoin; renderMark?: (coin: CryptoCoin) => JSX.Element }) {
   return (
     <span class="glim-window-logo" style={props.coin.tile && css({ "--tile": props.coin.tile.color, "--tile-ink": props.coin.tile.ink })}>

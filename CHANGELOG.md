@@ -13,12 +13,12 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **A window can lead with a picture.** `picture` draws what is about to happen on a band across the top of the card, and the title stands under it as the question, with `sub` for one quieter line and `hint` for the (i) beside it. Such a window is 37rem wide and leaves the picture out on a screen under 30rem tall. On a phone `GlimSheet` takes `picture` and `sub` the same way.
 - **`confirm()` takes a picture too.** The question stands under it, and what follows the question becomes the quieter line. Without `picture` a confirmation looks as it did.
-- **A tile for a service's logo at the head of a window.** Put the mark in a `.glim-window-logo` with the service's tile class or `--tile` and `--tile-ink`, and add `.glim-window-logo--wordmark` for a wordmark. The core also exports `COFFEE_LOGO_SVG` and `PAYPAL_LOGO_SVG`, each the mark with its lettering.
+- **A service's logo and colour at the head of a window.** A `.glim-window-logo` around the mark fills the band in the service's colour. Give it the service's tile class or `--tile` and `--tile-ink`, and add `.glim-window-logo--wordmark` for a wordmark. The core also exports `COFFEE_LOGO_SVG` and `PAYPAL_LOGO_SVG`, each the mark with its lettering.
 
 ## 🎨 Design
 
-- **The giving windows lead with their logo.** Buy Me a Coffee and PayPal stand at the head of their window in their own lettering, which takes the title's place, and the crypto window shows the picked coin over its title. The appeal is the line under that, and how the payment runs is in the (i). On a short screen the logo and the QR code shrink before anything scrolls.
-- **Removing a connected service shows its logo.** The question in `NotifyCard` has the service's own mark over it.
+- **The giving windows lead with their logo.** A band in the service's own colour runs across the head of the window. Buy Me a Coffee and PayPal stand on it in their own lettering, which takes the title's place, and the crypto window shows the picked coin there, over its title. The appeal is the line under that, and how the payment runs is in the (i). On a short screen the band and the QR code shrink before anything scrolls.
+- **Removing a connected service shows its logo.** The question in `NotifyCard` has the service's own mark and colour over it.
 - **The buttons in a window's foot carry an 18px glyph.** They were 14px. A foot short of room goes back to 14px before its buttons move closer together.
 
 ## 🌐 Translations

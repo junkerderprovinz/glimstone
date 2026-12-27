@@ -74,6 +74,16 @@ function noFramework() {
   test.beforeEach(({}, info) => test.skip(info.project.metadata.fw !== "react", "Built without a framework"));
 }
 
+/** A service's colour fills the head of its window from edge to edge. */
+async function expectLogoBand(dialog: Locator) {
+  const box = (sel: string) => dialog.locator(sel).evaluate((el) => {
+    const { x, y, width, height } = el.getBoundingClientRect();
+    return [x, y, width, height].map(Math.round);
+  });
+  expect(await box(".glim-window-logo")).toEqual(await box(".glim-window-picture"));
+  await expect(dialog.locator(".glim-window-logo")).toHaveCSS("border-radius", "0px");
+}
+
 const hexToRgb = (hex: string) => {
   const [r, g, b] = hex.slice(1).match(/../g)!.map((h) => parseInt(h, 16));
   return `rgb(${r}, ${g}, ${b})`;
@@ -8754,6 +8764,7 @@ test.describe("NotifyCard", () => {
     await expect(ask.locator(".glim-window-question")).toHaveText("Remove ntfy?");
     await expect(ask.locator(".glim-window-sub")).toHaveText("It stops sending right away.");
     await expect(ask.locator(".glim-window-picture > .glim-window-logo svg").first()).toBeAttached();
+    await expectLogoBand(ask);
     await ask.getByRole("button", { name: "Remove channel" }).click();
     await expect(demo(page).locator("[data-notify-channel]")).toHaveCount(3);
     await expect(said(page)).toHaveText("Settings saved");
@@ -11881,6 +11892,7 @@ test.describe("CryptoDonateDialog", () => {
     const logo = card(page).locator(".glim-window-picture > .glim-window-logo");
     await expect(logo.locator("svg:visible")).toHaveCount(1);
     await expect(logo).toHaveCSS("background-color", hexToRgb("#f7931a"));
+    await expectLogoBand(card(page));
     await card(page).getByRole("option", { name: "ETH, Ether" }).click();
     await expect(logo).toHaveCSS("background-color", hexToRgb("#627eea"));
     await expect(logo).toHaveCSS("color", hexToRgb("#ffffff"));
@@ -11895,8 +11907,7 @@ test.describe("CryptoDonateDialog", () => {
       const logo = dialog.locator(".glim-window-picture > .glim-window-logo");
       await expect(logo.locator("svg")).toBeVisible();
       await expect(logo).toHaveCSS("background-color", hexToRgb(colour));
-      const box = (await logo.boundingBox())!;
-      expect(box.width).toBeGreaterThan(2 * box.height);
+      await expectLogoBand(dialog);
       const heading = dialog.getByRole("heading", { name, exact: true });
       expect((await heading.boundingBox())!.width).toBeLessThanOrEqual(1);
       const line = dialog.locator(".glim-window-sub");

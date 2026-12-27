@@ -8389,23 +8389,25 @@
   .glim-window--picture > .glim-modal-foot { padding-inline: var(--space-10); }
   /* The box, and not its press area, lines up with the question. */
   .glim-window--picture .glim-window-start > .glim-checkbox { margin-inline-start: calc(-1 * var(--space-3)); }
-  /* A window about one service shows that service's logo there, on a tile in
-     the brand's colours, as its row and its tile in a picker do. */
+  /* A window about one service shows that service's logo there, and the band
+     takes the brand's colour from edge to edge. */
+  .glim-window-picture:has(> .glim-window-logo) {
+    place-items: stretch;
+    min-height: 9rem;
+    padding: 0;
+  }
   .glim-window-picture > .glim-window-logo {
     display: grid;
     place-items: center;
-    width: 6.5rem;
-    height: 6.5rem;
-    border-radius: var(--radius-card);
+    width: auto;
     background-color: var(--tile, var(--accent));
     color: var(--tile-ink, var(--accent-contrast));
-    box-shadow: inset 0 0 0 1px var(--tile-edge, transparent), var(--elevation-bare);
+    box-shadow: inset 0 -1px 0 0 var(--tile-edge, transparent);
     --mark-ink: currentColor;
     --mark-cut: var(--tile, var(--accent));
   }
-  .glim-window-logo svg { width: 3.75rem; height: 3.75rem; }
-  .glim-window-logo--wordmark svg { width: 12.5rem; height: 2.75rem; }
-  .glim-window-picture > .glim-window-logo--wordmark { width: min(15rem, 100%); }
+  .glim-window-logo svg { width: 4.5rem; height: 4.5rem; }
+  .glim-window-logo--wordmark svg { width: 15rem; height: 3.25rem; }
   .glim-window-logo .glim-mark-rest { display: none; }
   .glim-window-logo .glim-mark-hover { display: grid; place-items: center; }
   .glim-window--picture > .glim-window-body:empty { display: none; }
@@ -8414,10 +8416,8 @@
   .glim-window--picture:has(> .glim-give-body) { max-height: 100%; }
   @media (max-height: 58rem) {
     .glim-window--picture:has(> .glim-give-body) { --give-rest: 44rem; }
-    .glim-window--picture:has(> .glim-give-body) > .glim-window-picture { min-height: 0; padding-block: var(--space-8); }
-    .glim-window--picture:has(> .glim-give-body) .glim-window-logo { height: 4.5rem; }
-    .glim-window--picture:has(> .glim-give-body) .glim-window-logo:not(.glim-window-logo--wordmark) { width: 4.5rem; }
-    .glim-window--picture:has(> .glim-give-body) .glim-window-logo:not(.glim-window-logo--wordmark) svg { width: 2.75rem; height: 2.75rem; }
+    .glim-window--picture:has(> .glim-give-body) > .glim-window-picture { min-height: 6.5rem; }
+    .glim-window--picture:has(> .glim-give-body) .glim-window-logo:not(.glim-window-logo--wordmark) svg { width: 3.25rem; height: 3.25rem; }
   }
   @media (max-height: 30rem) {
     .glim-window-picture { display: none; }

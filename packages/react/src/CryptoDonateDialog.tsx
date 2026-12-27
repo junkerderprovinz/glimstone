@@ -73,7 +73,7 @@ function CoinMark({ coin, renderMark }: { coin: CryptoCoin; renderMark?: (coin: 
   return mark ? <BrandMark svg={mark.svg} hover={mark.hover} /> : null;
 }
 
-// The chosen coin at the head of the window, on a tile in its own colour.
+// The chosen coin at the head of the window, on a band in its own colour.
 function CoinLogo({ coin, renderMark }: { coin: CryptoCoin; renderMark?: (coin: CryptoCoin) => ReactNode }) {
   return (
     <span className="glim-window-logo" style={coin.tile && ({ "--tile": coin.tile.color, "--tile-ink": coin.tile.ink } as CSSProperties)}>
