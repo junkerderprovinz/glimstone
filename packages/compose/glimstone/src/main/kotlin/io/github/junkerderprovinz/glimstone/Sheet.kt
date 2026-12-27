@@ -153,6 +153,8 @@ fun GlimSheet(
         val pull = rememberDraggableState { delta -> drag = (drag + delta).coerceAtLeast(0f) }
 
         BoxWithConstraints(Modifier.fillMaxSize()) {
+            // A screen too short for the picture keeps the question and the foot in view.
+            val band = picture?.takeIf { maxHeight >= 480.dp }
             Box(
                 Modifier
                     .fillMaxSize()
@@ -179,8 +181,6 @@ fun GlimSheet(
                     .pointerInput(Unit) {},
             ) {
                 Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))) {
-                    // A screen too short for the picture keeps the question and the foot in view.
-                    val band = picture?.takeIf { maxHeight >= 480.dp }
                     Column(
                         if (band != null) {
                             Modifier
