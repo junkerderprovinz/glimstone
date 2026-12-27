@@ -1031,24 +1031,24 @@ object GlimPictures {
 
     val statusFail: GlimArtData by lazy {
         GlimArtData("status-fail", floatArrayOf(0f, 0f, 24f, 24f), scene = false, listOf(
-            ArtShape("M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12Z", stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, motion = ArtMotion.DRAW, matrix = floatArrayOf(0f, -1f, 1f, 0f, 0f, 24f)),
-            ArtShape("m9 9 6 6", stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, layer = 2, motion = ArtMotion.DRAW),
-            ArtShape("m15 9-6 6", stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, layer = 3, motion = ArtMotion.DRAW),
+            ArtShape("M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12Z", stroke = ArtPaint.Fail, width = 1.75f, roundCap = true, roundJoin = true, motion = ArtMotion.DRAW, matrix = floatArrayOf(0f, -1f, 1f, 0f, 0f, 24f)),
+            ArtShape("m9 9 6 6", stroke = ArtPaint.Fail, width = 1.75f, roundCap = true, roundJoin = true, layer = 2, motion = ArtMotion.DRAW),
+            ArtShape("m15 9-6 6", stroke = ArtPaint.Fail, width = 1.75f, roundCap = true, roundJoin = true, layer = 3, motion = ArtMotion.DRAW),
         ))
     }
 
     val statusOk: GlimArtData by lazy {
         GlimArtData("status-ok", floatArrayOf(0f, 0f, 24f, 24f), scene = false, listOf(
-            ArtShape("M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12Z", stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, motion = ArtMotion.DRAW, matrix = floatArrayOf(0f, -1f, 1f, 0f, 0f, 24f)),
-            ArtShape("m8 12.5 2.75 2.75L16 9.5", stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, layer = 2, motion = ArtMotion.DRAW),
+            ArtShape("M3 12A9 9 0 1 0 21 12A9 9 0 1 0 3 12Z", stroke = ArtPaint.Ok, width = 1.75f, roundCap = true, roundJoin = true, motion = ArtMotion.DRAW, matrix = floatArrayOf(0f, -1f, 1f, 0f, 0f, 24f)),
+            ArtShape("m8 12.5 2.75 2.75L16 9.5", stroke = ArtPaint.Ok, width = 1.75f, roundCap = true, roundJoin = true, layer = 2, motion = ArtMotion.DRAW),
         ))
     }
 
     val statusWarn: GlimArtData by lazy {
         GlimArtData("status-warn", floatArrayOf(0f, 0f, 24f, 24f), scene = false, listOf(
-            ArtShape("M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7 -3L13.7 4.2a2 2 0 0 0 -3.4 0Z", stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, part = 1),
-            ArtShape("M12 9.5v4", stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, layer = 2, motion = ArtMotion.DRAW),
-            ArtShape("M11.4 17A0.6 0.6 0 1 0 12.6 17A0.6 0.6 0 1 0 11.4 17Z", fill = ArtPaint.Current, stroke = ArtPaint.Current, width = 1.75f, roundCap = true, roundJoin = true, layer = 3, motion = ArtMotion.POP),
+            ArtShape("M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7 -3L13.7 4.2a2 2 0 0 0 -3.4 0Z", stroke = ArtPaint.Warn, width = 1.75f, roundCap = true, roundJoin = true, part = 1),
+            ArtShape("M12 9.5v4", stroke = ArtPaint.Warn, width = 1.75f, roundCap = true, roundJoin = true, layer = 2, motion = ArtMotion.DRAW),
+            ArtShape("M11.4 17A0.6 0.6 0 1 0 12.6 17A0.6 0.6 0 1 0 11.4 17Z", fill = ArtPaint.Warn, stroke = ArtPaint.Warn, width = 1.75f, roundCap = true, roundJoin = true, layer = 3, motion = ArtMotion.POP),
         ))
     }
 

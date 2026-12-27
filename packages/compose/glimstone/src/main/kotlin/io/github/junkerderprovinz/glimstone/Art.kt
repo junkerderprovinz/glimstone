@@ -38,7 +38,7 @@ import androidx.compose.ui.semantics.semantics
 import kotlin.math.min
 
 /** The colour a part of a picture takes from the theme. */
-enum class ArtPaint { Accent, AccentShade, Stone, StoneShade, Deep, Detail, Cut, Ok, OkShade, Current }
+enum class ArtPaint { Accent, AccentShade, Stone, StoneShade, Deep, Detail, Cut, Ok, OkShade, Warn, Fail, Current }
 
 /** The motions a part of a picture can carry, as bits. */
 object ArtMotion {
@@ -232,7 +232,7 @@ fun artScenePose(t: Float, motion: GlimMotion): ArtScenePose {
     return ArtScenePose(motion.artTilt * away, -1.25f * motion.artTilt * away, 1 - motion.artDepth * 3 * away)
 }
 
-/** The picture's colours, from the theme: the accent and its shade, the stone and its shade, the ground, the muted and full text, the settled green. */
+/** The theme's colour for each [ArtPaint]. */
 internal class ArtPalette(colors: GlimColors, current: Color) {
     private val light = colors.isLight
     private val accent = if (light) colors.accent else oklabMix(colors.accent, colors.accentInk)
@@ -251,6 +251,8 @@ internal class ArtPalette(colors: GlimColors, current: Color) {
             ArtPaint.Cut -> colors.stoneText
             ArtPaint.Ok -> colors.statusOkSolid
             ArtPaint.OkShade -> oklabMix(colors.statusOkSolid, Color.Black, 0.78f)
+            ArtPaint.Warn -> colors.statusWarnSolid
+            ArtPaint.Fail -> colors.statusFailSolid
             ArtPaint.Current -> current
         }
     }

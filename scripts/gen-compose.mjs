@@ -344,7 +344,7 @@ val GlimShape.nested: Float get() = if (card > ${fl(m.nestGap)}) card - ${fl(m.n
 // inherit down the tree as in CSS. The travel picture and the seal ride on
 // motion of their own, which only the web draws.
 const ART_SKIPPED = new Set(["flow", "seal"]);
-const ROLES = { accent: "Accent", "accent-shade": "AccentShade", stone: "Stone", "stone-shade": "StoneShade", deep: "Deep", detail: "Detail", cut: "Cut", ok: "Ok", "ok-shade": "OkShade" };
+const ROLES = { accent: "Accent", "accent-shade": "AccentShade", stone: "Stone", "stone-shade": "StoneShade", deep: "Deep", detail: "Detail", cut: "Cut", ok: "Ok", "ok-shade": "OkShade", warn: "Warn", fail: "Fail" };
 // The beat a glint waits, in art durations, by the place of its part among
 // the picture's children.
 const TWINKLE_BEATS = { 2: 1.1, 3: 2.3, 4: 3.1 };

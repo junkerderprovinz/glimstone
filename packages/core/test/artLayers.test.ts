@@ -29,6 +29,16 @@ test('every colour a picture may use has its token', () => {
   }
 });
 
+test('a state picture draws in the colour of its state', () => {
+  for (const state of ['ok', 'warn', 'fail']) {
+    const svg = readFileSync(new URL(`../art/status-${state}.svg`, import.meta.url), 'utf8');
+    assert.doesNotMatch(svg, /currentColor/, state);
+    assert.deepEqual(new Set([...svg.matchAll(/glim-art-(?:fill|stroke)-([a-z-]+)/g)].map((m) => m[1])), new Set([state]));
+    assert.match(CSS, new RegExp(`--art-${state}: var\\(--status-${state}-solid\\);`));
+    for (const kind of ['fill', 'stroke']) assert.ok(CSS.includes(`.glim-art-${kind}-${state} { ${kind}: var(--art-${state}); }`), `${kind} ${state}`);
+  }
+});
+
 test('on the light ramp a picture takes the accent pure and shades it toward its ink, not black', () => {
   const art = CSS.slice(CSS.indexOf('.glim-art {'), CSS.indexOf('}', CSS.indexOf('.glim-art {')));
   const accent = art.match(/--art-accent: (.+);/)![1];

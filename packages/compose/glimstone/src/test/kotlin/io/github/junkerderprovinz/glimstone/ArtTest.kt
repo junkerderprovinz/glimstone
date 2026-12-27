@@ -120,6 +120,17 @@ class ArtTest {
         assertEquals(GlimColors.Dark.stoneGround, palette[ArtPaint.Deep])
     }
 
+    @Test
+    fun aStatePictureDrawsInTheColourOfItsState() {
+        val colors = GlimColors.Light
+        val palette = ArtPalette(colors, colors.stoneText)
+        val states = mapOf("status-ok" to colors.statusOkSolid, "status-warn" to colors.statusWarnSolid, "status-fail" to colors.statusFailSolid)
+        for ((name, color) in states) {
+            val shapes = GlimPictures.byName.getValue(name).nodes.filterIsInstance<ArtShape>()
+            assertEquals(name, setOf(color), shapes.flatMap { listOfNotNull(it.fill, it.stroke) }.map { palette[it] }.toSet())
+        }
+    }
+
     private fun lightness(color: Color) = color.convert(ColorSpaces.Oklab).red.toDouble()
 
     @Test
