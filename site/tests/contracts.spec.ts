@@ -10514,6 +10514,25 @@ test.describe("SignInTile", () => {
     await expect(said(page)).toHaveText("Passkey removed.");
   });
 
+  test("[signin-tile-remove-password] the list of what goes with the password has its lead-in only when it lists something", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const isOpen = "Without a password the app is open to anyone who reaches its address.";
+    const ask = dialog(page, "Remove the password?");
+    await rowOf(page, "password").getByRole("button", { name: "Remove password" }).click();
+    await expect(ask.locator(".glim-signin-tile-text")).toHaveText(`${isOpen} These go with it:`);
+    await expect(ask.getByRole("listitem").first()).toHaveText("1 passkey");
+    await ask.getByRole("button", { name: "Cancel" }).click();
+
+    const name = "SignInTileOpen";
+    await footOf(page, name).getByRole("button", { name: "Set a password" }).click();
+    await demo(page, name).getByLabel("New password", { exact: true }).fill("a long enough one");
+    await demo(page, name).getByLabel("Confirm password", { exact: true }).fill("a long enough one");
+    await demo(page, name).getByRole("button", { name: "Save password" }).click();
+    await rowOf(page, "password", name).getByRole("button", { name: "Remove password" }).click();
+    await expect(ask.locator(".glim-signin-tile-text")).toHaveText(isOpen);
+    await expect(ask.getByRole("list")).toHaveCount(0);
+  });
+
   test("[signin-tile-rows] every sign-in list stands in connection rows: the kind's glyph or the service's mark on a tile, the name over a quiet line, the buttons at the end", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     await expect(demo(page).locator("[data-signin-card] .glim-list-row")).toHaveCount(0);

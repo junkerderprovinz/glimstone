@@ -660,7 +660,7 @@ function TileWindow(props: { ctx: Ctx }) {
           actions={[cancel(), act(text().password.remove, keys().removePassword, "remove-password", flow.removePassword)]}
         >
           <div class="glim-signin-tile-body">
-            <p class="glim-signin-tile-text">{text().password.removeText}</p>
+            <p class="glim-signin-tile-text">{goes().length > 0 ? `${text().password.removeText} ${text().password.removeGoes}` : text().password.removeText}</p>
             <Show when={goes().length > 0}>
               <ul class="glim-signin-tile-goes">
                 <For each={goes()}>{(g) => <li>{g}</li>}</For>

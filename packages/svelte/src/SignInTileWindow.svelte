@@ -103,7 +103,7 @@
   {@const goes = passwordGoes(text, lang, s)}
   <Window title={t.removeTitle} text={words} closeOnBackdrop={false} onClose={flow.close} actions={[cancel, act(t.remove, keys.removePassword, "remove-password", flow.removePassword)]}>
     <div class="glim-signin-tile-body">
-      <p class="glim-signin-tile-text">{t.removeText}</p>
+      <p class="glim-signin-tile-text">{goes.length > 0 ? `${t.removeText} ${t.removeGoes}` : t.removeText}</p>
       {#if goes.length > 0}
         <ul class="glim-signin-tile-goes">
           {#each goes as g (g)}<li>{g}</li>{/each}

@@ -153,7 +153,7 @@ const ownFields = computed<[SignInTileField, string][]>(() => [
     @close="flow.close()"
   >
     <div class="glim-signin-tile-body">
-      <p class="glim-signin-tile-text">{{ text.password.removeText }}</p>
+      <p class="glim-signin-tile-text">{{ goes.length > 0 ? `${text.password.removeText} ${text.password.removeGoes}` : text.password.removeText }}</p>
       <ul v-if="goes.length > 0" class="glim-signin-tile-goes">
         <li v-for="g in goes" :key="g">{{ g }}</li>
       </ul>

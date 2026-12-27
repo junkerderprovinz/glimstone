@@ -109,8 +109,10 @@ export interface SignInTileText {
     shortSaved: string;
     remove: string;
     removeTitle: string;
-    /** What the open app means, above the list of what goes with the password. */
+    /** What the open app means. */
     removeText: string;
+    /** Leads into the list of what goes with the password, after `removeText`. */
+    removeGoes: string;
     goes: { twoFactor: string; passkeys: Plural; services: string; tokens: Plural };
     removed: string;
   };
@@ -390,7 +392,8 @@ export const signInTileTextEn: SignInTileText = {
     shortSaved: "A longer one would be harder to guess.",
     remove: "Remove password",
     removeTitle: "Remove the password?",
-    removeText: "Without a password the app is open to anyone who reaches its address. These go with it:",
+    removeText: "Without a password the app is open to anyone who reaches its address.",
+    removeGoes: "These go with it:",
     goes: {
       twoFactor: "Two-factor authentication",
       passkeys: { one: "{count} passkey", other: "{count} passkeys" },

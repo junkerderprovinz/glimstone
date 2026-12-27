@@ -610,7 +610,7 @@ function TileWindow({ ctx, api, providers }: { ctx: Ctx; api: SignInApi; provide
     return (
       <Window title={t.removeTitle} text={words} closeOnBackdrop={false} onClose={flow.close} actions={[cancel, act(t.remove, keys.removePassword, "remove-password", flow.removePassword)]}>
         <div className="glim-signin-tile-body">
-          <p className="glim-signin-tile-text">{t.removeText}</p>
+          <p className="glim-signin-tile-text">{goes.length > 0 ? `${t.removeText} ${t.removeGoes}` : t.removeText}</p>
           {goes.length > 0 && (
             <ul className="glim-signin-tile-goes">
               {goes.map((g) => (
