@@ -8315,6 +8315,61 @@
     gap: inherit;
   }
 
+  /* A window that asks leads with a picture of what is about to happen, on a
+     band as wide as the card, and the question under it takes the notch's
+     place. One quieter line may follow it, and the rest waits in its (i). A
+     screen too short for the picture keeps the question and the foot in view. */
+  .glim-window--picture { overflow: hidden; }
+  .glim-window--picture:not(.glim-window--large, .glim-window--wide, .glim-window--full) { max-width: 37rem; }
+  .glim-window-picture {
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-height: 8.5rem;
+    padding: var(--space-10) var(--space-10) var(--space-8);
+    background-color: var(--stone-surface2);
+  }
+  .glim-window-picture > * { display: block; width: 8.5rem; }
+  .glim-window-picture svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .glim-window-ask {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-9) var(--space-10) 0;
+  }
+  .glim-window-question-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .glim-window-question {
+    margin: 0;
+    color: var(--stone-text);
+    font-size: var(--text-heading);
+    font-weight: var(--font-weight-strong);
+    line-height: 1.25;
+    letter-spacing: var(--tracking-status);
+    text-align: start;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .glim-window-sub {
+    margin: 0;
+    color: var(--stone-text-sub);
+    line-height: 1.45;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+  .glim-window--picture > .glim-window-body { padding-top: var(--space-8); }
+  .glim-window--picture > .glim-window-body:empty { display: none; }
+  @media (max-height: 30rem) {
+    .glim-window-picture { display: none; }
+  }
+  @media (max-width: 640px) {
+    .glim-window-ask { padding-inline: var(--space-9); }
+  }
+
   /* The context menu and the menus of the bar (ContextMenu, MenuBar). Both sit
      on the body, so no card or scroll box clips them, and a submenu is a menu
      of its own beside its row: inside the first one, that menu's scrolling

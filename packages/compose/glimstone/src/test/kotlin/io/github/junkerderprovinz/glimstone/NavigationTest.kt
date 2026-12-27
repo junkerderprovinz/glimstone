@@ -1,16 +1,20 @@
 package io.github.junkerderprovinz.glimstone
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -37,6 +41,7 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -161,6 +166,31 @@ class NavigationTest {
         compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Backups")).assertExists()
         compose.onNodeWithContentDescription("Backups").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
         compose.onNodeWithText("Nightly").assertExists()
+    }
+
+    @Test
+    fun aSheetWithAPictureAsksItsQuestionUnderThePicture() {
+        show {
+            GlimSheet(
+                true,
+                "Delete the backup Photos?",
+                {},
+                picture = { Box(Modifier.size(40.dp).testTag("backup")) },
+                sub = "It frees 12 GB.",
+            ) {}
+        }
+        compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Delete the backup Photos?")).assertExists()
+        compose.onAllNodesWithContentDescription("Delete the backup Photos?").assertCountEquals(0)
+        val question = compose.onNodeWithText("Delete the backup Photos?")
+        question.assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+        compose.onNodeWithText("It frees 12 GB.").assertExists()
+        val band = compose.onNodeWithTag(GlimSheetTags.PICTURE, useUnmergedTree = true).getBoundsInRoot()
+        val panel = compose.onNodeWithTag(GlimSheetTags.PANEL, useUnmergedTree = true).getBoundsInRoot()
+        compose.onNodeWithTag("backup", useUnmergedTree = true).assertExists()
+        assertEquals(panel.top.value, band.top.value, 0.5f)
+        assertEquals(panel.right.value - panel.left.value, band.right.value - band.left.value, 0.5f)
+        assert(band.bottom - band.top >= 136.dp)
+        assert(band.bottom <= question.getBoundsInRoot().top)
     }
 
     @Test

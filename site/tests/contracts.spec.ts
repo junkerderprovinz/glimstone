@@ -4138,6 +4138,88 @@ test.describe("Window", () => {
     await page.mouse.click(8, 400);
     await expect(columns(page)).toHaveCount(0);
   });
+
+  const picture = (page: Page) => page.getByRole("dialog", { name: "Delete the backup Photos?" });
+  const rem = (page: Page) => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  async function openPicture(page: Page) {
+    await open(page, "/components/window");
+    await stage(page, "WindowPicture").getByRole("button", { name: "Delete the backup" }).click();
+    await expect(picture(page)).toBeVisible();
+  }
+
+  test("[window-picture] a band as wide as the card leads it, and no notch is drawn", async ({ page }) => {
+    await openPicture(page);
+    const band = await picture(page).evaluate((card) => {
+      const el = card.querySelector(".glim-window-picture")!;
+      const c = card.getBoundingClientRect();
+      const b = el.getBoundingClientRect();
+      return {
+        first: card.firstElementChild === el,
+        edges: [b.left - c.left, c.right - b.right, b.top - c.top].map(Math.round),
+        height: b.height,
+        notches: card.querySelectorAll(".glim-badge--heading").length,
+      };
+    });
+    expect(band).toMatchObject({ first: true, edges: [0, 0, 0], notches: 0 });
+    expect(band.height).toBeGreaterThanOrEqual(8.5 * (await rem(page)) - 0.5);
+  });
+
+  test("[window-picture-question] the title stands under the picture as the question", async ({ page }) => {
+    await openPicture(page);
+    const question = picture(page).getByRole("heading", { name: "Delete the backup Photos?" });
+    await expect(question).toBeVisible();
+    const look = await question.evaluate((h) => {
+      const s = getComputedStyle(h);
+      const band = h.closest(".glim-window")!.querySelector(".glim-window-picture")!;
+      return {
+        size: parseFloat(s.fontSize) / parseFloat(getComputedStyle(document.documentElement).fontSize),
+        weight: s.fontWeight,
+        align: s.textAlign,
+        below: band.getBoundingClientRect().bottom <= h.getBoundingClientRect().top,
+      };
+    });
+    expect(look).toEqual({ size: 1.375, weight: "600", align: "start", below: true });
+  });
+
+  test("[window-picture-sub] one quieter line under the question, the rest in its (i)", async ({ page }) => {
+    await openPicture(page);
+    const question = picture(page).getByRole("heading", { name: "Delete the backup Photos?" });
+    const line = picture(page).getByText("It frees 12 GB, and the files on your disk stay.");
+    await expect(line).toBeVisible();
+    const [lineColour, questionColour] = await Promise.all([line, question].map((l) => l.evaluate((e) => getComputedStyle(e).color)));
+    expect(lineColour).not.toBe(questionColour);
+    const info = picture(page).getByRole("img", { name: "A backup holds copies only, so deleting it never touches your files." });
+    await expect(info).toBeVisible();
+    const [i, q] = await Promise.all([info.boundingBox(), question.boundingBox()]);
+    expect(i!.y + i!.height / 2).toBeGreaterThan(q!.y);
+    expect(i!.y + i!.height / 2).toBeLessThan(q!.y + q!.height);
+  });
+
+  test("[window-picture-width] a window with a picture is 37rem wide", async ({ page }) => {
+    await openPicture(page);
+    const width = (await picture(page).boundingBox())!.width;
+    expect(Math.abs(width - 37 * (await rem(page)))).toBeLessThanOrEqual(1);
+  });
+
+  test("[window-picture-short] the band is left out on a screen under 30rem tall", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 440 });
+    await openPicture(page);
+    await expect(picture(page).locator(".glim-window-picture")).toBeHidden();
+    await expect(picture(page).getByRole("heading", { name: "Delete the backup Photos?" })).toBeInViewport();
+    await expect(picture(page).getByRole("button", { name: "Delete" })).toBeInViewport();
+  });
+
+  test("[window-picture-option] Don't ask again stands in the foot, box first", async ({ page }) => {
+    await openPicture(page);
+    const option = picture(page).locator(".glim-modal-foot").getByRole("checkbox", { name: "Don't ask again" });
+    await expect(option).toBeVisible();
+    const order = await option.evaluate((b) => {
+      const box = b.querySelector(".glim-checkbox-box")!.getBoundingClientRect();
+      const words = b.lastElementChild!.getBoundingClientRect();
+      return getComputedStyle(b).direction === "rtl" ? box.left >= words.right - 1 : box.right <= words.left + 1;
+    });
+    expect(order).toBe(true);
+  });
 });
 
 test.describe("ContextMenu", () => {

@@ -2153,6 +2153,11 @@ export function WindowPage() {
       </p>
       <Head file="react/Window.tsx" />
       <Demo name="WindowColumns" />
+      <p>
+        A window that asks leads with a picture of what is about to happen, then the question, one quieter line and an
+        (i) for the rest. An option that goes with the answer stands in the foot.
+      </p>
+      <Demo name="WindowPicture" />
       <Usage
         code={`import { Window } from "@glimstone/react";
 

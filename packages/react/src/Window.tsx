@@ -1,7 +1,9 @@
 // The general window: a notch with the title, a body for anything and a foot
 // whose actions stand at the end. It owns the portal, its place on the stack,
 // Escape, the Tab trap and the focus, so a caller only mounts it and unmounts
-// it on onClose. The other props of a <div> go to the card.
+// it on onClose. The other props of a <div> go to the card. A `picture` turns
+// the window into one that asks: the picture leads on its band and the title
+// stands under it as the question.
 
 import { useId, useImperativeHandle, useLayoutEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { createPortal } from "react-dom";
@@ -16,6 +18,7 @@ import {
   portalTarget,
 } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
+import { InfoBubble } from "./InfoBubble.tsx";
 import { WindowFootRow, type WindowAction } from "./WindowFootRow.tsx";
 
 export type { WindowSize } from "@glimstone/core";
@@ -27,6 +30,12 @@ export interface WindowProps extends Omit<HTMLAttributes<HTMLDivElement>, "title
   title: string;
   /** Takes the words' place in the notch with markup, such as a count. `title` alone stays the name. */
   drawn?: ReactNode;
+  /** What is about to happen, drawn on a band above the question. */
+  picture?: ReactNode;
+  /** With a picture: one quieter line under the question. */
+  sub?: string;
+  /** With a picture: the explanation in the (i) beside the question. */
+  hint?: string;
   children: ReactNode;
   /** The foot's buttons, in reading order. Cancel or Close is added before
    *  them unless one of them is a way out itself. */
@@ -49,7 +58,7 @@ export interface WindowProps extends Omit<HTMLAttributes<HTMLDivElement>, "title
   ref?: Ref<HTMLDivElement>;
 }
 
-export function Window({ title, drawn, children, actions = [], start, size = "normal", text, closeOnBackdrop = true, onClose, className, ref, ...rest }: WindowProps) {
+export function Window({ title, drawn, picture, sub, hint, children, actions = [], start, size = "normal", text, closeOnBackdrop = true, onClose, className, ref, ...rest }: WindowProps) {
   const card = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => card.current!);
   const titleId = useId();
@@ -94,13 +103,30 @@ export function Window({ title, drawn, children, actions = [], start, size = "no
         aria-modal="true"
         aria-labelledby={drawn ? undefined : titleId}
         aria-label={drawn ? title : undefined}
-        className={["glim-modal-card", "glim-window", size !== "normal" && `glim-window--${size}`, className].filter(Boolean).join(" ")}
+        className={["glim-modal-card", "glim-window", size !== "normal" && `glim-window--${size}`, picture && "glim-window--picture", className].filter(Boolean).join(" ")}
       >
-        <h2 id={titleId} className="glim-window-title">
-          <Badge tone="heading" size="heading" wrap insetStart={5}>
-            {drawn ?? title}
-          </Badge>
-        </h2>
+        {picture ? (
+          <>
+            <div className="glim-window-picture" aria-hidden="true">
+              {picture}
+            </div>
+            <div className="glim-window-ask">
+              <div className="glim-window-question-row">
+                <h2 id={titleId} className="glim-window-question">
+                  {drawn ?? title}
+                </h2>
+                {hint && <InfoBubble tip={hint} />}
+              </div>
+              {sub && <p className="glim-window-sub">{sub}</p>}
+            </div>
+          </>
+        ) : (
+          <h2 id={titleId} className="glim-window-title">
+            <Badge tone="heading" size="heading" wrap insetStart={5}>
+              {drawn ?? title}
+            </Badge>
+          </h2>
+        )}
         <div className="glim-modal-body glim-window-body">{children}</div>
         <WindowFootRow actions={actions} start={start} text={text} onClose={leave} />
       </div>

@@ -683,6 +683,12 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "window-foot-start-above", when: "The start text is too long to stand beside the buttons", then: "It takes the foot's whole width on a line above them, and the buttons stay on one line." },
       { id: "window-foot-start-narrow", when: "The foot is narrower than the start text and the buttons together", then: "The start text moves above the buttons before any of them wraps." },
       { id: "window-foot-start-beside", when: "The start text fits beside the buttons", then: "It stays at the start of their line." },
+      { id: "window-picture", when: "The window brings a picture", then: "It stands first, on a band as wide as the card and flush with its corners, at least 8.5rem tall, and no notch is drawn." },
+      { id: "window-picture-question", when: "It has a picture", then: "The title stands under it as the question, at the start in the heading size (22px) at weight 600, and it is the window's name." },
+      { id: "window-picture-sub", when: "It has a line under the question and an explanation", then: "The line stands under the question in the quieter colour, and the explanation sits in an (i) beside the question." },
+      { id: "window-picture-width", when: "It has a picture and is no wider than a form", then: "It is 37rem wide." },
+      { id: "window-picture-short", when: "The screen is less than 30rem tall", then: "The band is left out, so the question and the foot stay in view." },
+      { id: "window-picture-option", when: "An option such as Don't ask again goes with the answer", then: "It stands as a checkbox at the start of the foot, the box first and its words after it." },
     ],
   },
   Pill: {

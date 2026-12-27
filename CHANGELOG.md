@@ -4,6 +4,14 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## Unreleased
 
+## 🧩 Adopting apps
+
+- **A window that asks moves onto `picture`.** A question that deletes, moves or connects something passes a picture of it, or the service's logo, puts one line in `sub` and the rest in `hint`, and sets an option such as Don't ask again in `start` as a checkbox.
+
+## ✨ Added
+
+- **A window can lead with a picture.** `picture` draws what is about to happen on a band across the top of the card, and the title stands under it as the question, with `sub` for one quieter line and `hint` for the (i) beside it. Such a window is 37rem wide and leaves the picture out on a screen under 30rem tall. On a phone `GlimSheet` takes `picture` and `sub` the same way.
+
 ## 🌐 Translations
 
 - **The soft tone step reads Dezent in German.** Leise is a word for volume, and the step sets how much of the tint shows. The other 41 languages already use a word for strength.
