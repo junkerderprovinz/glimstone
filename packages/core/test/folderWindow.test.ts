@@ -75,6 +75,19 @@ test('a place without a closing separator leads only to its own folders', () => 
   assert.equal(readOn('volume:wd2/a'), 'volume: wd2/a');
 });
 
+test("a path from a remote's root keeps its slash in the start and in every folder's path", () => {
+  assert.deepEqual(paths('nas:/srv/media'), ['nas:/', 'nas:/srv', 'nas:/srv/media']);
+  assert.equal(read('nas:/srv/media'), 'nas:/srv/media');
+  assert.equal(read('nas:/srv/media', 'Home NAS: /srv/media'), 'Home NAS: /srv/media');
+  assert.deepEqual(folderCrumbs('nas:/', 'Home NAS: /'), [{ label: 'Home NAS: /', path: 'nas:/', before: '' }]);
+});
+
+test("a path from a named remote's root starts with the place's name, its colon and the slash", () => {
+  assert.equal(readOn('nas:/'), 'Family NAS: /');
+  assert.equal(readOn('nas:/srv/media'), 'Family NAS: /srv/media');
+  assert.deepEqual(pathsOn('nas:/srv/media'), ['nas:/', 'nas:/srv', 'nas:/srv/media']);
+});
+
 test('a place on a plain folder leaves the path as written', () => {
   assert.equal(readOn('/mnt/user/backups'), '/mnt/user/backups');
 });

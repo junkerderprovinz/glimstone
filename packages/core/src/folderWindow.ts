@@ -68,17 +68,20 @@ export function folderPlaceOf<P extends { path: string }>(path: string, places: 
 /**
  * folderCrumbs cuts a path into the folders that lead to it. The head is a
  * place by its label, a remote with its colon, a drive or the root, and reads
- * as `shown` begins where the app names it otherwise.
+ * as `shown` begins where the app names it otherwise. A remote's own root keeps
+ * its slash, since `nas:srv` starts at the login's home and `nas:/srv` does not.
  */
 export function folderCrumbs(path: string, shown = "", places: readonly { path: string; label: string }[] = []): FolderCrumb[] {
   const place = folderPlaceOf(path, places);
-  const [, head = "", rest = ""] = place ? [path, place.path, path.slice(place.path.length)] : (REMOTE.exec(path) ?? LOCAL.exec(path) ?? []);
+  const [, start = "", rest = ""] = place ? [path, place.path, path.slice(place.path.length)] : (REMOTE.exec(path) ?? LOCAL.exec(path) ?? []);
+  const fromRoot = start.endsWith(":") && rest.startsWith("/");
+  const head = fromRoot ? `${start}/` : start;
   const byId = REMOTE.test(head);
   const sep = !byId && rest.includes("\\") ? "\\" : "/";
   const glue = !head || /[:\\/]$/.test(head) ? "" : sep;
   const names = rest.split(/[\\/]/).filter(Boolean);
 
-  let headLabel = place ? place.label + (head.endsWith(":") ? ":" : "") : head;
+  let headLabel = place ? place.label + (fromRoot ? ": /" : head.endsWith(":") ? ":" : "") : head;
   const tail = names.join("/");
   if (shown && (!tail || shown.endsWith(tail))) {
     headLabel = shown.slice(0, shown.length - tail.length).trimEnd();
