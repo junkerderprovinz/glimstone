@@ -8853,7 +8853,6 @@
   .glim-field-row[data-stacked] > .glim-field-row-name { flex-basis: 100%; }
   .glim-field-row[data-stacked]:not(:last-child) { padding-bottom: var(--space-4); }
   .glim-field-row[data-stacked] > :is(.glim-input, .glim-secret, .glim-select, .glim-combobox, .glim-date, .glim-tags, .glim-copy, .glim-path, .glim-slider, .glim-num-wrap, .glim-time, .glim-rate) { flex: 1 1 6rem; }
-  .glim-field-row[data-stacked] > .glim-sel { min-width: 100%; }
   .glim-field-row > .glim-select > div > .glim-select-trigger { width: 100%; }
   /* A slider in a row: the track in the line, its value after it in a column of its own. */
   .glim-field-row > .glim-slider {
@@ -9680,7 +9679,7 @@
     gap: var(--space-2) var(--space-6);
     min-width: 0;
   }
-  .glim-secret-confirm-label { margin-inline-end: auto; }
+  .glim-secret-confirm-label { margin-inline-end: auto; font-size: var(--text-body); }
   .glim-secret-confirm-box {
     display: block;
     width: 100%;

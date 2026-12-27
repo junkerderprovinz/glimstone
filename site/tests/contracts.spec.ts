@@ -2138,6 +2138,32 @@ test.describe("Selector", () => {
     await expect(page.getByRole("tooltip")).toHaveText("Always the dark theme");
   });
 
+  test("[sel-hug] a strip never holds a grid wider than its box", async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await open(page, "/components/selector");
+    const rows = stage(page, "SelectorOneRow").locator("[data-row]");
+    const widest = () => rows.evaluateAll((all) => Math.max(...all.map((r) => r.getBoundingClientRect().width)));
+    expect(await widest()).toBeGreaterThan(400);
+    // Reads the first layout after the change, before a second reading could shrink the strips.
+    const first = await rows.first().evaluate((r) => {
+      r.parentElement!.style.width = "320px";
+      return Math.max(...[...r.parentElement!.children].map((c) => c.getBoundingClientRect().width));
+    });
+    expect(first).toBeLessThanOrEqual(320.5);
+  });
+
+  test("[sel-hug] a strip of glyphs alone is as wide as its glyphs need", async ({ page }) => {
+    await narrow(page);
+    const strip = row(page, "glyphs");
+    await expect.poll(async () => (await lay(strip)).shown).toBe(0);
+    const look = await strip.evaluate((s) => {
+      const segs = [...s.querySelectorAll("[data-sel-id]")].map((b) => b.getBoundingClientRect());
+      return { air: s.getBoundingClientRect().right - parseFloat(getComputedStyle(s).paddingRight) - segs.at(-1)!.right, segs: segs.map((r) => [r.width, r.height]) };
+    });
+    expect(look.air).toBeLessThanOrEqual(2);
+    for (const [w, h] of look.segs) expect(w! - h!).toBeLessThanOrEqual(10);
+  });
+
   test("[sel-one-row] a label of a many strip cut short keeps its whole text in the bubble", async ({ page }) => {
     await narrow(page);
     const strip = row(page, "cut");
@@ -5187,8 +5213,9 @@ test.describe("FieldRow", () => {
     await expect.poll(async () => (await place(all, "Name", "input")).beside).toBe(false);
     for (const [name, field] of [["Name", "input"], ["Compression", '[data-glim="Selector"]'], ["Keep", ".glim-select-trigger"], ["Copies", ".glim-num-field"], ["Volume", ".glim-slider"]] as const) {
       const look = await place(all, name, field);
-      expect(look, name).toMatchObject({ beside: false, end: 0 });
-      expect(look.width, name).toBe(look.row);
+      expect(look.beside, name).toBe(false);
+      if (name === "Compression") expect(look.width, name).toBeLessThan(look.row - 20);
+      else expect(look, name).toMatchObject({ end: 0, width: look.row });
     }
     expect(await all.locator(".glim-field-row").first().evaluate((r) => r.clientWidth - r.parentElement!.clientWidth)).toBeLessThanOrEqual(0);
     expect((await place(all, "Notify", '[role="switch"]')).beside).toBe(true);
@@ -5212,6 +5239,8 @@ test.describe("FieldRow", () => {
     await set("260px");
     await expect.poll(async () => (await place(all, "Name", "input")).beside).toBe(false);
     await expect.poll(async () => (await place(all, "Compression", '[data-glim="Selector"]')).beside).toBe(false);
+    const strip = all.locator(".glim-field-row", { hasText: /^Compression/ }).locator('[data-glim="Selector"]');
+    expect(await strip.evaluate((s) => s.parentElement!.getBoundingClientRect().width - s.getBoundingClientRect().width)).toBeGreaterThan(20);
     await set("100%");
     await expect.poll(async () => (await place(all, "Name", "input")).beside).toBe(true);
     await expect.poll(async () => (await place(all, "Compression", '[data-glim="Selector"]')).beside).toBe(true);
@@ -7331,6 +7360,8 @@ test.describe("PasswordField", () => {
     const b = (await second(page).boundingBox())!;
     expect(Math.abs(b.width - a.width)).toBeLessThan(1);
     expect(b.y).toBeGreaterThan(a.y + a.height);
+    const size = (label: string) => page.getByText(label, { exact: true }).first().evaluate((el) => getComputedStyle(el).fontSize);
+    expect(await size("Confirm password")).toBe(await size("New password"));
   });
 
   test("[pw-confirm-mismatch] a line under the second field while the two differ", async ({ page }) => {

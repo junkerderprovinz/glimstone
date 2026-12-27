@@ -331,12 +331,14 @@ export function segmentView(g: SegmentInput): SegmentView {
 /**
  * How a strip holds its one row. `pinned` is the width its segments are
  * pinned to while they fit at it, or 0 for a strip that does not pin. `hug`
- * is how wide a hugging track is with its segments side by side, or 0 once
- * they do not fit and it takes the whole box.
+ * is how wide the track is with its segments side by side, as words or as
+ * glyphs alone, or 0 once they do not fit and it takes the whole box. `gives`
+ * says that the box is sized by its content, so the track hands it that width.
  */
 export interface SelectorLayout extends SegmentFit {
   pinned: number;
   hug: number;
+  gives: boolean;
 }
 
 const sameLayout = (a: SelectorLayout | null, b: SelectorLayout) =>
@@ -344,6 +346,7 @@ const sameLayout = (a: SelectorLayout | null, b: SelectorLayout) =>
   a.fit === b.fit &&
   Math.abs(a.pinned - b.pinned) < 0.5 &&
   Math.abs(a.hug - b.hug) < 0.5 &&
+  a.gives === b.gives &&
   a.cut.join() === b.cut.join();
 
 const segmentsOf = (track: HTMLElement) => Array.from(track.querySelectorAll<HTMLElement>("[data-sel-id]"));
@@ -362,6 +365,15 @@ export function measureSegments(segs: HTMLElement[]): number[] {
   const oneLine = segs.map((s) => parseFloat(getComputedStyle(s).width));
   segs.forEach((s, i) => (s.style.cssText = own[i]!));
   return oneLine;
+}
+
+/** The width of a segment that shows its glyph alone, never less than its height, so it stays a target for a thumb. */
+function measureGlyph(track: HTMLElement, segs: HTMLElement[]): number {
+  const labels = Array.from(track.querySelectorAll("[data-sel-label]:not(.glim-sr-only)"));
+  for (const l of labels) l.classList.add("glim-sr-only");
+  const width = Math.max(...measureSegments(segs), ...segs.map((s) => parseFloat(getComputedStyle(s).height)));
+  for (const l of labels) l.classList.remove("glim-sr-only");
+  return width;
 }
 
 /**
@@ -387,29 +399,31 @@ export function watchSelectorFit(
     track.classList.remove("glim-sel--listed");
     // The track is only as wide as its segments; given the whole box for the
     // reading, it shows the room it could take.
-    const { width, minWidth } = track.style;
-    Object.assign(track.style, { width: "100%", minWidth: "0" });
+    const { width, minWidth, maxWidth } = track.style;
+    Object.assign(track.style, { width: "100%", minWidth: "0", maxWidth: "none" });
     const oneLine = measureSegments(segs);
     const own = getComputedStyle(track);
     const inset = parseFloat(own.paddingLeft) + parseFloat(own.paddingRight);
     const room = track.clientWidth - inset;
     const gap = parseFloat(own.columnGap) || 0;
-    Object.assign(track.style, { width, minWidth });
-    for (const l of hidden) l.classList.add("glim-sr-only");
-    if (listed) track.classList.add("glim-sel--listed");
     // A box sized by its content leaves the track no room, as the labels do
     // not size the track. The row then takes all the room it asks for, and the
     // track hands that width to the box.
     const open = room > 0 ? room : Infinity;
     const pinned = pinWidth ? Math.min(Math.max(...oneLine), MAX_PINNED_WIDTH) : 0;
     const fits = segmentFit(open, pinned || null, oneLine, gap, canSqueeze, canList);
+    const alone = fits.fit === "squeezed" ? measureGlyph(track, segs) * segs.length : 0;
+    const glyphs = alone + gap * (segs.length - 1) <= room ? alone : 0;
+    Object.assign(track.style, { width, minWidth, maxWidth });
+    for (const l of hidden) l.classList.add("glim-sr-only");
+    if (listed) track.classList.add("glim-sel--listed");
     const byLabels = oneLine.reduce((sum, w) => sum + w, 0);
-    const row = fits.fit === "even" ? pinned * segs.length : fits.fit === "content" ? byLabels : 0;
+    const row = fits.fit === "even" ? pinned * segs.length : fits.fit === "content" ? byLabels : glyphs;
     // A pixel over, so rounding cannot leave the last segment short of room.
     const around = gap * (segs.length - 1) + inset + 1;
     const hug = row && row + around;
     reportStripRoom(track, Math.ceil(around + (pinned ? pinned * segs.length : byLabels)));
-    const next: SelectorLayout = { ...fits, pinned, hug };
+    const next: SelectorLayout = { ...fits, pinned, hug, gives: room <= 0 };
     if (sameLayout(last, next)) return;
     last = next;
     onLayout(next);
@@ -433,8 +447,10 @@ export function watchSelectorFit(
  * never overflows its box.
  *
  * The track's labels do not size it (`contain: inline-size`), so it is given
- * its width here: its segments side by side while they fit, the whole box
- * once they do not.
+ * its width here: its segments side by side while they fit as words or as
+ * glyphs, the whole box once they do not. A fixed width would hold a grid
+ * column open as the window narrows, so it is a limit on the box's width,
+ * except in a box sized by its content.
  */
 export function selectorFlex(layout: SelectorLayout | null): { segment: Record<string, string>; track: Record<string, string> } {
   const mode = layout?.fit ?? "even";
@@ -443,7 +459,9 @@ export function selectorFlex(layout: SelectorLayout | null): { segment: Record<s
     mode === "squeezed" || mode === "list" || mode === "truncated"
       ? { flex: "1 1 0", minWidth: "0" }
       : { flex: mode === "even" && pinned > 0 ? `1 0 ${pinned}px` : "1 0 auto" };
-  return { segment, track: layout ? { width: layout.hug ? `${layout.hug}px` : "100%" } : {} };
+  if (!layout) return { segment, track: {} };
+  if (!layout.hug) return { segment, track: { width: "100%" } };
+  return { segment, track: layout.gives ? { width: `${layout.hug}px` } : { width: "100%", maxWidth: `${layout.hug}px` } };
 }
 
 // Under rainbow every selector that sets a value wears a colour of its own on

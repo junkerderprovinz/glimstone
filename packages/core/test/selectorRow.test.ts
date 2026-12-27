@@ -82,35 +82,40 @@ test('only a horizontal strip that picks one value may become a list', () => {
 
 test('the styles never wrap the track', () => {
   for (const fit of ['even', 'content', 'squeezed', 'list', 'truncated'] as const) {
-    const { segment, track } = selectorFlex({ fit, pinned: 200, hug: 0, cut: [false, false] });
+    const { segment, track } = selectorFlex({ fit, pinned: 200, hug: 0, gives: false, cut: [false, false] });
     assert.equal(segment.flexWrap, undefined);
     assert.equal(track.flexWrap, undefined);
   }
 });
 
 test('pinned segments hold the pinned width only while they fit at it', () => {
-  const even = selectorFlex({ fit: 'even', pinned: 140, hug: 288, cut: [] });
-  const content = selectorFlex({ fit: 'content', pinned: 140, hug: 250, cut: [] });
+  const even = selectorFlex({ fit: 'even', pinned: 140, hug: 288, gives: false, cut: [] });
+  const content = selectorFlex({ fit: 'content', pinned: 140, hug: 250, gives: false, cut: [] });
   assert.equal(even.segment.flex, '1 0 140px');
   assert.equal(content.segment.flex, '1 0 auto');
 });
 
 test('squeezed and truncated segments share the row evenly', () => {
   for (const fit of ['squeezed', 'truncated'] as const) {
-    const { segment } = selectorFlex({ fit, pinned: 200, hug: 0, cut: [] });
+    const { segment } = selectorFlex({ fit, pinned: 200, hug: 0, gives: false, cut: [] });
     assert.equal(segment.flex, '1 1 0');
     assert.equal(segment.minWidth, '0');
   }
 });
 
 test('a track shown as a dropdown takes its box', () => {
-  assert.equal(selectorFlex({ fit: 'list', pinned: 0, hug: 0, cut: [] }).track.width, '100%');
+  assert.equal(selectorFlex({ fit: 'list', pinned: 0, hug: 0, gives: false, cut: [] }).track.width, '100%');
 });
 
 test('a track ends where its segments do while they fit and takes its box once they do not', () => {
-  assert.equal(selectorFlex({ fit: 'even', pinned: 100, hug: 312, cut: [] }).track.width, '312px');
-  assert.equal(selectorFlex({ fit: 'content', pinned: 0, hug: 312, cut: [] }).track.width, '312px');
-  assert.equal(selectorFlex({ fit: 'truncated', pinned: 0, hug: 0, cut: [] }).track.width, '100%');
+  for (const fit of ['even', 'content', 'squeezed'] as const) {
+    assert.deepEqual(selectorFlex({ fit, pinned: 100, hug: 312, gives: false, cut: [] }).track, { width: '100%', maxWidth: '312px' });
+  }
+  assert.equal(selectorFlex({ fit: 'truncated', pinned: 0, hug: 0, gives: false, cut: [] }).track.width, '100%');
+});
+
+test('a track in a box sized by its content gives the box its width', () => {
+  assert.deepEqual(selectorFlex({ fit: 'content', pinned: 0, hug: 312, gives: true, cut: [] }).track, { width: '312px' });
 });
 
 test('a track that has not been measured keeps its own style', () => {
