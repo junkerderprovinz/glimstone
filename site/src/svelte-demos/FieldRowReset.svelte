@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, FieldRow } from "@glimstone/svelte";
+  import { Button, ConfirmButton, FieldRow, TextField } from "@glimstone/svelte";
 
   let reordered = $state(true);
 </script>
@@ -10,4 +10,8 @@
       <Button label="Reset" labelKey="reset" onClick={() => (reordered = false)} />
     </FieldRow>
   {/if}
+  <FieldRow label="Share link">
+    <TextField width="medium" mono readonly value="https://bottich/s/3f9a" />
+    <ConfirmButton label="Revoke" labelKey="remove" question="Really revoke it?" onConfirm={() => {}} />
+  </FieldRow>
 </div>

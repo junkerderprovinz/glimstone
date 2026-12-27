@@ -18,11 +18,12 @@ export type ConfirmVerb = "delete" | "remove" | "overwrite" | "wipe";
 
 /**
  * How a confirm button looks at rest: "neutral" or "subtle" like the buttons
- * around it, "accent" for the main button of a window.
+ * around it, "accent" for the main button of a window, "ok" or "danger" where
+ * it shows how its last run came out.
  */
-export type ConfirmTone = "neutral" | "subtle" | "accent";
+export type ConfirmTone = "neutral" | "subtle" | "accent" | "ok" | "danger";
 
-/** What a confirm window's own Confirm asks on its first press, for an action that cannot be undone. */
+/** What a button that stands inside another part asks on its first press, for an action that cannot be undone. */
 export interface ConfirmAsk {
   verb?: ConfirmVerb;
   question?: string;

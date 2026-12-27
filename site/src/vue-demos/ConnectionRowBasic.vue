@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { Badge, Card, ConnectionRow, type ConnectionTest } from "@glimstone/vue";
-import { CONNECTION_TEXT, CONNECTIONS, mountAction, testConnection, toggleMount, type DemoConnection, type DemoMount } from "../connectionData";
+import { CONNECTION_TEXT, CONNECTIONS, mountAction, SIGN_OUT, testConnection, toggleMount, type DemoConnection, type DemoMount } from "../connectionData";
 import { glyph } from "../vue/glyph";
 
 const rows = ref(CONNECTIONS);
@@ -21,6 +21,7 @@ async function mount(c: DemoConnection) {
   mounts.value = { ...mounts.value, [c.id]: { mounted: now } };
 }
 function actions(c: DemoConnection) {
+  if (c.signOut) return [{ ...SIGN_OUT, glyph: glyph(SIGN_OUT.glyph), onClick: () => (said.value = `Signed out of ${c.name}`) }];
   if (!c.mountable) return undefined;
   const a = mountAction(mounts.value[c.id]);
   return [{ ...a, glyph: glyph(a.glyph), onClick: () => void mount(c) }];
@@ -43,6 +44,8 @@ function remove(c: DemoConnection) {
         :test="tests[c.id]"
         :actions="actions(c)"
         :text="CONNECTION_TEXT"
+        :remove-ask="{}"
+        :remove-hint="c.removeHint"
         :on-test="c.untested ? undefined : () => test(c)"
         @edit="said = `Editing ${c.name}`"
         @remove="remove(c)"

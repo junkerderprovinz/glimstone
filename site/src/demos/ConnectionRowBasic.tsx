@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Badge, Card, ConnectionRow, type ConnectionTest } from "@glimstone/react";
-import { CONNECTION_TEXT, CONNECTIONS, mountAction, testConnection, toggleMount, type DemoConnection, type DemoMount } from "../connectionData";
+import { CONNECTION_TEXT, CONNECTIONS, mountAction, SIGN_OUT, testConnection, toggleMount, type DemoConnection, type DemoMount } from "../connectionData";
 import { Glyph } from "../glyph";
 
 export default function ConnectionRowBasic() {
@@ -20,6 +20,7 @@ export default function ConnectionRowBasic() {
     setMounts((m) => ({ ...m, [c.id]: { mounted: now } }));
   };
   const actions = (c: DemoConnection) => {
+    if (c.signOut) return [{ ...SIGN_OUT, glyph: <Glyph name={SIGN_OUT.glyph} />, onClick: () => setSaid(`Signed out of ${c.name}`) }];
     if (!c.mountable) return undefined;
     const a = mountAction(mounts[c.id]);
     return [{ ...a, glyph: <Glyph name={a.glyph} />, onClick: () => void mount(c) }];
@@ -37,6 +38,8 @@ export default function ConnectionRowBasic() {
             test={tests[c.id]}
             actions={actions(c)}
             text={CONNECTION_TEXT}
+            removeAsk={{}}
+            removeHint={c.removeHint}
             onTest={c.untested ? undefined : () => void test(c)}
             onEdit={() => setSaid(`Editing ${c.name}`)}
             onRemove={() => {

@@ -1,7 +1,8 @@
 import { children, createMemo, Index, mergeProps, Show, splitProps, type JSX } from "solid-js";
-import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, type ConnectionAction as CoreConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
+import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, type ConfirmAsk, type ConnectionAction as CoreConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
+import { ConfirmButton } from "./ConfirmButton.tsx";
 import { BrandMark } from "./ReadmeButton.tsx";
 import { IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.tsx";
 import { css } from "./style.ts";
@@ -45,6 +46,10 @@ export interface ConnectionRowProps extends Omit<JSX.HTMLAttributes<HTMLDivEleme
   onTest?: () => void;
   onEdit?: () => void;
   onRemove?: () => void;
+  /** Makes Remove ask on the first press, "Really remove?" or a question of the app's own. */
+  removeAsk?: ConfirmAsk;
+  /** What goes with the connection, in the bubble of Remove. */
+  removeHint?: string;
   class?: string;
 }
 
@@ -52,7 +57,7 @@ export interface ConnectionRowProps extends Omit<JSX.HTMLAttributes<HTMLDivEleme
 const NARROW = 640;
 
 export function ConnectionRow(props: ConnectionRowProps) {
-  const [own, rest] = splitProps(mergeProps({ stateText: CONNECTION_STATE_TEXT }, props), ["name", "mark", "status", "state", "stateLabel", "stateText", "badges", "children", "control", "test", "actions", "text", "labelKeys", "onTest", "onEdit", "onRemove", "class"]);
+  const [own, rest] = splitProps(mergeProps({ stateText: CONNECTION_STATE_TEXT }, props), ["name", "mark", "status", "state", "stateLabel", "stateText", "badges", "children", "control", "test", "actions", "text", "labelKeys", "onTest", "onEdit", "onRemove", "removeAsk", "removeHint", "class"]);
   // A glyph is drawn anew on every read, so the mark is read once.
   const mark = createMemo(() => own.mark);
   const tile = () => connectionTile(mark());
@@ -93,22 +98,23 @@ export function ConnectionRow(props: ConnectionRowProps) {
               <Index each={buttons()}>
                 {(b) => {
                   const face = () => connectionTestFace(b());
+                  const button = mergeProps({ compactBelow: NARROW }, () => ({
+                    label: b().label,
+                    labelKey: b().labelKey,
+                    glyph: face().outcome === "check" ? <IconCheck /> : face().outcome === "cross" ? <IconClose /> : b().glyph,
+                    tone: face().tone,
+                    busy: b().busy,
+                    title: b().title,
+                    disabled: b().disabled,
+                    compact: b().compact,
+                    class: face().shake ? "glim-shake" : "",
+                    "data-connection": b().id,
+                    ...b().attrs,
+                  }));
                   return (
-                    <Button
-                      label={b().label}
-                      labelKey={b().labelKey}
-                      glyph={face().outcome === "check" ? <IconCheck /> : face().outcome === "cross" ? <IconClose /> : b().glyph}
-                      tone={face().tone}
-                      busy={b().busy}
-                      title={b().title}
-                      disabled={b().disabled}
-                      compact={b().compact}
-                      compactBelow={NARROW}
-                      class={face().shake ? "glim-shake" : ""}
-                      data-connection={b().id}
-                      {...b().attrs}
-                      onClick={() => b().onClick()}
-                    />
+                    <Show when={b().ask} fallback={<Button {...button} onClick={() => b().onClick()} />}>
+                      {(ask) => <ConfirmButton {...button} {...ask()} onConfirm={() => b().onClick()} />}
+                    </Show>
                   );
                 }}
               </Index>

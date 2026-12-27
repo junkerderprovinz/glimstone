@@ -1,7 +1,7 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
-  import type { ConnectionAction as CoreConnectionAction, ConnectionRowLabelKeys, ConnectionRowText, ConnectionState, ConnectionStateText, ConnectionTest, TileMark } from "@glimstone/core";
+  import type { ConfirmAsk, ConnectionAction as CoreConnectionAction, ConnectionRowLabelKeys, ConnectionRowText, ConnectionState, ConnectionStateText, ConnectionTest, TileMark } from "@glimstone/core";
 
   export type { ConnectionRowLabelKeys, ConnectionRowText, ConnectionState, ConnectionStateText, ConnectionTest } from "@glimstone/core";
 
@@ -35,6 +35,10 @@
     onTest?: () => void;
     onEdit?: () => void;
     onRemove?: () => void;
+    /** Makes Remove ask on the first press, "Really remove?" or a question of the app's own. */
+    removeAsk?: ConfirmAsk;
+    /** What goes with the connection, in the bubble of Remove. */
+    removeHint?: string;
     class?: string;
   }
 </script>
@@ -44,6 +48,7 @@
   import Badge from "./Badge.svelte";
   import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
+  import ConfirmButton from "./ConfirmButton.svelte";
   import { IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.js";
   import { css } from "./style.js";
 
@@ -53,7 +58,7 @@
   // and at the end the app's own actions, then its test, edit and remove. A
   // built-in button stands only where its handler is passed. The other props of
   // a <div> go to the row.
-  let { name, mark, status, state, stateLabel, stateText = CONNECTION_STATE_TEXT, badges, children, control, test, actions, text, labelKeys, onTest, onEdit, onRemove, class: className, ...rest }: ConnectionRowProps = $props();
+  let { name, mark, status, state, stateLabel, stateText = CONNECTION_STATE_TEXT, badges, children, control, test, actions, text, labelKeys, onTest, onEdit, onRemove, removeAsk, removeHint, class: className, ...rest }: ConnectionRowProps = $props();
 
   // On a phone the buttons show their glyphs alone, so they keep to one line.
   const NARROW = 640;
@@ -61,9 +66,27 @@
   const tile = $derived(connectionTile(mark));
   const badge = $derived(connectionStateBadge(state, stateText, stateLabel));
   const buttons = $derived(
-    connectionButtons({ actions, test, text, labelKeys, onTest, onEdit, onRemove }, { test: IconCheck, edit: IconPencil, remove: IconTrash }).map((b) => {
+    connectionButtons({ actions, test, text, labelKeys, onTest, onEdit, onRemove, removeAsk, removeHint }, { test: IconCheck, edit: IconPencil, remove: IconTrash }).map((b) => {
       const face = connectionTestFace(b);
-      return { ...b, face, glyph: face.outcome === "check" ? IconCheck : face.outcome === "cross" ? IconClose : b.glyph };
+      return {
+        id: b.id,
+        ask: b.ask,
+        onClick: b.onClick,
+        own: {
+          label: b.label,
+          labelKey: b.labelKey,
+          glyph: face.outcome === "check" ? IconCheck : face.outcome === "cross" ? IconClose : b.glyph,
+          tone: face.tone,
+          busy: b.busy,
+          title: b.title,
+          disabled: b.disabled,
+          compact: b.compact,
+          compactBelow: NARROW,
+          class: face.shake ? "glim-shake" : "",
+          "data-connection": b.id,
+          ...b.attrs,
+        },
+      };
     }),
   );
 </script>
@@ -93,21 +116,11 @@
       {#if buttons.length > 0}
         <span class="glim-connection-actions">
           {#each buttons as b (b.id)}
-            <Button
-              label={b.label}
-              labelKey={b.labelKey}
-              glyph={b.glyph}
-              tone={b.face.tone}
-              busy={b.busy}
-              title={b.title}
-              disabled={b.disabled}
-              compact={b.compact}
-              compactBelow={NARROW}
-              class={b.face.shake ? "glim-shake" : ""}
-              data-connection={b.id}
-              {...b.attrs}
-              onClick={b.onClick}
-            />
+            {#if b.ask}
+              <ConfirmButton {...b.own} {...b.ask} onConfirm={b.onClick} />
+            {:else}
+              <Button {...b.own} onClick={b.onClick} />
+            {/if}
           {/each}
         </span>
       {/if}

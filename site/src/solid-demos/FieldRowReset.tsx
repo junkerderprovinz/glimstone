@@ -1,5 +1,5 @@
 import { createSignal, Show } from "solid-js";
-import { Button, FieldRow } from "@glimstone/solid";
+import { Button, ConfirmButton, FieldRow, TextField } from "@glimstone/solid";
 
 export default function FieldRowReset() {
   const [reordered, setReordered] = createSignal(true);
@@ -10,6 +10,10 @@ export default function FieldRowReset() {
           <Button label="Reset" labelKey="reset" onClick={() => setReordered(false)} />
         </FieldRow>
       </Show>
+      <FieldRow label="Share link">
+        <TextField width="medium" mono readOnly value="https://bottich/s/3f9a" />
+        <ConfirmButton label="Revoke" labelKey="remove" question="Really revoke it?" onConfirm={() => {}} />
+      </FieldRow>
     </div>
   );
 }

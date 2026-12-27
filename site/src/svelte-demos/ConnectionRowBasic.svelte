@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Badge, Card, ConnectionRow, type ConnectionTest } from "@glimstone/svelte";
-  import { CONNECTION_TEXT, CONNECTIONS, mountAction, testConnection, toggleMount, type DemoConnection, type DemoMount } from "../connectionData";
+  import { CONNECTION_TEXT, CONNECTIONS, mountAction, SIGN_OUT, testConnection, toggleMount, type DemoConnection, type DemoMount } from "../connectionData";
   import { glyph } from "../svelte/glyph";
 
   let rows = $state(CONNECTIONS);
@@ -20,6 +20,7 @@
     mounts = { ...mounts, [c.id]: { mounted: now } };
   }
   function actions(c: DemoConnection) {
+    if (c.signOut) return [{ ...SIGN_OUT, glyph: glyph(SIGN_OUT.glyph), onClick: () => (said = `Signed out of ${c.name}`) }];
     if (!c.mountable) return undefined;
     const a = mountAction(mounts[c.id]);
     return [{ ...a, glyph: glyph(a.glyph), onClick: () => void mount(c) }];
@@ -44,6 +45,8 @@
         test={tests[c.id]}
         actions={actions(c)}
         text={CONNECTION_TEXT}
+        removeAsk={{}}
+        removeHint={c.removeHint}
         onTest={c.untested ? undefined : () => void test(c)}
         onEdit={() => (said = `Editing ${c.name}`)}
         onRemove={() => remove(c)}

@@ -1,7 +1,8 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, type ConnectionAction as CoreConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
+import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, type ConfirmAsk, type ConnectionAction as CoreConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
+import { ConfirmButton } from "./ConfirmButton.tsx";
 import { BrandMark } from "./ReadmeButton.tsx";
 import { IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.tsx";
 
@@ -44,14 +45,18 @@ export interface ConnectionRowProps extends Omit<HTMLAttributes<HTMLDivElement>,
   onTest?: () => void;
   onEdit?: () => void;
   onRemove?: () => void;
+  /** Makes Remove ask on the first press, "Really remove?" or a question of the app's own. */
+  removeAsk?: ConfirmAsk;
+  /** What goes with the connection, in the bubble of Remove. */
+  removeHint?: string;
 }
 
 // On a phone the buttons show their glyphs alone, so they keep to one line.
 const NARROW = 640;
 
-export function ConnectionRow({ name, mark, status, state, stateLabel, stateText = CONNECTION_STATE_TEXT, badges, children, control, test, actions, text, labelKeys, onTest, onEdit, onRemove, className, ...rest }: ConnectionRowProps) {
+export function ConnectionRow({ name, mark, status, state, stateLabel, stateText = CONNECTION_STATE_TEXT, badges, children, control, test, actions, text, labelKeys, onTest, onEdit, onRemove, removeAsk, removeHint, className, ...rest }: ConnectionRowProps) {
   const tile = connectionTile(mark);
-  const buttons = connectionButtons({ actions, test, text, labelKeys, onTest, onEdit, onRemove }, { test: <IconCheck />, edit: <IconPencil />, remove: <IconTrash /> });
+  const buttons = connectionButtons({ actions, test, text, labelKeys, onTest, onEdit, onRemove, removeAsk, removeHint }, { test: <IconCheck />, edit: <IconPencil />, remove: <IconTrash /> });
   const badge = connectionStateBadge(state, stateText, stateLabel);
   return (
     <div data-glim="ConnectionRow" role="group" aria-label={name} {...rest} className={["glim-well glim-connection", className].filter(Boolean).join(" ")}>
@@ -78,24 +83,21 @@ export function ConnectionRow({ name, mark, status, state, stateLabel, stateText
             <span className="glim-connection-actions">
               {buttons.map((b) => {
                 const face = connectionTestFace(b);
-                return (
-                  <Button
-                    key={b.id}
-                    label={b.label}
-                    labelKey={b.labelKey}
-                    glyph={face.outcome === "check" ? <IconCheck /> : face.outcome === "cross" ? <IconClose /> : b.glyph}
-                    tone={face.tone}
-                    busy={b.busy}
-                    title={b.title}
-                    disabled={b.disabled}
-                    compact={b.compact}
-                    compactBelow={NARROW}
-                    className={face.shake ? "glim-shake" : undefined}
-                    data-connection={b.id}
-                    {...b.attrs}
-                    onClick={b.onClick}
-                  />
-                );
+                const own = {
+                  label: b.label,
+                  labelKey: b.labelKey,
+                  glyph: face.outcome === "check" ? <IconCheck /> : face.outcome === "cross" ? <IconClose /> : b.glyph,
+                  tone: face.tone,
+                  busy: b.busy,
+                  title: b.title,
+                  disabled: b.disabled,
+                  compact: b.compact,
+                  compactBelow: NARROW,
+                  className: face.shake ? "glim-shake" : undefined,
+                  "data-connection": b.id,
+                  ...b.attrs,
+                };
+                return b.ask ? <ConfirmButton key={b.id} {...own} {...b.ask} onConfirm={b.onClick} /> : <Button key={b.id} {...own} onClick={b.onClick} />;
               })}
             </span>
           )}

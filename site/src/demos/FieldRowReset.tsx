@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, FieldRow } from "@glimstone/react";
+import { Button, ConfirmButton, FieldRow, TextField } from "@glimstone/react";
 
 export default function FieldRowReset() {
   const [reordered, setReordered] = useState(true);
@@ -10,6 +10,10 @@ export default function FieldRowReset() {
           <Button label="Reset" labelKey="reset" onClick={() => setReordered(false)} />
         </FieldRow>
       )}
+      <FieldRow label="Share link">
+        <TextField width="medium" mono readOnly defaultValue="https://bottich/s/3f9a" />
+        <ConfirmButton label="Revoke" labelKey="remove" question="Really revoke it?" onConfirm={() => {}} />
+      </FieldRow>
     </div>
   );
 }

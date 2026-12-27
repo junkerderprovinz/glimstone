@@ -924,6 +924,27 @@ test.describe("Select", () => {
   });
 });
 
+test.describe("Select with glyphs", () => {
+  test("[select-no-glyph] a choice without a glyph starts at the field's edge and the width stays", async ({ page }) => {
+    await open(page, "/components/select");
+    const trigger = stage(page, "SelectGroups").getByRole("combobox", { name: "Group" });
+    const look = () =>
+      trigger.evaluate((t) => {
+        const words = t.querySelector(".glim-select-value")!.getBoundingClientRect();
+        const box = t.getBoundingClientRect();
+        return { gap: words.left - box.left - parseFloat(getComputedStyle(t).paddingLeft), width: box.width };
+      });
+    const plain = await look();
+    expect(plain.gap).toBeCloseTo(0, 0);
+    await trigger.click();
+    await page.getByRole("option", { name: "New group" }).click();
+    await expect(trigger).toContainText("New group");
+    const marked = await look();
+    expect(marked.gap).toBeGreaterThan(16);
+    expect(marked.width).toBeCloseTo(plain.width, 0);
+  });
+});
+
 test.describe("Select sizes and labels", () => {
   test("[select-sizes] row and inset", async ({ page }) => {
     await open(page, "/components/select");
@@ -4829,6 +4850,18 @@ test.describe("TextField", () => {
     await expect(box(page, "Port")).toHaveAttribute("maxlength", "5");
   });
 
+  test("[text-mono-rtl] a path reads left to right on a right-to-left page", async ({ page }) => {
+    await rightToLeft(page);
+    await open(page, "/components/text-field");
+    const demo = stage(page, "TextFieldBasic");
+    await expect(demo.getByRole("textbox", { name: "Job name" })).toHaveCSS("direction", "rtl");
+    const address = demo.getByRole("textbox", { name: "Address" });
+    await expect(address).toHaveCSS("direction", "ltr");
+    await expect(address).toHaveCSS("unicode-bidi", "plaintext");
+    await address.fill("smb://bottich/media/");
+    await expect(address).not.toHaveCSS("unicode-bidi", "plaintext");
+  });
+
   test("[text-focus] focus shows in the fill, without a ring", async ({ page }) => {
     await open(page, "/components/text-field");
     const look = () => box(page, "Address").evaluate((e) => ({ outline: getComputedStyle(e).outlineStyle, ground: getComputedStyle(e).backgroundColor }));
@@ -4938,8 +4971,22 @@ test.describe("FieldRow", () => {
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     const demo = stage(page, "FieldRowReset");
     await demo.getByRole("button", { name: "Reset" }).click();
-    await expect(demo.locator(".glim-field-row")).toHaveCount(0);
+    await expect(demo.locator(".glim-field-row", { hasText: /^Tile order/ })).toHaveCount(0);
     expect(errors).toEqual([]);
+  });
+
+  test("[row-confirm] a field shares its row with a confirm button and moves under its name without room", async ({ page }) => {
+    await open(page, "/components/field-row");
+    const demo = stage(page, "FieldRowReset");
+    const row = demo.locator(".glim-field-row", { hasText: /^Share link/ });
+    const look = () =>
+      row.evaluate((r) => {
+        const [name, field, button] = [".glim-field-row-name", "input", ".glim-btn"].map((s) => r.querySelector(s)!.getBoundingClientRect());
+        return { width: Math.round(field!.width), under: field!.top >= name!.bottom, together: Math.abs(field!.top - button!.top) < 1, end: Math.round(r.getBoundingClientRect().right - button!.right) || 0 };
+      });
+    await expect.poll(look).toEqual({ width: 192, under: false, together: true, end: 0 });
+    await row.evaluate((r) => (r.parentElement!.style.width = "300px"));
+    await expect.poll(look).toMatchObject({ under: true, together: true, end: 0 });
   });
 
   test("[row-many] two controls stand together at the row's end", async ({ page }) => {
@@ -6764,6 +6811,46 @@ test.describe("ConnectionRow", () => {
     await expect(row(page, "GitHub Container Registry").locator(".glim-connection-actions button")).toHaveText(["Edit", "Remove"]);
   });
 
+  test("[connection-remove-ask] Remove asks in place, says in its bubble what goes, and only the second press removes", async ({ page }) => {
+    await open(page, "/components/connection-row");
+    const actions = row(page, "Mullvad VPN").locator(".glim-connection-actions button");
+    const remove = button(page, "Mullvad VPN", "Remove");
+    await centre(remove);
+    await remove.hover();
+    await expect(page.locator(".glim-bubble", { hasText: "nightly-backup and photos lose their way out" })).toBeVisible();
+    await remove.click();
+    await expect(actions.last()).toHaveAccessibleName("Really remove?");
+    await expect(actions.last()).toHaveAttribute("data-connection", "remove");
+    await expect(row(page, "Mullvad VPN")).toBeVisible();
+    await actions.last().click();
+    await expect(row(page, "Mullvad VPN")).toHaveCount(0);
+  });
+
+  test("[connection-action-ask] an action of the app's own asks in its own words", async ({ page }) => {
+    await open(page, "/components/connection-row");
+    const said = stage(page, "ConnectionRowBasic").locator("output").last();
+    await button(page, "Nextcloud", "Sign out").click();
+    const asking = button(page, "Nextcloud", "Really sign out?");
+    await expect(asking).toHaveAttribute("data-connection", "sign-out");
+    await expect(said).toHaveText("Nothing pressed yet");
+    await asking.click();
+    await expect(said).toHaveText("Signed out of Nextcloud");
+  });
+
+  test("[connection-ask-phone] on a phone an asking button shows its question in words inside the row", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await open(page, "/components/connection-row");
+    const at = row(page, "Mullvad VPN");
+    const remove = button(page, "Mullvad VPN", "Remove");
+    const { width, height } = (await remove.boundingBox())!;
+    expect(width).toBe(height);
+    await remove.click();
+    await expect(at.getByText("Really remove?", { exact: true })).toBeVisible();
+    const [box, asking] = [(await at.boundingBox())!, (await button(page, "Mullvad VPN", "Really remove?").boundingBox())!];
+    expect(asking.x).toBeGreaterThanOrEqual(box.x);
+    expect(asking.x + asking.width).toBeLessThanOrEqual(box.x + box.width);
+  });
+
   test("[connection-glyphs] Test, Edit and Remove wear the package's check, pencil and bin", async ({ page }) => {
     await open(page, "/components/connection-row");
     const worn = await Promise.all(["Test", "Edit", "Remove"].map((label) => markOf(button(page, "Mullvad VPN", label))));
@@ -7348,7 +7435,8 @@ test.describe("ConfirmButton", () => {
 
   test("[confirm-glyph] a glyph-only button rests narrow and grows to ask in words", async ({ page }) => {
     await open(page, "/components/confirm-button");
-    const rest = (await nth(page, 1).boundingBox())!.width;
+    const { width: rest, height } = (await nth(page, 1).boundingBox())!;
+    expect(rest).toBe(height);
     await nth(page, 1).click();
     await expect(nth(page, 1).getByText("Really delete?")).toBeVisible();
     expect((await nth(page, 1).boundingBox())!.width).toBeGreaterThan(rest + 40);
@@ -10131,6 +10219,20 @@ test.describe("SignInTile", () => {
     expect(await tile(own)).toBe(await tile(cardOf(page, "signIn", "SignInTileSwitch").locator('[data-signin-list="passkeys"] > .glim-connection')));
   });
 
+  test("[signin-tile-form-foot] the open password form leaves the room under its buttons that the resting card has", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const card = stage(page, "SignInTileOpen").locator('[data-signin-card="signIn"]');
+    const under = () =>
+      card.evaluate((c) => {
+        const ends = [...c.querySelectorAll(".glim-btn")].map((b) => b.getBoundingClientRect().bottom);
+        return Math.round(c.getBoundingClientRect().bottom - Math.max(...ends));
+      });
+    const rest = await under();
+    await card.getByRole("button", { name: "Set a password" }).click();
+    await expect(card.locator('[data-signin-tile="save-password"]')).toBeVisible();
+    expect(await under()).toBe(rest);
+  });
+
   test("[signin-tile-password] the password's form opens under its row and closes with Cancel", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const row = rowOf(page, "password");
@@ -11897,6 +11999,15 @@ test.describe("CryptoDonateDialog", () => {
     await expect(logo).toHaveCSS("background-color", hexToRgb("#627eea"));
     await expect(logo).toHaveCSS("color", hexToRgb("#ffffff"));
     await expect(logo.locator("svg:visible")).toHaveCount(1);
+  });
+
+  test("[window-no-ring] a window that holds the focus itself draws no ring around its card", async ({ page }) => {
+    await open(page, "/components/crypto-donate-dialog");
+    await page.keyboard.press("Tab");
+    await card(page).focus();
+    await expect(card(page)).toBeFocused();
+    expect(await card(page).evaluate((c) => c.matches(":focus-visible"))).toBe(true);
+    await expect(card(page)).toHaveCSS("outline-style", "none");
   });
 
   test("[give-logo] the coffee and PayPal windows lead with the provider's logo", async ({ page }) => {

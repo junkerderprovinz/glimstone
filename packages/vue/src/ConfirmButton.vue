@@ -31,6 +31,8 @@ const props = withDefaults(
     disabled?: boolean;
     busy?: boolean;
     compact?: boolean;
+    /** Turns compact while the window is narrower than this many pixels. The question shows its words there too. */
+    compactBelow?: number;
     /** Extra explanation, or why it is unavailable; see Button. */
     title?: string;
     /** @deprecated Every ConfirmButton rests as wide as its own words and grows to ask. */
@@ -82,6 +84,7 @@ const press = () => pressConfirm(phase.value, () => props.onConfirm?.(), (next) 
       :title="title"
       :busy="busy || phase === 'running'"
       :compact="compact && !armed"
+      :compact-below="armed ? undefined : compactBelow"
       :keep-label="armed"
       :class="['glim-confirm-button', armed && 'glim-confirm-button--armed']"
       @click="press"

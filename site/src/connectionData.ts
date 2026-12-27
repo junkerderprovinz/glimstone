@@ -30,11 +30,15 @@ export interface DemoConnection {
   untested?: boolean;
   /** Offers Mount and Unmount before the row's own buttons. */
   mountable?: boolean;
+  /** What goes with the connection, in the bubble of Remove. */
+  removeHint?: string;
+  /** Offers Sign out, which asks first. */
+  signOut?: boolean;
 }
 
 export const CONNECTIONS: DemoConnection[] = [
-  { id: "mullvad", name: "Mullvad VPN", mark: VPN_MARKS.mullvad, status: "Connected, traffic leaves in Vienna", more: "Used by nightly-backup and photos", reaches: true },
-  { id: "nextcloud", name: "Nextcloud", mark: STORAGE_MARKS.nextcloud, status: "Signed in as maria at cloud.example.org", reaches: true },
+  { id: "mullvad", name: "Mullvad VPN", mark: VPN_MARKS.mullvad, status: "Connected, traffic leaves in Vienna", more: "Used by nightly-backup and photos", removeHint: "nightly-backup and photos lose their way out", reaches: true },
+  { id: "nextcloud", name: "Nextcloud", mark: STORAGE_MARKS.nextcloud, status: "Signed in as maria at cloud.example.org", signOut: true, reaches: true },
   { id: "ghcr", name: "GitHub Container Registry", mark: REGISTRY_MARKS.github, status: "Signed in as maria-builds", badge: "Sign-in expired", reaches: false, untested: true },
   { id: "alldebrid", name: "AllDebrid", mark: DOWNLOAD_MARKS.alldebrid, status: "Premium until 12 March", reaches: true },
   { id: "sftp", name: "Backup server", mark: "IconServer", status: "Not tested yet", badge: "Read only", tone: "neutral", reaches: false },
@@ -65,6 +69,9 @@ export function mountAction(m: DemoMount | undefined) {
     title: mounted ? "Mounted at /mnt/remotes/media" : undefined,
   };
 }
+
+/** Sign out, with its glyph by name, asking in its own words. */
+export const SIGN_OUT = { id: "sign-out", label: "Sign out", labelKey: null, glyph: "IconUnlink", ask: { question: "Really sign out?" } };
 
 /** Mounting or unmounting takes a moment too. */
 export const toggleMount = (mounted: boolean) => new Promise<boolean>((done) => setTimeout(() => done(!mounted), 400));

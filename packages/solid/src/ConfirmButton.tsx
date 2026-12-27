@@ -32,6 +32,8 @@ export interface ConfirmButtonProps
   disabled?: boolean;
   busy?: boolean;
   compact?: boolean;
+  /** Turns compact while the window is narrower than this many pixels. The question shows its words there too. */
+  compactBelow?: number;
   /** Extra explanation, or why it is unavailable; see Button. */
   title?: string;
   /** @deprecated Every ConfirmButton rests as wide as its own words and grows to ask. */
@@ -41,7 +43,7 @@ export interface ConfirmButtonProps
 
 export function ConfirmButton(props: ConfirmButtonProps) {
   const merged = mergeProps({ verb: "delete", text: CONFIRM_BUTTON_TEXT, tone: "neutral" } as const, props);
-  const [, rest] = splitProps(merged, ["label", "labelKey", "verb", "question", "text", "onArm", "onConfirm", "glyph", "tone", "variant", "size", "disabled", "busy", "compact", "fit", "class", "aria-label"]);
+  const [, rest] = splitProps(merged, ["label", "labelKey", "verb", "question", "text", "onArm", "onConfirm", "glyph", "tone", "variant", "size", "disabled", "busy", "compact", "compactBelow", "fit", "class", "aria-label"]);
   const [phase, setPhase] = createSignal<ConfirmPhase>("rest");
   const armed = createMemo(() => phase() !== "rest");
   let root!: HTMLSpanElement;
@@ -76,6 +78,7 @@ export function ConfirmButton(props: ConfirmButtonProps) {
         disabled={merged.disabled}
         busy={merged.busy || phase() === "running"}
         compact={merged.compact && !armed()}
+        compactBelow={armed() ? undefined : merged.compactBelow}
         keepLabel={armed()}
         onClick={() => pressConfirm(phase(), () => merged.onConfirm(), setPhase)}
         class={["glim-confirm-button", armed() && "glim-confirm-button--armed", merged.class].filter(Boolean).join(" ")}

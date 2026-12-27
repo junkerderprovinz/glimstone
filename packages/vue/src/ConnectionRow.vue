@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, type Component } from "vue";
-import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
+import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, type ConfirmAsk, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
 import Badge from "./Badge.vue";
 import BrandMark from "./BrandMark.vue";
 import Button from "./Button.vue";
+import ConfirmButton from "./ConfirmButton.vue";
 import { IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs";
 import type { ConnectionAction } from "./windowParts";
 
@@ -36,6 +37,10 @@ const props = withDefaults(defineProps<{
   onTest?: () => void;
   onEdit?: () => void;
   onRemove?: () => void;
+  /** Makes Remove ask on the first press, "Really remove?" or a question of the app's own. */
+  removeAsk?: ConfirmAsk;
+  /** What goes with the connection, in the bubble of Remove. */
+  removeHint?: string;
 }>(), { stateText: () => CONNECTION_STATE_TEXT });
 
 // On a phone the buttons show their glyphs alone, so they keep to one line.
@@ -46,7 +51,25 @@ const badge = computed(() => connectionStateBadge(props.state, props.stateText, 
 const buttons = computed(() =>
   connectionButtons(props, { test: IconCheck, edit: IconPencil, remove: IconTrash }).map((b) => {
     const face = connectionTestFace(b);
-    return { ...b, face, glyph: face.outcome === "check" ? IconCheck : face.outcome === "cross" ? IconClose : b.glyph };
+    return {
+      id: b.id,
+      ask: b.ask,
+      onClick: b.onClick,
+      own: {
+        label: b.label,
+        labelKey: b.labelKey,
+        glyph: face.outcome === "check" ? IconCheck : face.outcome === "cross" ? IconClose : b.glyph,
+        tone: face.tone,
+        busy: b.busy,
+        title: b.title,
+        disabled: b.disabled,
+        compact: b.compact,
+        compactBelow: NARROW,
+        class: { "glim-shake": face.shake },
+        "data-connection": b.id,
+        ...b.attrs,
+      },
+    };
   }),
 );
 </script>
@@ -74,23 +97,10 @@ const buttons = computed(() =>
           <slot />
         </div>
         <span v-if="buttons.length > 0" class="glim-connection-actions">
-          <Button
-            v-for="b in buttons"
-            :key="b.id"
-            :label="b.label"
-            :label-key="b.labelKey"
-            :glyph="b.glyph"
-            :tone="b.face.tone"
-            :busy="b.busy"
-            :title="b.title"
-            :disabled="b.disabled"
-            :compact="b.compact"
-            :compact-below="NARROW"
-            :class="{ 'glim-shake': b.face.shake }"
-            :data-connection="b.id"
-            v-bind="b.attrs"
-            @click="b.onClick"
-          />
+          <template v-for="b in buttons" :key="b.id">
+            <ConfirmButton v-if="b.ask" v-bind="{ ...b.own, ...b.ask }" @confirm="b.onClick" />
+            <Button v-else v-bind="b.own" @click="b.onClick" />
+          </template>
         </span>
       </div>
     </div>

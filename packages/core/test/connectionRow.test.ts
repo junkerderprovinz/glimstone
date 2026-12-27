@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CONNECTION_STATE_TEXT, connectionButtons, connectionPlace, connectionStateBadge, connectionTestFace, connectionTile } from '../src/connectionRow.ts';
+import type { ConfirmAsk } from '../src/confirmButton.ts';
 import { componentText } from '../src/componentTexts.ts';
 
 test('a brand stands on its own tile colour with its ink', () => {
@@ -125,4 +126,12 @@ test('rows in a list are one height with their content in the middle, so their t
 
 test('a warning badge lays its wash over the card as the others do', () => {
   assert.match(rule('.glim-connection-badges .glim-badge--warn'), /background: linear-gradient\(var\(--status-warn-bg\), var\(--status-warn-bg\)\) var\(--stone-surface\);/);
+});
+
+test('Remove asks with the verb remove unless the app names its own question', () => {
+  const removeWith = (removeAsk?: ConfirmAsk) => connectionButtons({ text, onRemove: run, removeAsk, removeHint: 'photos loses its way out' }, glyphs)[0];
+  assert.deepEqual(removeWith({}).ask, { verb: 'remove' });
+  assert.deepEqual(removeWith({ question: 'Really unpair?' }).ask, { verb: 'remove', question: 'Really unpair?' });
+  assert.equal(removeWith({}).title, 'photos loses its way out');
+  assert.equal(removeWith(undefined).ask, undefined);
 });

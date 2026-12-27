@@ -177,8 +177,8 @@ test('a confirm window gives its Confirm the accent of a main button', () => {
   }
 });
 
-test('a button rests as wide as its own words, down to the smallest floor, except where its words open on hover', () => {
-  assert.match(CSS, /\.glim-confirm-button:not\(\.glim-reactive\) \{\s*min-width: var\(--btn-w-xs\);\s*\}/);
+test('a button rests as wide as its own words, down to the smallest floor, except as a glyph alone or where its words open on hover', () => {
+  assert.match(CSS, /\.glim-confirm-button:not\(\.glim-reactive, \.glim-btn-icon\) \{\s*min-width: var\(--btn-w-xs\);\s*\}/);
 });
 
 test('no twin hands its button a stage, so only the question widens it', () => {

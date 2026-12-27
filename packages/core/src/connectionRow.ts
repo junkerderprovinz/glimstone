@@ -4,9 +4,9 @@
 // and remove.
 
 import type { BadgeTone } from "./badge.ts";
-import type { ButtonTone } from "./button.ts";
 import { en } from "./componentLocales/en.ts";
 import type { ComponentWords } from "./componentWords.ts";
+import type { ConfirmAsk } from "./confirmButton.ts";
 import { isTileMark } from "./picker.ts";
 
 /** Where the row's test stands, as on a window's test action. */
@@ -37,6 +37,8 @@ export interface ConnectionAction<G> extends ConnectionTest {
   compact?: boolean;
   /** Attributes for the button, such as a data hook of the app's. */
   attrs?: Record<string, string>;
+  /** Asks on the first press and runs on the second, as a ConfirmButton does. A promise from `onClick` then keeps the question up until it settles. */
+  ask?: ConfirmAsk;
   onClick: () => void;
 }
 
@@ -76,7 +78,7 @@ export function connectionTile(mark: unknown): { svg?: string; style?: Record<st
  * that says how the last run came out, so the colour is never the only sign.
  * A failure shakes the button, as any failed click does ("Failure feedback").
  */
-export function connectionTestFace(test: ConnectionTest | undefined): { tone: ButtonTone; outcome?: "check" | "cross"; shake: boolean } {
+export function connectionTestFace(test: ConnectionTest | undefined): { tone: "neutral" | "ok" | "danger"; outcome?: "check" | "cross"; shake: boolean } {
   const tone = test?.busy ? undefined : test?.tone;
   if (tone === "ok") return { tone, outcome: "check", shake: false };
   if (tone === "danger") return { tone, outcome: "cross", shake: true };
@@ -92,6 +94,8 @@ export interface ConnectionRowButtons<G> {
   onTest?: () => void;
   onEdit?: () => void;
   onRemove?: () => void;
+  removeAsk?: ConfirmAsk;
+  removeHint?: string;
 }
 
 /**
@@ -105,7 +109,7 @@ export function connectionButtons<G>(row: ConnectionRowButtons<G>, glyphs: { tes
   const buttons = [...(row.actions ?? [])];
   if (row.onTest) buttons.push({ ...row.test, id: "test", label: row.text.test, labelKey: keys.test, glyph: glyphs.test, onClick: row.onTest });
   if (row.onEdit) buttons.push({ id: "edit", label: row.text.edit, labelKey: keys.edit, glyph: glyphs.edit, onClick: row.onEdit });
-  if (row.onRemove) buttons.push({ id: "remove", label: row.text.remove, labelKey: keys.remove, glyph: glyphs.remove, onClick: row.onRemove });
+  if (row.onRemove) buttons.push({ id: "remove", label: row.text.remove, labelKey: keys.remove, glyph: glyphs.remove, title: row.removeHint, ask: row.removeAsk && { verb: "remove", ...row.removeAsk }, onClick: row.onRemove });
   return buttons;
 }
 

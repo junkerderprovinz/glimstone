@@ -89,8 +89,11 @@ interface RowReading {
 // The computed width, since a window's scale-in shrinks the bounding box.
 const widthOf = (el: Element) => Math.ceil(parseFloat(getComputedStyle(el).width));
 
+// A ConfirmButton's wrapper draws no box, so its button is what takes the room.
+const boxOf = (el: HTMLElement) => (el.matches(".glim-confirm-button-wrap") ? (el.firstElementChild as HTMLElement) : el);
+
 function readRow(row: HTMLElement, room: number): RowReading | null {
-  const [name, ...rest] = [...row.children] as HTMLElement[];
+  const [name, ...rest] = ([...row.children] as HTMLElement[]).map(boxOf);
   const controls = rest.filter((c) => {
     const style = getComputedStyle(c);
     return style.display !== "none" && style.position !== "absolute" && style.flexBasis !== "100%";

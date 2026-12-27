@@ -5,6 +5,7 @@ import { Glyph } from "../solid/glyph";
 export default function SelectGroups() {
   const [format, setFormat] = createSignal("opus");
   const [target, setTarget] = createSignal("local");
+  const [group, setGroup] = createSignal("none");
   return (
     <div style={{ display: "grid", gap: "16px", width: "260px" }}>
       <Select
@@ -37,6 +38,15 @@ export default function SelectGroups() {
           { value: "local", label: "This server", glyph: () => <Glyph name="IconFolder" /> },
           { value: "cloud", label: "Cloud storage", glyph: () => <Glyph name="IconCloud" /> },
           { value: "share", label: "Network share", glyph: () => <Glyph name="IconFolderOpen" />, disabled: true },
+        ]}
+      />
+      <Select
+        label="Group"
+        value={group()}
+        onChange={setGroup}
+        options={[
+          { value: "none", label: "No group" },
+          { value: "new", label: "New group", glyph: () => <Glyph name="IconAdd" /> },
         ]}
       />
     </div>

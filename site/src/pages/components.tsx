@@ -3397,6 +3397,8 @@ import { VPN_MARKS } from "@glimstone/core/vpnMarks";
   onTest={test}
   onEdit={edit}
   onRemove={remove}
+  removeAsk={{}}
+  removeHint={t("vpn.usedBy", { jobs: vpn.jobs.join(", ") })}
 />`}
       />
       <H2>Rules</H2>
@@ -3431,6 +3433,12 @@ import { VPN_MARKS } from "@glimstone/core/vpnMarks";
           they show their glyphs alone too. <code>labelKeys</code> stays for the three built-in buttons. Vue takes the
           same prop rather than a slot, so the row keeps the order, the narrow rule and the outcome glyphs for every
           button in all four packages.
+        </li>
+        <li>
+          <code>removeAsk</code> makes Remove ask on the first press (rule 58), and <code>removeHint</code> says in its
+          bubble what goes with the connection. An empty <code>removeAsk</code> asks "Really remove?", and{" "}
+          <code>question</code> takes the app's own words. An action of the app's asks the same way with{" "}
+          <code>ask</code>, such as Sign out.
         </li>
         <li>
           Rows stand in a card one under the other. The row has the well's surface and no shadow, so a card holds as many

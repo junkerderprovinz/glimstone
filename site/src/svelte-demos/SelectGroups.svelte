@@ -4,6 +4,7 @@
 
   let format = $state<string | null>("opus");
   let target = $state<string | null>("local");
+  let group = $state<string | null>("none");
 
   const FORMATS: SelectGroup[] = [
     { entries: [{ value: "best", label: "Auto" }] },
@@ -27,9 +28,14 @@
     { value: "cloud", label: "Cloud storage", glyph: glyph("IconCloud") },
     { value: "share", label: "Network share", glyph: glyph("IconFolderOpen"), disabled: true },
   ];
+  const GROUPS: SelectOption[] = [
+    { value: "none", label: "No group" },
+    { value: "new", label: "New group", glyph: glyph("IconAdd") },
+  ];
 </script>
 
 <div style="display: grid; gap: 16px; width: 260px">
   <Select label="Audio format" bind:value={format} groups={FORMATS} />
   <Select label="Save to" bind:value={target} options={TARGETS} />
+  <Select label="Group" bind:value={group} options={GROUPS} />
 </div>

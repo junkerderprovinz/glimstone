@@ -34,6 +34,8 @@ export interface ConfirmButtonProps
   disabled?: boolean;
   busy?: boolean;
   compact?: boolean;
+  /** Turns compact while the window is narrower than this many pixels. The question shows its words there too. */
+  compactBelow?: number;
   /** Extra explanation, or why it is unavailable; see Button. */
   title?: string;
   /** @deprecated Every ConfirmButton rests as wide as its own words and grows to ask. */
@@ -56,6 +58,7 @@ export function ConfirmButton({
   disabled,
   busy,
   compact,
+  compactBelow,
   fit,
   className,
   "aria-label": name,
@@ -99,6 +102,7 @@ export function ConfirmButton({
         disabled={disabled}
         busy={busy || phase === "running"}
         compact={compact && !armed}
+        compactBelow={armed ? undefined : compactBelow}
         keepLabel={armed}
         onClick={() => pressConfirm(phase, onConfirm, setPhase)}
         className={["glim-confirm-button", armed && "glim-confirm-button--armed", className].filter(Boolean).join(" ")}
