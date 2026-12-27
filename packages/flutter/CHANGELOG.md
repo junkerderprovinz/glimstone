@@ -1,3 +1,7 @@
+## 5.4.5
+
+- No changes for Flutter. On the web and in Compose, a selector short of room drops its glyphs before its words.
+
 ## 5.4.4
 
 - No changes for Flutter. On the web and in Compose, the status pictures draw in the colour of their state.

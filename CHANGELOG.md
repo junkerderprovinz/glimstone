@@ -2,6 +2,20 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.4.5 - 2026-12-28
+
+**TL;DR:** A selector that runs short of room drops its glyphs first and keeps its words, on the web and in Compose. After the update, take out anything you built to keep the words of a narrow strip on screen.
+
+## 🧩 Adopting apps
+
+- **Your own fix for a strip without words can go.** `Selector` in all four web packages and `GlimSelector` in Compose take the step by themselves.
+- **`segmentFit()` takes widths where it took a flag.** If you call it yourself, its fifth argument is the width of each segment without its glyph, or `null` for a strip that cannot show glyphs alone.
+
+## 🎨 Design
+
+- **Words stay on screen longer than glyphs.** A strip with a glyph on every segment went straight to bare glyphs when it was a few pixels short, which left the tabs of a phone page without names. It drops the glyphs first, and on the web shows them alone only where the words do not fit either.
+- **Compose cuts words short later.** `GlimSelector` drops its glyphs before it cuts a label, and a big strip that cannot pin its segments to one width gives each its own first.
+
 ## 5.4.4 - 2026-12-28
 
 **TL;DR:** The pictures for ok, warning and failed draw in the colour of their state, and in Compose two README buttons fit side by side on a phone again. After the update, take out any colour you gave those pictures yourself.
