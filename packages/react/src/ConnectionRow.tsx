@@ -1,5 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
-import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, type ConfirmAsk, type ConnectionAction as CoreConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
+import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, watchButtonRowAsk, type ConfirmAsk, type ConnectionAction as CoreConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
@@ -80,7 +80,7 @@ export function ConnectionRow({ name, mark, status, state, stateLabel, stateText
             {children}
           </div>
           {buttons.length > 0 && (
-            <span className="glim-connection-actions">
+            <span ref={watchButtonRowAsk} className="glim-connection-actions">
               {buttons.map((b) => {
                 const face = connectionTestFace(b);
                 const own = {

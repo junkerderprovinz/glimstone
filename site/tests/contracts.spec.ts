@@ -4860,6 +4860,12 @@ test.describe("TextField", () => {
     await expect(address).toHaveCSS("unicode-bidi", "plaintext");
     await address.fill("smb://bottich/media/");
     await expect(address).not.toHaveCSS("unicode-bidi", "plaintext");
+    await expect(address).toHaveCSS("text-align", "right");
+    await open(page, "/components/glyph-field");
+    const folder = stage(page, "GlyphFieldBasic").locator("input").last();
+    await expect(folder).toHaveCSS("direction", "ltr");
+    const glyph = folder.locator("xpath=..").locator(".glim-glyph-field-glyph");
+    expect((await glyph.boundingBox())!.x).toBeGreaterThan((await folder.boundingBox())!.x);
   });
 
   test("[text-focus] focus shows in the fill, without a ring", async ({ page }) => {
@@ -6835,6 +6841,26 @@ test.describe("ConnectionRow", () => {
     await expect(said).toHaveText("Nothing pressed yet");
     await asking.click();
     await expect(said).toHaveText("Signed out of Nextcloud");
+  });
+
+  test("[connection-ask-place] a question without room lies over the buttons, so the row keeps its height and the second press its spot", async ({ page }) => {
+    await open(page, "/components/connection-row");
+    const at = row(page, "Nextcloud");
+    await at.evaluate((r) => (r.style.width = "560px"));
+    for (const id of ["sign-out", "remove"]) {
+      const pressed = at.locator(`[data-connection="${id}"]`);
+      await centre(pressed);
+      const rest = (await at.boundingBox())!;
+      const spot = (await pressed.boundingBox())!;
+      await pressed.click();
+      await expect(pressed).toContainText("Really");
+      const under = await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.closest("[data-connection]")?.getAttribute("data-connection"), [spot.x + spot.width / 2, spot.y + spot.height / 2]);
+      expect(under).toBe(id);
+      expect((await at.boundingBox())!.height).toBeCloseTo(rest.height, 0);
+      await page.keyboard.press("Escape");
+      await expect(pressed).not.toContainText("Really");
+      expect((await pressed.boundingBox())!.x).toBeCloseTo(spot.x, 0);
+    }
   });
 
   test("[connection-ask-phone] on a phone an asking button shows its question in words inside the row", async ({ page }) => {

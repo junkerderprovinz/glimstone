@@ -20,6 +20,19 @@ function onOneLine(row: HTMLElement): boolean {
  * second press on the same spot confirms. Returns the teardown.
  */
 export function watchButtonRowFit(row: HTMLElement | null): () => void {
+  return watchRow(row, ["glyphs", "tight", "words"]);
+}
+
+/**
+ * Lays a question without room in the row over its line, as watchButtonRowFit
+ * does, and leaves the buttons at rest as they are, for a row that wraps or
+ * whose glyphs say how something went. Returns the teardown.
+ */
+export function watchButtonRowAsk(row: HTMLElement | null): () => void {
+  return watchRow(row, []);
+}
+
+function watchRow(row: HTMLElement | null, fits: string[]): () => void {
   if (!row) return () => {};
   const box = row.parentElement!;
   // How large each ConfirmButton rests, which its wrapper keeps free while the question lies over the row.
@@ -29,7 +42,7 @@ export function watchButtonRowFit(row: HTMLElement | null): () => void {
 
   const rest = () => {
     delete row.dataset.rowFit;
-    for (const fit of ["glyphs", "tight", "words"]) if (!onOneLine(row)) row.dataset.rowFit = fit;
+    for (const fit of fits) if (!onOneLine(row)) row.dataset.rowFit = fit;
     if (!onOneLine(row)) delete row.dataset.rowFit;
     for (const wrap of row.querySelectorAll(WRAP)) {
       const { width, height } = getComputedStyle(wrap.querySelector(".glim-btn")!);

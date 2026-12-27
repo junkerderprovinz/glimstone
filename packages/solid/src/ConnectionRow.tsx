@@ -1,5 +1,5 @@
-import { children, createMemo, Index, mergeProps, Show, splitProps, type JSX } from "solid-js";
-import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, type ConfirmAsk, type ConnectionAction as CoreConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
+import { children, createMemo, Index, mergeProps, onCleanup, onMount, Show, splitProps, type JSX } from "solid-js";
+import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, watchButtonRowAsk, type ConfirmAsk, type ConnectionAction as CoreConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
@@ -93,7 +93,7 @@ export function ConnectionRow(props: ConnectionRowProps) {
             {own.children}
           </div>
           <Show when={buttons().length > 0}>
-            <span class="glim-connection-actions">
+            <span ref={(el) => onMount(() => onCleanup(watchButtonRowAsk(el)))} class="glim-connection-actions">
               {/* Index keeps each button in place while its action changes, so focus stays on it. */}
               <Index each={buttons()}>
                 {(b) => {

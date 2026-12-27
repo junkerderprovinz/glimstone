@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, type Component } from "vue";
-import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, type ConfirmAsk, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
+import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, leavingRef, watchButtonRowAsk, type ConfirmAsk, type ConnectionRowLabelKeys, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest, type TileMark } from "@glimstone/core";
 import Badge from "./Badge.vue";
 import BrandMark from "./BrandMark.vue";
 import Button from "./Button.vue";
@@ -72,6 +72,8 @@ const buttons = computed(() =>
     };
   }),
 );
+
+const askRow = leavingRef(watchButtonRowAsk);
 </script>
 
 <template>
@@ -96,7 +98,7 @@ const buttons = computed(() =>
           <p v-if="status" class="glim-connection-status">{{ status }}</p>
           <slot />
         </div>
-        <span v-if="buttons.length > 0" class="glim-connection-actions">
+        <span v-if="buttons.length > 0" :ref="askRow" class="glim-connection-actions">
           <template v-for="b in buttons" :key="b.id">
             <ConfirmButton v-if="b.ask" v-bind="{ ...b.own, ...b.ask }" @confirm="b.onClick" />
             <Button v-else v-bind="b.own" @click="b.onClick" />

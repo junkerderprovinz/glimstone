@@ -8783,12 +8783,16 @@
     font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
     font-size: var(--text-subline);
     text-overflow: ellipsis;
-    direction: ltr;
   }
+  /* A path reads left to right in every language and stands where the other
+     fields' text does. A GlyphField's box keeps its glyph at the start, so only
+     its input turns. */
+  :is(.glim-input--mono:not(.glim-glyph-field), .glim-input--mono .glim-glyph-field-input) { direction: ltr; }
+  [dir="rtl"] :is(.glim-input--mono:not(.glim-glyph-field), .glim-input--mono .glim-glyph-field-input) { text-align: right; }
   /* A placeholder in words keeps its language's direction. Firefox reads this
      from the field, Chromium from the placeholder. */
-  .glim-input--mono::placeholder,
-  .glim-input--mono:placeholder-shown { unicode-bidi: plaintext; }
+  :is(.glim-input--mono, .glim-input--mono .glim-glyph-field-input)::placeholder,
+  :is(.glim-input--mono, .glim-input--mono .glim-glyph-field-input):placeholder-shown { unicode-bidi: plaintext; }
 
   /* A few lines of text (TextArea): the field's look, growing with its text
      from three lines to ten, without the corner grip. Where the browser cannot

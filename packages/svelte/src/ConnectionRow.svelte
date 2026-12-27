@@ -44,7 +44,7 @@
 </script>
 
 <script lang="ts">
-  import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile } from "@glimstone/core";
+  import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connectionTestFace, connectionTile, watchButtonRowAsk } from "@glimstone/core";
   import Badge from "./Badge.svelte";
   import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
@@ -114,7 +114,7 @@
         {@render children?.()}
       </div>
       {#if buttons.length > 0}
-        <span class="glim-connection-actions">
+        <span {@attach watchButtonRowAsk} class="glim-connection-actions">
           {#each buttons as b (b.id)}
             {#if b.ask}
               <ConfirmButton {...b.own} {...b.ask} onConfirm={b.onClick} />

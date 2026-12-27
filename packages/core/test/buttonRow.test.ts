@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { watchButtonRowFit } from '../src/buttonRow.ts';
+import { watchButtonRowAsk, watchButtonRowFit } from '../src/buttonRow.ts';
 
 const LINE = 32;
 const GAP = 12;
@@ -132,6 +132,15 @@ test('in a row that wraps the question lies over its own line alone', () => {
   r.ask(true);
   assert.deepEqual(r.under(), [1]);
   assert.equal(r.place.get('--ask-top'), '32px');
+});
+
+test('a row watched for its question alone wraps at its normal size and still lays the question over its line', () => {
+  const r = fakeRow([90, 90, 90], 250, 220);
+  watchButtonRowAsk(r.row);
+  assert.equal(r.fit(), undefined);
+  assert.equal(r.lines(), 2);
+  r.ask(true);
+  assert.equal(r.asks(), true);
 });
 
 test('the teardown stops the watching', () => {
