@@ -25,12 +25,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.ceil
 
 private val WIDTH = 160.dp
 private val HEIGHT = 48.dp
@@ -41,10 +43,15 @@ private val LocalReadmeWidth = compositionLocalOf { WIDTH }
 /** Buy Me a Coffee's own button artwork for [GlimReadmeButton], the lettering included. */
 val GlimCoffeeMark = GlimBrandMark("coffee", tile = Color(0xFFFFDD00), ink = Color(0xFF0D0C22), folder = "app-marks")
 
-/** The width of each button when as many as fit at 160dp share [room]. */
-internal fun readmeWidth(room: Dp): Dp {
-    val across = ((room + GAP) / (WIDTH + GAP)).toInt().coerceAtLeast(1)
-    return (room - GAP * (across - 1)) / across
+/**
+ * The width of each button when as many as fit at 160dp share [room], in whole
+ * pixels: FlowRow rounds a fraction up in every button and every gap, and the
+ * last button would drop to the next line.
+ */
+internal fun Density.readmeWidth(room: Int): Int {
+    val gap = ceil(GAP.toPx()).toInt()
+    val across = ((room + gap) / (WIDTH.roundToPx() + gap)).coerceAtLeast(1)
+    return (room - gap * (across - 1)) / across
 }
 
 /** Sets [GlimReadmeButton]s side by side, all of one width, as many to a line as fit. */
@@ -52,7 +59,7 @@ internal fun readmeWidth(room: Dp): Dp {
 @Composable
 fun GlimReadmeButtons(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        CompositionLocalProvider(LocalReadmeWidth provides readmeWidth(maxWidth)) {
+        CompositionLocalProvider(LocalReadmeWidth provides with(LocalDensity.current) { readmeWidth(constraints.maxWidth).toDp() }) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(GAP), verticalArrangement = Arrangement.spacedBy(GAP)) { content() }
         }
     }

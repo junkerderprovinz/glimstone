@@ -1,12 +1,21 @@
 package io.github.junkerderprovinz.glimstone
 
 import android.content.Context
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.caverock.androidsvg.SVG
@@ -16,6 +25,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import kotlin.math.ceil
 
 @RunWith(RobolectricTestRunner::class)
 class MarkTest {
@@ -61,8 +71,50 @@ class MarkTest {
 
     @Test
     fun readmeButtonsShareTheLineEvenly() {
-        assertEquals(167.dp, readmeWidth(347.dp))
-        assertEquals(150.dp, readmeWidth(150.dp))
+        with(Density(1f)) {
+            assertEquals(167, readmeWidth(347))
+            assertEquals(150, readmeWidth(150))
+        }
+    }
+
+    @Test
+    fun aLineOfReadmeButtonsNeverOutgrowsItsRoom() {
+        for (density in listOf(1f, 1.5f, 2.625f, 3f, 3.5f)) {
+            with(Density(density)) {
+                val gap = ceil(13.dp.toPx()).toInt()
+                for (room in 334.dp.roundToPx()..600.dp.roundToPx()) {
+                    val width = readmeWidth(room)
+                    val across = (room + gap) / (width + gap)
+                    assertTrue("$room px at $density", across >= 2 && across * width + gap * (across - 1) <= room)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun twoReadmeButtonsStandSideBySideOnAPhone() {
+        var density by mutableStateOf(Density(2.625f))
+        var room by mutableStateOf(412.dp)
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides density) {
+                GlimStoneTheme(dark = true, motion = GlimMotion.Off) {
+                    Box(Modifier.requiredWidth(room)) {
+                        GlimReadmeButtons {
+                            for (name in listOf("One", "Two")) {
+                                GlimReadmeButton(name, GlimGlyphs.book, rest = Color.White, fill = Color.Blue, ink = Color.White, onClick = {})
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        for (d in listOf(2.625f, 3f)) for (r in listOf(412.dp, 380.dp, 379.dp)) {
+            density = Density(d)
+            room = r
+            compose.waitForIdle()
+            val tops = listOf("One", "Two").map { compose.onNodeWithText(it).fetchSemanticsNode().positionInRoot.y }
+            assertEquals("$r at $d", tops[0], tops[1])
+        }
     }
 
     @Test
