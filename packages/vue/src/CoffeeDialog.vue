@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { shallowRef } from "vue";
-import { COFFEE_CUP_SVG } from "@glimstone/core/appMarks";
+import { COFFEE_LOGO_SVG } from "@glimstone/core/appMarks";
 import BrandMark from "./BrandMark.vue";
 import Button from "./Button.vue";
 import { IconClose } from "./glyphs";
@@ -45,9 +45,9 @@ defineExpose({ card });
       aria-labelledby="coffee-title"
       class="glim-modal-card glim-window glim-window--picture glim-modal-card--tall"
     >
-      <WindowLead id="coffee-title" :title="text.title" :sub="text.appeal" :hint="text.intro">
+      <WindowLead id="coffee-title" named :title="text.title" :sub="text.appeal" :hint="text.intro">
         <template #picture>
-          <span class="glim-window-logo glim-tile-coffee"><BrandMark :svg="COFFEE_CUP_SVG" /></span>
+          <span class="glim-window-logo glim-window-logo--wordmark glim-tile-coffee"><BrandMark :svg="COFFEE_LOGO_SVG" /></span>
         </template>
       </WindowLead>
       <div class="glim-give-body">

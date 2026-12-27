@@ -6,7 +6,7 @@
 // BMAC offers there, card and wallet payments included. Mount the window only
 // while it is open, so nothing from BMAC loads before somebody asks for it.
 import type { Ref } from "react";
-import { COFFEE_CUP_SVG } from "@glimstone/core/appMarks";
+import { COFFEE_LOGO_SVG } from "@glimstone/core/appMarks";
 import { Button } from "./Button.tsx";
 import { IconClose } from "./glyphs.tsx";
 import { BrandMark } from "./ReadmeButton.tsx";
@@ -50,7 +50,8 @@ export function CoffeeDialog({ widgetUrl, text, onClose, ref }: CoffeeDialogProp
       >
         <WindowLead
           id="coffee-title"
-          picture={<span className="glim-window-logo glim-tile-coffee"><BrandMark svg={COFFEE_CUP_SVG} /></span>}
+          named
+          picture={<span className="glim-window-logo glim-window-logo--wordmark glim-tile-coffee"><BrandMark svg={COFFEE_LOGO_SVG} /></span>}
           title={text.title}
           sub={text.appeal}
           hint={text.intro}

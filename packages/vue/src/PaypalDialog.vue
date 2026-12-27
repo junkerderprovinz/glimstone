@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { shallowRef } from "vue";
 import type { GiveFrequency } from "@glimstone/core";
-import { PAYPAL_SVG } from "@glimstone/core/appMarks";
+import { PAYPAL_LOGO_SVG } from "@glimstone/core/appMarks";
 import BrandMark from "./BrandMark.vue";
 import Button from "./Button.vue";
 import { IconClose } from "./glyphs";
@@ -78,9 +78,9 @@ const type = (e: Event) => emit("update:typed", (e.target as HTMLInputElement).v
       aria-labelledby="paypal-window-title"
       class="glim-modal-card glim-window glim-window--picture"
     >
-      <WindowLead id="paypal-window-title" :title="text.title" :sub="text.appeal" :hint="text.intro">
+      <WindowLead id="paypal-window-title" named :title="text.title" :sub="text.appeal" :hint="text.intro">
         <template #picture>
-          <span class="glim-window-logo glim-tile-paypal-own"><BrandMark :svg="PAYPAL_SVG" /></span>
+          <span class="glim-window-logo glim-window-logo--wordmark glim-tile-paypal-own"><BrandMark :svg="PAYPAL_LOGO_SVG" /></span>
         </template>
       </WindowLead>
       <div class="glim-give-body glim-give-body--scroll">

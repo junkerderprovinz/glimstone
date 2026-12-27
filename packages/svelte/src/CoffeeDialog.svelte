@@ -17,7 +17,7 @@
 </script>
 
 <script lang="ts">
-  import { COFFEE_CUP_SVG } from "@glimstone/core/appMarks";
+  import { COFFEE_LOGO_SVG } from "@glimstone/core/appMarks";
   import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
   import { IconClose } from "./glyphs.js";
@@ -52,9 +52,9 @@
     aria-labelledby="coffee-title"
     class="glim-modal-card glim-window glim-window--picture glim-modal-card--tall"
   >
-    <WindowLead id="coffee-title" title={text.title} sub={text.appeal} hint={text.intro}>
+    <WindowLead id="coffee-title" named title={text.title} sub={text.appeal} hint={text.intro}>
       {#snippet picture()}
-        <span class="glim-window-logo glim-tile-coffee"><BrandMark svg={COFFEE_CUP_SVG} /></span>
+        <span class="glim-window-logo glim-window-logo--wordmark glim-tile-coffee"><BrandMark svg={COFFEE_LOGO_SVG} /></span>
       {/snippet}
     </WindowLead>
 

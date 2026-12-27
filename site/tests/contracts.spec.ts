@@ -11895,8 +11895,17 @@ test.describe("CryptoDonateDialog", () => {
       const logo = dialog.locator(".glim-window-picture > .glim-window-logo");
       await expect(logo.locator("svg")).toBeVisible();
       await expect(logo).toHaveCSS("background-color", hexToRgb(colour));
-      await expect(dialog.locator(".glim-window-sub")).toContainText("Toss a coin to your knight.");
-      await expect(dialog.getByRole("img", { name: /^The payment runs through/ })).toBeVisible();
+      const box = (await logo.boundingBox())!;
+      expect(box.width).toBeGreaterThan(2 * box.height);
+      const heading = dialog.getByRole("heading", { name, exact: true });
+      expect((await heading.boundingBox())!.width).toBeLessThanOrEqual(1);
+      const line = dialog.locator(".glim-window-sub");
+      await expect(line).toContainText("Toss a coin to your knight.");
+      await expect(line.getByRole("img", { name: /^The payment runs through/ })).toBeVisible();
+      await page.setViewportSize({ width: 1280, height: 440 });
+      await expect(logo).toBeHidden();
+      expect((await heading.boundingBox())!.width).toBeGreaterThan(40);
+      await page.setViewportSize({ width: 1280, height: 720 });
       await dialog.getByRole("button", { name: "Close" }).click();
       await expect(dialog).toHaveCount(0);
     }

@@ -52,7 +52,7 @@
 </script>
 
 <script lang="ts">
-  import { PAYPAL_SVG } from "@glimstone/core/appMarks";
+  import { PAYPAL_LOGO_SVG } from "@glimstone/core/appMarks";
   import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
   import { IconClose } from "./glyphs.js";
@@ -106,9 +106,9 @@
     aria-labelledby="paypal-window-title"
     class="glim-modal-card glim-window glim-window--picture"
   >
-    <WindowLead id="paypal-window-title" title={text.title} sub={text.appeal} hint={text.intro}>
+    <WindowLead id="paypal-window-title" named title={text.title} sub={text.appeal} hint={text.intro}>
       {#snippet picture()}
-        <span class="glim-window-logo glim-tile-paypal-own"><BrandMark svg={PAYPAL_SVG} /></span>
+        <span class="glim-window-logo glim-window-logo--wordmark glim-tile-paypal-own"><BrandMark svg={PAYPAL_LOGO_SVG} /></span>
       {/snippet}
     </WindowLead>
 

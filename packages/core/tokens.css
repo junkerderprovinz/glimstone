@@ -8368,6 +8368,23 @@
     text-wrap: pretty;
     overflow-wrap: break-word;
   }
+  .glim-window-sub-hint {
+    display: inline-flex;
+    margin-inline-start: var(--space-3);
+    vertical-align: middle;
+  }
+  /* A logo that spells its name out is the title already, so the heading is
+     left to screen readers wherever the logo is in view. */
+  @media not all and (max-height: 30rem) {
+    .glim-window-question--drawn {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
   .glim-window--picture > :is(.glim-window-body, .glim-give-body) { padding-top: var(--space-8); }
   .glim-window--picture > .glim-modal-foot { padding-inline: var(--space-10); }
   /* The box, and not its press area, lines up with the question. */
@@ -8398,8 +8415,9 @@
   @media (max-height: 58rem) {
     .glim-window--picture:has(> .glim-give-body) { --give-rest: 44rem; }
     .glim-window--picture:has(> .glim-give-body) > .glim-window-picture { min-height: 0; padding-block: var(--space-8); }
-    .glim-window--picture:has(> .glim-give-body) .glim-window-logo { width: 4.5rem; height: 4.5rem; }
-    .glim-window--picture:has(> .glim-give-body) .glim-window-logo svg { width: 2.75rem; height: 2.75rem; }
+    .glim-window--picture:has(> .glim-give-body) .glim-window-logo { height: 4.5rem; }
+    .glim-window--picture:has(> .glim-give-body) .glim-window-logo:not(.glim-window-logo--wordmark) { width: 4.5rem; }
+    .glim-window--picture:has(> .glim-give-body) .glim-window-logo:not(.glim-window-logo--wordmark) svg { width: 2.75rem; height: 2.75rem; }
   }
   @media (max-height: 30rem) {
     .glim-window-picture { display: none; }

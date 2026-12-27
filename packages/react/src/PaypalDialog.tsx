@@ -9,7 +9,7 @@
 // selection, Escape and the portal, and passes its own horizontal selector in.
 import type { ReactNode, Ref, RefObject } from "react";
 import type { GiveFrequency } from "@glimstone/core";
-import { PAYPAL_SVG } from "@glimstone/core/appMarks";
+import { PAYPAL_LOGO_SVG } from "@glimstone/core/appMarks";
 import { Button } from "./Button.tsx";
 import { IconClose } from "./glyphs.tsx";
 import { BrandMark } from "./ReadmeButton.tsx";
@@ -99,7 +99,8 @@ export function PaypalDialog({
       >
         <WindowLead
           id="paypal-window-title"
-          picture={<span className="glim-window-logo glim-tile-paypal-own"><BrandMark svg={PAYPAL_SVG} /></span>}
+          named
+          picture={<span className="glim-window-logo glim-window-logo--wordmark glim-tile-paypal-own"><BrandMark svg={PAYPAL_LOGO_SVG} /></span>}
           title={text.title}
           sub={text.appeal}
           hint={text.intro}
