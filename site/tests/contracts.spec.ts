@@ -12380,7 +12380,7 @@ test.describe("InstanceCard", () => {
     await expect(foot.getByRole("button")).toHaveCount(1);
     await expect(foot.getByRole("button")).toHaveAccessibleName("Open");
     const note = await box(foot.locator(".glim-instance-note"));
-    const noPassword = await box(foot.getByRole("button"));
+    const open_ = await box(foot.getByRole("button"));
     const c = await box(card(page, "tower"));
     expect(note.x).toBeLessThan(open_.x);
     expect(Math.abs(note.y + note.height / 2 - (open_.y + open_.height / 2))).toBeLessThan(4);
