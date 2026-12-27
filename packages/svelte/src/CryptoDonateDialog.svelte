@@ -38,7 +38,7 @@
 </script>
 
 <script lang="ts">
-  import { hueVars, qrCode, type TileMark } from "@glimstone/core";
+  import { coinTile, hueVars, qrCode, type TileMark } from "@glimstone/core";
   import { CRYPTO_MARKS } from "@glimstone/core/cryptoMarks";
   import { useLabelMode } from "./engines.svelte.js";
   import { css } from "./style.js";
@@ -69,10 +69,11 @@
   const MARKS: Record<string, TileMark | undefined> = CRYPTO_MARKS;
   const code = $derived(qrCode(network.address));
   const coinIndex = $derived(coins.findIndex((c) => c.id === coin.id));
+  const tile = $derived(coinTile(coins, coin));
 
   // A coin's rainbow position and its own colour, which its tile and its chosen chain both wear.
-  function coinColour(c: CryptoCoin, index: number) {
-    return css({ ...hueVars(index), ...(c.tile && { "--tile": c.tile.color, "--tile-ink": c.tile.ink }) });
+  function coinColour(own: CryptoCoin["tile"], index: number) {
+    return css({ ...hueVars(index), ...(own && { "--tile": own.color, "--tile-ink": own.ink }) });
   }
 </script>
 
@@ -99,7 +100,7 @@
   >
     <WindowLead id="cryptodonate-title" title={text.title} sub={text.appeal} hint={text.intro}>
       {#snippet picture()}
-        <span class="glim-window-logo" style={coin.tile && css({ "--tile": coin.tile.color, "--tile-ink": coin.tile.ink })}>{@render mark(coin)}</span>
+        <span class="glim-window-logo" style={tile && css({ "--tile": tile.color, "--tile-ink": tile.ink })}>{@render mark(coin)}</span>
       {/snippet}
     </WindowLead>
 
@@ -129,9 +130,9 @@
               role="option"
               aria-selected={n.id === network.id}
               onclick={() => onPick(coin, n)}
-              style={coinColour(coin, coinIndex)}
+              style={coinColour(tile, coinIndex)}
               class={`glim-give-network glim-hue${
-                n.id === network.id ? (coin.tile ? " glim-active glim-give-network--own" : " glim-active") : ""
+                n.id === network.id ? (tile ? " glim-active glim-give-network--own" : " glim-active") : ""
               }`}
             >
               {n.name}
@@ -163,7 +164,7 @@
             aria-label={`${c.symbol}, ${c.name}`}
             title={c.name}
             onclick={() => onPick(c, c.networks[0]!)}
-            style={coinColour(c, i)}
+            style={coinColour(c.tile, i)}
             class={`glim-give-coin ${showTicker ? "glim-hue glim-hue-icon" : "glim-hue"} ${
               picked ? (c.tile ? "glim-active glim-give-coin--own" : "glim-active") : c.tile ? "glim-brand-tile" : ""
             }`}

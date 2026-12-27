@@ -11,7 +11,7 @@
 // a QR code and a coin's mark from the core's set by itself; `renderQr` and
 // `renderMark` let an app draw its own instead.
 import type { CSSProperties, ReactNode, Ref } from "react";
-import { hueVars, qrCode, type CryptoCoin, type CryptoNetwork, type TileMark } from "@glimstone/core";
+import { coinTile, hueVars, qrCode, type CryptoCoin, type CryptoNetwork, type TileMark } from "@glimstone/core";
 import { CRYPTO_MARKS } from "@glimstone/core/cryptoMarks";
 import { Button } from "./Button.tsx";
 import { IconClose } from "./glyphs.tsx";
@@ -74,17 +74,17 @@ function CoinMark({ coin, renderMark }: { coin: CryptoCoin; renderMark?: (coin: 
 }
 
 // The chosen coin at the head of the window, on a band in its own colour.
-function CoinLogo({ coin, renderMark }: { coin: CryptoCoin; renderMark?: (coin: CryptoCoin) => ReactNode }) {
+function CoinLogo({ coin, tile, renderMark }: { coin: CryptoCoin; tile: CryptoCoin["tile"]; renderMark?: (coin: CryptoCoin) => ReactNode }) {
   return (
-    <span className="glim-window-logo" style={coin.tile && ({ "--tile": coin.tile.color, "--tile-ink": coin.tile.ink } as CSSProperties)}>
+    <span className="glim-window-logo" style={tile && ({ "--tile": tile.color, "--tile-ink": tile.ink } as CSSProperties)}>
       <CoinMark coin={coin} renderMark={renderMark} />
     </span>
   );
 }
 
 // A coin's rainbow position and its own colour, which its tile and its chosen chain both wear.
-function coinColour(coin: CryptoCoin, index: number): CSSProperties {
-  return { ...hueVars(index), ...(coin.tile && { "--tile": coin.tile.color, "--tile-ink": coin.tile.ink }) } as CSSProperties;
+function coinColour(tile: CryptoCoin["tile"], index: number): CSSProperties {
+  return { ...hueVars(index), ...(tile && { "--tile": tile.color, "--tile-ink": tile.ink }) } as CSSProperties;
 }
 
 export function CryptoDonateDialog({
@@ -105,6 +105,7 @@ export function CryptoDonateDialog({
   const showMark = mode !== "text";
   const showTicker = mode !== "glyph";
   const coinIndex = coins.findIndex((c) => c.id === coin.id);
+  const tile = coinTile(coins, coin);
   return (
     <div
       className="glim-modal-backdrop"
@@ -124,7 +125,7 @@ export function CryptoDonateDialog({
       >
         <WindowLead
           id="cryptodonate-title"
-          picture={<CoinLogo coin={coin} renderMark={renderMark} />}
+          picture={<CoinLogo coin={coin} tile={tile} renderMark={renderMark} />}
           title={text.title}
           sub={text.appeal}
           hint={text.intro}
@@ -153,9 +154,9 @@ export function CryptoDonateDialog({
                   role="option"
                   aria-selected={n.id === network.id}
                   onClick={() => onPick(coin, n)}
-                  style={coinColour(coin, coinIndex)}
+                  style={coinColour(tile, coinIndex)}
                   className={`glim-give-network glim-hue${
-                    n.id === network.id ? (coin.tile ? " glim-active glim-give-network--own" : " glim-active") : ""
+                    n.id === network.id ? (tile ? " glim-active glim-give-network--own" : " glim-active") : ""
                   }`}
                 >
                   {n.name}
@@ -189,7 +190,7 @@ export function CryptoDonateDialog({
                   aria-label={`${c.symbol}, ${c.name}`}
                   title={c.name}
                   onClick={() => onPick(c, c.networks[0]!)}
-                  style={coinColour(c, i)}
+                  style={coinColour(c.tile, i)}
                   className={`glim-give-coin ${showTicker ? "glim-hue glim-hue-icon" : "glim-hue"} ${
                     picked ? (c.tile ? "glim-active glim-give-coin--own" : "glim-active") : c.tile ? "glim-brand-tile" : ""
                   }`}

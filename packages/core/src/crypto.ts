@@ -26,3 +26,8 @@ export interface CryptoCoin {
    *  up in under the pointer and keeps while the coin is picked ("Brand tiles"). */
   tile?: { color: string; ink: string };
 }
+
+/** The picked coin's colour: its own, or the one its entry in the list has where the app kept the pick without one. */
+export function coinTile(coins: readonly CryptoCoin[], coin: CryptoCoin): CryptoCoin["tile"] {
+  return coin.tile ?? coins.find((c) => c.id === coin.id)?.tile;
+}

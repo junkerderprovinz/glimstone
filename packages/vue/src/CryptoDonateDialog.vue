@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef, type StyleValue } from "vue";
-import { hueVars, qrCode, type CryptoCoin, type CryptoNetwork, type TileMark } from "@glimstone/core";
+import { coinTile, hueVars, qrCode, type CryptoCoin, type CryptoNetwork, type TileMark } from "@glimstone/core";
 import { CRYPTO_MARKS } from "@glimstone/core/cryptoMarks";
 import BrandMark from "./BrandMark.vue";
 import Button from "./Button.vue";
@@ -65,10 +65,11 @@ defineExpose({ card });
 const MARKS: Record<string, TileMark | undefined> = CRYPTO_MARKS;
 const code = computed(() => qrCode(props.network.address));
 const coinIndex = computed(() => props.coins.findIndex((c) => c.id === props.coin.id));
+const tile = computed(() => coinTile(props.coins, props.coin));
 
 // A coin's rainbow position and its own colour, which its tile and its chosen chain both wear.
-function coinStyle(c: CryptoCoin, i: number): StyleValue {
-  return { ...hueVars(i), ...(c.tile ? { "--tile": c.tile.color, "--tile-ink": c.tile.ink } : {}) };
+function coinStyle(own: CryptoCoin["tile"], i: number): StyleValue {
+  return { ...hueVars(i), ...(own ? { "--tile": own.color, "--tile-ink": own.ink } : {}) };
 }
 function coinClass(c: CryptoCoin) {
   const picked = c.id === props.coin.id;
@@ -77,7 +78,7 @@ function coinClass(c: CryptoCoin) {
 }
 function networkClass(n: CryptoNetwork) {
   if (n.id !== props.network.id) return "glim-give-network glim-hue";
-  return props.coin.tile ? "glim-give-network glim-hue glim-active glim-give-network--own" : "glim-give-network glim-hue glim-active";
+  return tile.value ? "glim-give-network glim-hue glim-active glim-give-network--own" : "glim-give-network glim-hue glim-active";
 }
 </script>
 
@@ -95,7 +96,7 @@ function networkClass(n: CryptoNetwork) {
     >
       <WindowLead id="cryptodonate-title" :title="text.title" :sub="text.appeal" :hint="text.intro">
         <template #picture>
-          <span class="glim-window-logo" :style="coin.tile && { '--tile': coin.tile.color, '--tile-ink': coin.tile.ink }">
+          <span class="glim-window-logo" :style="tile && { '--tile': tile.color, '--tile-ink': tile.ink }">
             <slot name="mark" :coin="coin">
               <BrandMark v-if="MARKS[coin.id]" :svg="MARKS[coin.id]!.svg" :hover="MARKS[coin.id]!.hover" />
             </slot>
@@ -128,7 +129,7 @@ function networkClass(n: CryptoNetwork) {
               type="button"
               role="option"
               :aria-selected="n.id === network.id"
-              :style="coinStyle(coin, coinIndex)"
+              :style="coinStyle(tile, coinIndex)"
               :class="networkClass(n)"
               @click="emit('pick', coin, n)"
             >
@@ -159,7 +160,7 @@ function networkClass(n: CryptoNetwork) {
             :aria-selected="c.id === coin.id"
             :aria-label="`${c.symbol}, ${c.name}`"
             :title="c.name"
-            :style="coinStyle(c, i)"
+            :style="coinStyle(c.tile, i)"
             :class="coinClass(c)"
             @click="emit('pick', c, c.networks[0]!)"
           >
