@@ -2,7 +2,9 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
-## Unreleased
+## 5.4.2 - 2026-12-27
+
+**TL;DR:** A window that asks something can lead with a picture of what is about to happen, and the giving windows carry their service's logo and colour across the top. Every prop you pass today still works. After the update, give your app's own questions a picture, and check the second point below if you style the giving windows or test for their title.
 
 ## 🧩 Adopting apps
 

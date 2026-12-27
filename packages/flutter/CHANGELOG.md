@@ -1,3 +1,7 @@
+## 5.4.2
+
+- No changes for Flutter. On the web, a window that asks can lead with a picture or a service's logo.
+
 ## 5.4.1
 
 - No changes for Flutter. The sign-in card on the web draws each passkey as one tile.
