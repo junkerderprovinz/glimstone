@@ -321,9 +321,11 @@ test.describe("Button", () => {
   test("[button-busy] busy keeps the width and says so", async ({ page }) => {
     await open(page, "/components/button");
     const button = stage(page, "ButtonStates").getByRole("button", { name: /Back up now/ });
-    const before = (await button.boundingBox())!.width;
+    const width = async () => (await button.boundingBox())!.width;
+    const before = await width();
     await button.click();
-    expect((await button.boundingBox())!.width).toBeCloseTo(before, 0);
+    // The press sinks the button for a moment.
+    await expect.poll(width).toBeCloseTo(before, 0);
     await expect(button).toHaveAttribute("aria-busy", "true");
   });
 
