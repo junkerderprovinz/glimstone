@@ -1,3 +1,7 @@
+## 5.4.3
+
+- No changes for Flutter. On the web, a new password is asked for twice and a selector is only as wide as its segments.
+
 ## 5.4.2
 
 - No changes for Flutter. On the web, a window that asks can lead with a picture or a service's logo.
