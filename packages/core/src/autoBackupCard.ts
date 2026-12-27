@@ -1,21 +1,19 @@
 // The automatic backups card without a framework ("The automatic backups
 // card" in design-language.md): a status band with the switch and a bar of the
 // copies kept, the schedule in three tiles, the folder, and a band that says
-// what locks the copies. The app stores the schedule and the password, so the
-// card names no route.
+// what locks the copies. The app stores the schedule, so the card names no
+// route.
 
 import { en } from "./componentLocales/en.ts";
 import type { ComponentWords } from "./componentWords.ts";
-import type { ConfirmButtonText } from "./confirmButton.ts";
 import { fill } from "./fortressText.ts";
-import type { PasswordFieldText } from "./passwordField.ts";
 import { timePickerText, type TimePickerText } from "./timePicker.ts";
 import { timeAgo, withApp } from "./versionCards.ts";
 
 export type AutoBackupCardText = ComponentWords["autoBackupCard"] & {
-  passwordField: PasswordFieldText;
+  /** Where the password is set, as the band names it. An app without a sign-in card puts its own place here. */
+  passwordPlace: string;
   timePicker: TimePickerText;
-  confirmButton: ConfirmButtonText;
 };
 
 /** The schedule as the card edits it. An empty `folder` is the app's own backups folder. */
@@ -31,24 +29,21 @@ export interface AutoBackupSettings {
 export const AUTO_BACKUP_DEFAULTS: AutoBackupSettings = { on: true, everyDays: 1, at: "03:00", keep: 7, folder: "" };
 
 export function autoBackupCardText(w: ComponentWords): AutoBackupCardText {
-  return { ...w.autoBackupCard, passwordField: w.passwordField, timePicker: timePickerText(w), confirmButton: w.confirmButton };
+  return { ...w.autoBackupCard, passwordPlace: w.signInSwitch.title, timePicker: timePickerText(w) };
 }
 
 export const AUTO_BACKUP_CARD_TEXT: AutoBackupCardText = autoBackupCardText(en);
 
-/** What the password buttons can do: set a password typed the same twice, or take the set one away. */
-export function backupPasswordRow(locked: boolean, confirmed: boolean, busy = false): { canSave: boolean; canRemove: boolean } {
-  return { canSave: confirmed && !busy, canRemove: locked && !busy };
-}
-
 /** How the copies are locked, which the protection band reads from. */
 export interface CopiesLock {
-  /** Whether a backup password is set. */
-  locked: boolean;
-  /** Whether the app hands in a password call at all. */
-  passwordCall: boolean;
-  /** Without a password call: whether the app locks the copies with its own key. */
+  /** Whether the password that locks the copies is set, or undefined for an app that locks them with none. */
+  locked: boolean | undefined;
+  /** Without `locked`: whether the app locks the copies with its own key. */
   sealed: boolean;
+}
+
+function setPasswordLine(text: AutoBackupCardText): string {
+  return fill(text.openHint, { place: text.passwordPlace });
 }
 
 /**
@@ -58,17 +53,17 @@ export interface CopiesLock {
  * tint.
  */
 export function backupGuard(lock: CopiesLock, carry: boolean | undefined, text: AutoBackupCardText, app: string): { title: string; line: string | undefined; tone: "accent" | "warn" } {
-  if (!lock.passwordCall) {
+  if (lock.locked === undefined) {
     return lock.sealed
       ? { title: withApp(text.sealed, app), line: withApp(text.sealedHint, app), tone: "accent" }
       : { title: withApp(text.unlocked, app), line: withApp(text.unlockedHint, app), tone: "warn" };
   }
-  if (!lock.locked) return { title: text.open, line: carry === undefined ? undefined : text.openHint, tone: "accent" };
+  if (!lock.locked) return { title: text.open, line: carry === undefined ? undefined : setPasswordLine(text), tone: "accent" };
   return { title: text.guarded, line: carry === undefined ? undefined : carry ? text.carried : text.leftOut, tone: "accent" };
 }
 
 function copiesLocked(lock: CopiesLock): boolean {
-  return lock.passwordCall ? lock.locked : lock.sealed;
+  return lock.locked ?? lock.sealed;
 }
 
 /** The shackle of a protection band's padlock, shut or standing open. */
@@ -135,14 +130,6 @@ export function backupKept(stored: number, keep: number, text: AutoBackupCardTex
   return fill(text.kept, { count: Math.min(stored, keep), keep });
 }
 
-/** The keys behind the password buttons, which pick their glyphs (glyphFor). */
-export interface AutoBackupCardLabelKeys {
-  save: string;
-  remove: string;
-}
-
-export const AUTO_BACKUP_CARD_KEYS: AutoBackupCardLabelKeys = { save: "save", remove: "delete" };
-
 /** A count typed into the days or the copies to keep, or null until it is a whole number from 1 to `max`. */
 export function backupCount(raw: string, max: number): number | null {
   const n = Number(raw);
@@ -157,7 +144,7 @@ export function dayUnit(count: number, lang: string): string {
 
 /**
  * The switch that takes the stored credentials into backups and exports. It
- * only turns on once the copies are locked, by the backup password or by the
+ * only turns on once the copies are locked, by the password or by the
  * app's own key, and says why while they are not.
  */
 export function backupCredentialsRow(
@@ -166,5 +153,5 @@ export function backupCredentialsRow(
   text: AutoBackupCardText,
 ): { checked: boolean; refused: string | undefined } {
   if (copiesLocked(lock)) return { checked: on, refused: undefined };
-  return { checked: false, refused: lock.passwordCall ? text.credentialsWaiting : text.credentialsUnlocked };
+  return { checked: false, refused: lock.locked === undefined ? text.credentialsUnlocked : setPasswordLine(text) };
 }

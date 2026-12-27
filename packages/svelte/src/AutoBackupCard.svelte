@@ -1,21 +1,19 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
-  import type { AutoBackupCardLabelKeys, AutoBackupCardText, AutoBackupSettings } from "@glimstone/core";
+  import type { AutoBackupCardText, AutoBackupSettings } from "@glimstone/core";
 
-  export type { AutoBackupCardLabelKeys, AutoBackupCardText, AutoBackupSettings } from "@glimstone/core";
+  export type { AutoBackupCardText, AutoBackupSettings } from "@glimstone/core";
 
   export interface AutoBackupCardProps {
     /** The schedule as the app stores it, bound with `bind:value`. */
     value: AutoBackupSettings;
     /** Called with the whole schedule after each change. */
     onChange?: (next: AutoBackupSettings) => void;
-    /** Whether a backup password is set. The password itself never comes back. */
+    /** Whether the password that locks the copies is set. The person sets it in the sign-in card, and the band names the place (`text.passwordPlace`). Left out, the band says how the app locks the copies (`sealed`). */
     locked?: boolean;
-    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the band says how the app locks the copies (`sealed`). */
-    onPassword?: (password: string) => Promise<unknown>;
-    /** Without onPassword: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
+    /** Without `locked`: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
     sealed?: boolean;
-    /** Whether backups and exports carry the stored credentials. They only go in locked, so the switch waits for a backup password or the app's key. */
+    /** Whether backups and exports carry the stored credentials. They only go in locked, so the switch waits for a password or the app's key. */
     credentials?: boolean;
     /** Turns the credentials on or off. Left out, the card has no such switch. */
     onCredentials?: (on: boolean) => void;
@@ -39,21 +37,17 @@
     failures?: readonly string[];
     /** The card's rainbow position. */
     hueIndex?: number;
-    labelKeys?: Partial<AutoBackupCardLabelKeys>;
     /** Buttons of the app's own, such as Export and Import, alone at the card's end. */
     children?: Snippet;
   }
 </script>
 
 <script lang="ts">
-  import { backupCount, backupCredentialsRow, backupGuard, backupKept, backupPasswordRow, backupShackle, backupSlots, backupStatusLine, dayUnit, withApp, AUTO_BACKUP_CARD_KEYS, watchButtonRowFit } from "@glimstone/core";
-  import Button from "./Button.svelte";
+  import { backupCount, backupCredentialsRow, backupGuard, backupKept, backupShackle, backupSlots, backupStatusLine, dayUnit, withApp, watchButtonRowFit } from "@glimstone/core";
   import Card from "./Card.svelte";
-  import ConfirmButton from "./ConfirmButton.svelte";
   import GuardLock from "./GuardLock.svelte";
   import InfoBubble from "./InfoBubble.svelte";
   import NumberField from "./NumberField.svelte";
-  import PasswordField from "./PasswordField.svelte";
   import PathField from "./PathField.svelte";
   import TextField from "./TextField.svelte";
   import TimePicker from "./TimePicker.svelte";
@@ -67,8 +61,7 @@
   let {
     value = $bindable(),
     onChange,
-    locked = false,
-    onPassword,
+    locked,
     sealed = true,
     credentials = false,
     onCredentials,
@@ -82,20 +75,13 @@
     folderError,
     failures = [],
     hueIndex,
-    labelKeys,
     children,
   }: AutoBackupCardProps = $props();
 
-  const keys = $derived<AutoBackupCardLabelKeys>({ ...AUTO_BACKUP_CARD_KEYS, ...labelKeys });
-  let typed = $state("");
-  let confirmed = $state(false);
-  let busy = $state(false);
-  let refused = $state<string | undefined>();
   // A count stays as typed while it is no count yet, so the field can be emptied and typed again.
   let days = $state<number | null | undefined>();
   let keep = $state<number | null | undefined>();
-  const row = $derived(backupPasswordRow(locked, confirmed, busy));
-  const lockedBy = $derived({ locked, passwordCall: !!onPassword, sealed });
+  const lockedBy = $derived({ locked, sealed });
   const carry = $derived(backupCredentialsRow(credentials, lockedBy, text));
   const guard = $derived(backupGuard(lockedBy, onCredentials ? carry.checked : undefined, text, app));
 
@@ -106,16 +92,6 @@
   function count(input: HTMLInputElement, max: number): { n: number | null; held: number | null | undefined } {
     const n = backupCount(input.value, max);
     return { n, held: n !== null ? undefined : input.value === "" ? null : input.valueAsNumber };
-  }
-  function lock(password: string) {
-    busy = true;
-    refused = undefined;
-    onPassword!(password)
-      .then(
-        () => (typed = ""),
-        (e: unknown) => (refused = e instanceof Error ? e.message : String(e)),
-      )
-      .finally(() => (busy = false));
   }
 </script>
 
@@ -218,16 +194,6 @@
         {text.credentialsShort}
         <Toggle checked={carry.checked} refused={carry.refused && withApp(carry.refused, app)} onChange={(on) => onCredentials(on)} label={text.credentials} hideLabel />
       </span>
-    {/if}
-    {#if onPassword}
-      {#if locked}
-        <ConfirmButton label={text.passwordRemove} labelKey={keys.remove} verb="remove" text={text.confirmButton} disabled={!row.canRemove} onConfirm={() => lock("")} />
-      {:else}
-        <span class="glim-backup-password">
-          <PasswordField bind:value={typed} confirm onConfirmedChange={(c) => (confirmed = c)} aria-label={text.password} placeholder={text.password} text={text.passwordField} error={refused} />
-          <Button label={text.passwordSave} labelKey={keys.save} {busy} disabled={!row.canSave} onClick={() => lock(typed)} />
-        </span>
-      {/if}
     {/if}
   </div>
 

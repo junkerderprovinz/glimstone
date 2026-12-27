@@ -1455,7 +1455,6 @@ import { componentText } from "@glimstone/core";
   value={settings.autoBackup}
   onChange={(autoBackup) => save({ autoBackup })}
   locked={backups.locked}
-  onPassword={(password) => post("/api/backups/password", { password })}
   credentials={backups.credentials}
   onCredentials={(credentials) => save({ credentials })}
   latest={backups.latest}
@@ -1481,31 +1480,31 @@ import { componentText } from "@glimstone/core";
       </p>
       <H2>The password</H2>
       <p>
-        The band at the bottom says what locks the copies. <code>onPassword</code> gets the new password, or an empty
-        one to remove it, and the card waits for its promise. A rejection's message stands under the field and the
-        typed password stays. The stored password never comes back: the app answers <code>locked</code>, and the band
-        then reads "Protected by a password" with Remove password, which asks once more before it takes the password
-        away.
+        The band at the bottom says what locks the copies. The password is the app's own, set in the sign-in card, so
+        this card only reads it: <code>locked</code> says whether there is one. With one the band reads "Protected by a
+        password". Without one it reads "No password", and its line names the sign-in card. An app that sets the
+        password elsewhere, such as in an <code>AppPasswordCard</code>, puts that place into{" "}
+        <code>text.passwordPlace</code>.
       </p>
+      <Demo name="AutoBackupCardOpen" />
       <H2>The credentials</H2>
       <p>
         With <code>onCredentials</code> the band holds a switch that takes the stored credentials into backups and
         exports, and <code>credentials</code> is its state. Its line says whether they go in or stay out. They only go
-        in locked, so the switch stands off and says why while no backup password is set, or while the app leaves the
-        copies unlocked. An app with its own key has them locked already, and the switch works without a password.
+        in locked, so the switch stands off and says why while no password is set, or while the app leaves the copies
+        unlocked. An app with its own key has them locked already, and the switch works without a password.
       </p>
       <H2>An app with its own key</H2>
       <p>
-        An app that locks the copies with a key of its own hands in no <code>onPassword</code>. The band then says the
-        copies are locked by the app and why, and offers nothing to type. A schedule without <code>at</code> has no
+        An app that locks the copies with a key of its own leaves <code>locked</code> out. The band then says the
+        copies are locked by the app and why. A schedule without <code>at</code> has no
         time tile, for an app that backs up on its own clock every few days.
       </p>
       <Demo name="AutoBackupCardSealed" />
       <H2>Copies without a lock</H2>
       <p>
-        An app that leaves the copies unlocked sets <code>sealed={"{false}"}</code> and hands in no{" "}
-        <code>onPassword</code>. The band then takes the warning tint, reads Not locked, and says why the folder
-        matters. <code>folderError</code> is the app's reason a folder cannot stand, and it stays under the folder field
+        An app that leaves the copies unlocked sets <code>sealed={"{false}"}</code> and leaves <code>locked</code>{" "}
+        out. The band then takes the warning tint, reads Not locked, and says why the folder matters. <code>folderError</code> is the app's reason a folder cannot stand, and it stays under the folder field
         until the app takes it back.
       </p>
       <Demo name="AutoBackupCardUnlocked" />

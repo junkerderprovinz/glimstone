@@ -4,31 +4,25 @@ import {
   backupCredentialsRow,
   backupGuard,
   backupKept,
-  backupPasswordRow,
   backupShackle,
   backupSlots,
   backupStatusLine,
   dayUnit,
   withApp,
-  AUTO_BACKUP_CARD_KEYS,
   watchButtonRowFit,
-  type AutoBackupCardLabelKeys,
   type AutoBackupCardText,
   type AutoBackupSettings,
 } from "@glimstone/core";
-import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
-import { ConfirmButton } from "./ConfirmButton.tsx";
 import { GuardLock } from "./guardLock.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
 import { NumberField } from "./NumberField.tsx";
-import { PasswordField } from "./PasswordField.tsx";
 import { PathField } from "./PathField.tsx";
 import { TextField } from "./TextField.tsx";
 import { TimePicker } from "./TimePicker.tsx";
 import { Toggle } from "./Toggle.tsx";
 
-export type { AutoBackupCardLabelKeys, AutoBackupCardText, AutoBackupSettings } from "@glimstone/core";
+export type { AutoBackupCardText, AutoBackupSettings } from "@glimstone/core";
 
 // The settings card "Automatic backups" ("The automatic backups card" in the
 // design language): a status band with the switch and the copies kept, the
@@ -41,13 +35,11 @@ export interface AutoBackupCardProps {
   value: AutoBackupSettings;
   /** Called with the whole schedule after each change. */
   onChange: (next: AutoBackupSettings) => void;
-  /** Whether a backup password is set. The password itself never comes back. */
+  /** Whether the password that locks the copies is set. The person sets it in the sign-in card, and the band names the place (`text.passwordPlace`). Left out, the band says how the app locks the copies (`sealed`). */
   locked?: boolean;
-  /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the band says how the app locks the copies (`sealed`). */
-  onPassword?: (password: string) => Promise<unknown>;
-  /** Without onPassword: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
+  /** Without `locked`: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
   sealed?: boolean;
-  /** Whether backups and exports carry the stored credentials. They only go in locked, so the switch waits for a backup password or the app's key. */
+  /** Whether backups and exports carry the stored credentials. They only go in locked, so the switch waits for a password or the app's key. */
   credentials?: boolean;
   /** Turns the credentials on or off. Left out, the card has no such switch. */
   onCredentials?: (on: boolean) => void;
@@ -71,7 +63,6 @@ export interface AutoBackupCardProps {
   failures?: readonly string[];
   /** The card's rainbow position. */
   hueIndex?: number;
-  labelKeys?: Partial<AutoBackupCardLabelKeys>;
   /** Buttons of the app's own, such as Export and Import, alone at the card's end. */
   children?: JSX.Element;
 }
@@ -89,33 +80,15 @@ function Tile(props: { label: string; hint?: string; children: JSX.Element }) {
 }
 
 export function AutoBackupCard(props: AutoBackupCardProps) {
-  const merged = mergeProps({ failures: [], locked: false, sealed: true, credentials: false }, props);
-  const keys = (): AutoBackupCardLabelKeys => ({ ...AUTO_BACKUP_CARD_KEYS, ...merged.labelKeys });
-  const [typed, setTyped] = createSignal("");
-  const [confirmed, setConfirmed] = createSignal(false);
-  const [busy, setBusy] = createSignal(false);
-  const [refused, setRefused] = createSignal<string | undefined>();
+  const merged = mergeProps({ failures: [], sealed: true, credentials: false }, props);
   // A count stays as typed while it is no count yet, so the field can be emptied and typed again.
   const [days, setDays] = createSignal<string | null>(null);
   const [keep, setKeep] = createSignal<string | null>(null);
   const more = children(() => merged.children);
   const set = (part: Partial<AutoBackupSettings>) => merged.onChange({ ...merged.value, ...part });
-  const row = () => backupPasswordRow(merged.locked, confirmed(), busy());
-  const lockedBy = () => ({ locked: merged.locked, passwordCall: !!merged.onPassword, sealed: merged.sealed });
+  const lockedBy = () => ({ locked: merged.locked, sealed: merged.sealed });
   const carry = () => backupCredentialsRow(merged.credentials, lockedBy(), merged.text);
   const guard = () => backupGuard(lockedBy(), merged.onCredentials ? carry().checked : undefined, merged.text, merged.app);
-
-  function lock(password: string) {
-    setBusy(true);
-    setRefused(undefined);
-    merged
-      .onPassword!(password)
-      .then(
-        () => setTyped(""),
-        (e: unknown) => setRefused(e instanceof Error ? e.message : String(e)),
-      )
-      .finally(() => setBusy(false));
-  }
 
   return (
     <Card data-glim="AutoBackupCard" title={merged.text.title} hint={withApp(merged.text.hint, merged.app)} hueIndex={merged.hueIndex}>
@@ -241,28 +214,6 @@ export function AutoBackupCard(props: AutoBackupCardProps) {
               />
             </span>
           )}
-        </Show>
-        <Show when={merged.onPassword}>
-          <Show
-            when={merged.locked}
-            fallback={
-              <span class="glim-backup-password">
-                <PasswordField
-                  value={typed()}
-                  onInput={(e) => setTyped(e.currentTarget.value)}
-                  confirm
-                  onConfirmedChange={setConfirmed}
-                  aria-label={merged.text.password}
-                  placeholder={merged.text.password}
-                  text={merged.text.passwordField}
-                  error={refused()}
-                />
-                <Button label={merged.text.passwordSave} labelKey={keys().save} busy={busy()} disabled={!row().canSave} onClick={() => lock(typed())} />
-              </span>
-            }
-          >
-            <ConfirmButton label={merged.text.passwordRemove} labelKey={keys().remove} verb="remove" text={merged.text.confirmButton} disabled={!row().canRemove} onConfirm={() => lock("")} />
-          </Show>
         </Show>
       </div>
 

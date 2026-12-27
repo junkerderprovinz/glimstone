@@ -3,7 +3,7 @@ import { AutoBackupCard } from "@glimstone/react";
 import { BACKUP_APP, BACKUP_FOLDER, BACKUP_SEALED_START, BACKUP_TEXT, backupLatest } from "../backupData";
 
 // An app that backs up every few days without a time of day and locks the
-// copies with its own key, so it hands in no password call.
+// copies with its own key, so it leaves locked out.
 export default function AutoBackupCardSealed() {
   const [value, setValue] = useState(BACKUP_SEALED_START);
   const [latest] = useState(backupLatest);

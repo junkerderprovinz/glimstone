@@ -5,26 +5,20 @@ import {
   backupCredentialsRow,
   backupGuard,
   backupKept,
-  backupPasswordRow,
   backupShackle,
   backupSlots,
   backupStatusLine,
   dayUnit,
   withApp,
-  AUTO_BACKUP_CARD_KEYS,
   leavingRef,
   watchButtonRowFit,
-  type AutoBackupCardLabelKeys,
   type AutoBackupCardText,
   type AutoBackupSettings,
 } from "@glimstone/core";
-import Button from "./Button.vue";
 import Card from "./Card.vue";
-import ConfirmButton from "./ConfirmButton.vue";
 import GuardLock from "./GuardLock.vue";
 import InfoBubble from "./InfoBubble.vue";
 import NumberField from "./NumberField.vue";
-import PasswordField from "./PasswordField.vue";
 import PathField from "./PathField.vue";
 import TextField from "./TextField.vue";
 import TimePicker from "./TimePicker.vue";
@@ -38,11 +32,9 @@ import Toggle from "./Toggle.vue";
 // own, such as Export and Import, go in the slot.
 const props = withDefaults(
   defineProps<{
-    /** Whether a backup password is set. The password itself never comes back. */
+    /** Whether the password that locks the copies is set. The person sets it in the sign-in card, and the band names the place (`text.passwordPlace`). Left out, the band says how the app locks the copies (`sealed`). */
     locked?: boolean;
-    /** Sets the password, or removes it when handed an empty one. A rejection's message stands under the field. Left out, the band says how the app locks the copies (`sealed`). */
-    onPassword?: (password: string) => Promise<unknown>;
-    /** Without onPassword: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
+    /** Without `locked`: whether the app locks the copies with its own key. False says they are not locked and warns about the folder. */
     sealed?: boolean;
     /** When the newest copy was made, or nothing yet. */
     latest?: Date | null;
@@ -64,25 +56,18 @@ const props = withDefaults(
     failures?: readonly string[];
     /** The card's rainbow position. */
     hueIndex?: number;
-    labelKeys?: Partial<AutoBackupCardLabelKeys>;
   }>(),
-  { sealed: true, latest: null, failures: () => [] },
+  { locked: undefined, sealed: true, latest: null, failures: () => [] },
 );
 /** The schedule as the app stores it, replaced as a whole on each change. */
 const value = defineModel<AutoBackupSettings>({ required: true });
-/** Whether backups and exports carry the stored credentials, bound with v-model:credentials. They only go in locked, so the switch waits for a backup password or the app's key. Left unbound, the card has no such switch. */
+/** Whether backups and exports carry the stored credentials, bound with v-model:credentials. They only go in locked, so the switch waits for a password or the app's key. Left unbound, the card has no such switch. */
 const credentials = defineModel<boolean | undefined>("credentials", { default: undefined });
 
-const keys = computed<AutoBackupCardLabelKeys>(() => ({ ...AUTO_BACKUP_CARD_KEYS, ...props.labelKeys }));
-const typed = ref("");
-const confirmed = ref(false);
-const busy = ref(false);
-const refused = ref<string | undefined>();
 // A count stays as typed while it is no count yet, so the field can be emptied and typed again.
 const days = ref<number | null | undefined>();
 const keep = ref<number | null | undefined>();
-const row = computed(() => backupPasswordRow(props.locked, confirmed.value, busy.value));
-const lockedBy = computed(() => ({ locked: props.locked, passwordCall: !!props.onPassword, sealed: props.sealed }));
+const lockedBy = computed(() => ({ locked: props.locked, sealed: props.sealed }));
 const carry = computed(() => backupCredentialsRow(!!credentials.value, lockedBy.value, props.text));
 const guard = computed(() => backupGuard(lockedBy.value, credentials.value === undefined ? undefined : carry.value.checked, props.text, props.app));
 
@@ -93,17 +78,6 @@ function count(typedCount: number | null, max: number, store: (n: number) => voi
   const n = backupCount(typedCount === null ? "" : String(typedCount), max);
   hold(n === null ? typedCount : undefined);
   if (n !== null) store(n);
-}
-function lock(password: string) {
-  busy.value = true;
-  refused.value = undefined;
-  props
-    .onPassword!(password)
-    .then(
-      () => (typed.value = ""),
-      (e: unknown) => (refused.value = e instanceof Error ? e.message : String(e)),
-    )
-    .finally(() => (busy.value = false));
 }
 
 const fitRow = leavingRef(watchButtonRowFit);
@@ -208,21 +182,6 @@ const fitRow = leavingRef(watchButtonRowFit);
           @update:model-value="credentials = $event"
         />
       </span>
-      <template v-if="onPassword">
-        <ConfirmButton
-          v-if="locked"
-          :label="text.passwordRemove"
-          :label-key="keys.remove"
-          verb="remove"
-          :text="text.confirmButton"
-          :disabled="!row.canRemove"
-          @confirm="lock('')"
-        />
-        <span v-else class="glim-backup-password">
-          <PasswordField v-model="typed" confirm :aria-label="text.password" :placeholder="text.password" :text="text.passwordField" :error="refused" @confirmed-change="confirmed = $event" />
-          <Button :label="text.passwordSave" :label-key="keys.save" :busy="busy" :disabled="!row.canSave" @click="lock(typed)" />
-        </span>
-      </template>
     </div>
 
     <div v-if="$slots.default" :ref="fitRow" class="glim-backup-more"><slot /></div>

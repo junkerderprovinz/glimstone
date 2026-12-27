@@ -126,16 +126,13 @@ export interface ComponentWords {
     /** "{app}". */
     folderHint: string;
     pick: string;
-    /** The password field's name for a screen reader. */
-    password: string;
-    passwordSave: string;
-    passwordRemove: string;
     /** The protection band's heading while a password is set, with the line for the credentials going in or staying out. */
     guarded: string;
     carried: string;
     leftOut: string;
     /** The protection band while no password is set. */
     open: string;
+    /** "{place}", where the password is set. The credentials switch refuses with the same line. */
     openHint: string;
     /** The band of an app that locks the copies with its own key, with "{app}". */
     sealed: string;
@@ -148,8 +145,6 @@ export interface ComponentWords {
     /** The switch that takes the stored credentials into backups and exports: its name for a screen reader, and the short label beside it. */
     credentials: string;
     credentialsShort: string;
-    /** Why the switch waits while no backup password is set. */
-    credentialsWaiting: string;
     /** Why the switch stays off in an app that leaves the copies unlocked, with "{app}". */
     credentialsUnlocked: string;
   };

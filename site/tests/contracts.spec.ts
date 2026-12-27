@@ -2559,10 +2559,13 @@ test.describe("Selector", () => {
     const thumb = tabs(page).locator(".glim-sel-thumb");
     const under = async (name: string) => {
       await expect(thumb).toHaveAttribute("data-placed", "");
-      await thumb.evaluate((t) => Promise.all(t.getAnimations().map((a) => a.finished)));
-      const [a, b] = await Promise.all([thumb.boundingBox(), tab(page, name).boundingBox()]);
-      expect(a!.x).toBeCloseTo(b!.x, 0);
-      expect(a!.width).toBeCloseTo(b!.width, 0);
+      // The web font may land mid-glide and start it again, so this waits for the place and not for the animation.
+      await expect
+        .poll(async () => {
+          const [a, b] = await Promise.all([thumb.boundingBox(), tab(page, name).boundingBox()]);
+          return Math.max(Math.abs(a!.x - b!.x), Math.abs(a!.width - b!.width));
+        })
+        .toBeLessThan(0.5);
     };
     await under("General");
     await expect.poll(() => tab(page, "General").evaluate((t) => getComputedStyle(t).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
@@ -9189,17 +9192,8 @@ test.describe("AutoBackupCard", () => {
   const status = (page: Page) => demo(page).locator(".glim-backup-status");
   const guard = (page: Page) => demo(page).locator(".glim-backup-guard");
   const tile = (page: Page, label: string) => demo(page).locator(".glim-backup-tile").filter({ has: page.locator(".glim-backup-tile-label", { hasText: label }) });
-  const field = (page: Page) => guard(page).getByLabel("Backup password", { exact: true });
-  const again = (page: Page) => guard(page).getByLabel("Confirm password", { exact: true });
-  const setPassword = (page: Page) => guard(page).getByRole("button", { name: "Set password" });
-  const remove = (page: Page) => guard(page).locator('[data-glim="ConfirmButton"] button');
+  const noPassword = (page: Page) => stage(page, "AutoBackupCardOpen").locator(".glim-backup-guard");
   const ground = (el: ReturnType<Page["locator"]>) => el.evaluate((e) => getComputedStyle(e).backgroundColor);
-
-  async function removePassword(page: Page) {
-    await remove(page).click();
-    await remove(page).click();
-    await expect(guard(page).locator(".glim-backup-guard-title")).toHaveText("No password");
-  }
 
   test("[backup-status] the band at the top holds the switch, the last and next run and the copies kept", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
@@ -9277,76 +9271,30 @@ test.describe("AutoBackupCard", () => {
     await expect(folder).toHaveValue("/mnt/user/backups/bravo");
   });
 
-  test("[backup-guard] a set password heads the tinted band, which ends in Remove password", async ({ page }) => {
+  test("[backup-guard] a set password heads the tinted band, which offers nothing to change it", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
     await expect(guard(page).locator(".glim-backup-guard-title")).toHaveText("Protected by a password");
     await expect(guard(page).locator(".glim-backup-guard-line")).toHaveText("Stored credentials go in encrypted.");
-    await expect(remove(page)).toHaveAccessibleName("Remove password");
     await expect(guard(page).locator("input")).toHaveCount(0);
+    await expect(guard(page).getByRole("button")).toHaveCount(0);
     expect(await ground(guard(page))).not.toBe(await ground(status(page)));
   });
 
-  test("[backup-remove] Remove asks once more, and the band then holds the field with Set password", async ({ page }) => {
+  test("[backup-open] without a password the band names the card that sets one", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    await remove(page).click();
-    await expect(remove(page)).toHaveAccessibleName(/Really/);
-    await expect(guard(page).locator(".glim-backup-guard-title")).toHaveText("Protected by a password");
-    await remove(page).click();
-    await expect(guard(page).locator(".glim-backup-guard-title")).toHaveText("No password");
-    await expect(guard(page).locator(".glim-backup-guard-line")).toHaveText("Set a password to back up credentials too.");
-    await expect(field(page)).toHaveAttribute("placeholder", "Backup password");
-    await expect(again(page)).toHaveAttribute("placeholder", "Once more");
-    await expect(setPassword(page)).toBeDisabled();
+    await expect(noPassword(page).locator(".glim-backup-guard-title")).toHaveText("No password");
+    await expect(noPassword(page).locator(".glim-backup-guard-line")).toHaveText("Set a password under Sign-in to back up credentials too.");
+    await expect(noPassword(page).locator("input")).toHaveCount(0);
+    await expect(noPassword(page).getByRole("button")).toHaveCount(0);
+    const shackle = (band: Locator) => band.locator(".glim-backup-lock path").getAttribute("d");
+    expect(await shackle(noPassword(page))).not.toBe(await shackle(guard(page)));
   });
 
-  test("[backup-set] a password typed twice is set and the band says it is protected", async ({ page }) => {
-    await open(page, "/components/auto-backup-card");
-    await removePassword(page);
-    await field(page).fill("castle-keep");
-    await expect(setPassword(page)).toBeDisabled();
-    await again(page).fill("castle-kee");
-    await expect(guard(page).locator(".glim-field-error")).toHaveText("The passwords do not match");
-    await expect(setPassword(page)).toBeDisabled();
-    await again(page).fill("castle-keep");
-    await setPassword(page).click();
-    await expect(guard(page).locator(".glim-backup-guard-title")).toHaveText("Protected by a password");
-    await expect(remove(page)).toBeEnabled();
-  });
-
-  test("[backup-refused] the app's reason stands under the field and the typed password stays", async ({ page }) => {
-    await open(page, "/components/auto-backup-card");
-    await removePassword(page);
-    await field(page).fill("abc");
-    await again(page).fill("abc");
-    await setPassword(page).click();
-    await expect(guard(page).locator(".glim-field-error")).toHaveText("Use at least four characters.");
-    await expect(field(page)).toHaveValue("abc");
-    await expect(again(page)).toHaveValue("abc");
-  });
-
-  test("[backup-password-width] both password fields are only as wide as a password needs, in one line with the button", async ({ page }) => {
-    await page.setViewportSize({ width: 1918, height: 1000 });
-    await open(page, "/components/auto-backup-card");
-    await removePassword(page);
-    const boxes = await Promise.all([guard(page).locator(".glim-secret").nth(0), guard(page).locator(".glim-secret").nth(1), setPassword(page)].map((l) => l.boundingBox()));
-    const [one, two, button] = boxes.map((b) => b!);
-    expect(one.width).toBeLessThanOrEqual(16 * 16 + 1);
-    expect(Math.abs(two.width - one.width)).toBeLessThan(1);
-    expect(Math.abs(two.y - one.y)).toBeLessThan(1);
-    expect(Math.abs(button.y + button.height / 2 - (one.y + one.height / 2))).toBeLessThan(2);
-  });
-
-  test("[backup-phone] the card fits a phone, with the password's button under both fields", async ({ page }) => {
+  test("[backup-phone] the card fits a phone", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "/components/auto-backup-card");
-    await removePassword(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
-    const one = (await guard(page).locator(".glim-secret").nth(0).boundingBox())!;
-    const two = (await guard(page).locator(".glim-secret").nth(1).boundingBox())!;
-    const set = (await setPassword(page).boundingBox())!;
-    expect(two.y).toBeGreaterThanOrEqual(one.y + one.height);
-    expect(set.y).toBeGreaterThanOrEqual(two.y + two.height);
-    for (const el of await demo(page).locator(".glim-backup-tile, .glim-backup-status, .glim-backup-guard").all()) {
+    for (const el of await page.locator(".glim-backup-tile, .glim-backup-status, .glim-backup-guard").all()) {
       expect(await el.evaluate((e) => e.scrollWidth <= e.clientWidth + 1)).toBe(true);
     }
   });
@@ -9363,12 +9311,11 @@ test.describe("AutoBackupCard", () => {
 
   test("[backup-credentials-waiting] without a password the credentials switch stays off and says why", async ({ page }) => {
     await open(page, "/components/auto-backup-card");
-    await removePassword(page);
-    const on = guard(page).getByRole("switch", { name: "Include credentials" });
+    const on = noPassword(page).getByRole("switch", { name: "Include credentials" });
     await expect(on).toHaveAttribute("aria-checked", "false");
     await on.click({ force: true });
     await expect(on).toHaveAttribute("aria-checked", "false");
-    await expect(on).toHaveAccessibleDescription(/^Set a backup password first/);
+    await expect(on).toHaveAccessibleDescription(/^Set a password under Sign-in/);
   });
 
   test("[backup-more] the app's buttons stand alone at the card's end on the right", async ({ page }) => {
@@ -12433,7 +12380,7 @@ test.describe("InstanceCard", () => {
     await expect(foot.getByRole("button")).toHaveCount(1);
     await expect(foot.getByRole("button")).toHaveAccessibleName("Open");
     const note = await box(foot.locator(".glim-instance-note"));
-    const open_ = await box(foot.getByRole("button"));
+    const noPassword = await box(foot.getByRole("button"));
     const c = await box(card(page, "tower"));
     expect(note.x).toBeLessThan(open_.x);
     expect(Math.abs(note.y + note.height / 2 - (open_.y + open_.height / 2))).toBeLessThan(4);

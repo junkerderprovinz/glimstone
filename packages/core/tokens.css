@@ -5421,26 +5421,6 @@
   }
   /* The band's own line already says why the switch refuses. */
   .glim-backup-carry .glim-toggle-refusal { display: none; }
-  /* The field and Set password: as wide as a password needs, on a line of
-     their own where the band has no room beside the text, with an error
-     under both. */
-  .glim-backup-password {
-    display: flex;
-    flex: 0 1 auto;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: var(--space-4) var(--space-6);
-    min-width: 0;
-  }
-  .glim-backup-password > :is(.glim-secret, .glim-secret-confirm) {
-    flex: 1 1 12rem;
-    min-width: min(12rem, 100%);
-    max-width: 16rem;
-  }
-  .glim-backup-password > .glim-field-error {
-    order: 1;
-    flex-basis: 100%;
-  }
   .glim-backup-more {
     display: flex;
     flex-wrap: wrap;
@@ -9829,7 +9809,6 @@
 
   /* Words for a screen reader alone, such as the "Copied" a copy button
      announces. */
-  .glim-backup-password .glim-secret-confirm-label,
   .glim-sr-only {
     position: absolute;
     width: 1px;

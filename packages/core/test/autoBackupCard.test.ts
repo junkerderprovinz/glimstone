@@ -1,23 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AUTO_BACKUP_CARD_KEYS, AUTO_BACKUP_CARD_TEXT, AUTO_BACKUP_DEFAULTS, backupCount, backupCredentialsRow, backupGuard, backupKept, backupPasswordRow, backupShackle, backupSlots, backupStatusLine, dayUnit, nextBackup } from '../src/autoBackupCard.ts';
+import { AUTO_BACKUP_CARD_TEXT, AUTO_BACKUP_DEFAULTS, backupCount, backupCredentialsRow, backupGuard, backupKept, backupShackle, backupSlots, backupStatusLine, dayUnit, nextBackup } from '../src/autoBackupCard.ts';
 import { componentText } from '../src/componentTexts.ts';
 
-test('a password typed twice can be set, and a set password can go', () => {
-  assert.deepEqual(backupPasswordRow(false, true), { canSave: true, canRemove: false });
-  assert.deepEqual(backupPasswordRow(true, false), { canSave: false, canRemove: true });
-  assert.deepEqual(backupPasswordRow(false, false), { canSave: false, canRemove: false });
-});
-
-test('while the password is being written neither button takes a press', () => {
-  assert.deepEqual(backupPasswordRow(true, true, true), { canSave: false, canRemove: false });
-});
-
-test('the English words are the English table, with the field and the clock beside them', () => {
+test('the English words are the English table, with the clock and the title of the sign-in card beside them', () => {
   const t = componentText('en').autoBackupCard;
   assert.equal(t.title, AUTO_BACKUP_CARD_TEXT.title);
-  assert.equal(t.passwordSave, 'Set password');
-  assert.equal(t.passwordField.show, 'Show');
+  assert.equal(t.passwordPlace, 'Sign-in');
   assert.equal(t.timePicker.hour, 'Hours');
 });
 
@@ -25,8 +14,7 @@ test('the card speaks the language it is given', () => {
   const t = componentText('de').autoBackupCard;
   assert.equal(t.running, 'Sichert automatisch');
   assert.equal(t.everyDaysShort, 'Abstand');
-  assert.equal(t.passwordSave, 'Passwort setzen');
-  assert.equal(t.passwordRemove, 'Passwort entfernen');
+  assert.equal(t.passwordPlace, 'Anmeldung');
   assert.match(t.hint, /\{app\}/);
 });
 
@@ -93,25 +81,23 @@ test('a typed count counts once it is a whole number in range', () => {
   assert.equal(backupCount('', 365), null);
 });
 
-test('the buttons carry the keys an app resolves its glyphs by', () => {
-  assert.deepEqual(AUTO_BACKUP_CARD_KEYS, { save: 'save', remove: 'delete' });
-});
-
 test('a set password heads the band, which says whether the credentials go in', () => {
   const t = AUTO_BACKUP_CARD_TEXT;
-  const lock = { locked: true, passwordCall: true, sealed: true };
+  const lock = { locked: true, sealed: true };
   assert.deepEqual(backupGuard(lock, true, t, 'Vault'), { title: 'Protected by a password', line: 'Stored credentials go in encrypted.', tone: 'accent' });
   assert.deepEqual(backupGuard(lock, false, t, 'Vault'), { title: 'Protected by a password', line: 'Credentials stay out.', tone: 'accent' });
   assert.deepEqual(backupGuard(lock, undefined, t, 'Vault'), { title: 'Protected by a password', line: undefined, tone: 'accent' });
 });
 
-test('without a password the band says what one would bring', () => {
-  const g = backupGuard({ locked: false, passwordCall: true, sealed: true }, false, AUTO_BACKUP_CARD_TEXT, 'Vault');
-  assert.deepEqual(g, { title: 'No password', line: 'Set a password to back up credentials too.', tone: 'accent' });
+test('without a password the band says where one is set and what it would bring', () => {
+  const lock = { locked: false, sealed: true };
+  assert.deepEqual(backupGuard(lock, false, AUTO_BACKUP_CARD_TEXT, 'Vault'), { title: 'No password', line: 'Set a password under Sign-in to back up credentials too.', tone: 'accent' });
+  const own = { ...AUTO_BACKUP_CARD_TEXT, passwordPlace: 'Password' };
+  assert.equal(backupGuard(lock, false, own, 'Vault').line, 'Set a password under Password to back up credentials too.');
 });
 
 test('an app with its own key says it locks the copies', () => {
-  assert.deepEqual(backupGuard({ locked: false, passwordCall: false, sealed: true }, true, AUTO_BACKUP_CARD_TEXT, 'Vault'), {
+  assert.deepEqual(backupGuard({ locked: undefined, sealed: true }, true, AUTO_BACKUP_CARD_TEXT, 'Vault'), {
     title: 'Locked by Vault',
     line: 'Vault locks the passwords in every backup with a key of its own, so there is no password to set here.',
     tone: 'accent',
@@ -119,40 +105,40 @@ test('an app with its own key says it locks the copies', () => {
 });
 
 test('an app that leaves the copies unlocked says so and warns about the folder', () => {
-  const g = backupGuard({ locked: false, passwordCall: false, sealed: false }, false, AUTO_BACKUP_CARD_TEXT, 'Vault');
+  const g = backupGuard({ locked: undefined, sealed: false }, false, AUTO_BACKUP_CARD_TEXT, 'Vault');
   assert.equal(g.title, 'Not locked');
   assert.match(g.line!, /^Vault leaves the backups unlocked/);
   assert.equal(g.tone, 'warn');
 });
 
 test('the padlock stands open until something locks the copies', () => {
-  const open = backupShackle({ locked: false, passwordCall: true, sealed: true });
-  const shut = backupShackle({ locked: true, passwordCall: true, sealed: true });
+  const open = backupShackle({ locked: false, sealed: true });
+  const shut = backupShackle({ locked: true, sealed: true });
   assert.notEqual(open, shut);
-  assert.equal(backupShackle({ locked: false, passwordCall: false, sealed: false }), open);
-  assert.equal(backupShackle({ locked: false, passwordCall: false, sealed: true }), shut);
+  assert.equal(backupShackle({ locked: undefined, sealed: false }), open);
+  assert.equal(backupShackle({ locked: undefined, sealed: true }), shut);
 });
 
 test('the credentials go along only once the copies are locked', () => {
   const t = AUTO_BACKUP_CARD_TEXT;
-  assert.deepEqual(backupCredentialsRow(true, { locked: true, passwordCall: true, sealed: true }, t), { checked: true, refused: undefined });
-  assert.deepEqual(backupCredentialsRow(false, { locked: true, passwordCall: true, sealed: true }, t), { checked: false, refused: undefined });
-  assert.deepEqual(backupCredentialsRow(true, { locked: false, passwordCall: true, sealed: true }, t), { checked: false, refused: t.credentialsWaiting });
+  assert.deepEqual(backupCredentialsRow(true, { locked: true, sealed: true }, t), { checked: true, refused: undefined });
+  assert.deepEqual(backupCredentialsRow(false, { locked: true, sealed: true }, t), { checked: false, refused: undefined });
+  assert.deepEqual(backupCredentialsRow(true, { locked: false, sealed: true }, t), { checked: false, refused: 'Set a password under Sign-in to back up credentials too.' });
 });
 
 test('an app with its own key carries the credentials without a password, and an unlocked one never does', () => {
   const t = AUTO_BACKUP_CARD_TEXT;
-  assert.deepEqual(backupCredentialsRow(true, { locked: false, passwordCall: false, sealed: true }, t), { checked: true, refused: undefined });
-  assert.deepEqual(backupCredentialsRow(true, { locked: false, passwordCall: false, sealed: false }, t), { checked: false, refused: t.credentialsUnlocked });
+  assert.deepEqual(backupCredentialsRow(true, { locked: undefined, sealed: true }, t), { checked: true, refused: undefined });
+  assert.deepEqual(backupCredentialsRow(true, { locked: undefined, sealed: false }, t), { checked: false, refused: t.credentialsUnlocked });
 });
 
 test('the card has its words in every language', () => {
   for (const lang of ['en', 'de', 'ja', 'ar']) {
     const t = componentText(lang).autoBackupCard;
-    for (const key of ['running', 'stopped', 'last', 'nextToday', 'nextTomorrow', 'nextOn', 'kept', 'everyDaysShort', 'atShort', 'keepShort', 'folderShort', 'guarded', 'carried', 'leftOut', 'open', 'openHint', 'credentialsShort', 'credentials', 'credentialsWaiting', 'credentialsUnlocked'] as const) assert.ok(t[key], `${lang} ${key}`);
+    assert.match(t.openHint, /\{place\}/, `${lang} openHint`);
+    for (const key of ['running', 'stopped', 'last', 'nextToday', 'nextTomorrow', 'nextOn', 'kept', 'everyDaysShort', 'atShort', 'keepShort', 'folderShort', 'guarded', 'carried', 'leftOut', 'open', 'openHint', 'credentialsShort', 'credentials', 'credentialsUnlocked'] as const) assert.ok(t[key], `${lang} ${key}`);
     for (const key of ['last', 'nextToday', 'nextTomorrow']) assert.match(t[key as 'last'], key === 'last' ? /\{when\}/ : /\{at\}/, `${lang} ${key}`);
     assert.match(t.nextOn, /\{day\}.*\{at\}|\{at\}.*\{day\}/s, `${lang} nextOn`);
     assert.match(t.kept, /\{count\}.*\{keep\}|\{keep\}.*\{count\}/s, `${lang} kept`);
   }
-  assert.equal(componentText('de').autoBackupCard.confirmButton.remove, componentText('de').confirmButton.remove);
 });

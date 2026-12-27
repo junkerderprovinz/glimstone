@@ -1009,3 +1009,7 @@ A greyed button took a press without any sign, and nobody could tell whether the
 ## Instance cards: the accent for the house's apps, the logo's colour for the others
 
 An app from elsewhere, such as ShipLog in a fortress, stood on the accent with its logo in its own colours, where the house's own apps had a black or white logo on the accent. Junker decided on 2026-12-25: „wenn es fremde logos sind soll der balken die farbe des logos haben. nur bei den programm eigenen logos (BV, AL, etc) soll der balken die akzentfarbe haben“. Whether an app is one of the house's is something only the app showing the card knows, so it says so by naming the stranger's colour in `brand`. A logo handed in as an address is drawn as a mask in the tile's ink on either ground, so no colours of its own clash with the tile.
+
+## Automatic backups card: the password is set in the sign-in card
+
+The protection band held a field for a backup password of its own, with Set and Remove. Every app that took the card already had a password elsewhere and left the field out, and the preview of the card still showed it. Junker decided on 2026-12-27: „das passwort soll in der anmeldungskachel gesetzt werden. dort kann man ja auch aussuchen ob man eine anmeldung per passwort will oder nicht“. A second password for the same settings is one more to forget, and two places to set one leave open which of them counts. The band says whether there is one and names the card.

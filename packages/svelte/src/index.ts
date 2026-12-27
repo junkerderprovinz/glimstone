@@ -1,4 +1,4 @@
-export { default as AutoBackupCard, type AutoBackupCardLabelKeys, type AutoBackupCardProps, type AutoBackupCardText, type AutoBackupSettings } from "./AutoBackupCard.svelte";
+export { default as AutoBackupCard, type AutoBackupCardProps, type AutoBackupCardText, type AutoBackupSettings } from "./AutoBackupCard.svelte";
 export { default as EncryptionCard, type EncryptionCardLabelKeys, type EncryptionCardProps, type EncryptionCardText, type EncryptionCodesAnswer, type EncryptionKey } from "./EncryptionCard.svelte";
 export { default as AppPasswordCard, type AppPasswordAnswer, type AppPasswordCardLabelKeys, type AppPasswordCardProps, type AppPasswordCardText } from "./AppPasswordCard.svelte";
 export { default as BackupCard, type BackupCardLabelKeys, type BackupCardProps, type BackupCardText, type BackupExportOptions, type BackupFile, type BackupLock, type BackupSecretText } from "./BackupCard.svelte";
