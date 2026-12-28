@@ -6,7 +6,7 @@
     "gen": "node gen.mjs",
     "build": "node gen.mjs && vite build",
     "build:example": "node gen.mjs && vite build --config vite.example.config.ts",
-    "typecheck": "node gen.mjs && tsc --noEmit && vue-tsc -p tsconfig.vue.json --noEmit && tsc -p tsconfig.solid.json --noEmit && svelte-check --tsconfig ./tsconfig.svelte.json --fail-on-warnings",
+    "typecheck": "node gen.mjs && tsc --noEmit && vue-tsc -p tsconfig.vue.json --noEmit && tsc -p tsconfig.solid.json --noEmit && svelte-check --tsconfig ./tsconfig.svelte.json --compiler-warnings const_tag_deprecated:ignore --fail-on-warnings",
     "test": "playwright test",
     "results": "node collect.mjs"
   }

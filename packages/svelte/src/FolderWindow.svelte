@@ -275,7 +275,7 @@
     {#if naming !== null}
       <li class="glim-folder-naming">
         <input
-          use:focus
+          {@attach focus}
           bind:value={naming}
           class="glim-input glim-input--mono"
           aria-label={text.newFolder}

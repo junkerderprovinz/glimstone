@@ -92,9 +92,7 @@
 <div data-glim="SettingsNav" {...rest} data-root={view.root ? "" : undefined} class={`glim-settings ${className}`.trim()} {style}>
   <nav
     bind:this={nav}
-    class="glim-settings-nav"
-    class:glim-settings-tiles={cards}
-    class:glim-settings-tiles--reorder={reorder}
+    class={["glim-settings-nav", cards && "glim-settings-tiles", reorder && "glim-settings-tiles--reorder"]}
     aria-label={label}
   >
     {#if cards}
