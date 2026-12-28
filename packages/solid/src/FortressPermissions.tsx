@@ -1,5 +1,5 @@
 import { createSignal, For, Show, type JSX } from "solid-js";
-import { fill, MARKS, permissionsWith, shake, type FortressAnswer, type FortressApp, type FortressPermission, type FortressText, type ToastSeverity } from "@glimstone/core";
+import { fill, MARKS, permissionsWith, shake, switchElsewhere, type FortressAnswer, type FortressApp, type FortressPermission, type FortressText, type ToastSeverity } from "@glimstone/core";
 import { Card } from "./Card.tsx";
 import { EmptyState } from "./EmptyState.tsx";
 import { Selector } from "./Selector.tsx";
@@ -24,7 +24,7 @@ export interface FortressPermissionsProps {
   extra?: (permission: FortressPermission) => JSX.Element;
 }
 
-/** What one app may do at another, a switch for each, all on unless switched off. */
+/** What one app may do at another, a switch for each. */
 export function FortressPermissions(props: FortressPermissionsProps) {
   const [filter, setFilter] = createSignal<"all" | "with">("all");
   const mine = () => permissionsWith(props.permissions, props.app.id);
@@ -68,6 +68,7 @@ export function FortressPermissions(props: FortressPermissionsProps) {
           <For each={ids()}>
             {(id) => {
               const p = () => shown().find((x) => x.id === id)!;
+              const elsewhere = () => switchElsewhere(props.text, p(), props.app.id, props.apps);
               return (
                 <li class={`glim-permission${p().on ? " glim-permission--on" : ""}`} data-permission={id}>
                   <span class="glim-permission-pair" aria-hidden="true">
@@ -82,7 +83,9 @@ export function FortressPermissions(props: FortressPermissionsProps) {
                     </Show>
                     {props.extra?.(p())}
                   </span>
-                  <Toggle label={p().title} hideLabel checked={p().on} onChange={() => flip(p())} />
+                  <Show when={elsewhere()} fallback={<Toggle label={p().title} hideLabel checked={p().on} onChange={() => flip(p())} />}>
+                    <span class="glim-fortress-sub glim-permission-elsewhere">{elsewhere()}</span>
+                  </Show>
                 </li>
               );
             }}

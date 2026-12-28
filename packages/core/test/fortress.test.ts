@@ -17,8 +17,10 @@ import {
   permissionsWith,
   presenceTone,
   shownInstance,
+  switchElsewhere,
   type FortressApp,
   type FortressHandlers,
+  type FortressPermission,
 } from '../src/fortress.ts';
 import { en as fortressTextEn } from '../src/fortressLocales/en.ts';
 import { FORTRESS_OPEN_REFUSALS } from '../src/fortressText.ts';
@@ -504,4 +506,21 @@ test('a step whose callback is missing does nothing', async () => {
 test('an instance of another app is named by its app and its device', () => {
   const app: FortressApp = { id: 'bravo', name: 'Bravo', instances: [{ id: 'b1', device: 'Atlas', presence: 'connected' }] };
   assert.equal(memberName(fortressTextEn, app, app.instances[0]!), 'Bravo on Atlas');
+});
+
+const APPS = [{ id: 'alpha', name: 'Alpha' }, { id: 'bravo', name: 'Bravo' }];
+const restore: FortressPermission = { id: 'r', from: 'alpha', to: ['bravo'], on: false, title: "Alpha may restore Bravo's backup", onlyAtReceiver: true };
+
+test('a permission only its receiver switches on names that app everywhere else', () => {
+  assert.equal(switchElsewhere(fortressTextEn, restore, 'alpha', APPS), 'You can only switch this on in Bravo.');
+  assert.equal(switchElsewhere(fortressTextEn, { ...restore, to: ['golf'] }, 'alpha', APPS), 'You can only switch this on in golf.');
+});
+
+test('the receiver keeps its switch, and so does everyone once the permission is on', () => {
+  assert.equal(switchElsewhere(fortressTextEn, restore, 'bravo', APPS), undefined);
+  assert.equal(switchElsewhere(fortressTextEn, { ...restore, on: true }, 'alpha', APPS), undefined);
+});
+
+test('any other permission keeps its switch everywhere', () => {
+  assert.equal(switchElsewhere(fortressTextEn, { ...restore, onlyAtReceiver: undefined }, 'alpha', APPS), undefined);
 });

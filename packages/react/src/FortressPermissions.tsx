@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { fill, MARKS, permissionsWith, shake, type FortressAnswer, type FortressApp, type FortressPermission, type FortressText, type ToastSeverity } from "@glimstone/core";
+import { fill, MARKS, permissionsWith, shake, switchElsewhere, type FortressAnswer, type FortressApp, type FortressPermission, type FortressText, type ToastSeverity } from "@glimstone/core";
 import { Card } from "./Card.tsx";
 import { EmptyState } from "./EmptyState.tsx";
 import { Selector } from "./Selector.tsx";
@@ -24,7 +24,7 @@ export interface FortressPermissionsProps {
   extra?: (permission: FortressPermission) => ReactNode;
 }
 
-/** What one app may do at another, a switch for each, all on unless switched off. */
+/** What one app may do at another, a switch for each. */
 export function FortressPermissions({ text, app, apps, permissions, onPermission, notify, hueIndex, extra }: FortressPermissionsProps) {
   const [filter, setFilter] = useState<"all" | "with">("all");
   const mine = permissionsWith(permissions, app.id);
@@ -66,21 +66,28 @@ export function FortressPermissions({ text, app, apps, permissions, onPermission
             />
           )}
           <ul className="glim-permissions">
-            {shown.map((p) => (
-              <li key={p.id} className={`glim-permission${p.on ? " glim-permission--on" : ""}`} data-permission={p.id}>
-                <span className="glim-permission-pair" aria-hidden="true">
-                  {logo(p.from)}
-                  <MarkSvg mark={MARKS.expand} className="glim-permission-arrow" />
-                  <span className="glim-permission-to">{p.to.map(logo)}</span>
-                </span>
-                <span className="glim-permission-text">
-                  <span className="glim-permission-title">{p.title}</span>
-                  {p.detail && <span className="glim-fortress-sub">{p.detail}</span>}
-                  {extra?.(p)}
-                </span>
-                <Toggle label={p.title} hideLabel checked={p.on} onChange={() => flip(p)} />
-              </li>
-            ))}
+            {shown.map((p) => {
+              const elsewhere = switchElsewhere(text, p, app.id, apps);
+              return (
+                <li key={p.id} className={`glim-permission${p.on ? " glim-permission--on" : ""}`} data-permission={p.id}>
+                  <span className="glim-permission-pair" aria-hidden="true">
+                    {logo(p.from)}
+                    <MarkSvg mark={MARKS.expand} className="glim-permission-arrow" />
+                    <span className="glim-permission-to">{p.to.map(logo)}</span>
+                  </span>
+                  <span className="glim-permission-text">
+                    <span className="glim-permission-title">{p.title}</span>
+                    {p.detail && <span className="glim-fortress-sub">{p.detail}</span>}
+                    {extra?.(p)}
+                  </span>
+                  {elsewhere ? (
+                    <span className="glim-fortress-sub glim-permission-elsewhere">{elsewhere}</span>
+                  ) : (
+                    <Toggle label={p.title} hideLabel checked={p.on} onChange={() => flip(p)} />
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </>
       )}

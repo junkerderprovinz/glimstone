@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { fill, MARKS, permissionsWith, shake, type FortressAnswer, type FortressApp, type FortressPermission, type FortressText, type ToastSeverity } from "@glimstone/core";
+import { fill, MARKS, permissionsWith, shake, switchElsewhere, type FortressAnswer, type FortressApp, type FortressPermission, type FortressText, type ToastSeverity } from "@glimstone/core";
 import Card from "./Card.vue";
 import EmptyState from "./EmptyState.vue";
 import Selector from "./Selector.vue";
 import Toggle from "./Toggle.vue";
 import { MarkSvg } from "./glyphs";
 
-// What one app may do at another, a switch for each, all on unless switched
-// off. The scoped slot `extra` puts something of the app's own under one
-// permission's words, such as the folder it writes to.
+// What one app may do at another, a switch for each. The scoped slot
+// `extra` puts something of the app's own under one permission's words, such as
+// the folder it writes to.
 const props = defineProps<{
   text: FortressText;
   /** The app showing the card, for the filter "With {app}". */
@@ -33,6 +33,7 @@ const items = computed(() => [
   { id: "all" as const, label: `${props.text.all} ${props.permissions.length}` },
   { id: "with" as const, label: `${fill(props.text.withApp, { app: props.app.name })} ${mine.value.length}` },
 ]);
+const elsewhere = (p: FortressPermission) => switchElsewhere(props.text, p, props.app.id, props.apps);
 const logo = (id: string) => props.apps.find((a) => a.id === id)?.logo;
 
 async function flip(p: FortressPermission) {
@@ -66,7 +67,8 @@ async function flip(p: FortressPermission) {
             <span v-if="p.detail" class="glim-fortress-sub">{{ p.detail }}</span>
             <slot name="extra" :permission="p" />
           </span>
-          <Toggle :model-value="p.on" :label="p.title" hide-label @update:model-value="flip(p)" />
+          <span v-if="elsewhere(p)" class="glim-fortress-sub glim-permission-elsewhere">{{ elsewhere(p) }}</span>
+          <Toggle v-else :model-value="p.on" :label="p.title" hide-label @update:model-value="flip(p)" />
         </li>
       </ul>
     </template>

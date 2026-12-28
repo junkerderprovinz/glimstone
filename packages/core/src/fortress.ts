@@ -69,6 +69,8 @@ export interface FortressPermission {
   on: boolean;
   title: string;
   detail?: string;
+  /** Only the app in `to` can switch it on, as with an import that replaces what that app holds. Switching it off works everywhere. */
+  onlyAtReceiver?: boolean;
 }
 
 /** How many other apps the switch would show, and on how many devices. */
@@ -262,6 +264,13 @@ export function presenceTone(presence: FortressPresence): BadgeTone {
 
 export function permissionsWith(permissions: FortressPermission[], app: string): FortressPermission[] {
   return permissions.filter((p) => p.from === app || p.to.includes(app));
+}
+
+/** The line that stands in for the switch of a permission `app` cannot switch on. */
+export function switchElsewhere(text: FortressText, p: FortressPermission, app: string, apps: Pick<FortressApp, "id" | "name">[]): string | undefined {
+  if (!p.onlyAtReceiver || p.on || p.to.includes(app)) return undefined;
+  const name = apps.find((a) => a.id === p.to[0])?.name ?? p.to[0];
+  return fill(text.permissionElsewhere, { app: name });
 }
 
 const SHOW_OTHERS = "fortress-others";

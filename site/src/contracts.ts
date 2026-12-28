@@ -1076,6 +1076,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "fortress-leave", when: "Leave is pressed in the pairing settings", then: "A window says what ends, the pairing included, and the app leaves only after Leave." },
       { id: "fortress-permission", keys: ["Space"], when: "A permission's switch is flipped", then: "It saves at once, with no button to apply, and a small confirmation names the permission. A refusal leaves it as it was, shakes it and says why." },
       { id: "fortress-filter", when: "With the app is chosen above the permissions", then: "Only the permissions this app gives or takes stay." },
+      { id: "fortress-permission-elsewhere", when: "A permission that only the receiving app can switch on is off", then: "In every other app its row names that app in place of the switch." },
       { id: "fortress-hue", when: "Rainbow is on", then: "Every card takes its own position, and the switches and buttons inside it take the card's hue. In reactive mode a card rests grey until the pointer is in it." },
       { id: "fortress-modes", when: "The theme is light, dark or OLED", then: "The cards, rows, fields and tiles take that theme's surfaces." },
       { id: "fortress-vanilla-join", when: "The card without a framework is out of a fortress and Enter phrase is pressed", then: "The twelve fields take a pasted phrase, Join stays off until all are filled, and words that open no fortress say so in the window." },

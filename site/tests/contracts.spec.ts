@@ -11486,9 +11486,23 @@ test.describe("Fortress", () => {
     await open(page, "/components/fortress");
     await showOthers(page);
     const rows = inside(page).locator(".glim-permission");
-    await expect(rows).toHaveCount(4);
+    await expect(rows).toHaveCount(5);
     await inside(page).getByRole("radio", { name: /With Alpha/ }).click();
-    await expect(rows).toHaveCount(2);
+    await expect(rows).toHaveCount(3);
+  });
+
+  test("[fortress-permission-elsewhere] a permission only the receiving app can switch on says where instead of showing a switch", async ({ page }) => {
+    await open(page, "/components/fortress");
+    await showOthers(page);
+    const row = inside(page).locator('[data-permission="alpha-bravo-restore"]');
+    await expect(row.locator(".glim-permission-elsewhere")).toHaveText("You can only switch this on in Bravo.");
+    await expect(row.getByRole("switch")).toHaveCount(0);
+    const [title, line] = [(await row.locator(".glim-permission-title").boundingBox())!, (await row.locator(".glim-permission-elsewhere").boundingBox())!];
+    expect(line.x).toBeGreaterThan(title.x + title.width);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const [words, below] = [(await row.locator(".glim-permission-text").boundingBox())!, (await row.locator(".glim-permission-elsewhere").boundingBox())!];
+    expect(below.y).toBeGreaterThanOrEqual(words.y + words.height);
+    expect(below.x).toBeCloseTo(words.x, 0);
   });
 
   test("[fortress-hue] each card its own position, its switch in the card's hue", async ({ page }) => {

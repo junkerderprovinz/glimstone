@@ -149,6 +149,8 @@ export interface FortressText {
   /** The small confirmation once a permission is saved on, and off. */
   permissionOn: string;
   permissionOff: string;
+  /** In place of the switch, where only the receiving app can switch the permission on. */
+  permissionElsewhere: string;
   permissionsAbout: string;
   all: string;
   withApp: string;

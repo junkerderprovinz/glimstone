@@ -10388,6 +10388,11 @@
   }
   .glim-permission-title { font-weight: 600; }
   .glim-permission:not(.glim-permission--on) .glim-permission-title { color: var(--stone-text-sub); }
+  .glim-permission-elsewhere {
+    max-width: 12rem;
+    text-align: end;
+    text-wrap: balance;
+  }
 
   /* The action the page exists for stands in the window's bottom right corner,
      with the rarer ones beside it ("Page actions"). */
@@ -10591,7 +10596,12 @@
       gap: var(--space-4) var(--space-6);
       padding-inline: var(--space-4);
     }
-    .glim-permission-pair { grid-column: 1 / -1; }
+    .glim-permission-pair,
+    .glim-permission-elsewhere { grid-column: 1 / -1; }
+    .glim-permission-elsewhere {
+      max-width: none;
+      text-align: start;
+    }
     .glim-phrase-fields,
     .glim-phrase-words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .glim-fortress-actions {

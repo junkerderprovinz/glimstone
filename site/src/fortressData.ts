@@ -63,6 +63,7 @@ export const PERMISSIONS: FortressPermission[] = [
   { id: "delta-alpha", from: "delta", to: ["alpha"], on: true, title: "Delta may ask Alpha for a backup before an update", detail: "Alpha backs up the container, then the update runs." },
   { id: "alpha-bravo-charlie", from: "alpha", to: ["bravo", "charlie"], on: true, title: "Alpha may back up Bravo and Charlie", detail: "Settings and history, every night at 03:00." },
   { id: "bravo-charlie", from: "bravo", to: ["charlie"], on: false, title: "Bravo may start Charlie's jobs", detail: "A finished download starts the matching job." },
+  { id: "alpha-bravo-restore", from: "alpha", to: ["bravo"], on: false, title: "Alpha may restore Bravo's backup", detail: "Replaces what Bravo holds.", onlyAtReceiver: true },
   { id: "echo-charlie", from: "echo", to: ["charlie"], on: true, title: "Echo may put files into a Charlie folder", detail: "This one refuses to switch, to show the shake." },
 ];
 

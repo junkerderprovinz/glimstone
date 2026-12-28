@@ -22,14 +22,14 @@
 </script>
 
 <script lang="ts">
-  import { fill, MARKS, permissionsWith, shake } from "@glimstone/core";
+  import { fill, MARKS, permissionsWith, shake, switchElsewhere } from "@glimstone/core";
   import Card from "./Card.svelte";
   import EmptyState from "./EmptyState.svelte";
   import MarkSvg from "./MarkSvg.svelte";
   import Selector from "./Selector.svelte";
   import Toggle from "./Toggle.svelte";
 
-  // What one app may do at another, a switch for each, all on unless switched off.
+  // What one app may do at another, a switch for each.
   let { text, app, apps, permissions, onPermission, notify, hueIndex, extra }: FortressPermissionsProps = $props();
 
   let filter = $state<"all" | "with">("all");
@@ -73,6 +73,7 @@
     {/if}
     <ul class="glim-permissions">
       {#each shown as p (p.id)}
+        {@const elsewhere = switchElsewhere(text, p, app.id, apps)}
         <li class={`glim-permission${p.on ? " glim-permission--on" : ""}`} data-permission={p.id}>
           <span class="glim-permission-pair" aria-hidden="true">
             {@render logo(p.from)}
@@ -84,8 +85,12 @@
             {#if p.detail}<span class="glim-fortress-sub">{p.detail}</span>{/if}
             {@render extra?.(p)}
           </span>
-          <!-- The switch shows what the app holds, so a refused flip stays where it was. -->
-          <Toggle label={p.title} hideLabel bind:checked={() => p.on, () => flip(p)} />
+          {#if elsewhere}
+            <span class="glim-fortress-sub glim-permission-elsewhere">{elsewhere}</span>
+          {:else}
+            <!-- The switch shows what the app holds, so a refused flip stays where it was. -->
+            <Toggle label={p.title} hideLabel bind:checked={() => p.on, () => flip(p)} />
+          {/if}
         </li>
       {/each}
     </ul>
