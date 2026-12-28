@@ -1,3 +1,7 @@
+## 5.4.6
+
+- No changes for Flutter. On the web, a fortress permission says where it is switched on when only the receiving app can.
+
 ## 5.4.5
 
 - No changes for Flutter. On the web and in Compose, a selector short of room drops its glyphs before its words.

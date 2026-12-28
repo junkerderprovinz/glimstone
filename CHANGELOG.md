@@ -2,6 +2,24 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.4.6 - 2026-12-28
+
+**TL;DR:** A fortress permission that only the receiving app can switch on says so in place of its switch, and an app can set the size of the QR code beside the fortress phrase. After the update, mark `backup.import` with `onlyAtReceiver`.
+
+## 🧩 Adopting apps
+
+- **Set `onlyAtReceiver: true` on `backup.import`**, whatever its state. From ParleyPort 1.6.5 on, an app takes no word from the others that this permission is on, so a switch there would look on and still be refused.
+- **Your own rule for the size of the phrase's QR code can go.** Set `--glim-phrase-qr-size` instead.
+
+## ✨ Added
+
+- **A permission says where it is switched on.** With `onlyAtReceiver`, a row that is off reads "You can only switch this on in Bravo." in every app but Bravo, in all 42 languages. Once it is on, the switch is back and turns it off from anywhere. On a phone the line stands under the permission's words.
+- **`--glim-phrase-qr-size` sizes the QR code beside the fortress phrase.** It stays at 8rem unless an app sets it. A code that also carries a relay's address has finer squares and scans better a little larger.
+
+## ⚡ Improved
+
+- **The hint beside Permissions leaves out that everything is on.** With an import that starts off, that was no longer true.
+
 ## 5.4.5 - 2026-12-28
 
 **TL;DR:** A selector that runs short of room drops its glyphs first and keeps its words, the crypto window goes straight from its band to the code, and the sign-in card can ask for a first password twice. After the update, take the appeal and the intro out of the crypto window's texts.
