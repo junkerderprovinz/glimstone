@@ -269,8 +269,8 @@ export function permissionsWith(permissions: FortressPermission[], app: string):
 /** The line that stands in for the switch of a permission `app` cannot switch on. */
 export function switchElsewhere(text: FortressText, p: FortressPermission, app: string, apps: Pick<FortressApp, "id" | "name">[]): string | undefined {
   if (!p.onlyAtReceiver || p.on || p.to.includes(app)) return undefined;
-  const name = apps.find((a) => a.id === p.to[0])?.name ?? p.to[0];
-  return fill(text.permissionElsewhere, { app: name });
+  const names = p.to.map((id) => apps.find((a) => a.id === id)?.name ?? id);
+  return fill(text.permissionElsewhere, { app: names.join(", ") });
 }
 
 const SHOW_OTHERS = "fortress-others";
