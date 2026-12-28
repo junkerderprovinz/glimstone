@@ -8365,11 +8365,6 @@
     text-wrap: pretty;
     overflow-wrap: break-word;
   }
-  .glim-window-sub-hint {
-    display: inline-flex;
-    margin-inline-start: var(--space-3);
-    vertical-align: middle;
-  }
   /* The logo of a giving window stands for its title, so the heading is
      left to screen readers wherever the logo is in view. */
   @media not all and (max-height: 30rem) {

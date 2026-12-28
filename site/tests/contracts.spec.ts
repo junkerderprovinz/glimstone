@@ -12184,7 +12184,7 @@ test.describe("CryptoDonateDialog", () => {
     await expect(card(page)).toHaveCSS("outline-style", "none");
   });
 
-  test("[give-logo] the coffee and PayPal windows lead with the provider's logo", async ({ page }) => {
+  test("[give-logo] the coffee and PayPal windows lead with the provider's logo and go straight to the payment", async ({ page }) => {
     await open(page, "/components/crypto-donate-dialog");
     for (const [name, colour] of [["Buy Me a Coffee", "#ffdd00"], ["PayPal", "#ffffff"]] as const) {
       await stage(page, "GivingWindows").getByRole("button", { name }).click();
@@ -12195,9 +12195,9 @@ test.describe("CryptoDonateDialog", () => {
       await expectLogoBand(dialog);
       const heading = dialog.getByRole("heading", { name, exact: true });
       expect((await heading.boundingBox())!.width).toBeLessThanOrEqual(1);
-      const line = dialog.locator(".glim-window-sub");
-      await expect(line).toContainText("Toss a coin to your knight.");
-      await expect(line.getByRole("img", { name: /^The payment runs through/ })).toBeVisible();
+      const band = (await dialog.locator(".glim-window-picture").boundingBox())!;
+      const first = (await dialog.locator(".glim-give-body > *").first().boundingBox())!;
+      expect(first.y - band.y - band.height).toBeCloseTo(16, 0);
       await page.setViewportSize({ width: 1280, height: 440 });
       await expect(logo).toBeHidden();
       expect((await heading.boundingBox())!.width).toBeGreaterThan(40);

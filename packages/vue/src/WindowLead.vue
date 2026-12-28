@@ -3,7 +3,7 @@ import InfoBubble from "./InfoBubble.vue";
 
 // The head of a window that asks: the picture on its band, the question under
 // it with its (i), and one quieter line. A picture that stands for the title
-// (`named`) leaves the heading to screen readers and the (i) to the line.
+// (`named`) leaves the heading to screen readers.
 defineProps<{ id: string; subId?: string; named?: boolean; title: string; sub?: string; hint?: string }>();
 </script>
 
@@ -12,11 +12,8 @@ defineProps<{ id: string; subId?: string; named?: boolean; title: string; sub?: 
   <div class="glim-window-ask">
     <div class="glim-window-question-row">
       <h2 :id="id" :class="['glim-window-question', named && 'glim-window-question--drawn']"><slot>{{ title }}</slot></h2>
-      <InfoBubble v-if="hint && !named" :tip="hint" />
+      <InfoBubble v-if="hint" :tip="hint" />
     </div>
-    <p v-if="sub" :id="subId" class="glim-window-sub">
-      {{ sub }}
-      <span v-if="hint && named" class="glim-window-sub-hint"><InfoBubble :tip="hint" /></span>
-    </p>
+    <p v-if="sub" :id="subId" class="glim-window-sub">{{ sub }}</p>
   </div>
 </template>

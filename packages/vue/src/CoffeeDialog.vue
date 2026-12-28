@@ -19,10 +19,6 @@ defineProps<{
   widgetUrl: string;
   text: {
     title: string;
-    /** The app's appeal, the same in every giving window. */
-    appeal: string;
-    /** One sentence: the payment happens at BMAC, and no account is needed. */
-    intro: string;
     closeLabel: string;
   };
 }>();
@@ -45,7 +41,7 @@ defineExpose({ card });
       aria-labelledby="coffee-title"
       class="glim-modal-card glim-window glim-window--picture glim-modal-card--tall"
     >
-      <WindowLead id="coffee-title" named :title="text.title" :sub="text.appeal" :hint="text.intro">
+      <WindowLead id="coffee-title" named :title="text.title">
         <template #picture>
           <span class="glim-window-logo glim-window-logo--wordmark glim-tile-coffee"><BrandMark :svg="COFFEE_LOGO_SVG" /></span>
         </template>

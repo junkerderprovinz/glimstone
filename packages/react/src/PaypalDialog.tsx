@@ -26,10 +26,6 @@ export interface PaypalSelectorProps {
 export interface PaypalDialogProps {
   text: {
     title: string;
-    /** The app's appeal, the same in every giving window. */
-    appeal: string;
-    /** One sentence: the payment happens at PayPal, by account or by card. */
-    intro: string;
     frequencyLabel: string;
     frequencies: Record<GiveFrequency, string>;
     amountLabel: string;
@@ -102,8 +98,6 @@ export function PaypalDialog({
           named
           picture={<span className="glim-window-logo glim-window-logo--wordmark glim-tile-paypal-own"><BrandMark svg={PAYPAL_LOGO_SVG} /></span>}
           title={text.title}
-          sub={text.appeal}
-          hint={text.intro}
         />
 
         <div className="glim-give-body glim-give-body--scroll">

@@ -21,10 +21,6 @@ import WindowLead from "./WindowLead.vue";
 defineProps<{
   text: {
     title: string;
-    /** The app's appeal, the same in every giving window. */
-    appeal: string;
-    /** One sentence: the payment happens at PayPal, by account or by card. */
-    intro: string;
     frequencyLabel: string;
     frequencies: Record<GiveFrequency, string>;
     amountLabel: string;
@@ -78,7 +74,7 @@ const type = (e: Event) => emit("update:typed", (e.target as HTMLInputElement).v
       aria-labelledby="paypal-window-title"
       class="glim-modal-card glim-window glim-window--picture"
     >
-      <WindowLead id="paypal-window-title" named :title="text.title" :sub="text.appeal" :hint="text.intro">
+      <WindowLead id="paypal-window-title" named :title="text.title">
         <template #picture>
           <span class="glim-window-logo glim-window-logo--wordmark glim-tile-paypal-own"><BrandMark :svg="PAYPAL_LOGO_SVG" /></span>
         </template>

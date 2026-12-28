@@ -3835,7 +3835,7 @@ export function CryptoDonateDialogPage() {
       <ul>
         <li>Every network carries its own address, so a chain without a wallet behind it cannot be offered.</li>
         <li>The currencies and the networks are drawn as buttons: the neutral button's fill and edge at rest, the currency's own colour once chosen.</li>
-        <li>The picked currency's mark leads the window on a tile in its colour. The appeal stands under the title, and how the payment runs is in the (i).</li>
+        <li>The picked currency's mark leads the window on a band in its colour, and the code follows it with no text between them.</li>
         <li>Under the pointer a currency lights up in its own colour and keeps it once chosen.</li>
         <li>The address stands above its text as a QR code, dark on white in every theme.</li>
         <li>A currency whose id names one of the core's marks wears it above its ticker. <code>renderQr</code> and <code>renderMark</code> draw an app's own instead.</li>
