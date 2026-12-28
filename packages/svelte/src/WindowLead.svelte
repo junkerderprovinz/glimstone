@@ -3,7 +3,7 @@
   import InfoBubble from "./InfoBubble.svelte";
 
   // The head of a window that asks: the picture on its band, the question under
-  // it with its (i), and one quieter line. A picture that spells the title out
+  // it with its (i), and one quieter line. A picture that stands for the title
   // (`named`) leaves the heading to screen readers and the (i) to the line.
   let { id, subId, picture, named, title, drawn, sub, hint }: { id: string; subId?: string; picture: Snippet; named?: boolean; title: string; drawn?: Snippet; sub?: string; hint?: string } = $props();
 </script>

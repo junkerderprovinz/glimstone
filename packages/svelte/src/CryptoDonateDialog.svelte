@@ -98,7 +98,7 @@
     aria-labelledby="cryptodonate-title"
     class="glim-modal-card glim-window glim-window--picture"
   >
-    <WindowLead id="cryptodonate-title" title={text.title} sub={text.appeal} hint={text.intro}>
+    <WindowLead id="cryptodonate-title" named title={text.title} sub={text.appeal} hint={text.intro}>
       {#snippet picture()}
         <span class="glim-window-logo" style={tile && css({ "--tile": tile.color, "--tile-ink": tile.ink })}>{@render mark(coin)}</span>
       {/snippet}

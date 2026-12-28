@@ -2,7 +2,7 @@
 import InfoBubble from "./InfoBubble.vue";
 
 // The head of a window that asks: the picture on its band, the question under
-// it with its (i), and one quieter line. A picture that spells the title out
+// it with its (i), and one quieter line. A picture that stands for the title
 // (`named`) leaves the heading to screen readers and the (i) to the line.
 defineProps<{ id: string; subId?: string; named?: boolean; title: string; sub?: string; hint?: string }>();
 </script>

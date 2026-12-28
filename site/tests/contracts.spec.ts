@@ -12107,6 +12107,19 @@ test.describe("CryptoDonateDialog", () => {
     await expect(logo.locator("svg:visible")).toHaveCount(1);
   });
 
+  test("[crypto-title] the band stands for the title, which stays for a screen reader, and the (i) follows the appeal", async ({ page }) => {
+    await open(page, "/components/crypto-donate-dialog");
+    const heading = card(page).locator(".glim-window-question");
+    await expect(heading).not.toBeEmpty();
+    await expect(card(page)).toHaveAccessibleName((await heading.textContent())!);
+    expect((await heading.boundingBox())!.width).toBeLessThanOrEqual(1);
+    await expect(card(page).locator(".glim-window-question-row").getByRole("img")).toHaveCount(0);
+    await expect(card(page).locator(".glim-window-sub").getByRole("img")).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 440 });
+    await expect(card(page).locator(".glim-window-picture")).toBeHidden();
+    expect((await heading.boundingBox())!.width).toBeGreaterThan(40);
+  });
+
   test("[window-no-ring] a window that holds the focus itself draws no ring around its card", async ({ page }) => {
     await open(page, "/components/crypto-donate-dialog");
     await page.keyboard.press("Tab");
@@ -12196,14 +12209,14 @@ test.describe("CryptoDonateDialog", () => {
     }
   });
 
-  test("[crypto-window-short] in a space too short for it the crypto window keeps its title and its foot inside", async ({ page }) => {
+  test("[crypto-window-short] in a space too short for it the crypto window keeps its appeal and its foot inside", async ({ page }) => {
     await open(page, "/components/crypto-donate-dialog");
     const backdrop = stage(page, "CryptoDonateDialogBasic").locator(".glim-modal-backdrop");
     await backdrop.evaluate((b) => (b.parentElement!.style.height = "520px"));
     const room = (await backdrop.boundingBox())!;
-    const chip = (await card(page).locator(".glim-window-question").boundingBox())!;
+    const appeal = (await card(page).locator(".glim-window-sub").boundingBox())!;
     const window = (await card(page).boundingBox())!;
-    expect(chip.y).toBeGreaterThanOrEqual(room.y);
+    expect(appeal.y).toBeGreaterThanOrEqual(room.y);
     expect(window.y + window.height).toBeLessThanOrEqual(room.y + room.height);
   });
 

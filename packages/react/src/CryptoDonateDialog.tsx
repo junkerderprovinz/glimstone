@@ -125,6 +125,7 @@ export function CryptoDonateDialog({
       >
         <WindowLead
           id="cryptodonate-title"
+          named
           picture={<CoinLogo coin={coin} tile={tile} renderMark={renderMark} />}
           title={text.title}
           sub={text.appeal}

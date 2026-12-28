@@ -117,6 +117,7 @@ export function CryptoDonateDialog(props: CryptoDonateDialogProps) {
       >
         <WindowLead
           id="cryptodonate-title"
+          named
           picture={<CoinLogo coin={props.coin} tile={tile()} renderMark={props.renderMark} />}
           title={props.text.title}
           sub={props.text.appeal}

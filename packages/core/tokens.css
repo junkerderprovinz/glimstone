@@ -8370,7 +8370,7 @@
     margin-inline-start: var(--space-3);
     vertical-align: middle;
   }
-  /* A logo that spells its name out is the title already, so the heading is
+  /* The logo of a giving window stands for its title, so the heading is
      left to screen readers wherever the logo is in view. */
   @media not all and (max-height: 30rem) {
     .glim-window-question--drawn {
