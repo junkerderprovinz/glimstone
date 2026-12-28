@@ -2147,7 +2147,7 @@ test.describe("Selector", () => {
     const strip = row(page, "glyphs");
     const narrowing = Array.from({ length: 30 }, (_, i) => 900 - i * 20);
     const seen: string[] = [];
-    for (const width of [...narrowing, ...narrowing.toReversed()]) {
+    for (const width of [...narrowing, ...[...narrowing].reverse()]) {
       const form = await strip.evaluate(async (s, w) => {
         Object.assign(s.closest<HTMLElement>("[data-row]")!.parentElement!.style, { width: `${w}px`, maxWidth: "none" });
         for (let i = 0; i < 3; i++) await new Promise((done) => requestAnimationFrame(done));
@@ -12127,14 +12127,15 @@ test.describe("CryptoDonateDialog", () => {
     await expect(logo.locator("svg:visible")).toHaveCount(1);
   });
 
-  test("[crypto-title] the band stands for the title, which stays for a screen reader, and the (i) follows the appeal", async ({ page }) => {
+  test("[crypto-title] the code follows the band, with the title left to a screen reader", async ({ page }) => {
     await open(page, "/components/crypto-donate-dialog");
     const heading = card(page).locator(".glim-window-question");
     await expect(heading).not.toBeEmpty();
     await expect(card(page)).toHaveAccessibleName((await heading.textContent())!);
     expect((await heading.boundingBox())!.width).toBeLessThanOrEqual(1);
-    await expect(card(page).locator(".glim-window-question-row").getByRole("img")).toHaveCount(0);
-    await expect(card(page).locator(".glim-window-sub").getByRole("img")).toBeVisible();
+    const band = (await card(page).locator(".glim-window-picture").boundingBox())!;
+    const well = (await card(page).locator(".glim-give-well").boundingBox())!;
+    expect(well.y - band.y - band.height).toBeCloseTo(16, 0);
     await page.setViewportSize({ width: 1280, height: 440 });
     await expect(card(page).locator(".glim-window-picture")).toBeHidden();
     expect((await heading.boundingBox())!.width).toBeGreaterThan(40);
@@ -12216,27 +12217,24 @@ test.describe("CryptoDonateDialog", () => {
     }
   });
 
-  test("[crypto-fits] at its full width and with an appeal of three lines it needs no scrolling either", async ({ page }) => {
+  test("[crypto-fits] at its full width it needs no scrolling either", async ({ page }) => {
     for (const height of [950, 860]) {
       await page.setViewportSize({ width: 1918, height });
       await open(page, "/components/crypto-donate-dialog");
-      const sub = card(page).locator(".glim-window-sub");
       await stage(page, "CryptoDonateDialogBasic").locator(".glim-modal-backdrop").evaluate((b) => (b.parentElement!.style.width = "40rem"));
-      await sub.evaluate((s) => (s.textContent = "Wirf deinem Ritter eine Währung zu. Das hilft mir wirklich und hält das Feuer in der Schmiede am Brennen. Alles, was ich baue, kostet nichts und zeigt keine Werbung."));
-      expect(await sub.evaluate((s) => Math.round(s.clientHeight / parseFloat(getComputedStyle(s).lineHeight)))).toBe(3);
       const body = card(page).locator(".glim-give-body");
       expect(await body.evaluate((b) => b.scrollHeight - b.clientHeight), `${height}px`).toBeLessThanOrEqual(1);
     }
   });
 
-  test("[crypto-window-short] in a space too short for it the crypto window keeps its appeal and its foot inside", async ({ page }) => {
+  test("[crypto-window-short] in a space too short for it the crypto window keeps its band and its foot inside", async ({ page }) => {
     await open(page, "/components/crypto-donate-dialog");
     const backdrop = stage(page, "CryptoDonateDialogBasic").locator(".glim-modal-backdrop");
     await backdrop.evaluate((b) => (b.parentElement!.style.height = "520px"));
     const room = (await backdrop.boundingBox())!;
-    const appeal = (await card(page).locator(".glim-window-sub").boundingBox())!;
+    const band = (await card(page).locator(".glim-window-picture").boundingBox())!;
     const window = (await card(page).boundingBox())!;
-    expect(appeal.y).toBeGreaterThanOrEqual(room.y);
+    expect(band.y).toBeGreaterThanOrEqual(room.y);
     expect(window.y + window.height).toBeLessThanOrEqual(room.y + room.height);
   });
 

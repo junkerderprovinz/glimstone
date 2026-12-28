@@ -161,7 +161,7 @@ test('a badge and a pill share one status table: a wash and an ink, with no dot'
 });
 
 test('the donation QR code is 15rem on a tall window and never smaller than a camera reads', () => {
-  assert.equal(declared('.glim-give-qr', 'width'), 'clamp(8rem, 100vh - var(--give-rest, 46.5rem), 15rem)');
+  assert.equal(declared('.glim-give-qr', 'width'), 'clamp(8rem, 100vh - var(--give-rest, 38.5rem), 15rem)');
   assert.equal(declared('.glim-give-qr', 'max-width'), '100%');
 });
 

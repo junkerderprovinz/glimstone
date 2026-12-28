@@ -71,8 +71,6 @@ export const CRYPTO_COINS: CryptoCoin[] = [
 
 export const CRYPTO_TEXT = {
   title: "Give in crypto",
-  appeal: "Toss a coin to your knight. It really helps and keeps the fire in the forge burning.",
-  intro: "Pick a currency and a network, then scan the code or copy the address.",
   networks: "Networks",
   copyLabel: "Copy address",
   closeLabel: "Close",

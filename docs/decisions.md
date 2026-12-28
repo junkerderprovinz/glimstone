@@ -600,6 +600,10 @@ The rule that a tile filled with an engine colour paints its mark in that colour
 
 Until 2026-12-09 the picked coin filled with the accent, or its rainbow hue, while every other coin lit up in its own colour under the pointer. An adopting app asked for the chosen tile to stay the coin's colour: the accent on the picked Bitcoin read as a different coin from the orange one the pointer had just left. A coin with a colour of its own keeps it, as the lit brand tile does, and only a coin without one takes the accent.
 
+## The crypto window: no heading and no appeal
+
+Until 2026-12-28 the crypto window showed its title and the appeal between the band and the code, with a sentence on how to give in an (i). The coffee and PayPal windows had dropped their headings, and beside them this one read as a page of text above the code people open it for. The coins, the networks and the address already say what to do, so nothing stands between the band and the code. The other two windows keep the appeal, since their payment forms say nothing of the app.
+
 ## Rule 3: a hue glyph at rest
 
 Until 2026-12-09 `.glim-hue-icon` painted its glyph in the position's hue at rest whenever the rainbow was on, and an app whose bottom bar carried the class showed a lit More glyph nobody had reached. Rule 3 already said a resting glyph is grey, so the class follows it: grey at rest in every colour mode, `--accent-glyph` under the pointer and the keyboard focus.

@@ -15,11 +15,6 @@
     onPick: (coin: CryptoCoin, network: CryptoNetwork) => void;
     text: {
       title: string;
-      /** The app's appeal, the same in every giving window. */
-      appeal: string;
-      /** One sentence saying what to do: pick a currency and a network, then scan
-       *  or copy. */
-      intro: string;
       /** The label over the chain row ("Networks"). */
       networks: string;
       copyLabel: string;
@@ -98,7 +93,7 @@
     aria-labelledby="cryptodonate-title"
     class="glim-modal-card glim-window glim-window--picture"
   >
-    <WindowLead id="cryptodonate-title" named title={text.title} sub={text.appeal} hint={text.intro}>
+    <WindowLead id="cryptodonate-title" named title={text.title}>
       {#snippet picture()}
         <span class="glim-window-logo" style={tile && css({ "--tile": tile.color, "--tile-ink": tile.ink })}>{@render mark(coin)}</span>
       {/snippet}
