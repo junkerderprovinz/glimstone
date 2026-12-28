@@ -2115,10 +2115,12 @@ test.describe("Selector", () => {
   for (const demo of ["labels", "glyphs", "cut"]) {
     test(`[sel-one-row] a narrow window keeps the strip on one row, ${demo}`, async ({ page }) => {
       await narrow(page);
-      const look = await lay(row(page, demo));
+      const strip = row(page, demo);
+      // A strip that changes its form takes a frame or two to settle.
+      await expect.poll(async () => (await lay(strip)).inside).toBe(true);
+      const look = await lay(strip);
       expect(look.rows).toBe(1);
       expect(look.wrap).toBe("nowrap");
-      expect(look.inside).toBe(true);
       expect(look.oneLine).toEqual(look.oneLine.map(() => true));
     });
   }
@@ -2143,8 +2145,9 @@ test.describe("Selector", () => {
   test("[sel-one-row] a strip with a glyph on every segment drops the glyphs before the words", async ({ page }) => {
     await narrow(page);
     const strip = row(page, "glyphs");
+    const narrowing = Array.from({ length: 30 }, (_, i) => 900 - i * 20);
     const seen: string[] = [];
-    for (let width = 900; width >= 320; width -= 20) {
+    for (const width of [...narrowing, ...narrowing.toReversed()]) {
       const form = await strip.evaluate(async (s, w) => {
         Object.assign(s.closest<HTMLElement>("[data-row]")!.parentElement!.style, { width: `${w}px`, maxWidth: "none" });
         for (let i = 0; i < 3; i++) await new Promise((done) => requestAnimationFrame(done));
@@ -2157,7 +2160,7 @@ test.describe("Selector", () => {
       expect(look.cut, form).not.toContain(true);
       if (seen.at(-1) !== form) seen.push(form);
     }
-    expect(seen).toEqual(["glyphs and words", "words", "glyphs"]);
+    expect(seen).toEqual(["glyphs and words", "words", "glyphs", "words", "glyphs and words"]);
   });
 
   test("[sel-hug] a strip never holds a grid wider than its box", async ({ page }) => {

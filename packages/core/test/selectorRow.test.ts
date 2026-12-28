@@ -187,7 +187,7 @@ test('the stylesheet lets no horizontal selector wrap its track or its labels', 
 
 test('a strip of words hides the glyph only where the segment has words to show', () => {
   const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
-  assert.match(css, /\.glim-sel--words \.glim-sel-seg:has\(> \.glim-sel-label\) > :not\(\[data-sel-label\]\) \{ display: none; \}/);
+  assert.match(css, /\.glim-sel--words \.glim-sel-seg:has\(> \[data-sel-label\]\) > :not\(\[data-sel-label\]\) \{ display: none; \}/);
 });
 
 test('a vertical tile marked iconOnly shows its glyph alone and keeps its name in the bubble', () => {
