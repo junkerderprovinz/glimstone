@@ -24,7 +24,7 @@ async function choose({ password }: { password: string }) {
       note="Sam invited you. Choose a password to come in."
       new-password
       :auto-focus="false"
-      id-prefix="invite"
+      id-prefix="vue-invite"
       :on-sign-in="choose"
     />
     <output data-hook="said">{{ said }}</output>

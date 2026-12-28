@@ -16,7 +16,7 @@
     note="Sam invited you. Choose a password to come in."
     newPassword
     autoFocus={false}
-    idPrefix="invite"
+    idPrefix="svelte-invite"
     onSignIn={async ({ password }) => {
       said = `Welcome, your password has ${password.length} characters`;
       return { ok: true };

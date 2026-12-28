@@ -17,7 +17,7 @@ export default function SignInCardInvite() {
         note="Sam invited you. Choose a password to come in."
         newPassword
         autoFocus={false}
-        idPrefix="invite"
+        idPrefix="solid-invite"
         onSignIn={async ({ password }) => {
           setSaid(`Welcome, your password has ${password.length} characters`);
           return { ok: true };
