@@ -8380,6 +8380,26 @@ test.describe("SignInCard", () => {
   });
 });
 
+test("[signin-new-password] a first password is typed twice and sent once both agree", async ({ page }) => {
+  await open(page, "/components/sign-in-card");
+  const demo = stage(page, "SignInCardInvite");
+  const first = demo.getByLabel("Password", { exact: true });
+  const second = demo.getByLabel("Confirm password", { exact: true });
+  await expect(first).toHaveAttribute("autocomplete", "new-password");
+  await expect(second).toHaveAttribute("autocomplete", "new-password");
+  await first.fill("short");
+  await expect(demo.locator(".glim-signin-card")).toContainText("12");
+  await first.fill("a long new password");
+  await second.fill("a long new pasword");
+  await demo.getByRole("button", { name: "Set password" }).click();
+  await expect(demo.getByRole("alert")).toHaveText("The passwords do not match");
+  await expect(second).toBeFocused();
+  await expect(demo.locator('[data-hook="said"]')).toHaveText("Nothing yet");
+  await second.fill("a long new password");
+  await demo.getByRole("button", { name: "Set password" }).click();
+  await expect(demo.locator('[data-hook="said"]')).toHaveText("Welcome, your password has 19 characters");
+});
+
 test.describe("SignInCard refusals and engines", () => {
   const card = (page: Page) => stage(page, "SignInCardBasic").locator(".glim-signin-card");
   const field = (page: Page, name: string) => card(page).getByLabel(name, { exact: true });

@@ -41,8 +41,10 @@ const props = withDefaults(
     reset?: boolean;
     /** Asks for the account's name in the reset form, in an app with several accounts (the kit's options say `owner: false`). */
     resetName?: boolean;
-    /** The length, as the server says, under which the reset form suggests a longer password. It never refuses a shorter one. */
+    /** The length, as the server says, under which a new password's field suggests a longer one. It never refuses a shorter one. */
     minPassword?: number;
+    /** The password is chosen here, as on an invitation: it is typed twice, and onSignIn gets it once both agree. */
+    newPassword?: boolean;
     /** One line at the top of the sign-in form, such as "You are signed out". */
     note?: string;
     /** A refusal from outside the card, such as a sign-in service that sent the person back, said above Sign in until the card's next try. */
@@ -70,7 +72,7 @@ const props = withDefaults(
     onAskCode?: () => Promise<ResetAnswer>;
     onSetPassword?: (input: { code: string; password: string }) => Promise<ResetAnswer>;
   }>(),
-  { passkey: false, reset: false, resetName: false, minPassword: 12, autoFocus: true },
+  { passkey: false, reset: false, resetName: false, minPassword: 12, newPassword: false, autoFocus: true },
 );
 const slots = useSlots();
 
@@ -203,10 +205,14 @@ watch(
             :id="id('password')"
             data-signin-field="password"
             :model-value="s.password"
-            :autocomplete="offers ? 'current-password webauthn' : 'current-password'"
+            :autocomplete="newPassword ? 'new-password' : offers ? 'current-password webauthn' : 'current-password'"
             :text="eye"
+            :note="newPassword ? signInShortHint(text.shortHint, s.password, minPassword) : undefined"
             @update:model-value="flow.set('password', $event)"
           />
+        </SignInField>
+        <SignInField v-if="newPassword && !s.viaPasskey" :label="text.confirmPassword" :for="id('confirm')">
+          <PasswordField :id="id('confirm')" data-signin-field="confirm" :model-value="s.confirm" autocomplete="new-password" :text="eye" @update:model-value="flow.set('confirm', $event)" />
         </SignInField>
         <SignInField v-if="s.needCode" :label="text.code" :for="id('code')">
           <TextField

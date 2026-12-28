@@ -155,3 +155,25 @@ test('the reset form sends a short new password on', async () => {
   assert.equal(sent, 'short');
   assert.equal(f.state().error, null);
 });
+
+test('a first password is sent only once both fields agree', async () => {
+  let sent = '';
+  const f = createSignInFlow(() => ({
+    text: signInTextEn,
+    minPassword: 12,
+    newPassword: true,
+    onSignIn: async ({ password }) => {
+      sent = password;
+      return { ok: true };
+    },
+  }));
+  f.set('password', 'a long new password');
+  f.set('confirm', 'a long new pasword');
+  await f.submit();
+  assert.equal(sent, '');
+  assert.equal(f.state().error, signInTextEn.mismatch);
+  assert.deepEqual(f.state().refusal, { button: 'submit', field: 'confirm', count: 1 });
+  f.set('confirm', 'a long new password');
+  await f.submit();
+  assert.equal(sent, 'a long new password');
+});

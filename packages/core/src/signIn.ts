@@ -149,8 +149,10 @@ export interface SignInState {
 
 export interface SignInOptions extends SignInHandlers {
   text: SignInText;
-  /** The length from which the reset form stops suggesting a longer password. */
+  /** The length from which a new password's field stops suggesting a longer one. */
   minPassword: number;
+  /** The sign-in form sets a first password and asks for it twice. */
+  newPassword?: boolean;
   /** The reset form asks for the account's name. */
   resetName?: boolean;
 }
@@ -225,7 +227,8 @@ export function createSignInFlow(options: () => SignInOptions): SignInFlow {
 
   async function signIn() {
     if (signInBlocked(state)) return;
-    const { text, onSignIn } = options();
+    const { text, onSignIn, newPassword } = options();
+    if (newPassword && !state.viaPasskey && state.password !== state.confirm) return refuse(text.mismatch, "submit", "confirm");
     return run("signIn", async () => {
       const tried = state.needCode;
       const res = await onSignIn({

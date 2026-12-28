@@ -1104,6 +1104,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "signin-reset", when: "Forgot password? is pressed and the app has written a code", then: "The reset form takes the sign-in form's place in the same card, with the focus in its code field. Back brings the sign-in form back." },
       { id: "signin-reset-name", when: "The app has several accounts and the reset form shows", then: "The form asks for the account's name itself, and Set password waits for it. What stood in the sign-in form's fields is not used." },
       { id: "signin-reset-check", when: "The new passwords differ, or one is short", then: "Differing passwords are refused before anything is sent. A short one only gets a quiet line under the field, and Set password stays on." },
+      { id: "signin-new-password", when: "The app sets newPassword, as on an invitation's page", then: "The password is asked for twice, both fields as new passwords. Differing ones are refused above the button before anything is sent, with the second field selected, and a short one gets the quiet line." },
       { id: "signin-slots", when: "The app fills fields and actions", then: "Its fields stand above the password and its actions under Sign in, with Forgot password? still last." },
       { id: "signin-step", when: "The app hands in a step of its own", then: "It takes the forms' place under the same head." },
       { id: "signin-theme", when: "The system is light or dark", then: "The page takes that theme's ground and the card its surface." },

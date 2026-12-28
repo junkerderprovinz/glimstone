@@ -50,8 +50,10 @@ export interface SignInCardProps extends SignInHandlers {
   reset?: boolean;
   /** Asks for the account's name in the reset form, in an app with several accounts (the kit's options say `owner: false`). */
   resetName?: boolean;
-  /** The length, as the server says, under which the reset form suggests a longer password. It never refuses a shorter one. */
+  /** The length, as the server says, under which a new password's field suggests a longer one. It never refuses a shorter one. */
   minPassword?: number;
+  /** The password is chosen here, as on an invitation: it is typed twice, and onSignIn gets it once both agree. */
+  newPassword?: boolean;
   /** One line at the top of the sign-in form, such as "You are signed out". */
   note?: string;
   /** A refusal from outside the card, such as a sign-in service that sent the person back, said above Sign in until the card's next try. */
@@ -103,6 +105,7 @@ export function SignInCard({
   reset = false,
   resetName = false,
   minPassword = 12,
+  newPassword = false,
   note,
   error: outside,
   service,
@@ -116,8 +119,8 @@ export function SignInCard({
   className,
   ...handlers
 }: SignInCardProps) {
-  const latest = useRef({ ...handlers, text, minPassword, resetName });
-  latest.current = { ...handlers, text, minPassword, resetName };
+  const latest = useRef({ ...handlers, text, minPassword, newPassword, resetName });
+  latest.current = { ...handlers, text, minPassword, newPassword, resetName };
   const [flow] = useState(() => createSignInFlow(() => latest.current));
   const s = useSyncExternalStore(flow.subscribe, flow.state, flow.state);
   const ownId = useId();
@@ -241,10 +244,16 @@ export function SignInCard({
                   data-signin-field="password"
                   value={s.password}
                   onChange={(e) => flow.set("password", e.target.value)}
-                  autoComplete={offers ? "current-password webauthn" : "current-password"}
+                  autoComplete={newPassword ? "new-password" : offers ? "current-password webauthn" : "current-password"}
                   text={eye}
+                  note={newPassword ? signInShortHint(text.shortHint, s.password, minPassword) : undefined}
                 />
               </SignInField>
+              {newPassword && !s.viaPasskey && (
+                <SignInField label={text.confirmPassword} htmlFor={id("confirm")}>
+                  <PasswordField id={id("confirm")} data-signin-field="confirm" value={s.confirm} onChange={(e) => flow.set("confirm", e.target.value)} autoComplete="new-password" text={eye} />
+                </SignInField>
+              )}
               {s.needCode && (
                 <div className="glim-signin-field">
                   <label htmlFor={id("code")} className="glim-signin-label">

@@ -2024,6 +2024,13 @@ const pw = componentText(lang).passwordField;
         are slots of the same names. <code>SignInField</code> gives a field of the app's own the label above it.
       </p>
       <Demo name="SignInCardSlots" />
+      <H2>A first password</H2>
+      <p>
+        On a page where somebody chooses a password, such as the one behind an invitation, <code>newPassword</code> asks
+        for it twice. <code>onSignIn</code> gets it once both fields agree, and a short one brings the reset form's
+        quiet line.
+      </p>
+      <Demo name="SignInCardInvite" />
       <H2>Rules</H2>
       <ul>
         <li>The logo stands 7.5rem tall at its own proportions with the name under it, centred in the card. No server name, no pill above the card.</li>
