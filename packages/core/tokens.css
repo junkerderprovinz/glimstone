@@ -10448,13 +10448,13 @@
      every theme, since that is what a camera reads. */
   .glim-phrase-show {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 8rem;
+    grid-template-columns: minmax(0, 1fr) var(--glim-phrase-qr-size, 8rem);
     gap: var(--space-3) var(--space-8);
   }
   .glim-phrase-show > .glim-phrase-words { grid-auto-rows: 1fr; }
   .glim-phrase-qr {
-    width: 8rem;
-    height: 8rem;
+    width: var(--glim-phrase-qr-size, 8rem);
+    height: var(--glim-phrase-qr-size, 8rem);
     border-radius: var(--radius-control);
   }
   .glim-phrase-scan {

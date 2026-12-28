@@ -11247,6 +11247,26 @@ test.describe("Fortress", () => {
     await expect(dialog(page)).toContainText("Scan it in the app that should join.");
   });
 
+  test("[fortress-qr-size] an app with a denser code draws it larger, beside the words and on a phone", async ({ page }) => {
+    await open(page, "/components/fortress");
+    await page.evaluate(() => document.documentElement.style.setProperty("--glim-phrase-qr-size", "164px"));
+    await inside(page).getByRole("button", { name: "Show phrase" }).click();
+    await dialog(page).getByLabel("Password of Alpha").fill("letmein");
+    await page.keyboard.press("Enter");
+    const show = dialog(page).locator(".glim-phrase-show");
+    const box = (sel: string) => show.locator(sel).evaluate((e) => {
+      const r = e.getBoundingClientRect();
+      const own = e.closest(".glim-phrase-show")!.getBoundingClientRect();
+      return { width: Math.round(r.width), height: Math.round(r.height), top: r.top, right: r.right, bottom: r.bottom, left: r.left, over: Math.round(r.right - own.right) };
+    });
+    const qr = await box(".glim-phrase-qr");
+    expect(qr).toMatchObject({ width: 164, height: 164, over: 0 });
+    expect((await box(".glim-phrase-words")).right).toBeLessThan(qr.left);
+    await page.setViewportSize({ width: 390, height: 800 });
+    await expect.poll(async () => (await box(".glim-phrase-words")).bottom - (await box(".glim-phrase-qr")).top).toBeLessThanOrEqual(0);
+    expect(await box(".glim-phrase-qr")).toMatchObject({ width: 164, height: 164, over: 0 });
+  });
+
   test("[fortress-pairing-phrase] Show phrase beside Change, behind the password, and an empty corner below", async ({ page }) => {
     await open(page, "/components/fortress");
     const row = settings(page).locator(".glim-field-row").first();
