@@ -648,6 +648,18 @@ test.describe("ConfirmDialog", () => {
     await expect(dialog.getByRole("heading")).toHaveCSS("font-size", "22px");
   });
 
+  test("[dialog-large] a question with a list under it is wider, and still fits a phone", async ({ page }) => {
+    await open(page, "/components/confirm-dialog");
+    await stage(page, "ConfirmList").getByRole("button", { name: "Replace files" }).click();
+    const dialog = page.getByRole("dialog", { name: "Confirm" });
+    await expect(dialog.locator('[data-glim="ListRow"]')).toHaveCount(3);
+    await expect.poll(async () => (await dialog.boundingBox())!.width).toBeCloseTo(720, 0);
+    await page.setViewportSize({ width: 390, height: 800 });
+    const card = (await dialog.boundingBox())!;
+    expect(card.x).toBeGreaterThanOrEqual(0);
+    expect(card.x + card.width).toBeLessThanOrEqual(390);
+  });
+
   test("[dialog-ask] Confirm asks once more before it answers", async ({ page }) => {
     await openDialog(page);
     const dialog = page.getByRole("dialog", { name: "Confirm" });
@@ -1713,6 +1725,38 @@ test.describe("InfoBubble", () => {
     expect(box.y).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(vp.width);
     expect(box.y + box.height).toBeLessThanOrEqual(vp.height);
+  });
+});
+
+test.describe("TextButton", () => {
+  const demo = (page: Page) => stage(page, "TextButtonBasic");
+
+  test("[text-button-look] bare words whose colour alone moves, in every label mode", async ({ page }) => {
+    await open(page, "/components/text-button", { labels: "glyph" });
+    const log = demo(page).getByRole("button", { name: "Show the log" });
+    await expect(log).toHaveText("Show the log");
+    const look = () => log.evaluate((e) => ({ line: getComputedStyle(e).textDecorationLine, ground: getComputedStyle(e).backgroundColor, colour: getComputedStyle(e).color }));
+    const rest = await look();
+    expect(rest).toMatchObject({ line: "none", ground: "rgba(0, 0, 0, 0)" });
+    await log.hover();
+    await expect.poll(look).toEqual({ ...rest, colour: await token(demo(page), "--accent-ink") });
+    await log.click();
+    await expect(demo(page).locator('[data-hook="shown"]')).toHaveText("Shown 1 times");
+  });
+
+  test("[text-button-link] with an address it is a link", async ({ page }) => {
+    await open(page, "/components/text-button");
+    const link = demo(page).getByRole("link", { name: "Read the manual" });
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(link).toHaveCSS("text-decoration-line", "none");
+  });
+
+  test("[text-button-busy] while its work runs it takes no press", async ({ page }) => {
+    await open(page, "/components/text-button");
+    const busy = demo(page).getByRole("button", { name: "Fetching the log" });
+    await expect(busy).toBeDisabled();
+    await expect(busy).toHaveAttribute("aria-busy", "true");
   });
 });
 
@@ -3746,6 +3790,28 @@ test.describe("SubCard", () => {
     });
     expect(step.got).toBe(step.want);
   });
+
+  for (const layout of ["cards", "flat"]) {
+    test(`[subcard-window] in a window the groups lie flat and a line parts the entries, ${layout === "cards" ? "with" : "without"} cards`, async ({ page }) => {
+      await open(page, "/components/sub-card", { layout });
+      await stage(page, "SubCardWindow").getByRole("button", { name: "Set up the backup" }).click();
+      const win = page.getByRole("dialog", { name: "Backup" });
+      const flat = { ground: "rgba(0, 0, 0, 0)", shadow: "none", radius: "0px", side: "0px" };
+      const look = (l: Locator) =>
+        l.evaluate((e) => {
+          const s = getComputedStyle(e);
+          return { ground: s.backgroundColor, shadow: s.boxShadow, radius: s.borderTopLeftRadius, side: s.paddingInlineStart };
+        });
+      for (const name of ["Schedule", "Destinations"]) expect(await look(win.getByRole("region", { name, exact: true })), name).toEqual(flat);
+      const entries = win.locator('[data-glim="EntryCard"]');
+      await expect(entries).toHaveCount(2);
+      for (const e of await entries.all()) expect(await look(e)).toEqual(flat);
+      const lines = await win.locator(".glim-entry-cards > li").evaluateAll((all) => all.map((li) => getComputedStyle(li).borderTopWidth));
+      expect(lines).toEqual(["0px", "1px"]);
+      const button = entries.first().getByRole("button", { name: "Test" });
+      expect(await button.evaluate((b) => getComputedStyle(b).backgroundColor)).toBe(await token(win.locator(".glim-window-body"), "background-color", "var(--stone-surface2)"));
+    });
+  }
 });
 
 test.describe("Pill", () => {
@@ -5124,7 +5190,7 @@ test.describe("FieldRow", () => {
 
   test("[row-hint] the (i) stays out of the control's name", async ({ page }) => {
     await open(page, "/components/field-row");
-    await expect(rows(page).locator('.glim-info-icon[aria-label="Shown in the list of jobs."]')).toHaveCount(1);
+    await expect(rows(page).locator('.glim-info-icon[aria-label="Renaming it keeps the backups made so far."]')).toHaveCount(1);
     await expect(rows(page).getByRole("textbox", { name: "Name", exact: true })).toHaveAccessibleName("Name");
   });
 
@@ -7075,6 +7141,31 @@ test.describe("ConnectionRow", () => {
     expect(await name.evaluate((n) => n.scrollWidth <= n.clientWidth)).toBe(true);
   });
 
+  test("[connection-hint] the (i) stands right after the name and stays there on a phone", async ({ page }) => {
+    await open(page, "/components/connection-row");
+    const share = row(page, "Media share");
+    const icon = share.locator(".glim-connection-name .glim-info-icon");
+    const words = share.locator(".glim-connection-words");
+    const beside = async () => {
+      const [i, w] = [(await icon.boundingBox())!, (await words.boundingBox())!];
+      expect(i.x - (w.x + w.width)).toBeGreaterThan(0);
+      expect(i.x - (w.x + w.width)).toBeLessThan(12);
+      expect(Math.abs(i.y + i.height / 2 - (w.y + w.height / 2))).toBeLessThan(3);
+    };
+    await beside();
+    // A scroll closes an open bubble, so the row is in view before the pointer comes.
+    await icon.scrollIntoViewIfNeeded();
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    await icon.hover();
+    await expect(page.locator(".glim-bubble", { hasText: "only while it is mounted" })).toBeVisible();
+    await words.evaluate((w) => (w.textContent = "The share with every film and series of the last ten years"));
+    await page.setViewportSize({ width: 390, height: 800 });
+    await beside();
+    await share.locator(".glim-connection-head").evaluate((h) => h.insertAdjacentHTML("beforeend", '<span class="glim-toggle" style="width: 44px; height: 24px"></span>'));
+    await beside();
+    expect((await icon.boundingBox())!.x).toBeLessThan((await share.locator(".glim-toggle").boundingBox())!.x);
+  });
+
   test("[connection-badge-ground] in light, dark and OLED a badge keeps a ground of its own between the well and the buttons, without a ring, and does not answer the pointer", async ({ page }) => {
     await open(page, "/components/connection-row");
     for (const [scheme, oled] of [["light", false], ["dark", false], ["dark", true]] as const) {
@@ -7526,6 +7617,20 @@ test.describe("ConfirmButton", () => {
     await page.keyboard.press("Escape");
     await expect(nth(page, 2)).not.toHaveAccessibleName("Really wipe it all?");
     expect((await nth(page, 2).boundingBox())!.width).toBe(rest);
+  });
+
+  test("[confirm-floor] a question shorter than the resting words leaves the button its size", async ({ page }) => {
+    await open(page, "/components/confirm-button");
+    const button = nth(page, 3);
+    const rest = (await button.boundingBox())!;
+    await button.click();
+    await expect(button).toHaveAccessibleName("Really?");
+    await page.mouse.move(0, 0);
+    await expect.poll(async () => Math.abs((await button.boundingBox())!.width - rest.width)).toBeLessThan(0.5);
+    expect(Math.abs((await button.boundingBox())!.height - rest.height)).toBeLessThan(0.5);
+    await page.keyboard.press("Escape");
+    await expect(button).not.toHaveAccessibleName("Really?");
+    expect((await button.boundingBox())!.width).toBe(rest.width);
   });
 
   test("[confirm-rest] it rests like the buttons around it and takes colour under the pointer", async ({ page }) => {
@@ -10306,6 +10411,14 @@ test.describe("SignInTile", () => {
     await expect(card.locator(".glim-empty")).toHaveCount(0);
   });
 
+  test("[signin-tile-password-hint] the password's row is one line with its explanation in the (i)", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const password = rowOf(page, "password");
+    await expect(password.locator(".glim-connection-status")).toHaveCount(0);
+    await password.locator(".glim-connection-name .glim-info-icon").hover();
+    await expect(page.locator(".glim-bubble", { hasText: "Changing it ends every other session" })).toBeVisible();
+  });
+
   test("[signin-tile-one-passkey] each passkey is one tile, and what a passkey is sits in the tip of Add a passkey", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const card = cardOf(page, "signIn");
@@ -10628,7 +10741,7 @@ test.describe("SignInTile", () => {
     await open(page, "/components/sign-in-tile");
     await expect(demo(page).locator("[data-signin-card] .glim-list-row")).toHaveCount(0);
     for (const card of ["signIn", "sessions", "tokens", "services", "accounts"]) {
-      const row = cardOf(page, card).locator('[data-glim="ConnectionRow"]').first();
+      const row = cardOf(page, card).locator('[data-glim="ConnectionRow"]:not([data-signin-row="password"])').first();
       await expect(row.locator(".glim-connection-tile")).toHaveCount(1);
       await expect(row.locator(".glim-connection-status").first()).toBeVisible();
     }
@@ -12253,6 +12366,12 @@ test.describe("CryptoDonateDialog", () => {
     }
   });
 
+  test("[give-no-referrer] the coffee frame keeps the app's address to itself", async ({ page }) => {
+    await open(page, "/components/crypto-donate-dialog");
+    await stage(page, "GivingWindows").getByRole("button", { name: "Buy Me a Coffee" }).click();
+    await expect(page.locator('[data-glim="CoffeeDialog"] iframe')).toHaveJSProperty("referrerPolicy", "no-referrer");
+  });
+
   test("[give-free] the free amount is the last segment and is typed right in it", async ({ page }) => {
     await open(page, "/components/crypto-donate-dialog");
     await stage(page, "GivingWindows").getByRole("button", { name: "PayPal" }).click();
@@ -12759,6 +12878,22 @@ test.describe("InstanceCard and InstanceGroup in every state", () => {
     expect(tower.height).toBeCloseTo(attic.height, 0);
   });
 
+  test("[instance-headed] on a page with several groups each title stands over its cards", async ({ page }) => {
+    await open(page, "/components/instance-card");
+    for (const [name, cards] of [["Instances", 2], ["Shared repositories", 1]] as const) {
+      const region = stage(page, "InstanceGroupHeaded").getByRole("region", { name, exact: true });
+      await expect(region.locator('[data-glim="InstanceCard"]')).toHaveCount(cards);
+      const heading = region.getByRole("heading", { level: 2, name });
+      await expect(heading).toHaveCSS("font-size", "16px");
+      await expect(heading).toHaveCSS("font-weight", "600");
+      const words = await box(heading.getByText(name, { exact: true }));
+      const first = await box(region.locator('[data-glim="InstanceCard"]').first());
+      const icon = await box(heading.locator(".glim-info-icon"));
+      expect(words.y + words.height).toBeLessThanOrEqual(first.y);
+      expect(words.x).toBeCloseTo(first.x, 0);
+      expect(icon.x - (words.x + words.width)).toBeLessThanOrEqual(12);
+    }
+  });
 });
 
 test.describe("ListCard", () => {

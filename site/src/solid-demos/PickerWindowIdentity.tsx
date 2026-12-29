@@ -9,7 +9,7 @@ function IdentityWindow(props: { onPick: (id: string) => void; onClose: () => vo
     <PickerWindow
       search
       title="Add single sign-on"
-      hint="The service people sign in through, over OpenID Connect."
+      hint="Anyone who signs in through it for the first time gets an account here."
       items={items}
       groups={groups}
       text={IDENTITY_TEXT}

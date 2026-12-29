@@ -42,7 +42,7 @@ export default function PickerWindowStates() {
           }}
         >
           <Show when={picked()}>
-            <FieldRow label="Path" hint="Where on the place the backups go.">
+            <FieldRow label="Path" hint="A folder that does not exist yet is made with the first backup.">
               <TextField width="medium" value={path()} onInput={(e) => setPath(e.currentTarget.value)} />
             </FieldRow>
           </Show>

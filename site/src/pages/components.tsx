@@ -176,7 +176,7 @@ export function CardPage() {
       <p className="lead">The one raised surface, and the one place a section heading is drawn.</p>
       <Head file="react/Card.tsx" />
       <Demo name="CardBasic" />
-      <Usage code={`import { Card } from "@glimstone/react";\n\n<Card title="Schedule" hint="When the backup runs on its own.">\n  ...\n</Card>`} />
+      <Usage code={`import { Card } from "@glimstone/react";\n\n<Card title="Schedule" hint="A run missed while the server was off starts once it is back.">\n  ...\n</Card>`} />
       <H2>The heading notch</H2>
       <p>
         The title is a filled badge that straddles the card's top edge. The <code>hint</code> becomes an "(i)" inside it,
@@ -222,6 +222,8 @@ export function ConfirmDialogPage() {
       <Demo name="ConfirmDelete" />
       <p>With <code>picture</code> the question leads under a picture of what is about to happen, as in a <code>Window</code>.</p>
       <Demo name="ConfirmPicture" />
+      <p>With <code>size="large"</code> the files or jobs the question is about have room under it.</p>
+      <Demo name="ConfirmList" />
       <Usage
         code={`import { useConfirm } from "@glimstone/react";
 
@@ -314,6 +316,26 @@ export function IconTipPage() {
       <ContractTable of="IconTipButton" />
       <H2>API</H2>
       <PropsTable of="IconTipButton" />
+    </>
+  );
+}
+
+export function TextButtonPage() {
+  return (
+    <>
+      <p className="lead">Bare words that act, for what a person seldom needs.</p>
+      <Head file="react/TextButton.tsx" />
+      <Demo name="TextButtonBasic" />
+      <Usage code={`<TextButton label="Show the log" onClick={showLog} />\n<TextButton label="Read the manual" href={manual} newTab />`} />
+      <H2>When to use it</H2>
+      <p>
+        As the last line of a form or under a card, for a way out few people take, such as "Forgot password?" on the
+        sign-in card. An action people come for is a <a href="#/components/button">Button</a>.
+      </p>
+      <H2>Behaviour</H2>
+      <ContractTable of="TextButton" />
+      <H2>API</H2>
+      <PropsTable of="TextButton" />
     </>
   );
 }
@@ -2121,6 +2143,11 @@ export function SubCardPage() {
         off the fill, and without cards they rest on the card as they would anywhere.
       </p>
       <Demo name="SubCardTiles" />
+      <p>
+        A window or a sheet is one card already, so a sub-card in it has no fill. Its title and the room above it part
+        the groups, and a line parts the entries of a list.
+      </p>
+      <Demo name="SubCardWindow" />
       <Usage
         code={`import { SubCard } from "@glimstone/react";\n\n<Card title="Snapshots">\n  <SubCard title="Retention">...</SubCard>\n</Card>`}
       />
@@ -2262,10 +2289,11 @@ import { SERVICE_MARKS } from "@glimstone/core/serviceMarks";
 {open && (
   <PickerWindow
     title="Add a channel"
-    hint="Where a message goes."
+    hint="Every message goes out through all the services you add."
     groups={[{ id: "services", title: "Services" }, { id: "standards", title: "Email and webhooks" }]}
     items={[
-      { id: "gotify", label: "Gotify", group: "services", mark: SERVICE_MARKS.gotify, hint: t("gotifyHint") },
+      { id: "gotify", label: "Gotify", group: "services", mark: SERVICE_MARKS.gotify },
+      { id: "healthchecks", label: "Healthchecks.io", group: "services", mark: SERVICE_MARKS.healthchecks, hint: t("healthchecksHint") },
       { id: "smtp", label: "Email", group: "standards", mark: <IconMail />, terms: ["mail"] },
     ]}
     text={{ search: "Search services", none: "Nothing matches “{query}”.", clear: t("clear"), close: t("close"), cancel: t("cancel"), back: t("back") }}
@@ -3717,6 +3745,11 @@ import { Badge, InstanceCard, InstanceGroup, RoleToggle } from "@glimstone/react
         version, one that does not answer, and a phone.
       </p>
       <Demo name="InstanceGroupPlaces" />
+      <p>
+        On a page with several groups, give each one <code>headed</code>. Its title then stands over its cards, with
+        its (i) beside it.
+      </p>
+      <Demo name="InstanceGroupHeaded" />
       <H2>Roles on a card</H2>
       <p>
         Where one instance fills roles for another, the card holds a <code>RoleToggle</code> for each in a{" "}

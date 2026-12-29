@@ -9,7 +9,7 @@ function DownloadWindow(props: { onPick: (id: string) => void; onClose: () => vo
     <PickerWindow
       search
       title="Add an account"
-      hint="Where the links are unlocked. Pick a debrid service or a hoster you have a login at."
+      hint="Downloads work without a login too, only slower."
       items={items}
       groups={groups}
       text={DOWNLOAD_TEXT}

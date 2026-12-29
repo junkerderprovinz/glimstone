@@ -32,7 +32,7 @@
 {#snippet token()}Token <small>optional</small>{/snippet}
 
 <div style="display: grid; gap: 8px; width: 100%; max-width: 560px">
-  <FieldRow label="Name" hint="Shown in the list of jobs.">
+  <FieldRow label="Name" hint="Renaming it keeps the backups made so far.">
     <TextField width="medium" value="backup-weekly" />
   </FieldRow>
   <FieldRow label="Notify">

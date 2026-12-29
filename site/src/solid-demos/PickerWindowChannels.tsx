@@ -15,7 +15,7 @@ export default function PickerWindowChannels() {
         <PickerWindow
           search
           title="Add a channel"
-          hint="Where a message goes. Pick a service, then fill in its few fields."
+          hint="Every message goes out through all the services you add."
           items={channels.items}
           groups={channels.groups}
           text={CHANNEL_TEXT}

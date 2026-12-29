@@ -16,7 +16,7 @@
     <PickerWindow
       search
       title="Add a channel"
-      hint="Where a message goes. Pick a service, then fill in its few fields."
+      hint="Every message goes out through all the services you add."
       {items}
       {groups}
       text={CHANNEL_TEXT}

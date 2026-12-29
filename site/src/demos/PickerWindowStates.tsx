@@ -43,7 +43,7 @@ export default function PickerWindowStates() {
           onClose={close}
         >
           {picked && (
-            <FieldRow label="Path" hint="Where on the place the backups go.">
+            <FieldRow label="Path" hint="A folder that does not exist yet is made with the first backup.">
               <TextField width="medium" value={path} onChange={(e) => setPath(e.target.value)} />
             </FieldRow>
           )}

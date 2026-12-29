@@ -16,7 +16,7 @@
     <PickerWindow
       search
       title="Add storage"
-      hint="Where the files go. Pick a cloud, a bucket store or a server."
+      hint="The app only touches the one folder you choose for it."
       {items}
       {groups}
       text={STORAGE_TEXT}

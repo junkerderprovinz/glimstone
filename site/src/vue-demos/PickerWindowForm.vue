@@ -68,7 +68,7 @@ const actions = computed(() => [
       @close="close"
     >
       <template v-if="picked" #default>
-        <FieldRow label="Address" hint="Where the service takes its messages.">
+        <FieldRow label="Address" hint="Only an https address passes the test.">
           <TextField v-model="address" width="medium" />
         </FieldRow>
       </template>

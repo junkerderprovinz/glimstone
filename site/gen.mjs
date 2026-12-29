@@ -17,6 +17,7 @@ const COMPONENTS = {
   ConfirmDialog: "react/ConfirmDialog.tsx",
   InfoBubble: "react/InfoBubble.tsx",
   IconTipButton: "react/IconTipButton.tsx",
+  TextButton: "react/TextButton.tsx",
   ToastViewport: "react/Toast.tsx",
   Select: "react/Select.tsx",
   Combobox: "react/Combobox.tsx",

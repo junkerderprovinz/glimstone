@@ -71,7 +71,7 @@ for (const layout of LAYOUTS) {
 }
 
 for (const [theme, look] of Object.entries(THEMES)) {
-  test(`a sub-card stands off a window as far as it stands off a card, ${theme}`, async ({ page }) => {
+  test(`a sub-card stands off a card and lies flat in a window, ${theme}`, async ({ page }) => {
     await open(page, "/components/sub-card", look);
     const lift = (host: string) =>
       page.evaluate((host) => {
@@ -83,8 +83,7 @@ for (const [theme, look] of Object.entries(THEMES)) {
       }, host);
     await lift("glim-card");
     await lift("glim-modal-card");
-    const onCard = await contrast(page.locator('[data-probe="glim-card"] .glim-subcard'), true);
-    const onWindow = await contrast(page.locator('[data-probe="glim-modal-card"] .glim-subcard'), true);
-    expect(onWindow, `card ${onCard.toFixed(3)}, window ${onWindow.toFixed(3)}`).toBeGreaterThanOrEqual(onCard * 0.95);
+    expect(await contrast(page.locator('[data-probe="glim-card"] .glim-subcard'), true)).toBeGreaterThan(1.1);
+    await expect(page.locator('[data-probe="glim-modal-card"] .glim-subcard')).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   });
 }

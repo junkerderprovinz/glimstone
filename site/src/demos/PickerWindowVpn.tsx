@@ -16,7 +16,7 @@ export default function PickerWindowVpn() {
         <PickerWindow
           search
           title="Add a VPN"
-          hint="Where the traffic goes. Pick your provider, or a WireGuard server of your own."
+          hint="Only downloads go through it. Everything else keeps your own connection."
           items={items}
           groups={groups}
           text={VPN_TEXT}

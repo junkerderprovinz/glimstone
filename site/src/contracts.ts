@@ -72,6 +72,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "dialog-leave", when: "The window closes", then: "It fades and sinks 4px in two thirds of the time it took to come, as an inert copy that takes no clicks, and at motion off it goes at once." },
       { id: "dialog-question", when: "The message opens with a question", then: "The question leads in the text colour at 16px, and what follows stands under it, smaller and quieter, in a window 400px wide." },
       { id: "dialog-picture", when: "The question brings a picture", then: "The picture leads on a band as wide as the card and the question stands under it at 22px as the window's name, with what follows it as one quieter line, in a window 37rem wide." },
+      { id: "dialog-large", when: "The question comes with a list and size is large", then: "The window is 720px wide where the screen has the room, so a file's path stays readable, and never wider than the screen." },
       { id: "dialog-ask", when: "confirmAsk is given and Confirm is pressed once", then: "Confirm, the window's main button in the accent, asks once more, as a ConfirmButton does, in the danger hue with its draining fill. Only the second press answers yes." },
       { id: "dialog-over-window", keys: ["Escape"], when: "It stands over a window", then: "Only the question closes." },
       { id: "dialog-run", when: "The answer starts work of its own (run)", then: "Confirm keeps its question with the busy ring and Cancel waits, and the window closes only once the work is done, so a window under it shows the next step at once." },
@@ -175,6 +176,13 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "bubble-described", when: "The bubble is open", then: "role=\"tooltip\", and the (i) points at it with aria-describedby." },
       { id: "bubble-lines", when: "The text has a line break", then: "A new line starts there, so a bubble can hold a short list." },
       { id: "bubble-viewport", when: "The (i) sits at the window edge", then: "The bubble stays fully inside the window." },
+    ],
+  },
+  TextButton: {
+    rows: [
+      { id: "text-button-look", when: "It rests, then takes the pointer or the focus", then: "It is bare words in the quieter text colour, without a box or an underline, and only the colour moves, to the accent's ink. Its words show in every label mode." },
+      { id: "text-button-link", when: "It has an href", then: "It is a link with the same look, and newTab opens it in a tab of its own that learns nothing about the page it came from." },
+      { id: "text-button-busy", when: "What it started is still running", then: "It says so to a screen reader and takes no second press." },
     ],
   },
   IconTipButton: {
@@ -575,6 +583,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "connection-badge-ground", when: "A badge stands in the row, in light, dark and OLED", then: "It keeps a ground no button shares, its state's wash or for a neutral one the well's own ground in a ring, and it does not answer the pointer." },
       { id: "connection-narrow", when: "The window is narrower than 640px", then: "The buttons, the app's own among them, show their glyphs alone, and the label stays their name." },
       { id: "connection-phone", when: "A row is as narrow as on a phone", then: "One or two buttons stand beside the status, which wraps. Three or more, or a space meter under the status, send the buttons onto a line of their own under it." },
+      { id: "connection-hint", when: "A hint is passed", then: "An (i) stands right after the name and says it in its bubble. On a phone the name is cut or wraps before the (i) leaves its side." },
       { id: "connection-state", when: "A state is passed", then: "A badge at the top right says how the last check went, in the page's language: Connected on the green wash, Not checked as a neutral badge, Not connected on the red wash, and a limit in the app's own words on the warning's wash." },
       { id: "connection-place", when: "A target says where it leads", then: "The line under the name is its host, with the port where it has one, and leaves out the scheme, the path and the settings." },
       { id: "connection-list", when: "Rows stand in a connection list, on a desk or a phone", then: "Each is at least 7rem tall with its content in the middle, a row with a space meter and one without alike, so the tiles at their start line up and keep the row's whole height." },
@@ -626,8 +635,9 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "picker-dialog", when: "The picker is open", then: "A dialog named by its notch, with the search focused and only the way out in its foot." },
       { id: "picker-groups", when: "The items name groups", then: "Each group stands under its eyebrow in the order given, its tiles in alphabetical order and the tile that takes anything last." },
-      { id: "picker-tiles", when: "A tile is shown", then: "A button named by its label, with its mark, and its hint in an info bubble." },
+      { id: "picker-tiles", when: "A tile is shown", then: "A button named by its label, with its mark. A hint, where it has one, stands in an info bubble." },
       { id: "picker-lit", when: "The pointer is over a tile", then: "A brand's tile fills with the brand's colour, any other with the accent." },
+      { id: "picker-lit-hint", when: "A tile with an (i) is under the pointer", then: "The (i) wears the ink of the tile's words at full strength, so it stays readable on the brand's colour." },
       { id: "picker-still", when: "The pointer is over a tile", then: "No sheen crosses it. The tiles are many and close together, and the colour alone shows which one the pointer is on." },
       { id: "picker-search", when: "Somebody types in the search", then: "Every group narrows at once, by name, id and the item's own words, and the window keeps its height." },
       { id: "picker-none", when: "Nothing matches", then: "One sentence says so, with the query in it." },
@@ -795,6 +805,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "confirm-rest", when: "It rests", then: "It looks like the buttons around it: a surface fill with a grey glyph, which takes the accent under the pointer. Only the question turns it red." },
       { id: "confirm-ask-ink", when: "It asks, under the pointer or not", then: "Its glyph wears the ink of its words on the danger fill." },
       { id: "confirm-width", when: "Its words turn into the question", then: "It rests as wide as its own words and glyph, grows to show the question while it asks, and shrinks back once it rests." },
+      { id: "confirm-floor", when: "The question is shorter than the words it stands in for", then: "The button keeps the size it rests in, so nothing beside it moves and the second press lands where the first one did." },
       { id: "confirm-name", when: "The app names the button with aria-label or gives it data attributes", then: "The button itself carries them, so a screen reader hears which row it removes. While it asks, its name is the question followed by that name." },
       { id: "confirm-glyph", when: "It shows its glyph alone", then: "It rests as the square any glyph button is and grows to show the question in words while it asks." },
       { id: "confirm-back", when: "Four seconds pass without a second press", then: "It rests again. A darker fill drains over that time, and stands still at off and under reduced motion." },
@@ -830,6 +841,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "instance-panel", when: "The window is narrower than 48rem", then: "The instance cards share one card whose badge names them and holds the (i), and no instance card has one." },
       { id: "instance-page", when: "The window is at least 48rem wide", then: "Each instance card stands alone on the page as a raised card. The title is a heading only a screen reader hears." },
+      { id: "instance-headed", when: "The window is at least 48rem wide and headed is on, as on a page with several groups", then: "The title stands over the group's cards as plain text at the title size, with the (i) right after it, and names the group." },
     ],
   },
   ListCard: {
@@ -1013,6 +1025,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "subcard-end", when: "It has something at its end, such as a switch", then: "That stands at the end of the title's line, above the group's content, with cards and without." },
       { id: "subcard-no-title", when: "It has no title", then: "It draws no heading." },
       { id: "subcard-flat", when: "The layout is without cards", then: "It has no ground, radius or shadow of its own, so a quiet button inside it keeps the card's step." },
+      { id: "subcard-window", when: "It stands in a window or a sheet", then: "It has no fill and no room of its own in either layout, and the entry cards in it lie flat with a line between them." },
     ],
   },
   EntryCards: {
@@ -1030,6 +1043,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "crypto-title", when: "The crypto window opens", then: "The band stands for the title, which stays for a screen reader, and the code follows it with no text between them. On a screen too short for the band the title shows in its place." },
       { id: "window-no-ring", when: "The window itself takes the focus", then: "No ring is drawn around the card. The controls in it keep theirs." },
       { id: "give-logo", when: "The coffee or the PayPal window opens", then: "The provider's logo and its own lettering lead it on a band in the provider's colour and stand for the title, which stays for a screen reader, and the payment follows them with no text between. On a screen too short for the band the title shows in its place." },
+      { id: "give-no-referrer", when: "The coffee window loads its payment page", then: "The page is asked for without a referrer, so Buy Me a Coffee does not learn the address the app runs under." },
       { id: "give-free", when: "Other amount is picked in the PayPal window", then: "The last segment of the amounts becomes the field for it and takes the focus, with the currency after the number. Picking another amount closes it." },
       { id: "give-free-list", when: "The amounts have no room for a strip and show as a dropdown", then: "Picking Other amount there opens a field of its own below it, as wide as the dropdown, and the focus goes to it." },
       { id: "crypto-coin-hover", when: "The pointer rests on a coin with a colour of its own, and the coin is then chosen", then: "Its tile lights in that colour under the pointer and keeps it once chosen, with the pointer on it or gone." },
@@ -1116,6 +1130,7 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   SignInTile: {
     rows: [
+      { id: "signin-tile-password-hint", when: "The account has a password", then: "Its row is one line, and the (i) beside its name says how long a good password is and that changing it ends every other session." },
       { id: "signin-tile-short", when: "A new password is shorter than the app suggests", then: "A quiet line under the field says it works and that a longer one is harder to guess. Save stays on, the kit takes it, and the toast says so once more." },
       { id: "signin-tile-cards", when: "The account is the owner of an app with a password", then: "Each card stands with one title: Sign-in, Sessions, API tokens, Sign-in services and Accounts." },
       { id: "signin-tile-marks", when: "The tile draws the password and the passkeys", then: "The password wears the key and the passkeys a phone holding it, so two ways in never share a glyph." },
@@ -1138,7 +1153,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "signin-tile-off-code", when: "Two-factor is turned off", then: "The field's label names both a code from the app and a recovery code, and a recovery code fits in it whole." },
       { id: "signin-tile-remove", when: "A passkey, a token, a service or an account is removed", then: "A question names it first, and its button takes the same colour as Cancel." },
       { id: "signin-tile-remove-password", when: "Remove password is pressed", then: "The window says what an app without a password means and lists what goes with it. With nothing to list it leaves the list and its lead-in out." },
-      { id: "signin-tile-rows", when: "A card lists tokens, passkeys, sessions, sign-in services or accounts", then: "Each stands in a connection row, as a connected service does: the kind's glyph on the accent or the service's mark on its colour, on a tile the row's height, the name over a quiet line, small badges such as This session after the name, and the buttons at the end." },
+      { id: "signin-tile-rows", when: "A card lists tokens, passkeys, sessions, sign-in services or accounts", then: "Each stands in a connection row, as a connected service does: the kind's glyph on the accent or the service's mark on its colour, on a tile the row's height, the name over a quiet line, small badges such as This session after the name, and the buttons at the end. The password's row has no quiet line." },
       { id: "signin-tile-wrap", when: "A passkey, session, token or account has a long name on a narrow screen", then: "The name wraps instead of ending in an ellipsis, so two names that start alike stay apart." },
       { id: "signin-tile-service-row", when: "A sign-in service stands in its row", then: "Its switch says whether it is on, with no badge repeating it, and stands at the end of the name's line, above the buttons. Only Not tested yet and Paused wear a badge, and On or Off where a service from the configuration file has no switch." },
       { id: "signin-tile-paste", when: "A client ID and secret are pasted together into the client ID field", then: "Both fields fill, whether the text holds two lines, id:secret or the JSON a service hands out." },
@@ -1615,6 +1630,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "tour-skip", when: "A step other than the last is open", then: "Skip stands quiet at the start of its foot, and pressing it ends the tour." },
       { id: "tour-action", when: "A step brings an action of its own", then: "It stands quiet before Back, and pressing it does the action while the tour stays on the step." },
       { id: "tour-through", when: "The part a step points at is pressed", then: "The part takes the press as it would without the tour, and the tour stays on the step." },
+      { id: "tour-room", when: "The part a step points at lies off screen or closer than 72px to the top or bottom edge", then: "The page scrolls until the part stands in the middle, so its whole ring shows and no bar covers it. A part with room around it stays where it is." },
       { id: "tour-step", when: "The tour walks to a step", then: "onStep reports the step's place, so the app can follow along." },
     ],
   },

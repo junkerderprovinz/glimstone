@@ -31,6 +31,9 @@ export default function ConfirmButtonBasic() {
       {scene("disk", asking ? "Everything on /dev/sdb is lost for good" : "Disk /dev/sdb, 2 TB", "The disk is wiped.", (
         <ConfirmButton label="Wipe disk" labelKey="delete" verb="wipe" onArm={setAsking} onConfirm={() => wipe().then(() => done("disk"))} />
       ))}
+      {scene("settings", "Settings", "Monday's settings are back.", (
+        <ConfirmButton label="Go back to Monday's settings" labelKey="overwrite" question="Really?" onConfirm={() => done("settings")} />
+      ))}
     </div>
   );
 }

@@ -304,6 +304,38 @@ test.describe("Tour", () => {
     await expect(step(page)).toHaveAccessibleName("Add a backup");
   });
 
+  test("[tour-room] a part near the window's edge comes to the middle, and one with room stays", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 700 });
+    await open(page, "/components/tour");
+    await start(page).evaluate((b) => (b.parentElement!.style.cssText = "display: flex; flex-direction: column; gap: 900px"));
+    await start(page).click();
+    const spot = page.locator(".glim-tour-spotlight");
+    // The page keeps the room under its fixed bar free, and the middle is that of what is left.
+    const bar = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+    const ring = async () => {
+      const b = (await spot.boundingBox())!;
+      return { top: Math.round(b.y - bar), bottom: Math.round(700 - b.y - b.height) };
+    };
+    for (const name of ["Add a backup", "Find a file"]) {
+      await expect(step(page)).toHaveAccessibleName(name);
+      await expect.poll(async () => Math.abs((await ring()).top - (await ring()).bottom), name).toBeLessThan(4);
+      if (name === "Add a backup") await step(page).getByRole("button", { name: "Next" }).click();
+    }
+    await page.keyboard.press("Escape");
+    await expect(step(page)).toHaveCount(0);
+
+    await start(page).evaluate((b) => {
+      b.parentElement!.style.gap = "120px";
+      b.parentElement!.scrollIntoView({ block: "start" });
+      window.scrollBy(0, -100);
+    });
+    const before = await page.evaluate(() => scrollY);
+    await start(page).evaluate((b) => (b as HTMLElement).click());
+    await expect(step(page)).toHaveAccessibleName("Add a backup");
+    await expect.poll(async () => (await ring()).top).toBeGreaterThan(80);
+    expect(await page.evaluate(() => scrollY)).toBe(before);
+  });
+
   test("[tour-step] onStep reports each step the tour walks to", async ({ page }) => {
     await begin(page);
     await expect(stage(page, "TourFirstStart").getByRole("note")).toHaveText("Step 1 is open.");

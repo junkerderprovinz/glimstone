@@ -19,6 +19,8 @@ export interface DemoConnection {
   /** A catalog mark, or the name of the glyph that stands in for one. */
   mark: TileMark | string;
   status: string;
+  /** What the name cannot say, in the (i) beside it. */
+  hint?: string;
   /** A badge after the name. */
   badge?: string;
   /** The badge's tone, fail unless it says a plain fact. */
@@ -42,7 +44,7 @@ export const CONNECTIONS: DemoConnection[] = [
   { id: "ghcr", name: "GitHub Container Registry", mark: REGISTRY_MARKS.github, status: "Signed in as maria-builds", badge: "Sign-in expired", reaches: false, untested: true },
   { id: "alldebrid", name: "AllDebrid", mark: DOWNLOAD_MARKS.alldebrid, status: "Premium until 12 March", reaches: true },
   { id: "sftp", name: "Backup server", mark: "IconServer", status: "Not tested yet", badge: "Read only", tone: "neutral", reaches: false },
-  { id: "media", name: "Media share", mark: "IconFolder", status: "SMB share on 192.168.1.20", reaches: true, mountable: true },
+  { id: "media", name: "Media share", mark: "IconFolder", status: "SMB share on 192.168.1.20", hint: "A share is reachable for apps only while it is mounted.", reaches: true, mountable: true },
 ];
 
 /** A test that takes a moment and comes back with what it found. */

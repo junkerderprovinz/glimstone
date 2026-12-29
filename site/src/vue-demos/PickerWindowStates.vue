@@ -49,7 +49,7 @@ const actions = [
       @close="close"
     >
       <template v-if="picked" #default>
-        <FieldRow label="Path" hint="Where on the place the backups go.">
+        <FieldRow label="Path" hint="A folder that does not exist yet is made with the first backup.">
           <TextField v-model="path" width="medium" />
         </FieldRow>
       </template>

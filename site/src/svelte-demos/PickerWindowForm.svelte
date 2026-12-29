@@ -23,7 +23,7 @@
 </script>
 
 {#snippet form()}
-  <FieldRow label="Address" hint="Where the service takes its messages.">
+  <FieldRow label="Address" hint="Only an https address passes the test.">
     <TextField width="medium" bind:value={address} />
   </FieldRow>
 {/snippet}

@@ -1,7 +1,8 @@
 // The channels of the picker demos, from the notification catalog, with the
-// words an app adds of its own: a hint per tile, and a tooltip on the webhook,
-// which takes anything and stands last. Each framework's demo draws the glyphs
-// for email and webhooks its own way.
+// words an app adds of its own: a hint where the name leaves open what the
+// service does, and a tooltip on the webhook, which takes anything and stands
+// last. Each framework's demo draws the glyphs for email and webhooks its own
+// way.
 import { catalogPicker, type PickerText } from "@glimstone/core";
 import { NOTIFY_PROVIDERS, type NotifyProviderId } from "@glimstone/core/notifyProviders";
 import { CHANNEL_IDS } from "./channelIds";
@@ -19,14 +20,8 @@ export const CHANNEL_TEXT: PickerText = {
 
 const OWN: Partial<Record<NotifyProviderId, { hint?: string; tip?: string }>> = {
   apprise: { hint: "Hands each message to an Apprise server, which passes it on to the services it knows." },
-  discord: { hint: "Posts each message into a channel through its webhook." },
-  gotify: { hint: "Pushes each message to a Gotify server of your own." },
   healthchecks: { hint: "Pings a check after every run, so a run that never happens raises the alarm." },
-  matrix: { hint: "Sends each message into a room, as the account whose token you give." },
-  ntfy: { hint: "Publishes each message to a topic, on ntfy.sh or a server of your own." },
-  shoutrrr: { hint: "Reaches dozens of services through one address each." },
-  slack: { hint: "Posts each message into a channel through its incoming webhook." },
-  smtp: { hint: "Sends each message as an email through your own mail server." },
+  shoutrrr: { hint: "Reaches services without a tile of their own, such as Telegram and Pushover." },
   webhook: { tip: "Any address that takes a request" },
 };
 

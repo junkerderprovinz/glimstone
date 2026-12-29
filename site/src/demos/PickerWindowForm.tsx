@@ -57,7 +57,7 @@ export default function PickerWindowForm() {
           }}
         >
           {picked && (
-            <FieldRow label="Address" hint="Where the service takes its messages.">
+            <FieldRow label="Address" hint="Only an https address passes the test.">
               <TextField width="medium" value={address} onChange={(e) => setAddress(e.target.value)} />
             </FieldRow>
           )}

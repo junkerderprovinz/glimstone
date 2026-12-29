@@ -13,7 +13,7 @@
 </script>
 
 {#snippet form()}
-  <FieldRow label="Path" hint="Where on the place the backups go.">
+  <FieldRow label="Path" hint="A folder that does not exist yet is made with the first backup.">
     <TextField width="medium" bind:value={path} />
   </FieldRow>
 {/snippet}

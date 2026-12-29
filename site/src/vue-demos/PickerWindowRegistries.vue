@@ -22,7 +22,7 @@ function pick(id: string) {
       search
       v-if="open"
       title="Add a registry"
-      hint="Where private images come from. Pick the registry to sign in to."
+      hint="Public images need no sign-in."
       :items="items"
       :groups="groups"
       :text="REGISTRY_TEXT"

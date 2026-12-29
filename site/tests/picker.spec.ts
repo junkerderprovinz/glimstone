@@ -38,7 +38,7 @@ test.describe("PickerWindow", () => {
     ]);
   });
 
-  test("[picker-tiles] every tile is a button named by its label, with its mark and its hint in a bubble", async ({ page }) => {
+  test("[picker-tiles] every tile is a button named by its label, with its mark, and a hint in a bubble", async ({ page }) => {
     await show(page);
     const count = await tiles(page).count();
     expect(count).toBe(10);
@@ -47,9 +47,9 @@ test.describe("PickerWindow", () => {
       await expect(tile).toHaveAttribute("type", "button");
       await expect(tile.locator(".glim-readme-btn-mark svg")).toHaveCount(1);
     }
-    // Every tile but the webhook's, which carries a tooltip instead.
-    await expect(picker(page).locator(".glim-provider-pick li .glim-readme-btn-hint .glim-info-icon")).toHaveCount(count - 1);
-    await expect(picker(page)).not.toContainText("Pushes each message");
+    const explained = tiles(page).and(page.locator("li:has(.glim-info-icon) button"));
+    expect(await explained.evaluateAll((all) => all.map((b) => b.getAttribute("aria-label")))).toEqual(["Apprise", "Healthchecks.io", "Shoutrrr"]);
+    await expect(picker(page)).not.toContainText("raises the alarm");
   });
 
   test("[picker-lit] a brand's tile fills with its own colour under the pointer, any other with the accent", async ({ page }) => {
@@ -70,6 +70,17 @@ test.describe("PickerWindow", () => {
       return colour;
     });
     expect(await fill("Email")).toBe(accent);
+  });
+
+  test("[picker-lit-hint] the (i) of a lit tile wears the ink of its words at full strength", async ({ page }) => {
+    await show(page);
+    const unit = picker(page).locator(".glim-provider-pick li").filter({ has: page.locator(".glim-readme-btn-hint") }).first();
+    await unit.locator(".glim-readme-btn").hover();
+    const icon = unit.locator(".glim-info-icon");
+    await expect(icon).toHaveCSS("opacity", "1");
+    await expect
+      .poll(() => icon.evaluate((i) => getComputedStyle(i).color === getComputedStyle(i.closest("li")!.querySelector(".glim-readme-btn-name")!).color))
+      .toBe(true);
   });
 
   test("[picker-still] no sheen crosses a lit tile", async ({ page }) => {

@@ -39,6 +39,7 @@
       <ConnectionRow
         name={c.name}
         mark={typeof c.mark === "string" ? glyph(c.mark) : c.mark}
+        hint={c.hint}
         status={c.status}
         badges={c.badge ? badge : undefined}
         children={c.more ? more : undefined}

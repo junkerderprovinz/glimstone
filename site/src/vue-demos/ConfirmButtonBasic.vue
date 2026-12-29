@@ -36,5 +36,13 @@ const wipe = () => new Promise((r) => setTimeout(r, 900));
       <span>{{ asking ? "Everything on /dev/sdb is lost for good" : "Disk /dev/sdb, 2 TB" }}</span>
       <ConfirmButton label="Wipe disk" label-key="delete" verb="wipe" @arm="asking = $event" @confirm="wipe().then(() => done('disk'))" />
     </div>
+    <div v-if="gone.includes('settings')" :style="row">
+      <span role="note">Monday's settings are back.</span>
+      <Button label="Bring it back" :label-key="null" variant="icon" @click="back('settings')" />
+    </div>
+    <div v-else :style="row">
+      <span>Settings</span>
+      <ConfirmButton label="Go back to Monday's settings" label-key="overwrite" question="Really?" @confirm="done('settings')" />
+    </div>
   </div>
 </template>

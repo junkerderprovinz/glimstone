@@ -33,6 +33,7 @@ export default function ConnectionRowBasic() {
             key={c.id}
             name={c.name}
             mark={typeof c.mark === "string" ? <Glyph name={c.mark} /> : c.mark}
+            hint={c.hint}
             status={c.status}
             badges={c.badge && <Badge tone={c.tone ?? "fail"}>{c.badge}</Badge>}
             test={tests[c.id]}

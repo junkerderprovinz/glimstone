@@ -18,7 +18,7 @@ export default function ListCardBasic() {
     <div style={{ display: "grid", gap: 32, width: "100%", paddingTop: 12 }}>
       <ListCard
         title="Folders"
-        hint="The folders every backup takes."
+        hint="Their subfolders are backed up too."
         empty={folders.length === 0}
         emptyTitle="No folders yet"
         art="empty-shares"

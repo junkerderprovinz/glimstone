@@ -43,4 +43,15 @@
       <ConfirmButton label="Wipe disk" labelKey="delete" verb="wipe" onArm={(armed) => (asking = armed)} onConfirm={() => wipe().then(() => done("disk"))} />
     </div>
   {/if}
+  {#if gone.includes("settings")}
+    <div style={row}>
+      <span role="note">Monday's settings are back.</span>
+      <Button label="Bring it back" labelKey={null} variant="icon" onClick={() => back("settings")} />
+    </div>
+  {:else}
+    <div style={row}>
+      <span>Settings</span>
+      <ConfirmButton label="Go back to Monday's settings" labelKey="overwrite" question="Really?" onConfirm={() => done("settings")} />
+    </div>
+  {/if}
 </div>

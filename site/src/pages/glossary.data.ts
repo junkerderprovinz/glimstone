@@ -327,6 +327,19 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "text-button",
+        en: "Text button",
+        de: "Textknopf",
+        proposal: true,
+        code: ["TextButton"],
+        components: ["TextButton"],
+        rules: [3],
+        text: {
+          en: "Bare words that act, without a box, for what few people need, such as Forgot password? under the sign-in form.",
+          de: "Blanke Worte ohne Kasten, die etwas auslösen, für seltene Wege wie „Passwort vergessen?“ unter der Anmeldung.",
+        },
+      },
+      {
         id: "readme-button",
         en: "README button",
         de: "README-Knopf",

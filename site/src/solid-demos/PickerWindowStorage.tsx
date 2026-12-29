@@ -9,7 +9,7 @@ function StorageWindow(props: { onPick: (id: string) => void; onClose: () => voi
     <PickerWindow
       search
       title="Add storage"
-      hint="Where the files go. Pick a cloud, a bucket store or a server."
+      hint="The app only touches the one folder you choose for it."
       items={items}
       groups={groups}
       text={STORAGE_TEXT}

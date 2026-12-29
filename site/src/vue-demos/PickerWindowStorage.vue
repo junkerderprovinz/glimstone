@@ -22,7 +22,7 @@ function pick(id: string) {
       search
       v-if="open"
       title="Add storage"
-      hint="Where the files go. Pick a cloud, a bucket store or a server."
+      hint="The app only touches the one folder you choose for it."
       :items="items"
       :groups="groups"
       :text="STORAGE_TEXT"

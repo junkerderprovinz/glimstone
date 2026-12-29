@@ -34,6 +34,18 @@ export interface DemoPeer {
 
 export const GROUP_HINT = "Every device this app runs on. Open leads to its page.";
 
+/** A page with several groups, each under its own heading. */
+export const PAGE_GROUPS = [
+  { title: "Instances", hint: GROUP_HINT, cards: [{ name: "Tower", eyebrow: "Container" }, { name: "Laptop", eyebrow: "Desktop" }] },
+  { title: "Shared repositories", hint: "Places that several of these instances back up to.", cards: [{ name: "Cellar NAS", eyebrow: "SFTP" }] },
+];
+
+/** The places a backup goes to, each with fields of its own. */
+export const DESTINATIONS = [
+  { name: "Cellar NAS", path: "/mnt/backup" },
+  { name: "Attic disk", path: "/mnt/attic" },
+];
+
 export const PEERS: DemoPeer[] = [
   {
     id: "tower",

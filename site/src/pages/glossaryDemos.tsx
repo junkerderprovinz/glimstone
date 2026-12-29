@@ -57,6 +57,7 @@ import {
   SubCard,
   Table,
   TextArea,
+  TextButton,
   TextField,
   ToastCard,
   Toggle,
@@ -425,6 +426,11 @@ function IconButtonDemo() {
       <IconButton tip={t("Open the manual", "Handbuch öffnen")} glyph={<Glyph name="IconBook" />} href="#/guide/glossary?s=gl-icon-button" />
     </div>
   );
+}
+
+function TextButtonDemo() {
+  const t = useT();
+  return <TextButton label={t("Forgot password?", "Passwort vergessen?")} />;
 }
 
 function TipButtonDemo() {
@@ -811,7 +817,7 @@ function FieldRowDemo() {
   const [v, setV] = useState("month");
   return (
     <div style={{ display: "grid", gap: 8, width: "100%", maxWidth: 560 }}>
-      <FieldRow label="Name" hint={t("Shown in the list of jobs.", "Steht in der Liste der Aufträge.")}>
+      <FieldRow label="Name" hint={t("Renaming it keeps the backups made so far.", "Steht in der Liste der Aufträge.")}>
         <TextField width="medium" defaultValue="weekly-export" />
       </FieldRow>
       <FieldRow label={t("Notify", "Benachrichtigen")}>
@@ -1836,6 +1842,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "chip-button": ChipButtonDemo,
   "icon-button": IconButtonDemo,
   "tip-button": TipButtonDemo,
+  "text-button": TextButtonDemo,
   "readme-button": ReadmeDemo,
   "brand-tile": BrandTileDemo,
   "selector-well": WellSelectorDemo,

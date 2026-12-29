@@ -40,6 +40,7 @@ function remove(c: DemoConnection) {
         :key="c.id"
         :name="c.name"
         :mark="typeof c.mark === 'string' ? glyph(c.mark) : c.mark"
+        :hint="c.hint"
         :status="c.status"
         :test="tests[c.id]"
         :actions="actions(c)"

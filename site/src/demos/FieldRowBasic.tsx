@@ -30,7 +30,7 @@ export default function FieldRowBasic() {
   const [to, setTo] = useState<string | null>("17:00");
   return (
     <div style={{ display: "grid", gap: 8, width: "100%", maxWidth: 560 }}>
-      <FieldRow label="Name" hint="Shown in the list of jobs.">
+      <FieldRow label="Name" hint="Renaming it keeps the backups made so far.">
         <TextField width="medium" defaultValue="backup-weekly" />
       </FieldRow>
       <FieldRow label="Notify">
