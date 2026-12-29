@@ -156,6 +156,7 @@
           autocomplete="one-time-code"
           spellcheck={false}
           width={setup ? "short" : oneSetOfCodes ? "wide" : "medium"}
+          data-whole={!setup && oneSetOfCodes ? "" : undefined}
           value={s.draft.code}
           oninput={(e) => flow.set("code", e.currentTarget.value)}
           onkeydown={enter(run)}

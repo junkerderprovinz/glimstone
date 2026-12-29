@@ -191,6 +191,7 @@ const ownFields = computed<[SignInTileField, string][]>(() => [
           autocomplete="one-time-code"
           spellcheck="false"
           :width="setup ? 'short' : oneSetOfCodes ? 'wide' : 'medium'"
+          :data-whole="!setup && oneSetOfCodes ? '' : undefined"
           :model-value="state.draft.code"
           :error="err('code')"
           @update:model-value="flow.set('code', $event)"

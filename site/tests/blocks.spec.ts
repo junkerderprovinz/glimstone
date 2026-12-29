@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { open } from "./page";
 
 // Every block in the framework the project runs, which ?fw= picks.
@@ -23,6 +23,16 @@ for (const [name, parts] of Object.entries(PARTS)) {
     for (const part of parts) await expect(block(page, name).locator(`[data-glim="${part}"]`).first(), part).toBeVisible();
   });
 }
+
+test("a long build number wraps inside the components card on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const row = block(page, "InfoPage").locator('[data-glim="InfoComponentsCard"] .glim-version-row').first();
+  const number = row.locator(".glim-version-number");
+  await number.evaluate((e) => (e.textContent = "1.6.7-0.20261229091548-1cf3467d3c80, not a published release"));
+  const box = (l: Locator) => l.evaluate((e) => e.getBoundingClientRect().toJSON() as DOMRect);
+  expect((await box(number)).right).toBeLessThanOrEqual((await box(row)).right + 0.5);
+  expect((await box(number)).left).toBeGreaterThanOrEqual((await box(row)).left - 0.5);
+});
 
 test("every block's framework selector carries each framework's mark", async ({ page }) => {
   for (const name of Object.keys(PARTS)) {

@@ -109,8 +109,7 @@
     </div>
     <div class="glim-connection-foot">
       <div class="glim-connection-about">
-        {#if status}<p class="glim-connection-status">{status}</p>{/if}
-        {@render children?.()}
+        {#if status}<p class="glim-connection-status">{status}</p>{/if}{@render children?.()}
       </div>
       {#if buttons.length > 0}
         <span {@attach watchButtonRowAsk} class="glim-connection-actions">

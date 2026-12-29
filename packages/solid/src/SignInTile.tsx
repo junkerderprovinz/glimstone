@@ -719,6 +719,7 @@ function TileWindow(props: { ctx: Ctx }) {
                     autocomplete="one-time-code"
                     spellcheck={false}
                     width={setup() ? "short" : own.oneSetOfCodes ? "wide" : "medium"}
+                    data-whole={!setup() && own.oneSetOfCodes ? "" : undefined}
                     value={s().draft.code}
                     onInput={(e) => flow.set("code", e.currentTarget.value)}
                     onKeyDown={enter(() => void run())}

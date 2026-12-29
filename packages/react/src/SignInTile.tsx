@@ -652,6 +652,7 @@ function TileWindow({ ctx, api, providers }: { ctx: Ctx; api: SignInApi; provide
               autoComplete="one-time-code"
               spellCheck={false}
               width={setup ? "short" : ctx.oneSetOfCodes ? "wide" : "medium"}
+              data-whole={!setup && ctx.oneSetOfCodes ? "" : undefined}
               value={s.draft.code}
               onChange={(e) => flow.set("code", e.target.value)}
               onKeyDown={enter(() => void run())}

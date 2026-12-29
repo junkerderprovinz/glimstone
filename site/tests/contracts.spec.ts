@@ -10466,15 +10466,22 @@ test.describe("SignInTile", () => {
     await expect(row.locator(".glim-badge")).toHaveText("On");
     await expect(row.locator(".glim-connection-status")).toHaveCount(0);
     await expect(row.getByRole("button")).toHaveText(["Turn off"]);
+    const middle = (l: Locator) => l.evaluate((e) => (e.getBoundingClientRect().top + e.getBoundingClientRect().bottom) / 2);
+    for (const part of [row.locator(".glim-connection-name"), row.locator(".glim-badge"), row.getByRole("button")]) {
+      expect(Math.abs((await middle(part)) - (await middle(row)))).toBeLessThan(1.5);
+    }
 
     await row.getByRole("button", { name: "Turn off" }).click();
     const off = dialog(page, "Turn off two-factor");
     const code = off.getByLabel("Code from the app or a recovery code");
     await code.fill("7k2m9-qw4xr-b6tnh-e3fga");
+    const whole = () => code.evaluate((el) => el.scrollWidth <= el.clientWidth);
     for (const width of [412, 1280]) {
       await page.setViewportSize({ width, height: 860 });
-      expect(await code.evaluate((el) => el.scrollWidth <= el.clientWidth), `${width} px`).toBe(true);
+      await expect.poll(whole, `${width} px`).toBe(true);
     }
+    await off.locator(".glim-field-row-label").evaluate((el) => (el.firstChild!.nodeValue = "Code aus der App oder ein Wiederherstellungscode"));
+    await expect.poll(whole, "a longer label").toBe(true);
     await off.getByRole("button", { name: "Turn off" }).click();
     await expect(off).toHaveCount(0);
 
