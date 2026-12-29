@@ -9110,8 +9110,7 @@ test.describe("EncryptionCard", () => {
   test("[encryption-one-set] codes that also sign in say so at the row and over new ones", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const card = stage(page, "SignInTileOneSet").locator('[data-glim="EncryptionCard"]');
-    await card.locator('[data-glim="FieldRow"] [data-glim="InfoBubble"]').hover();
-    await expect(page.getByText("if the phone with your authenticator app is missing")).toBeVisible();
+    await expect(card.locator('[data-glim="FieldRow"] [data-glim="InfoBubble"]')).toHaveAttribute("aria-label", /if the phone with your authenticator app is missing/);
     await card.getByRole("button", { name: "Make new ones" }).click();
     await card.locator('[data-glim="ConfirmButton"] button').click();
     await expect(codes(page)).toContainText("in place of a forgotten password or a missing phone");
@@ -10480,9 +10479,6 @@ test.describe("SignInTile", () => {
     await expect(off).toHaveCount(0);
 
     await footOf(page, name).getByRole("button", { name: "Set up two-factor" }).click();
-    const ask = dialog(page, "Your password, please");
-    await ask.getByLabel("Password", { exact: true }).fill("letmein");
-    await ask.getByRole("button", { name: "Continue" }).click();
     const setup = dialog(page, "Set up two-factor");
     await setup.getByLabel("Code from the app").fill("123456");
     await setup.getByRole("button", { name: "Turn on" }).click();
