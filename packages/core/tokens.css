@@ -11718,6 +11718,12 @@
       background-image: none;
       color: HighlightText;
     }
+    .glim-sel > .glim-sel-thumb,
+    .glim-sel:has(> .glim-sel-seg.glim-active:not(:disabled):hover) > .glim-sel-thumb {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      background-image: none;
+    }
     .glim-give-free { border: 1px solid ButtonText; }
     .glim-give-free[data-placed] {
       forced-color-adjust: none;

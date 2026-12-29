@@ -19,6 +19,10 @@ const MARKUP = `
     <button class="glim-sel-seg" data-probe="seg">One</button>
     <button class="glim-sel-seg glim-active" data-probe="seg-active">Two</button>
   </div>
+  <div class="glim-sel glim-sel--well">
+    <span class="glim-sel-thumb" data-placed data-probe="glide"></span>
+    <button class="glim-sel-seg glim-active" data-probe="seg-on-glide">Two</button>
+  </div>
   <div class="glim-sel-tiles">
     <button class="glim-sel-tile" data-probe="tile">One</button>
     <button class="glim-sel-tile glim-active" data-probe="tile-active">Two</button>
@@ -84,6 +88,12 @@ test("in a contrast theme the chosen segment and tile stand out from the rest", 
   expect(p["seg-active"].color).not.toBe(p["seg-active"].background);
   expect(p["tile-active"].background).not.toBe(p.tile.background);
   expect(p["tile-active"].color).not.toBe(p["tile-active"].background);
+});
+
+test("in a contrast theme the fill that glides under the chosen segment keeps its words readable", async ({ page }) => {
+  const p = await probes(page, true);
+  expect(p.glide.background).toBe(p["seg-active"].background);
+  expect(p["seg-on-glide"].color).toBe(p["seg-active"].color);
 });
 
 test("in a contrast theme a list row's More button in a window shows the edge of the action beside it", async ({ page }) => {
