@@ -269,7 +269,7 @@ function PasswordRow({ ctx }: { ctx: Ctx }) {
     <ConnectionRow
       name={t.title}
       mark={glyphFor(keys.setPassword)}
-      status={fill(t.hint, { min: s.offer?.minPassword ?? 12 })}
+      hint={fill(t.hint, { min: s.offer?.minPassword ?? 12 })}
       text={rowText(ctx)}
       data-signin-row="password"
       actions={signInPasswordActions(text, s, keys, flow)}

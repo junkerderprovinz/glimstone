@@ -1,5 +1,5 @@
 import { createEffect, createSignal, onCleanup, Show, type JSX } from "solid-js";
-import { focusedAsker, returnFocus, trapDialogKeys, type ConfirmAsk } from "@glimstone/core";
+import { focusedAsker, returnFocus, trapDialogKeys, type ConfirmAsk, type WindowSize } from "@glimstone/core";
 import { ConfirmDialog } from "./ConfirmDialog.tsx";
 import { Lift } from "./Lift.tsx";
 
@@ -36,6 +36,8 @@ export interface ConfirmOptions {
   picture?: JSX.Element;
   /** A switch or two the answer needs, shown under the question. */
   extra?: JSX.Element;
+  /** `large` for a question with a list of files or jobs in `extra`. */
+  size?: WindowSize;
   /** For an action that cannot be undone: Confirm asks once more before it answers. */
   confirmAsk?: ConfirmAsk;
   /** The work a yes starts. The question stays with the busy ring until it is done, so the window under it does not flash through before the next step, and only then confirm() answers. A failure rejects confirm(). */
@@ -100,6 +102,7 @@ export function useConfirm(text: ConfirmText) {
             confirmGlyph={p().confirmGlyph}
             cancelLabel={text.cancel}
             extra={p().extra}
+            size={p().size}
             confirmAsk={p().confirmAsk}
             busy={busy()}
             onConfirm={yes}

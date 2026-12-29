@@ -101,6 +101,7 @@ export { default as EntryCard, type EntryCardProps } from "./EntryCard.svelte";
 export { default as SubCard, type SubCardProps } from "./SubCard.svelte";
 export { default as Table, type TableColumn, type TableProps } from "./Table.svelte";
 export { default as TextArea, type TextAreaProps } from "./TextArea.svelte";
+export { default as TextButton, type TextButtonProps } from "./TextButton.svelte";
 export { default as TextField, type FieldWidth, type TextFieldProps } from "./TextField.svelte";
 export { default as TimePicker, type TimePickerProps, type TimePickerText } from "./TimePicker.svelte";
 export { default as TimeRangePicker, type TimeRangePickerProps } from "./TimeRangePicker.svelte";

@@ -1,6 +1,6 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
-  import type { ConfirmAsk } from "@glimstone/core";
+  import type { ConfirmAsk, WindowSize } from "@glimstone/core";
 
   export interface ConfirmDialogProps {
     /** A generic title such as "Confirm"; the call site's own text is `message`. */
@@ -16,7 +16,7 @@
     cancelLabel: string;
     /** A control the confirming action needs an answer to, such as "also remove
      *  X?", shown under the message so the question is asked in one window.
-     *  Keep it to a switch or two. */
+     *  A switch or two, or the files it is about in a window of `size` large. */
     extra?: Snippet;
     /** Glyph for the confirm button. The action changes per call site, so no
      *  fixed key can name it; without one the button beside a glyphed Cancel
@@ -28,6 +28,8 @@
     closeLabel?: string;
     /** Makes Confirm ask once more before it answers, as a ConfirmButton does. */
     confirmAsk?: ConfirmAsk;
+    /** How wide the card is: `small` (400px) for a question, `large` (720px) for one with a list under it. A picture sets the width of its own. */
+    size?: WindowSize;
     /** While what was confirmed runs: Confirm shows the busy ring and Cancel waits. */
     busy?: boolean;
     onConfirm: () => void;
@@ -64,6 +66,7 @@
     cancelLabel,
     closeLabel,
     confirmAsk,
+    size = "small",
     busy,
     onConfirm,
     onCancel,
@@ -92,7 +95,7 @@
     aria-modal="true"
     aria-labelledby="confirmdialog-title"
     aria-describedby={picture && !split.detail ? undefined : "confirmdialog-message"}
-    class={`glim-modal-card ${picture ? "glim-window glim-window--picture" : "glim-window--small"}`}
+    class={`glim-modal-card ${picture ? "glim-window glim-window--picture" : `glim-window--${size}`}`}
   >
     {#if picture}
       <WindowLead id="confirmdialog-title" subId="confirmdialog-message" {picture} title={split.question} sub={split.detail} />

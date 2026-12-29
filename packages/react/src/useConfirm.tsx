@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { focusedAsker, returnFocus, trapDialogKeys, portalTarget, type ConfirmAsk } from "@glimstone/core";
+import { focusedAsker, returnFocus, trapDialogKeys, portalTarget, type ConfirmAsk, type WindowSize } from "@glimstone/core";
 import { ConfirmDialog } from "./ConfirmDialog.tsx";
 
 // useConfirm replaces window.confirm() with ConfirmDialog, keeping the
@@ -37,6 +37,8 @@ export interface ConfirmOptions {
   picture?: ReactNode;
   /** A switch or two the answer needs, shown under the question. */
   extra?: ReactNode;
+  /** `large` for a question with a list of files or jobs in `extra`. */
+  size?: WindowSize;
   /** For an action that cannot be undone: Confirm asks once more before it answers. */
   confirmAsk?: ConfirmAsk;
   /** The work a yes starts. The question stays with the busy ring until it is done, so the window under it does not flash through before the next step, and only then confirm() answers. A failure rejects confirm(). */
@@ -97,6 +99,7 @@ export function useConfirm(text: ConfirmText) {
           confirmGlyph={pending.confirmGlyph}
           cancelLabel={text.cancel}
           extra={pending.extra}
+          size={pending.size}
           picture={pending.picture}
           confirmAsk={pending.confirmAsk}
           busy={busy}

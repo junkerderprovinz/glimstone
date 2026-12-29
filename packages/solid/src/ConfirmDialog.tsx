@@ -6,8 +6,8 @@
 // hook useConfirm owns the queue, the promise, the portal, Escape, the focus
 // trap and returning focus on close, because Escape and the trap must work
 // after focus has left this subtree.
-import { children, onCleanup, onMount, Show, type JSX } from "solid-js";
-import { leaveBehind, splitQuestion, watchButtonRowFit, type ConfirmAsk } from "@glimstone/core";
+import { children, mergeProps, onCleanup, onMount, Show, type JSX } from "solid-js";
+import { leaveBehind, splitQuestion, watchButtonRowFit, type ConfirmAsk, type WindowSize } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
@@ -28,7 +28,7 @@ export interface ConfirmDialogProps {
   cancelLabel: string;
   /** A control the confirming action needs an answer to, such as "also remove
    *  X?", shown under the message so the question is asked in one window.
-   *  Keep it to a switch or two. */
+   *  A switch or two, or the files it is about in a window of `size` large. */
   extra?: JSX.Element;
   /** Glyph for the confirm button. The action changes per call site, so no
    *  fixed key can name it; without one the button beside a glyphed Cancel
@@ -40,6 +40,8 @@ export interface ConfirmDialogProps {
   closeLabel?: string;
   /** Makes Confirm ask once more before it answers, as a ConfirmButton does. */
   confirmAsk?: ConfirmAsk;
+  /** How wide the card is: `small` (400px) for a question, `large` (720px) for one with a list under it. A picture sets the width of its own. */
+  size?: WindowSize;
   /** While what was confirmed runs: Confirm shows the busy ring and Cancel waits. */
   busy?: boolean;
   onConfirm: () => void;
@@ -48,7 +50,8 @@ export interface ConfirmDialogProps {
   ref?: HTMLDivElement | ((el: HTMLDivElement) => void);
 }
 
-export function ConfirmDialog(props: ConfirmDialogProps) {
+export function ConfirmDialog(raw: ConfirmDialogProps) {
+  const props = mergeProps({ size: "small" } as const, raw);
   const extra = children(() => props.extra);
   const picture = children(() => props.picture);
   const split = () => splitQuestion(props.message);
@@ -71,7 +74,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
         aria-modal="true"
         aria-labelledby="confirmdialog-title"
         aria-describedby={picture() && !split().detail ? undefined : "confirmdialog-message"}
-        class={`glim-modal-card ${picture() ? "glim-window glim-window--picture" : "glim-window--small"}`}
+        class={`glim-modal-card ${picture() ? "glim-window glim-window--picture" : `glim-window--${props.size}`}`}
       >
         <Show
           when={picture()}

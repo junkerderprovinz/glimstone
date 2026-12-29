@@ -52,6 +52,7 @@
   import { glyphFor } from "./glyphs.js";
   import PasswordField from "./PasswordField.svelte";
   import SignInField from "./SignInField.svelte";
+  import TextButton from "./TextButton.svelte";
   import TextField from "./TextField.svelte";
 
   // The way into an app with a login ("The sign-in card" in the design
@@ -305,14 +306,7 @@
         {#if s.needCode}
           {@render back()}
         {:else if reset}
-          <button
-            type="button"
-            class="glim-signin-forgot"
-            data-signin="forgot"
-            disabled={!!s.busy}
-            aria-busy={s.busy === "askCode" || undefined}
-            onclick={() => void flow.forgot()}>{text.forgot}</button
-          >
+          <TextButton label={text.forgot} class="glim-signin-forgot" data-signin="forgot" disabled={!!s.busy} busy={s.busy === "askCode"} onclick={() => void flow.forgot()} />
         {/if}
       </form>
     {/if}

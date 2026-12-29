@@ -69,7 +69,7 @@ needs none of them.
 | `PageHead` | The head of a page in a window without the sidebar: logo or back, the title, the page's tools and the gear |
 | `SidebarCard` | The switch that gives a module's page an entry in the sidebar, with the page below it while it has none |
 | `InstanceGroup` | An app's instance cards, together on one card or each alone on the Instances page of a wide window |
-| `SubCard` | A filled inset group inside a card, which replaces a fold-out |
+| `SubCard` | A filled inset group inside a card, flat in a window or a sheet, which replaces a fold-out |
 | `Notice` + `useDismissed` | A sentence in a card on the quiet wash of a state hue, with a cross that keeps it away on the device until `restoreNotices()` brings it back |
 | `UnavailableNotice` | What stands where a control would be, when the environment forbids the thing entirely |
 | `WindowBar` | A desktop app's own title bar on Windows and Linux |

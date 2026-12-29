@@ -104,7 +104,7 @@
     compact={compact && !armed}
     compactBelow={armed ? undefined : compactBelow}
     keepLabel={armed}
-    onClick={() => pressConfirm(phase, onConfirm, (next) => (phase = next))}
+    onClick={() => pressConfirm(phase, onConfirm, (next) => (phase = next), root)}
     class={["glim-confirm-button", armed && "glim-confirm-button--armed", className].filter(Boolean).join(" ")}
   />
   <span role="status" class="glim-sr-only">{phase === "asking" ? `${asked} ${text.armed}` : ""}</span>

@@ -55,6 +55,16 @@ test('the second press runs the action, and the question stays until its promise
   assert.deepEqual(phases, ['asking', 'running', 'done']);
 });
 
+test('the button keeps its resting size for the question', () => {
+  const set: Record<string, string> = {};
+  const button = { style: { setProperty: (name: string, value: string) => void (set[name] = value) } };
+  const root = { querySelector: () => button } as unknown as HTMLElement;
+  Object.assign(globalThis, { getComputedStyle: () => ({ width: '220px', height: '36px' }) });
+  pressConfirm('rest', () => undefined, () => {}, root);
+  assert.deepEqual(set, { '--confirm-rest-w': '220px', '--confirm-rest-h': '36px' });
+  assert.match(CSS, /\.glim-confirm-button\.glim-confirm-button--armed \{\s*min-width: max\(var\(--btn-w-xs\), var\(--confirm-rest-w, 0px\)\);\s*min-height: var\(--confirm-rest-h, 0px\);/);
+});
+
 test('an action without a promise is done at once', () => {
   const phases: ConfirmPhase[] = [];
   pressConfirm('asking', () => undefined, (phase) => void phases.push(phase));

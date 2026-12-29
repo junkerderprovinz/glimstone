@@ -12,6 +12,8 @@
     name: string;
     /** A brand's mark from a catalog, which stands on its own colour, or one of the app's glyphs, which stands on the accent. */
     mark: TileMark | Snippet;
+    /** What the name cannot say, as an "(i)" right after it, such as what changing a password does. */
+    hint?: string;
     /** One quiet line under the name, such as who is signed in or where it connects. */
     status?: string;
     /** How the last check went, as a badge at the top right: Connected, Not checked, a limit, or Not connected. */
@@ -49,6 +51,7 @@
   import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
   import ConfirmButton from "./ConfirmButton.svelte";
+  import InfoBubble from "./InfoBubble.svelte";
   import { IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.js";
   import { css } from "./style.js";
 
@@ -58,7 +61,7 @@
   // and at the end the app's own actions, then its test, edit and remove. A
   // built-in button stands only where its handler is passed. The other props of
   // a <div> go to the row.
-  let { name, mark, status, state, stateLabel, stateText = CONNECTION_STATE_TEXT, badges, children, control, test, actions, text, labelKeys, onTest, onEdit, onRemove, removeAsk, removeHint, class: className, ...rest }: ConnectionRowProps = $props();
+  let { name, mark, hint, status, state, stateLabel, stateText = CONNECTION_STATE_TEXT, badges, children, control, test, actions, text, labelKeys, onTest, onEdit, onRemove, removeAsk, removeHint, class: className, ...rest }: ConnectionRowProps = $props();
 
   // On a phone the buttons show their glyphs alone, so they keep to one line.
   const NARROW = 640;
@@ -98,7 +101,14 @@
   </span>
   <div class="glim-connection-main">
     <div class="glim-connection-head">
-      <span class="glim-connection-name">{name}</span>
+      {#if hint}
+        <span class="glim-connection-name glim-connection-name--hint">
+          <span class="glim-connection-words">{name}</span>
+          <InfoBubble tip={hint} />
+        </span>
+      {:else}
+        <span class="glim-connection-name">{name}</span>
+      {/if}
       {#if badges || badge}
         <span class="glim-connection-badges">
           {@render badges?.()}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, shallowRef, type Component } from "vue";
-import { leavingRef, splitQuestion, watchButtonRowFit, type ConfirmAsk } from "@glimstone/core";
+import { leavingRef, splitQuestion, watchButtonRowFit, type ConfirmAsk, type WindowSize } from "@glimstone/core";
 import Badge from "./Badge.vue";
 import Button from "./Button.vue";
 import ConfirmButton from "./ConfirmButton.vue";
@@ -9,10 +9,11 @@ import WindowLead from "./WindowLead.vue";
 
 // The confirm surface for a destructive action (rule 15). It holds no state;
 // useConfirm gives it the portal, Escape, the Tab trap and focus back to the
-// control that asked. A switch or two the answer needs go in the `extra` slot.
+// control that asked. A switch or two the answer needs go in the `extra` slot,
+// or the files it is about in a window of `size` large.
 // A `picture` slot draws what is about to happen on a band, and the question
 // then leads under it in place of the title.
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   title: string;
   message: string;
   /** The words of the action being confirmed, so the answer repeats "Delete"
@@ -26,9 +27,11 @@ const props = defineProps<{
   closeLabel?: string;
   /** Makes Confirm ask once more before it answers, as a ConfirmButton does. */
   confirmAsk?: ConfirmAsk;
+  /** How wide the card is: `small` (400px) for a question, `large` (720px) for one with a list under it. A picture sets the width of its own. */
+  size?: WindowSize;
   /** While what was confirmed runs: Confirm shows the busy ring and Cancel waits. */
   busy?: boolean;
-}>();
+}>(), { size: "small" });
 const emit = defineEmits<{ confirm: []; cancel: [] }>();
 const split = computed(() => splitQuestion(props.message));
 const leave = leavingRef();
@@ -50,7 +53,7 @@ defineExpose({ card });
       aria-modal="true"
       aria-labelledby="confirmdialog-title"
       :aria-describedby="$slots.picture && !split.detail ? undefined : 'confirmdialog-message'"
-      :class="['glim-modal-card', $slots.picture ? 'glim-window glim-window--picture' : 'glim-window--small']"
+      :class="['glim-modal-card', $slots.picture ? 'glim-window glim-window--picture' : `glim-window--${size}`]"
     >
       <template v-if="$slots.picture">
         <WindowLead id="confirmdialog-title" sub-id="confirmdialog-message" :title="split.question" :sub="split.detail">

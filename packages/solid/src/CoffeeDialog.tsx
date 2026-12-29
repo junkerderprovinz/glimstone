@@ -52,7 +52,7 @@ export function CoffeeDialog(props: CoffeeDialogProps) {
 
         <div class="glim-give-body">
           <div class="glim-give-frame">
-            <iframe src={props.widgetUrl} title={props.text.title} allow="payment" class="glim-give-iframe" />
+            <iframe src={props.widgetUrl} title={props.text.title} allow="payment" referrerpolicy="no-referrer" class="glim-give-iframe" />
           </div>
         </div>
 

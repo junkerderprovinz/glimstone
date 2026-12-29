@@ -9,7 +9,9 @@ import { matchesStems } from '../../terms/check.mjs';
 const glossary = JSON.parse(readFileSync(new URL('../../terms/terms.json', import.meta.url), 'utf8'));
 
 // The plain values at the end are for browsers without relative colours (relativeColour.test.ts).
-const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').split('@supports not (color: oklch(from')[0]!.replace(/\/\*[\s\S]*?\*\//g, '');
+const source = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').split('@supports not (color: oklch(from')[0]!.replace(/\/\*[\s\S]*?\*\//g, '');
+const OUTSIDE_WINDOWS = ':where(:not(.glim-modal-card *, .glim-sheet-panel *))';
+const css = source.replaceAll(OUTSIDE_WINDOWS, '');
 const CARDS = ':where(:root:not([data-layout="flat"]))';
 const FLAT = ':where(:root[data-layout="flat"])';
 
@@ -155,6 +157,14 @@ test('without cards no card draws a surface, while what floats over the page kee
   }
   assert.match(declared(card, '--stone-surface2'), /^light-dark\(oklch\(from var\(--tone\) 0\.94 /);
   assert.ok(declared(card, '--field-rest'), 'no deeper field steps');
+});
+
+test('the layout reaches no section of a window, which lies flat either way', () => {
+  const steps = [...source.matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap(([, s, body]) =>
+    list(s!).filter((one) => /data-layout="flat"\]\)\)? \.glim-subcard/.test(one) || (/data-layout="flat"\][^)]*\) :is\(\.glim-card/.test(one) && /--stone-surface2:|--field-rest:/.test(body!))),
+  );
+  assert.ok(steps.length > 0);
+  assert.deepEqual(steps.filter((s) => !s.includes(OUTSIDE_WINDOWS)), []);
 });
 
 test('on a phone a settings group without cards draws no card of its own', () => {

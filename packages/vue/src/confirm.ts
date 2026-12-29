@@ -9,7 +9,7 @@
 // confirm() cannot be triggered while one is open.
 
 import { defineComponent, h, ref, shallowRef, Teleport, watch, type Component, type Ref } from "vue";
-import { focusedAsker, returnFocus, trapDialogKeys, portalTarget, type ConfirmAsk } from "@glimstone/core";
+import { focusedAsker, returnFocus, trapDialogKeys, portalTarget, type ConfirmAsk, type WindowSize } from "@glimstone/core";
 import ConfirmDialog from "./ConfirmDialog.vue";
 
 export interface ConfirmText {
@@ -28,6 +28,8 @@ export interface ConfirmOptions {
   picture?: Component;
   /** A switch or two the answer needs, shown under the question. */
   extra?: Component;
+  /** `large` for a question with a list of files or jobs in `extra`. */
+  size?: WindowSize;
   /** For an action that cannot be undone: Confirm asks once more before it answers. */
   confirmAsk?: ConfirmAsk;
   /** The work a yes starts. The question stays with the busy ring until it is done, so the window under it does not flash through before the next step, and only then confirm() answers. A failure rejects confirm(). */
@@ -89,6 +91,7 @@ export function useConfirm(text: ConfirmText) {
           confirmLabelKey: p.confirmLabelKey,
           confirmGlyph: p.confirmGlyph,
           confirmAsk: p.confirmAsk,
+          size: p.size,
           cancelLabel: text.cancel,
           busy: busy.value,
           onConfirm: yes,

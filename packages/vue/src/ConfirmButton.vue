@@ -65,7 +65,7 @@ watchPostEffect(() => {
   if (phase.value === "done" && !props.busy) phase.value = "rest";
 });
 
-const press = () => pressConfirm(phase.value, () => props.onConfirm?.(), (next) => (phase.value = next));
+const press = () => pressConfirm(phase.value, () => props.onConfirm?.(), (next) => (phase.value = next), root.value);
 </script>
 
 <template>

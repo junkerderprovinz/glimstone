@@ -74,6 +74,17 @@ class ConfirmTest {
     }
 
     @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun aShortQuestionLeavesTheButtonItsSize() {
+        show { GlimConfirmButton("Einstellungen von Montag zurückholen", {}, question = "Wirklich?") }
+        val rest = compose.onNodeWithContentDescription("Einstellungen von Montag zurückholen").getBoundsInRoot()
+        compose.onNodeWithContentDescription("Einstellungen von Montag zurückholen").performClick()
+        val armed = compose.onNodeWithContentDescription("Wirklich?").getBoundsInRoot()
+        assertEquals((rest.right - rest.left).value, (armed.right - armed.left).value, 1f)
+        assertEquals((rest.bottom - rest.top).value, (armed.bottom - armed.top).value, 1f)
+    }
+
+    @Test
     fun theVerbPicksTheQuestionAndAnOwnQuestionWins() {
         show {
             Column {

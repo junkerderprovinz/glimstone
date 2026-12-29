@@ -19,7 +19,8 @@ import { VPN_MARKS } from '../src/vpnMarks.ts';
 // measured rather than trusted.
 // The plain values at the end are for browsers without relative colours (relativeColour.test.ts).
 const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8').split('@supports not (color: oklch(from')[0]!;
-const bare = css.replace(/\/\*[\s\S]*?\*\//g, '');
+// A layout stops at a window, which layout.test.ts holds; here its rules are read by their page selector.
+const bare = css.replace(/\/\*[\s\S]*?\*\//g, '').replaceAll(':where(:not(.glim-modal-card *, .glim-sheet-panel *))', '');
 
 /** The custom properties of the first block that opens with `head` and declares `has`. */
 function block(head: string, has: string): Record<string, string> {

@@ -3,6 +3,7 @@ import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connect
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
+import { InfoBubble } from "./InfoBubble.tsx";
 import { BrandMark } from "./ReadmeButton.tsx";
 import { IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.tsx";
 
@@ -22,6 +23,8 @@ export interface ConnectionRowProps extends Omit<HTMLAttributes<HTMLDivElement>,
   name: string;
   /** A brand's mark from a catalog, which stands on its own colour, or one of the app's glyphs, which stands on the accent. */
   mark: TileMark | ReactNode;
+  /** What the name cannot say, as an "(i)" right after it, such as what changing a password does. */
+  hint?: string;
   /** One quiet line under the name, such as who is signed in or where it connects. */
   status?: string;
   /** How the last check went, as a badge at the top right: Connected, Not checked, a limit, or Not connected. */
@@ -54,7 +57,7 @@ export interface ConnectionRowProps extends Omit<HTMLAttributes<HTMLDivElement>,
 // On a phone the buttons show their glyphs alone, so they keep to one line.
 const NARROW = 640;
 
-export function ConnectionRow({ name, mark, status, state, stateLabel, stateText = CONNECTION_STATE_TEXT, badges, children, control, test, actions, text, labelKeys, onTest, onEdit, onRemove, removeAsk, removeHint, className, ...rest }: ConnectionRowProps) {
+export function ConnectionRow({ name, mark, hint, status, state, stateLabel, stateText = CONNECTION_STATE_TEXT, badges, children, control, test, actions, text, labelKeys, onTest, onEdit, onRemove, removeAsk, removeHint, className, ...rest }: ConnectionRowProps) {
   const tile = connectionTile(mark);
   const buttons = connectionButtons({ actions, test, text, labelKeys, onTest, onEdit, onRemove, removeAsk, removeHint }, { test: <IconCheck />, edit: <IconPencil />, remove: <IconTrash /> });
   const badge = connectionStateBadge(state, stateText, stateLabel);
@@ -65,7 +68,14 @@ export function ConnectionRow({ name, mark, status, state, stateLabel, stateText
       </span>
       <div className="glim-connection-main">
         <div className="glim-connection-head">
-          <span className="glim-connection-name">{name}</span>
+          {hint ? (
+            <span className="glim-connection-name glim-connection-name--hint">
+              <span className="glim-connection-words">{name}</span>
+              <InfoBubble tip={hint} />
+            </span>
+          ) : (
+            <span className="glim-connection-name">{name}</span>
+          )}
           {(badges || badge) && (
             <span className="glim-connection-badges">
               {badges}

@@ -5,6 +5,7 @@ import Badge from "./Badge.vue";
 import BrandMark from "./BrandMark.vue";
 import Button from "./Button.vue";
 import ConfirmButton from "./ConfirmButton.vue";
+import InfoBubble from "./InfoBubble.vue";
 import { IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs";
 import type { ConnectionAction } from "./windowParts";
 
@@ -20,6 +21,8 @@ const props = withDefaults(defineProps<{
   name: string;
   /** A brand's mark from a catalog, which stands on its own colour, or one of the app's glyphs, which stands on the accent. */
   mark: TileMark | Component;
+  /** What the name cannot say, as an "(i)" right after it, such as what changing a password does. */
+  hint?: string;
   /** One quiet line under the name, such as who is signed in or where it connects. */
   status?: string;
   /** How the last check went, as a badge at the top right: Connected, Not checked, a limit, or Not connected. */
@@ -85,7 +88,11 @@ const askRow = leavingRef(watchButtonRowAsk);
     </span>
     <div class="glim-connection-main">
       <div class="glim-connection-head">
-        <span class="glim-connection-name">{{ name }}</span>
+        <span v-if="hint" class="glim-connection-name glim-connection-name--hint">
+          <span class="glim-connection-words">{{ name }}</span>
+          <InfoBubble :tip="hint" />
+        </span>
+        <span v-else class="glim-connection-name">{{ name }}</span>
         <span v-if="$slots.badges || badge" class="glim-connection-badges">
           <slot name="badges" />
           <Badge v-if="badge" :tone="badge.tone">{{ badge.label }}</Badge>

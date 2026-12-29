@@ -13,7 +13,7 @@
 // confirm() cannot be triggered while one is open.
 
 import type { Component, Snippet } from "svelte";
-import { focusedAsker, returnFocus, trapDialogKeys, type ConfirmAsk } from "@glimstone/core";
+import { focusedAsker, returnFocus, trapDialogKeys, type ConfirmAsk, type WindowSize } from "@glimstone/core";
 import ConfirmHost from "./ConfirmHost.svelte";
 
 export interface ConfirmText {
@@ -35,6 +35,8 @@ export interface ConfirmOptions {
   picture?: Snippet;
   /** A switch or two the answer needs, shown under the question. */
   extra?: Snippet;
+  /** `large` for a question with a list of files or jobs in `extra`. */
+  size?: WindowSize;
   /** For an action that cannot be undone: Confirm asks once more before it answers. */
   confirmAsk?: ConfirmAsk;
   /** The work a yes starts. The question stays with the busy ring until it is done, so the window under it does not flash through before the next step, and only then confirm() answers. A failure rejects confirm(). */

@@ -107,7 +107,7 @@ export interface AppCardView {
 }
 
 const formName = (text: FortressText, form: string | undefined) =>
-  form === undefined ? undefined : (text.forms as Record<string, string>)[form] ?? form;
+  form !== undefined && Object.hasOwn(text.forms, form) ? text.forms[form as keyof FortressText["forms"]] : form;
 
 export function appCardView(app: FortressApp, text: FortressText, lang: string): AppCardView {
   const main = shownInstance(app);

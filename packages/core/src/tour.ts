@@ -70,11 +70,23 @@ export function tourTargetRadius(step: TourStep | undefined): number {
   return target ? parseFloat(getComputedStyle(target).borderTopLeftRadius) || 0 : 0;
 }
 
-/** The machine's spotlight settings for the step at `index`. */
+// Room a step's target keeps to the window's top and bottom, enough for its
+// ring and for a bar docked there on a phone.
+const TOUR_EDGE_ROOM = 72;
+
+function scrollToTarget({ target }: { target: HTMLElement }) {
+  const { top, bottom, height } = target.getBoundingClientRect();
+  if (top >= TOUR_EDGE_ROOM && bottom <= innerHeight - TOUR_EDGE_ROOM) return;
+  const fits = height <= innerHeight - 2 * TOUR_EDGE_ROOM;
+  target.scrollIntoView({ block: fits ? "center" : "nearest", inline: "nearest", behavior: "instant" });
+}
+
+/** The machine's spotlight settings for the step at `index`, and how its target comes into view. */
 export function tourSpotlight(steps: readonly TourStep[], index: number) {
   return {
     spotlightOffset: { x: TOUR_SPOTLIGHT_GAP, y: TOUR_SPOTLIGHT_GAP },
     spotlightRadius: tourSpotlightRadius(tourTargetRadius(steps[index])),
+    scrollToTargetFn: scrollToTarget,
   };
 }
 

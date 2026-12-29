@@ -3,6 +3,7 @@ package io.github.junkerderprovinz.glimstone
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,6 +24,9 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import kotlinx.coroutines.delay
 
@@ -38,7 +42,7 @@ const val GLIM_CONFIRM_ARMED_MS = 4000L
  * into the question in the danger hue and the second calls [onConfirm]. It falls back
  * by itself after four seconds, on Escape and when the keys move on, so a
  * stray press never deletes anything. At rest it is as wide as its own words,
- * it grows only to ask, and a bar drains across it while it waits.
+ * it grows only to ask, a short question leaves it its size, and a bar drains across it while it waits.
  * [question] replaces the [verb]'s, and [tone] is the accent only for the main
  * button of a window.
  */
@@ -66,6 +70,7 @@ fun GlimConfirmButton(
     }
     var armed by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
+    var resting by remember { mutableStateOf(IntSize.Zero) }
     val drain = remember { Animatable(1f) }
     LaunchedEffect(armed) {
         if (!armed) return@LaunchedEffect
@@ -94,6 +99,8 @@ fun GlimConfirmButton(
             null
         },
         modifier = modifier
+            .onSizeChanged { if (!armed) resting = it }
+            .then(if (armed) with(LocalDensity.current) { Modifier.sizeIn(resting.width.toDp(), resting.height.toDp()) } else Modifier)
             .onFocusChanged {
                 if (focused && !it.hasFocus) armed = false
                 focused = it.hasFocus

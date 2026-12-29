@@ -19,6 +19,7 @@ import { glyphFor } from "./glyphs.tsx";
 import { InfoBubble } from "./InfoBubble.tsx";
 import { PasswordField } from "./PasswordField.tsx";
 import { BrandMark } from "./ReadmeButton.tsx";
+import { TextButton } from "./TextButton.tsx";
 import { TextField } from "./TextField.tsx";
 
 export type { SignInCardService, SignInLabelKeys } from "@glimstone/core";
@@ -311,16 +312,14 @@ export function SignInCard({
               {s.needCode
                 ? back
                 : reset && (
-                    <button
-                      type="button"
+                    <TextButton
+                      label={text.forgot}
                       className="glim-signin-forgot"
                       data-signin="forgot"
                       disabled={!!s.busy}
-                      aria-busy={s.busy === "askCode" || undefined}
+                      busy={s.busy === "askCode"}
                       onClick={() => void flow.forgot()}
-                    >
-                      {text.forgot}
-                    </button>
+                    />
                   )}
             </form>
           ))}

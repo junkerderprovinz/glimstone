@@ -3,6 +3,7 @@ import { CONNECTION_STATE_TEXT, connectionButtons, connectionStateBadge, connect
 import { Badge } from "./Badge.tsx";
 import { Button } from "./Button.tsx";
 import { ConfirmButton } from "./ConfirmButton.tsx";
+import { InfoBubble } from "./InfoBubble.tsx";
 import { BrandMark } from "./ReadmeButton.tsx";
 import { IconCheck, IconClose, IconPencil, IconTrash } from "./glyphs.tsx";
 import { css } from "./style.ts";
@@ -23,6 +24,8 @@ export interface ConnectionRowProps extends Omit<JSX.HTMLAttributes<HTMLDivEleme
   name: string;
   /** A brand's mark from a catalog, which stands on its own colour, or one of the app's glyphs, which stands on the accent. */
   mark: TileMark | JSX.Element;
+  /** What the name cannot say, as an "(i)" right after it, such as what changing a password does. */
+  hint?: string;
   /** One quiet line under the name, such as who is signed in or where it connects. */
   status?: string;
   /** How the last check went, as a badge at the top right: Connected, Not checked, a limit, or Not connected. */
@@ -57,7 +60,7 @@ export interface ConnectionRowProps extends Omit<JSX.HTMLAttributes<HTMLDivEleme
 const NARROW = 640;
 
 export function ConnectionRow(props: ConnectionRowProps) {
-  const [own, rest] = splitProps(mergeProps({ stateText: CONNECTION_STATE_TEXT }, props), ["name", "mark", "status", "state", "stateLabel", "stateText", "badges", "children", "control", "test", "actions", "text", "labelKeys", "onTest", "onEdit", "onRemove", "removeAsk", "removeHint", "class"]);
+  const [own, rest] = splitProps(mergeProps({ stateText: CONNECTION_STATE_TEXT }, props), ["name", "mark", "hint", "status", "state", "stateLabel", "stateText", "badges", "children", "control", "test", "actions", "text", "labelKeys", "onTest", "onEdit", "onRemove", "removeAsk", "removeHint", "class"]);
   // A glyph is drawn anew on every read, so the mark is read once.
   const mark = createMemo(() => own.mark);
   const tile = () => connectionTile(mark());
@@ -76,7 +79,14 @@ export function ConnectionRow(props: ConnectionRowProps) {
       </span>
       <div class="glim-connection-main">
         <div class="glim-connection-head">
-          <span class="glim-connection-name">{own.name}</span>
+          <Show when={own.hint} fallback={<span class="glim-connection-name">{own.name}</span>}>
+            {(hint) => (
+              <span class="glim-connection-name glim-connection-name--hint">
+                <span class="glim-connection-words">{own.name}</span>
+                <InfoBubble tip={hint()} />
+              </span>
+            )}
+          </Show>
           <Show when={badges() || badge()}>
             <span class="glim-connection-badges">
               {badges()}

@@ -55,10 +55,20 @@ export type ConfirmPhase = "rest" | "asking" | "running" | "done";
 /**
  * Asks on the first press and runs the action on the second. The question
  * stays until a promise the action returns settles, so the button never shows
- * its resting words over work that goes on.
+ * its resting words over work that goes on. With its wrapper as `root` the
+ * question is never smaller than the button it stands in for, so a short one
+ * moves nothing beside it.
  */
-export function pressConfirm(phase: ConfirmPhase, action: () => unknown, set: (phase: ConfirmPhase) => void): void {
-  if (phase === "rest") return set("asking");
+export function pressConfirm(phase: ConfirmPhase, action: () => unknown, set: (phase: ConfirmPhase) => void, root?: HTMLElement | null): void {
+  if (phase === "rest") {
+    const button = root?.querySelector<HTMLElement>(".glim-btn");
+    if (button) {
+      const { width, height } = getComputedStyle(button);
+      button.style.setProperty("--confirm-rest-w", width);
+      button.style.setProperty("--confirm-rest-h", height);
+    }
+    return set("asking");
+  }
   if (phase !== "asking") return;
   const result = action();
   if (!(result instanceof Promise)) return set("done");

@@ -86,6 +86,7 @@ export * from "./SkeletonRow.tsx";
 export * from "./StatusSummary.tsx";
 export * from "./SubCard.tsx";
 export * from "./Table.tsx";
+export * from "./TextButton.tsx";
 export * from "./TextField.tsx";
 export * from "./TimePicker.tsx";
 export * from "./Toast.tsx";

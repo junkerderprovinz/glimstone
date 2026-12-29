@@ -19,6 +19,7 @@ import Button from "./Button.vue";
 import { glyphFor } from "./glyphs";
 import PasswordField from "./PasswordField.vue";
 import SignInField from "./SignInField.vue";
+import TextButton from "./TextButton.vue";
 import TextField from "./TextField.vue";
 
 // The way into an app with a login ("The sign-in card" in the design
@@ -262,17 +263,15 @@ watch(
         <slot v-if="!s.needCode" name="actions" />
         <!-- A plain link, the last line of the card: nobody plans to forget a password. -->
         <Button v-if="s.needCode" :label="text.back" :label-key="keys.back" tone="subtle" data-signin="back" :disabled="!!s.busy" @click="flow.back()" />
-        <button
+        <TextButton
           v-else-if="reset"
-          type="button"
+          :label="text.forgot"
           class="glim-signin-forgot"
           data-signin="forgot"
           :disabled="!!s.busy"
-          :aria-busy="s.busy === 'askCode' || undefined"
+          :busy="s.busy === 'askCode'"
           @click="flow.forgot()"
-        >
-          {{ text.forgot }}
-        </button>
+        />
       </form>
     </div>
   </div>

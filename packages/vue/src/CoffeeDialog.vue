@@ -48,7 +48,7 @@ defineExpose({ card });
       </WindowLead>
       <div class="glim-give-body">
         <div class="glim-give-frame">
-          <iframe :src="widgetUrl" :title="text.title" allow="payment" class="glim-give-iframe" />
+          <iframe :src="widgetUrl" :title="text.title" allow="payment" referrerpolicy="no-referrer" class="glim-give-iframe" />
         </div>
       </div>
       <div class="glim-modal-foot">

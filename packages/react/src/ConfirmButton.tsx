@@ -104,7 +104,7 @@ export function ConfirmButton({
         compact={compact && !armed}
         compactBelow={armed ? undefined : compactBelow}
         keepLabel={armed}
-        onClick={() => pressConfirm(phase, onConfirm, setPhase)}
+        onClick={() => pressConfirm(phase, onConfirm, setPhase, root.current)}
         className={["glim-confirm-button", armed && "glim-confirm-button--armed", className].filter(Boolean).join(" ")}
       />
       <span role="status" className="glim-sr-only">

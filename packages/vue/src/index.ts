@@ -103,6 +103,7 @@ export { default as EntryCard } from "./EntryCard.vue";
 export { default as SubCard } from "./SubCard.vue";
 export { default as Table } from "./Table.vue";
 export { default as TextArea } from "./TextArea.vue";
+export { default as TextButton } from "./TextButton.vue";
 export { default as TextField } from "./TextField.vue";
 export { default as TimePicker } from "./TimePicker.vue";
 export { default as TimeRangePicker } from "./TimeRangePicker.vue";

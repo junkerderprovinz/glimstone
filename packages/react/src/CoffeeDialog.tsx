@@ -57,6 +57,7 @@ export function CoffeeDialog({ widgetUrl, text, onClose, ref }: CoffeeDialogProp
               src={widgetUrl}
               title={text.title}
               allow="payment"
+              referrerPolicy="no-referrer"
               className="glim-give-iframe"
             />
           </div>

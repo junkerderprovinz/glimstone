@@ -357,6 +357,12 @@ test('every change reaches the subscribers, and a closed window starts clean nex
   assert.deepEqual(flow.state().window, null);
 });
 
+test('a form the app has no name for stands as it came', async () => {
+  const { en } = await import('../src/fortressLocales/en.ts');
+  const view = appCardView({ id: 'alpha', name: 'Alpha', instances: [{ id: 'a', device: 'Atlas', form: 'constructor', presence: 'connected' }] }, en, 'en');
+  assert.equal(view.eyebrow, 'constructor');
+});
+
 test('an app card names its forms, its instance count and the instance that opens', async () => {
   const { en } = await import('../src/fortressLocales/en.ts');
   const view = appCardView(

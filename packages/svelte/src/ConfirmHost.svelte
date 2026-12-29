@@ -26,6 +26,7 @@
           confirmGlyph: p.confirmGlyph,
           cancelLabel: host.text.cancel,
           extra: p.extra,
+          size: p.size,
           confirmAsk: p.confirmAsk,
           get busy() {
             return host.busy;
