@@ -7,7 +7,6 @@ import {
   fill,
   leavingRef,
   passkeyFacts,
-  plural,
   removalQuestion,
   sessionFacts,
   showTileFocus,
@@ -18,6 +17,7 @@ import {
   signInDevice,
   signInPasskeyName,
   signInPasswordActions,
+  signInTwoFactorRow,
   signInServiceActions,
   signInServiceBadge,
   signInServiceLabel,
@@ -93,6 +93,8 @@ const props = withDefaults(
     onLeave?: (url: string) => void;
     /** Formats a date the way the app writes them. */
     time?: (iso: string) => string;
+    /** The encryption card's recovery codes also stand in for the second factor, so the two-factor row neither counts codes nor makes new ones. */
+    oneSetOfCodes?: boolean;
     /** The rainbow position the first card takes. */
     hueStart?: number;
     labelKeys?: Partial<SignInTileLabelKeys>;
@@ -147,13 +149,7 @@ const glyph = (key: string) => glyphFor(key) as Component;
 const rowText = (edit = props.text.services.edit) => ({ test: props.text.services.test, edit, remove: props.text.remove });
 
 const passwordActions = computed<ConnectionAction[]>(() => signInPasswordActions(props.text, s.value, keys.value, flow));
-const twoFactorActions = computed<ConnectionAction[]>(() => {
-  const t = props.text.twoFactor;
-  return [
-    { id: "two-factor-codes", label: t.newCodes, labelKey: keys.value.newCodes, busy: s.value.busy === "two-factor-codes", onClick: () => void flow.newCodes() },
-    { id: "ask-two-factor-off", label: t.turnOff, labelKey: keys.value.turnOff, onClick: flow.askTwoFactorOff },
-  ];
-});
+const twoFactor = computed(() => signInTwoFactorRow(props.text, props.lang, s.value, keys.value, flow, props.oneSetOfCodes));
 
 const { confirm, ConfirmHost } = useConfirm({ title: props.text.confirm, cancel: props.text.cancel, confirm: props.text.confirm });
 function ask(what: SignInTileRemoval, id: string, name: string) {
@@ -223,10 +219,10 @@ const fitFoot = leavingRef(watchButtonRowFit);
             v-if="card.rows.includes('twoFactor')"
             :name="text.twoFactor.title"
             :mark="glyph(keys.setUp)"
-            :status="`${text.twoFactor.codesLeft}: ${plural(lang, text.twoFactor.codesLeftValue, s.me?.recoveryLeft ?? 0)}`"
+            :status="twoFactor.status"
             :text="rowText()"
             data-signin-row="twoFactor"
-            :actions="twoFactorActions"
+            :actions="twoFactor.actions"
           >
             <template #badges>
               <Badge size="small" tone="ok">{{ text.twoFactor.on }}</Badge>
@@ -406,7 +402,7 @@ const fitFoot = leavingRef(watchButtonRowFit);
         </div>
       </Card>
     </template>
-    <SignInTileWindow :state="s" :flow="flow" :api="api" :text="text" :lang="lang" :scopes="scopes" :providers="providers" :keys="keys" />
+    <SignInTileWindow :state="s" :flow="flow" :api="api" :text="text" :lang="lang" :scopes="scopes" :providers="providers" :keys="keys" :one-set-of-codes="oneSetOfCodes" />
     <ConfirmHost />
   </div>
 </template>

@@ -43,6 +43,7 @@
     scopes,
     providers,
     keys,
+    oneSetOfCodes,
   }: {
     flow: SignInTileFlow;
     flowState: SignInTileState;
@@ -52,6 +53,7 @@
     scopes: string[];
     providers: Catalog;
     keys: SignInTileLabelKeys;
+    oneSetOfCodes: boolean;
   } = $props();
 
   const w = $derived(s.window!);
@@ -153,7 +155,7 @@
           inputmode={setup ? "numeric" : "text"}
           autocomplete="one-time-code"
           spellcheck={false}
-          width={setup ? "short" : "medium"}
+          width={setup ? "short" : oneSetOfCodes ? "wide" : "medium"}
           value={s.draft.code}
           oninput={(e) => flow.set("code", e.currentTarget.value)}
           onkeydown={enter(run)}

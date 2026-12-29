@@ -741,6 +741,8 @@ export interface SignInTileOptions {
   returnTo?: string;
   /** Leaves the page for a test sign-in. Without it the browser goes there. */
   onLeave?: (url: string) => void;
+  /** The encryption card's codes stand in for the second factor too, so the tile neither counts nor makes any. */
+  oneSetOfCodes?: boolean;
 }
 
 export interface SignInTileFlow {
@@ -844,11 +846,11 @@ const START: SignInTileState = {
   focus: null,
 };
 
-/** The draft a recovery code or an authenticator code may take: six digits, or ten characters. */
+/** The draft a code may take: six digits from the authenticator, or a recovery code of ten characters, twenty where it also opens the app's encryption. */
 export function signInCodeShape(code: string): "totp" | "recovery" | null {
   const bare = code.replace(/[\s-]/g, "");
   if (/^\d{6}$/.test(bare)) return "totp";
-  return bare.length === 10 ? "recovery" : null;
+  return bare.length === 10 || bare.length === 20 ? "recovery" : null;
 }
 
 /**
@@ -1246,6 +1248,24 @@ export function signInPasswordActions(
   return [{ id: "ask-remove-password", label: t.remove, labelKey: keys.removePassword, onClick: flow.askRemovePassword }, change];
 }
 
+/** The two-factor row while it is on: its codes left and its buttons, or only Turn off where the encryption card keeps the codes. */
+export function signInTwoFactorRow(
+  text: SignInTileText,
+  lang: string,
+  s: SignInTileState,
+  keys: SignInTileLabelKeys,
+  flow: Pick<SignInTileFlow, "newCodes" | "askTwoFactorOff">,
+  oneSetOfCodes: boolean,
+): { status?: string; actions: ConnectionAction<never>[] } {
+  const t = text.twoFactor;
+  const off = { id: "ask-two-factor-off", label: t.turnOff, labelKey: keys.turnOff, onClick: flow.askTwoFactorOff };
+  if (oneSetOfCodes) return { actions: [off] };
+  return {
+    status: `${t.codesLeft}: ${plural(lang, t.codesLeftValue, s.me?.recoveryLeft ?? 0)}`,
+    actions: [{ id: "two-factor-codes", label: t.newCodes, labelKey: keys.newCodes, busy: s.busy === "two-factor-codes", onClick: () => void flow.newCodes() }, off],
+  };
+}
+
 /** A passkey's name, or the app's word for one where it was saved without a name. */
 export function signInPasskeyName(text: SignInTileText, p: Pick<SignInPasskey, "name">): string {
   return p.name.trim() || text.passkeys.fallbackName;
@@ -1333,6 +1353,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
   const quiet = (e: SignInFailure) => e.error === "reauthCancelled";
   const refuse = (hook: string) => ({ refusal: { hook, count: (state.refusal?.count ?? 0) + 1 } });
   const focusOn = (hook: string) => ({ focus: { hook, count: (state.focus?.count ?? 0) + 1 } });
+  const twoFactorOnFocus = () => (options().oneSetOfCodes ? "ask-two-factor-off" : "two-factor-codes");
   // A refusal says why in a toast, unless it is a field's, and shakes what sent it.
   const failed = (e: SignInFailure, hook: string) => {
     if (!quiet(e)) notify(say(e), "fail");
@@ -1554,8 +1575,14 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
           if (r.error === "wrongCode") return invalid("code", say(r), "two-factor-confirm");
           return failed(r, "two-factor-confirm");
         }
-        open({ kind: "recoveryCodes", codes: r.value.codes, fresh: true });
+        if (r.value.codes.length > 0) {
+          open({ kind: "recoveryCodes", codes: r.value.codes, fresh: true });
+          return refresh();
+        }
+        flow.close();
+        notify(t.turnedOn);
         await refresh();
+        update(focusOn(twoFactorOnFocus()));
       });
     },
     newCodes: () =>
@@ -1573,7 +1600,7 @@ export function createSignInTileFlow(options: () => SignInTileOptions): SignInTi
     },
     codesSaved() {
       const w = state.window;
-      update({ window: null, draft: EMPTY_DRAFT, ...focusOn("two-factor-codes") });
+      update({ window: null, draft: EMPTY_DRAFT, ...focusOn(twoFactorOnFocus()) });
       if (w?.kind === "recoveryCodes") notify(w.fresh ? text().twoFactor.turnedOn : text().twoFactor.newCodesReady);
     },
     askTwoFactorOff: () => open({ kind: "twoFactorOff" }, { code: "" }),

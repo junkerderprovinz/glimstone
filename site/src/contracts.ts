@@ -1133,6 +1133,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "signin-tile-reauth", when: "A new lasting way in is asked for and the sign-in is older than the kit allows", then: "A window asks for the password. A wrong one stays in the window and shakes its button, the right one runs the change." },
       { id: "signin-tile-reauth-cancel", when: "Cancel is pressed in the window that asks for the password", then: "The change stays undone and nothing says it was refused." },
       { id: "signin-tile-codes", when: "Two-factor is turned on with its first code", then: "The recovery codes show once, and only the acknowledgement leaves the window." },
+      { id: "signin-tile-one-set", when: "The encryption card keeps the only recovery codes", then: "Two-factor's row says that it is on and offers Turn off alone. Turned on again it shows no codes, since they are in the encryption card, and a code from there turns it off and fits in the field whole." },
       { id: "signin-tile-key", when: "Set up two-factor opens its window, on a phone or a wide screen", then: "The key to type in stands whole and centred under the QR code, breaking onto a second line where it must, with its copy button beside it where the line has room and under it where it has not, and no visible label or sentence above." },
       { id: "signin-tile-off-code", when: "Two-factor is turned off", then: "The field's label names both a code from the app and a recovery code, and a recovery code fits in it whole." },
       { id: "signin-tile-remove", when: "A passkey, a token, a service or an account is removed", then: "A question names it first, and its button takes the same colour as Cancel." },
@@ -1179,6 +1180,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "encryption-band", when: "Always", then: "A band at the top says whether everything is encrypted. It wears the accent when it is, and the warning tint while the key lies open or nothing is encrypted, with its padlock standing open." },
       { id: "encryption-codes", when: "Everything is encrypted", then: "One row says how many recovery codes are left and holds the button for new ones." },
+      { id: "encryption-one-set", when: "The codes also sign in without the password or the phone", then: "The (i) at the codes and the line over new ones say so." },
       { id: "encryption-picture", when: "The app hands in a picture or rows of its own", then: "The picture stands above the band, and the rows follow the recovery codes in one group. Without encryption the codes are gone and the app's rows stay." },
       { id: "encryption-off", when: "Nothing is encrypted", then: "The band says what turns the encryption on, a password or one sign-in, and the codes are gone." },
       { id: "encryption-again", when: "New codes are asked for while old ones are left", then: "The button asks once more, since the old ones stop working." },

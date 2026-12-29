@@ -4,6 +4,7 @@ import {
   createEncryptionCardFlow,
   encryptionBand,
   encryptionCodesLeft,
+  encryptionCodesWords,
   encryptionPasswordError,
   ENCRYPTION_CARD_KEYS,
   leavingRef,
@@ -54,11 +55,13 @@ const props = withDefaults(
     text: EncryptionCardText;
     /** The app's name, for the sentences that say it and the file of codes. */
     app: string;
+    /** A code also stands in for the password or the phone at sign-in, so the row and the window say so. `SignInTile` takes the same option. */
+    oneSetOfCodes?: boolean;
     /** The card's rainbow position. */
     hueIndex?: number;
     labelKeys?: Partial<EncryptionCardLabelKeys>;
   }>(),
-  { passwordSet: false, signedOff: false },
+  { passwordSet: false, signedOff: false, oneSetOfCodes: false },
 );
 
 const flow = createEncryptionCardFlow(() => props);
@@ -70,6 +73,7 @@ watch(
   { flush: "post" },
 );
 const keys = computed<EncryptionCardLabelKeys>(() => ({ ...ENCRYPTION_CARD_KEYS, ...props.labelKeys }));
+const codes = computed(() => encryptionCodesWords(props.text, props.oneSetOfCodes));
 const band = computed(() => encryptionBand(props.encryption, props.passwordSet, props.text, props.app));
 const actions = computed<WindowAction[]>(() => [
   { label: props.text.copy, labelKey: keys.value.copy, onClick: () => (void flow.copy(), false) },
@@ -92,7 +96,7 @@ const fitRow = leavingRef(watchButtonRowFit);
         </div>
       </div>
       <FieldRowGroup v-if="encryption.sealed || $slots.default">
-        <FieldRow v-if="encryption.sealed" :label="text.codes" :hint="text.codesHint">
+        <FieldRow v-if="encryption.sealed" :label="text.codes" :hint="codes.hint">
           <Pill class="glim-num">{{ encryptionCodesLeft(encryption.codes, text) }}</Pill>
           <ConfirmButton
             v-if="!s.asking && encryption.codes > 0"
@@ -135,7 +139,7 @@ const fitRow = leavingRef(watchButtonRowFit);
     </div>
     <Window v-if="s.codes" :title="text.codes" :text="{ cancel: text.saved, close: text.saved }" :close-on-backdrop="false" :actions="actions" @close="flow.close()">
       <div class="glim-signin-tile-body">
-        <p class="glim-signin-tile-text">{{ text.codesText }}</p>
+        <p class="glim-signin-tile-text">{{ codes.text }}</p>
         <ul class="glim-signin-tile-codes glim-signin-tile-codes--long">
           <li v-for="code in s.codes" :key="code">{{ code }}</li>
         </ul>

@@ -7,7 +7,6 @@ import {
   fill,
   passkeyFacts,
   passwordGoes,
-  plural,
   qrCode,
   removalQuestion,
   sessionFacts,
@@ -20,6 +19,7 @@ import {
   signInDevice,
   signInPasskeyName,
   signInPasswordActions,
+  signInTwoFactorRow,
   signInRedirectAddress,
   signInScopeItems,
   signInServiceActions,
@@ -116,6 +116,8 @@ export interface SignInTileProps {
   addWays?: JSX.Element;
   /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
   belowSignIn?: JSX.Element;
+  /** The encryption card's recovery codes also stand in for the second factor, so the two-factor row neither counts codes nor makes new ones. */
+  oneSetOfCodes?: boolean;
   /** The rainbow position the first card takes. */
   hueStart?: number;
   labelKeys?: Partial<SignInTileLabelKeys>;
@@ -363,11 +365,12 @@ function SignInSwitchRow(props: RowProps) {
 function TwoFactorRow(props: RowProps) {
   const { s, flow, own, keys } = props.ctx;
   const t = () => own.text.twoFactor;
+  const row = () => signInTwoFactorRow(own.text, own.lang, s(), keys(), flow, own.oneSetOfCodes ?? false);
   return (
     <ConnectionRow
       name={t().title}
       mark={glyphFor(keys().setUp)}
-      status={`${t().codesLeft}: ${plural(own.lang, t().codesLeftValue, s().me?.recoveryLeft ?? 0)}`}
+      status={row().status}
       badges={
         <Badge size="small" tone="ok">
           {t().on}
@@ -375,10 +378,7 @@ function TwoFactorRow(props: RowProps) {
       }
       text={rowText(own.text)}
       data-signin-row="twoFactor"
-      actions={[
-        { id: "two-factor-codes", label: t().newCodes, labelKey: keys().newCodes, busy: s().busy === "two-factor-codes", onClick: () => void flow.newCodes() },
-        { id: "ask-two-factor-off", label: t().turnOff, labelKey: keys().turnOff, onClick: flow.askTwoFactorOff },
-      ]}
+      actions={row().actions}
     />
   );
 }
@@ -718,7 +718,7 @@ function TileWindow(props: { ctx: Ctx }) {
                     inputmode={setup() ? "numeric" : "text"}
                     autocomplete="one-time-code"
                     spellcheck={false}
-                    width={setup() ? "short" : "medium"}
+                    width={setup() ? "short" : own.oneSetOfCodes ? "wide" : "medium"}
                     value={s().draft.code}
                     onInput={(e) => flow.set("code", e.currentTarget.value)}
                     onKeyDown={enter(() => void run())}

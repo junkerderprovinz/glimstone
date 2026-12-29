@@ -267,6 +267,8 @@ export interface ComponentWords {
     readableLine: string;
     codes: string;
     codesHint: string;
+    /** The hint where one set of codes also stands in for the second factor. */
+    codesHintAll: string;
     /** "{count}". */
     codesLeft: string;
     codesNone: string;
@@ -281,6 +283,8 @@ export interface ComponentWords {
     cancel: string;
     /** Above the new codes in their window. */
     codesText: string;
+    /** The same line for that one set. */
+    codesTextAll: string;
     copy: string;
     copied: string;
     download: string;

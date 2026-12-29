@@ -19,6 +19,7 @@ import {
   type SignInToken,
 } from "@glimstone/core";
 import { IDENTITY_PROVIDERS } from "@glimstone/core/identityProviders";
+import { KEY_CODE } from "./encryptionData";
 
 export const PASSWORD = "letmein";
 
@@ -64,17 +65,19 @@ function service(id: string, provider: string, name: string, on: boolean): SignI
   };
 }
 
-export type DemoScene = "signedIn" | "open" | "fresh" | "service";
+export type DemoScene = "signedIn" | "open" | "fresh" | "service" | "oneSet";
 
 /**
  * A kit for one demo. `signedIn` is the owner, who signed in a while ago, so
  * new ways in ask for the password; `fresh` signed in moments ago; `open` has
  * no password yet; `service` is an account that signs in through Pocket ID and
- * has no password here.
+ * has no password here; `oneSet` has two-factor on, and the encryption card
+ * holds its recovery codes.
  */
 export function demoKit(scene: DemoScene = "signedIn"): SignInApi & { leave(url: string): void } {
   const open = scene === "open";
   const outside = scene === "service";
+  const oneSet = scene === "oneSet";
   let fresh = scene !== "signedIn";
   const me: SignInMe = {
     account: open ? undefined : outside ? "a2" : "owner",
@@ -84,8 +87,8 @@ export function demoKit(scene: DemoScene = "signedIn"): SignInApi & { leave(url:
     service: outside ? "pocket" : undefined,
     owner: !outside,
     password: !open && !outside,
-    twoFactor: false,
-    recoveryLeft: 0,
+    twoFactor: oneSet,
+    recoveryLeft: oneSet ? 3 : 0,
     fresh,
     askPassword: true,
   };
@@ -211,12 +214,16 @@ export function demoKit(scene: DemoScene = "signedIn"): SignInApi & { leave(url:
     startTwoFactor: () => lasting(() => ok({ secret: "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP", uri: "otpauth://totp/GlimStone:owner?secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP&issuer=GlimStone" })),
     async confirmTwoFactor(code) {
       if (code !== "123456") return no("wrongCode", 401);
+      if (oneSet) {
+        me.twoFactor = true;
+        return change({ codes: [] });
+      }
       Object.assign(me, { twoFactor: true, recoveryLeft: 10 });
       return change({ codes: ["7K2M9-QW4XR", "H3T8N-PZ6CV", "R9D2F-K7MBX", "W5Y3J-T8QNA", "C6V4P-M2HRZ", "N8B7K-X3FWD", "Q2Z9R-H5TJM", "F4X6C-V8NPY", "J7P3W-D2KQB", "T5M8H-R9ZXC"] });
     },
     async stopTwoFactor(code) {
-      if (code !== "123456") return no("wrongCode", 401);
-      Object.assign(me, { twoFactor: false, recoveryLeft: 0 });
+      if (code !== "123456" && !(oneSet && code === KEY_CODE)) return no("wrongCode", 401);
+      Object.assign(me, { twoFactor: false, recoveryLeft: oneSet ? me.recoveryLeft : 0 });
       return change({});
     },
     newRecoveryCodes: () =>

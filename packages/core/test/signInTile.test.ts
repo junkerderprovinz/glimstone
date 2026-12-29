@@ -26,6 +26,7 @@ import {
   signInCardWaiting,
   signInPasskeyName,
   signInPasswordActions,
+  signInTwoFactorRow,
   signInPasswordAsks,
   signInPasswordElsewhere,
   signInReauthError,
@@ -334,6 +335,41 @@ test('two-factor turns on with the first code, and the recovery codes stay until
   assert.deepEqual(said, [['success', text.twoFactor.turnedOn]]);
 });
 
+test('two-factor turns on without a window when the account has its recovery codes already', async () => {
+  const { api } = kit({ confirmTwoFactor: async () => ok({ codes: [] }) });
+  const { flow, said } = tile(api, { oneSetOfCodes: true });
+  await flow.refresh();
+  await flow.setUpTwoFactor();
+  flow.set('code', '123456');
+  await flow.confirmTwoFactor();
+  assert.equal(flow.state().window, null);
+  assert.deepEqual(said, [['success', text.twoFactor.turnedOn]]);
+  assert.equal(flow.state().focus?.hook, 'ask-two-factor-off');
+});
+
+test('the first codes of the one set hand the focus to the row\'s only button', async () => {
+  const { api } = kit();
+  const { flow } = tile(api, { oneSetOfCodes: true });
+  await flow.refresh();
+  await flow.setUpTwoFactor();
+  flow.set('code', '123456');
+  await flow.confirmTwoFactor();
+  assert.equal(flow.state().window?.kind, 'recoveryCodes');
+  flow.codesSaved();
+  assert.equal(flow.state().focus?.hook, 'ask-two-factor-off');
+});
+
+test('the two-factor row counts its codes and makes new ones unless the encryption card does', () => {
+  const { flow } = tile(kit().api);
+  const s = { ...flow.state(), me: { ...ME, twoFactor: true, recoveryLeft: 3 } };
+  const own = signInTwoFactorRow(text, 'en', s, SIGN_IN_TILE_KEYS, flow, false);
+  assert.equal(own.status, 'Recovery codes: 3 left');
+  assert.deepEqual(own.actions.map((a) => a.id), ['two-factor-codes', 'ask-two-factor-off']);
+  const one = signInTwoFactorRow(text, 'en', s, SIGN_IN_TILE_KEYS, flow, true);
+  assert.equal(one.status, undefined);
+  assert.deepEqual(one.actions.map((a) => a.id), ['ask-two-factor-off']);
+});
+
 test('a wrong first code stands under the code field', async () => {
   const { api } = kit({ confirmTwoFactor: async () => no('wrongCode', 401) });
   const { flow } = tile(api);
@@ -348,6 +384,7 @@ test('a wrong first code stands under the code field', async () => {
 test('a code is six digits or a recovery code', () => {
   assert.equal(signInCodeShape('123 456'), 'totp');
   assert.equal(signInCodeShape('abcde-fghij'), 'recovery');
+  assert.equal(signInCodeShape('7k2m9-qw4xr-b6tnh-e3fga'), 'recovery');
   assert.equal(signInCodeShape('12345'), null);
 });
 

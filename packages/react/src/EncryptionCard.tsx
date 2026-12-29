@@ -3,6 +3,7 @@ import {
   createEncryptionCardFlow,
   encryptionBand,
   encryptionCodesLeft,
+  encryptionCodesWords,
   encryptionPasswordError,
   ENCRYPTION_CARD_KEYS,
   showTileRefusal,
@@ -51,6 +52,8 @@ export interface EncryptionCardProps {
   text: EncryptionCardText;
   /** The app's name, for the sentences that say it and the file of codes. */
   app: string;
+  /** A code also stands in for the password or the phone at sign-in, so the row and the window say so. `SignInTile` takes the same option. */
+  oneSetOfCodes?: boolean;
   /** The card's rainbow position. */
   hueIndex?: number;
   labelKeys?: Partial<EncryptionCardLabelKeys>;
@@ -61,13 +64,14 @@ export interface EncryptionCardProps {
 }
 
 export function EncryptionCard(props: EncryptionCardProps) {
-  const { encryption, passwordSet = false, text, app, hueIndex, labelKeys, picture, children } = props;
+  const { encryption, passwordSet = false, oneSetOfCodes = false, text, app, hueIndex, labelKeys, picture, children } = props;
   const latest = useRef(props);
   latest.current = props;
   const [flow] = useState(() => createEncryptionCardFlow(() => latest.current));
   const s = useSyncExternalStore(flow.subscribe, flow.state, flow.state);
   useEffect(() => showTileRefusal(s.refusal), [s.refusal?.count]);
   const keys: EncryptionCardLabelKeys = { ...ENCRYPTION_CARD_KEYS, ...labelKeys };
+  const codes = encryptionCodesWords(text, oneSetOfCodes);
   const band = encryptionBand(encryption, passwordSet, text, app);
 
   return (
@@ -84,7 +88,7 @@ export function EncryptionCard(props: EncryptionCardProps) {
         {(encryption.sealed || children) && (
           <FieldRowGroup>
             {encryption.sealed && (
-              <FieldRow label={text.codes} hint={text.codesHint}>
+              <FieldRow label={text.codes} hint={codes.hint}>
                 <Pill className="glim-num">{encryptionCodesLeft(encryption.codes, text)}</Pill>
                 {s.asking ? null : encryption.codes > 0 ? (
                   <ConfirmButton
@@ -148,7 +152,7 @@ export function EncryptionCard(props: EncryptionCardProps) {
           ]}
         >
           <div className="glim-signin-tile-body">
-            <p className="glim-signin-tile-text">{text.codesText}</p>
+            <p className="glim-signin-tile-text">{codes.text}</p>
             <ul className="glim-signin-tile-codes glim-signin-tile-codes--long">
               {s.codes.map((code) => (
                 <li key={code}>{code}</li>

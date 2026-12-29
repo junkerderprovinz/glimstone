@@ -9107,6 +9107,16 @@ test.describe("EncryptionCard", () => {
     await expect(codes(page)).toHaveCount(0);
   });
 
+  test("[encryption-one-set] codes that also sign in say so at the row and over new ones", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const card = stage(page, "SignInTileOneSet").locator('[data-glim="EncryptionCard"]');
+    await card.locator('[data-glim="FieldRow"] [data-glim="InfoBubble"]').hover();
+    await expect(page.getByText("if the phone with your authenticator app is missing")).toBeVisible();
+    await card.getByRole("button", { name: "Make new ones" }).click();
+    await card.locator('[data-glim="ConfirmButton"] button').click();
+    await expect(codes(page)).toContainText("in place of a forgotten password or a missing phone");
+  });
+
   test("[encryption-signed-off] with the sign-in off new codes ask for the current password in the card", async ({ page }) => {
     await open(page, "/components/encryption-card");
     const card = state(page, 3);
@@ -10448,6 +10458,37 @@ test.describe("SignInTile", () => {
     await expect(rowOf(page, "twoFactor").locator(".glim-connection-status")).toHaveText("Recovery codes: 10 left");
     await expect(rowOf(page, "twoFactor").getByRole("button", { name: "Turn off" })).toBeVisible();
     await expect(footOf(page).locator(".glim-btn")).toHaveText(["Add a passkey"]);
+  });
+
+  test("[signin-tile-one-set] two-factor leaves the recovery codes to the encryption card", async ({ page }) => {
+    const name = "SignInTileOneSet";
+    await open(page, "/components/sign-in-tile");
+    const row = rowOf(page, "twoFactor", name);
+    await expect(row.locator(".glim-badge")).toHaveText("On");
+    await expect(row.locator(".glim-connection-status")).toHaveCount(0);
+    await expect(row.getByRole("button")).toHaveText(["Turn off"]);
+
+    await row.getByRole("button", { name: "Turn off" }).click();
+    const off = dialog(page, "Turn off two-factor");
+    const code = off.getByLabel("Code from the app or a recovery code");
+    await code.fill("7k2m9-qw4xr-b6tnh-e3fga");
+    for (const width of [412, 1280]) {
+      await page.setViewportSize({ width, height: 860 });
+      expect(await code.evaluate((el) => el.scrollWidth <= el.clientWidth), `${width} px`).toBe(true);
+    }
+    await off.getByRole("button", { name: "Turn off" }).click();
+    await expect(off).toHaveCount(0);
+
+    await footOf(page, name).getByRole("button", { name: "Set up two-factor" }).click();
+    const ask = dialog(page, "Your password, please");
+    await ask.getByLabel("Password", { exact: true }).fill("letmein");
+    await ask.getByRole("button", { name: "Continue" }).click();
+    const setup = dialog(page, "Set up two-factor");
+    await setup.getByLabel("Code from the app").fill("123456");
+    await setup.getByRole("button", { name: "Turn on" }).click();
+    await expect(setup).toHaveCount(0);
+    await expect(dialog(page, "Recovery codes")).toHaveCount(0);
+    await expect(row.getByRole("button", { name: "Turn off" })).toBeFocused();
   });
 
   // Two-factor set up in the demo, whose password is "letmein" and whose code is 123456.

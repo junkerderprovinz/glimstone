@@ -14,7 +14,10 @@ export const KEY_STATES: EncryptionKey[] = [
   { sealed: false, readable: false, codes: 0 },
 ];
 
-const CODES = ["7K2M9-QW4XR-B6TNH", "H3T8N-PZ6CV-M4RKD", "R9D2F-K7MBX-W3QJP", "W5Y3J-T8QNA-C9ZVF", "C6V4P-M2HRZ-X7BKT"];
+const CODES = ["7k2m9-qw4xr-b6tnh-e3fga", "h3t8n-pz6cv-m4rkd-y2jws", "r9d2f-k7mbx-w3qjp-c8tne", "w5y3j-t8qna-c9zvf-g4hkp", "c6v4p-m2hrz-x7bkt-d9wfn"];
+
+/** One of those codes, which also turns two-factor off where both cards share them. */
+export const KEY_CODE = CODES[0]!;
 
 export function demoCodes(): Promise<readonly string[]> {
   return new Promise((done) => setTimeout(() => done(CODES), 300));

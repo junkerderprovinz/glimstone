@@ -1933,6 +1933,11 @@ const arrived = takeSignInCode();
         the sign-in card's, and the lists after it move one hue on.
       </p>
       <Demo name="SignInTileEncryption" />
+      <p>
+        Where a recovery code opens the encrypted settings and also signs in without the password or the phone, both
+        cards take <code>oneSetOfCodes</code>. The codes then stand in the encryption card alone.
+      </p>
+      <Demo name="SignInTileOneSet" />
       <H2>Rules</H2>
       <ul>
         <li>

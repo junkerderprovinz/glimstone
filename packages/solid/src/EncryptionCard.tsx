@@ -3,6 +3,7 @@ import {
   createEncryptionCardFlow,
   encryptionBand,
   encryptionCodesLeft,
+  encryptionCodesWords,
   encryptionPasswordError,
   ENCRYPTION_CARD_KEYS,
   showTileRefusal,
@@ -51,6 +52,8 @@ export interface EncryptionCardProps {
   text: EncryptionCardText;
   /** The app's name, for the sentences that say it and the file of codes. */
   app: string;
+  /** A code also stands in for the password or the phone at sign-in, so the row and the window say so. `SignInTile` takes the same option. */
+  oneSetOfCodes?: boolean;
   /** The card's rainbow position. */
   hueIndex?: number;
   labelKeys?: Partial<EncryptionCardLabelKeys>;
@@ -66,6 +69,7 @@ export function EncryptionCard(props: EncryptionCardProps) {
   onCleanup(flow.subscribe(() => setS(flow.state())));
   createEffect(on(() => s().refusal?.count, () => onCleanup(showTileRefusal(s().refusal))));
   const keys = (): EncryptionCardLabelKeys => ({ ...ENCRYPTION_CARD_KEYS, ...props.labelKeys });
+  const words = () => encryptionCodesWords(props.text, props.oneSetOfCodes ?? false);
   const band = () => encryptionBand(props.encryption, props.passwordSet ?? false, props.text, props.app);
 
   return (
@@ -82,7 +86,7 @@ export function EncryptionCard(props: EncryptionCardProps) {
         <Show when={props.encryption.sealed || "children" in props}>
           <FieldRowGroup>
             <Show when={props.encryption.sealed}>
-              <FieldRow label={props.text.codes} hint={props.text.codesHint}>
+              <FieldRow label={props.text.codes} hint={words().hint}>
                 <Pill class="glim-num">{encryptionCodesLeft(props.encryption.codes, props.text)}</Pill>
                 <Show when={!s().asking}>
                   <Show
@@ -148,7 +152,7 @@ export function EncryptionCard(props: EncryptionCardProps) {
             ]}
           >
             <div class="glim-signin-tile-body">
-              <p class="glim-signin-tile-text">{props.text.codesText}</p>
+              <p class="glim-signin-tile-text">{words().text}</p>
               <ul class="glim-signin-tile-codes glim-signin-tile-codes--long">
                 <For each={codes()}>{(code) => <li>{code}</li>}</For>
               </ul>

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { componentText } from '../src/componentTexts.ts';
 import { lockShackle } from '../src/autoBackupCard.ts';
-import { createEncryptionCardFlow, encryptionBand, encryptionPasswordError, encryptionCodesFile, encryptionCodesLeft, ENCRYPTION_CARD_TEXT as text, type EncryptionCardOptions } from '../src/encryptionCard.ts';
+import { createEncryptionCardFlow, encryptionBand, encryptionPasswordError, encryptionCodesFile, encryptionCodesLeft, encryptionCodesWords, ENCRYPTION_CARD_TEXT as text, type EncryptionCardOptions } from '../src/encryptionCard.ts';
 
 const CODES = ['7K2M9-QW4XR', 'H3T8N-PZ6CV'];
 
@@ -170,4 +170,10 @@ test('the card speaks the language it is given', () => {
   assert.ok(de.confirmButton.overwrite);
   assert.equal(de.current, componentText('de').appPasswordCard.current);
   assert.ok(de.passwordField.show);
+});
+
+test('one set of codes says that a code also replaces a missing phone', () => {
+  assert.doesNotMatch(encryptionCodesWords(text, false).hint, /phone/);
+  assert.match(encryptionCodesWords(text, true).hint, /password.*phone.*another machine/);
+  assert.match(encryptionCodesWords(text, true).text, /password or a missing phone/);
 });

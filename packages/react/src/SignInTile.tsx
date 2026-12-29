@@ -6,7 +6,6 @@ import {
   fill,
   passkeyFacts,
   passwordGoes,
-  plural,
   qrCode,
   removalQuestion,
   sessionFacts,
@@ -19,6 +18,7 @@ import {
   signInDevice,
   signInPasskeyName,
   signInPasswordActions,
+  signInTwoFactorRow,
   signInRedirectAddress,
   signInScopeItems,
   signInServiceActions,
@@ -112,6 +112,8 @@ export interface SignInTileProps {
   addWays?: ReactNode;
   /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
   belowSignIn?: ReactNode;
+  /** The encryption card's recovery codes also stand in for the second factor, so the two-factor row neither counts codes nor makes new ones. */
+  oneSetOfCodes?: boolean;
   /** The rainbow position the first card takes. */
   hueStart?: number;
   labelKeys?: Partial<SignInTileLabelKeys>;
@@ -124,6 +126,7 @@ interface Ctx {
   text: SignInTileText;
   lang: string;
   scopes: string[];
+  oneSetOfCodes: boolean;
   keys: SignInTileLabelKeys;
   when: (iso: string) => string;
   eye: { show: string; hide: string; confirm: string; again: string; mismatch: string };
@@ -162,6 +165,7 @@ export function SignInTile(props: SignInTileProps) {
     text,
     lang,
     scopes,
+    oneSetOfCodes: props.oneSetOfCodes ?? false,
     keys: { ...SIGN_IN_TILE_KEYS, ...props.labelKeys },
     when: time ?? signInWhen(lang),
     eye: { show: text.show, hide: text.hide, confirm: text.confirmPassword, again: text.again, mismatch: text.mismatch },
@@ -337,18 +341,16 @@ function SignInSwitchRow({ ctx, app }: { ctx: Ctx; app: string }) {
 function TwoFactorRow({ ctx }: { ctx: Ctx }) {
   const { s, flow, text, lang, keys } = ctx;
   const t = text.twoFactor;
+  const row = signInTwoFactorRow(text, lang, s, keys, flow, ctx.oneSetOfCodes);
   return (
     <ConnectionRow
       name={t.title}
       mark={glyphFor(keys.setUp)}
-      status={`${t.codesLeft}: ${plural(lang, t.codesLeftValue, s.me?.recoveryLeft ?? 0)}`}
+      status={row.status}
       badges={<Badge size="small" tone="ok">{t.on}</Badge>}
       text={rowText(ctx)}
       data-signin-row="twoFactor"
-      actions={[
-        { id: "two-factor-codes", label: t.newCodes, labelKey: keys.newCodes, busy: s.busy === "two-factor-codes", onClick: () => void flow.newCodes() },
-        { id: "ask-two-factor-off", label: t.turnOff, labelKey: keys.turnOff, onClick: flow.askTwoFactorOff },
-      ]}
+      actions={row.actions}
     />
   );
 }
@@ -649,7 +651,7 @@ function TileWindow({ ctx, api, providers }: { ctx: Ctx; api: SignInApi; provide
               inputMode={setup ? "numeric" : "text"}
               autoComplete="one-time-code"
               spellCheck={false}
-              width={setup ? "short" : "medium"}
+              width={setup ? "short" : ctx.oneSetOfCodes ? "wide" : "medium"}
               value={s.draft.code}
               onChange={(e) => flow.set("code", e.target.value)}
               onKeyDown={enter(() => void run())}

@@ -49,6 +49,14 @@ export function encryptionCodesLeft(count: number, text: EncryptionCardText): st
   return count > 0 ? fill(text.codesLeft, { count }) : text.codesNone;
 }
 
+/**
+ * What the row's (i) and the window say about the codes. With one set of codes
+ * a code also gets somebody in without the password or the phone.
+ */
+export function encryptionCodesWords(text: EncryptionCardText, oneSetOfCodes: boolean): { hint: string; text: string } {
+  return oneSetOfCodes ? { hint: text.codesHintAll, text: text.codesTextAll } : { hint: text.codesHint, text: text.codesText };
+}
+
 /** The file the codes are saved to, such as "bombvault-codes.txt". */
 export function encryptionCodesFile(app: string): string {
   const name = app.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");

@@ -45,6 +45,7 @@ const props = defineProps<{
   scopes: string[];
   providers: Catalog;
   keys: SignInTileLabelKeys;
+  oneSetOfCodes: boolean;
 }>();
 
 const w = computed(() => props.state.window);
@@ -189,7 +190,7 @@ const ownFields = computed<[SignInTileField, string][]>(() => [
           :inputmode="setup ? 'numeric' : 'text'"
           autocomplete="one-time-code"
           spellcheck="false"
-          :width="setup ? 'short' : 'medium'"
+          :width="setup ? 'short' : oneSetOfCodes ? 'wide' : 'medium'"
           :model-value="state.draft.code"
           :error="err('code')"
           @update:model-value="flow.set('code', $event)"

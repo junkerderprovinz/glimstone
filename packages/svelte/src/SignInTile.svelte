@@ -35,6 +35,8 @@
     addWays?: Snippet;
     /** A card of the app's own right under the sign-in card, such as its encryption. The cards after it move one hue on. */
     belowSignIn?: Snippet;
+    /** The encryption card's recovery codes also stand in for the second factor, so the two-factor row neither counts codes nor makes new ones. */
+    oneSetOfCodes?: boolean;
     /** The rainbow position the first card takes. */
     hueStart?: number;
     labelKeys?: Partial<SignInTileLabelKeys>;
@@ -49,7 +51,6 @@
     createSignInTileFlow,
     fill,
     passkeyFacts,
-    plural,
     removalQuestion,
     sessionFacts,
     showTileFocus,
@@ -60,6 +61,7 @@
     signInDevice,
     signInPasskeyName,
     signInPasswordActions,
+    signInTwoFactorRow,
     signInServiceActions,
     signInServiceBadge,
     signInServiceLabel,
@@ -110,6 +112,7 @@
     returnTo,
     arrived,
     onLeave,
+    oneSetOfCodes = false,
     time,
     children,
     ways,
@@ -119,7 +122,7 @@
     labelKeys,
   }: SignInTileProps = $props();
 
-  const flow = createSignInTileFlow(() => ({ api, text, lang, cards, scopes, notify, returnTo, onLeave, providers }));
+  const flow = createSignInTileFlow(() => ({ api, text, lang, cards, scopes, notify, returnTo, onLeave, oneSetOfCodes, providers }));
   let s = $state.raw(flow.state());
   onDestroy(flow.subscribe(() => (s = flow.state())));
   onMount(() => flow.start());
@@ -164,6 +167,7 @@
   // The words of a row's own buttons: a service's test, edit and remove, and a passkey's rename in place of edit.
   const rowText = (edit = text.services.edit) => ({ test: text.services.test, edit, remove: text.remove });
 
+  const twoFactor = $derived(signInTwoFactorRow(text, lang, s, keys, flow, oneSetOfCodes));
   const passwordActions = $derived<ConnectionAction[]>(signInPasswordActions(text, s, keys, flow));
 
   function remove(what: SignInTileRemoval, id: string, name: string) {
@@ -251,14 +255,11 @@
   <ConnectionRow
     name={t.title}
     mark={glyph(keys.setUp)}
-    status={`${t.codesLeft}: ${plural(lang, t.codesLeftValue, s.me?.recoveryLeft ?? 0)}`}
+    status={twoFactor.status}
     {badges}
     text={rowText()}
     data-signin-row="twoFactor"
-    actions={[
-      { id: "two-factor-codes", label: t.newCodes, labelKey: keys.newCodes, busy: s.busy === "two-factor-codes", onClick: () => void flow.newCodes() },
-      { id: "ask-two-factor-off", label: t.turnOff, labelKey: keys.turnOff, onClick: flow.askTwoFactorOff },
-    ]}
+    actions={twoFactor.actions}
   />
 {/snippet}
 
@@ -489,7 +490,7 @@
     {/if}
   {/each}
   {#if s.window}
-    <SignInTileWindow {flow} flowState={s} {api} {text} {lang} {scopes} {providers} {keys} />
+    <SignInTileWindow {flow} flowState={s} {api} {text} {lang} {scopes} {providers} {keys} {oneSetOfCodes} />
   {/if}
   <ask.confirmDialog />
 </div>

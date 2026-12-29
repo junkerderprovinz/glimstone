@@ -24,6 +24,8 @@
     text: EncryptionCardText;
     /** The app's name, for the sentences that say it and the file of codes. */
     app: string;
+    /** A code also stands in for the password or the phone at sign-in, so the row and the window say so. `SignInTile` takes the same option. */
+    oneSetOfCodes?: boolean;
     /** The card's rainbow position. */
     hueIndex?: number;
     labelKeys?: Partial<EncryptionCardLabelKeys>;
@@ -36,7 +38,7 @@
 
 <script lang="ts">
   import { onDestroy, untrack } from "svelte";
-  import { createEncryptionCardFlow, encryptionBand, encryptionCodesLeft, encryptionPasswordError, ENCRYPTION_CARD_KEYS, showTileRefusal, watchButtonRowFit, withApp } from "@glimstone/core";
+  import { createEncryptionCardFlow, encryptionBand, encryptionCodesLeft, encryptionCodesWords, encryptionPasswordError, ENCRYPTION_CARD_KEYS, showTileRefusal, watchButtonRowFit, withApp } from "@glimstone/core";
   import Button from "./Button.svelte";
   import Card from "./Card.svelte";
   import ConfirmButton from "./ConfirmButton.svelte";
@@ -51,7 +53,7 @@
   // The settings card "Encryption" ("The encryption card" in the design
   // language): a band that says whether what the app keeps is encrypted, and
   // the recovery codes with the window that shows new ones once.
-  let { encryption, passwordSet = false, signedOff = false, onNewCodes, onDownload, notify, text, app, hueIndex, labelKeys, picture, children }: EncryptionCardProps = $props();
+  let { encryption, passwordSet = false, signedOff = false, oneSetOfCodes = false, onNewCodes, onDownload, notify, text, app, hueIndex, labelKeys, picture, children }: EncryptionCardProps = $props();
 
   const flow = createEncryptionCardFlow(() => ({ text, app, signedOff, onNewCodes, onDownload, notify }));
   let s = $state.raw(flow.state());
@@ -62,6 +64,7 @@
     return untrack(() => showTileRefusal(s.refusal));
   });
   const keys = $derived<EncryptionCardLabelKeys>({ ...ENCRYPTION_CARD_KEYS, ...labelKeys });
+  const codes = $derived(encryptionCodesWords(text, oneSetOfCodes));
   const band = $derived(encryptionBand(encryption, passwordSet, text, app));
 </script>
 
@@ -78,7 +81,7 @@
     {#if encryption.sealed || children}
       <FieldRowGroup>
         {#if encryption.sealed}
-          <FieldRow label={text.codes} hint={text.codesHint}>
+          <FieldRow label={text.codes} hint={codes.hint}>
             <Pill class="glim-num">{encryptionCodesLeft(encryption.codes, text)}</Pill>
             {#if !s.asking && encryption.codes > 0}
               <ConfirmButton
@@ -140,7 +143,7 @@
       ]}
     >
       <div class="glim-signin-tile-body">
-        <p class="glim-signin-tile-text">{text.codesText}</p>
+        <p class="glim-signin-tile-text">{codes.text}</p>
         <ul class="glim-signin-tile-codes glim-signin-tile-codes--long">
           {#each s.codes as code (code)}<li>{code}</li>{/each}
         </ul>
