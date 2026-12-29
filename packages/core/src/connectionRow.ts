@@ -135,5 +135,5 @@ export function connectionStateBadge(state: ConnectionState | undefined, text: C
  * two rows harder to tell apart.
  */
 export function connectionPlace(address: string): string {
-  return address.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").replace(/\/.*$/, "");
+  return address.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").split("/", 1)[0]!;
 }
