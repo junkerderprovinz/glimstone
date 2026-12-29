@@ -381,7 +381,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "empty-text", when: "Always", then: "The picture is hidden from screen readers. The title and the hint are read as text." },
       { id: "empty-action", when: "It has an action", then: "The action is a filled button with words." },
-      { id: "empty-art", when: "It has a house picture", then: "The picture is 160px tall and moves without an end. It stands still where the system or the person asks for less motion." },
+      { id: "empty-art", when: "It has a house picture", then: "The picture is 160px tall, moves in short rounds and comes to rest after about three minutes. It stands still where the system or the person asks for less motion." },
       { id: "empty-nested", when: "It stands inside a card", then: "It is compact, so every such empty card on a page is as tall as the next. It shows no hint, since that belongs in the (i) at the card's title." },
       { id: "empty-quiet", when: "Always", then: "The title takes the muted text colour of the hint." },
     ],

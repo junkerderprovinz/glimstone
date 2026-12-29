@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import kotlin.math.min
+import kotlinx.coroutines.delay
 
 /** The colour a part of a picture takes from the theme. */
 enum class ArtPaint { Accent, AccentShade, Stone, StoneShade, Deep, Detail, Cut, Ok, OkShade, Warn, Fail, Current }
@@ -127,15 +128,42 @@ private val ArriveEase = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
 private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
 private val EaseInOut = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
 private val SwayEase = CubicBezierEasing(0.37f, 0f, 0.63f, 1f)
-private val SwingOut = CubicBezierEasing(0.33f, 1f, 0.68f, 1f)
-private val SwingIn = CubicBezierEasing(0.32f, 0f, 0.67f, 0f)
 
 private fun progress(t: Float, start: Float, length: Float) = ((t - start) / length).coerceIn(0f, 1f)
 
 private fun Easing.between(from: Float, to: Float, u: Float) = from + (to - from) * transform(u)
 
 /** The moment [t] in a loop of [round] that starts at [from], as a share of the round. */
-private fun loop(t: Float, from: Float, round: Float) = if (t < from) 0f else ((t - from) % round) / round
+/**
+ * How a landed part keeps moving: [rounds] rounds of [round] milliseconds from
+ * [from] on, each spending its first [share] on the move and resting for the
+ * remainder, then never again.
+ */
+private class Idle(val from: Float, val round: Float, val rounds: Int, val share: Float) {
+    fun at(t: Float) = if (t < from || t >= from + round * rounds) 0f else ((t - from) % round) / round
+
+    fun rest(t: Float): Float {
+        if (t < from || at(t) in 0f..share && t < from + round * rounds) return 0f
+        val next = from + round * (((t - from) / round).toInt() + 1)
+        return if (next >= from + round * rounds) Float.POSITIVE_INFINITY else next - t
+    }
+}
+
+private fun idleOf(node: ArtNode, motion: GlimMotion, small: Boolean): Idle? {
+    val dur = motion.artDur.toFloat()
+    val settled = dur * 1.6f + node.layer * motion.artStep
+    return when {
+        dur == 0f -> null
+        node.motion and ArtMotion.IDLE != 0 -> Idle(settled, dur * if (small) 13.5f else 24f, 18, 1 / 3f)
+        node.motion and ArtMotion.TWINKLE != 0 -> Idle(settled + node.beat * dur, dur * 12, 36, 0.15f)
+        node.motion and ArtMotion.ORBIT != 0 -> Idle(settled, dur * 13.5f, 18, 1 / 3f)
+        else -> null
+    }
+}
+
+/** How long [node] stands still from [t] on: 0 while it moves, infinite once it has moved for the last time. */
+internal fun artRest(node: ArtNode, t: Float, motion: GlimMotion, small: Boolean): Float =
+    idleOf(node, motion, small)?.rest(t) ?: Float.POSITIVE_INFINITY
 
 /** A value through keyframes at [stops], eased by [ease] between each two. */
 private fun keyframes(u: Float, stops: FloatArray, values: FloatArray, ease: (Int) -> Easing): Float {
@@ -157,7 +185,7 @@ fun artPose(node: ArtNode, viewBox: FloatArray, t: Float, motion: GlimMotion, sm
     if (dur == 0f) return if (has(ArtMotion.BURST)) ArtPose.Hidden else ArtPose.Rest
     val layer = node.layer.toFloat()
     val start = dur * 0.6f + layer * motion.artStep
-    val settled = dur * 1.6f + layer * motion.artStep
+    val idle = idleOf(node, motion, small)?.at(t) ?: 0f
     var dx = 0f
     var dy = 0f
     var scale = 1f
@@ -177,36 +205,21 @@ fun artPose(node: ArtNode, viewBox: FloatArray, t: Float, motion: GlimMotion, sm
         scale *= motion.spring.between(0.4f, 1f, progress(t, start, dur))
         alpha *= EaseOut.transform(progress(t, start, dur / 3))
     }
-    if (has(ArtMotion.POP) && has(ArtMotion.IDLE) && t >= settled) {
+    if (has(ArtMotion.IDLE)) {
         val sideways = has(ArtMotion.IDLE_X)
-        val round = if (small) dur * 4.5f else dur * (8 + layer * 1.5f)
         val reachX = (if (sideways) 15f else if (small) 14f else 8f) * motion.artIdle
         val reachY = (if (sideways) 0f else if (small) -12f else -10f) * motion.artIdle
-        val u = loop(t, settled, round)
-        dy += keyframes(u, floatArrayOf(0f, 0.5f, 1f), floatArrayOf(0f, reachY, 0f)) { SwayEase }
-        dx += keyframes(u, floatArrayOf(0f, 0.25f, 0.75f, 1f), floatArrayOf(0f, reachX, -reachX, 0f)) {
-            when (it) {
-                0 -> SwingOut
-                1 -> SwayEase
-                else -> SwingIn
-            }
-        }
+        dy += keyframes(idle, floatArrayOf(0f, 1 / 6f, 1 / 3f, 1f), floatArrayOf(0f, reachY, 0f, 0f)) { SwayEase }
+        dx += keyframes(idle, floatArrayOf(0f, 1 / 12f, 1 / 4f, 1 / 3f, 1f), floatArrayOf(0f, reachX, -reachX, 0f, 0f)) { SwayEase }
     }
-    if (has(ArtMotion.POP) && has(ArtMotion.TWINKLE)) {
-        val from = settled + node.beat * dur
-        if (t >= from) {
-            val swell = 0.6f * motion.artIdle
-            val sink = 0.3f * motion.artIdle
-            scale *= keyframes(
-                loop(t, from, dur * 4),
-                floatArrayOf(0f, 0.55f, 0.7f, 0.85f, 1f),
-                floatArrayOf(1f, 1f, 1f + swell, 1f - sink, 1f),
-            ) { EaseInOut }
-        }
+    if (has(ArtMotion.TWINKLE)) {
+        val swell = 0.6f * motion.artIdle
+        val sink = 0.3f * motion.artIdle
+        scale *= keyframes(idle, floatArrayOf(0f, 0.05f, 0.1f, 0.15f, 1f), floatArrayOf(1f, 1f + swell, 1f - sink, 1f, 1f)) { EaseInOut }
     }
     if (has(ArtMotion.ORBIT)) {
         pivotDy = 12f * motion.artIdle
-        rotate += 360f * loop(t, settled, dur * (4.5f + layer * 0.75f))
+        rotate += if (idle < 1 / 3f) 360f * SwayEase.transform(idle * 3) else 0f
     }
     if (has(ArtMotion.TURN) && t < start + dur) {
         rotate += motion.spring.between(motion.artBurst * -150f, 0f, progress(t, start, dur))
@@ -262,7 +275,8 @@ internal class ArtPalette(colors: GlimColors, current: Color) {
 
 /** A part ready to draw: its outline parsed once and the middle it turns about. */
 private class Drawn(val node: ArtNode, val path: Path?, val clip: Path?, val matrix: Matrix?, val children: List<Drawn>, val middle: Offset) {
-    val settles: Boolean = node.motion and (ArtMotion.IDLE or ArtMotion.TWINKLE or ArtMotion.ORBIT) == 0 && children.all { it.settles }
+    fun rest(t: Float, motion: GlimMotion, small: Boolean): Float =
+        minOf(artRest(node, t, motion, small), children.minOfOrNull { it.rest(t, motion, small) } ?: Float.POSITIVE_INFINITY)
 }
 
 private fun parse(d: String) = PathParser().parsePathString(d).toPath()
@@ -350,15 +364,18 @@ fun GlimArt(
     val current = LocalContentColor.current
     val palette = remember(colors, current) { ArtPalette(colors, current) }
     val drawn = remember(art) { art.nodes.map { prepare(it).first } }
-    val settles = remember(drawn) { drawn.all { it.settles } }
     var t by remember(art) { mutableFloatStateOf(0f) }
-    LaunchedEffect(art, motion) {
+    LaunchedEffect(art, motion, small) {
         if (motion.artDur == 0) return@LaunchedEffect
         val end = motion.artDur * 2.4f + 8 * motion.artStep
         val start = withFrameMillis { it }
-        do {
+        while (true) {
             withFrameMillis { t = (it - start).toFloat() }
-        } while (!settles || t < end)
+            if (t < end) continue
+            val rest = drawn.minOf { it.rest(t, motion, small) }
+            if (rest.isInfinite()) break
+            if (rest > 0f) delay(rest.toLong())
+        }
     }
     val density = LocalDensity.current.density
     val box = art.viewBox

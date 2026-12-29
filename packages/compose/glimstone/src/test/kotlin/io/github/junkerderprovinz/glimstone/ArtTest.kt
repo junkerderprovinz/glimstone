@@ -64,25 +64,56 @@ class ArtTest {
     fun anIdlingPartSwingsFurtherWhenDrawnSmall() {
         val idle = ArtShape("M0 0h1", motion = ArtMotion.POP or ArtMotion.IDLE)
         val from = dur * 1.6f
-        assertEquals(8f * calm.artIdle, pose(idle, from + dur * 8 / 4).dx, 1e-3f)
-        assertEquals(14f * calm.artIdle, pose(idle, from + dur * 4.5f / 4, small = true).dx, 1e-3f)
-        assertEquals(-10f * calm.artIdle, pose(idle, from + dur * 8 / 2).dy, 1e-3f)
+        assertEquals(8f * calm.artIdle, pose(idle, from + dur * 24 / 12).dx, 1e-2f)
+        assertEquals(14f * calm.artIdle, pose(idle, from + dur * 13.5f / 12, small = true).dx, 1e-2f)
+        assertEquals(-10f * calm.artIdle, pose(idle, from + dur * 24 / 6).dy, 1e-2f)
     }
 
     @Test
-    fun anOrbitTurnsAtAnEvenSpeed() {
+    fun anOrbitTurnsOnceARound() {
         val orbit = ArtShape("M0 0h1", motion = ArtMotion.ORBIT, layer = 2)
-        val round = dur * (4.5f + 2 * 0.75f)
+        val round = dur * 13.5f
         val from = dur * 1.6f + 2 * calm.artStep
-        assertEquals(90f, pose(orbit, from + round / 4).rotate, 1e-2f)
+        assertEquals(180f, pose(orbit, from + round / 6).rotate, 1f)
+        assertEquals(0f, pose(orbit, from + round * 0.6f).rotate % 360f, 1e-3f)
         assertEquals(12f * calm.artIdle, pose(orbit, from).pivotDy, 1e-4f)
+    }
+
+    @Test
+    fun aLandedPartRestsBetweenItsMovesAndStopsForGood() {
+        val parts = listOf(
+            ArtShape("M0 0h1", motion = ArtMotion.POP or ArtMotion.IDLE, layer = 3),
+            ArtShape("M0 0h1", motion = ArtMotion.POP or ArtMotion.TWINKLE, layer = 7, beat = 3.1f),
+            ArtShape("M0 0h1", motion = ArtMotion.ORBIT, layer = 6),
+        )
+        for (part in parts) {
+            val still = pose(part, dur * 1000)
+            var t = dur * 6
+            var rested = 0f
+            while (artRest(part, t, calm, false).isFinite()) {
+                val rest = artRest(part, t, calm, false)
+                if (rest > 0f) {
+                    assertEquals(still, pose(part, t))
+                    assertEquals(still, pose(part, t + rest * 0.99f))
+                }
+                rested += rest
+                t += maxOf(rest, 16f)
+            }
+            assertEquals(still, pose(part, t))
+            assertTrue("$rested of $t", rested > t * 0.6f)
+        }
+    }
+
+    @Test
+    fun aPartThatOnlyArrivesHasNothingToWaitFor() {
+        assertEquals(Float.POSITIVE_INFINITY, artRest(ArtShape("M0 0h1", motion = ArtMotion.POP), dur, calm, false))
     }
 
     @Test
     fun aGlintSwellsOnItsBeat() {
         val glint = ArtShape("M0 0h1", motion = ArtMotion.POP or ArtMotion.TWINKLE, beat = 1.1f)
         val from = dur * 1.6f + dur * 1.1f
-        assertEquals(1f + 0.6f * calm.artIdle, pose(glint, from + dur * 4 * 0.7f).scale, 1e-3f)
+        assertEquals(1f + 0.6f * calm.artIdle, pose(glint, from + dur * 12 * 0.05f).scale, 1e-3f)
     }
 
     @Test

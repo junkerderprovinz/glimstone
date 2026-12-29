@@ -3421,12 +3421,14 @@ test.describe("EmptyState", () => {
   test("[empty-art] the picture is 160px tall and moves, and stands still under reduced motion", async ({ page }) => {
     const moving = () =>
       stage(page, "EmptyStateBasic").locator(".glim-empty-art").evaluateAll((all) =>
-        all.map((art) => art.getAnimations({ subtree: true }).filter((a) => a.playState === "running" && a.effect!.getTiming().iterations === Infinity).length),
+        all.map((art) => art.getAnimations({ subtree: true }).filter((a) => a.playState === "running" && a.effect!.getTiming().iterations! > 1).length),
       );
     await open(page, "/components/empty-state");
     const heights = await stage(page, "EmptyStateBasic").locator(".glim-empty-art > svg").evaluateAll((all) => all.map((svg) => Math.round(parseFloat(getComputedStyle(svg).height))));
     expect(heights).toEqual([160, 160]);
     for (const n of await moving()) expect(n).toBeGreaterThan(0);
+    await stage(page, "EmptyStateBasic").locator(".glim-empty-art").evaluateAll((all) => all.forEach((art) => art.getAnimations({ subtree: true }).forEach((a) => a.finish())));
+    expect(await moving()).toEqual([0, 0]);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page, "/components/empty-state");
     expect(await moving()).toEqual([0, 0]);

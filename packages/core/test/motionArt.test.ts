@@ -242,18 +242,20 @@ test('no picture rule strokes the outline of a part', () => {
   assert.doesNotMatch(CSS, /\.glim-art-rim\b/);
 });
 
-test('an idling part circles an ellipse from the end of its pop inside the gate, never stopping, and stands still at off', () => {
+test('an idling part circles an ellipse from the end of its pop inside the gate, rests for two thirds of each round, and stands still at off', () => {
   const { body, at } = rule(":root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-idle");
   assert.equal(mediaAt(at), NO_PREFERENCE);
   assert.match(body, /glim-art-pop var\(--motion-art-dur\) var\(--motion-spring\) backwards/);
-  assert.match(body, /glim-art-idle-y var\(--art-idle-round\) cubic-bezier\(\.37, 0, \.63, 1\) infinite/);
-  assert.match(body, /glim-art-idle-x var\(--art-idle-round\) linear infinite/);
-  assert.match(body, /--art-idle-round: calc\(var\(--motion-art-dur\) \* \(8 \+ var\(--layer, 0\) \* 1\.5\)\);/);
+  assert.match(body, /glim-art-idle-y var\(--art-idle-round\) cubic-bezier\(\.37, 0, \.63, 1\) 18/);
+  assert.match(body, /glim-art-idle-x var\(--art-idle-round\) cubic-bezier\(\.37, 0, \.63, 1\) 18/);
+  assert.match(body, /--art-idle-round: calc\(var\(--motion-art-dur\) \* 24\);/);
   assert.match(body, /--art-idle-from: calc\(var\(--motion-art-dur\) \* 1\.6 \+ var\(--layer, 0\) \* var\(--motion-art-step\)\);/);
-  assert.match(keyframes('glim-art-idle-y'), /50% \{ translate: 0 calc\(var\(--art-idle-y, -10px\) \* var\(--motion-art-idle, 0\)\); \}/);
+  assert.match(keyframes('glim-art-idle-y'), /33\.3%, to \{ translate: 0 0; \}/);
+  assert.match(keyframes('glim-art-idle-y'), /16\.6% \{ translate: 0 calc\(var\(--art-idle-y, -10px\) \* var\(--motion-art-idle, 0\)\); \}/);
   const x = keyframes('glim-art-idle-x');
-  assert.match(x, /25%\s+\{ transform: translateX\(calc\(var\(--art-idle-x, 8px\) \* var\(--motion-art-idle, 0\)\)\)/);
-  assert.match(x, /75%\s+\{ transform: translateX\(calc\(var\(--art-idle-x, 8px\) \* var\(--motion-art-idle, 0\) \* -1\)\)/);
+  assert.match(x, /8\.3%\s+\{ transform: translateX\(calc\(var\(--art-idle-x, 8px\) \* var\(--motion-art-idle, 0\)\)\)/);
+  assert.match(x, /25%\s+\{ transform: translateX\(calc\(var\(--art-idle-x, 8px\) \* var\(--motion-art-idle, 0\) \* -1\)\)/);
+  assert.match(x, /33\.3%, to \{ transform: translateX\(0\); \}/);
   assert.match(rule('.glim-art-idle-x').body, /--art-idle-x: 15px;\s*--art-idle-y: 0px;/);
 });
 
@@ -268,13 +270,13 @@ test('a moving part leans a degree off square so Firefox does not snap it to who
   assert.match(body, /rotate: 1deg;/);
 });
 
-test('an orbiting part circles a point below it at an even speed inside the gate, with no group turning inside it', () => {
+test('an orbiting part circles a point below it once a round inside the gate, with no group turning inside it', () => {
   const { body, at } = rule(":root:not([data-motion='off']) .glim-art .glim-art-orbit");
   assert.equal(mediaAt(at), NO_PREFERENCE);
-  assert.match(body, /--art-orbit-round: calc\(var\(--motion-art-dur\) \* \(4\.5 \+ var\(--layer, 0\) \* \.75\)\);/);
+  assert.match(body, /--art-orbit-round: calc\(var\(--motion-art-dur\) \* 13\.5\);/);
   assert.match(body, /transform-origin: 50% calc\(50% \+ var\(--art-orbit-r, 12px\) \* var\(--motion-art-idle, 0\)\);/);
-  assert.match(body, /animation: glim-art-orbit var\(--art-orbit-round\) linear infinite;/);
-  assert.match(keyframes('glim-art-orbit'), /to\s*\{ transform: rotate\(360deg\); \}/);
+  assert.match(body, /animation: glim-art-orbit var\(--art-orbit-round\) cubic-bezier\(\.37, 0, \.63, 1\) 18;/);
+  assert.match(keyframes('glim-art-orbit'), /33\.3%, to \{ transform: rotate\(360deg\); \}/);
   assert.match(rule('.glim-art .glim-art-orbit').body, /transform-box: fill-box;/);
   assert.doesNotMatch(CSS, /glim-art-orbit-keep/);
 });
@@ -282,7 +284,7 @@ test('an orbiting part circles a point below it at an even speed inside the gate
 test('a picture in a choice tile or an empty state idles quicker and further than one standing alone', () => {
   const { body, at } = rule(":root:not([data-motion='off']) :is(.glim-choice-art, .glim-empty-art) .glim-art .glim-art-pop.glim-art-idle");
   assert.equal(mediaAt(at), NO_PREFERENCE);
-  assert.match(body, /--art-idle-round: calc\(var\(--motion-art-dur\) \* 4\.5\);/);
+  assert.match(body, /--art-idle-round: calc\(var\(--motion-art-dur\) \* 13\.5\);/);
   assert.match(body, /--art-idle-x: 14px;/);
   assert.match(body, /--art-idle-y: -12px;/);
   assert.match(rule(":root:not([data-motion='off']) :is(.glim-choice-art, .glim-empty-art) .glim-art .glim-art-pop.glim-art-idle-x").body, /--art-idle-y: 0px;/);
@@ -304,11 +306,15 @@ test('a travelling parcel and the station it reaches lean by the travel tilt, wh
 test('a twinkling part keeps sparkling once landed, each glint of a picture on its own beat, and stands still at off', () => {
   const { body, at } = rule(":root:not([data-motion='off']) .glim-art .glim-art-pop.glim-art-twinkle");
   assert.equal(mediaAt(at), NO_PREFERENCE);
-  assert.match(body, /glim-art-twinkle calc\(var\(--motion-art-dur\) \* 4\) ease-in-out infinite/);
+  assert.match(body, /glim-art-twinkle calc\(var\(--motion-art-dur\) \* 12\) ease-in-out 36/);
   assert.match(keyframes('glim-art-twinkle'), /scale: calc\(1 \+ \.6 \* var\(--motion-art-idle, 0\)\);/);
   for (const n of [2, 3, 4]) assert.ok(CSS.includes(`.glim-art [data-part]:nth-child(${n}) > .glim-art-twinkle`), `glint ${n}`);
   const safe = readFileSync(new URL('../art/safe.svg', import.meta.url), 'utf8');
   assert.equal(safe.match(/class="glim-art-pop glim-art-twinkle"/g)?.length, 4);
+});
+
+test('nothing in a house picture moves without end', () => {
+  for (const [, body] of CSS.matchAll(/\.glim-art-[^{}]*\{([^{}]*)\}/g)) assert.doesNotMatch(body!, /\binfinite\b/);
 });
 
 test('the empty pictures and the choice pictures keep their accent drifting once landed', () => {
