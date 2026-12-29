@@ -11,132 +11,132 @@
   "homepage": "https://junkerderprovinz.github.io/glimstone/",
   "type": "module",
   "sideEffects": false,
-  "svelte": "./dist/index.js",
+  "svelte": "./dist/src/index.js",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "svelte": "./dist/index.js",
-      "default": "./dist/index.js"
+      "types": "./dist/types/index.d.ts",
+      "svelte": "./dist/src/index.js",
+      "default": "./dist/src/index.js"
     },
     "./Select": {
-      "types": "./dist/entries/select.d.ts",
-      "svelte": "./dist/entries/select.js",
-      "default": "./dist/entries/select.js"
+      "types": "./dist/types/entries/select.d.ts",
+      "svelte": "./dist/src/entries/select.js",
+      "default": "./dist/src/entries/select.js"
     },
     "./Combobox": {
-      "types": "./dist/entries/combobox.d.ts",
-      "svelte": "./dist/entries/combobox.js",
-      "default": "./dist/entries/combobox.js"
+      "types": "./dist/types/entries/combobox.d.ts",
+      "svelte": "./dist/src/entries/combobox.js",
+      "default": "./dist/src/entries/combobox.js"
     },
     "./MultiSelect": {
-      "types": "./dist/entries/multiselect.d.ts",
-      "svelte": "./dist/entries/multiselect.js",
-      "default": "./dist/entries/multiselect.js"
+      "types": "./dist/types/entries/multiselect.d.ts",
+      "svelte": "./dist/src/entries/multiselect.js",
+      "default": "./dist/src/entries/multiselect.js"
     },
     "./Slider": {
-      "types": "./dist/entries/slider.d.ts",
-      "svelte": "./dist/entries/slider.js",
-      "default": "./dist/entries/slider.js"
+      "types": "./dist/types/entries/slider.d.ts",
+      "svelte": "./dist/src/entries/slider.js",
+      "default": "./dist/src/entries/slider.js"
     },
     "./Collapsible": {
-      "types": "./dist/entries/collapsible.d.ts",
-      "svelte": "./dist/entries/collapsible.js",
-      "default": "./dist/entries/collapsible.js"
+      "types": "./dist/types/entries/collapsible.d.ts",
+      "svelte": "./dist/src/entries/collapsible.js",
+      "default": "./dist/src/entries/collapsible.js"
     },
     "./Accordion": {
-      "types": "./dist/entries/accordion.d.ts",
-      "svelte": "./dist/entries/accordion.js",
-      "default": "./dist/entries/accordion.js"
+      "types": "./dist/types/entries/accordion.d.ts",
+      "svelte": "./dist/src/entries/accordion.js",
+      "default": "./dist/src/entries/accordion.js"
     },
     "./Avatar": {
-      "types": "./dist/entries/avatar.d.ts",
-      "svelte": "./dist/entries/avatar.js",
-      "default": "./dist/entries/avatar.js"
+      "types": "./dist/types/entries/avatar.d.ts",
+      "svelte": "./dist/src/entries/avatar.js",
+      "default": "./dist/src/entries/avatar.js"
     },
     "./Pagination": {
-      "types": "./dist/entries/pagination.d.ts",
-      "svelte": "./dist/entries/pagination.js",
-      "default": "./dist/entries/pagination.js"
+      "types": "./dist/types/entries/pagination.d.ts",
+      "svelte": "./dist/src/entries/pagination.js",
+      "default": "./dist/src/entries/pagination.js"
     },
     "./PinInput": {
-      "types": "./dist/entries/pininput.d.ts",
-      "svelte": "./dist/entries/pininput.js",
-      "default": "./dist/entries/pininput.js"
+      "types": "./dist/types/entries/pininput.d.ts",
+      "svelte": "./dist/src/entries/pininput.js",
+      "default": "./dist/src/entries/pininput.js"
     },
     "./TagsInput": {
-      "types": "./dist/entries/tagsinput.d.ts",
-      "svelte": "./dist/entries/tagsinput.js",
-      "default": "./dist/entries/tagsinput.js"
+      "types": "./dist/types/entries/tagsinput.d.ts",
+      "svelte": "./dist/src/entries/tagsinput.js",
+      "default": "./dist/src/entries/tagsinput.js"
     },
     "./Steps": {
-      "types": "./dist/entries/steps.d.ts",
-      "svelte": "./dist/entries/steps.js",
-      "default": "./dist/entries/steps.js"
+      "types": "./dist/types/entries/steps.d.ts",
+      "svelte": "./dist/src/entries/steps.js",
+      "default": "./dist/src/entries/steps.js"
     },
     "./Splitter": {
-      "types": "./dist/entries/splitter.d.ts",
-      "svelte": "./dist/entries/splitter.js",
-      "default": "./dist/entries/splitter.js"
+      "types": "./dist/types/entries/splitter.d.ts",
+      "svelte": "./dist/src/entries/splitter.js",
+      "default": "./dist/src/entries/splitter.js"
     },
     "./ScrollArea": {
-      "types": "./dist/entries/scrollarea.d.ts",
-      "svelte": "./dist/entries/scrollarea.js",
-      "default": "./dist/entries/scrollarea.js"
+      "types": "./dist/types/entries/scrollarea.d.ts",
+      "svelte": "./dist/src/entries/scrollarea.js",
+      "default": "./dist/src/entries/scrollarea.js"
     },
     "./FileUpload": {
-      "types": "./dist/entries/fileupload.d.ts",
-      "svelte": "./dist/entries/fileupload.js",
-      "default": "./dist/entries/fileupload.js"
+      "types": "./dist/types/entries/fileupload.d.ts",
+      "svelte": "./dist/src/entries/fileupload.js",
+      "default": "./dist/src/entries/fileupload.js"
     },
     "./DatePicker": {
-      "types": "./dist/entries/datepicker.d.ts",
-      "svelte": "./dist/entries/datepicker.js",
-      "default": "./dist/entries/datepicker.js"
+      "types": "./dist/types/entries/datepicker.d.ts",
+      "svelte": "./dist/src/entries/datepicker.js",
+      "default": "./dist/src/entries/datepicker.js"
     },
     "./Rating": {
-      "types": "./dist/entries/rating.d.ts",
-      "svelte": "./dist/entries/rating.js",
-      "default": "./dist/entries/rating.js"
+      "types": "./dist/types/entries/rating.d.ts",
+      "svelte": "./dist/src/entries/rating.js",
+      "default": "./dist/src/entries/rating.js"
     },
     "./Timer": {
-      "types": "./dist/entries/timer.d.ts",
-      "svelte": "./dist/entries/timer.js",
-      "default": "./dist/entries/timer.js"
+      "types": "./dist/types/entries/timer.d.ts",
+      "svelte": "./dist/src/entries/timer.js",
+      "default": "./dist/src/entries/timer.js"
     },
     "./AngleSlider": {
-      "types": "./dist/entries/angleslider.d.ts",
-      "svelte": "./dist/entries/angleslider.js",
-      "default": "./dist/entries/angleslider.js"
+      "types": "./dist/types/entries/angleslider.d.ts",
+      "svelte": "./dist/src/entries/angleslider.js",
+      "default": "./dist/src/entries/angleslider.js"
     },
     "./SignaturePad": {
-      "types": "./dist/entries/signaturepad.d.ts",
-      "svelte": "./dist/entries/signaturepad.js",
-      "default": "./dist/entries/signaturepad.js"
+      "types": "./dist/types/entries/signaturepad.d.ts",
+      "svelte": "./dist/src/entries/signaturepad.js",
+      "default": "./dist/src/entries/signaturepad.js"
     },
     "./HoverCard": {
-      "types": "./dist/entries/hovercard.d.ts",
-      "svelte": "./dist/entries/hovercard.js",
-      "default": "./dist/entries/hovercard.js"
+      "types": "./dist/types/entries/hovercard.d.ts",
+      "svelte": "./dist/src/entries/hovercard.js",
+      "default": "./dist/src/entries/hovercard.js"
     },
     "./Carousel": {
-      "types": "./dist/entries/carousel.d.ts",
-      "svelte": "./dist/entries/carousel.js",
-      "default": "./dist/entries/carousel.js"
+      "types": "./dist/types/entries/carousel.d.ts",
+      "svelte": "./dist/src/entries/carousel.js",
+      "default": "./dist/src/entries/carousel.js"
     },
     "./Marquee": {
-      "types": "./dist/entries/marquee.d.ts",
-      "svelte": "./dist/entries/marquee.js",
-      "default": "./dist/entries/marquee.js"
+      "types": "./dist/types/entries/marquee.d.ts",
+      "svelte": "./dist/src/entries/marquee.js",
+      "default": "./dist/src/entries/marquee.js"
     },
     "./Tour": {
-      "types": "./dist/entries/tour.d.ts",
-      "svelte": "./dist/entries/tour.js",
-      "default": "./dist/entries/tour.js"
+      "types": "./dist/types/entries/tour.d.ts",
+      "svelte": "./dist/src/entries/tour.js",
+      "default": "./dist/src/entries/tour.js"
     },
     "./FloatingPanel": {
-      "types": "./dist/entries/floatingpanel.d.ts",
-      "svelte": "./dist/entries/floatingpanel.js",
-      "default": "./dist/entries/floatingpanel.js"
+      "types": "./dist/types/entries/floatingpanel.d.ts",
+      "svelte": "./dist/src/entries/floatingpanel.js",
+      "default": "./dist/src/entries/floatingpanel.js"
     }
   },
   "files": [
