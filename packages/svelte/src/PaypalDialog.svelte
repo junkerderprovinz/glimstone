@@ -6,8 +6,7 @@
   export interface PaypalSelectorProps {
     labelledBy: string;
     options: { value: string; label: string }[];
-    /** Null when no segment is picked, as while a typed amount applies. */
-    value: string | null;
+    value: string;
     onChange: (value: string) => void;
   }
 
@@ -17,7 +16,7 @@
       frequencyLabel: string;
       frequencies: Record<GiveFrequency, string>;
       amountLabel: string;
-      /** Placeholder and accessible name of the free amount. */
+      /** The free amount's segment, and the name of the field it opens. */
       otherAmount: string;
       loading: string;
       thanks: string;
@@ -29,9 +28,9 @@
     /** The preset amounts, as whole numbers in the currency. */
     amounts: string[];
     currencySymbol: string;
-    /** The picked preset, or null while the free amount is in use. */
+    /** The picked preset, or null while the free amount is picked. */
     preset: string | null;
-    onPreset?: (amount: string) => void;
+    onPreset?: (amount: string | null) => void;
     typed: string;
     /** Whether `typed` parses as an amount PayPal accepts. */
     typedValid: boolean;
@@ -48,6 +47,7 @@
 </script>
 
 <script lang="ts">
+  import { FREE_AMOUNT, watchFreeAmount } from "@glimstone/core";
   import { PAYPAL_LOGO_SVG } from "@glimstone/core/appMarks";
   import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
@@ -124,34 +124,40 @@
 
       <div class="glim-give-group">
         <span id="paypal-amount" class="glim-eyebrow">{text.amountLabel}</span>
-        <!-- The presets keep the window's width, and the free amount stands at
-             the end of the row under them. A valid entry takes the selection
-             away from the presets. -->
         <div class="glim-give-amounts">
           <div>
             {@render renderSelector({
               labelledBy: "paypal-amount",
-              options: amounts.map((a) => ({ value: a, label: `${a} ${currencySymbol}` })),
-              value: preset,
+              options: [
+                ...amounts.map((a) => ({ value: a, label: `${a} ${currencySymbol}` })),
+                { value: FREE_AMOUNT, label: text.otherAmount },
+              ],
+              value: preset ?? FREE_AMOUNT,
               onChange: (v) => {
-                preset = v;
-                onPreset?.(v);
+                preset = v === FREE_AMOUNT ? null : v;
+                onPreset?.(preset);
               },
             })}
           </div>
-          <input
-            type="text"
-            inputmode="decimal"
-            value={typed}
-            placeholder={text.otherAmount}
-            aria-label={text.otherAmount}
-            aria-invalid={typed !== "" && !typedValid}
-            oninput={(e) => {
-              typed = e.currentTarget.value;
-              onTyped?.(typed);
-            }}
-            class={`glim-give-amount${typedValid ? " glim-give-amount--valid" : ""}`}
-          />
+          {#if preset === null}
+            <label {@attach watchFreeAmount} class="glim-give-free">
+              <span class="glim-give-free-value" data-typed={typed || "0"}>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  value={typed}
+                  placeholder="0"
+                  aria-label={text.otherAmount}
+                  aria-invalid={typed !== "" && !typedValid}
+                  oninput={(e) => {
+                    typed = e.currentTarget.value;
+                    onTyped?.(typed);
+                  }}
+                />
+              </span>
+              <span aria-hidden="true">{currencySymbol}</span>
+            </label>
+          {/if}
         </div>
       </div>
 

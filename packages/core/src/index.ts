@@ -75,6 +75,7 @@ export * from "./speedUnit.ts";
 export * from "./unitField.ts";
 export * from "./runs.ts";
 export * from "./folderWindow.ts";
+export * from "./freeAmount.ts";
 export * from "./overlay.ts";
 export * from "./pageParts.ts";
 export * from "./pagination.ts";

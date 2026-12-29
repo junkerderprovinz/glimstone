@@ -7,8 +7,8 @@
 // and a height, so the window keeps them apart from the house controls above
 // them. Like the other give windows it holds no state: the app owns the
 // selection, Escape and the portal, and passes its own horizontal selector in.
-import { Show, type JSX } from "solid-js";
-import type { GiveFrequency } from "@glimstone/core";
+import { onCleanup, onMount, Show, type JSX } from "solid-js";
+import { FREE_AMOUNT, watchFreeAmount, type GiveFrequency } from "@glimstone/core";
 import { PAYPAL_LOGO_SVG } from "@glimstone/core/appMarks";
 import { Button } from "./Button.tsx";
 import { IconClose } from "./glyphs.tsx";
@@ -18,8 +18,7 @@ import { WindowLead } from "./WindowLead.tsx";
 export interface PaypalSelectorProps {
   labelledBy: string;
   options: { value: string; label: string }[];
-  /** Null when no segment is picked, as while a typed amount applies. */
-  value: string | null;
+  value: string;
   onChange: (value: string) => void;
 }
 
@@ -29,7 +28,7 @@ export interface PaypalDialogProps {
     frequencyLabel: string;
     frequencies: Record<GiveFrequency, string>;
     amountLabel: string;
-    /** Placeholder and accessible name of the free amount. */
+    /** The free amount's segment, and the name of the field it opens. */
     otherAmount: string;
     loading: string;
     thanks: string;
@@ -41,9 +40,9 @@ export interface PaypalDialogProps {
   /** The preset amounts, as whole numbers in the currency. */
   amounts: string[];
   currencySymbol: string;
-  /** The picked preset, or null while the free amount is in use. */
+  /** The picked preset, or null while the free amount is picked. */
   preset: string | null;
-  onPreset: (amount: string) => void;
+  onPreset: (amount: string | null) => void;
   typed: string;
   /** Whether `typed` parses as an amount PayPal accepts. */
   typedValid: boolean;
@@ -106,32 +105,38 @@ export function PaypalDialog(props: PaypalDialogProps) {
             <span id="paypal-amount" class="glim-eyebrow">
               {props.text.amountLabel}
             </span>
-            {/* The presets keep the window's width, and the free amount stands
-                at the end of the row under them. A valid entry takes the
-                selection away from the presets. */}
             <div class="glim-give-amounts">
               <div>
                 {props.renderSelector({
                   labelledBy: "paypal-amount",
                   get options() {
-                    return props.amounts.map((a) => ({ value: a, label: `${a} ${props.currencySymbol}` }));
+                    return [
+                      ...props.amounts.map((a) => ({ value: a, label: `${a} ${props.currencySymbol}` })),
+                      { value: FREE_AMOUNT, label: props.text.otherAmount },
+                    ];
                   },
                   get value() {
-                    return props.preset;
+                    return props.preset ?? FREE_AMOUNT;
                   },
-                  onChange: (v) => props.onPreset(v),
+                  onChange: (v) => props.onPreset(v === FREE_AMOUNT ? null : v),
                 })}
               </div>
-              <input
-                type="text"
-                inputmode="decimal"
-                value={props.typed}
-                placeholder={props.text.otherAmount}
-                aria-label={props.text.otherAmount}
-                aria-invalid={props.typed !== "" && !props.typedValid}
-                onInput={(e) => props.onTyped(e.currentTarget.value)}
-                class={`glim-give-amount${props.typedValid ? " glim-give-amount--valid" : ""}`}
-              />
+              <Show when={props.preset === null}>
+                <label ref={(el) => onMount(() => onCleanup(watchFreeAmount(el)))} class="glim-give-free">
+                  <span class="glim-give-free-value" data-typed={props.typed || "0"}>
+                    <input
+                      type="text"
+                      inputmode="decimal"
+                      value={props.typed}
+                      placeholder="0"
+                      aria-label={props.text.otherAmount}
+                      aria-invalid={props.typed !== "" && !props.typedValid}
+                      onInput={(e) => props.onTyped(e.currentTarget.value)}
+                    />
+                  </span>
+                  <span aria-hidden="true">{props.currencySymbol}</span>
+                </label>
+              </Show>
             </div>
           </div>
 

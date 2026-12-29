@@ -8,7 +8,7 @@
 // them. Like the other give windows it holds no state: the app owns the
 // selection, Escape and the portal, and passes its own horizontal selector in.
 import type { ReactNode, Ref, RefObject } from "react";
-import type { GiveFrequency } from "@glimstone/core";
+import { FREE_AMOUNT, watchFreeAmount, type GiveFrequency } from "@glimstone/core";
 import { PAYPAL_LOGO_SVG } from "@glimstone/core/appMarks";
 import { Button } from "./Button.tsx";
 import { IconClose } from "./glyphs.tsx";
@@ -18,8 +18,7 @@ import { WindowLead } from "./WindowLead.tsx";
 export interface PaypalSelectorProps {
   labelledBy: string;
   options: { value: string; label: string }[];
-  /** Null when no segment is picked, as while a typed amount applies. */
-  value: string | null;
+  value: string;
   onChange: (value: string) => void;
 }
 
@@ -29,7 +28,7 @@ export interface PaypalDialogProps {
     frequencyLabel: string;
     frequencies: Record<GiveFrequency, string>;
     amountLabel: string;
-    /** Placeholder and accessible name of the free amount. */
+    /** The free amount's segment, and the name of the field it opens. */
     otherAmount: string;
     loading: string;
     thanks: string;
@@ -41,9 +40,9 @@ export interface PaypalDialogProps {
   /** The preset amounts, as whole numbers in the currency. */
   amounts: string[];
   currencySymbol: string;
-  /** The picked preset, or null while the free amount is in use. */
+  /** The picked preset, or null while the free amount is picked. */
   preset: string | null;
-  onPreset: (amount: string) => void;
+  onPreset: (amount: string | null) => void;
   typed: string;
   /** Whether `typed` parses as an amount PayPal accepts. */
   typedValid: boolean;
@@ -117,30 +116,34 @@ export function PaypalDialog({
             <span id="paypal-amount" className="glim-eyebrow">
               {text.amountLabel}
             </span>
-            {/* The presets keep the window's width, and the free amount stands
-                at the end of the row under them. A valid entry takes the
-                selection away from the presets. */}
             <div className="glim-give-amounts">
               <div>
                 {renderSelector({
                   labelledBy: "paypal-amount",
-                  options: amounts.map((a) => ({ value: a, label: `${a} ${currencySymbol}` })),
-                  value: preset,
-                  onChange: onPreset,
+                  options: [
+                    ...amounts.map((a) => ({ value: a, label: `${a} ${currencySymbol}` })),
+                    { value: FREE_AMOUNT, label: text.otherAmount },
+                  ],
+                  value: preset ?? FREE_AMOUNT,
+                  onChange: (v) => onPreset(v === FREE_AMOUNT ? null : v),
                 })}
               </div>
-              <input
-                type="text"
-                inputMode="decimal"
-                value={typed}
-                placeholder={text.otherAmount}
-                aria-label={text.otherAmount}
-                aria-invalid={typed !== "" && !typedValid}
-                onChange={(e) => onTyped(e.target.value)}
-                className={`glim-give-amount${
-                  typedValid ? " glim-give-amount--valid" : ""
-                }`}
-              />
+              {preset === null && (
+                <label ref={watchFreeAmount} className="glim-give-free">
+                  <span className="glim-give-free-value" data-typed={typed || "0"}>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      value={typed}
+                      placeholder="0"
+                      aria-label={text.otherAmount}
+                      aria-invalid={typed !== "" && !typedValid}
+                      onChange={(e) => onTyped(e.target.value)}
+                    />
+                  </span>
+                  <span aria-hidden="true">{currencySymbol}</span>
+                </label>
+              )}
             </div>
           </div>
 

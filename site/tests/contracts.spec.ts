@@ -12207,6 +12207,49 @@ test.describe("CryptoDonateDialog", () => {
     }
   });
 
+  test("[give-free] the free amount is the last segment and is typed right in it", async ({ page }) => {
+    await open(page, "/components/crypto-donate-dialog");
+    await stage(page, "GivingWindows").getByRole("button", { name: "PayPal" }).click();
+    const dialog = page.getByRole("dialog", { name: "PayPal", exact: true });
+    const amounts = dialog.getByRole("tablist", { name: "Amount" }).getByRole("tab");
+    const field = dialog.getByRole("textbox", { name: "Other amount" });
+    await expect(amounts).toHaveText(["5 €", "10 €", "25 €", "50 €", "Other amount"]);
+    await expect(field).toHaveCount(0);
+
+    await amounts.last().click();
+    await expect(field).toBeFocused();
+    await expect(amounts.last()).toHaveAttribute("aria-selected", "true");
+    const segment = (await amounts.last().boundingBox())!;
+    const box = (await dialog.locator(".glim-give-free").boundingBox())!;
+    for (const side of ["x", "y", "width", "height"] as const) expect(box[side], side).toBeCloseTo(segment[side], 0);
+
+    await page.keyboard.type("12.5");
+    await expect(field).toHaveValue("12.5");
+    await expect(field).toHaveAttribute("aria-invalid", "false");
+    await field.fill("ten");
+    await expect(field).toHaveAttribute("aria-invalid", "true");
+    await amounts.nth(1).click();
+    await expect(field).toHaveCount(0);
+    await expect(amounts.nth(1)).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("[give-free-list] where the amounts are a dropdown the free amount gets a field below it", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await open(page, "/components/crypto-donate-dialog");
+    await stage(page, "GivingWindows").getByRole("button", { name: "PayPal" }).click();
+    const dialog = page.getByRole("dialog", { name: "PayPal", exact: true });
+    const list = dialog.getByRole("combobox", { name: "Amount" });
+    await list.click();
+    await page.getByRole("option", { name: "Other amount" }).click();
+    const field = dialog.getByRole("textbox", { name: "Other amount" });
+    await expect(list).toHaveAttribute("aria-expanded", "false");
+    await expect(field).toBeFocused();
+    const trigger = (await list.boundingBox())!;
+    const box = (await dialog.locator(".glim-give-free").boundingBox())!;
+    expect(box.y).toBeGreaterThan(trigger.y + trigger.height);
+    expect(box.width).toBeCloseTo(trigger.width, 0);
+  });
+
   test("[crypto-coin-own] a chosen coin fills with its own colour in every look", async ({ page }) => {
     const looks: Record<string, unknown>[] = [
       { rainbow: "on" },

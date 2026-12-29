@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { shallowRef } from "vue";
-import type { GiveFrequency } from "@glimstone/core";
+import { shallowRef, watch } from "vue";
+import { FREE_AMOUNT, watchFreeAmount, type GiveFrequency } from "@glimstone/core";
 import { PAYPAL_LOGO_SVG } from "@glimstone/core/appMarks";
 import BrandMark from "./BrandMark.vue";
 import Button from "./Button.vue";
@@ -24,7 +24,7 @@ defineProps<{
     frequencyLabel: string;
     frequencies: Record<GiveFrequency, string>;
     amountLabel: string;
-    /** Placeholder and accessible name of the free amount. */
+    /** The free amount's segment, and the name of the field it opens. */
     otherAmount: string;
     loading: string;
     thanks: string;
@@ -35,7 +35,7 @@ defineProps<{
   /** The preset amounts, as whole numbers in the currency. */
   amounts: string[];
   currencySymbol: string;
-  /** The picked preset, or null while the free amount is in use. */
+  /** The picked preset, or null while the free amount is picked. */
   preset: string | null;
   typed: string;
   /** Whether `typed` parses as an amount PayPal accepts. */
@@ -46,19 +46,23 @@ defineProps<{
 }>();
 const emit = defineEmits<{
   "update:frequency": [frequency: GiveFrequency];
-  "update:preset": [amount: string];
+  "update:preset": [amount: string | null];
   "update:typed": [text: string];
   close: [];
 }>();
 defineSlots<{
-  selector(props: { labelledBy: string; options: { value: string; label: string }[]; value: string | null; onChange: (value: string) => void }): unknown;
+  selector(props: { labelledBy: string; options: { value: string; label: string }[]; value: string; onChange: (value: string) => void }): unknown;
 }>();
 const frequencies: GiveFrequency[] = ["once", "month", "year"];
 const card = shallowRef<HTMLDivElement | null>(null);
 defineExpose({ card });
+const free = shallowRef<HTMLLabelElement | null>(null);
+watch(free, (el, _, onCleanup) => {
+  if (el) onCleanup(watchFreeAmount(el));
+}, { flush: "post" });
 
 const pickFrequency = (v: string) => emit("update:frequency", v as GiveFrequency);
-const pickPreset = (v: string) => emit("update:preset", v);
+const pickPreset = (v: string) => emit("update:preset", v === FREE_AMOUNT ? null : v);
 const type = (e: Event) => emit("update:typed", (e.target as HTMLInputElement).value);
 </script>
 
@@ -91,9 +95,6 @@ const type = (e: Event) => emit("update:typed", (e.target as HTMLInputElement).v
           />
         </div>
 
-        <!-- The presets keep the window's width, and the free amount stands at
-             the end of the row under them. A valid entry takes the selection
-             away from the presets. -->
         <div class="glim-give-group">
           <span id="paypal-amount" class="glim-eyebrow">{{ text.amountLabel }}</span>
           <div class="glim-give-amounts">
@@ -101,21 +102,25 @@ const type = (e: Event) => emit("update:typed", (e.target as HTMLInputElement).v
               <slot
                 name="selector"
                 labelled-by="paypal-amount"
-                :options="amounts.map((a) => ({ value: a, label: `${a} ${currencySymbol}` }))"
-                :value="preset"
+                :options="[...amounts.map((a) => ({ value: a, label: `${a} ${currencySymbol}` })), { value: FREE_AMOUNT, label: text.otherAmount }]"
+                :value="preset ?? FREE_AMOUNT"
                 :on-change="pickPreset"
               />
             </div>
-            <input
-              type="text"
-              inputmode="decimal"
-              :value="typed"
-              :placeholder="text.otherAmount"
-              :aria-label="text.otherAmount"
-              :aria-invalid="typed !== '' && !typedValid"
-              :class="typedValid ? 'glim-give-amount glim-give-amount--valid' : 'glim-give-amount'"
-              @input="type"
-            />
+            <label v-if="preset === null" ref="free" class="glim-give-free">
+              <span class="glim-give-free-value" :data-typed="typed || '0'">
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  :value="typed"
+                  placeholder="0"
+                  :aria-label="text.otherAmount"
+                  :aria-invalid="typed !== '' && !typedValid"
+                  @input="type"
+                />
+              </span>
+              <span aria-hidden="true">{{ currencySymbol }}</span>
+            </label>
           </div>
         </div>
 
