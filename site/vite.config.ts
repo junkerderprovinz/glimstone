@@ -18,7 +18,7 @@ function entriesOf(pkg: string, ext: string) {
     .filter(([key]) => key !== ".")
     .map(([key, { types }]) => ({
       find: `@glimstone/${pkg}/${key.slice(2)}`,
-      replacement: `${packages}/${pkg}/src/${types.replace(/^\.\/dist\//, "").replace(/\.d\.ts$/, ext)}`,
+      replacement: `${packages}/${pkg}/src/${types.replace(/^\.\/dist\/(types\/)?/, "").replace(/\.d\.ts$/, ext)}`,
     }));
 }
 

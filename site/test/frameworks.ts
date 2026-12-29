@@ -120,11 +120,12 @@ function compile(roots: string[], extra: ts.CompilerOptions, virtual: (path: str
 const isComponent = (name: string, file: string) => /^[A-Z]/.test(name) && !name.endsWith("Context") && !/[\\/](glyphs\.tsx|MarkSvg\.svelte)$/.test(file);
 
 // Each package's entry points, as its exports name them: "./Select" has its
-// types in dist/Select.d.ts, so its source is src/Select.tsx.
+// types in dist/Select.d.ts, so its source is src/Select.tsx. The Svelte
+// package keeps its types in dist/types.
 function entriesOf(pkg: "solid" | "svelte") {
   const { exports } = JSON.parse(read(join(packages, pkg, "package.json"))) as { exports: Record<string, { types: string }> };
   return Object.values(exports).map(({ types }) => {
-    const base = join(packages, pkg, "src", types.replace(/^\.\/dist\//, "").replace(/\.d\.ts$/, ""));
+    const base = join(packages, pkg, "src", types.replace(/^\.\/dist\/(types\/)?/, "").replace(/\.d\.ts$/, ""));
     return existsSync(`${base}.tsx`) ? `${base}.tsx` : `${base}.ts`;
   }).filter(existsSync);
 }
