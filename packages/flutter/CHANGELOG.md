@@ -1,3 +1,7 @@
+## 5.4.8
+
+- No changes for Flutter. On the web, an app can keep one set of recovery codes.
+
 ## 5.4.7
 
 - No changes for Flutter. On the web, PayPal's free amount is typed in the last segment of the amounts.
