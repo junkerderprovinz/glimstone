@@ -115,9 +115,9 @@ jobs:
         working-directory: .
       - id: playwright
         run: echo "version=$(npx playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
-      # The browsers come from the cache and only the system packages from apt,
-      # and the install stops on its own timeout, so a slow mirror cannot use
-      # up the time the tests need.
+      # The browsers and their system packages come from the cache, since the
+      # Ubuntu mirror can be too slow to deliver the fonts at all. The install
+      # stops on its own timeout, so it cannot use up the time the tests need.
       - id: browsers
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -125,10 +125,20 @@ jobs:
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-${{ env.BROWSER }}
       - if: steps.browsers.outputs.cache-hit != 'true'
         timeout-minutes: 10
-        run: npx playwright install --with-deps "$BROWSER"
-      - if: steps.browsers.outputs.cache-hit == 'true'
-        timeout-minutes: 10
-        run: npx playwright install-deps "$BROWSER"
+        run: npx playwright install "$BROWSER"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/browser-debs
+          key: browser-debs-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-${{ env.BROWSER }}
+      - timeout-minutes: 10
+        run: |
+          if compgen -G "$HOME/browser-debs/*.deb" > /dev/null && sudo dpkg -i --skip-same-version --refuse-downgrade ~/browser-debs/*.deb; then
+            exit 0
+          fi
+          sudo apt-get clean
+          npx playwright install-deps "$BROWSER"
+          mkdir -p ~/browser-debs
+          cp /var/cache/apt/archives/*.deb ~/browser-debs/
       - run: npm run build
       - run: npx playwright test --project=${{ matrix.project }} --shard=${{ matrix.shard }}/${{ matrix.of }}
       - if: always()
