@@ -1714,7 +1714,12 @@ The coffee and PayPal buttons open a window too, and the donor pays inside it. A
 
 **In a desktop shell, a link leaves through the shell.** A Wails v2 webview opens popups on Windows but not on macOS or Linux, where `window.open` does nothing. There the PayPal button opens PayPal's donation page in the system browser instead of the window, since the wallet login lives in a popup. The coffee and crypto windows need none and stay in the app everywhere. Every external link goes through the shell's own browser opener as well, which is what `openUrl` on the cards of `InfoTile` and `onLinkClick` on `ReadmeButton` are for: a link that does nothing is worse than a link that leaves the app.
 
-**On a phone, the coffee and crypto windows stay in the app and PayPal leaves it.** The coffee window is the same window with BMAC's widget page in a web view, mounted only while it is open. PayPal's button opens its donation page in the browser, for the same reason as in a desktop shell without popups. A phone app has no DOM, so it rebuilds these windows in its own toolkit and takes the title and the widget address from the same strings and constants as the web.
+**On a phone, all three windows stay in the app.** A phone app has no DOM, so it rebuilds them in its own toolkit and takes the names and addresses from the same strings and constants as the web. Coffee and PayPal each open a sheet as tall as the screen allows, with the provider's logo in its head and the provider's page in a web view, which is mounted only while the sheet is open. Coffee shows BMAC's widget page. PayPal shows its hosted donation page, where the donor picks the amount, since the login popup behind PayPal's buttons does not work inside an app.
+
+- A tap beside the sheet or a pull on it does not close it, so a payment half filled in is safe. The system's back button goes back a page, and on the first page it closes the sheet.
+- Both pages are light in every theme, so the box behind them is white. The busy ring turns on it until the page has loaded.
+- A page that cannot be reached leaves a line that says so, with Retry beside Close.
+- A link that opens a window of its own, such as PayPal's terms, goes to the browser.
 
 `packages/react/src/CoffeeDialog.tsx` and `packages/react/src/PaypalDialog.tsx` are the windows, `packages/react/src/usePaypalButtons.ts` puts PayPal's buttons into the second, and `packages/core/src/paypal.ts` loads the SDK and builds the order or subscription. The PayPal window takes the app's own horizontal selector as `renderSelector`, since the language describes that control and leaves its code to each app. Three things go wrong without a readable error. An element with `id="paypal"` and a page-level `open` or `close` shadowing `window.open` each stop the SDK, and `paypal.ts` names both. A buttons box on a dark `color-scheme` makes the browser paint PayPal's cross-origin frames an opaque white, which `PaypalDialog` answers by giving that box the light scheme.
 
@@ -1846,7 +1851,7 @@ A phone app opens its settings from the gear at the end of every main page's hea
 - **Motion has its own card.** While the phone asks for less motion, its (i) says so.
 - **The other forms of the product** are README buttons ("The App tab"), and only the forms that exist and that this app is not.
 - **Problems? holds a report** with the app's version, the platform, the language and the look. It never contains an address, a name or a secret. Its Copy report button reads Report copied for a moment after a press.
-- **About is the About card**, titled About this app, showing the app's own version with a link to the app's privacy policy under it. PayPal opens in the browser, because its buttons need popups that a phone's web view does not open.
+- **About is the About card**, titled About this app, showing the app's own version with a link to the app's privacy policy under it. Coffee, PayPal and crypto each open a sheet in the app ("The coffee and PayPal windows").
 - **The Danger zone comes last, with one button.** It is quiet, with a glyph and no red, because the question it asks is the warning. It removes every server or every connection, and leaving a group alone is on the pairing page.
 - **A touch screen answers every press.** Nothing hovers under a finger, so a control dims while it is held, and a README button lights in its brand colour until the finger lifts. Nothing stays lit at rest. A long press on a button counts as a slow tap and opens no link menu.
 
