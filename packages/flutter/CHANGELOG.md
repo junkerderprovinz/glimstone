@@ -1,3 +1,7 @@
+## 5.4.7
+
+- No changes for Flutter. On the web, PayPal's free amount is typed in the last segment of the amounts.
+
 ## 5.4.6
 
 - No changes for Flutter. On the web, a fortress permission says where it is switched on when only the receiving app can.
