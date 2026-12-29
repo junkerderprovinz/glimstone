@@ -1720,6 +1720,8 @@ The coffee and PayPal buttons open a window too, and the donor pays inside it. A
 - Both pages are light in every theme, so the box behind them is white. The busy ring turns on it until the page has loaded.
 - A page that cannot be reached leaves a line that says so, with Retry beside Close.
 - A link that opens a window of its own, such as PayPal's terms, goes to the browser.
+- A gift unlocks nothing in the app, not even a badge. Google Play lets a tip go past its own billing only when all of it reaches the creator and the payer gets no digital content for it, and a page inside the app counts the same as a link ([Google's answer on tips](https://support.google.com/googleplay/android-developer/answer/10281818)).
+- The app's privacy policy says that the two pages load inside the app, from Buy Me a Coffee and PayPal, and only once somebody opens them.
 
 `packages/react/src/CoffeeDialog.tsx` and `packages/react/src/PaypalDialog.tsx` are the windows, `packages/react/src/usePaypalButtons.ts` puts PayPal's buttons into the second, and `packages/core/src/paypal.ts` loads the SDK and builds the order or subscription. The PayPal window takes the app's own horizontal selector as `renderSelector`, since the language describes that control and leaves its code to each app. Three things go wrong without a readable error. An element with `id="paypal"` and a page-level `open` or `close` shadowing `window.open` each stop the SDK, and `paypal.ts` names both. A buttons box on a dark `color-scheme` makes the browser paint PayPal's cross-origin frames an opaque white, which `PaypalDialog` answers by giving that box the light scheme.
 

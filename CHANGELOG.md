@@ -10,7 +10,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **For one set of codes, set `oneSetOfCodes` on both `SignInTile` and `EncryptionCard`**, and let your server accept a code from the encryption card at sign-in and for turning two-factor off. ParleyPort 1.6.7 does that with `signin.Config.Codes`. When two-factor is turned on, send an empty list of codes.
 - **If you write the encryption card's words yourself, add `codesHintAll` and `codesTextAll`.** `componentText(lang).encryptionCard` already has both.
-- **In a phone app, open PayPal in a sheet of the app** instead of the browser. "The coffee and PayPal windows" in the design language says how.
+- **In a phone app, open PayPal in a sheet of the app** instead of the browser, and have the privacy policy say that the page loads there. "The coffee and PayPal windows" in the design language says how.
 
 ## ✨ Added
 
