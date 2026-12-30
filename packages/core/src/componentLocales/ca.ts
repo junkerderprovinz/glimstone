@@ -212,6 +212,7 @@ export const ca: ComponentWords = {
     download: "Baixa",
     saved: "Ja els he desat",
   },
+  signInScene: { label: "Pantalla d'inici de sessió", plain: "Senzilla", paper: "Paper retallat", grains: "Partícules", glass: "Vitrall" },
   signInSwitch: {
     title: "Inici de sessió",
     label: "Exigeix l'inici de sessió",

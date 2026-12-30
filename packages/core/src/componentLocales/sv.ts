@@ -201,6 +201,7 @@ export const sv: ComponentWords = {
     download: "Ladda ner",
     saved: "Jag har sparat dem",
   },
+  signInScene: { label: "Inloggningsskärm", plain: "Enkel", paper: "Pappersklipp", grains: "Partiklar", glass: "Blyinfattat glas" },
   signInSwitch: {
     title: "Inloggning",
     label: "Kräv inloggning",

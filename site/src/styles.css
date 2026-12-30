@@ -207,6 +207,11 @@ main.prose { view-transition-name: page; }
 .fortress-demo { width: 100%; display: grid; gap: 0.75rem; }
 .signin-demo { width: 100%; display: grid; gap: 0.75rem; justify-items: center; }
 .signin-demo .glim-signin { min-height: 0; width: 100%; padding: 1rem; }
+.scene-demo { width: 100%; display: grid; gap: 1rem; }
+.scene-demo-page { overflow: hidden; border-radius: var(--radius-card); background: var(--stone-ground); }
+.scene-demo-page > *,
+.scene-demo-page > .glim-signin[data-scene] { height: 34rem; min-height: 0; }
+.scene-demo-app { display: grid; place-items: center; }
 .signin-tile-demo { width: 100%; display: grid; gap: 0.75rem; align-content: start; }
 .encryption-demo-picture { display: flex; justify-content: center; }
 .encryption-demo-picture svg { width: 6rem; height: 6rem; }

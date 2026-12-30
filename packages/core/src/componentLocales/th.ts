@@ -201,6 +201,7 @@ export const th: ComponentWords = {
     download: "ดาวน์โหลด",
     saved: "เก็บไว้แล้ว",
   },
+  signInScene: { label: "หน้าจอลงชื่อเข้าใช้", plain: "เรียบง่าย", paper: "งานตัดกระดาษ", grains: "อนุภาค", glass: "กระจกสี" },
   signInSwitch: {
     title: "การลงชื่อเข้าใช้",
     label: "ต้องลงชื่อเข้าใช้",

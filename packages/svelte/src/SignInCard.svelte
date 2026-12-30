@@ -1,6 +1,6 @@
 <script lang="ts" module>
   import type { Snippet } from "svelte";
-  import type { SignInCardService, SignInHandlers, SignInLabelKeys, SignInText } from "@glimstone/core";
+  import type { SignInCardService, SignInHandlers, SignInLabelKeys, SignInMark, SignInScene, SignInText } from "@glimstone/core";
 
   export type { ResetAnswer, SignInAnswer, SignInCardService, SignInLabelKeys, SignInText } from "@glimstone/core";
 
@@ -39,6 +39,10 @@
     idPrefix?: string;
     /** Puts the focus in the first empty field when the card opens. */
     autoFocus?: boolean;
+    /** The picture the page stands in, which the person picks with a SignInSceneChoice. The plain card without one. */
+    scene?: SignInScene;
+    /** The logo and the colours the picture is made of. Without it the card stays plain. */
+    mark?: SignInMark;
     /** Classes for the page around the card. */
     class?: string;
   }
@@ -46,7 +50,7 @@
 
 <script lang="ts">
   import { onDestroy, untrack } from "svelte";
-  import { createSignInFlow, focusFirstField, passkeyOfferKey, resetBlocked, showRefusal, signInBlocked, signInShortHint, signInStage } from "@glimstone/core";
+  import { createSignInFlow, focusFirstField, passkeyOfferKey, resetBlocked, sceneShows, showRefusal, signInBlocked, signInShortHint, signInStage, stageSignIn } from "@glimstone/core";
   import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
   import { glyphFor } from "./glyphs.js";
@@ -77,6 +81,8 @@
     labelKeys,
     idPrefix,
     autoFocus = true,
+    scene,
+    mark,
     class: className,
     onSignIn,
     onPasskey,
@@ -101,7 +107,10 @@
   const id = (name: string) => `${idPrefix ?? ownId}-${name}`;
   const keys = $derived({ ...LABEL_KEYS, ...labelKeys });
   const eye = $derived({ show: text.show, hide: text.hide });
+  let page: HTMLDivElement;
   let card: HTMLDivElement;
+
+  $effect(() => stageSignIn(page, flow, scene, mark));
 
   const stage = $derived(step ? "step" : signInStage(s));
   let opened = false;
@@ -147,7 +156,7 @@
   <Button label={text.back} labelKey={keys.back} tone="subtle" data-signin="back" disabled={!!s.busy} onClick={flow.back} />
 {/snippet}
 
-<div data-glim="SignInCard" class={["glim-signin", className].filter(Boolean).join(" ")}>
+<div bind:this={page} data-glim="SignInCard" data-scene={sceneShows(scene, mark) ? scene : undefined} class={["glim-signin", className].filter(Boolean).join(" ")}>
   <div bind:this={card} class="glim-card glim-signin-card">
     <div class="glim-signin-head">
       {#if logo}

@@ -217,6 +217,7 @@ export const es: ComponentWords = {
     download: "Descargar",
     saved: "Ya los he guardado",
   },
+  signInScene: { label: "Pantalla de inicio de sesión", plain: "Sencilla", paper: "Papel recortado", grains: "Partículas", glass: "Vidriera" },
   signInSwitch: {
     title: "Inicio de sesión",
     label: "Exigir inicio de sesión",

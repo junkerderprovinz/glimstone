@@ -211,6 +211,7 @@ export const id: ComponentWords = {
     download: "Unduh",
     saved: "Sudah saya simpan",
   },
+  signInScene: { label: "Layar masuk", plain: "Polos", paper: "Potongan kertas", grains: "Partikel", glass: "Kaca patri" },
   signInSwitch: {
     title: "Proses masuk",
     label: "Wajib masuk",

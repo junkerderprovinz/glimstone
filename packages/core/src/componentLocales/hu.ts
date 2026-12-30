@@ -206,6 +206,7 @@ export const hu: ComponentWords = {
     download: "Letöltés",
     saved: "Elmentettem",
   },
+  signInScene: { label: "Bejelentkezési képernyő", plain: "Egyszerű", paper: "Papírkivágás", grains: "Részecskék", glass: "Ólomüveg" },
   signInSwitch: {
     title: "Bejelentkezés",
     label: "Bejelentkezés megkövetelése",

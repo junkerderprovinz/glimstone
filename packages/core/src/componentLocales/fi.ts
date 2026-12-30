@@ -201,6 +201,7 @@ export const fi: ComponentWords = {
     download: "Lataa",
     saved: "Olen tallentanut ne",
   },
+  signInScene: { label: "Kirjautumisnäyttö", plain: "Pelkistetty", paper: "Paperileikkaus", grains: "Hiukkaset", glass: "Lasimaalaus" },
   signInSwitch: {
     title: "Kirjautuminen",
     label: "Vaadi kirjautuminen",

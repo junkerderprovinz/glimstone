@@ -201,6 +201,7 @@ export const de: ComponentWords = {
     download: "Herunterladen",
     saved: "Habe ich gesichert",
   },
+  signInScene: { label: "Anmeldebildschirm", plain: "Schlicht", paper: "Papierschnitt", grains: "Teilchen", glass: "Glasscherben" },
   signInSwitch: {
     title: "Anmeldung",
     label: "Anmeldung verlangen",

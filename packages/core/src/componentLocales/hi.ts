@@ -201,6 +201,7 @@ export const hi: ComponentWords = {
     download: "डाउनलोड",
     saved: "मैंने सहेज लिए",
   },
+  signInScene: { label: "साइन-इन स्क्रीन", plain: "सादा", paper: "काग़ज़ की कटाई", grains: "कण", glass: "रंगीन काँच" },
   signInSwitch: {
     title: "साइन इन",
     label: "साइन इन ज़रूरी करें",

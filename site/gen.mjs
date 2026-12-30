@@ -75,6 +75,7 @@ const COMPONENTS = {
   GlyphTile: "react/GlyphTile.tsx",
   Table: "react/Table.tsx",
   SignInCard: "react/SignInCard.tsx",
+  SignInSceneChoice: "react/SignInSceneChoice.tsx",
   SignInTile: "react/SignInTile.tsx",
   NotifyCard: "react/NotifyCard.tsx",
   AutoBackupCard: "react/AutoBackupCard.tsx",

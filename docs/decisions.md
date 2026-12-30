@@ -1019,3 +1019,9 @@ An app from elsewhere, such as ShipLog in a fortress, stood on the accent with i
 ## Automatic backups card: the password is set in the sign-in card
 
 The protection band held a field for a backup password of its own, with Set and Remove. Every app that took the card already had a password elsewhere and left the field out, and the preview of the card still showed it. Junker decided on 2026-12-27: „das passwort soll in der anmeldungskachel gesetzt werden. dort kann man ja auch aussuchen ob man eine anmeldung per passwort will oder nicht“. A second password for the same settings is one more to forget, and two places to set one leave open which of them counts. The band says whether there is one and names the card.
+
+## Sign-in screens: four to pick from
+
+The sign-in page was the plain card in every app. CashCalibur tried several pictures around its logo, and Junker chose on 2026-12-30: „die drei und den alten loginscreen bauen wir ein als auswahl“. Two other glass windows, golden all over and golden with a golden frame, were turned down for the one that is golden only around the logo.
+
+In the first drafts the logo itself leaned towards the pointer, the sheets had thin outlines and a paper grain, and shards drifted over the fields. All of that went: the logo rests, the layers around it move, and the form stays clear. The name of the motion token has `signin` in it because `--motion-scene-dur` and `--motion-scene-hop` already belong to the pictures in the cards.

@@ -8,6 +8,7 @@ import type { ConfirmButtonText } from "./confirmButton.ts";
 import type { InstanceCardText } from "./instanceCard.ts";
 import type { ListCardText, PageHeadText, SidebarCardText } from "./pageParts.ts";
 import type { RoleToggleText } from "./roleToggle.ts";
+import type { SignInSceneText } from "./signInSceneChoice.ts";
 import type { Plural } from "./fortressText.ts";
 import type { DateView } from "./datePicker.ts";
 import type { FileRefusal } from "./fileUpload.ts";
@@ -292,6 +293,8 @@ export interface ComponentWords {
     download: string;
     saved: string;
   };
+  /** The picker of the sign-in screens: its name, and the plain card, the logo in cut paper, in loose particles and in stained glass. */
+  signInScene: SignInSceneText;
   signInSwitch: {
     title: string;
     label: string;

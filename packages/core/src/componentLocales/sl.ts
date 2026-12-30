@@ -213,6 +213,7 @@ export const sl: ComponentWords = {
     download: "Prenesi",
     saved: "Imam jih shranjene",
   },
+  signInScene: { label: "Prijavni zaslon", plain: "Preprost", paper: "Izrezan papir", grains: "Delci", glass: "Vitraž" },
   signInSwitch: {
     title: "Prijava",
     label: "Zahtevaj prijavo",

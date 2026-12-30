@@ -93,6 +93,7 @@ export { default as SidebarRow } from "./SidebarRow.vue";
 export { default as Sheet } from "./Sheet.vue";
 export { default as SignInCard } from "./SignInCard.vue";
 export { default as SignInReauthWindow } from "./SignInReauthWindow.vue";
+export { default as SignInSceneChoice } from "./SignInSceneChoice.vue";
 export { default as SignInTile } from "./SignInTile.vue";
 export { default as NotifyCard } from "./NotifyCard.vue";
 export { default as RelayCard } from "./RelayCard.vue";
@@ -130,7 +131,7 @@ export type { SelectEntry, SelectGroup, SelectOption, SelectSubmenu } from "./se
 export type { SelectorItem } from "./selectorItem";
 export type { SettingsNavGroup, SettingsNavItem } from "./settingsNavItem";
 export type { ConnectionAction, FolderWindowPlace, FolderWindowSource, ListRowAction, ListRowMenu, MenuBarMenu, MenuEntry, MenuHead, MenuItem, PickerItem, StatusNeed, StatusTile, TreeNode, WindowAction } from "./windowParts";
-export type { AppPasswordAnswer, AppPasswordCardLabelKeys, AppPasswordCardText, AutoBackupCardText, AutoBackupSettings, BackupCardLabelKeys, BackupCardText, BackupExportOptions, BackupFile, BackupLock, BackupSecretText, ConflictSide, ConflictSidesLabelKeys, ConflictSidesText, ConflictVersion, ConnectionRowLabelKeys, ConnectionRowText, ConnectionState, ConnectionStateText, ConnectionTest, EncryptionCardLabelKeys, EncryptionCardText, EncryptionCodesAnswer, EncryptionKey, NotifyCardLabelKeys, NotifyCardText, PickBadge, PickerText, PickGroup, RelayCardText, RelayForm, RelayRoute, RelayUsage, ResetAnswer, SignInAnswer, SignInCardService, SignInReauthText, SignInText, SignInTileCard, SignInTileLabelKeys, SignInTileText, TileMark } from "@glimstone/core";
+export type { AppPasswordAnswer, AppPasswordCardLabelKeys, AppPasswordCardText, AutoBackupCardText, AutoBackupSettings, BackupCardLabelKeys, BackupCardText, BackupExportOptions, BackupFile, BackupLock, BackupSecretText, ConflictSide, ConflictSidesLabelKeys, ConflictSidesText, ConflictVersion, ConnectionRowLabelKeys, ConnectionRowText, ConnectionState, ConnectionStateText, ConnectionTest, EncryptionCardLabelKeys, EncryptionCardText, EncryptionCodesAnswer, EncryptionKey, NotifyCardLabelKeys, NotifyCardText, PickBadge, PickerText, PickGroup, RelayCardText, RelayForm, RelayRoute, RelayUsage, ResetAnswer, SignInAnswer, SignInCardService, SignInMark, SignInReauthText, SignInScene, SignInSceneText, SignInText, SignInTileCard, SignInTileLabelKeys, SignInTileText, TileMark } from "@glimstone/core";
 export type { ChangeAnswer, FortressAnswer, FortressApp, FortressInstance, FortressLogLine, FortressPermission, FortressStatusReport, FortressText, PhraseAnswer } from "@glimstone/core";
 export type { BadgeSize, BadgeTone, ButtonTone, ButtonVariant, CryptoCoin, CryptoNetwork, FortressLabelKeys, InstanceFigure, InstanceKind, MenuBarHandle, NotchInset, ReadmeBrand, ReadmePart, RoleState } from "@glimstone/core";
 export type { SelectMode, SelectSize, SelectWidth, SelectorActivation, SelectorOrientation, SelectorSize, SelectorVariant, SidebarCount, SignInLabelKeys, ToastViewportEntry, UpdateCheck, VersionRow } from "@glimstone/core";

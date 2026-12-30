@@ -212,6 +212,7 @@ export const fr: ComponentWords = {
     download: "Télécharger",
     saved: "Je les ai sauvegardés",
   },
+  signInScene: { label: "Écran de connexion", plain: "Simple", paper: "Papier découpé", grains: "Particules", glass: "Vitrail" },
   signInSwitch: {
     title: "Connexion",
     label: "Exiger la connexion",

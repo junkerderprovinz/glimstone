@@ -212,6 +212,7 @@ export const hr: ComponentWords = {
     download: "Preuzmi",
     saved: "Kodovi su spremljeni",
   },
+  signInScene: { label: "Zaslon za prijavu", plain: "Jednostavan", paper: "Izrezani papir", grains: "Čestice", glass: "Vitraj" },
   signInSwitch: {
     title: "Prijava",
     label: "Traži prijavu",

@@ -2091,6 +2091,64 @@ const pw = componentText(lang).passwordField;
   );
 }
 
+export function SignInScenePage() {
+  return (
+    <>
+      <p className="lead">
+        Four looks for the sign-in page and the tiles to pick one from: the plain card, and three pictures made of the
+        app's own logo. The person picks one on the Look page of the settings, and the app remembers it in the browser.
+      </p>
+      <Head file="react/SignInSceneChoice.tsx" />
+      <Demo name="SignInSceneChoiceBasic" />
+      <Usage
+        code={`import { SignInCard, SignInSceneChoice } from "@glimstone/react";
+import { componentText, signInScene, storageKey, type SignInMark } from "@glimstone/core";
+import logo from "./logo.svg?raw";
+
+export const MARK: SignInMark = {
+  svg: logo,
+  middle: [414, 480],
+  colours: ["#10243f", "#1d4370", "#2f6bb0", "#5d9be0", "#f2c65a"],
+};
+
+const KEY = storageKey("signInScene");
+const [scene, setScene] = useState(() => signInScene(localStorage.getItem(KEY)));
+
+<SignInSceneChoice
+  value={scene}
+  mark={MARK}
+  text={componentText(lang).signInScene}
+  onChange={(next) => { setScene(next); localStorage.setItem(KEY, next); }}
+/>
+
+<SignInCard scene={scene} mark={MARK} logo="/logo.svg" appName="CashCalibur" text={text} {...handlers} />`}
+      />
+      <H2>What an app brings</H2>
+      <p>One <code>SignInMark</code>, used for the picker and the card alike. The picker stands on the Look page and the card on the sign-in page, so read the stored choice where the card is drawn as well. The card still wants its <code>logo</code>, which the plain screen shows.</p>
+      <ul>
+        <li><code>svg</code> is the logo as markup, with a <code>viewBox</code>. For the paper cut, mark the parts that are to lie as sheets above the rest: <code>data-sheet="1"</code> for the lowest of them, <code>"2"</code> for the next one up, and so on. Parts without it make up the bottom sheet, and a logo without any is one sheet.</li>
+        <li><code>middle</code> is the centre of the logo's round or shield-shaped body, in the units of the <code>viewBox</code>. Measure the body without what sticks out of it, such as a sword tip. A logo where nothing sticks out needs no <code>middle</code>.</li>
+        <li><code>colours</code> are five colours of the app, each as <code>#rrggbb</code>: four shades of its main colour from dark to light for the paper and the glass, and as the fifth a gold or another metal, which lies right around the logo.</li>
+        <li>The font Bree Serif, for the name, for example with <code>import "@fontsource/bree-serif"</code>. Without it the name stands in the house font.</li>
+      </ul>
+      <H2>Rules</H2>
+      <ul>
+        <li>The plain card is chosen until the person picks another.</li>
+        <li>The logo never moves under the pointer. Only what surrounds it does.</li>
+        <li>Nothing of a picture lies over the form, and beside a picture the form has no card around it.</li>
+        <li>The logo stands on the left and the form on the right in every language. Below 700 pixels the form stands under the logo.</li>
+        <li>The outermost sheet of paper is the page's own ground, in light, dark and OLED.</li>
+        <li><code>--motion-signin-reach</code> says how far the picture answers the pointer. At off it is a still picture.</li>
+        <li>After three minutes without a key or a movement of the pointer the picture rests until the next one.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ContractTable of="SignInSceneChoice" />
+      <H2>API</H2>
+      <PropsTable of="SignInSceneChoice" />
+    </>
+  );
+}
+
 export function EntryCardsPage() {
   return (
     <>

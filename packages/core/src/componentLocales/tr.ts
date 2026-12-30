@@ -201,6 +201,7 @@ export const tr: ComponentWords = {
     download: "İndir",
     saved: "Sakladım",
   },
+  signInScene: { label: "Oturum açma ekranı", plain: "Sade", paper: "Kâğıt kesme", grains: "Parçacıklar", glass: "Vitray" },
   signInSwitch: {
     title: "Giriş",
     label: "Giriş yapılmasını iste",

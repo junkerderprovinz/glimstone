@@ -218,6 +218,7 @@ export const uk: ComponentWords = {
     download: "Завантажити",
     saved: "Коди збережено",
   },
+  signInScene: { label: "Екран входу", plain: "Простий", paper: "Витинанка", grains: "Частинки", glass: "Вітраж" },
   signInSwitch: {
     title: "Вхід",
     label: "Вимагати вхід",

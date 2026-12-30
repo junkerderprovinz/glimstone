@@ -206,6 +206,7 @@ export const bg: ComponentWords = {
     download: "Изтегляне",
     saved: "Запазих ги",
   },
+  signInScene: { label: "Екран за вход", plain: "Изчистен", paper: "Изрязана хартия", grains: "Частици", glass: "Витраж" },
   signInSwitch: {
     title: "Вход",
     label: "Изисквай вход",

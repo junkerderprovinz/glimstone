@@ -201,6 +201,7 @@ export const fa: ComponentWords = {
     download: "بارگیری",
     saved: "نگه داشتم",
   },
+  signInScene: { label: "صفحهٔ ورود", plain: "ساده", paper: "کاغذبری", grains: "ذرات", glass: "شیشهٔ رنگی" },
   signInSwitch: {
     title: "ورود",
     label: "الزامی بودن ورود",

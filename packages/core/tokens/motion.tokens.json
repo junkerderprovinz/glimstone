@@ -568,6 +568,19 @@
         }
       }
     },
+    "motion-signin-reach": {
+      "$value": "1",
+      "$description": "How far a sign-in screen's picture answers the pointer. At 0 it stands still and the way into the app is a plain change of page.",
+      "$extensions": {
+        "org.glimstone": {
+          "modes": {
+            "wild": "1.25",
+            "off": "0",
+            "storm": "1.7"
+          }
+        }
+      }
+    },
     "motion-content-dur": {
       "$value": "120ms",
       "$type": "duration",

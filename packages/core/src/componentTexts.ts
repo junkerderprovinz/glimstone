@@ -41,6 +41,7 @@ import { autoBackupCardText, type AutoBackupCardText } from "./autoBackupCard.ts
 import { backupCardText, type BackupCardText } from "./backupCard.ts";
 import { encryptionCardText, type EncryptionCardText } from "./encryptionCard.ts";
 import { appPasswordCardText, type AppPasswordCardText } from "./appPasswordCard.ts";
+import type { SignInSceneText } from "./signInSceneChoice.ts";
 import type { SignInSwitchText } from "./signInTile.ts";
 import { settingsNavText, type SettingsNavText } from "./settingsNav.ts";
 import { listGroupText, type ListGroupText } from "./listGroup.ts";
@@ -134,6 +135,7 @@ export interface ComponentText {
   autoBackupCard: AutoBackupCardText;
   backupCard: BackupCardText;
   encryptionCard: EncryptionCardText;
+  signInScene: SignInSceneText;
   /** The words of the sign-in tile's switch that turns the sign-in off. */
   signInSwitch: SignInSwitchText;
   appPasswordCard: AppPasswordCardText;
@@ -198,6 +200,7 @@ export function componentText(lang: string): ComponentText {
     autoBackupCard: autoBackupCardText(w),
     backupCard: backupCardText(w),
     encryptionCard: encryptionCardText(w),
+    signInScene: w.signInScene,
     signInSwitch: w.signInSwitch,
     appPasswordCard: appPasswordCardText(w),
     versionCard: versionCardText(w.versionCard, code),

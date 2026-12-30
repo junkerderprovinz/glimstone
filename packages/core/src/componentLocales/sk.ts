@@ -213,6 +213,7 @@ export const sk: ComponentWords = {
     download: "Stiahnuť",
     saved: "Mám ich uložené",
   },
+  signInScene: { label: "Prihlasovacia obrazovka", plain: "Jednoduchá", paper: "Vystrihovaný papier", grains: "Častice", glass: "Vitráž" },
   signInSwitch: {
     title: "Prihlásenie",
     label: "Vyžadovať prihlásenie",

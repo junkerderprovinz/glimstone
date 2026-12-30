@@ -1251,6 +1251,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "sign-in-scene",
+        en: "Sign-in screen",
+        de: "Anmeldebildschirm",
+        proposal: true,
+        code: ["SignInSceneChoice", "SignInMark", "stageSignIn", "--motion-signin-reach", ".glim-scene-choice"],
+        components: ["SignInSceneChoice"],
+        text: {
+          en: "How the sign-in page looks: the plain card, or the app's logo in cut paper, in loose particles or in stained glass, with the form free beside it. The person picks one on the Look page.",
+          de: "Wie die Anmeldeseite aussieht: die schlichte Karte oder das Logo der App als Papierschnitt, aus losen Teilchen oder in buntem Glas, mit dem Formular frei daneben. Ausgesucht wird auf der Seite Aussehen.",
+        },
+      },
+      {
         id: "sign-in-settings",
         en: "Sign-in settings",
         de: "Anmeldeeinstellungen",

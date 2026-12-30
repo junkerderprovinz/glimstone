@@ -201,6 +201,7 @@ export const is: ComponentWords = {
     download: "Sækja",
     saved: "Ég hef vistað þá",
   },
+  signInScene: { label: "Innskráningarskjár", plain: "Einfaldur", paper: "Pappírsklipp", grains: "Agnir", glass: "Steint gler" },
   signInSwitch: {
     title: "Innskráning",
     label: "Krefjast innskráningar",

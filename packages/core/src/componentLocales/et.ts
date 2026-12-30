@@ -201,6 +201,7 @@ export const et: ComponentWords = {
     download: "Laadi alla",
     saved: "Olen need salvestanud",
   },
+  signInScene: { label: "Sisselogimiskuva", plain: "Lihtne", paper: "Paberilõige", grains: "Osakesed", glass: "Vitraaž" },
   signInSwitch: {
     title: "Sisselogimine",
     label: "Nõua sisselogimist",

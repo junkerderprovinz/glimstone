@@ -5,13 +5,17 @@ import {
   focusFirstField,
   passkeyOfferKey,
   resetBlocked,
+  sceneShows,
   signInShortHint,
   showRefusal,
   signInBlocked,
   signInStage,
+  stageSignIn,
   type ResetAnswer,
   type SignInAnswer,
   type SignInCardService,
+  type SignInMark,
+  type SignInScene,
   type SignInText,
 } from "@glimstone/core";
 import BrandMark from "./BrandMark.vue";
@@ -60,6 +64,10 @@ const props = withDefaults(
     idPrefix?: string;
     /** Puts the focus in the first empty field when the card opens. */
     autoFocus?: boolean;
+    /** The picture the page stands in, which the person picks with a SignInSceneChoice. The plain card without one. */
+    scene?: SignInScene;
+    /** The logo and the colours the picture is made of. Without it the card stays plain. */
+    mark?: SignInMark;
     /** `code` is set once the app asked for one, and `passkey` when a passkey started the sign-in. */
     onSignIn: (input: { password: string; code?: string; passkey: boolean }) => Promise<SignInAnswer>;
     onPasskey?: () => Promise<SignInAnswer>;
@@ -109,6 +117,7 @@ watch(
 );
 
 // Slots are not reactive, so the form in view is compared after every render.
+const page = shallowRef<HTMLElement | null>(null);
 const card = shallowRef<HTMLElement | null>(null);
 let shown = "";
 function follow() {
@@ -121,6 +130,16 @@ function follow() {
 onMounted(follow);
 onUpdated(follow);
 
+// Taken away before the card, so that the way in has a card to open from.
+let clear = () => {};
+function restage() {
+  clear();
+  clear = stageSignIn(page.value!, flow, props.scene, props.mark);
+}
+onMounted(restage);
+watch([() => props.scene, () => props.mark], restage, { flush: "post" });
+onBeforeUnmount(() => clear());
+
 watch(
   () => s.value.refusal?.count,
   (_, __, onCleanup) => {
@@ -132,7 +151,7 @@ watch(
 </script>
 
 <template>
-  <div data-glim="SignInCard" class="glim-signin">
+  <div ref="page" data-glim="SignInCard" :data-scene="sceneShows(scene, mark) ? scene : undefined" class="glim-signin">
     <div ref="card" class="glim-card glim-signin-card">
       <div class="glim-signin-head">
         <span v-if="logo || $slots.logo" class="glim-signin-logo" aria-hidden="true">

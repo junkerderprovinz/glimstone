@@ -217,6 +217,7 @@ export const it: ComponentWords = {
     download: "Scarica",
     saved: "Li ho salvati",
   },
+  signInScene: { label: "Schermata di accesso", plain: "Semplice", paper: "Carta ritagliata", grains: "Particelle", glass: "Vetrata" },
   signInSwitch: {
     title: "Accesso",
     label: "Richiedi l'accesso",

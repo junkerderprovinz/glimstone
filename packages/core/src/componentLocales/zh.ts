@@ -201,6 +201,7 @@ export const zh: ComponentWords = {
     download: "下载",
     saved: "我已保存好",
   },
+  signInScene: { label: "登录界面", plain: "简洁", paper: "剪纸", grains: "粒子", glass: "彩绘玻璃" },
   signInSwitch: {
     title: "登录",
     label: "需要登录",

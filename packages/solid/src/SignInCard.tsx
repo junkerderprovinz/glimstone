@@ -5,13 +5,17 @@ import {
   labelInside,
   passkeyOfferKey,
   resetBlocked,
+  sceneShows,
   signInShortHint,
   showRefusal,
   signInBlocked,
   signInStage,
+  stageSignIn,
   type SignInCardService,
   type SignInHandlers,
   type SignInLabelKeys,
+  type SignInMark,
+  type SignInScene,
   type SignInText,
 } from "@glimstone/core";
 import { Button } from "./Button.tsx";
@@ -74,6 +78,10 @@ export interface SignInCardProps extends SignInHandlers {
   idPrefix?: string;
   /** Puts the focus in the first empty field when the card opens. */
   autoFocus?: boolean;
+  /** The picture the page stands in, which the person picks with a SignInSceneChoice. The plain card without one. */
+  scene?: SignInScene;
+  /** The logo and the colours the picture is made of. Without it the card stays plain. */
+  mark?: SignInMark;
   /** Classes for the page around the card. */
   class?: string;
 }
@@ -107,7 +115,10 @@ export function SignInCard(props: SignInCardProps) {
   const id = (name: string) => `${own.idPrefix ?? ownId}-${name}`;
   const keys = () => ({ ...LABEL_KEYS, ...own.labelKeys });
   const eye = () => ({ show: own.text.show, hide: own.text.hide });
+  let page!: HTMLDivElement;
   let card!: HTMLDivElement;
+
+  createEffect(() => onCleanup(stageSignIn(page, flow, own.scene, own.mark)));
 
   const step = children(() => own.step);
   const stage = createMemo(() => (step() ? "step" : signInStage(s())));
@@ -154,7 +165,7 @@ export function SignInCard(props: SignInCardProps) {
   const back = () => <Button label={own.text.back} labelKey={keys().back} tone="subtle" data-signin="back" disabled={!!s().busy} onClick={flow.back} />;
 
   return (
-    <div data-glim="SignInCard" class={["glim-signin", own.class].filter(Boolean).join(" ")}>
+    <div ref={page} data-glim="SignInCard" data-scene={sceneShows(own.scene, own.mark) ? own.scene : undefined} class={["glim-signin", own.class].filter(Boolean).join(" ")}>
       <div ref={card} class="glim-card glim-signin-card">
         <div class="glim-signin-head">
           <Show when={own.logo}>

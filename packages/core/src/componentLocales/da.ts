@@ -201,6 +201,7 @@ export const da: ComponentWords = {
     download: "Download",
     saved: "Jeg har gemt dem",
   },
+  signInScene: { label: "Loginskærm", plain: "Enkel", paper: "Papirklip", grains: "Partikler", glass: "Glasmosaik" },
   signInSwitch: {
     title: "Login",
     label: "Kræv login",

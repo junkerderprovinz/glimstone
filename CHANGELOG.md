@@ -2,6 +2,24 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.4.11 - 2026-12-31
+
+**TL;DR:** The sign-in page can stand in a picture made of your app's own logo: cut paper, loose particles or stained glass. The plain card stays the default. Update the packages, then add your logo and the picker if you want your users to choose.
+
+## 🧩 Adopting apps
+
+- **Without a change of yours the sign-in page looks as before.**
+- **To offer the new screens, describe your logo once as a `SignInMark`**: the SVG with `data-sheet` on the parts that lie as paper sheets above the rest, the middle of its body, and five colours. Pass it as `mark` to `SignInCard` and to `SignInSceneChoice`.
+- **Put `SignInSceneChoice` on your Look page**, keep the choice in the browser and hand it to the card as `scene`.
+- **Load Bree Serif for the app's name.** Without it the name stands in the house font.
+- **Take the card out of the page once somebody is signed in**, as before. The opening plays by itself over your app, which takes clicks from the start.
+
+## ✨ Added
+
+- **Three sign-in screens for `SignInCard`**: `paper`, `grains` and `glass`. The logo stands still, the layers around it answer the pointer and every key, and nothing lies over the fields. A wrong password shows in the picture, and a sign-in opens the way into the app.
+- **`SignInSceneChoice`** shows the four screens as small pictures made of your own logo. Its words come in all 42 languages.
+- **`--motion-signin-reach`** says how far the pictures answer the pointer. At motion off and under reduced motion they stand still.
+
 ## 5.4.10 - 2026-12-30
 
 **TL;DR:** Windows with many fields can have tabs, short numbers get a narrow field, and `SavedSpace` shows what a shared store saves. Update the packages, then check the short numbers in your settings cards.

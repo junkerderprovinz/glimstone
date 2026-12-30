@@ -217,6 +217,7 @@ export const lt: ComponentWords = {
     download: "Atsisiųsti",
     saved: "Išsisaugojau",
   },
+  signInScene: { label: "Prisijungimo ekranas", plain: "Paprastas", paper: "Popieriaus karpinys", grains: "Dalelės", glass: "Vitražas" },
   signInSwitch: {
     title: "Prisijungimas",
     label: "Reikalauti prisijungimo",

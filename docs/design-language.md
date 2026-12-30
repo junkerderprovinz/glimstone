@@ -877,6 +877,46 @@ Every app with a login shows the same page before anything else. `SignInCard` is
 - [ ] The top edge at half the window's height less 14rem, at least 1rem, and still in every frame through a refusal, the code step and the reset form.
 - [ ] The reason above Sign in only on a refusal, with no line held open for it.
 
+## The sign-in screens
+
+The plain card is one of four sign-in screens. In the other three the app's logo stands large in a picture that fills the page, and the form lies free beside it. `SignInCard` draws them with `scene` and `mark`, and `SignInSceneChoice` lets somebody pick one in the settings.
+
+| Scene | What it shows |
+|---|---|
+| `plain` | The card on the ground colour, as "The sign-in card" describes it. |
+| `paper` | The logo cut from paper, sheet upon sheet, in the middle of larger sheets in the app's colours. |
+| `grains` | The logo out of loose particles that gather as the page opens and drift apart around the pointer. |
+| `glass` | The logo on a disc with a gold rim, in a window of stained glass that is golden around it, takes the app's colours further out and breaks into shards towards the form. |
+
+- **Only the look changes.** The fields, the code step, the reset form, the focus and every refusal work as in the plain card, and the same slots hold the app's own parts. The card's fill, edge and shadow go, and the plain card's centred logo gives way to the one in the picture.
+- **The logo never moves under the pointer.** The sheets, the shards and the particles around it do, each by itself and by enough to see, and what moves runs past the edge of the picture. A logo that dodges the pointer reads as a mistake.
+- **The logo stands with the middle of its body in the middle of the picture.** The body is the round or shield-shaped part. A sword tip that sticks out of it does not count, so the app says where the middle lies (`middle`).
+- **Nothing of the picture lies over the form.** Sheets, shards and particles end before the fields begin, at every width and in every step of the form.
+- **No outlines and no paper grain.** Shadows and shades alone tell one sheet from the next.
+- **The logo stands on the left and the form on the right in every language**, since the picture is not a reading order. From 700 pixels down the form stands at the bottom, under the logo.
+- **The app's name is set in Bree Serif**, the typeface of the house's banners, large above the fields. It starts at the fields' edge on a wide page and is centred on a narrow one. An app that does not load Bree Serif gets the house font.
+- **The ground stays the page's own** in light, dark and OLED. In the paper cut the outermost sheet is that ground, and the form stands on it.
+- **Every key sends a small wave through the picture, and a refusal shakes the form**, along with the button that shakes in every sign-in card. For about a second the paper and the glass turn red, the sheets of the logo slip apart, and the particles fall and come back.
+- **A sign-in opens the way into the app.** The picture stays over the app for about a second and gives it free: the hole in the paper grows, the particles blow away, the glass flies past. Nothing waits for it, because the app is already there and takes clicks and keys. An app does nothing for this but take the card out of the page once the person is in.
+- **`--motion-signin-reach` says how far the picture answers the pointer**, 1 at subtle and more above it. At off and under reduced motion the picture stands still from the first frame, and the app appears without the opening.
+- **The picture rests after three minutes** without a key or a movement of the pointer, and goes on with the next one. A login page stays open for days on some screens.
+- **`plain` is the default**, and an app without a `mark` always shows it. The choice stands on the Look page and is kept in the browser with the other settings of the look, because the sign-in page has no account to ask yet.
+- **The picker shows each screen in small, made of the app's own logo**, in the page's own theme and accent. It is one tab stop, and the arrow keys move the choice.
+
+What an app brings is one `SignInMark`: the logo as SVG with its paper sheets marked (`data-sheet`), the middle of its body, and five of its colours from the darkest to its brightest metal. The picture is hidden from assistive technology, and the app's name stays the page's heading.
+
+### The sign-in screens' checklist
+
+- [ ] One `SignInMark` for the card and the picker, with the logo's sheets marked and its middle set where something sticks out.
+- [ ] The picker on the Look page, `plain` until somebody picks another, kept in the browser and read before the first frame of the sign-in page.
+- [ ] Bree Serif loaded for the app's name.
+- [ ] The logo still under the pointer in all three pictures, with the layers around it moving.
+- [ ] Nothing of the picture over the fields at 1920, 1280, 760 and 390 pixels, in the code step and in the reset form.
+- [ ] Light, dark and OLED, each with the page's own ground.
+- [ ] A wrong password shows in the picture and shakes the form, and the reason stands above Sign in.
+- [ ] A sign-in opens the way into the app, and the app takes a click at once.
+- [ ] A still picture at motion off and under reduced motion.
+
 ## The sign-in tile
 
 The settings of the kit's sign-in stand in one tile, "Sign-in", in every app. `SignInTile` draws its cards and `SignInReauthWindow` asks for the password when a change wants a fresh sign-in. The flow behind both lives in the core (`createSignInTileFlow`): it reads what the cards show through the client, sends every change there and reads again after every change the client reports, so two tiles on one page never disagree. The app hands in the client, the identity catalog, its words and where its toasts go.

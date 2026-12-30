@@ -211,6 +211,7 @@ export const gl: ComponentWords = {
     download: "Descargar",
     saved: "Xa os gardei",
   },
+  signInScene: { label: "Pantalla de inicio de sesión", plain: "Sinxela", paper: "Papel recortado", grains: "Partículas", glass: "Vidreira" },
   signInSwitch: {
     title: "Inicio de sesión",
     label: "Esixir inicio de sesión",

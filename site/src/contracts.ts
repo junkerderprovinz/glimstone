@@ -1148,6 +1148,20 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "signin-width", when: "The window is wide, or a phone's", then: "The card is 24rem wide, and on a phone it fills the width with 16px either side." },
     ],
   },
+  SignInSceneChoice: {
+    pattern: { name: "Radio Group", url: `${APG}radio/` },
+    rows: [
+      { id: "scene-radio", when: "It shows", then: "The plain card, the paper cut, the particles and the stained glass stand as one radio group with a name, each tile named by its screen, and the chosen one is checked." },
+      { id: "scene-keys", keys: ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"], when: "A tile has the focus", then: "The arrow keys choose the next or the previous screen round the row and move the focus with it, left and right in the reading direction." },
+      { id: "scene-tiles", when: "It shows, or the theme changes", then: "Every tile carries a small picture of its screen, painted with the app's own logo in the theme that is on." },
+      { id: "scene-form", when: "A SignInCard has one of the three pictures", then: "The app's name stays the page's heading and the form works as on the plain card. It lies without a card beside the picture, and the logo above the name is gone." },
+      { id: "scene-phone", when: "The page is narrower than 700 pixels", then: "The form stands at the bottom, the logo above it shrinks to the room that is left, and a form taller than the page scrolls." },
+      { id: "scene-clear", when: "The picture stands still", then: "Nothing of it lies under the name, the fields or the buttons." },
+      { id: "scene-refused", when: "The app refuses a password", then: "The form shakes once with the picture. At motion off nothing moves." },
+      { id: "scene-open", when: "The app lets the person in and takes the card away", then: "The picture opens over the app, lets every press through and is gone within two seconds. The copy of the form in it holds no password." },
+      { id: "scene-still", when: "Motion is off, or the system asks for reduced motion", then: "The picture is there at once and never changes, and the app replaces it without a way in between." },
+    ],
+  },
   SignInTile: {
     rows: [
       { id: "signin-tile-password-hint", when: "The account has a password", then: "Its row is one line, and the (i) beside its name says how long a good password is and that changing it ends every other session." },

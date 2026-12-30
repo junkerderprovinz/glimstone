@@ -208,6 +208,7 @@ export const cs: ComponentWords = {
     download: "Stáhnout",
     saved: "Mám je uložené",
   },
+  signInScene: { label: "Přihlašovací obrazovka", plain: "Jednoduchá", paper: "Vystřihovaný papír", grains: "Částice", glass: "Vitráž" },
   signInSwitch: {
     title: "Přihlašování",
     label: "Vyžadovat přihlášení",

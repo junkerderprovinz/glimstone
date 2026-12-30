@@ -211,6 +211,7 @@ export const el: ComponentWords = {
     download: "Λήψη",
     saved: "Τους φύλαξα",
   },
+  signInScene: { label: "Οθόνη σύνδεσης", plain: "Απλή", paper: "Χαρτοκοπτική", grains: "Σωματίδια", glass: "Βιτρό" },
   signInSwitch: {
     title: "Σύνδεση",
     label: "Να απαιτείται σύνδεση",

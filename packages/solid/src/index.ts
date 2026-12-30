@@ -81,6 +81,7 @@ export * from "./Sheet.tsx";
 export * from "./SidebarRow.tsx";
 export * from "./SignInCard.tsx";
 export * from "./SignInReauthWindow.tsx";
+export * from "./SignInSceneChoice.tsx";
 export * from "./SignInTile.tsx";
 export * from "./NotifyCard.tsx";
 export * from "./RelayCard.tsx";

@@ -1,17 +1,21 @@
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import {
   createSignInFlow,
   focusFirstField,
   labelInside,
   passkeyOfferKey,
   resetBlocked,
+  sceneShows,
   signInShortHint,
   showRefusal,
   signInBlocked,
   signInStage,
+  stageSignIn,
   type SignInCardService,
   type SignInHandlers,
   type SignInLabelKeys,
+  type SignInMark,
+  type SignInScene,
   type SignInText,
 } from "@glimstone/core";
 import { Button } from "./Button.tsx";
@@ -74,6 +78,10 @@ export interface SignInCardProps extends SignInHandlers {
   idPrefix?: string;
   /** Puts the focus in the first empty field when the card opens. */
   autoFocus?: boolean;
+  /** The picture the page stands in, which the person picks with a SignInSceneChoice. The plain card without one. */
+  scene?: SignInScene;
+  /** The logo and the colours the picture is made of. Without it the card stays plain. */
+  mark?: SignInMark;
   /** Classes for the page around the card. */
   className?: string;
 }
@@ -117,6 +125,8 @@ export function SignInCard({
   labelKeys,
   idPrefix,
   autoFocus = true,
+  scene,
+  mark,
   className,
   ...handlers
 }: SignInCardProps) {
@@ -128,7 +138,11 @@ export function SignInCard({
   const id = (name: string) => `${idPrefix ?? ownId}-${name}`;
   const keys = { ...LABEL_KEYS, ...labelKeys };
   const eye = { show: text.show, hide: text.hide };
+  const page = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
+
+  // Before the paint, and gone while the card still stands, or the way in has nothing to open from.
+  useLayoutEffect(() => stageSignIn(page.current!, flow, scene, mark), [scene, mark?.svg]);
 
   const stage = step ? "step" : signInStage(s);
   const opened = useRef(false);
@@ -162,7 +176,7 @@ export function SignInCard({
   const back = <Button label={text.back} labelKey={keys.back} tone="subtle" data-signin="back" disabled={!!s.busy} onClick={flow.back} />;
 
   return (
-    <div data-glim="SignInCard" className={["glim-signin", className].filter(Boolean).join(" ")}>
+    <div ref={page} data-glim="SignInCard" data-scene={sceneShows(scene, mark) ? scene : undefined} className={["glim-signin", className].filter(Boolean).join(" ")}>
       <div ref={card} className="glim-card glim-signin-card">
         <div className="glim-signin-head">
           {logo && (

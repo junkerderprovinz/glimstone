@@ -236,6 +236,7 @@ export const ar: ComponentWords = {
     download: "تنزيل",
     saved: "حفظتها",
   },
+  signInScene: { label: "شاشة تسجيل الدخول", plain: "بسيطة", paper: "ورق مقصوص", grains: "جسيمات", glass: "زجاج ملوّن" },
   signInSwitch: {
     title: "تسجيل الدخول",
     label: "طلب تسجيل الدخول",

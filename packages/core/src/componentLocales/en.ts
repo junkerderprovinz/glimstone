@@ -201,6 +201,7 @@ export const en: ComponentWords = {
     download: "Download",
     saved: "I've saved them",
   },
+  signInScene: { label: "Sign-in screen", plain: "Plain", paper: "Paper cut", grains: "Particles", glass: "Stained glass" },
   signInSwitch: {
     title: "Sign-in",
     label: "Require sign-in",

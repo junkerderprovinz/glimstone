@@ -10402,6 +10402,178 @@ test.describe("RelayCard", () => {
   });
 });
 
+test.describe("SignInSceneChoice", () => {
+  const demo = (page: Page) => stage(page, "SignInSceneChoiceBasic");
+  const row = (page: Page) => demo(page).getByRole("radiogroup", { name: "Sign-in screen" });
+  const signIn = (page: Page) => demo(page).locator(".glim-signin");
+  const password = (page: Page) => demo(page).getByLabel("Password", { exact: true });
+  const pick = (page: Page, name: string) => row(page).getByRole("radio", { name }).click();
+  // The app's page the way an app shows it, over the whole window.
+  const fill = (page: Page) =>
+    page.addStyleTag({ content: ".scene-demo-page { position: fixed !important; inset: 0; z-index: 60; border-radius: 0 !important; } .scene-demo-page > * { height: 100dvh !important; }" });
+  // Whether any pixel of the picture under the form differs from the page's ground.
+  const under = (page: Page) =>
+    signIn(page).evaluate((page) => {
+      const canvas = page.querySelector<HTMLCanvasElement>(".glim-signin-scene-canvas")!;
+      const frame = canvas.getBoundingClientRect();
+      const scale = canvas.width / frame.width;
+      const probe = document.createElement("canvas").getContext("2d")!;
+      probe.fillStyle = getComputedStyle(page).backgroundColor;
+      probe.fillRect(0, 0, 1, 1);
+      const ground = probe.getImageData(0, 0, 1, 1).data;
+      return [...page.querySelectorAll(".glim-signin-name, .glim-signin-form > *")].some((el) => {
+        const r = el.getBoundingClientRect();
+        const x = Math.max(0, r.x - frame.x);
+        const y = Math.max(0, r.y - frame.y);
+        const data = canvas.getContext("2d")!.getImageData(x * scale, y * scale, Math.min(r.width, frame.width - x) * scale, r.height * scale).data;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3]! > 8 && [0, 1, 2].some((c) => Math.abs(data[i + c]! - ground[c]!) * (data[i + 3]! / 255) > 10)) return true;
+        }
+        return false;
+      });
+    });
+  const painted = (page: Page) => expect.poll(() => signIn(page).evaluate((el) => el.querySelector<HTMLCanvasElement>(".glim-signin-scene-canvas")?.getContext("2d")!.getImageData(0, 0, 400, 400).data.some((v) => v > 0))).toBe(true);
+
+  test("[scene-radio] four screens as one radio group with the chosen one checked", async ({ page }) => {
+    await open(page, "/components/sign-in-scene");
+    await expect(row(page).getByRole("radio")).toHaveText(["Plain", "Paper cut", "Particles", "Stained glass"]);
+    await expect(row(page).getByRole("radio", { checked: true })).toHaveText("Paper cut");
+    await pick(page, "Stained glass");
+    await expect(row(page).getByRole("radio", { checked: true })).toHaveText("Stained glass");
+    await expect(signIn(page)).toHaveAttribute("data-scene", "glass");
+    await pick(page, "Plain");
+    await expect(signIn(page)).not.toHaveAttribute("data-scene");
+    await expect(signIn(page).locator(".glim-signin-scene")).toHaveCount(0);
+  });
+
+  test("[scene-keys] the arrow keys choose round the row", async ({ page }) => {
+    await open(page, "/components/sign-in-scene");
+    await row(page).getByRole("radio", { name: "Paper cut" }).focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(row(page).getByRole("radio", { name: "Particles" })).toBeFocused();
+    await expect(row(page).getByRole("radio", { checked: true })).toHaveText("Particles");
+    for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowRight");
+    await expect(row(page).getByRole("radio", { name: "Plain" })).toBeFocused();
+  });
+
+  test("[scene-tiles] every tile carries a picture that follows the theme", async ({ page }) => {
+    await open(page, "/components/sign-in-scene", { theme: "dark" });
+    const corners = () =>
+      row(page).evaluate((el) => [...el.querySelectorAll("canvas")].map((c) => (c.width === 640 ? c.getContext("2d")!.getImageData(630, 350, 1, 1).data.slice(0, 3).reduce((a, b) => a + b) : -1)));
+    await expect.poll(async () => (await corners()).every((v) => v >= 0 && v < 200)).toBe(true);
+    await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
+    await expect.poll(async () => (await corners()).every((v) => v > 600)).toBe(true);
+  });
+
+  test("[scene-form] the name stays the heading and the form lies free beside the picture", async ({ page }) => {
+    await open(page, "/components/sign-in-scene");
+    await fill(page);
+    const name = signIn(page).getByRole("heading", { level: 1, name: "GlimStone" });
+    await expect(name).toBeVisible();
+    const card = signIn(page).locator(".glim-signin-card");
+    expect(await card.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+    const logo = await signIn(page).locator(".glim-signin-scene-logo").boundingBox();
+    const form = await card.boundingBox();
+    expect(logo!.x + logo!.width).toBeLessThan(form!.x);
+    await password(page).fill("wrong");
+    await signIn(page).getByRole("button", { name: "Sign in" }).click();
+    await expect(signIn(page).getByRole("alert")).toHaveText("That password is not right");
+  });
+
+  test("[scene-phone] the logo makes room for the form, and a tall form scrolls", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 });
+    await open(page, "/components/sign-in-scene", { motion: "off" });
+    await fill(page);
+    const logo = () => signIn(page).locator(".glim-signin-scene-logo").boundingBox();
+    const name = () => signIn(page).locator(".glim-signin-name").boundingBox();
+    const before = (await logo())!;
+    expect(before.y + before.height).toBeLessThanOrEqual((await name())!.y);
+    await signIn(page).getByRole("button", { name: "Forgot password?" }).click();
+    await expect.poll(async () => (await logo())!.height).toBeLessThan(before.height);
+    const after = (await logo())!;
+    expect(after.y + after.height).toBeLessThanOrEqual((await name())!.y);
+    await page.setViewportSize({ width: 390, height: 360 });
+    await signIn(page).getByRole("button", { name: "Back" }).scrollIntoViewIfNeeded();
+    await expect(signIn(page).getByRole("button", { name: "Back" })).toBeInViewport();
+    await signIn(page).locator(".glim-signin-name").scrollIntoViewIfNeeded();
+    await expect(signIn(page).locator(".glim-signin-name")).toBeInViewport();
+  });
+
+  test("[scene-clear] nothing of a still picture lies under the form", async ({ page }) => {
+    await open(page, "/components/sign-in-scene", { motion: "off" });
+    await fill(page);
+    for (const size of [{ width: 1280, height: 720 }, { width: 820, height: 1100 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(size);
+      for (const scene of ["Paper cut", "Stained glass"]) {
+        await row(page).getByRole("radio", { name: scene }).evaluate((el: HTMLElement) => el.click());
+        await painted(page);
+        expect(await under(page), `${scene} at ${size.width}`).toBe(false);
+      }
+    }
+  });
+
+  test("[scene-refused] a refusal shakes the form, and at motion off nothing moves", async ({ page }) => {
+    for (const motion of ["wild", "off"] as const) {
+      await open(page, "/components/sign-in-scene", { motion });
+      await painted(page);
+      await password(page).fill("wrong");
+      const shaken = signIn(page).evaluate(
+        (el) =>
+          new Promise<boolean>((done) => {
+            const until = performance.now() + 700;
+            const look = () => {
+              const on = el.querySelector(".glim-signin-form")!.getAnimations().length > 0;
+              if (on || performance.now() > until) done(on);
+              else requestAnimationFrame(look);
+            };
+            look();
+          }),
+      );
+      await signIn(page).getByRole("button", { name: "Sign in" }).click();
+      expect(await shaken).toBe(motion === "wild");
+    }
+  });
+
+  test("[scene-open] the picture opens over the app, lets presses through and goes", async ({ page }) => {
+    await open(page, "/components/sign-in-scene");
+    await painted(page);
+    await password(page).fill("letmein");
+    const copy = page.evaluate(
+      () =>
+        new Promise<{ typed: string[]; pointer: string }>((done) => {
+          new MutationObserver((_, watch) => {
+            const over = document.querySelector<HTMLElement>(".glim-signin-opening");
+            if (!over) return;
+            watch.disconnect();
+            done({ typed: [...over.querySelectorAll("input")].map((i) => i.value), pointer: getComputedStyle(over).pointerEvents });
+          }).observe(document.body, { childList: true });
+        }),
+    );
+    await signIn(page).getByRole("button", { name: "Sign in" }).click();
+    expect(await copy).toEqual({ typed: ["•••••••"], pointer: "none" });
+    await expect(page.locator(".glim-signin-opening")).toHaveCount(0, { timeout: 2500 });
+    await demo(page).getByRole("button", { name: "Sign out" }).click();
+    await expect(password(page)).toBeVisible();
+  });
+
+  test("[scene-still] at motion off and under reduced motion the picture stands and the app follows at once", async ({ page }) => {
+    for (const calm of [false, true]) {
+      if (calm) await page.emulateMedia({ reducedMotion: "reduce" });
+      await open(page, "/components/sign-in-scene", calm ? {} : { motion: "off" });
+      await painted(page);
+      const shot = () => signIn(page).evaluate((el) => el.querySelector<HTMLCanvasElement>(".glim-signin-scene-canvas")!.toDataURL());
+      const before = await shot();
+      await page.mouse.move(500, 500);
+      await page.waitForTimeout(200);
+      expect((await shot()) === before).toBe(true);
+      await password(page).fill("letmein");
+      await signIn(page).getByRole("button", { name: "Sign in" }).click();
+      await expect(demo(page).getByRole("button", { name: "Sign out" })).toBeVisible();
+      await expect(page.locator(".glim-signin-opening")).toHaveCount(0);
+    }
+  });
+});
+
 test.describe("SignInTile", () => {
   const demo = (page: Page, name = "SignInTileBasic") => stage(page, name);
   const cardOf = (page: Page, card: string, name?: string) => demo(page, name).locator(`[data-signin-card="${card}"]`);

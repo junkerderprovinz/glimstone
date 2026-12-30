@@ -217,6 +217,7 @@ export const ro: ComponentWords = {
     download: "Descarcă",
     saved: "Le-am salvat",
   },
+  signInScene: { label: "Ecran de conectare", plain: "Simplu", paper: "Hârtie decupată", grains: "Particule", glass: "Vitraliu" },
   signInSwitch: {
     title: "Conectare",
     label: "Cere conectarea",

@@ -212,6 +212,7 @@ export const lv: ComponentWords = {
     download: "Lejupielādēt",
     saved: "Esmu saglabājis",
   },
+  signInScene: { label: "Pierakstīšanās ekrāns", plain: "Vienkāršs", paper: "Papīra griezums", grains: "Daļiņas", glass: "Vitrāža" },
   signInSwitch: {
     title: "Pierakstīšanās",
     label: "Prasīt pierakstīšanos",

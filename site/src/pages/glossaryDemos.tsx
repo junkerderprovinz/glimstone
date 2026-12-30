@@ -53,6 +53,7 @@ import {
   Sheet,
   SidebarRow,
   SignInCard,
+  SignInSceneChoice,
   SkeletonRow,
   StatusSummary,
   SubCard,
@@ -74,9 +75,10 @@ import {
 import { Combobox } from "@glimstone/react/Combobox";
 import { Select } from "@glimstone/react/Select";
 import { Slider } from "@glimstone/react/Slider";
-import { COFFEE_BUTTON_SVG, componentText, fortressText, LINUX_SVG, MAIL_SVG, MANUAL_SVG, type FortressPermission, type SignInText, watchButtonRowFit } from "@glimstone/core";
+import { COFFEE_BUTTON_SVG, componentText, fortressText, LINUX_SVG, MAIL_SVG, MANUAL_SVG, type FortressPermission, type SignInScene, type SignInText, watchButtonRowFit } from "@glimstone/core";
 import { SERVICE_MARKS } from "@glimstone/core/serviceMarks";
 import logo from "../../../.github/assets/logo.svg?url";
+import { GLIMSTONE_MARK } from "../signInMark";
 import { Glyph } from "../glyph";
 import { APPS, HOME, household, instancesTab, OPEN_APPS, PERMISSIONS, STATUS_LOG, STATUS_REPORT } from "../fortressData";
 import { SERVERS, TOGETHER } from "../savedSpaceData";
@@ -1380,6 +1382,12 @@ function SignInDemo() {
   );
 }
 
+function SignInSceneDemo() {
+  const lang = useContext(LangContext);
+  const [scene, setScene] = useState<SignInScene>("plain");
+  return <SignInSceneChoice value={scene} onChange={setScene} mark={GLIMSTONE_MARK} text={componentText(lang).signInScene} />;
+}
+
 function FieldErrorDemo() {
   const t = useT();
   const [port, setPort] = useState("80800");
@@ -1920,6 +1928,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "menu-bar": MenuBarDemo,
   "sidebar-row": SidebarDemo,
   "sign-in-card": SignInDemo,
+  "sign-in-scene": SignInSceneDemo,
   toast: ToastDemo,
   shake: ShakeDemo,
   "progress-bar": ProgressDemo,

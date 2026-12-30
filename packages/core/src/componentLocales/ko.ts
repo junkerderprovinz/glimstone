@@ -201,6 +201,7 @@ export const ko: ComponentWords = {
     download: "다운로드",
     saved: "보관했습니다",
   },
+  signInScene: { label: "로그인 화면", plain: "기본", paper: "종이 공예", grains: "입자", glass: "스테인드글라스" },
   signInSwitch: {
     title: "로그인",
     label: "로그인 필수",

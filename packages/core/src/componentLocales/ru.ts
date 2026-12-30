@@ -218,6 +218,7 @@ export const ru: ComponentWords = {
     download: "Скачать",
     saved: "Коды сохранены",
   },
+  signInScene: { label: "Экран входа", plain: "Простой", paper: "Вырезка из бумаги", grains: "Частицы", glass: "Витраж" },
   signInSwitch: {
     title: "Вход",
     label: "Требовать вход",

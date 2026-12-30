@@ -206,6 +206,7 @@ export const eu: ComponentWords = {
     download: "Deskargatu",
     saved: "Gorde ditut",
   },
+  signInScene: { label: "Saioa hasteko pantaila", plain: "Soila", paper: "Paper moztua", grains: "Partikulak", glass: "Beirate koloreduna" },
   signInSwitch: {
     title: "Saio-hasiera",
     label: "Eskatu saioa hastea",

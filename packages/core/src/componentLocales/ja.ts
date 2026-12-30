@@ -201,6 +201,7 @@ export const ja: ComponentWords = {
     download: "ダウンロード",
     saved: "保管しました",
   },
+  signInScene: { label: "サインイン画面", plain: "シンプル", paper: "切り絵", grains: "粒子", glass: "ステンドグラス" },
   signInSwitch: {
     title: "ログイン",
     label: "ログインを必須にする",

@@ -206,6 +206,7 @@ export const vi: ComponentWords = {
     download: "Tải xuống",
     saved: "Tôi đã lưu lại",
   },
+  signInScene: { label: "Màn hình đăng nhập", plain: "Đơn giản", paper: "Cắt giấy", grains: "Hạt", glass: "Kính màu" },
   signInSwitch: {
     title: "Đăng nhập",
     label: "Yêu cầu đăng nhập",

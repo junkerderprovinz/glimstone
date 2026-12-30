@@ -213,6 +213,7 @@ export const pl: ComponentWords = {
     download: "Pobierz",
     saved: "Mam je zapisane",
   },
+  signInScene: { label: "Ekran logowania", plain: "Prosty", paper: "Wycinanka", grains: "Cząsteczki", glass: "Witraż" },
   signInSwitch: {
     title: "Logowanie",
     label: "Wymagaj logowania",

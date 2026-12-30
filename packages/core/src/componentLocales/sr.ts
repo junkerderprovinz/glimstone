@@ -212,6 +212,7 @@ export const sr: ComponentWords = {
     download: "Преузми",
     saved: "Кодови су сачувани",
   },
+  signInScene: { label: "Екран за пријаву", plain: "Једноставан", paper: "Исечен папир", grains: "Честице", glass: "Витраж" },
   signInSwitch: {
     title: "Пријава",
     label: "Захтевај пријаву",

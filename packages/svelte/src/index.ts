@@ -92,6 +92,7 @@ export { default as SidebarRow, type SidebarCount, type SidebarRowProps } from "
 export { default as SignInCard, type ResetAnswer, type SignInAnswer, type SignInCardProps, type SignInCardService, type SignInLabelKeys, type SignInText } from "./SignInCard.svelte";
 export { default as SignInField, type SignInFieldProps } from "./SignInField.svelte";
 export { default as SignInReauthWindow, type SignInReauthText, type SignInReauthWindowProps } from "./SignInReauthWindow.svelte";
+export { default as SignInSceneChoice, type SignInSceneChoiceProps } from "./SignInSceneChoice.svelte";
 export { default as SignInTile, type SignInTileCard, type SignInTileLabelKeys, type SignInTileProps, type SignInTileText } from "./SignInTile.svelte";
 export { default as NotifyCard, type NotifyCardLabelKeys, type NotifyCardProps, type NotifyCardText } from "./NotifyCard.svelte";
 export { default as RelayCard, type RelayCardProps, type RelayCardText, type RelayForm, type RelayRoute, type RelayUsage } from "./RelayCard.svelte";

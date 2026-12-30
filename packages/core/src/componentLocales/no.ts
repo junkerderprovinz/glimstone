@@ -206,6 +206,7 @@ export const no: ComponentWords = {
     download: "Last ned",
     saved: "Jeg har lagret dem",
   },
+  signInScene: { label: "Påloggingsskjerm", plain: "Enkel", paper: "Papirklipp", grains: "Partikler", glass: "Glassmaleri" },
   signInSwitch: {
     title: "Innlogging",
     label: "Krev innlogging",
