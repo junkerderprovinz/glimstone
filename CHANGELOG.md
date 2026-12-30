@@ -2,6 +2,39 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.4.9 - 2026-12-30
+
+**TL;DR:** The small house pictures come to rest and save power, sections in a window lie flat, and there is a new `TextButton` for words that act. Update the packages, then look through your windows once.
+
+## 🧩 Adopting apps
+
+- **Look through your windows and sheets.** A `SubCard` in one has no box any more, and `EntryCards` have a line between them. Drop any style of your own that did the same.
+- **Replace a bare text link such as "Forgot password?" with `TextButton`.** It draws a button, or a link once it has an `href`.
+- **On a page with several instance groups, set `headed` on `InstanceGroup`**, so each title shows over its cards in a wide window.
+- **For a question with a list of files, pass `size: "large"`** to `ConfirmDialog` or the `confirm` call.
+- **Read the (i) on your picker tiles once more.** One that only says the service's name in other words goes.
+
+## ✨ Added
+
+- **`TextButton`**, for what people seldom need. Its words show in every label mode, and it can be busy or disabled.
+- **An (i) at the name of a `ConnectionRow`**, given as `hint`.
+- **`resetCodePlaceholder` for the reset field of `SignInCard`.** Leave it empty where the field takes a recovery code besides the one from the log.
+- **Wide questions.** `size` makes a confirm window 720px wide, enough for long file paths.
+
+## 🎨 Design
+
+- **The house pictures move in short rounds** and stand still after about three minutes. Four of them used to keep up to a quarter of a processor core busy.
+- **No cards inside windows.** The window is the card, and its sections are headings with their rows under them.
+- **The password row in the sign-in tile explains itself in an (i)** instead of a grey line.
+
+## 🐛 Fixed
+
+- **A confirm button keeps its size while it asks.** A short "Really?" used to shrink it, so the second click could miss.
+- **The tour no longer cuts off what it points at.** A step near the top or bottom edge scrolls to the middle first.
+- **The (i) on a lit tile stays readable** on every brand colour.
+- **The (i) on the GlimStone row of the components card is a whole sentence**, in all 42 languages.
+- **The coffee window tells the provider nothing about the page it opened on.**
+
 ## 5.4.8 - 2026-12-29
 
 **TL;DR:** An app can keep one set of recovery codes for everything: a forgotten password, a missing phone and its encrypted settings. After the update, set `oneSetOfCodes` on `SignInTile` and `EncryptionCard` if your app works that way. Otherwise there is nothing to change.

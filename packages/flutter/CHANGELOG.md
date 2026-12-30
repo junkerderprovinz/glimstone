@@ -1,3 +1,7 @@
+## 5.4.9
+
+- No changes for Flutter. On the web and in Compose, the house pictures come to rest after about three minutes.
+
 ## 5.4.8
 
 - No changes for Flutter. On the web, an app can keep one set of recovery codes.
