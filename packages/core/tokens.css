@@ -6845,7 +6845,7 @@
     background-color: var(--accent);
     background-image: var(--light-sheen);
     color: var(--accent-contrast);
-    font-weight: 600;
+    font-weight: var(--font-weight-strong);
     box-shadow: var(--elevation-accent), var(--light-halo);
   }
   .glim-sel .glim-sel-seg.glim-active:not(:disabled):hover { background-color: var(--accent-hover); }

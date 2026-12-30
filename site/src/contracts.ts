@@ -676,6 +676,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "wtabs-panel", when: "A window holds tabs", then: "The strip is a tablist, and the fields of the open tab are its panel, named by that tab." },
       { id: "wtabs-hint", when: "The window's hint changes with the tab", then: "The (i) in the notch explains the open tab, and the window's name stays its title." },
       { id: "wtabs-height", when: "A short tab follows a long one on a wide screen", then: "The window keeps its height." },
+      { id: "wtabs-words", when: "Any tab is chosen", then: "Its name shows in full in the bolder weight, and the strip keeps its width." },
     ],
   },
   Window: {

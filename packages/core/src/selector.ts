@@ -358,11 +358,14 @@ const segmentsOf = (track: HTMLElement) => Array.from(track.querySelectorAll<HTM
  * style back straight after. The label is a floor rather than the width, so a
  * glyph segment keeps the square the stylesheet gives it. The width comes from
  * the computed style, since a window's scale-in animation shrinks the bounding
- * box.
+ * box. `chosen` reads every segment in the bolder weight of the chosen one.
  */
-export function measureSegments(segs: HTMLElement[]): number[] {
+export function measureSegments(segs: HTMLElement[], chosen = false): number[] {
   const own = segs.map((s) => s.style.cssText);
-  for (const s of segs) Object.assign(s.style, { flex: "none", minWidth: "max-content", maxWidth: "none" });
+  for (const s of segs) {
+    Object.assign(s.style, { flex: "none", minWidth: "max-content", maxWidth: "none" });
+    if (chosen) s.style.fontWeight = "var(--font-weight-strong)";
+  }
   const oneLine = segs.map((s) => parseFloat(getComputedStyle(s).width));
   segs.forEach((s, i) => (s.style.cssText = own[i]!));
   return oneLine;
@@ -418,7 +421,7 @@ export function watchSelectorFit(
     // not size the track. The row then takes all the room it asks for, and the
     // track hands that width to the box.
     const open = room > 0 ? room : Infinity;
-    const pinned = pinWidth ? Math.min(Math.max(...oneLine), MAX_PINNED_WIDTH) : 0;
+    const pinned = pinWidth ? Math.min(Math.max(...measureSegments(segs, true)), MAX_PINNED_WIDTH) : 0;
     const words = canSqueeze ? measureWords(track, segs) : null;
     const fits = segmentFit(open, pinned || null, oneLine, gap, words, canList);
     const alone = fits.fit === "squeezed" ? measureGlyph(track, segs) * segs.length : 0;

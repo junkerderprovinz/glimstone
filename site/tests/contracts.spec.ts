@@ -3945,6 +3945,22 @@ test.describe("WindowTabs", () => {
     await expect(server.getByRole("tabpanel", { name: "Alerts" })).toBeVisible();
     expect(await height()).toBe(long);
   });
+
+  test("[wtabs-words] every tab shows its whole name when it is chosen", async ({ page }) => {
+    const server = await openServer(page);
+    const strip = server.getByRole("tablist");
+    const width = (await strip.boundingBox())!.width;
+    for (const tab of await strip.getByRole("tab").all()) {
+      await tab.click();
+      const missing = await tab.locator("[data-sel-label]").evaluate((label) => {
+        const words = document.createRange();
+        words.selectNodeContents(label);
+        return words.getBoundingClientRect().width - label.getBoundingClientRect().width;
+      });
+      expect(missing).toBeLessThan(0.1);
+      expect((await strip.boundingBox())!.width).toBeCloseTo(width, 0);
+    }
+  });
 });
 
 test.describe("Window", () => {
