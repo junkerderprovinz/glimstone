@@ -21,7 +21,7 @@ dependencyResolutionManagement {
 and in the app's `build.gradle.kts`:
 
 ```kotlin
-implementation("com.github.junkerderprovinz:glimstone:v5.4.9")
+implementation("com.github.junkerderprovinz:glimstone:v5.4.10")
 ```
 
 To work on the library and an app side by side, the app includes a checkout
