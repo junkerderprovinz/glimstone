@@ -38,10 +38,10 @@ export function InstanceGroup(props: InstanceGroupProps) {
     >
       <Match when={wide() && props.headed}>
         <section data-glim="InstanceGroup" class="glim-instance-group" aria-labelledby={titleId}>
-          <h2 class="glim-instance-heading">
-            <span id={titleId}>{props.title}</span>
+          <div class="glim-instance-heading">
+            <h2 id={titleId}>{props.title}</h2>
             <Show when={props.hint}>{(hint) => <InfoBubble tip={hint()} />}</Show>
-          </h2>
+          </div>
           <div class="glim-instance-room">
             <div class="glim-instance-grid">{props.children}</div>
           </div>

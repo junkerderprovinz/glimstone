@@ -122,6 +122,9 @@ export const fa: ComponentWords = {
     used: "{used} استفاده‌شده",
     free: "{free} آزاد از {total}",
   },
+  savedSpace: {
+    sentence: "{together} را اشغال کرده است. اگر جدا نگه داشته می‌شدند، {apart} لازم بود. صرفه‌جویی: {saved}.",
+  },
   conflictSides: {
     left: "سمت چپ",
     right: "سمت راست",

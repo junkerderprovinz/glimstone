@@ -122,6 +122,9 @@ export const en: ComponentWords = {
     used: "{used} in use",
     free: "{free} of {total} free",
   },
+  savedSpace: {
+    sentence: "Takes {together}. Kept apart it would be {apart}. Saved: {saved}.",
+  },
   conflictSides: {
     left: "Left side",
     right: "Right side",

@@ -32,11 +32,12 @@ const style = computed(() => (props.hueIndex !== undefined ? hueVars(props.hueIn
     :class="['glim-panel', 'glim-notch-card', { 'glim-panel--nested': nested, 'glim-hue': hueIndex !== undefined }]"
     :style="style"
   >
-    <h2 v-if="title || hint || $slots.title" class="glim-panel-heading">
-      <Badge tone="heading" size="heading" wrap :hue-index="hueIndex">
-        <slot name="title">{{ title }}</slot><InfoBubble v-if="hint" :tip="hint" on-accent />
+    <div v-if="title || hint || $slots.title" class="glim-panel-heading">
+      <Badge as="div" tone="heading" size="heading" wrap :hue-index="hueIndex">
+        <h2 v-if="title || $slots.title"><slot name="title">{{ title }}</slot></h2>
+        <InfoBubble v-if="hint" :tip="hint" on-accent />
       </Badge>
-    </h2>
+    </div>
     <div v-if="$slots.action" class="glim-panel-action"><slot name="action" /></div>
     <slot />
   </div>

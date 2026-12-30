@@ -3705,6 +3705,8 @@ test.describe("SubCard", () => {
     await open(page, "/components/sub-card");
     await expect(stage(page, "SubCardBasic").getByRole("region", { name: "Retention", exact: true })).toHaveCount(1);
     await expect(stage(page, "SubCardBasic").getByRole("region", { name: "Commands", exact: true })).toHaveCount(1);
+    await expect(retention(page).getByRole("heading", { level: 3, name: "Retention", exact: true })).toHaveCount(1);
+    await expect(retention(page).locator(".glim-subcard-head .glim-info-icon")).toHaveCount(1);
   });
 
   test("[subcard-head] with cards the title is a plain line inside the fill, with no badge in a notch", async ({ page }) => {
@@ -3861,6 +3863,13 @@ test.describe("Card", () => {
     await expect(stage(page, "CardTitleSlot").getByRole("heading", { name: "Schedule" })).toHaveCount(1);
   });
 
+  test("[card-heading-name] the title alone names the heading", async ({ page }) => {
+    await open(page, "/components/card");
+    const notch = stage(page, "CardBasic").locator(".glim-panel-heading");
+    await expect(notch.getByRole("heading", { level: 2, name: "Schedule", exact: true })).toHaveCount(1);
+    await expect(notch.locator(".glim-badge .glim-info-icon")).toHaveCount(1);
+  });
+
   test("[card-title] the heading's words end with the title", async ({ page }) => {
     await open(page, "/components/card");
     const words = await stage(page, "CardBasic").locator(".glim-panel-heading").evaluate((h) => {
@@ -3893,6 +3902,48 @@ test.describe("Card", () => {
     await open(page, "/components/window");
     await stage(page, "WindowColumns").getByRole("button", { name: "Choose columns" }).click();
     expect(await height(page.getByRole("dialog", { name: "Columns" }).locator(".glim-window-title .glim-badge"))).toBeCloseTo(28, 0);
+  });
+});
+
+test.describe("WindowTabs", () => {
+  async function openServer(page: Page) {
+    await open(page, "/components/window");
+    await stage(page, "WindowTabsBasic").getByRole("button", { name: "Edit server" }).click();
+    const server = page.getByRole("dialog", { name: "Tower", exact: true });
+    await expect(server).toBeVisible();
+    return server;
+  }
+
+  test("[wtabs-panel] the open tab's fields are the panel the tab names", async ({ page }) => {
+    const server = await openServer(page);
+    await expect(server.getByRole("tablist", { name: "Server settings" }).getByRole("tab")).toHaveCount(3);
+    await expect(server.getByRole("tabpanel", { name: "General" }).getByRole("textbox", { name: "Address" })).toBeVisible();
+    const backups = server.getByRole("tab", { name: "Backups" });
+    await backups.click();
+    const panel = server.getByRole("tabpanel", { name: "Backups" });
+    await expect(panel.getByRole("spinbutton", { name: "Keep for" })).toBeVisible();
+    await expect(server.getByRole("textbox", { name: "Address" })).toHaveCount(0);
+    expect(await backups.getAttribute("aria-controls")).toBe(await panel.getAttribute("id"));
+  });
+
+  test("[wtabs-hint] the (i) in the notch explains the open tab", async ({ page }) => {
+    const server = await openServer(page);
+    const mark = server.locator(".glim-window-title .glim-info-icon");
+    await mark.hover();
+    await expect(page.getByRole("tooltip")).toHaveText("The address is what the other servers use to reach this one.");
+    await server.getByRole("tab", { name: "Alerts" }).click();
+    await mark.hover();
+    await expect(page.getByRole("tooltip")).toHaveText("An alert goes to the channels set up on the Alerts page.");
+    await expect(server.getByRole("heading", { name: "Tower", exact: true })).toHaveCount(1);
+  });
+
+  test("[wtabs-height] the window keeps its height when a short tab follows", async ({ page }) => {
+    const server = await openServer(page);
+    const height = () => server.evaluate((e) => (e as HTMLElement).offsetHeight);
+    const long = await height();
+    await server.getByRole("tab", { name: "Alerts" }).click();
+    await expect(server.getByRole("tabpanel", { name: "Alerts" })).toBeVisible();
+    expect(await height()).toBe(long);
   });
 });
 
@@ -5225,6 +5276,22 @@ test.describe("FieldRow", () => {
     for (const [name, field] of [["Name", "input"], ["Password", ".glim-secret"], ["Link", ".glim-copy"], ["Address", "input"], ["Keep", ".glim-select-trigger"], ["Copies", ".glim-num-field"], ["Zone", ".glim-combobox"]] as const) {
       expect(await place(rows(page), name, field), name).toMatchObject({ width: 352, beside: true, end: 0 });
     }
+  });
+
+  test("[row-short] a short number stays narrow and out of the shared width", async ({ page }) => {
+    await open(page, "/components/field-row");
+    const short = stage(page, "FieldRowShort");
+    for (const [name, field] of [["Name", "input"], ["Folder", "input"]] as const) {
+      expect(await place(short, name, field), name).toMatchObject({ width: 352, beside: true, end: 0 });
+    }
+    expect(await place(short, "Keep for", ".glim-num-wrap")).toMatchObject({ width: 120, beside: true, end: 0 });
+    expect(await place(short, "Copies", ".glim-num-wrap")).toMatchObject({ width: 96, beside: true, end: 0 });
+    const free = await short.locator(".glim-num-wrap", { has: page.locator(".glim-num-unit") }).evaluate((wrap) => {
+      const unit = wrap.querySelector(".glim-num-unit")!.getBoundingClientRect();
+      const arrows = wrap.querySelector(".glim-num-steppers")!.getBoundingClientRect();
+      return arrows.left - unit.right;
+    });
+    expect(free, "the unit stays clear of the arrows").toBeGreaterThanOrEqual(0);
   });
 
   test("[row-strip] a selector is as wide as its labels and stands beside the row's", async ({ page }) => {
@@ -7738,6 +7805,45 @@ test.describe("CopyField", () => {
     const selected = await value(page).evaluate((e: HTMLInputElement) => e.value.slice(e.selectionStart!, e.selectionEnd!));
     expect(selected).toBe("smb://bottich/media/filme");
     await expect(button(page)).toHaveAccessibleName("Copy");
+  });
+});
+
+test.describe("SavedSpace", () => {
+  const demo = (page: Page) => stage(page, "SavedSpaceBasic");
+
+  test("[saved-bars] the parts fill the upper bar, and what they take together is measured against it", async ({ page }) => {
+    await open(page, "/components/saved-space");
+    const bars = await demo(page).locator(".glim-saved-bars").evaluate((el) => {
+      const [apart, together] = [...el.children].map((bar) => ({
+        width: bar.getBoundingClientRect().width,
+        filled: [...bar.children].map((part) => part.getBoundingClientRect().width),
+        ground: getComputedStyle(bar).backgroundImage,
+      }));
+      return { apart: apart!, together: together! };
+    });
+    expect(bars.apart.filled).toHaveLength(3);
+    // Two gaps of 2px part the three.
+    expect(bars.apart.filled.reduce((a, b) => a + b, 4)).toBeCloseTo(bars.apart.width, 0);
+    expect(bars.apart.filled[0]!).toBeGreaterThan(bars.apart.filled[1]!);
+    expect(bars.together.filled[0]! / bars.together.width).toBeCloseTo(431 / 1144, 2);
+    expect(bars.together.ground).toContain("gradient");
+  });
+
+  test("[saved-legend] each entry carries the colour of its part", async ({ page }) => {
+    await open(page, "/components/saved-space");
+    const colours = await demo(page).evaluate((el) => ({
+      parts: [...el.querySelectorAll(".glim-saved-apart > span")].map((s) => getComputedStyle(s).backgroundColor),
+      keys: [...el.querySelectorAll(".glim-saved-legend > li")].map((li) => getComputedStyle(li, "::before").backgroundColor),
+    }));
+    expect(colours.keys).toEqual(colours.parts);
+    expect(new Set(colours.parts).size).toBe(3);
+    await expect(demo(page).getByRole("listitem")).toHaveText([/Tower\s*612\sGB/, /Attic\s*384\sGB/, /Office\s*148\sGB/]);
+  });
+
+  test("[saved-words] a screen reader hears the sentence and skips the bars", async ({ page }) => {
+    await open(page, "/components/saved-space");
+    await expect(demo(page).locator("figcaption > p")).toHaveText(/^Takes 431\sGB\. Kept apart it would be 1\.1\sTB\. Saved: 713\sGB\.$/);
+    await expect(demo(page).locator(".glim-saved-bars")).toHaveAttribute("aria-hidden", "true");
   });
 });
 
@@ -12891,12 +12997,12 @@ test.describe("InstanceCard and InstanceGroup in every state", () => {
     for (const [name, cards] of [["Instances", 2], ["Shared repositories", 1]] as const) {
       const region = stage(page, "InstanceGroupHeaded").getByRole("region", { name, exact: true });
       await expect(region.locator('[data-glim="InstanceCard"]')).toHaveCount(cards);
-      const heading = region.getByRole("heading", { level: 2, name });
+      const heading = region.getByRole("heading", { level: 2, name, exact: true });
       await expect(heading).toHaveCSS("font-size", "16px");
       await expect(heading).toHaveCSS("font-weight", "600");
       const words = await box(heading.getByText(name, { exact: true }));
       const first = await box(region.locator('[data-glim="InstanceCard"]').first());
-      const icon = await box(heading.locator(".glim-info-icon"));
+      const icon = await box(region.locator(".glim-instance-heading .glim-info-icon"));
       expect(words.y + words.height).toBeLessThanOrEqual(first.y);
       expect(words.x).toBeCloseTo(first.x, 0);
       expect(icon.x - (words.x + words.width)).toBeLessThanOrEqual(12);

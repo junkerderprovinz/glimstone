@@ -14,8 +14,8 @@
     /** The corners: rounded, square, pill or circle. Without it they follow the
      *  shape setting. */
     form?: BadgeForm;
-    /** Render as a <button> or a real <a href>, with the same box as a span. */
-    as?: "span" | "button" | "a";
+    /** Render as a <button> or a real <a href>, with the same box as a span, or as a <div> around a heading. */
+    as?: "span" | "div" | "button" | "a";
     onClick?: () => void;
     disabled?: boolean;
     title?: string;
@@ -95,7 +95,7 @@
       // `.glim-notch-hue` drives the card-wide reactive hover in tokens.css, so
       // it is only set on a heading-sized badge.
       hueOn && size === "heading" && "glim-notch-hue",
-      badgeClassName({ tone, size, form, wrap, iconOnly: tip !== undefined, inFlow, insetStart, action: as !== "span" }),
+      badgeClassName({ tone, size, form, wrap, iconOnly: tip !== undefined, inFlow, insetStart, action: as === "button" || as === "a" }),
       className,
     ]
       .filter(Boolean)
@@ -111,5 +111,5 @@
 {:else if as === "a"}
   <a data-glim="Badge" {href} {target} {rel} {title} aria-label={ariaLabel} style={hueStyle} class={classes}>{@render children()}</a>
 {:else}
-  <span data-glim="Badge" {title} role={ariaLabel ? "img" : undefined} aria-label={ariaLabel} style={hueStyle} class={classes}>{@render children()}</span>
+  <svelte:element this={as} data-glim="Badge" {title} role={ariaLabel ? "img" : undefined} aria-label={ariaLabel} style={hueStyle} class={classes}>{@render children()}</svelte:element>
 {/if}

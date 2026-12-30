@@ -14,7 +14,7 @@ const props = withDefaults(
     /** The corners: rounded, square, pill or circle. Without it they follow
      *  the shape setting. */
     form?: BadgeForm;
-    as?: "span" | "button" | "a";
+    as?: "span" | "div" | "button" | "a";
     disabled?: boolean;
     /** Let content that wraps grow the box instead of overflowing it. */
     wrap?: boolean;
@@ -48,7 +48,7 @@ const classes = computed(() =>
       iconOnly: props.tip !== undefined,
       inFlow: props.inFlow,
       insetStart: props.insetStart,
-      action: props.as !== "span",
+      action: props.as === "button" || props.as === "a",
     }),
   ].filter(Boolean),
 );
@@ -63,5 +63,5 @@ const style = computed(() => (hueOn.value ? hueVars(props.hueIndex!) : undefined
     <slot />
   </button>
   <a v-else-if="as === 'a'" data-glim="Badge" :class="classes" :style="style"><slot /></a>
-  <span v-else data-glim="Badge" :role="$attrs['aria-label'] ? 'img' : undefined" :class="classes" :style="style"><slot /></span>
+  <component :is="as" v-else data-glim="Badge" :role="$attrs['aria-label'] ? 'img' : undefined" :class="classes" :style="style"><slot /></component>
 </template>

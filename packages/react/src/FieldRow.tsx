@@ -21,12 +21,14 @@ export interface FieldRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
   tone?: PillTone;
   /** In a FieldRowGroup with columns, spans all of them. */
   wide?: boolean;
+  /** For a number of a few digits: the field stays narrow and does not share the width of the card's other fields. */
+  short?: boolean;
   /** The control. */
   children?: ReactNode;
   className?: string;
 }
 
-export function FieldRow({ label, drawn, hint, value, tone, wide, children, className, onClick, ...rest }: FieldRowProps) {
+export function FieldRow({ label, drawn, hint, value, tone, wide, short, children, className, onClick, ...rest }: FieldRowProps) {
   // A control in the row may take the row away before its click bubbles up,
   // which empties this ref, so the row's own click takes the row from the event.
   const row = useRef<HTMLDivElement>(null);
@@ -49,7 +51,7 @@ export function FieldRow({ label, drawn, hint, value, tone, wide, children, clas
           onClick?.(e);
           pressRowSwitch(e.currentTarget, e.target);
         }}
-        className={["glim-field-row", wide && "glim-field-row--wide", className].filter(Boolean).join(" ")}>
+        className={["glim-field-row", wide && "glim-field-row--wide", short && "glim-field-row--short", className].filter(Boolean).join(" ")}>
         <span className="glim-field-row-name">
           <span className="glim-field-row-label" onClick={() => pressRowControl(row.current!)}>
             {drawn ?? label}

@@ -132,6 +132,9 @@ export const id: ComponentWords = {
     used: "{used} terpakai",
     free: "{free} kosong dari {total}",
   },
+  savedSpace: {
+    sentence: "Terpakai {together}. Jika disimpan terpisah, butuh {apart}. Hemat: {saved}.",
+  },
   conflictSides: {
     left: "Sisi kiri",
     right: "Sisi kanan",

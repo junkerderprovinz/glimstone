@@ -139,6 +139,9 @@ export const ru: ComponentWords = {
     used: "Занято {used}",
     free: "Свободно {free} из {total}",
   },
+  savedSpace: {
+    sentence: "Занимает {together}. По отдельности понадобилось бы {apart}. Сэкономлено: {saved}.",
+  },
   conflictSides: {
     left: "Левая сторона",
     right: "Правая сторона",

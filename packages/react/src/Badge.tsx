@@ -23,8 +23,8 @@ export interface BadgeProps {
   /** The corners: rounded, square, pill or circle. Without it they follow the
    *  shape setting. */
   form?: BadgeForm;
-  /** Render as a <button> or a real <a href>, with the same box as a span. */
-  as?: "span" | "button" | "a";
+  /** Render as a <button> or a real <a href>, with the same box as a span, or as a <div> around a heading. */
+  as?: "span" | "div" | "button" | "a";
   onClick?: () => void;
   disabled?: boolean;
   title?: string;
@@ -93,7 +93,7 @@ export function Badge({
   const classes = [
     hueOn && "glim-hue",
     isNotchHue && "glim-notch-hue",
-    badgeClassName({ tone, size, form, wrap, iconOnly: tip !== undefined, inFlow, insetStart, action: as !== "span" }),
+    badgeClassName({ tone, size, form, wrap, iconOnly: tip !== undefined, inFlow, insetStart, action: as === "button" || as === "a" }),
     className,
   ]
     .filter(Boolean)
@@ -132,9 +132,10 @@ export function Badge({
     );
   }
 
+  const Box = as;
   return (
-    <span data-glim="Badge" title={title} role={ariaLabel ? "img" : undefined} aria-label={ariaLabel} style={hueStyle} className={classes}>
+    <Box data-glim="Badge" title={title} role={ariaLabel ? "img" : undefined} aria-label={ariaLabel} style={hueStyle} className={classes}>
       {children}
-    </span>
+    </Box>
   );
 }

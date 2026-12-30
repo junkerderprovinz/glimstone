@@ -408,6 +408,7 @@ export const CONTRACTS: Record<string, Contract> = {
   Card: {
     rows: [
       { id: "card-title", when: "It has a title", then: "The heading's words are the title, with nothing after it." },
+      { id: "card-heading-name", when: "It has a title and an (i)", then: "The heading is named by the title alone, and the (i) stands beside it in the notch." },
       { id: "card-title-slot", when: "The notch holds markup, such as an unsaved dot", then: "It is drawn in the notch." },
       { id: "card-action", when: "It has an action, such as a status badge", then: "The action stands at the end of the top edge, centred on it like the notch, 16px in from the card's side." },
       { id: "card-notch-steps", when: "A window and a card each have a title", then: "Their notches are 28px and 22px high." },
@@ -435,6 +436,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "row-words", when: "The label is drawn with markup of its own", then: "The control's name stays the label's words." },
       { id: "row-value", when: "It holds only a value", then: "The value stands at the row's end as a pill, in its tone." },
       { id: "row-widths", when: "Fields stand one below the other in a card", then: "All of them are as wide as the widest needs to be, a dropdown and a number too, and each stands in one row with its label." },
+      { id: "row-short", when: "The row is short, for a number of a few digits", then: "Its field stays narrow at the row's end, and the other fields of the card share their width without it." },
       { id: "row-strip", when: "The row holds a selector", then: "It is as wide as its labels need and stands in one row with the row's label." },
       { id: "row-grow", when: "The width of a field is grow", then: "The fields of the card take all the room the longest label leaves." },
       { id: "row-switch", when: "The row holds a switch", then: "A press anywhere on the row flips it, and the row shows a quiet ground under the pointer." },
@@ -635,6 +637,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "picker-dialog", when: "The picker is open", then: "A dialog named by its notch, with the search focused and only the way out in its foot." },
       { id: "picker-groups", when: "The items name groups", then: "Each group stands under its eyebrow in the order given, its tiles in alphabetical order and the tile that takes anything last." },
+      { id: "picker-title-hint", when: "The picker has a hint of its own", then: "It stands as an (i) in the notch beside the heading, which the title alone names." },
       { id: "picker-tiles", when: "A tile is shown", then: "A button named by its label, with its mark. A hint, where it has one, stands in an info bubble." },
       { id: "picker-lit", when: "The pointer is over a tile", then: "A brand's tile fills with the brand's colour, any other with the accent." },
       { id: "picker-lit-hint", when: "A tile with an (i) is under the pointer", then: "The (i) wears the ink of the tile's words at full strength, so it stays readable on the brand's colour." },
@@ -665,6 +668,14 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "picker-wide", when: "The screen is 68rem wide or more", then: "The window grows to 64rem and holds four tiles to a row, 8px apart." },
       { id: "picker-first-eyebrow", when: "The tiles stand in groups", then: "The first group's eyebrow is hidden, since it only repeats the notch, unless it carries a badge or an (i). The groups after it keep theirs." },
       { id: "picker-edges", when: "The tiles show", then: "24px lie everywhere around them: under the notch's badge, at both sides, above the buttons and under them." },
+    ],
+  },
+  WindowTabs: {
+    pattern: { name: "Tabs", url: `${APG}tabs/` },
+    rows: [
+      { id: "wtabs-panel", when: "A window holds tabs", then: "The strip is a tablist, and the fields of the open tab are its panel, named by that tab." },
+      { id: "wtabs-hint", when: "The window's hint changes with the tab", then: "The (i) in the notch explains the open tab, and the window's name stays its title." },
+      { id: "wtabs-height", when: "A short tab follows a long one on a wide screen", then: "The window keeps its height." },
     ],
   },
   Window: {
@@ -841,7 +852,7 @@ export const CONTRACTS: Record<string, Contract> = {
     rows: [
       { id: "instance-panel", when: "The window is narrower than 48rem", then: "The instance cards share one card whose badge names them and holds the (i), and no instance card has one." },
       { id: "instance-page", when: "The window is at least 48rem wide", then: "Each instance card stands alone on the page as a raised card. The title is a heading only a screen reader hears." },
-      { id: "instance-headed", when: "The window is at least 48rem wide and headed is on, as on a page with several groups", then: "The title stands over the group's cards as plain text at the title size, with the (i) right after it, and names the group." },
+      { id: "instance-headed", when: "The window is at least 48rem wide and headed is on, as on a page with several groups", then: "The title stands over the group's cards as plain text at the title size, with the (i) right after it. The title alone names the heading and the group." },
     ],
   },
   ListCard: {
@@ -895,6 +906,13 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "copy-press", keys: ["Enter"], when: "The button has focus", then: "The value is on the clipboard, the button is named Copied and a status line says so." },
       { id: "copy-back", when: "A moment after copying", then: "The button reads Copy again." },
       { id: "copy-refused", when: "The browser refuses to copy", then: "The value is selected in the field, so Ctrl+C works." },
+    ],
+  },
+  SavedSpace: {
+    rows: [
+      { id: "saved-bars", when: "Several share one place", then: "The upper bar holds what each would take for itself, end to end over its whole width. The lower one is as wide as what they take together, and the rest is hatched." },
+      { id: "saved-legend", when: "Always", then: "Each entry under the bars carries the colour of its part, with its name and size." },
+      { id: "saved-words", when: "A screen reader reads it", then: "It hears the sentence and the list and skips the bars." },
     ],
   },
   Meter: {
@@ -1018,7 +1036,7 @@ export const CONTRACTS: Record<string, Contract> = {
   },
   SubCard: {
     rows: [
-      { id: "subcard-region", when: "Always", then: "A region named by its title alone." },
+      { id: "subcard-region", when: "Always", then: "A region named by its title alone, and so is its heading, with the (i) beside it." },
       { id: "subcard-head", when: "It has a title, with cards", then: "The title is a plain line at the section size inside the fill, with no badge in a notch, so the group reads as part of its card." },
       { id: "subcard-filled", when: "The layout is with cards", then: "It is filled in the second surface at the nested corner, so a quiet button inside it steps up one surface." },
       { id: "subcard-title", when: "It has a title, without cards", then: "The title is plain text at the 15px section size, weight 600, with no badge and no notch." },

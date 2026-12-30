@@ -122,6 +122,9 @@ export const fi: ComponentWords = {
     used: "{used} käytössä",
     free: "{free} vapaana, yhteensä {total}",
   },
+  savedSpace: {
+    sentence: "Vie {together}. Erillään tilaa kuluisi {apart}. Säästetty: {saved}.",
+  },
   conflictSides: {
     left: "Vasen puoli",
     right: "Oikea puoli",

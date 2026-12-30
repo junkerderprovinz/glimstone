@@ -18,6 +18,7 @@ import {
   portalTarget,
 } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
+import { InfoBubble } from "./InfoBubble.tsx";
 import { WindowFootRow, type WindowAction } from "./WindowFootRow.tsx";
 import { WindowLead } from "./WindowLead.tsx";
 
@@ -34,7 +35,7 @@ export interface WindowProps extends Omit<HTMLAttributes<HTMLDivElement>, "title
   picture?: ReactNode;
   /** With a picture: one quieter line under the question. */
   sub?: string;
-  /** With a picture: the explanation in the (i) beside the question. */
+  /** The explanation in the (i) beside the title, in the notch or beside the question under a picture. */
   hint?: string;
   children: ReactNode;
   /** The foot's buttons, in reading order. Cancel or Close is added before
@@ -108,11 +109,12 @@ export function Window({ title, drawn, picture, sub, hint, children, actions = [
         {picture ? (
           <WindowLead id={titleId} picture={picture} title={drawn ?? title} sub={sub} hint={hint} />
         ) : (
-          <h2 id={titleId} className="glim-window-title">
-            <Badge tone="heading" size="heading" wrap insetStart={5}>
-              {drawn ?? title}
+          <div className="glim-window-title">
+            <Badge as="div" tone="heading" size="heading" wrap insetStart={5}>
+              <h2 id={titleId}>{drawn ?? title}</h2>
+              {hint && <InfoBubble tip={hint} onAccent />}
             </Badge>
-          </h2>
+          </div>
         )}
         <div className="glim-modal-body glim-window-body">{children}</div>
         <WindowFootRow actions={actions} start={start} text={text} onClose={leave} />

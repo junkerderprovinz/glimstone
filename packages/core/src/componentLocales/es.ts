@@ -138,6 +138,9 @@ export const es: ComponentWords = {
     used: "{used} usados",
     free: "{free} libres de {total}",
   },
+  savedSpace: {
+    sentence: "Ocupa {together}. Por separado harían falta {apart}. Ahorrado: {saved}.",
+  },
   conflictSides: {
     left: "Lado izquierdo",
     right: "Lado derecho",

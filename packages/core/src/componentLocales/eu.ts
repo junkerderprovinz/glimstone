@@ -127,6 +127,9 @@ export const eu: ComponentWords = {
     used: "{used} erabilita",
     free: "{free} libre, guztira {total}",
   },
+  savedSpace: {
+    sentence: "{together} hartzen ditu. Bereizita gordeta, {apart} beharko lirateke. Aurreztua: {saved}.",
+  },
   conflictSides: {
     left: "Ezkerreko aldea",
     right: "Eskuineko aldea",

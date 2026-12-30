@@ -122,6 +122,9 @@ export const th: ComponentWords = {
     used: "ใช้ไป {used}",
     free: "ว่าง {free} จาก {total}",
   },
+  savedSpace: {
+    sentence: "ใช้พื้นที่ {together} ถ้าแยกกันเก็บจะต้องใช้ {apart} ประหยัดได้ {saved}",
+  },
   conflictSides: {
     left: "ด้านซ้าย",
     right: "ด้านขวา",

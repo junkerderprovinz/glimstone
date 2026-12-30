@@ -122,6 +122,9 @@ export const ja: ComponentWords = {
     used: "{used} 使用中",
     free: "{total} 中 {free} 空き",
   },
+  savedSpace: {
+    sentence: "使用量は {together} です。別々に保存すると {apart} 必要になります。節約できた容量: {saved}。",
+  },
   conflictSides: {
     left: "左側",
     right: "右側",

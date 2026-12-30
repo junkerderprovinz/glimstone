@@ -16,12 +16,11 @@ const titleId = useId();
 
 <template>
   <section data-glim="SubCard" :data-glim-title="title" :class="['glim-subcard', { 'glim-subcard--titled': title }]" :aria-labelledby="title ? titleId : undefined">
-    <!-- The id is on the words alone, or the bubble's text would join the
-         group's name. -->
     <div v-if="title || $slots.end" class="glim-subcard-head">
-      <h3 v-if="title" class="glim-subcard-title">
-        <span :id="titleId">{{ title }}</span><InfoBubble v-if="hint" :tip="hint" />
-      </h3>
+      <div v-if="title" class="glim-subcard-title">
+        <h3 :id="titleId">{{ title }}</h3>
+        <InfoBubble v-if="hint" :tip="hint" />
+      </div>
       <div v-if="$slots.end" class="glim-subcard-end"><slot name="end" /></div>
     </div>
     <slot />

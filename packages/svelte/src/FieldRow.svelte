@@ -16,6 +16,8 @@
     tone?: PillTone;
     /** In a FieldRowGroup with columns, spans all of them. */
     wide?: boolean;
+    /** For a number of a few digits: the field stays narrow and does not share the width of the card's other fields. */
+    short?: boolean;
     /** The control. */
     children?: Snippet;
     class?: string;
@@ -32,7 +34,7 @@
   // One labelled row of a card or a window (rule 35): the name at its start and
   // the control at its end, which takes its accessible name from `label`. A row
   // with a switch is one target from end to end.
-  let { label, drawn, hint, value, tone, wide, children, class: className, onclick, ...rest }: FieldRowProps = $props();
+  let { label, drawn, hint, value, tone, wide, short, children, class: className, onclick, ...rest }: FieldRowProps = $props();
 
   setContext(FIELD_ROW, () => label);
   // A control in the row may take the row away before its click bubbles up,
@@ -51,7 +53,7 @@
     onclick?.(e);
     pressRowSwitch(e.currentTarget, e.target);
   }}
-  class={["glim-field-row", wide && "glim-field-row--wide", className].filter(Boolean).join(" ")}>
+  class={["glim-field-row", wide && "glim-field-row--wide", short && "glim-field-row--short", className].filter(Boolean).join(" ")}>
   <span class="glim-field-row-name">
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
     <span class="glim-field-row-label" onclick={() => pressRowControl(row)}>{#if drawn}{@render drawn()}{:else}{label}{/if}</span>

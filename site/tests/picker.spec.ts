@@ -19,7 +19,12 @@ test.describe("PickerWindow", () => {
     await expect(picker(page)).toHaveAttribute("aria-modal", "true");
     await expect(search(page)).toBeFocused();
     await expect(picker(page).locator(".glim-modal-foot button")).toHaveText(["Close"]);
-    await expect(picker(page).locator(".glim-window-title .glim-info-icon")).toHaveCount(1);
+  });
+
+  test("[picker-title-hint] the picker's hint stands beside its heading in the notch", async ({ page }) => {
+    await show(page);
+    await expect(picker(page).getByRole("heading", { level: 2, name: "Add a channel", exact: true })).toHaveCount(1);
+    await expect(picker(page).locator(".glim-window-title .glim-badge .glim-info-icon")).toHaveCount(1);
   });
 
   test("[picker-groups] each group under its eyebrow in the order given, alphabetical, the catch-all last", async ({ page }) => {

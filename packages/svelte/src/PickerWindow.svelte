@@ -129,12 +129,10 @@
   />
 {/snippet}
 
-{#snippet notch()}{title}<InfoBubble tip={hint ?? ""} onAccent />{/snippet}
-
 <Window
   data-glim="PickerWindow"
   {title}
-  drawn={hint ? notch : undefined}
+  {hint}
   class={["glim-pick-window", form && "glim-pick-window--form", hue && "glim-hue"].filter(Boolean).join(" ")}
   style={css(hue ?? undefined)}
   bind:ref={card}

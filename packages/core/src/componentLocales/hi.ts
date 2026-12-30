@@ -122,6 +122,9 @@ export const hi: ComponentWords = {
     used: "{used} इस्तेमाल में",
     free: "{total} में से {free} खाली",
   },
+  savedSpace: {
+    sentence: "{together} घेरता है। अलग-अलग रखने पर {apart} चाहिए होता। बचत: {saved}।",
+  },
   conflictSides: {
     left: "बाईं ओर",
     right: "दाईं ओर",

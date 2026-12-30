@@ -133,6 +133,9 @@ export const lv: ComponentWords = {
     used: "{used} aizņemts",
     free: "{free} brīvs no {total}",
   },
+  savedSpace: {
+    sentence: "Aizņem {together}. Glabājot atsevišķi, vajadzētu {apart}. Ietaupīts: {saved}.",
+  },
   conflictSides: {
     left: "Kreisā puse",
     right: "Labā puse",

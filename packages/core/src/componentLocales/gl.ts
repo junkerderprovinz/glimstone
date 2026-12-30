@@ -132,6 +132,9 @@ export const gl: ComponentWords = {
     used: "{used} en uso",
     free: "{free} libres de {total}",
   },
+  savedSpace: {
+    sentence: "Ocupa {together}. Por separado farían falta {apart}. Aforrado: {saved}.",
+  },
   conflictSides: {
     left: "Lado esquerdo",
     right: "Lado dereito",

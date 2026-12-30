@@ -134,6 +134,9 @@ export const sk: ComponentWords = {
     used: "{used} obsadené",
     free: "{free} voľných z {total}",
   },
+  savedSpace: {
+    sentence: "Zaberá {together}. Oddelene by bolo treba {apart}. Ušetrené: {saved}.",
+  },
   conflictSides: {
     left: "Ľavá strana",
     right: "Pravá strana",

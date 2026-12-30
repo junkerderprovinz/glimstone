@@ -134,6 +134,9 @@ export const sl: ComponentWords = {
     used: "{used} zasedeno",
     free: "{free} prostega od {total}",
   },
+  savedSpace: {
+    sentence: "Zaseda {together}. Ločeno bi potrebovali {apart}. Prihranek: {saved}.",
+  },
   conflictSides: {
     left: "Leva stran",
     right: "Desna stran",

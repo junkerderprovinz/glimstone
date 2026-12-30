@@ -132,6 +132,9 @@ export const ms: ComponentWords = {
     used: "{used} digunakan",
     free: "{free} kosong daripada {total}",
   },
+  savedSpace: {
+    sentence: "Menggunakan {together}. Jika berasingan, perlu {apart}. Dijimatkan: {saved}.",
+  },
   conflictSides: {
     left: "Sebelah kiri",
     right: "Sebelah kanan",

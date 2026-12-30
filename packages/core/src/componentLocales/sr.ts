@@ -133,6 +133,9 @@ export const sr: ComponentWords = {
     used: "{used} заузето",
     free: "{free} слободно од {total}",
   },
+  savedSpace: {
+    sentence: "Заузима {together}. Одвојено би требало {apart}. Уштеђено: {saved}.",
+  },
   conflictSides: {
     left: "Лева страна",
     right: "Десна страна",

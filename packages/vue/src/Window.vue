@@ -12,6 +12,7 @@ import {
   portalTarget,
 } from "@glimstone/core";
 import Badge from "./Badge.vue";
+import InfoBubble from "./InfoBubble.vue";
 import type { WindowAction } from "./windowParts";
 import WindowFootRow from "./WindowFootRow.vue";
 import WindowLead from "./WindowLead.vue";
@@ -32,7 +33,7 @@ const props = withDefaults(
     title: string;
     /** With a picture: one quieter line under the question. */
     sub?: string;
-    /** With a picture: the explanation in the (i) beside the question. */
+    /** The explanation in the (i) beside the title, in the notch or beside the question under a picture. */
     hint?: string;
     /** The foot's buttons, in reading order. Cancel or Close is added before
      *  them unless one of them is a way out itself. */
@@ -104,9 +105,12 @@ function pressBeside() {
           <template #picture><slot name="picture" /></template>
           <slot name="title">{{ title }}</slot>
         </WindowLead>
-        <h2 v-else :id="titleId" class="glim-window-title">
-          <Badge tone="heading" size="heading" wrap :inset-start="5"><slot name="title">{{ title }}</slot></Badge>
-        </h2>
+        <div v-else class="glim-window-title">
+          <Badge as="div" tone="heading" size="heading" wrap :inset-start="5">
+            <h2 :id="titleId"><slot name="title">{{ title }}</slot></h2>
+            <InfoBubble v-if="hint" :tip="hint" on-accent />
+          </Badge>
+        </div>
         <div class="glim-modal-body glim-window-body"><slot /></div>
         <WindowFootRow :actions="actions" :start="start" :has-start="hasStart" :text="text" @close="leave">
           <template v-if="$slots.start" #start><slot name="start" /></template>

@@ -7,6 +7,7 @@ import { en } from "./componentLocales/en.ts";
 import type { ComponentWords } from "./componentWords.ts";
 import { formatFileSize } from "./fileUpload.ts";
 import { fill } from "./fortressText.ts";
+import { pageLang } from "./pageLang.ts";
 
 export type MeterSize = "small" | "medium";
 
@@ -64,10 +65,6 @@ export const SPACE_METER_TEXT: SpaceMeterText = en.spaceMeter;
 
 /** Where a space meter turns to the warning colour, a quarter before it is full. */
 export const SPACE_WARN_AT = 0.75;
-
-function pageLang(): string | undefined {
-  return typeof document === "object" ? document.documentElement.lang || undefined : undefined;
-}
 
 /**
  * A space meter's level and the two lines under it, what is used and what is

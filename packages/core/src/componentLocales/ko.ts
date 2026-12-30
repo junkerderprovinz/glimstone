@@ -122,6 +122,9 @@ export const ko: ComponentWords = {
     used: "{used} 사용 중",
     free: "{total} 중 {free} 남음",
   },
+  savedSpace: {
+    sentence: "사용 중: {together}. 따로 보관하면 {apart}만큼 필요합니다. 절약: {saved}.",
+  },
   conflictSides: {
     left: "왼쪽",
     right: "오른쪽",

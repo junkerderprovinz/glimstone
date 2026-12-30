@@ -122,6 +122,9 @@ export const de: ComponentWords = {
     used: "{used} belegt",
     free: "{free} von {total} frei",
   },
+  savedSpace: {
+    sentence: "Belegt {together}. Getrennt wären es {apart}. Gespart: {saved}.",
+  },
   conflictSides: {
     left: "Linke Seite",
     right: "Rechte Seite",

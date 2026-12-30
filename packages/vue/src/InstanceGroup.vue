@@ -29,10 +29,10 @@ const titleId = useId();
 
 <template>
   <section v-if="wide && headed" data-glim="InstanceGroup" class="glim-instance-group" :aria-labelledby="titleId">
-    <h2 class="glim-instance-heading">
-      <span :id="titleId">{{ title }}</span>
+    <div class="glim-instance-heading">
+      <h2 :id="titleId">{{ title }}</h2>
       <InfoBubble v-if="hint" :tip="hint" />
-    </h2>
+    </div>
     <div class="glim-instance-room">
       <div class="glim-instance-grid"><slot /></div>
     </div>

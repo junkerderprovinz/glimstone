@@ -34,6 +34,7 @@ import { speedUnitText, type SpeedUnitText } from "./speedUnit.ts";
 import { runsText, type RunsText } from "./runs.ts";
 import type { ConnectionStateText } from "./connectionRow.ts";
 import type { SpaceMeterText } from "./meter.ts";
+import type { SavedSpaceText } from "./savedSpace.ts";
 import type { ConflictSidesText } from "./conflictSides.ts";
 import type { FolderWindowText } from "./folderWindow.ts";
 import { autoBackupCardText, type AutoBackupCardText } from "./autoBackupCard.ts";
@@ -127,6 +128,7 @@ export interface ComponentText {
   /** The words of a connection row's state badge. */
   connectionRow: ConnectionStateText;
   spaceMeter: SpaceMeterText;
+  savedSpace: SavedSpaceText;
   conflictSides: ConflictSidesText;
   folderWindow: FolderWindowText;
   autoBackupCard: AutoBackupCardText;
@@ -190,6 +192,7 @@ export function componentText(lang: string): ComponentText {
     runs: runsText(w.runs, code),
     connectionRow: w.connectionRow,
     spaceMeter: w.spaceMeter,
+    savedSpace: w.savedSpace,
     conflictSides: w.conflictSides,
     folderWindow: w.folderWindow,
     autoBackupCard: autoBackupCardText(w),

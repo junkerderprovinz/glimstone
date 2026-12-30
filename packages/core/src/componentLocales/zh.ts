@@ -122,6 +122,9 @@ export const zh: ComponentWords = {
     used: "已用 {used}",
     free: "{total} 中 {free} 可用",
   },
+  savedSpace: {
+    sentence: "占用 {together}。如果分开存放，需要 {apart}。节省了 {saved}。",
+  },
   conflictSides: {
     left: "左侧",
     right: "右侧",

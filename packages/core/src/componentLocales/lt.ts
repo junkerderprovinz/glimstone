@@ -138,6 +138,9 @@ export const lt: ComponentWords = {
     used: "{used} užimta",
     free: "{free} laisva iš {total}",
   },
+  savedSpace: {
+    sentence: "Užima {together}. Laikant atskirai, reikėtų {apart}. Sutaupyta: {saved}.",
+  },
   conflictSides: {
     left: "Kairė pusė",
     right: "Dešinė pusė",

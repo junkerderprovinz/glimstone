@@ -34,9 +34,9 @@
   // The surface everything else sits on, and the one place a section heading is
   // drawn.
   //
-  // The <h2> holds a filled badge that straddles the card's top edge, so the box
-  // is `relative` for the notch to resolve against this card. The `hint` bubble
-  // rides inside the badge because the badge is out of normal flow. With a
+  // The heading stands in a filled badge that straddles the card's top edge, so
+  // the box is `relative` for the notch to resolve against this card. The `hint`
+  // bubble rides in the badge beside the heading, whose name stays the title. With a
   // `hueIndex` the card sets `--accent` once for everything inside it, so no button
   // has to derive the hue itself. A nested card drops its surface and side padding
   // but keeps its top padding, which the heading notch pokes into.
@@ -53,12 +53,12 @@
   style={hueIndex !== undefined ? css(hueVars(hueIndex)) : undefined}
 >
   {#if title || drawn || hint}
-    <h2 class="glim-panel-heading">
-      <Badge tone="heading" size="heading" wrap {hueIndex}>
-        {#if drawn}{@render drawn()}{:else}{title}{/if}
+    <div class="glim-panel-heading">
+      <Badge as="div" tone="heading" size="heading" wrap {hueIndex}>
+        {#if drawn || title}<h2>{#if drawn}{@render drawn()}{:else}{title}{/if}</h2>{/if}
         {#if hint}<InfoBubble tip={hint} onAccent />{/if}
       </Badge>
-    </h2>
+    </div>
   {/if}
   {#if action}<div class="glim-panel-action">{@render action()}</div>{/if}
   {@render children()}

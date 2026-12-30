@@ -25,15 +25,13 @@ export function SubCard(props: {
       class={`glim-subcard${props.title ? " glim-subcard--titled" : ""}`}
       aria-labelledby={props.title ? titleId : undefined}
     >
-      {/* The id is on the words alone, or the bubble's text would join the
-          group's name. */}
       <Show when={props.title || end()}>
         <div class="glim-subcard-head">
           <Show when={props.title}>
-            <h3 class="glim-subcard-title">
-              <span id={titleId}>{props.title}</span>
+            <div class="glim-subcard-title">
+              <h3 id={titleId}>{props.title}</h3>
               <Show when={props.hint}>{(hint) => <InfoBubble tip={hint()} />}</Show>
-            </h3>
+            </div>
           </Show>
           <Show when={end()}>
             <div class="glim-subcard-end">{end()}</div>

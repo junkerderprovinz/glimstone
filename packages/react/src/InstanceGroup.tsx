@@ -28,10 +28,10 @@ export function InstanceGroup({ title, hint, sidebar, headed = false, hueIndex, 
   if ((sidebar ?? media) && headed) {
     return (
       <section data-glim="InstanceGroup" className="glim-instance-group" aria-labelledby={titleId}>
-        <h2 className="glim-instance-heading">
-          <span id={titleId}>{title}</span>
+        <div className="glim-instance-heading">
+          <h2 id={titleId}>{title}</h2>
           {hint && <InfoBubble tip={hint} />}
-        </h2>
+        </div>
         <div className="glim-instance-room">
           <div className="glim-instance-grid">{children}</div>
         </div>

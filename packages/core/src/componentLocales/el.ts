@@ -132,6 +132,9 @@ export const el: ComponentWords = {
     used: "{used} σε χρήση",
     free: "{free} ελεύθερα από {total}",
   },
+  savedSpace: {
+    sentence: "Καταλαμβάνει {together}. Χωριστά θα χρειάζονταν {apart}. Εξοικονόμηση: {saved}.",
+  },
   conflictSides: {
     left: "Αριστερή πλευρά",
     right: "Δεξιά πλευρά",

@@ -21,13 +21,15 @@ export interface FieldRowProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 
   tone?: PillTone;
   /** In a FieldRowGroup with columns, spans all of them. */
   wide?: boolean;
+  /** For a number of a few digits: the field stays narrow and does not share the width of the card's other fields. */
+  short?: boolean;
   /** The control. */
   children?: JSX.Element;
   class?: string;
 }
 
 export function FieldRow(props: FieldRowProps) {
-  const [own, rest] = splitProps(props, ["label", "drawn", "hint", "value", "tone", "wide", "children", "class", "onClick"]);
+  const [own, rest] = splitProps(props, ["label", "drawn", "hint", "value", "tone", "wide", "short", "children", "class", "onClick"]);
   let row!: HTMLDivElement;
   onMount(() => onCleanup(watchRowStack(row)));
   return (
@@ -53,7 +55,7 @@ export function FieldRow(props: FieldRowProps) {
               if (typeof own.onClick === "function") own.onClick(e);
               pressRowSwitch(row, e.target);
             }}
-            class={["glim-field-row", own.wide && "glim-field-row--wide", own.class].filter(Boolean).join(" ")}>
+            class={["glim-field-row", own.wide && "glim-field-row--wide", own.short && "glim-field-row--short", own.class].filter(Boolean).join(" ")}>
             <span class="glim-field-row-name">
               <span class="glim-field-row-label" onClick={() => pressRowControl(row)}>
                 {own.drawn ?? own.label}

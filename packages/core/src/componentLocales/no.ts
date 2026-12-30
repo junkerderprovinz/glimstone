@@ -127,6 +127,9 @@ export const no: ComponentWords = {
     used: "{used} brukt",
     free: "{free} ledig av {total}",
   },
+  savedSpace: {
+    sentence: "Bruker {together}. Hver for seg ville det vært {apart}. Spart: {saved}.",
+  },
   conflictSides: {
     left: "Venstre side",
     right: "Høyre side",

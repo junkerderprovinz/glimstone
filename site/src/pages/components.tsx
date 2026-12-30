@@ -2236,6 +2236,21 @@ export function WindowPage() {
         stand on one line in a normal window.
       </p>
       <Demo name="WindowBusyFoot" />
+      <H2>Tabs</H2>
+      <p>
+        A window with more fields than fit at once splits them with <code>WindowTabs</code>. The strip stands on top and
+        the open tab's fields under it. The window's <code>hint</code> changes with the tab, so the (i) in the notch
+        explains the fields in view. On a wide screen a short tab keeps some height, and the window does not jump when it
+        follows a long one.
+      </p>
+      <Demo name="WindowTabsBasic" />
+      <Usage
+        code={`<Window title={server.name} hint={hints[tab]} text={words} onClose={close}>
+  <WindowTabs items={tabs} label={t("server.settings")} value={tab} onChange={setTab}>
+    {tab === "general" ? <General /> : <Backups />}
+  </WindowTabs>
+</Window>`}
+      />
       <H2>Hooks</H2>
       <p>
         An action's <code>attrs</code> go on its foot button. <code>ref</code> in React and the exposed{" "}
@@ -2267,8 +2282,11 @@ export function WindowPage() {
       </ul>
       <H2>Behaviour</H2>
       <ContractTable of="Window" />
+      <ContractTable of="WindowTabs" />
       <H2>API</H2>
       <PropsTable of="Window" />
+      <H2>WindowTabs</H2>
+      <PropsTable of="WindowTabs" />
     </>
   );
 }
@@ -2855,6 +2873,12 @@ export function FieldRowPage() {
       />
       <p>A control can take its own row away, as a reset does once there is nothing left to reset.</p>
       <Demo name="FieldRowReset" />
+      <H2>A short number</H2>
+      <p>
+        A row with <code>short</code> holds a number of a few digits. Its field stays narrow while the others share the
+        width of the widest, since "30 days" in a field as wide as a path looks as if something were missing.
+      </p>
+      <Demo name="FieldRowShort" />
       <H2>A group of rows</H2>
       <p>
         <code>FieldRowGroup</code> gives the rows in it one column for their names, as wide as the longest, so fields
@@ -3929,6 +3953,34 @@ export function MeterPage() {
       <ContractTable of="Meter" />
       <H2>API</H2>
       <PropsTable of="Meter" />
+    </>
+  );
+}
+
+export function SavedSpacePage() {
+  return (
+    <>
+      <p className="lead">What several save by lying together, such as the servers that share one backup store.</p>
+      <Head file="react/SavedSpace.tsx" />
+      <Demo name="SavedSpaceBasic" />
+      <Usage
+        code={`import { SavedSpace } from "@glimstone/react";
+
+<SavedSpace parts={store.servers} together={store.bytes} text={words.savedSpace} />`}
+      />
+      <p>
+        The upper bar holds what each would take for itself, end to end. The lower one is what they take together, and the
+        hatched rest is the room that stays free. The sentence says the same in figures, in the page's language, and{" "}
+        <code>text</code> takes its words from <code>componentText(lang).savedSpace</code>.
+      </p>
+      <p>
+        How full a disk is belongs in a <a href="#/components/meter">Meter</a>. Until the figures are read, the app shows a
+        line of its own in this place.
+      </p>
+      <H2>Behaviour</H2>
+      <ContractTable of="SavedSpace" />
+      <H2>API</H2>
+      <PropsTable of="SavedSpace" />
     </>
   );
 }

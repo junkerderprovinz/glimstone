@@ -157,6 +157,9 @@ export const ar: ComponentWords = {
     used: "{used} مستخدمة",
     free: "{free} متاحة من {total}",
   },
+  savedSpace: {
+    sentence: "يشغل {together}. لو كانت منفصلة لاحتاجت إلى {apart}. التوفير: {saved}.",
+  },
   conflictSides: {
     left: "الجانب الأيسر",
     right: "الجانب الأيمن",

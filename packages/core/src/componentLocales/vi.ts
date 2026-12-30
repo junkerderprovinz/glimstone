@@ -127,6 +127,9 @@ export const vi: ComponentWords = {
     used: "Đã dùng {used}",
     free: "Còn trống {free} trên {total}",
   },
+  savedSpace: {
+    sentence: "Đang chiếm {together}. Nếu để riêng sẽ cần {apart}. Tiết kiệm được: {saved}.",
+  },
   conflictSides: {
     left: "Bên trái",
     right: "Bên phải",

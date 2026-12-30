@@ -8,6 +8,7 @@
 import { children, createUniqueId, mergeProps, onCleanup, onMount, Show, splitProps, type JSX } from "solid-js";
 import { focusedAsker, leaveBehind, menuIsOpen, returnFocus, stackWindow, windowFocusTarget, type WindowSize } from "@glimstone/core";
 import { Badge } from "./Badge.tsx";
+import { InfoBubble } from "./InfoBubble.tsx";
 import { Lift } from "./Lift.tsx";
 import { WindowFootRow, type WindowAction } from "./WindowFootRow.tsx";
 import { WindowLead } from "./WindowLead.tsx";
@@ -25,7 +26,7 @@ export interface WindowProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "t
   picture?: JSX.Element;
   /** With a picture: one quieter line under the question. */
   sub?: string;
-  /** With a picture: the explanation in the (i) beside the question. */
+  /** The explanation in the (i) beside the title, in the notch or beside the question under a picture. */
   hint?: string;
   children: JSX.Element;
   /** The foot's buttons, in reading order. Cancel or Close is added before
@@ -102,11 +103,12 @@ export function Window(props: WindowProps) {
           <Show
             when={picture()}
             fallback={
-              <h2 id={titleId} class="glim-window-title">
-                <Badge tone="heading" size="heading" wrap insetStart={5}>
-                  {drawn() ?? own.title}
+              <div class="glim-window-title">
+                <Badge as="div" tone="heading" size="heading" wrap insetStart={5}>
+                  <h2 id={titleId}>{drawn() ?? own.title}</h2>
+                  <Show when={own.hint}>{(hint) => <InfoBubble tip={hint()} onAccent />}</Show>
                 </Badge>
-              </h2>
+              </div>
             }
           >
             <WindowLead id={titleId} picture={picture()} title={drawn() ?? own.title} sub={own.sub} hint={own.hint} />

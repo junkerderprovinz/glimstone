@@ -122,6 +122,9 @@ export const et: ComponentWords = {
     used: "{used} kasutusel",
     free: "{free} vaba, kokku {total}",
   },
+  savedSpace: {
+    sentence: "Võtab {together}. Eraldi hoides kuluks {apart}. Säästetud: {saved}.",
+  },
   conflictSides: {
     left: "Vasak pool",
     right: "Parem pool",

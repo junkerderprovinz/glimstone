@@ -122,6 +122,9 @@ export const sv: ComponentWords = {
     used: "{used} använt",
     free: "{free} ledigt av {total}",
   },
+  savedSpace: {
+    sentence: "Upptar {together}. Var för sig skulle det bli {apart}. Sparat: {saved}.",
+  },
   conflictSides: {
     left: "Vänster sida",
     right: "Höger sida",

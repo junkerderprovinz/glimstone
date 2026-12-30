@@ -29,14 +29,13 @@
   class={`glim-subcard${title ? " glim-subcard--titled" : ""}`}
   aria-labelledby={title ? titleId : undefined}
 >
-  <!-- The id is on the words alone, or the bubble's text would join the group's name. -->
   {#if title || end}
     <div class="glim-subcard-head">
       {#if title}
-        <h3 class="glim-subcard-title">
-          <span id={titleId}>{title}</span>
+        <div class="glim-subcard-title">
+          <h3 id={titleId}>{title}</h3>
           {#if hint}<InfoBubble tip={hint} />{/if}
-        </h3>
+        </div>
       {/if}
       {#if end}<div class="glim-subcard-end">{@render end()}</div>{/if}
     </div>

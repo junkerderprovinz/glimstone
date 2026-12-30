@@ -122,6 +122,9 @@ export const is: ComponentWords = {
     used: "{used} í notkun",
     free: "{free} laust af {total}",
   },
+  savedSpace: {
+    sentence: "Notar {together}. Hvert í sínu lagi þyrfti {apart}. Sparað: {saved}.",
+  },
   conflictSides: {
     left: "Vinstri hlið",
     right: "Hægri hlið",

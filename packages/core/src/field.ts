@@ -109,7 +109,7 @@ function readRow(row: HTMLElement, room: number): RowReading | null {
   name.style.cssText = own;
   const widths = controls.map((c) => stripRoom.get(c) ?? widthOf(c));
   const all = widths.reduce((sum, w) => sum + w + gap, -gap);
-  if (shared.length !== 1) return { row, space, width, want: 0, need: all, beside: null };
+  if (shared.length !== 1 || row.matches(".glim-field-row--short")) return { row, space, width, want: 0, need: all, beside: null };
   const field = shared[0]!;
   const natural = widths[controls.indexOf(field)]!;
   const beside = all - natural;

@@ -16,7 +16,7 @@
     picture?: Snippet;
     /** With a picture: one quieter line under the question. */
     sub?: string;
-    /** With a picture: the explanation in the (i) beside the question. */
+    /** The explanation in the (i) beside the title, in the notch or beside the question under a picture. */
     hint?: string;
     children?: Snippet;
     /** The foot's buttons, in reading order. Cancel or Close is added before
@@ -45,6 +45,7 @@
   import { onMount } from "svelte";
   import { focusedAsker, leaveBehind, menuIsOpen, returnFocus, stackWindow, windowFocusTarget } from "@glimstone/core";
   import Badge from "./Badge.svelte";
+  import InfoBubble from "./InfoBubble.svelte";
   import { lift } from "./lift.js";
   import WindowFootRow from "./WindowFootRow.svelte";
   import WindowLead from "./WindowLead.svelte";
@@ -118,9 +119,12 @@
       {#if picture}
         <WindowLead id={titleId} {picture} {title} {drawn} {sub} {hint} />
       {:else}
-        <h2 id={titleId} class="glim-window-title">
-          <Badge tone="heading" size="heading" wrap insetStart={5}>{#if drawn}{@render drawn()}{:else}{title}{/if}</Badge>
-        </h2>
+        <div class="glim-window-title">
+          <Badge as="div" tone="heading" size="heading" wrap insetStart={5}>
+            <h2 id={titleId}>{#if drawn}{@render drawn()}{:else}{title}{/if}</h2>
+            {#if hint}<InfoBubble tip={hint} onAccent />{/if}
+          </Badge>
+        </div>
       {/if}
       <div class="glim-modal-body glim-window-body">{@render children?.()}</div>
       <WindowFootRow {actions} {start} {text} onClose={leave} />

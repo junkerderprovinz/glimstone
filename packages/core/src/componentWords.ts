@@ -184,6 +184,8 @@ export interface ComponentWords {
   connectionRow: { ok: string; unchecked: string; fail: string; warn: string };
   /** The two lines under a space meter: "{used}", and "{free}" of "{total}". */
   spaceMeter: { used: string; free: string };
+  /** The sentence under the bars of saved space: what several take "{together}", what they would take "{apart}", and what is "{saved}". */
+  savedSpace: { sentence: string };
   /** The two versions of a file in conflict: each side's name and values, its button, and keeping both under them. */
   conflictSides: {
     left: string;

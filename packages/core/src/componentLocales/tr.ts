@@ -122,6 +122,9 @@ export const tr: ComponentWords = {
     used: "{used} kullanılıyor",
     free: "{free} boş, toplam {total}",
   },
+  savedSpace: {
+    sentence: "{together} yer kaplıyor. Ayrı tutulsaydı {apart} gerekirdi. Kazanç: {saved}.",
+  },
   conflictSides: {
     left: "Sol taraf",
     right: "Sağ taraf",

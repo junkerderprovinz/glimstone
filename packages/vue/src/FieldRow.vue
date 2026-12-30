@@ -20,6 +20,8 @@ const props = defineProps<{
   tone?: PillTone;
   /** In a FieldRowGroup with columns, spans all of them. */
   wide?: boolean;
+  /** For a number of a few digits: the field stays narrow and does not share the width of the card's other fields. */
+  short?: boolean;
 }>();
 
 provide(FIELD_ROW, computed(() => props.label));
@@ -33,7 +35,7 @@ onBeforeUnmount(() => unwatch?.());
 </script>
 
 <template>
-  <div ref="row" data-glim="FieldRow" data-press="" :class="['glim-field-row', { 'glim-field-row--wide': wide }]" @click="pressRowSwitch($event.currentTarget as HTMLElement, $event.target)">
+  <div ref="row" data-glim="FieldRow" data-press="" :class="['glim-field-row', { 'glim-field-row--wide': wide, 'glim-field-row--short': short }]" @click="pressRowSwitch($event.currentTarget as HTMLElement, $event.target)">
     <span class="glim-field-row-name">
       <span class="glim-field-row-label" @click="pressRowControl(row!)"><slot name="label">{{ label }}</slot></span>
       <InfoBubble v-if="hint" :tip="hint" />

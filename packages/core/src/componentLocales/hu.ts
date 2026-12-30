@@ -127,6 +127,9 @@ export const hu: ComponentWords = {
     used: "{used} foglalt",
     free: "{free} szabad, összesen {total}",
   },
+  savedSpace: {
+    sentence: "Foglalt: {together}. Külön-külön tárolva {apart} kellene. Megtakarítás: {saved}.",
+  },
   conflictSides: {
     left: "Bal oldal",
     right: "Jobb oldal",

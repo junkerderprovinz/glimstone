@@ -48,6 +48,7 @@ import {
   ProgressBar,
   ReadmeButton,
   RowMark,
+  SavedSpace,
   Selector,
   Sheet,
   SidebarRow,
@@ -65,6 +66,7 @@ import {
   UnavailableNotice,
   Window,
   WindowBar,
+  WindowTabs,
   type MenuBarMenu,
   type MenuEntry,
   type TreeNode,
@@ -77,6 +79,7 @@ import { SERVICE_MARKS } from "@glimstone/core/serviceMarks";
 import logo from "../../../.github/assets/logo.svg?url";
 import { Glyph } from "../glyph";
 import { APPS, HOME, household, instancesTab, OPEN_APPS, PERMISSIONS, STATUS_LOG, STATUS_REPORT } from "../fortressData";
+import { SERVERS, TOGETHER } from "../savedSpaceData";
 
 export type Lang = "en" | "de";
 export const LangContext = createContext<Lang>("en");
@@ -1036,6 +1039,26 @@ function WindowDemo() {
   );
 }
 
+function WindowTabsDemo() {
+  const t = useT();
+  const [tab, setTab] = useState("general");
+  return (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <WindowTabs
+        items={[
+          { id: "general", label: t("General", "Allgemein") },
+          { id: "backups", label: t("Backups", "Sicherungen") },
+        ]}
+        label={t("Server settings", "Servereinstellungen")}
+        value={tab}
+        onChange={setTab}
+      >
+        {tab === "general" ? t("Name and address of the server.", "Name und Adresse des Servers.") : t("How long a backup is kept.", "Wie lange eine Sicherung bleibt.")}
+      </WindowTabs>
+    </div>
+  );
+}
+
 function PickerWindowDemo() {
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -1598,6 +1621,15 @@ function ProgressDemo() {
   );
 }
 
+function SavedSpaceDemo() {
+  const lang = useContext(LangContext);
+  return (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <SavedSpace parts={SERVERS} together={TOGETHER} text={componentText(lang).savedSpace} />
+    </div>
+  );
+}
+
 function MeterDemo() {
   const t = useT();
   return (
@@ -1877,6 +1909,7 @@ export const DEMOS: Record<string, ComponentType> = {
   "list-table": ListTableDemo,
   "move-mode": MoveModeDemo,
   window: WindowDemo,
+  "window-tabs": WindowTabsDemo,
   "picker-window": PickerWindowDemo,
   "window-foot": FootDemo,
   "confirm-dialog": ConfirmDemo,
@@ -1891,6 +1924,7 @@ export const DEMOS: Record<string, ComponentType> = {
   shake: ShakeDemo,
   "progress-bar": ProgressDemo,
   meter: MeterDemo,
+  "saved-space": SavedSpaceDemo,
   chart: ChartDemo,
   "info-bubble": InfoBubbleDemo,
   bubble: BubbleDemo,

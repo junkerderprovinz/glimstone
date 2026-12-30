@@ -138,6 +138,9 @@ export const ro: ComponentWords = {
     used: "{used} folosiți",
     free: "{free} liberi din {total}",
   },
+  savedSpace: {
+    sentence: "Ocupă {together}. Separat ar fi nevoie de {apart}. Economisit: {saved}.",
+  },
   conflictSides: {
     left: "Partea stângă",
     right: "Partea dreaptă",

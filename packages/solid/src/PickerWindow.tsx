@@ -101,14 +101,7 @@ export function PickerWindow(props: PickerWindowProps) {
     <Window
       data-glim="PickerWindow"
       title={props.title}
-      drawn={
-        props.hint ? (
-          <>
-            {props.title}
-            <InfoBubble tip={props.hint} onAccent />
-          </>
-        ) : undefined
-      }
+      hint={props.hint}
       ref={(el) => (card = el)}
       class={["glim-pick-window", form() && "glim-pick-window--form", hue && "glim-hue"].filter(Boolean).join(" ")}
       style={hue ?? undefined}

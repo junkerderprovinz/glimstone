@@ -133,6 +133,9 @@ export const hr: ComponentWords = {
     used: "{used} zauzeto",
     free: "{free} slobodno od {total}",
   },
+  savedSpace: {
+    sentence: "Zauzima {together}. Odvojeno bi trebalo {apart}. Ušteđeno: {saved}.",
+  },
   conflictSides: {
     left: "Lijeva strana",
     right: "Desna strana",

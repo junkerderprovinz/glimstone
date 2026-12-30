@@ -34,10 +34,10 @@
 
 {#if wide && headed}
   <section data-glim="InstanceGroup" class="glim-instance-group" aria-labelledby={titleId}>
-    <h2 class="glim-instance-heading">
-      <span id={titleId}>{title}</span>
+    <div class="glim-instance-heading">
+      <h2 id={titleId}>{title}</h2>
       {#if hint}<InfoBubble tip={hint} />{/if}
-    </h2>
+    </div>
     <div class="glim-instance-room">
       <div class="glim-instance-grid">{@render children()}</div>
     </div>

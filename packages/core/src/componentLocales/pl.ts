@@ -134,6 +134,9 @@ export const pl: ComponentWords = {
     used: "{used} zajęte",
     free: "{free} wolne z {total}",
   },
+  savedSpace: {
+    sentence: "Zajmuje {together}. Osobno potrzeba by {apart}. Oszczędność: {saved}.",
+  },
   conflictSides: {
     left: "Lewa strona",
     right: "Prawa strona",

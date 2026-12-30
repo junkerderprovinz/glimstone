@@ -1050,6 +1050,19 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "window-tabs",
+        en: "Window tabs",
+        de: "Fensterreiter",
+        proposal: true,
+        code: ["WindowTabs", ".glim-window-tabs"],
+        components: ["WindowTabs"],
+        rules: [15],
+        text: {
+          en: "Splits a window with many fields. The strip stands on top, the open tab's fields under it, and the (i) in the notch explains the tab in view.",
+          de: "Teilt ein Fenster mit vielen Feldern auf. Oben stehen die Reiter, darunter die Felder des offenen, und das (i) in der Kerbe erklärt, was gerade zu sehen ist.",
+        },
+      },
+      {
         id: "picker-window",
         en: "Picker window",
         de: "Auswahlfenster",
@@ -1474,6 +1487,19 @@ export const GLOSSARY: GlossarySection[] = [
           de: "Zeigt einen stehenden Stand, etwa den Füllstand einer Platte, und bewegt sich nie. Ab der Schwelle wird er rot, quiet ist die schmale graue Form für Fußzeilen. Bekommt er den Platz einer Platte, wird er zur Platzanzeige: ein Balken, unter dem steht, was belegt und was frei ist. Sein Ende schwappt wie jeder Füllstand.",
         },
         also: [{ en: "Space meter", de: "Platzanzeige", code: "Meter space", proposal: true }],
+      },
+      {
+        id: "saved-space",
+        en: "Saved space",
+        de: "Gesparter Platz",
+        proposal: true,
+        code: ["SavedSpace", ".glim-saved-space"],
+        components: ["SavedSpace"],
+        rules: [],
+        text: {
+          en: "What several save by lying together. The upper bar holds what each would take for itself, the lower one what they take as one, and the hatched rest is saved.",
+          de: "Was mehrere sparen, weil sie zusammen liegen. Der obere Balken zeigt, was jeder für sich bräuchte, der untere, was sie gemeinsam belegen. Das schraffierte Stück ist gespart.",
+        },
       },
       {
         id: "chart",

@@ -128,6 +128,9 @@ export const he: ComponentWords = {
     used: "{used} בשימוש",
     free: "{free} פנויים מתוך {total}",
   },
+  savedSpace: {
+    sentence: "תופס {together}. בנפרד היה צריך {apart}. נחסך: {saved}.",
+  },
   conflictSides: {
     left: "צד שמאל",
     right: "צד ימין",

@@ -127,6 +127,9 @@ export const nl: ComponentWords = {
     used: "{used} in gebruik",
     free: "{free} van {total} vrij",
   },
+  savedSpace: {
+    sentence: "Neemt {together} in beslag. Apart zou het {apart} zijn. Bespaard: {saved}.",
+  },
   conflictSides: {
     left: "Linkerkant",
     right: "Rechterkant",

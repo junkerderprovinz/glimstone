@@ -112,6 +112,7 @@ const onTileKey = (e: KeyboardEvent) => {
     ref="win"
     data-glim="PickerWindow"
     :title="title"
+    :hint="hint"
     :class="['glim-pick-window', { 'glim-pick-window--form': form(), 'glim-hue': hue }]"
     :style="hue ?? undefined"
     :text="{ cancel: text.cancel, close: text.close }"
@@ -121,7 +122,6 @@ const onTileKey = (e: KeyboardEvent) => {
     @close="emit('close')"
   >
     <template v-if="$slots.start" #start><slot name="start" /></template>
-    <template v-if="hint" #title>{{ title }}<InfoBubble :tip="hint" on-accent /></template>
     <slot v-if="form()" />
     <template v-else>
       <GlyphField

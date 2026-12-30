@@ -133,6 +133,9 @@ export const ca: ComponentWords = {
     used: "{used} en ús",
     free: "{free} lliures de {total}",
   },
+  savedSpace: {
+    sentence: "Ocupa {together}. Per separat caldrien {apart}. Estalviat: {saved}.",
+  },
   conflictSides: {
     left: "Costat esquerre",
     right: "Costat dret",

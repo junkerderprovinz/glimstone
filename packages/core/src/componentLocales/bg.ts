@@ -127,6 +127,9 @@ export const bg: ComponentWords = {
     used: "{used} заети",
     free: "{free} свободни от {total}",
   },
+  savedSpace: {
+    sentence: "Заема {together}. Поотделно биха били нужни {apart}. Спестено: {saved}.",
+  },
   conflictSides: {
     left: "Лява страна",
     right: "Дясна страна",

@@ -1,4 +1,5 @@
 import { Match, mergeProps, Switch, type JSX } from "solid-js";
+import { Dynamic } from "solid-js/web";
 import { badgeClassName, hueVars, type BadgeForm, type BadgeSize, type BadgeTone, type NotchInset } from "@glimstone/core";
 import { IconTipButton } from "./IconTipButton.tsx";
 import { css } from "./style.ts";
@@ -24,8 +25,8 @@ export interface BadgeProps {
   /** The corners: rounded, square, pill or circle. Without it they follow the
    *  shape setting. */
   form?: BadgeForm;
-  /** Render as a <button> or a real <a href>, with the same box as a span. */
-  as?: "span" | "button" | "a";
+  /** Render as a <button> or a real <a href>, with the same box as a span, or as a <div> around a heading. */
+  as?: "span" | "div" | "button" | "a";
   onClick?: () => void;
   disabled?: boolean;
   title?: string;
@@ -80,7 +81,7 @@ export function Badge(props: BadgeProps) {
         iconOnly: merged.tip !== undefined,
         inFlow: merged.inFlow,
         insetStart: merged.insetStart,
-        action: merged.as !== "span",
+        action: merged.as === "button" || merged.as === "a",
       }),
       merged.class,
     ]
@@ -92,9 +93,9 @@ export function Badge(props: BadgeProps) {
   return (
     <Switch
       fallback={
-        <span data-glim="Badge" title={merged.title} role={merged.ariaLabel ? "img" : undefined} aria-label={merged.ariaLabel} style={hueStyle()} class={classes()}>
+        <Dynamic component={merged.as} data-glim="Badge" title={merged.title} role={merged.ariaLabel ? "img" : undefined} aria-label={merged.ariaLabel} style={hueStyle()} class={classes()}>
           {merged.children}
-        </span>
+        </Dynamic>
       }
     >
       <Match when={merged.as === "button" && merged.tip !== undefined}>
