@@ -701,9 +701,31 @@ test('Add a passkey wears the passkey glyph, not the plain add', async () => {
   assert.equal(add.labelKey, SIGN_IN_TILE_KEYS.passkey);
 });
 
-test('an address that refuses passkeys greys Add a passkey with the reason', async () => {
-  const { foot } = await waysIn({ options: async () => ok({ open: false, owner: true, minPassword: 12, signedIn: true, passkeys: false, services: [] }) });
-  assert.deepEqual(foot().at(-1), ['passkey-ask-add', 'Add a passkey', text.passkeys.unavailable]);
+const REFUSED: Partial<SignInApi> = { options: async () => ok({ open: false, owner: true, minPassword: 12, signedIn: true, passkeys: false, services: [] }) };
+
+test('an address that refuses passkeys leaves Add a passkey out and says why in the (i) at the title', async () => {
+  const { view, foot } = await waysIn({ ...REFUSED, passkeys: async () => ok([{ ...PASSKEY, here: false }]) });
+  assert.deepEqual(foot().map(([id]) => id), ['two-factor-set-up']);
+  assert.equal(view().hint, text.passkeys.unavailable);
+  assert.deepEqual(view().rows, ['password', 'passkeys']);
+});
+
+test('an open app on an address that refuses passkeys says both in the (i) at the title', async () => {
+  const { view, foot } = await waysIn({ ...OPEN, ...REFUSED });
+  assert.deepEqual(foot().map(([id]) => id), ['edit-password', 'two-factor-set-up']);
+  assert.equal(view().hint, `${text.password.openHint} ${text.passkeys.unavailable}`);
+});
+
+test('an account from a sign-in service hears about the service, not about the address', async () => {
+  const { view, foot } = await waysIn({ ...REFUSED, me: async () => ok({ ...ME, via: 'service' as const, service: 's1', password: false, owner: false }) });
+  assert.deepEqual(foot().at(-1), ['passkey-ask-add', 'Add a passkey', text.notLocal.title]);
+  assert.equal(view().hint, undefined);
+});
+
+test('the last passkey gone on an address that refuses passkeys hands the focus to the password', async () => {
+  const { flow } = await waysIn({ ...REFUSED, passkeys: async () => ok([PASSKEY]) });
+  await flow.remove('passkey', 'p1');
+  assert.equal(flow.state().focus?.hook, 'edit-password');
 });
 
 test('the open password fields take the place of the empty state and the foot', async () => {

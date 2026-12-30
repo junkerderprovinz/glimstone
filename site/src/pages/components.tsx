@@ -1988,8 +1988,8 @@ const arrived = takeSignInCode();
           a question that names it. Nothing that removes, blocks or switches off is red.
         </li>
         <li>
-          Passkeys are offered only where the address allows them. Elsewhere Add a passkey is greyed and says why, and
-          the passkeys made for another address stay listed with the address they answer on.
+          Passkeys are offered only where the address allows them. Elsewhere Add a passkey is left out and the (i) at
+          the title says why. The passkeys made for another address stay listed with the address they answer on.
         </li>
         <li>
           Without a sign-in service the card is one row with "Add a sign-in service". The picker takes the catalog,

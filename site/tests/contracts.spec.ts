@@ -10993,7 +10993,7 @@ test.describe("SignInTile", () => {
 
   // Plain http on any name but localhost refuses passkeys, and a name under
   // .localhost still reaches the preview.
-  test("[signin-tile-passkeys-address] an address that refuses passkeys greys Add a passkey and says why in its tip", async ({ page, baseURL }) => {
+  test("[signin-tile-passkeys-address] an address that refuses passkeys leaves Add a passkey out and says why in the (i) at the title", async ({ page, baseURL }) => {
     const at = new URL(baseURL!);
     at.hostname = "passkeys.localhost";
     await page.goto(`${at.href}#/components/sign-in-tile?fw=${test.info().project.metadata.fw}`);
@@ -11001,10 +11001,12 @@ test.describe("SignInTile", () => {
     // The kit answers for passkeys itself as long as somebody has one, so the last one goes first.
     await cardOf(page, "signIn").getByRole("group", { name: "Firefox on Windows" }).getByRole("button", { name: "Remove" }).click();
     await page.locator('[data-glim="ConfirmDialog"]').getByRole("button", { name: "Remove" }).click();
-    const add = footOf(page).getByRole("button", { name: "Add a passkey" });
-    await expect(add).toBeDisabled();
-    await centre(add);
-    await add.hover({ force: true });
+    await expect(footOf(page).getByRole("button", { name: "Set up two-factor" })).toBeVisible();
+    await expect(footOf(page).getByRole("button", { name: "Add a passkey" })).toHaveCount(0);
+    await expect(rowOf(page, "password").getByRole("button", { name: "Change", exact: true })).toBeFocused();
+    const why = cardOf(page, "signIn").locator('.glim-panel-heading [data-glim="InfoBubble"]');
+    await centre(why);
+    await why.hover();
     await expect(page.locator(".glim-bubble", { hasText: "Open the app under its name over https" })).toBeVisible();
   });
 
