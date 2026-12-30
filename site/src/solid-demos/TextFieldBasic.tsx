@@ -9,7 +9,7 @@ export default function TextFieldBasic() {
       <TextField label="Job name" width="wide" value={name()} onInput={(e) => setName(e.currentTarget.value)} />
       <TextField label="Group" width="medium" placeholder="None" />
       <TextField label="Port" width="short" mono value="8080" maxlength={5} data-hook="port" />
-      <TextField label="Address" mono placeholder="smb://server/share" />
+      <TextField type="url" label="Address" mono placeholder="smb://server/share" />
       <TextArea label="Notes" rows={3} placeholder="What this job is for" value={notes()} onInput={(e) => setNotes(e.currentTarget.value)} />
       <output>{name()}</output>
     </div>

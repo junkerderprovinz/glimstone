@@ -5047,6 +5047,7 @@ test.describe("TextField", () => {
     await open(page, "/components/text-field");
     await expect(box(page, "Port")).toHaveAttribute("data-hook", "port");
     await expect(box(page, "Port")).toHaveAttribute("maxlength", "5");
+    await expect(box(page, "Address")).toHaveAttribute("type", "url");
   });
 
   test("[text-mono-rtl] a path reads left to right on a right-to-left page", async ({ page }) => {

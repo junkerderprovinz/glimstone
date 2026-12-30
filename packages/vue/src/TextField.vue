@@ -29,10 +29,10 @@ defineExpose({ input });
 <template>
   <input
     data-glim="TextField"
+    type="text"
     v-bind="$attrs"
     ref="input"
     v-model="value"
-    type="text"
     :aria-label="name"
     :aria-invalid="err.invalid"
     :aria-describedby="err.describedBy"

@@ -12,7 +12,7 @@ const notes = ref("");
     <TextField v-model="name" label="Job name" width="wide" />
     <TextField label="Group" width="medium" placeholder="None" />
     <TextField v-model="port" label="Port" width="short" mono maxlength="5" data-hook="port" />
-    <TextField label="Address" mono placeholder="smb://server/share" />
+    <TextField type="url" label="Address" mono placeholder="smb://server/share" />
     <TextArea v-model="notes" label="Notes" rows="3" placeholder="What this job is for" />
     <output>{{ name }}</output>
   </div>

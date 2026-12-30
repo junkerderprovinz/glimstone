@@ -33,7 +33,7 @@ for (const layout of LAYOUTS) {
     test(`every word of a sub-card and the settings navigation keeps 4.5:1, ${layout}, ${theme}`, async ({ page }) => {
       await open(page, "/components/sub-card", { layout, ...look });
       const sub = stage(page, "SubCardBasic").getByRole("region", { name: "Retention", exact: true });
-      expect(await contrast(sub.getByRole("heading", { name: "Retention" }).locator("span").first())).toBeGreaterThanOrEqual(4.5);
+      expect(await contrast(sub.getByRole("heading", { name: "Retention" }))).toBeGreaterThanOrEqual(4.5);
       expect(await contrast(sub.locator("label > span").first())).toBeGreaterThanOrEqual(4.5);
       const copy = stage(page, "SubCardBasic").getByRole("button", { name: "Copy command" });
       expect(await contrast(copy)).toBeGreaterThanOrEqual(4.5);
