@@ -9796,15 +9796,21 @@ test.describe("BackupCard", () => {
     await expect(importButton(page)).toHaveClass(/glim-btn-neutral/);
   });
 
-  test("[backup-card-row] on a phone Export and Import stand in one row, their words whole", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 800 });
-    await open(page, "/components/backup-card");
-    const row = await stage(page, "BackupCardBasic").evaluate((d) => {
-      const buttons = [...d.querySelectorAll(".glim-backup-actions .glim-btn")];
-      return { lines: new Set(buttons.map((b) => Math.round(b.getBoundingClientRect().top))).size, whole: buttons.every((b) => b.scrollWidth <= b.clientWidth) };
+  for (const [width, lines] of [[412, 1], [390, 2]] as const) {
+    test(`[backup-card-row] at ${width} Export and Import keep their glyphs on ${lines === 1 ? "one line" : "two lines"}, their words whole`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await open(page, "/components/backup-card");
+      const row = await stage(page, "BackupCardBasic").evaluate((d) => {
+        const buttons = [...d.querySelectorAll(".glim-backup-actions .glim-btn")];
+        return {
+          lines: new Set(buttons.map((b) => Math.round(b.getBoundingClientRect().top))).size,
+          whole: buttons.every((b) => b.scrollWidth <= b.clientWidth),
+          glyphs: buttons.filter((b) => b.querySelector(".glim-btn-glyph")!.getClientRects().length).length,
+        };
+      });
+      expect(row).toEqual({ lines, whole: true, glyphs: 2 });
     });
-    expect(row).toEqual({ lines: 1, whole: true });
-  });
+  }
 
   test("[backup-card-export-ask] the export window asks its question, and Cancel saves nothing", async ({ page }) => {
     await open(page, "/components/backup-card");
@@ -10939,6 +10945,24 @@ test.describe("SignInTile", () => {
     const [whole, last] = [(await cardOf(page, "signIn").boundingBox())!, (await footOf(page).getByRole("button", { name: "Add a passkey" }).boundingBox())!];
     expect(whole.x + whole.width - (last.x + last.width)).toBeLessThan(26);
     expect(whole.y + whole.height - (last.y + last.height)).toBeLessThan(26);
+  });
+
+  test("[signin-tile-foot-glyphs] long words in the card's foot wrap and keep their glyphs", async ({ page }) => {
+    await page.setViewportSize({ width: 440, height: 800 });
+    await open(page, "/components/sign-in-tile");
+    const foot = footOf(page);
+    await foot.evaluate((f) => {
+      const words = ["Zwei-Faktor einrichten", "Passkey hinzufügen"];
+      f.querySelectorAll(".glim-btn-label").forEach((l, i) => ((l.firstChild as Text).data = words[i]!));
+    });
+    await expect
+      .poll(() =>
+        foot.locator(".glim-btn").evaluateAll((buttons) => ({
+          glyphs: buttons.filter((b) => b.querySelector(".glim-btn-glyph")!.getClientRects().length).length,
+          lines: new Set(buttons.map((b) => Math.round(b.getBoundingClientRect().top))).size,
+        })),
+      )
+      .toEqual({ glyphs: 2, lines: 2 });
   });
 
   test("[signin-tile-empty-centre] an empty card's picture and title stand in its middle, its button in the corner under them, and on a phone all three stack in the middle", async ({ page }) => {

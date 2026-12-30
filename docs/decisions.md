@@ -990,7 +990,9 @@ The overview carried every instance card, and the Instances page carried them ag
 
 ## Button rows: one line, on a phone too
 
-A button that asks had a line of its own above the others in a tight foot, so that its longer question opened under the finger. On a phone that put three short buttons on two lines although they fit side by side. Junker asked on 2026-12-24 over the sample app's Edit folder window: „kann man buttons, wenn möglich, immer in einer zeile platzieren?“ They do so everywhere. The question lies over the row instead, which keeps the second press where the first one was. Whether a row fits depends on the language, so it is measured. A breakpoint would have to assume the longest translation and would take the glyphs from the short ones as well. The glyphs go before the row wraps, because the words say what a button does and the glyph only repeats it.
+A button that asks had a line of its own above the others in a tight foot, so that its longer question opened under the finger. On a phone that put three short buttons on two lines although they fit side by side. Junker asked on 2026-12-24 over the sample app's Edit folder window: „kann man buttons, wenn möglich, immer in einer zeile platzieren?“ They do so everywhere. The question lies over the row instead, which keeps the second press where the first one was. Whether a row fits depends on the language, so it is measured. A breakpoint would have to assume the longest translation and would take the glyphs from the short ones as well. In a window's foot the glyphs go before the row wraps, because the words say what a button does and the glyph only repeats it.
+
+Cards dropped their glyphs too, until Junker asked on 2026-12-30 about two buttons in CashCalibur's sign-in card: „wieso haben die hier keine glyphen?“ A card has room for a second line, and the buttons of the cards above and below it keep their glyphs, so its row wraps instead.
 
 ## Sign-in tile: the ways in on one card
 

@@ -1179,6 +1179,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "signin-tile-paste", when: "A client ID and secret are pasted together into the client ID field", then: "Both fields fill, whether the text holds two lines, id:secret or the JSON a service hands out." },
       { id: "signin-tile-ask-when", when: "The account has a password", then: "The switch for the password question stands in the sign-in card under the ways in, and an (i) beside it says which changes want a fresh sign-in and what fresh means." },
       { id: "signin-tile-empty", when: "Two-factor is off, or the account has no passkey", then: "It has no row, only its button in the card's foot. With both set up, Add a passkey is the one left." },
+      { id: "signin-tile-foot-glyphs", when: "The buttons in the card's foot are too wide for one row, as on a phone", then: "They wrap at their normal size, and each keeps its glyph." },
       { id: "signin-tile-refused", when: "The kit refuses a change made in a row", then: "The button that sent it shakes, and a toast says why." },
       { id: "signin-tile-passkey-row", when: "A passkey stands in the list", then: "Its row says when it was added, and a second quiet line when it was last used, where it works and whether it is synced." },
       { id: "signin-tile-passkey-unnamed", when: "A passkey is renamed with its field left empty", then: "It goes by Passkey, which the field shows as its placeholder, and the save is no error." },
@@ -1268,7 +1269,7 @@ export const CONTRACTS: Record<string, Contract> = {
   BackupCard: {
     rows: [
       { id: "backup-card-rest", when: "The card is at rest", then: "Export settings and Import settings stand side by side on one line at the card's end, both neutral." },
-      { id: "backup-card-row", when: "The card is on a phone", then: "Export and Import share one row, closer together or without their glyphs where the words need the room." },
+      { id: "backup-card-row", when: "The card is on a phone", then: "Export and Import share one row, closer together where the words need the room. Too narrow for that, they wrap, and each keeps its glyph." },
       { id: "backup-card-export-ask", when: "Export settings is pressed", then: "A window asks whether to write all settings to one file, with what a password does under the question and two password fields that may stay empty. Cancel saves nothing." },
       { id: "backup-card-export-plain", when: "The window's Export settings is pressed with both fields empty", then: "onExport hears an empty password, and the file is saved under the app's name and the day." },
       { id: "backup-card-export-password", when: "A password is typed in either field", then: "Export settings waits until both agree. onExport hears the password." },

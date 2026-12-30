@@ -8,9 +8,10 @@ const GAP = 12;
 /**
  * A row of buttons at the end of a box with `room` inside its 20px padding.
  * "glyphs" takes 4 off each button, "tight" 10 and "words" 30, and the last
- * button is a ConfirmButton whose question is `question` wide.
+ * button is a ConfirmButton whose question is `question` wide. `foot` makes it
+ * a window's foot.
  */
-function fakeRow(widths: number[], room: number, question = 0) {
+function fakeRow(widths: number[], room: number, question = 0, foot = true) {
   const live = new Set<() => void>();
   class Observer {
     fn: () => void;
@@ -48,6 +49,7 @@ function fakeRow(widths: number[], room: number, question = 0) {
   const row = {
     dataset,
     ownerDocument: {},
+    matches: () => foot,
     parentElement: { padded: true, get offsetHeight() { return lines() * LINE; }, getBoundingClientRect: () => ({ left: 0, right: room + 40 }) },
     getClientRects: () => [1],
     getBoundingClientRect: own,
@@ -92,6 +94,14 @@ test('buttons a little too wide move closer together, and wider ones drop their 
   assert.deepEqual([r.fit(), r.lines()], ['tight', 1]);
   r.resize(250);
   assert.deepEqual([r.fit(), r.lines()], ['words', 1]);
+});
+
+test('a row outside a window\'s foot keeps its glyphs and wraps', () => {
+  const r = fakeRow([100, 100, 100], 300, 0, false);
+  watchButtonRowFit(r.row);
+  assert.deepEqual([r.fit(), r.lines()], ['tight', 1]);
+  r.resize(250);
+  assert.deepEqual([r.fit(), r.lines()], [undefined, 2]);
 });
 
 test('a row that nothing helps wraps at its normal size', () => {

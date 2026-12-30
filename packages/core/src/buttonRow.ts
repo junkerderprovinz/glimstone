@@ -15,12 +15,13 @@ function onOneLine(row: HTMLElement): boolean {
  * Keeps a row of buttons on one line while it can: `data-row-fit` takes the
  * larger glyphs of a window's foot back to the words' size ("glyphs"), moves
  * the buttons closer together ("tight"), then drops the glyphs beside the words
- * too ("words"), and a row that none of it helps wraps at its normal size. A
- * question without room in the row lies over its line (`data-row-asks`), so a
- * second press on the same spot confirms. Returns the teardown.
+ * too ("words"), which only a window's foot does. A row that none of it helps
+ * wraps at its normal size. A question without room in the row lies over its
+ * line (`data-row-asks`), so a second press on the same spot confirms. Returns
+ * the teardown.
  */
 export function watchButtonRowFit(row: HTMLElement | null): () => void {
-  return watchRow(row, ["glyphs", "tight", "words"]);
+  return watchRow(row, row?.matches(".glim-window-actions") ? ["glyphs", "tight", "words"] : ["glyphs", "tight"]);
 }
 
 /**
