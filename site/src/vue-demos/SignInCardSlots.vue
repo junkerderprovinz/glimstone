@@ -5,7 +5,9 @@ import { signInTextEn } from "@glimstone/core";
 import logo from "../../../.github/assets/logo.svg?url";
 
 // A name and a switch above the password, a second way in under Sign in, and a
-// step of the app's own once the new password is set.
+// step of the app's own once the new password is set. Its reset field takes two
+// codes of different shapes, so it has no placeholder.
+const text = { ...signInTextEn, resetCode: "Code from the log or a recovery code", resetCodePlaceholder: "" };
 const name = ref("");
 const stay = ref(true);
 const done = ref(false);
@@ -21,7 +23,7 @@ async function setPassword() {
     <SignInCard
       :logo="logo"
       app-name="GlimStone"
-      :text="signInTextEn"
+      :text="text"
       reset
       reset-name
       :auto-focus="false"

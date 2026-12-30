@@ -29,6 +29,8 @@ export interface SignInText {
   back: string;
   /** The label of the reset form's code field. */
   resetCode: string;
+  /** The field's placeholder, `XXXX-XXXX-XXXX` when left out, the shape of the log's code. An empty one shows nothing, for a field that takes recovery codes too. */
+  resetCodePlaceholder?: string;
   /** The label of the reset form's name field, in an app with several accounts. */
   name: string;
   /** The (i) beside it: where the log is, how long the code lasts, what a reset removes. */

@@ -186,7 +186,7 @@ export function SignInCard({
                   autoComplete="one-time-code"
                   autoCapitalize="characters"
                   spellCheck={false}
-                  placeholder="XXXX-XXXX-XXXX"
+                  placeholder={text.resetCodePlaceholder ?? "XXXX-XXXX-XXXX"}
                 />
               </SignInField>
               {resetName && (

@@ -289,7 +289,7 @@ export function SignInCard(props: SignInCardProps) {
                     autocomplete="one-time-code"
                     autocapitalize="characters"
                     spellcheck={false}
-                    placeholder="XXXX-XXXX-XXXX"
+                    placeholder={own.text.resetCodePlaceholder ?? "XXXX-XXXX-XXXX"}
                   />
                 </SignInField>
                 <Show when={own.resetName}>

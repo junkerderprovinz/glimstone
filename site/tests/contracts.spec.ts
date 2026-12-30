@@ -8134,7 +8134,7 @@ test.describe("SignInCard", () => {
 
   async function openReset(page: Page, demo?: string) {
     await button(page, "Forgot password?", demo).click();
-    await expect(field(page, "Code from the container log", demo)).toBeVisible();
+    await expect(field(page, demo ? "Code from the log or a recovery code" : "Code from the container log", demo)).toBeVisible();
   }
 
   test("[signin-head] the logo large above the centred name, no pill", async ({ page }) => {
@@ -8401,12 +8401,20 @@ test.describe("SignInCard", () => {
     await field(page, "Name", demo).fill("from the sign-in form");
     await openReset(page, demo);
     await expect(field(page, "Name", demo)).toHaveValue("");
-    await field(page, "Code from the container log", demo).fill("ABCD-EFGH-JKLM");
+    await field(page, "Code from the log or a recovery code", demo).fill("ABCD-EFGH-JKLM");
     await field(page, "New password", demo).fill("correct horse battery");
     await field(page, "Confirm password", demo).fill("correct horse battery");
     await expect(button(page, "Set password", demo)).toBeDisabled();
     await field(page, "Name", demo).fill("sam");
     await expect(button(page, "Set password", demo)).toBeEnabled();
+  });
+
+  test("[signin-reset-placeholder] the code field shows the shape of the log's code until the app says otherwise", async ({ page }) => {
+    await open(page, "/components/sign-in-card");
+    await openReset(page);
+    await expect(field(page, "Code from the container log")).toHaveJSProperty("placeholder", "XXXX-XXXX-XXXX");
+    await openReset(page, "SignInCardSlots");
+    await expect(field(page, "Code from the log or a recovery code", "SignInCardSlots")).toHaveJSProperty("placeholder", "");
   });
 
   test("[signin-reset-check] a mismatched password is caught before sending, a short one only gets a quiet hint", async ({ page }) => {
@@ -8445,7 +8453,7 @@ test.describe("SignInCard", () => {
     await open(page, "/components/sign-in-card");
     const demo = "SignInCardSlots";
     await openReset(page, demo);
-    await field(page, "Code from the container log", demo).fill("ABCD-EFGH-JKLM");
+    await field(page, "Code from the log or a recovery code", demo).fill("ABCD-EFGH-JKLM");
     await field(page, "Name", demo).fill("sam");
     await field(page, "New password", demo).fill("correct horse battery");
     await field(page, "Confirm password", demo).fill("correct horse battery");

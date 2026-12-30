@@ -153,7 +153,7 @@ watch(
             autocomplete="one-time-code"
             autocapitalize="characters"
             spellcheck="false"
-            placeholder="XXXX-XXXX-XXXX"
+            :placeholder="text.resetCodePlaceholder ?? 'XXXX-XXXX-XXXX'"
             @update:model-value="flow.set('resetCode', $event)"
           />
         </SignInField>

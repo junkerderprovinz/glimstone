@@ -172,7 +172,7 @@
             autocomplete="one-time-code"
             autocapitalize="characters"
             spellcheck={false}
-            placeholder="XXXX-XXXX-XXXX"
+            placeholder={text.resetCodePlaceholder ?? "XXXX-XXXX-XXXX"}
           />
         </SignInField>
         {#if resetName}

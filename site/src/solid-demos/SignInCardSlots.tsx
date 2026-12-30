@@ -4,7 +4,8 @@ import { signInTextEn } from "@glimstone/core";
 import logo from "../../../.github/assets/logo.svg?url";
 
 // A name and a switch above the password, a second way in under Sign in, and a
-// step of the app's own once the new password is set.
+// step of the app's own once the new password is set. Its reset field takes two
+// codes of different shapes, so it has no placeholder.
 export default function SignInCardSlots() {
   const [name, setName] = createSignal("");
   const [stay, setStay] = createSignal(true);
@@ -15,7 +16,7 @@ export default function SignInCardSlots() {
       <SignInCard
         logo={logo}
         appName="GlimStone"
-        text={signInTextEn}
+        text={{ ...signInTextEn, resetCode: "Code from the log or a recovery code", resetCodePlaceholder: "" }}
         reset
         resetName
         autoFocus={false}
