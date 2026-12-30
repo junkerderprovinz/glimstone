@@ -10512,8 +10512,8 @@ test.describe("SignInSceneChoice", () => {
     }
   });
 
-  test("[scene-refused] a refusal shakes the form, and at motion off nothing moves", async ({ page }) => {
-    for (const motion of ["wild", "off"] as const) {
+  for (const [motion, says] of [["wild", "a refusal shakes the form"], ["off", "at motion off a refusal moves nothing"]] as const) {
+    test(`[scene-refused] ${says}`, async ({ page }) => {
       await open(page, "/components/sign-in-scene", { motion });
       await painted(page);
       await password(page).fill("wrong");
@@ -10531,8 +10531,8 @@ test.describe("SignInSceneChoice", () => {
       );
       await signIn(page).getByRole("button", { name: "Sign in" }).click();
       expect(await shaken).toBe(motion === "wild");
-    }
-  });
+    });
+  }
 
   test("[scene-open] the picture opens over the app, lets presses through and goes", async ({ page }) => {
     await open(page, "/components/sign-in-scene");
@@ -10556,8 +10556,8 @@ test.describe("SignInSceneChoice", () => {
     await expect(password(page)).toBeVisible();
   });
 
-  test("[scene-still] at motion off and under reduced motion the picture stands and the app follows at once", async ({ page }) => {
-    for (const calm of [false, true]) {
+  for (const [calm, when] of [[false, "at motion off"], [true, "under reduced motion"]] as const) {
+    test(`[scene-still] ${when} the picture stands and the app follows at once`, async ({ page }) => {
       if (calm) await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, "/components/sign-in-scene", calm ? {} : { motion: "off" });
       await painted(page);
@@ -10570,8 +10570,8 @@ test.describe("SignInSceneChoice", () => {
       await signIn(page).getByRole("button", { name: "Sign in" }).click();
       await expect(demo(page).getByRole("button", { name: "Sign out" })).toBeVisible();
       await expect(page.locator(".glim-signin-opening")).toHaveCount(0);
-    }
-  });
+    });
+  }
 });
 
 test.describe("SignInTile", () => {

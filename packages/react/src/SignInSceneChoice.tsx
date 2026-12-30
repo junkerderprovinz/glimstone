@@ -1,6 +1,8 @@
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { SIGN_IN_SCENE_TEXT, SIGN_IN_SCENES, hueChoiceStep, paintSceneTiles, signInScene, type SignInMark, type SignInScene, type SignInSceneText } from "@glimstone/core";
 
+export type { SignInSceneText } from "@glimstone/core";
+
 // The sign-in screens as tiles to pick from ("The sign-in screens" in the
 // design language), each a small picture made of the app's own logo.
 

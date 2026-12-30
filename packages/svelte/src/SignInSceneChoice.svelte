@@ -1,6 +1,8 @@
 <script lang="ts" module>
   import type { SignInMark, SignInScene, SignInSceneText } from "@glimstone/core";
 
+  export type { SignInSceneText } from "@glimstone/core";
+
   export interface SignInSceneChoiceProps {
     value?: SignInScene;
     onChange: (next: SignInScene) => void;

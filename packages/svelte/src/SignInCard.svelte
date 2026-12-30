@@ -2,7 +2,7 @@
   import type { Snippet } from "svelte";
   import type { SignInCardService, SignInHandlers, SignInLabelKeys, SignInMark, SignInScene, SignInText } from "@glimstone/core";
 
-  export type { ResetAnswer, SignInAnswer, SignInCardService, SignInLabelKeys, SignInText } from "@glimstone/core";
+  export type { ResetAnswer, SignInAnswer, SignInCardService, SignInLabelKeys, SignInMark, SignInScene, SignInText } from "@glimstone/core";
 
   export interface SignInCardProps extends SignInHandlers {
     /** The app's logo, as an address or as an inline `<svg>` with a viewBox. It stands 7.5rem tall above the name, as wide as its shape asks. */

@@ -12,7 +12,9 @@ import { expect, test } from "@playwright/test";
 // scroll area measures its content once the layout is there, at a moment each
 // framework schedules differently, so the sizes, offsets and overflowing sides
 // its engine writes are left out as well, and so is the room a settings list
-// measures below its top, since each twin stands at its own height.
+// measures below its top, since each twin stands at its own height. The logo of
+// a sign-in screen follows its form as the fonts arrive, so its place is left
+// out too.
 
 const pages = [...readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8").matchAll(/path: "(\/components\/[^"]+)"/g)].map((m) => m[1]!);
 
@@ -31,6 +33,7 @@ test("[twins-markup] every demo draws the same markup in React, Vue, Solid and S
         const measuredAttr = /^data-(overflow-[xy]|at-\w+|state)$/;
         const measuredStyle = /^(transform|--thumb-|--corner-|--scroll-area-)/;
         const placed = /^--glim-settings-room$/;
+        const followed = /^(left|top|width|height)$/;
         const shape = (el: Element, depth: number): string[] => {
           const measured = !!el.closest('[data-scope="scroll-area"]');
           const attrs = [...el.attributes]
@@ -41,7 +44,8 @@ test("[twins-markup] every demo draws the same markup in React, Vue, Solid and S
               if (a.name === "style") {
                 const style = (el as HTMLElement).style;
                 const strip = el.getAttribute("data-glim") === "Selector";
-                const props = [...style].filter((p) => !(strip && p.startsWith("--item-hue")) && !(measured && measuredStyle.test(p)) && !placed.test(p)).sort();
+                const logo = el.classList.contains("glim-signin-scene-logo");
+                const props = [...style].filter((p) => !(strip && p.startsWith("--item-hue")) && !(measured && measuredStyle.test(p)) && !(logo && followed.test(p)) && !placed.test(p)).sort();
                 return `style=${props.map((p) => `${p}:${style.getPropertyValue(p)}`).join(";")}`;
               }
               // React writes a true data attribute as "true", Vue as a bare attribute.

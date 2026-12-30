@@ -26,7 +26,7 @@ import { BrandMark } from "./ReadmeButton.tsx";
 import { TextButton } from "./TextButton.tsx";
 import { TextField } from "./TextField.tsx";
 
-export type { SignInCardService, SignInLabelKeys } from "@glimstone/core";
+export type { SignInCardService, SignInLabelKeys, SignInMark, SignInScene } from "@glimstone/core";
 
 export type { ResetAnswer, SignInAnswer, SignInText } from "@glimstone/core";
 

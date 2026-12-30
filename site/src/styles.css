@@ -487,8 +487,11 @@ pre.code {
 }
 
 .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+/* Two stand side by side at a page's end, where a long component name breaks on a phone. */
 .tile {
   display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 1.25rem;
   border-radius: var(--radius-card);
   background: var(--stone-surface);
