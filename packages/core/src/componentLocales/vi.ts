@@ -253,7 +253,7 @@ export const vi: ComponentWords = {
     auto: "Tự động cập nhật thành phần",
     autoHint: "Mỗi ngày một lần {app} tìm phiên bản mới của các thành phần và thay thế khi không có gì đang chạy.",
     update: "Cập nhật thành phần",
-    design: "Hệ thống thiết kế tạo nên giao diện.",
+    design: "Giao diện được xây dựng bằng hệ thống thiết kế này.",
     installer: "Cài đặt ứng dụng trên máy tính này.",
     unreleased: "{version}, không phải bản phát hành",
   },

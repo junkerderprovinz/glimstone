@@ -259,7 +259,7 @@ export const fr: ComponentWords = {
     auto: "Mettre à jour les composants automatiquement",
     autoHint: "Une fois par jour, {app} cherche de nouvelles versions de ses composants et les remplace quand plus rien ne tourne.",
     update: "Mettre à jour les composants",
-    design: "Le système de design sur lequel repose l'interface.",
+    design: "L'interface repose sur ce système de design.",
     installer: "Installe l'application sur cet ordinateur.",
     unreleased: "{version}, pas une version publiée",
   },

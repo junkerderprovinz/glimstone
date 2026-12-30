@@ -248,7 +248,7 @@ export const da: ComponentWords = {
     auto: "Opdater komponenter automatisk",
     autoHint: "En gang om dagen leder {app} efter nye versioner af sine komponenter og skifter dem ud, når intet kører.",
     update: "Opdater komponenter",
-    design: "Designsystemet, som brugerfladen er bygget af.",
+    design: "Brugerfladen er bygget med dette designsystem.",
     installer: "Installerer appen på denne computer.",
     unreleased: "{version}, ikke en udgivet version",
   },

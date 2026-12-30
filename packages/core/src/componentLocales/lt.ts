@@ -264,7 +264,7 @@ export const lt: ComponentWords = {
     auto: "Atnaujinti komponentus automatiškai",
     autoHint: "Kartą per dieną {app} ieško naujų savo komponentų versijų ir jas pakeičia, kai niekas neveikia.",
     update: "Atnaujinti komponentus",
-    design: "Dizaino sistema, iš kurios sukurta sąsaja.",
+    design: "Sąsaja sukurta naudojant šią dizaino sistemą.",
     installer: "Įdiegia programą šiame kompiuteryje.",
     unreleased: "{version}, neišleista versija",
   },

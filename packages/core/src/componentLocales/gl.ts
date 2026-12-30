@@ -258,7 +258,7 @@ export const gl: ComponentWords = {
     auto: "Actualizar compoñentes automaticamente",
     autoHint: "Unha vez ao día {app} busca versións novas dos seus compoñentes e cámbiaas cando non hai nada en marcha.",
     update: "Actualizar compoñentes",
-    design: "O sistema de deseño co que está feita a interface.",
+    design: "A interface está feita con este sistema de deseño.",
     installer: "Instala a aplicación neste ordenador.",
     unreleased: "{version}, non é unha versión publicada",
   },

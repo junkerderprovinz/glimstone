@@ -253,7 +253,7 @@ export const nl: ComponentWords = {
     auto: "Onderdelen automatisch bijwerken",
     autoHint: "Eén keer per dag zoekt {app} naar nieuwe versies van zijn onderdelen en wisselt ze om zodra er niets loopt.",
     update: "Onderdelen bijwerken",
-    design: "Het ontwerpsysteem waaruit de interface is opgebouwd.",
+    design: "De interface is gebouwd met dit ontwerpsysteem.",
     installer: "Installeert de app op deze computer.",
     unreleased: "{version}, geen uitgebrachte versie",
   },

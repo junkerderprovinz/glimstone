@@ -248,7 +248,7 @@ export const is: ComponentWords = {
     auto: "Uppfæra íhluti sjálfkrafa",
     autoHint: "Einu sinni á dag leitar {app} að nýjum útgáfum íhluta sinna og skiptir þeim út þegar ekkert er í gangi.",
     update: "Uppfæra íhluti",
-    design: "Hönnunarkerfið sem viðmótið er byggt á.",
+    design: "Viðmótið er byggt á þessu hönnunarkerfi.",
     installer: "Setur forritið upp á þessari tölvu.",
     unreleased: "{version}, ekki útgefin útgáfa",
   },

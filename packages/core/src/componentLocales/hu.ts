@@ -253,7 +253,7 @@ export const hu: ComponentWords = {
     auto: "Összetevők automatikus frissítése",
     autoHint: "Naponta egyszer a(z) {app} új verziókat keres az összetevőihez, és lecseréli őket, amikor semmi sem fut.",
     update: "Összetevők frissítése",
-    design: "A dizájnrendszer, amelyből a felület készült.",
+    design: "A felület ezzel a dizájnrendszerrel készült.",
     installer: "Telepíti az alkalmazást erre a számítógépre.",
     unreleased: "{version}, nem kiadott verzió",
   },

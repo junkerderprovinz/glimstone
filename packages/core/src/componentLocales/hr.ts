@@ -259,7 +259,7 @@ export const hr: ComponentWords = {
     auto: "Automatski ažuriraj komponente",
     autoHint: "Jednom dnevno {app} traži nove verzije svojih komponenti i mijenja ih kad ništa ne radi.",
     update: "Ažuriraj komponente",
-    design: "Sustav dizajna od kojeg je izgrađeno sučelje.",
+    design: "Sučelje je izgrađeno ovim sustavom dizajna.",
     installer: "Instalira aplikaciju na ovo računalo.",
     unreleased: "{version}, nije objavljena verzija",
   },

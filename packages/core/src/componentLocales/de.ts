@@ -248,7 +248,7 @@ export const de: ComponentWords = {
     auto: "Komponenten automatisch aktualisieren",
     autoHint: "Einmal am Tag sucht {app} nach neuen Versionen der Komponenten und tauscht sie aus, sobald nichts mehr läuft.",
     update: "Komponenten aktualisieren",
-    design: "Das Design-System, aus dem die Oberfläche gebaut ist.",
+    design: "Die Oberfläche ist mit diesem Design-System gebaut.",
     installer: "Installiert die App auf diesem Rechner.",
     unreleased: "{version}, kein veröffentlichter Stand",
   },

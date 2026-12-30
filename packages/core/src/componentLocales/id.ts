@@ -258,7 +258,7 @@ export const id: ComponentWords = {
     auto: "Perbarui komponen otomatis",
     autoHint: "Sekali sehari {app} mencari versi baru komponennya dan menggantinya saat tidak ada yang berjalan.",
     update: "Perbarui komponen",
-    design: "Sistem desain yang menjadi dasar tampilan.",
+    design: "Tampilan dibuat dengan sistem desain ini.",
     installer: "Memasang aplikasi di komputer ini.",
     unreleased: "{version}, bukan versi yang dirilis",
   },

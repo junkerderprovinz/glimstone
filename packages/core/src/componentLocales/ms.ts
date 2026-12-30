@@ -258,7 +258,7 @@ export const ms: ComponentWords = {
     auto: "Kemas kini komponen secara automatik",
     autoHint: "Sekali sehari {app} mencari versi baharu komponennya dan menukarnya apabila tiada apa-apa yang berjalan.",
     update: "Kemas kini komponen",
-    design: "Sistem reka bentuk yang membina antara muka.",
+    design: "Antara muka dibina dengan sistem reka bentuk ini.",
     installer: "Memasang aplikasi pada komputer ini.",
     unreleased: "{version}, bukan versi yang dikeluarkan",
   },

@@ -264,7 +264,7 @@ export const ro: ComponentWords = {
     auto: "Actualizează componentele automat",
     autoHint: "O dată pe zi {app} caută versiuni noi ale componentelor sale și le schimbă când nu rulează nimic.",
     update: "Actualizează componentele",
-    design: "Sistemul de design din care e construită interfața.",
+    design: "Interfața este construită cu acest sistem de design.",
     installer: "Instalează aplicația pe acest computer.",
     unreleased: "{version}, nu este o versiune publicată",
   },

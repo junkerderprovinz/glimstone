@@ -248,7 +248,7 @@ export const et: ComponentWords = {
     auto: "Uuenda komponente automaatselt",
     autoHint: "Kord päevas otsib {app} oma komponentidele uusi versioone ja vahetab need, kui midagi ei tööta.",
     update: "Uuenda komponente",
-    design: "Disainisüsteem, millest liides on ehitatud.",
+    design: "Liides on ehitatud selle disainisüsteemiga.",
     installer: "Paigaldab rakenduse sellesse arvutisse.",
     unreleased: "{version}, avaldamata versioon",
   },

@@ -260,7 +260,7 @@ export const sk: ComponentWords = {
     auto: "Aktualizovať komponenty automaticky",
     autoHint: "Raz denne {app} hľadá nové verzie svojich komponentov a vymení ich, keď nič nebeží.",
     update: "Aktualizovať komponenty",
-    design: "Dizajnový systém, z ktorého je postavené rozhranie.",
+    design: "Rozhranie je postavené na tomto dizajnovom systéme.",
     installer: "Nainštaluje aplikáciu do tohto počítača.",
     unreleased: "{version}, nevydaná verzia",
   },

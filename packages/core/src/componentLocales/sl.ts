@@ -260,7 +260,7 @@ export const sl: ComponentWords = {
     auto: "Samodejno posodabljaj komponente",
     autoHint: "Enkrat na dan {app} poišče nove različice svojih komponent in jih zamenja, ko nič ne teče.",
     update: "Posodobi komponente",
-    design: "Oblikovalski sistem, iz katerega je zgrajen vmesnik.",
+    design: "Vmesnik je zgrajen s tem oblikovalskim sistemom.",
     installer: "Namesti aplikacijo v ta računalnik.",
     unreleased: "{version}, neizdana različica",
   },

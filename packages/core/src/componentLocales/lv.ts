@@ -259,7 +259,7 @@ export const lv: ComponentWords = {
     auto: "Atjaunināt komponentus automātiski",
     autoHint: "Reizi dienā {app} meklē jaunas savu komponentu versijas un tās nomaina, kad nekas nedarbojas.",
     update: "Atjaunināt komponentus",
-    design: "Dizaina sistēma, no kuras veidota saskarne.",
+    design: "Saskarne ir veidota ar šo dizaina sistēmu.",
     installer: "Instalē lietotni šajā datorā.",
     unreleased: "{version}, nepublicēta versija",
   },

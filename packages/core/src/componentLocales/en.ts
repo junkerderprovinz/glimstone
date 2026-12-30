@@ -248,7 +248,7 @@ export const en: ComponentWords = {
     auto: "Update components automatically",
     autoHint: "Once a day {app} looks for new versions of its components and swaps them in once nothing is running.",
     update: "Update components",
-    design: "The design system the screens are built from.",
+    design: "The screens are built with this design system.",
     installer: "Installs the app on this computer.",
     unreleased: "{version}, not a released build",
   },

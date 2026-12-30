@@ -248,7 +248,7 @@ export const zh: ComponentWords = {
     auto: "自动更新组件",
     autoHint: "{app} 每天查找一次组件的新版本，并在没有任务运行时替换。",
     update: "更新组件",
-    design: "构建界面所用的设计系统。",
+    design: "界面是用这套设计系统构建的。",
     installer: "将应用安装到这台电脑上。",
     unreleased: "{version}，非发布版本",
   },

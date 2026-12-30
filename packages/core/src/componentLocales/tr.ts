@@ -248,7 +248,7 @@ export const tr: ComponentWords = {
     auto: "Bileşenleri otomatik güncelle",
     autoHint: "{app} günde bir kez bileşenlerinin yeni sürümlerini arar ve hiçbir şey çalışmadığında değiştirir.",
     update: "Bileşenleri güncelle",
-    design: "Arayüzün üzerine kurulduğu tasarım sistemi.",
+    design: "Arayüz bu tasarım sistemiyle yapıldı.",
     installer: "Uygulamayı bu bilgisayara kurar.",
     unreleased: "{version}, yayımlanmamış sürüm",
   },

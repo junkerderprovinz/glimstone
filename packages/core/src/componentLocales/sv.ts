@@ -248,7 +248,7 @@ export const sv: ComponentWords = {
     auto: "Uppdatera komponenter automatiskt",
     autoHint: "En gång om dagen letar {app} efter nya versioner av sina komponenter och byter ut dem när inget körs.",
     update: "Uppdatera komponenter",
-    design: "Designsystemet som gränssnittet är byggt av.",
+    design: "Gränssnittet är byggt med det här designsystemet.",
     installer: "Installerar appen på den här datorn.",
     unreleased: "{version}, inte en utgiven version",
   },

@@ -158,7 +158,7 @@ test('the design language row carries the version of the package it comes from',
   const { GLIMSTONE_VERSION } = await import('../src/version.ts');
   assert.deepEqual(numberLink(designRow(COMPONENTS_CARD_TEXT)), { shown: GLIMSTONE_VERSION, released: true, href: 'https://github.com/junkerderprovinz/glimstone/releases/latest' });
   assert.equal(designRow(COMPONENTS_CARD_TEXT).kind, 'design');
-  assert.equal(designRow(componentText('de').componentsCard).hint, 'Das Design-System, aus dem die Oberfläche gebaut ist.');
+  assert.equal(designRow(componentText('de').componentsCard).hint, 'Die Oberfläche ist mit diesem Design-System gebaut.');
 });
 
 test('the design language row names no licence', () => {
@@ -166,9 +166,9 @@ test('the design language row names no licence', () => {
 });
 
 test("GlimStone's own hints say in a sentence what the part is", () => {
-  assert.equal(COMPONENTS_CARD_TEXT.design, 'The design system the screens are built from.');
+  assert.equal(COMPONENTS_CARD_TEXT.design, 'The screens are built with this design system.');
   assert.equal(COMPONENTS_CARD_TEXT.installer, 'Installs the app on this computer.');
-  assert.equal(componentText('de').componentsCard.design, 'Das Design-System, aus dem die Oberfläche gebaut ist.');
+  assert.equal(componentText('de').componentsCard.design, 'Die Oberfläche ist mit diesem Design-System gebaut.');
   for (const lang of COMPONENT_LANGUAGES) {
     const { design, installer } = componentText(lang).componentsCard;
     // Thai closes a sentence with no mark of its own, so there the length tells a sentence from a bare name.
@@ -185,5 +185,5 @@ test('every hint in the card ends as a sentence', () => {
   assert.deepEqual(hints([{ name: 'GlimStone', version: '5.0.4', kind: 'design', hint: 'डिज़ाइन सिस्टम' }]), ['डिज़ाइन सिस्टम।']);
   assert.deepEqual(hints([{ name: 'GlimStone', version: '5.0.4', kind: 'design', hint: 'ระบบการออกแบบ' }]), ['ระบบการออกแบบ']);
   assert.deepEqual(hints([{ name: 'Engine', version: '3.9.2' }]), [undefined]);
-  assert.equal(componentRows([designRow(componentText('de').componentsCard)])[0]?.hint, 'Das Design-System, aus dem die Oberfläche gebaut ist.');
+  assert.equal(componentRows([designRow(componentText('de').componentsCard)])[0]?.hint, 'Die Oberfläche ist mit diesem Design-System gebaut.');
 });

@@ -248,7 +248,7 @@ export const fi: ComponentWords = {
     auto: "Päivitä komponentit automaattisesti",
     autoHint: "Kerran päivässä {app} etsii komponenteilleen uusia versioita ja vaihtaa ne, kun mikään ei ole käynnissä.",
     update: "Päivitä komponentit",
-    design: "Suunnittelujärjestelmä, josta käyttöliittymä on rakennettu.",
+    design: "Käyttöliittymä on rakennettu tällä suunnittelujärjestelmällä.",
     installer: "Asentaa sovelluksen tähän tietokoneeseen.",
     unreleased: "{version}, ei julkaistu versio",
   },

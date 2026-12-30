@@ -253,7 +253,7 @@ export const eu: ComponentWords = {
     auto: "Eguneratu osagaiak automatikoki",
     autoHint: "Egunean behin {app}(e)k bere osagaien bertsio berriak bilatzen ditu eta ordezten ditu ezer martxan ez dagoenean.",
     update: "Eguneratu osagaiak",
-    design: "Interfazea eraikitzen duen diseinu-sistema.",
+    design: "Interfazea diseinu-sistema honekin eraikita dago.",
     installer: "Aplikazioa ordenagailu honetan instalatzen du.",
     unreleased: "{version}, argitaratu gabeko bertsioa",
   },
