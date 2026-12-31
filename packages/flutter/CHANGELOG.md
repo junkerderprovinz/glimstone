@@ -1,46 +1,6 @@
-## 5.4.11
+## 5.5.0
 
-- No changes for Flutter. On the web, the sign-in page can stand in one of three pictures made of the app's own logo.
-
-## 5.4.10
-
-- No changes for Flutter. On the web, windows can have tabs and `FieldRow` has a narrow field for short numbers.
-
-## 5.4.9
-
-- No changes for Flutter. On the web and in Compose, the house pictures come to rest after about three minutes.
-
-## 5.4.8
-
-- No changes for Flutter. On the web, an app can keep one set of recovery codes.
-
-## 5.4.7
-
-- No changes for Flutter. On the web, PayPal's free amount is typed in the last segment of the amounts.
-
-## 5.4.6
-
-- No changes for Flutter. On the web, a fortress permission says where it is switched on when only the receiving app can.
-
-## 5.4.5
-
-- No changes for Flutter. On the web and in Compose, a selector short of room drops its glyphs before its words.
-
-## 5.4.4
-
-- No changes for Flutter. On the web and in Compose, the status pictures draw in the colour of their state.
-
-## 5.4.3
-
-- No changes for Flutter. On the web, a new password is asked for twice and a selector is only as wide as its segments.
-
-## 5.4.2
-
-- No changes for Flutter. On the web, a window that asks can lead with a picture or a service's logo.
-
-## 5.4.1
-
-- No changes for Flutter. The sign-in card on the web draws each passkey as one tile.
+- No changes for Flutter. On the web, the sign-in page can stand in one of three pictures made of the app's own logo, with the particles as the default.
 
 ## 5.4.0
 
