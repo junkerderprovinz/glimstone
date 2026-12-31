@@ -1398,6 +1398,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "popover-top", when: "It opens", then: "It stands in the top layer, a dialog named by its label." },
       { id: "popover-anchor", when: "It opens with room below its trigger", then: "It stands under the trigger, tied to it by a CSS anchor." },
       { id: "popover-flip", when: "There is no room below the trigger", then: "It opens above it." },
+      { id: "popover-edge", when: "Its trigger stands at the window's edge", then: "It keeps 8 pixels to that edge." },
       { id: "popover-fallback", when: "The browser has no anchor positioning", then: "It is placed the same way, under the trigger and centred on it." },
       { id: "popover-focus", keys: ["Escape"], when: "It opens, and Escape is pressed", then: "Focus goes to its first control; Escape closes it and focus goes back to the trigger." },
       { id: "popover-outside", when: "A press lands beside it", then: "It closes." },

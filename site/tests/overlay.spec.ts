@@ -72,12 +72,24 @@ test.describe("Popover", () => {
     expect(p.y + p.height).toBeLessThanOrEqual(t.y);
   });
 
+  test("[popover-edge] beside the window's edge it keeps a gap to it", async ({ page }) => {
+    await open(page, "/components/popover");
+    await openIt(page);
+    for (const [side, gap] of [["left", 0], ["right", 1280]] as const) {
+      await trigger(page).evaluate((el, side) => (el.style.cssText += `position: fixed; inset: 20px auto auto; ${side}: 0;`), side);
+      const p = (await popover(page).boundingBox())!;
+      expect(Math.abs((side === "left" ? p.x : p.x + p.width) - gap), side).toBeCloseTo(8, 0);
+    }
+  });
+
   test("[popover-fallback] without anchor positioning it is placed the same way", async ({ page }) => {
     await page.addInitScript(() => {
       const supports = CSS.supports.bind(CSS);
       CSS.supports = ((...args: [string, string?]) => (String(args[0]).includes("anchor") ? false : supports(...(args as [string])))) as typeof CSS.supports;
     });
     await open(page, "/components/popover");
+    // Such a browser skips the rules under @supports (anchor-name: --a) as well.
+    await page.addStyleTag({ content: ".glim-popover { position-area: none; margin: 0; }" });
     await openIt(page);
     const t = (await trigger(page).boundingBox())!;
     const p = (await popover(page).boundingBox())!;

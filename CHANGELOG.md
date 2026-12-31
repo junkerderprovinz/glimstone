@@ -41,6 +41,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 - **Enter saves the password on the sign-in settings card**, from any of its fields, once the button is ready. In the two password windows of the backup card, Enter presses the main button too.
 - **A `GlimMark` with only a height no longer crashes a Compose app** when its row measures its children's intrinsic size.
 - **In a low window, a Compose field's list, clock or picture opens beside the field** instead of over it, so the field stays in sight on a phone held sideways.
+- **A popover beside the window's edge keeps 8 pixels to it.** A filter or the picture of the sign-in screen used to touch the edge.
 - **`GlimConfirmButton` in Compose takes a `size`**, so Delete can be as tall as Cancel and Save beside it.
 
 ## 5.5.0 - 2026-12-31
