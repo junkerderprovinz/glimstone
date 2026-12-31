@@ -2056,7 +2056,7 @@ test.describe("WindowBar", () => {
     const top = async (selector: string) => (await demo.locator(selector).boundingBox())!.y;
     const bottom = await bar(page).evaluate((el) => el.getBoundingClientRect().bottom);
     expect(await top(".demo-shell-rail")).toBeCloseTo(bottom + 16, 0);
-    expect(await top(".demo-shell-page .glim-card")).toBeCloseTo(await top(".demo-shell-rail"), 0);
+    expect(await top(".demo-shell-page .glim-panel")).toBeCloseTo(await top(".demo-shell-rail"), 0);
   });
 
   test("[window-order] Tab goes from minimise to maximise to close", async ({ page }) => {
@@ -4489,6 +4489,110 @@ test.describe("Window", () => {
       return getComputedStyle(b).direction === "rtl" ? box.left >= words.right - 1 : box.right <= words.left + 1;
     });
     expect(order).toBe(true);
+  });
+});
+
+test.describe("ActionColumn", () => {
+  const demo = (page: Page) => stage(page, "ActionColumnAdd");
+  const add = (page: Page) => demo(page).getByRole("button", { name: "Add" });
+  const menu = (page: Page) => page.getByRole("menu", { name: "Add" });
+  const entry = (page: Page, name: string) => menu(page).getByRole("menuitem", { name });
+  const cancel = (page: Page) => page.locator(".glim-column-cancel");
+  const topOf = (el: Locator) => el.evaluate((e) => e.getBoundingClientRect().top);
+
+  // Opens the column with its button near one end of the window. The entries
+  // rise into place, so they are measured once they have arrived.
+  async function openColumn(page: Page, block: ScrollLogicalPosition = "end") {
+    await open(page, "/components/action-column");
+    // Room on both sides, so the button reaches either end of the window.
+    await page.addStyleTag({ content: "main { padding-block: 100vh !important; }" });
+    await add(page).evaluate((el, block) => el.scrollIntoView({ block }), block);
+    await add(page).focus();
+    await page.keyboard.press("Enter");
+    await expect(menu(page)).toBeVisible();
+    await page.locator(".glim-modal-backdrop").evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
+  }
+
+  test("[column-role] a named menu of buttons", async ({ page }) => {
+    await openColumn(page);
+    await expect(menu(page).getByRole("menuitem")).toHaveCount(3);
+  });
+
+  test("[column-place] cancel covers the button and the choices rise above it", async ({ page }) => {
+    await openColumn(page);
+    const [button, over] = [await add(page).evaluate((e) => e.getBoundingClientRect().toJSON()), (await cancel(page).boundingBox())!];
+    expect(over.x + over.width).toBeCloseTo(button.right, 0);
+    expect(over.y + over.height).toBeCloseTo(button.bottom, 0);
+    expect(over.width).toBeGreaterThanOrEqual(button.width - 0.5);
+    expect(await topOf(entry(page, "Import a file"))).toBeLessThan(await topOf(entry(page, "Folder")));
+    expect(await topOf(entry(page, "Folder"))).toBeLessThan(over.y);
+  });
+
+  test("[column-below] a button at the top opens downwards", async ({ page }) => {
+    await openColumn(page, "start");
+    const button = await add(page).evaluate((e) => e.getBoundingClientRect().top);
+    const over = (await cancel(page).boundingBox())!;
+    expect(over.y).toBeCloseTo(button, 0);
+    expect(await topOf(entry(page, "Folder"))).toBeGreaterThanOrEqual(over.y + over.height);
+    expect(await topOf(entry(page, "Import a file"))).toBeGreaterThan(await topOf(entry(page, "Folder")));
+  });
+
+  test("[column-focus] focus is on the nearest choice", async ({ page }) => {
+    await openColumn(page);
+    await expect(entry(page, "Folder")).toBeFocused();
+  });
+
+  for (const [block, up] of [["end", "ArrowUp"], ["start", "ArrowDown"]] as const) {
+    test(`[column-arrows] ${up} leads away from a button at the ${block}`, async ({ page }) => {
+      await openColumn(page, block);
+      await page.keyboard.press(up);
+      await expect(entry(page, "Import a file")).toBeFocused();
+      await page.keyboard.press(up);
+      await expect(entry(page, "Folder")).toBeFocused();
+    });
+  }
+
+  test("[column-pick] a choice runs and focus is back on the button", async ({ page }) => {
+    await openColumn(page);
+    await page.keyboard.press("Enter");
+    await expect(menu(page)).toHaveCount(0);
+    await expect(demo(page).locator("[data-last]")).toHaveText("Last choice: Folder.");
+    await expect(add(page)).toBeFocused();
+  });
+
+  test("[column-reason] a choice with a reason is held back", async ({ page }) => {
+    await openColumn(page);
+    await expect(entry(page, "Another device")).toBeDisabled();
+    await expect(entry(page, "Another device")).toContainText("No other device is paired yet.");
+  });
+
+  for (const way of ["Escape", "Cancel", "a press beside it"]) {
+    test(`[column-leave] ${way} closes it with nothing chosen`, async ({ page }) => {
+      await openColumn(page);
+      if (way === "Escape") await page.keyboard.press("Escape");
+      else if (way === "Cancel") await cancel(page).click();
+      else await page.mouse.click(5, 5);
+      await expect(menu(page)).toHaveCount(0);
+      await expect(demo(page).locator("[data-last]")).toHaveText("Last choice: nothing yet.");
+      await expect(add(page)).toBeFocused();
+    });
+  }
+
+  test("[column-attrs] a choice carries the app's attributes", async ({ page }) => {
+    await openColumn(page);
+    await expect(menu(page).locator('[data-tour="folder"]')).toHaveText("Folder");
+  });
+
+  test("[column-narrow] the column stays inside a phone's window", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await openColumn(page);
+    const long = entry(page, "Import a file");
+    await long.locator(".glim-column-words > span").first().evaluate((el) => (el.textContent = "Import a file somebody sent from another computer"));
+    for (const box of [await long.boundingBox(), await cancel(page).boundingBox()]) {
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+    }
+    expect((await long.boundingBox())!.height).toBeGreaterThan(48);
   });
 });
 
@@ -10587,7 +10691,8 @@ test.describe("SignInSceneChoice", () => {
     await frame.evaluate((el) => {
       const bar = document.createElement("div");
       bar.className = "glim-window-bar";
-      el.prepend(bar);
+      // Solid puts the app in place of its box's first child, so the bar goes last.
+      el.append(bar);
     });
     await password(page).fill("letmein");
     await signIn(page).getByRole("button", { name: "Sign in" }).click();

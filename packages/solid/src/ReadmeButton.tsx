@@ -1,10 +1,11 @@
-import { children, createEffect, createMemo, Index, Match, on, onCleanup, Show, Switch, type JSX } from "solid-js";
+import { children, createEffect, createMemo, createUniqueId, Index, Match, on, onCleanup, Show, Switch, type JSX } from "solid-js";
 import {
   keepReadmeFit,
   readmePartClass,
   readmePartLabel,
   readmeSoon,
   readmeUnitClass,
+  scopeSvgIds,
   type ReadmeBrand,
   type ReadmePart,
 } from "@glimstone/core";
@@ -130,11 +131,13 @@ export function ReadmeButton(props: ReadmeButtonProps) {
 
 /** A vendor mark kept as its own markup, from appMarks.ts. */
 export function BrandMark(props: { svg: string; hover?: string }) {
+  const id = createUniqueId();
+  const rest = () => scopeSvgIds(props.svg, `${id}r`);
   return (
-    <Show when={props.hover} fallback={<span data-glim="BrandMark" class="glim-brand-svg" aria-hidden="true" innerHTML={props.svg} />}>
+    <Show when={props.hover} fallback={<span data-glim="BrandMark" class="glim-brand-svg" aria-hidden="true" innerHTML={rest()} />}>
       <span data-glim="BrandMark" class="glim-brand-svg" aria-hidden="true">
-        <span class="glim-mark-rest" innerHTML={props.svg} />
-        <span class="glim-mark-hover" innerHTML={props.hover} />
+        <span class="glim-mark-rest" innerHTML={rest()} />
+        <span class="glim-mark-hover" innerHTML={scopeSvgIds(props.hover!, `${id}h`)} />
       </span>
     </Show>
   );

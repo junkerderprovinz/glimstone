@@ -14,6 +14,7 @@ export { default as ConfirmButton } from "./ConfirmButton.vue";
 export { default as ConflictSides } from "./ConflictSides.vue";
 export { default as ConfirmDialog } from "./ConfirmDialog.vue";
 export { default as ConnectionRow } from "./ConnectionRow.vue";
+export { default as ActionColumn } from "./ActionColumn.vue";
 export { default as ContextMenu } from "./ContextMenu.vue";
 export { default as CopyField } from "./CopyField.vue";
 export { default as CryptoDonateDialog } from "./CryptoDonateDialog.vue";

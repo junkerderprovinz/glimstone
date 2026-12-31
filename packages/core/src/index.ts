@@ -66,6 +66,7 @@ export * from "./svgNode.ts";
 export * from "./marquee.ts";
 export * from "./media.ts";
 export * from "./menu.ts";
+export * from "./actionColumn.ts";
 export * from "./meter.ts";
 export * from "./motionNative.ts";
 export * from "./notice.ts";

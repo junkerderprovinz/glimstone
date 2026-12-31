@@ -74,6 +74,7 @@ needs none of them.
 | `UnavailableNotice` | What stands where a control would be, when the environment forbids the thing entirely |
 | `WindowBar` | A desktop app's own title bar on Windows and Linux |
 | `Window` | The general window: the title notch, a body for anything and a foot that adds Cancel or Close by itself; windows stack |
+| `ActionColumn` | The choices a button opens into, such as the ways to add something, each a button of its own in a column over it |
 | `ContextMenu`, `MenuBar` | A menu at a point and the row of menus in a head bar, with submenus, rows that tick a box, choices, key caps and counts. Opened with the pointer, the first row shows its ring only once a key is pressed |
 | `Checkbox` | The drawn box for "Don't show again" and for choices applied together, `slim` for the box alone in a dense row. Every setting is a `Toggle` |
 | `Kbd`, `Pill` | A key cap, and the quiet data pill of a list row |

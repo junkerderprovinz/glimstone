@@ -33,6 +33,7 @@ const openMenu = (selector: string): Show => async (page) => {
 // Each page with what brings its selected states out, or null where the page
 // already shows them at rest.
 const PAGES: Record<string, Show | null> = {
+  "/components/action-column": openMenu('[data-demo] button[aria-haspopup="menu"]'),
   "/components/badge": null,
   "/components/button": null,
   "/components/card": null,

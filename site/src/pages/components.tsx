@@ -2554,6 +2554,52 @@ const { items, groups } = catalogPicker(STORAGE_PROVIDERS, {
   );
 }
 
+export function ActionColumnPage() {
+  return (
+    <>
+      <p className="lead">
+        A button that opens into its choices, such as the ways to add something. Each choice is a button of its own, and
+        they stand in a column over the one that was pressed.
+      </p>
+      <Head file="react/ActionColumn.tsx" />
+      <Demo name="ActionColumnAdd" />
+      <Usage
+        code={`import { ActionColumn, type ColumnEntry } from "@glimstone/react";
+
+const entries: ColumnEntry[] = [
+  { id: "import", label: "Import a file", glyph: <IconUpload />, onSelect: () => { setOpen(false); importFile(); } },
+  { id: "folder", label: "Folder", glyph: <IconFolder />, onSelect: () => { setOpen(false); addFolder(); } },
+];
+
+<Button ref={add} label="Add" tone="accent" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(true)} />
+{open && (
+  <ActionColumn label="Add" entries={entries} anchor={add.current} text={{ cancel: "Cancel" }} onClose={() => setOpen(false)} />
+)}`}
+      />
+      <H2>Where it stands</H2>
+      <ul>
+        <li>Cancel covers the button itself, and the choices rise from there. The one people use most comes last in the list, so it stands nearest to the button.</li>
+        <li>A button in the upper half of the window opens downwards, and its last entry still stands nearest to it.</li>
+        <li>The column lines up with the button's edge on the side of the page it is nearer to.</li>
+      </ul>
+      <H2>Behaviour</H2>
+      <ul>
+        <li>
+          An entry with a <code>reason</code> shows it under its words and cannot be chosen.
+        </li>
+        <li>
+          <code>onClose</code> runs only when nothing was chosen. An entry's <code>onSelect</code> therefore takes the
+          column off the page itself, as <code>setOpen(false)</code> does above. The focus is already back on the button
+          when it runs, so a window it opens gives the focus back to the button when it closes.
+        </li>
+      </ul>
+      <ContractTable of="ActionColumn" />
+      <H2>API</H2>
+      <PropsTable of="ActionColumn" />
+    </>
+  );
+}
+
 export function ContextMenuPage() {
   return (
     <>

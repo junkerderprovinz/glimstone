@@ -13,6 +13,7 @@ export * from "./ConfirmButton.tsx";
 export * from "./ConflictSides.tsx";
 export * from "./ConfirmDialog.tsx";
 export * from "./ConnectionRow.tsx";
+export * from "./ActionColumn.tsx";
 export * from "./ContextMenu.tsx";
 export * from "./CopyField.tsx";
 export * from "./CryptoDonateDialog.tsx";

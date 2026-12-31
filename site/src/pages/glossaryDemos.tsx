@@ -8,6 +8,7 @@ import {
   Checkbox,
   ColorPicker,
   ConfirmDialog,
+  ActionColumn,
   ContextMenu,
   CopyField,
   EmptyState,
@@ -1156,6 +1157,31 @@ function WindowBarDemo() {
   );
 }
 
+function ActionColumnDemo() {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const add = useRef<HTMLButtonElement>(null);
+  const close = () => setOpen(false);
+  return (
+    <div>
+      <Button ref={add} label={t("Add", "Hinzufügen")} labelKey="add" tone="accent" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(true)} />
+      {open && (
+        <ActionColumn
+          label={t("Add", "Hinzufügen")}
+          entries={[
+            { id: "import", label: t("Import a file", "Datei importieren"), glyph: <Glyph name="IconUpload" />, onSelect: close },
+            { id: "device", label: t("Another device", "Anderes Gerät"), glyph: <Glyph name="IconPhone" />, reason: t("No other device is paired yet.", "Noch ist kein anderes Gerät gekoppelt."), onSelect: close },
+            { id: "folder", label: t("Folder", "Ordner"), glyph: <Glyph name="IconFolder" />, onSelect: close },
+          ]}
+          anchor={add.current}
+          text={{ cancel: t("Cancel", "Abbrechen") }}
+          onClose={close}
+        />
+      )}
+    </div>
+  );
+}
+
 /** A menu row as ContextMenu draws it, held in place instead of at the pointer. */
 function MenuRow({ glyph, label, end, current }: { glyph?: ReactNode; label: string; end?: ReactNode; current?: boolean }) {
   return (
@@ -1924,6 +1950,7 @@ export const DEMOS: Record<string, ComponentType> = {
   popover: PopoverDemo,
   sheet: SheetDemo,
   "window-bar": WindowBarDemo,
+  "action-column": ActionColumnDemo,
   "context-menu": MenuDemo,
   "menu-bar": MenuBarDemo,
   "sidebar-row": SidebarDemo,

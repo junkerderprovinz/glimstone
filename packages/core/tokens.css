@@ -4619,7 +4619,7 @@
   :where([class*="glim-"]) :where(*, ::before, ::after) {
     box-sizing: border-box;
   }
-  :where(.glim-btn, .glim-badge, .glim-readme-btn, .glim-toggle-track, .glim-toast-dismiss, .glim-notice-dismiss, .glim-window-button, .glim-give-network, .glim-give-coin, .glim-sel-seg, .glim-num-field, .glim-menu-item, .glim-menu-head-edit, .glim-menubar-item, .glim-checkbox, .glim-input, .glim-secret-eye, .glim-icon-btn, .glim-glyph-field-input, .glim-nav-row-main, button.glim-nav-row) {
+  :where(.glim-btn, .glim-badge, .glim-readme-btn, .glim-toggle-track, .glim-toast-dismiss, .glim-notice-dismiss, .glim-window-button, .glim-give-network, .glim-give-coin, .glim-sel-seg, .glim-num-field, .glim-menu-item, .glim-column-item, .glim-menu-head-edit, .glim-menubar-item, .glim-checkbox, .glim-input, .glim-secret-eye, .glim-icon-btn, .glim-glyph-field-input, .glim-nav-row-main, button.glim-nav-row) {
     margin: 0;
     padding: 0;
     border: 0 solid;
@@ -4645,6 +4645,74 @@
    classes sit in the `components` layer. Without Tailwind that changes
    nothing; under Tailwind an app's utilities on the same element, such as
    a wider `max-w-*` on a window, still win. */
+@layer components {
+  /* The column of single buttons a button opens into (ActionColumn). Cancel
+     covers the button, and the choices rise from it, or hang from it where it
+     stands in the upper half of the window. */
+  .glim-column, .glim-column-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  .glim-column {
+    position: absolute;
+    align-items: flex-end;
+    max-width: calc(100% - var(--column-side) - var(--space-4));
+    max-height: calc(100% - var(--column-edge) - var(--space-4));
+  }
+  .glim-column-menu {
+    align-items: inherit;
+    min-height: 0;
+    max-width: 100%;
+  }
+  .glim-column[data-align="start"] { align-items: flex-start; }
+  .glim-column[data-below], .glim-column[data-below] > .glim-column-menu { flex-direction: column-reverse; }
+  .glim-column-item {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.625rem;
+    max-width: 100%;
+    min-height: 3rem;
+    padding: var(--space-4) var(--space-8);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-overlay);
+    box-shadow: var(--elevation-float);
+    color: var(--stone-text);
+    font-size: var(--text-body);
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+  }
+  .glim-column-item:not(:disabled):is(:hover, :focus-visible) {
+    background-color: var(--accent-raised);
+    color: var(--accent-contrast);
+  }
+  .glim-column-item:disabled {
+    color: color-mix(in oklab, var(--stone-text) 38%, transparent);
+    cursor: default;
+  }
+  .glim-column-glyph { flex: none; display: grid; place-items: center; }
+  .glim-column-glyph svg { width: 1.25rem; height: 1.25rem; }
+  .glim-column-words { display: grid; min-width: 0; }
+  .glim-column-reason {
+    max-width: 18rem;
+    color: var(--stone-text-sub);
+    font-size: var(--text-meta);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .glim-column-cancel { flex: none; min-width: var(--column-anchor, 0px); }
+  /* On a phone held sideways the choices scroll. The padding keeps their shadows. */
+  @media (max-height: 30rem) {
+    .glim-column-menu {
+      overflow-y: auto;
+      margin: -0.75rem;
+      padding: 0.75rem;
+    }
+  }
+}
+
 @layer components {
   .glim-modal-backdrop {
     position: fixed;

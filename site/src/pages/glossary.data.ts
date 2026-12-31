@@ -1162,6 +1162,18 @@ export const GLOSSARY: GlossarySection[] = [
         },
       },
       {
+        id: "action-column",
+        en: "Action column",
+        de: "Knopfsäule",
+        code: ["ActionColumn", ".glim-column"],
+        components: ["ActionColumn"],
+        rules: [3],
+        text: {
+          en: "The choices a button opens into, each a button of its own in a column over it. Cancel covers the button. Used for the ways to add something.",
+          de: "Die Auswahl, in die sich ein Knopf öffnet, jede ein eigener Knopf in einer Säule darüber. Abbrechen verdeckt den Knopf. Für die Wege, etwas hinzuzufügen.",
+        },
+      },
+      {
         id: "context-menu",
         en: "Context menu",
         de: "Rechtsklick-Menü",

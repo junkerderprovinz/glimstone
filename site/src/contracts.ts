@@ -728,6 +728,21 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "pill-status", when: "It shows a state", then: "It takes the same wash, ink and 6px dot as a badge of that state." },
     ],
   },
+  ActionColumn: {
+    pattern: { name: "Menu", url: `${APG}menubar/` },
+    rows: [
+      { id: "column-role", when: "The column is open", then: "role=\"menu\" of menuitem buttons, named after what the choice is about." },
+      { id: "column-place", when: "The button stands in the lower half of the window", then: "Cancel covers the button, and the choices rise above it with the last one nearest." },
+      { id: "column-below", when: "The button stands in the upper half of the window", then: "The column hangs down from the button, the last choice still nearest to it." },
+      { id: "column-focus", when: "The column opens", then: "Focus is on the choice nearest to the button." },
+      { id: "column-arrows", keys: ["ArrowDown", "ArrowUp"], when: "A choice has focus", then: "Focus moves to the next one that way on the screen, skips one that cannot be chosen and wraps at the ends." },
+      { id: "column-pick", keys: ["Enter"], when: "A choice is pressed", then: "The column goes, focus returns to the button and the choice's action runs." },
+      { id: "column-reason", when: "A choice has a reason", then: "The reason stands under its words, and the choice is disabled." },
+      { id: "column-leave", keys: ["Escape"], when: "Escape or Cancel is pressed, or the page beside the column", then: "The column closes with nothing chosen, and focus returns to the button." },
+      { id: "column-attrs", when: "A choice has attributes of the app's", then: "Its button carries them." },
+      { id: "column-narrow", when: "The window is a phone's", then: "The column stays inside it, and a long choice wraps." },
+    ],
+  },
   ContextMenu: {
     pattern: { name: "Menu", url: `${APG}menubar/` },
     rows: [

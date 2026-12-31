@@ -498,6 +498,10 @@ The header was explained by a line that showed under it while the pointer was on
 
 A width cap on the page had put the floating actions at the column's edge, in the middle of the window.
 
+## Page actions: a column of buttons
+
+"Add" opened a sheet with one row for each way to add something. A finger does not hover, so nothing lit up and the rows read as plain text. A menu at the button would have had the same rows, only smaller. The entries became buttons as tall as a finger needs, stacked over the button that opens them, with Cancel under the finger that is already there.
+
 ## Page actions: no second add button
 
 Found where a tester looked for "add" inside a card and was pointed to the corner.

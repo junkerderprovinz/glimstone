@@ -4,6 +4,7 @@
 import type { Component } from "vue";
 import type {
   ButtonTone,
+  ColumnEntryBase,
   ConfirmAsk,
   ConnectionAction as CoreConnectionAction,
   FolderPlace,
@@ -20,6 +21,9 @@ import type {
   WindowAnswer,
 } from "@glimstone/core";
 
+export interface ColumnEntry extends ColumnEntryBase {
+  glyph?: Component;
+}
 export type MenuEntry = CoreMenuEntry<Component>;
 export type MenuItem = CoreMenuItem<Component>;
 export type MenuHead = CoreMenuHead<Component>;

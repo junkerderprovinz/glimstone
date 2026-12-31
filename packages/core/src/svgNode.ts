@@ -17,3 +17,14 @@ export function svgNode(markup: string, doc: Document = document): SVGSVGElement
 export function markNode(mark: Mark, doc: Document = document): SVGSVGElement {
   return svgNode(markSvg(mark), doc);
 }
+
+/**
+ * Gives the ids in a drawing's markup a scope of their own. A page finds an id
+ * by its first element, so two drawings that share a gradient's name lose it
+ * in both once the first of them is hidden.
+ */
+export function scopeSvgIds(markup: string, scope: string): string {
+  if (!markup.includes("id=")) return markup;
+  const own = scope.replace(/[^\w-]/g, "");
+  return markup.replace(/(\sid="|\burl\(['"]?#|\bhref="#)([^"')]+)/g, `$1${own}-$2`);
+}

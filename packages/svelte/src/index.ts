@@ -14,6 +14,7 @@ export { default as ConfirmButton, type ConfirmButtonProps } from "./ConfirmButt
 export { default as ConflictSides, type ConflictSide, type ConflictSidesLabelKeys, type ConflictSidesProps, type ConflictSidesText, type ConflictVersion } from "./ConflictSides.svelte";
 export { default as ConfirmDialog, type ConfirmDialogProps } from "./ConfirmDialog.svelte";
 export { default as ConnectionRow, type ConnectionAction, type ConnectionRowLabelKeys, type ConnectionRowProps, type ConnectionRowText, type ConnectionState, type ConnectionStateText, type ConnectionTest } from "./ConnectionRow.svelte";
+export { default as ActionColumn, type ActionColumnProps, type ColumnEntry } from "./ActionColumn.svelte";
 export { default as ContextMenu, type ContextMenuProps, type MenuEntry, type MenuHead, type MenuItem } from "./ContextMenu.svelte";
 export { default as CopyField, type CopyFieldProps } from "./CopyField.svelte";
 export { default as CryptoDonateDialog, type CryptoCoin, type CryptoDonateDialogProps, type CryptoNetwork } from "./CryptoDonateDialog.svelte";
