@@ -10549,6 +10549,11 @@ test.describe("SignInSceneChoice", () => {
   const picture = (page: Page) => panel(page).locator("canvas[data-shown]");
   const signIn = (page: Page) => demo(page).locator(".glim-signin");
   const password = (page: Page) => demo(page).getByLabel("Password", { exact: true });
+  // The picture is out of sight a moment before the field hears of it, and a press in between still closes.
+  const closed = async (page: Page) => {
+    await expect(panel(page)).toHaveCount(0);
+    await expect(field(page)).toHaveAttribute("aria-expanded", "false");
+  };
   // Pressed in the page, since the app's page may lie over the field.
   const press = (at: Locator) => at.evaluate((el: HTMLElement) => el.click());
   const pick = async (page: Page, name: string) => {
@@ -10557,7 +10562,7 @@ test.describe("SignInSceneChoice", () => {
     for (let by = (SCENES.indexOf(name) - at + 4) % 4; by > 0; by--) await press(panel(page).getByRole("button").last());
     await expect(shown(page)).toHaveText(name);
     await page.keyboard.press("Escape");
-    await expect(panel(page)).toHaveCount(0);
+    await closed(page);
   };
   // The app's page the way an app shows it, over the whole window.
   const fill = (page: Page) =>
@@ -10634,19 +10639,18 @@ test.describe("SignInSceneChoice", () => {
     await page.keyboard.press("Enter");
     await expect(panel(page)).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(panel(page)).toHaveCount(0);
+    await closed(page);
     await expect(field(page)).toBeFocused();
     await field(page).click();
     await expect(panel(page)).toBeVisible();
     await page.mouse.click(5, 5);
-    await expect(panel(page)).toHaveCount(0);
+    await closed(page);
     await field(page).click();
     await expect(panel(page)).toBeVisible();
     await field(page).click();
     await expect(panel(page)).toHaveCount(0);
     await page.waitForTimeout(100);
-    await expect(panel(page)).toHaveCount(0);
-    await expect(field(page)).toHaveAttribute("aria-expanded", "false");
+    await closed(page);
   });
 
   test("[scene-picture] every picture follows the theme", async ({ page }) => {
