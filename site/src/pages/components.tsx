@@ -427,7 +427,7 @@ export function WindowBarPage() {
           holds the rail and the page keeps its gutter below it, so the rail and the first card stand on one line.
         </li>
         <li>A press drags the window once it moves, and a double click maximises or restores.</li>
-        <li>macOS keeps its own title bar, and a browser never shows this one.</li>
+        <li>macOS and KDE Plasma on Wayland keep the system's title bar, and a browser never shows this one.</li>
         <li>
           Windows 11's snap layouts do not open on this maximise button. Snapping to a screen edge still works.
         </li>
