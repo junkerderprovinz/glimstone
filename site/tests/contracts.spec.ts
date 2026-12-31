@@ -10007,6 +10007,7 @@ test.describe("BackupCard", () => {
     await expect(dialog(page)).toBeVisible();
     await expect(said(page)).toHaveText("Nothing yet.");
     await field.nth(1).fill("castle-keep");
+    await expect(dialog(page).getByRole("button", { name: "Export settings" })).toBeEnabled();
     const download = page.waitForEvent("download");
     await field.nth(1).press("Enter");
     await download;
@@ -10016,6 +10017,7 @@ test.describe("BackupCard", () => {
     await field.press("Enter");
     await expect(dialog(page)).toBeVisible();
     await field.fill("castle-keep");
+    await expect(dialog(page).getByRole("button", { name: "Import settings" })).toBeEnabled();
     await field.press("Enter");
     await expect(dialog(page)).toHaveCount(0);
     await expect(said(page)).toHaveText("Imported bravo-locked.json.");
@@ -11009,6 +11011,7 @@ test.describe("SignInTile", () => {
     const box = cardOf(page, "signIn", name);
     const next = box.getByLabel("New password", { exact: true });
     const again = box.getByLabel("Confirm password", { exact: true });
+    const save = box.getByRole("button", { name: "Save password" });
     await next.fill("a longer password");
     await next.press("Enter");
     await again.fill("a longer pasword");
@@ -11016,12 +11019,14 @@ test.describe("SignInTile", () => {
     await expect(again).toBeFocused();
     await expect(said(page, name)).not.toContainText("Password set");
     await again.fill("a longer password");
+    await expect(save).toBeEnabled();
     await again.press("Enter");
     await expect(said(page, name)).toHaveText("Password set. Sign-in is on.");
     await rowOf(page, "password", name).getByRole("button", { name: "Change", exact: true }).click();
     await next.fill("another long password");
     await again.fill("another long password");
     await box.getByLabel("Current password", { exact: true }).fill("letmein");
+    await expect(save).toBeEnabled();
     await box.getByLabel("Current password", { exact: true }).press("Enter");
     await expect(said(page, name)).toHaveText("Password saved. Every other session has ended.");
   });

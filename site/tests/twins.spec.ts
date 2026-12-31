@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 // inline styles. Each demo page shows the twins side by side, so their trees are
 // compared there, with what each framework writes its own way taken out: the
 // generated ids, the value React mirrors into a controlled field's attribute,
-// an empty class, and where text nodes split. A selector strip takes its
+// an empty class or style, and where text nodes split. A selector strip takes its
 // colour from its place among the page's strips, so a twin standing beside
 // another is one place further on and its strip colour is left out too. A
 // scroll area measures its content once the layout is there, at a moment each
@@ -14,7 +14,7 @@ import { expect, test } from "@playwright/test";
 // its engine writes are left out as well, and so is the room a settings list
 // measures below its top, since each twin stands at its own height. The logo of
 // a sign-in screen follows its form as the fonts arrive, so its place is left
-// out too.
+// out too, and so is the wait of its rise, which ends on each twin's own timer.
 
 const pages = [...readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8").matchAll(/path: "(\/components\/[^"]+)"/g)].map((m) => m[1]!);
 
@@ -32,7 +32,7 @@ test("[twins-markup] every demo draws the same markup in React, Vue, Solid and S
         const dropped = /^(id|for|name|value|aria-labelledby|aria-describedby|aria-controls|aria-activedescendant|data-uid|data-controls)$/;
         const measuredAttr = /^data-(overflow-[xy]|at-\w+|state)$/;
         const measuredStyle = /^(transform|--thumb-|--corner-|--scroll-area-)/;
-        const placed = /^--glim-settings-room$/;
+        const placed = /^--(glim-settings-room|signin-wait)$/;
         const followed = /^(left|top|width|height)$/;
         const shape = (el: Element, depth: number): string[] => {
           const measured = !!el.closest('[data-scope="scroll-area"]');
@@ -52,6 +52,7 @@ test("[twins-markup] every demo draws the same markup in React, Vue, Solid and S
               const value = a.name.startsWith("data-") && a.value === "true" ? "" : a.value;
               return `${a.name}=${value.replace(ids, "ID")}`;
             })
+            .filter((a) => a !== "style=")
             .sort();
           const text = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join("").replace(/\s+/g, "");
           return [`${"  ".repeat(depth)}<${el.tagName.toLowerCase()} ${attrs.join(" ")}>${text}`, ...[...el.children].flatMap((c) => shape(c, depth + 1))];
