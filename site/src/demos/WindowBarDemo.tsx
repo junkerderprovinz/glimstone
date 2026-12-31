@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { WindowBar } from "@glimstone/react";
+import { Card, WindowBar } from "@glimstone/react";
 
 export default function WindowBarDemo() {
   const [maximised, setMaximised] = useState(false);
@@ -18,9 +18,14 @@ export default function WindowBarDemo() {
         onClose={() => setLast("Closed")}
         onDragStart={() => setLast("Moving the window")}
       />
-      <p className="demo-window-log" role="status">
-        {last}
-      </p>
+      <div className="demo-shell">
+        <div className="demo-shell-rail" />
+        <div className="demo-shell-page">
+          <Card title="Window">
+            <p role="status">{last}</p>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }

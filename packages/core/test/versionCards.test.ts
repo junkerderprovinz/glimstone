@@ -158,17 +158,17 @@ test('the design language row carries the version of the package it comes from',
   const { GLIMSTONE_VERSION } = await import('../src/version.ts');
   assert.deepEqual(numberLink(designRow(COMPONENTS_CARD_TEXT)), { shown: GLIMSTONE_VERSION, released: true, href: 'https://github.com/junkerderprovinz/glimstone/releases/latest' });
   assert.equal(designRow(COMPONENTS_CARD_TEXT).kind, 'design');
-  assert.equal(designRow(componentText('de').componentsCard).hint, 'Die Oberfläche ist mit diesem Design-System gebaut.');
+  assert.equal(designRow(componentText('de').componentsCard).hint, 'Das Design-System, mit dem die Oberfläche gebaut ist.');
 });
 
 test('the design language row names no licence', () => {
   assert.equal('license' in designRow(COMPONENTS_CARD_TEXT), false);
 });
 
-test("GlimStone's own hints say in a sentence what the part is", () => {
-  assert.equal(COMPONENTS_CARD_TEXT.design, 'The screens are built with this design system.');
-  assert.equal(COMPONENTS_CARD_TEXT.installer, 'Installs the app on this computer.');
-  assert.equal(componentText('de').componentsCard.design, 'Die Oberfläche ist mit diesem Design-System gebaut.');
+test("GlimStone's own hints name the part and end as a sentence", () => {
+  assert.equal(COMPONENTS_CARD_TEXT.design, 'The design system the interface is built with.');
+  assert.equal(COMPONENTS_CARD_TEXT.installer, 'The installer that put the app on this computer.');
+  assert.equal(componentText('de').componentsCard.design, 'Das Design-System, mit dem die Oberfläche gebaut ist.');
   for (const lang of COMPONENT_LANGUAGES) {
     const { design, installer } = componentText(lang).componentsCard;
     // Thai closes a sentence with no mark of its own, so there the length tells a sentence from a bare name.
@@ -185,5 +185,5 @@ test('every hint in the card ends as a sentence', () => {
   assert.deepEqual(hints([{ name: 'GlimStone', version: '5.0.4', kind: 'design', hint: 'डिज़ाइन सिस्टम' }]), ['डिज़ाइन सिस्टम।']);
   assert.deepEqual(hints([{ name: 'GlimStone', version: '5.0.4', kind: 'design', hint: 'ระบบการออกแบบ' }]), ['ระบบการออกแบบ']);
   assert.deepEqual(hints([{ name: 'Engine', version: '3.9.2' }]), [undefined]);
-  assert.equal(componentRows([designRow(componentText('de').componentsCard)])[0]?.hint, 'Die Oberfläche ist mit diesem Design-System gebaut.');
+  assert.equal(componentRows([designRow(componentText('de').componentsCard)])[0]?.hint, 'Das Design-System, mit dem die Oberfläche gebaut ist.');
 });

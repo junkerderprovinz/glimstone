@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { WindowBar } from "@glimstone/svelte";
+  import { Card, WindowBar } from "@glimstone/svelte";
 
   let maximised = $state(false);
   let last = $state("Nothing yet");
@@ -18,5 +18,12 @@
     onClose={() => (last = "Closed")}
     onDragStart={() => (last = "Moving the window")}
   />
-  <p class="demo-window-log" role="status">{last}</p>
+  <div class="demo-shell">
+    <div class="demo-shell-rail"></div>
+    <div class="demo-shell-page">
+      <Card title="Window">
+        <p role="status">{last}</p>
+      </Card>
+    </div>
+  </div>
 </div>

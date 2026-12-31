@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { WindowBar } from "@glimstone/vue";
+import { Card, WindowBar } from "@glimstone/vue";
 
 const maximised = ref(false);
 const last = ref("Nothing yet");
@@ -22,6 +22,13 @@ function toggle() {
       @close="last = 'Closed'"
       @drag-start="last = 'Moving the window'"
     />
-    <p class="demo-window-log" role="status">{{ last }}</p>
+    <div class="demo-shell">
+      <div class="demo-shell-rail" />
+      <div class="demo-shell-page">
+        <Card title="Window">
+          <p role="status">{{ last }}</p>
+        </Card>
+      </div>
+    </div>
   </div>
 </template>

@@ -213,6 +213,7 @@ export const CONTRACTS: Record<string, Contract> = {
   WindowBar: {
     rows: [
       { id: "window-name", when: "Always", then: "The bar is named after the app, shows no text and holds three buttons." },
+      { id: "window-line", when: "A rail and a page stand under the bar", then: "The rail and the first card start on one line, a gutter below the bar." },
       { id: "window-order", keys: ["Tab"], when: "Focus is in the bar", then: "It moves from Minimise to Maximise to Close." },
       { id: "window-keys", keys: ["Enter", "Space"], when: "A button has focus", then: "It acts, once per press." },
       { id: "window-restore", when: "The window is maximised", then: "The middle button is named Restore." },

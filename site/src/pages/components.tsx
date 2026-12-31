@@ -423,8 +423,8 @@ export function WindowBarPage() {
         </li>
         <li>Close hovers grey like its neighbours. It hides or quits the way the native button does.</li>
         <li>
-          The bar is fixed to the top. <code>body</code> starts under it, a scrim stops under it, and the frame marked{" "}
-          <code>.glim-shell</code> drops its top gutter, because the bar already is the margin.
+          The bar is fixed to the top. <code>body</code> starts under it, a scrim stops under it, and the frame that
+          holds the rail and the page keeps its gutter below it, so the rail and the first card stand on one line.
         </li>
         <li>A press drags the window once it moves, and a double click maximises or restores.</li>
         <li>macOS keeps its own title bar, and a browser never shows this one.</li>

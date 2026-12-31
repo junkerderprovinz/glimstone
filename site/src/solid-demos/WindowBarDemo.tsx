@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { WindowBar } from "@glimstone/solid";
+import { Card, WindowBar } from "@glimstone/solid";
 
 export default function WindowBarDemo() {
   const [maximised, setMaximised] = createSignal(false);
@@ -18,9 +18,14 @@ export default function WindowBarDemo() {
         onClose={() => setLast("Closed")}
         onDragStart={() => setLast("Moving the window")}
       />
-      <p class="demo-window-log" role="status">
-        {last()}
-      </p>
+      <div class="demo-shell">
+        <div class="demo-shell-rail" />
+        <div class="demo-shell-page">
+          <Card title="Window">
+            <p role="status">{last()}</p>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }

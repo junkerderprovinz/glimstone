@@ -2050,6 +2050,15 @@ test.describe("WindowBar", () => {
     for (const name of ["Minimise", "Maximise", "Close"]) await expect(button(page, name)).toHaveCount(1);
   });
 
+  test("[window-line] the rail and the first card start on one line, a gutter under the bar", async ({ page }) => {
+    await open(page, "/components/window-bar");
+    const demo = stage(page, "WindowBarDemo");
+    const top = async (selector: string) => (await demo.locator(selector).boundingBox())!.y;
+    const bottom = await bar(page).evaluate((el) => el.getBoundingClientRect().bottom);
+    expect(await top(".demo-shell-rail")).toBeCloseTo(bottom + 16, 0);
+    expect(await top(".demo-shell-page .glim-card")).toBeCloseTo(await top(".demo-shell-rail"), 0);
+  });
+
   test("[window-order] Tab goes from minimise to maximise to close", async ({ page }) => {
     await open(page, "/components/window-bar");
     await button(page, "Minimise").focus();
