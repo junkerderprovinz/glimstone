@@ -1022,6 +1022,6 @@ The protection band held a field for a backup password of its own, with Set and 
 
 ## Sign-in screens: four to pick from
 
-The sign-in page was the plain card in every app. CashCalibur tried several pictures around its logo, and Junker chose on 2026-12-30: „die drei und den alten loginscreen bauen wir ein als auswahl“. Two other glass windows, golden all over and golden with a golden frame, were turned down for the one that is golden only around the logo.
+The sign-in page was the plain card in every app. CashCalibur tried several pictures around its logo, and Junker chose on 2026-12-30: „die drei und den alten loginscreen bauen wir ein als auswahl“. Two other glass windows, golden all over and golden with a golden frame, were turned down for the one that is golden only around the logo. The particles are what an app shows until somebody picks: „ich möchte den teilchen screen als standard setzen“ (2026-12-31).
 
 In the first drafts the logo itself leaned towards the pointer, the sheets had thin outlines and a paper grain, and shards drifted over the fields. All of that went: the logo rests, the layers around it move, and the form stays clear. The name of the motion token has `signin` in it because `--motion-scene-dur` and `--motion-scene-hop` already belong to the pictures in the cards.

@@ -1,21 +1,25 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { componentText } from '../src/componentTexts.ts';
-import { sceneShows, scenePlace, signInScene, type SignInMark } from '../src/signInScene.ts';
+import { drawnScene, scenePlace, signInScene, type SignInMark } from '../src/signInScene.ts';
 
 const DRAWN = ['paper', 'grains', 'glass'] as const;
 const mark: SignInMark = { svg: '<svg viewBox="0 0 1 1"/>', colours: ['#000000', '#222222', '#555555', '#aaaaaa', '#ffcc00'] };
 
-test('a stored value that names no scene falls back to the plain card', () => {
+test('a stored value that names no scene falls back to the particles', () => {
   assert.equal(signInScene('glass'), 'glass');
-  for (const value of [undefined, null, '', 'neon', 3]) assert.equal(signInScene(value), 'plain');
+  for (const value of [undefined, null, '', 'neon', 3]) assert.equal(signInScene(value), 'grains');
 });
 
-test('a scene shows only with a mark to draw it from', () => {
-  assert.equal(sceneShows('paper', mark), true);
-  assert.equal(sceneShows('paper', undefined), false);
-  assert.equal(sceneShows('plain', mark), false);
-  assert.equal(sceneShows(undefined, mark), false);
+test('a card with a mark draws its scene, and the particles without one', () => {
+  assert.equal(drawnScene('paper', mark), 'paper');
+  assert.equal(drawnScene(undefined, mark), 'grains');
+});
+
+test('the plain card stands where it was picked or no mark is there', () => {
+  assert.equal(drawnScene('plain', mark), undefined);
+  assert.equal(drawnScene('paper', undefined), undefined);
+  assert.equal(drawnScene(undefined, undefined), undefined);
 });
 
 test('on a wide page the logo stands left of the form and the picture ends before it', () => {

@@ -2133,7 +2133,7 @@ const [scene, setScene] = useState(() => signInScene(localStorage.getItem(KEY)))
       </ul>
       <H2>Rules</H2>
       <ul>
-        <li>The plain card is chosen until the person picks another.</li>
+        <li>The particles are chosen until the person picks another. An app without a <code>mark</code> shows the plain card.</li>
         <li>The logo never moves under the pointer. Only what surrounds it does.</li>
         <li>Nothing of a picture lies over the form, and beside a picture the form has no card around it.</li>
         <li>The logo stands on the left and the form on the right in every language. Below 700 pixels the form stands under the logo.</li>

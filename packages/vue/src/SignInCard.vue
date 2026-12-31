@@ -2,10 +2,10 @@
 import { computed, h, onBeforeUnmount, onMounted, onUpdated, ref, shallowRef, useId, useSlots, watch } from "vue";
 import {
   createSignInFlow,
+  drawnScene,
   focusFirstField,
   passkeyOfferKey,
   resetBlocked,
-  sceneShows,
   signInShortHint,
   showRefusal,
   signInBlocked,
@@ -64,7 +64,7 @@ const props = withDefaults(
     idPrefix?: string;
     /** Puts the focus in the first empty field when the card opens. */
     autoFocus?: boolean;
-    /** The picture the page stands in, which the person picks with a SignInSceneChoice. The plain card without one. */
+    /** The picture the page stands in, which the person picks with a SignInSceneChoice. The particles without one, and the plain card without a mark. */
     scene?: SignInScene;
     /** The logo and the colours the picture is made of. Without it the card stays plain. */
     mark?: SignInMark;
@@ -151,7 +151,7 @@ watch(
 </script>
 
 <template>
-  <div ref="page" data-glim="SignInCard" :data-scene="sceneShows(scene, mark) ? scene : undefined" class="glim-signin">
+  <div ref="page" data-glim="SignInCard" :data-scene="drawnScene(scene, mark)" class="glim-signin">
     <div ref="card" class="glim-card glim-signin-card">
       <div class="glim-signin-head">
         <span v-if="logo || $slots.logo" class="glim-signin-logo" aria-hidden="true">

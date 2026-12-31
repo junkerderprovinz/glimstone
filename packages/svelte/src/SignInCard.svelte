@@ -39,7 +39,7 @@
     idPrefix?: string;
     /** Puts the focus in the first empty field when the card opens. */
     autoFocus?: boolean;
-    /** The picture the page stands in, which the person picks with a SignInSceneChoice. The plain card without one. */
+    /** The picture the page stands in, which the person picks with a SignInSceneChoice. The particles without one, and the plain card without a mark. */
     scene?: SignInScene;
     /** The logo and the colours the picture is made of. Without it the card stays plain. */
     mark?: SignInMark;
@@ -50,7 +50,7 @@
 
 <script lang="ts">
   import { onDestroy, untrack } from "svelte";
-  import { createSignInFlow, focusFirstField, passkeyOfferKey, resetBlocked, sceneShows, showRefusal, signInBlocked, signInShortHint, signInStage, stageSignIn } from "@glimstone/core";
+  import { createSignInFlow, drawnScene, focusFirstField, passkeyOfferKey, resetBlocked, showRefusal, signInBlocked, signInShortHint, signInStage, stageSignIn } from "@glimstone/core";
   import BrandMark from "./BrandMark.svelte";
   import Button from "./Button.svelte";
   import { glyphFor } from "./glyphs.js";
@@ -156,7 +156,7 @@
   <Button label={text.back} labelKey={keys.back} tone="subtle" data-signin="back" disabled={!!s.busy} onClick={flow.back} />
 {/snippet}
 
-<div bind:this={page} data-glim="SignInCard" data-scene={sceneShows(scene, mark) ? scene : undefined} class={["glim-signin", className].filter(Boolean).join(" ")}>
+<div bind:this={page} data-glim="SignInCard" data-scene={drawnScene(scene, mark)} class={["glim-signin", className].filter(Boolean).join(" ")}>
   <div bind:this={card} class="glim-card glim-signin-card">
     <div class="glim-signin-head">
       {#if logo}

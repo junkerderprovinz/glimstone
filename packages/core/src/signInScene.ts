@@ -24,7 +24,7 @@ export type SignInScene = "plain" | "paper" | "grains" | "glass";
 /** The scenes in the order a picker shows them. */
 export const SIGN_IN_SCENES: readonly SignInScene[] = ["plain", "paper", "grains", "glass"];
 
-export const DEFAULT_SIGN_IN_SCENE: SignInScene = "plain";
+export const DEFAULT_SIGN_IN_SCENE: SignInScene = "grains";
 
 /** A stored value as a scene, the default for anything else. */
 export function signInScene(value: unknown): SignInScene {
@@ -33,9 +33,10 @@ export function signInScene(value: unknown): SignInScene {
 
 type Drawn = Exclude<SignInScene, "plain">;
 
-/** Whether the card stands in a picture. Without a mark there is none to draw. */
-export function sceneShows(scene: SignInScene | undefined, mark: SignInMark | undefined): scene is Drawn {
-  return !!mark && signInScene(scene) !== "plain";
+/** The picture a card stands in, or undefined for the plain card. Without a mark there is none to draw. */
+export function drawnScene(scene: SignInScene | undefined, mark: SignInMark | undefined): Drawn | undefined {
+  const picked = signInScene(scene);
+  return mark && picked !== "plain" ? picked : undefined;
 }
 
 /** Below this width the form stands under the logo, as in the stylesheet's container query. */
@@ -202,8 +203,8 @@ function openWay(page: HTMLElement, stage: HTMLElement, box: DOMRect, scene: Dra
  * where the flow has let the person in, the way into the app opens.
  */
 export function stageSignIn(page: HTMLElement, flow: Pick<SignInFlow, "state" | "subscribe">, scene: SignInScene | undefined, mark: SignInMark | undefined): () => void {
-  if (!sceneShows(scene, mark)) return () => {};
-  const drawn: Drawn = scene;
+  const drawn = drawnScene(scene, mark);
+  if (!drawn) return () => {};
   const framed = frameMark(mark!);
   const canvas = element("canvas", "glim-signin-scene-canvas");
   const logo = logoOf(drawn, framed);

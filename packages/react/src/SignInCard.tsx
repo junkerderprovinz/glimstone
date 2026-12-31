@@ -1,11 +1,11 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import {
   createSignInFlow,
+  drawnScene,
   focusFirstField,
   labelInside,
   passkeyOfferKey,
   resetBlocked,
-  sceneShows,
   signInShortHint,
   showRefusal,
   signInBlocked,
@@ -78,7 +78,7 @@ export interface SignInCardProps extends SignInHandlers {
   idPrefix?: string;
   /** Puts the focus in the first empty field when the card opens. */
   autoFocus?: boolean;
-  /** The picture the page stands in, which the person picks with a SignInSceneChoice. The plain card without one. */
+  /** The picture the page stands in, which the person picks with a SignInSceneChoice. The particles without one, and the plain card without a mark. */
   scene?: SignInScene;
   /** The logo and the colours the picture is made of. Without it the card stays plain. */
   mark?: SignInMark;
@@ -176,7 +176,7 @@ export function SignInCard({
   const back = <Button label={text.back} labelKey={keys.back} tone="subtle" data-signin="back" disabled={!!s.busy} onClick={flow.back} />;
 
   return (
-    <div ref={page} data-glim="SignInCard" data-scene={sceneShows(scene, mark) ? scene : undefined} className={["glim-signin", className].filter(Boolean).join(" ")}>
+    <div ref={page} data-glim="SignInCard" data-scene={drawnScene(scene, mark)} className={["glim-signin", className].filter(Boolean).join(" ")}>
       <div ref={card} className="glim-card glim-signin-card">
         <div className="glim-signin-head">
           {logo && (

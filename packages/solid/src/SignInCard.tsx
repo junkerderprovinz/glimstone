@@ -1,11 +1,11 @@
 import { children, createEffect, createMemo, createSignal, createUniqueId, mergeProps, on, onCleanup, Show, type JSX } from "solid-js";
 import {
   createSignInFlow,
+  drawnScene,
   focusFirstField,
   labelInside,
   passkeyOfferKey,
   resetBlocked,
-  sceneShows,
   signInShortHint,
   showRefusal,
   signInBlocked,
@@ -78,7 +78,7 @@ export interface SignInCardProps extends SignInHandlers {
   idPrefix?: string;
   /** Puts the focus in the first empty field when the card opens. */
   autoFocus?: boolean;
-  /** The picture the page stands in, which the person picks with a SignInSceneChoice. The plain card without one. */
+  /** The picture the page stands in, which the person picks with a SignInSceneChoice. The particles without one, and the plain card without a mark. */
   scene?: SignInScene;
   /** The logo and the colours the picture is made of. Without it the card stays plain. */
   mark?: SignInMark;
@@ -165,7 +165,7 @@ export function SignInCard(props: SignInCardProps) {
   const back = () => <Button label={own.text.back} labelKey={keys().back} tone="subtle" data-signin="back" disabled={!!s().busy} onClick={flow.back} />;
 
   return (
-    <div ref={page} data-glim="SignInCard" data-scene={sceneShows(own.scene, own.mark) ? own.scene : undefined} class={["glim-signin", own.class].filter(Boolean).join(" ")}>
+    <div ref={page} data-glim="SignInCard" data-scene={drawnScene(own.scene, own.mark)} class={["glim-signin", own.class].filter(Boolean).join(" ")}>
       <div ref={card} class="glim-card glim-signin-card">
         <div class="glim-signin-head">
           <Show when={own.logo}>

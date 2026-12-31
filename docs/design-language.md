@@ -879,7 +879,7 @@ Every app with a login shows the same page before anything else. `SignInCard` is
 
 ## The sign-in screens
 
-The plain card is one of four sign-in screens. In the other three the app's logo stands large in a picture that fills the page, and the form lies free beside it. `SignInCard` draws them with `scene` and `mark`, and `SignInSceneChoice` lets somebody pick one in the settings.
+The sign-in page has four screens. In three of them the app's logo stands large in a picture that fills the page, and the form lies free beside it. The fourth is the plain card. `SignInCard` draws them with `scene` and `mark`, and `SignInSceneChoice` lets somebody pick one in the settings.
 
 | Scene | What it shows |
 |---|---|
@@ -900,7 +900,7 @@ The plain card is one of four sign-in screens. In the other three the app's logo
 - **A sign-in opens the way into the app.** The picture stays over the app for about a second and gives it free: the hole in the paper grows, the particles blow away, the glass flies past. Nothing waits for it, because the app is already there and takes clicks and keys. An app does nothing for this but take the card out of the page once the person is in.
 - **`--motion-signin-reach` says how far the picture answers the pointer**, 1 at subtle and more above it. At off and under reduced motion the picture stands still from the first frame, and the app appears without the opening.
 - **The picture rests after three minutes** without a key or a movement of the pointer, and goes on with the next one. A login page stays open for days on some screens.
-- **`plain` is the default**, and an app without a `mark` always shows it. The choice stands on the Look page and is kept in the browser with the other settings of the look, because the sign-in page has no account to ask yet.
+- **`grains` is the default** once the app hands in a `mark`. An app without one shows `plain`. The choice stands on the Look page and is kept in the browser with the other settings of the look, because the sign-in page has no account to ask yet.
 - **The picker shows each screen in small, made of the app's own logo**, in the page's own theme and accent. It is one tab stop, and the arrow keys move the choice.
 
 What an app brings is one `SignInMark`: the logo as SVG with its paper sheets marked (`data-sheet`), the middle of its body, and five of its colours from the darkest to its brightest metal. The picture is hidden from assistive technology, and the app's name stays the page's heading.
@@ -908,7 +908,7 @@ What an app brings is one `SignInMark`: the logo as SVG with its paper sheets ma
 ### The sign-in screens' checklist
 
 - [ ] One `SignInMark` for the card and the picker, with the logo's sheets marked and its middle set where something sticks out.
-- [ ] The picker on the Look page, `plain` until somebody picks another, kept in the browser and read before the first frame of the sign-in page.
+- [ ] The picker on the Look page, `grains` until somebody picks another, kept in the browser and read before the first frame of the sign-in page.
 - [ ] Bree Serif loaded for the app's name.
 - [ ] The logo still under the pointer in all three pictures, with the layers around it moving.
 - [ ] Nothing of the picture over the fields at 1920, 1280, 760 and 390 pixels, in the code step and in the reset form.
