@@ -8,14 +8,20 @@ const inDepth = () => test.skip(test.info().project.metadata.fw !== "react", "fr
 
 const panel = (page: Page) => page.getByRole("dialog", { name: "Make it yours" });
 
-// Windows hands the clipboard back with CRLF line ends.
-const clipboard = async (page: Page) => (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n");
-
 async function openPanel(page: Page) {
   await page.locator(".site-header").getByRole("button", { name: "Look" }).click();
   await expect(panel(page)).toBeVisible();
   // Off the button again, so its fill reads without the hover.
   await page.mouse.move(0, 0);
+}
+
+async function copySnippet(page: Page) {
+  const copy = panel(page).locator('[data-look="copy"]');
+  await copy.click();
+  // Firefox refuses a read while the write is still pending, and the button says Copied once it landed.
+  await expect(copy).toContainText("Copied");
+  // Windows hands the clipboard back with CRLF line ends.
+  return (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n");
 }
 
 // The header's Look button turns to the accent while the panel is open, so it
@@ -31,10 +37,7 @@ test("the panel and its snippet work while the site shows this framework", async
   await openPanel(page);
   await panel(page).locator('[data-axis="accent"]').getByRole("radio", { name: "Blue" }).click();
   await expect.poll(() => accentFill(page)).toBe("rgb(29, 153, 243)");
-  await panel(page).locator('[data-look="copy"]').click();
-  // Firefox refuses a read while the write is still pending, and the button says Copied once it landed.
-  await expect(panel(page).locator('[data-look="copy"]')).toContainText("Copied");
-  expect(await clipboard(page)).toContain('accent: "#1D99F3"');
+  expect(await copySnippet(page)).toContain('accent: "#1D99F3"');
 });
 
 test("the page follows the accent, the corners and the theme chosen in the panel", async ({ page }) => {
@@ -76,8 +79,6 @@ test("the copy button hands over the root attributes and the settings for the ch
   if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "/", { theme: "dark", oled: true, shape: "round", accent: "#1D99F3", rainbow: "reactive", motion: "wild", density: "compact", layout: "flat", contrast: "more", labels: "glyph" });
   await openPanel(page);
-  await panel(page).locator('[data-look="copy"]').click();
-  await expect(panel(page).locator('[data-look="copy"]')).toContainText("Copied");
   // The rainbow's colours as applyRainbow() set them on the page, which the snippet has to repeat.
   const rainbow = await page.evaluate(() =>
     Array.from({ length: 8 }, (_, i) => {
@@ -85,7 +86,7 @@ test("the copy button hands over the root attributes and the settings for the ch
       return [`--rb-${i}`, `--rb-ink-${i}`, `--rb-raised-${i}`].map((name) => `${name}: ${root.getPropertyValue(name)}`).join("; ");
     }).join("; "),
   );
-  expect(await clipboard(page)).toBe(`<html
+  expect(await copySnippet(page)).toBe(`<html
   data-theme="dark"
   data-oled
   data-rainbow="reactive"
@@ -224,8 +225,7 @@ test("the own swatch opens the picker, and the colour picked lands on the page a
   await page.getByRole("button", { name: "Apply" }).click();
   await expect.poll(() => accentFill(page)).toBe("rgb(46, 139, 87)");
   await expect(own).toHaveAttribute("aria-label", /#2e8b57/);
-  await panel(page).locator('[data-look="copy"]').click();
-  const snippet = await clipboard(page);
+  const snippet = await copySnippet(page);
   expect(snippet).toContain("--accent: #2e8b57");
   expect(snippet).toContain('accent: "#2e8b57"');
 });
@@ -235,8 +235,6 @@ test("a picked colour copies every step applyAccent() works out for it", async (
   if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "/", { theme: "dark", accent: "#FFD500" });
   await openPanel(page);
-  await panel(page).locator('[data-look="copy"]').click();
-  await expect(panel(page).locator('[data-look="copy"]')).toContainText("Copied");
   // A light yellow needs its own hover on the dark ramp and its own raised fill on the light one.
   const steps = await page.evaluate(() => {
     const root = document.documentElement.style;
@@ -246,7 +244,7 @@ test("a picked colour copies every step applyAccent() works out for it", async (
   });
   expect(steps.some((s) => s.startsWith("--accent-hover-dark:"))).toBe(true);
   expect(steps.some((s) => s.startsWith("--accent-raised-light:"))).toBe(true);
-  const snippet = await clipboard(page);
+  const snippet = await copySnippet(page);
   for (const step of steps) expect(snippet).toContain(step);
 });
 
@@ -269,8 +267,7 @@ test("Sunflower after a picked colour brings back the default accent on the page
   await expect.poll(() => accentFill(page)).toBe("rgb(252, 196, 25)");
   await expect(sunflower).toHaveAttribute("aria-checked", "true");
   await expect(own).toHaveAttribute("aria-pressed", "false");
-  await panel(page).locator('[data-look="copy"]').click();
-  const snippet = await clipboard(page);
+  const snippet = await copySnippet(page);
   expect(snippet).not.toContain("--accent");
   expect(snippet).not.toContain("2e8b57");
   expect(snippet).toContain('accent: "#FCC419"');
@@ -286,8 +283,7 @@ test("a ground tone and its strength picked in the panel land on the page and in
   const root = () => page.evaluate(() => [document.documentElement.style.getPropertyValue("--tone"), document.documentElement.getAttribute("data-tone")]);
   await expect.poll(root).toEqual(["#1D99F3", "strong"]);
   await expect.poll(() => accentFill(page)).toBe("rgb(252, 196, 25)");
-  await panel(page).locator('[data-look="copy"]').click();
-  const snippet = await clipboard(page);
+  const snippet = await copySnippet(page);
   expect(snippet).toContain("--tone: #1D99F3");
   expect(snippet).toContain('data-tone="strong"');
   expect(snippet).toContain('toneStrength: "strong"');
@@ -300,8 +296,7 @@ test("the default look copies without a theme, an accent or a rainbow", async ({
   if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page, "/");
   await openPanel(page);
-  await panel(page).locator('[data-look="copy"]').click();
-  const snippet = await clipboard(page);
+  const snippet = await copySnippet(page);
   expect(snippet).not.toContain("data-theme");
   expect(snippet).not.toContain("--accent");
   expect(snippet).not.toContain("data-rainbow");
