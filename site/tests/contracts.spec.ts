@@ -10517,9 +10517,11 @@ test.describe("SignInSceneChoice", () => {
       await open(page, "/components/sign-in-scene", { motion });
       await painted(page);
       await password(page).fill("wrong");
-      const shaken = signIn(page).evaluate(
+      // Pressed in the page, so a slow machine cannot spend the watch on the way to the button.
+      const shaken = await signIn(page).evaluate(
         (el) =>
           new Promise<boolean>((done) => {
+            el.querySelector<HTMLButtonElement>('[data-signin="submit"]')!.click();
             const until = performance.now() + 700;
             const look = () => {
               const on = el.querySelector(".glim-signin-form")!.getAnimations().length > 0;
@@ -10529,8 +10531,8 @@ test.describe("SignInSceneChoice", () => {
             look();
           }),
       );
-      await signIn(page).getByRole("button", { name: "Sign in" }).click();
-      expect(await shaken).toBe(motion === "wild");
+      expect(shaken).toBe(motion === "wild");
+      await expect(signIn(page).getByRole("alert")).toHaveText("That password is not right");
     });
   }
 

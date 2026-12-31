@@ -88,9 +88,10 @@ test('an avatar wears a soft wash of its tone with the initials in the same tone
   assert.match(declared('.glim-avatar--toned', 'color'), /oklch\(from var\(--avatar-tone\)/);
 });
 
-test('every font size in the stylesheet is a step of the type scale', () => {
+test('every font size in the stylesheet is a step of the type scale, but for the name on a sign-in screen', () => {
   const off = [...css.matchAll(/font-size:\s*([^;]+);/g)].map((m) => m[1]!.trim()).filter((v) => !/^(var\(--text-[a-z]+\)|inherit|0)$/.test(v));
-  assert.deepEqual(off, []);
+  // A brand wordmark is outside the scale.
+  assert.deepEqual(off, [declared('.glim-signin[data-scene] .glim-signin-name', 'font-size')]);
 });
 
 test('a card speaks in one row style: the name 14/500 and what explains it 13px under it', () => {

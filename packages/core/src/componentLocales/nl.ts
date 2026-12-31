@@ -206,7 +206,7 @@ export const nl: ComponentWords = {
     download: "Downloaden",
     saved: "Ik heb ze bewaard",
   },
-  signInScene: { label: "Aanmeldscherm", plain: "Eenvoudig", paper: "Papierknipsel", grains: "Deeltjes", glass: "Glas in lood" },
+  signInScene: { label: "Inlogscherm", plain: "Eenvoudig", paper: "Papierknipsel", grains: "Deeltjes", glass: "Glas in lood" },
   signInSwitch: {
     title: "Inloggen",
     label: "Inloggen verplicht",

@@ -207,7 +207,7 @@ export const he: ComponentWords = {
     download: "הורדה",
     saved: "שמרתי אותם",
   },
-  signInScene: { label: "מסך הכניסה", plain: "פשוט", paper: "מגזרת נייר", grains: "חלקיקים", glass: "ויטראז'" },
+  signInScene: { label: "מסך ההתחברות", plain: "פשוט", paper: "מגזרת נייר", grains: "חלקיקים", glass: "ויטראז'" },
   signInSwitch: {
     title: "התחברות",
     label: "לדרוש התחברות",
