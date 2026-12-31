@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { MCP_PROVIDERS } from "../../packages/core/src/mcpProviders.ts";
 import { REGISTRY_PROVIDERS } from "../../packages/core/src/registryProviders.ts";
 import { CAPTCHA_PROVIDERS } from "../../packages/core/src/captchaProviders.ts";
@@ -308,6 +308,33 @@ test.describe("The download catalog in a PickerWindow", () => {
     expect(await fill("Rapidgator")).toBe("rgb(252, 144, 32)");
     expect(await fill("BestDebrid")).toBe(accent);
   });
+});
+
+test.describe("A logo with a plate of its own", () => {
+  /** What the lit mark paints at a point of its drawing: a colour, or null where the tile shows through. */
+  const paintAt = (tile: Locator, x: number, y: number) =>
+    tile.locator("svg:visible").evaluate((svg: SVGSVGElement, [x, y]) => {
+      const onScreen = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM()!);
+      const top = [...svg.querySelectorAll<SVGGeometryElement>("path, circle, ellipse, rect")]
+        .reverse()
+        .find((shape) => shape.isPointInFill(onScreen.matrixTransform(shape.getScreenCTM()!.inverse())));
+      return top ? getComputedStyle(top).fill : null;
+    }, [x, y] as const);
+
+  for (const { name, show, plate, sign } of [
+    { name: "Rapidgator", show: showDownload, plate: [288, 160], sign: [78, 120] },
+    { name: "Le VPN", show: showVpn, plate: [31, 10], sign: [20.5, 24] },
+  ] as const) {
+    test(`[lit-plate] ${name} keeps its plate on the lit tile, with its sign cut out`, async ({ page }) => {
+      await show(page);
+      const tile = picker(page).getByRole("button", { name, exact: true });
+      await tile.scrollIntoViewIfNeeded();
+      await tile.hover();
+      const lit = await tile.evaluate((b) => getComputedStyle(b).backgroundColor);
+      expect(await paintAt(tile, ...plate)).toBe("rgb(255, 255, 255)");
+      expect([null, lit]).toContain(await paintAt(tile, ...sign));
+    });
+  }
 });
 
 test.describe("The captcha catalog in a PickerWindow", () => {

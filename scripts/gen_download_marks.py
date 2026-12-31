@@ -129,8 +129,9 @@ FORCE_THEMED = {
 ONE_INK = {"tezfiles", "sendnow"}
 
 # The marks whose lit tile shows <id>-hover.svg: premiumize.me's figure and
-# check in one ink, kept apart by a gap where the check crosses the figure.
-HOVER = ["premiumize"]
+# check in one ink, kept apart by a gap where the check crosses the figure, and
+# Rapidgator's plate without the black frame, which would stay as a hollow box.
+HOVER = ["premiumize", "rapidgator"]
 
 # Zevera's white spot in the notch of its V, which turns the disc's ink on a
 # lit tile and is gone.
