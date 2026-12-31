@@ -183,16 +183,22 @@ function openWay(page: HTMLElement, stage: HTMLElement, box: DOMRect, scene: Dra
   document.body.append(over);
 
   if (app && app !== document.body) {
-    const seen = app.getBoundingClientRect();
-    // On a page that scrolls, a transform would move its fixed parts along.
-    const whole = seen.top === 0 && seen.height <= innerHeight;
-    app.animate(
-      [
-        { opacity: 0, transform: whole ? "scale(.94)" : "none" },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: 800, delay: 350, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "backwards" },
-    );
+    // The framework may put the app in only after it has taken the form away.
+    queueMicrotask(() => {
+      const seen = app.getBoundingClientRect();
+      // On a page that scrolls, a transform would move its fixed parts along.
+      const whole = seen.top === 0 && seen.height <= innerHeight;
+      const framed = app.querySelector(":scope > .glim-window-bar");
+      for (const part of framed ? [...app.children].filter((el) => el !== framed) : [app]) {
+        part.animate(
+          [
+            { opacity: 0, transform: whole ? "scale(.94)" : "none" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 800, delay: 350, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "backwards" },
+        );
+      }
+    });
   }
   setTimeout(() => over.remove(), OPENING[scene]);
 }

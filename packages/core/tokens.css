@@ -7590,13 +7590,14 @@
   .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field:not(:placeholder-shown) { padding-inline-end: calc(var(--num-unit-end) + var(--num-unit-room)); }
   .glim-num-wrap > .glim-num-field:placeholder-shown + .glim-num-unit { display: none; }
   .glim-field-row--short > .glim-num-wrap:has(> .glim-num-unit) { --num-unit-end: var(--space-11); }
-  .glim-field-row--short > .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field { width: 7.5rem; }
+  /* The short numbers of a card are as wide as the one that carries a unit. */
+  :has(> .glim-field-row--short > .glim-num-wrap > .glim-num-unit) > .glim-field-row--short > .glim-num-wrap > .glim-num-field { width: 7.5rem; }
   /* Under a coarse pointer the two arrows stand side by side, each 2rem wide. */
   @media (pointer: coarse) {
     .glim-num-wrap:has(> .glim-num-unit) { --num-unit-end: calc(4rem + var(--space-4)); }
     .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field { width: 11.5rem; }
     .glim-field-row--short > .glim-num-wrap:has(> .glim-num-unit) { --num-unit-end: calc(4rem + var(--space-2)); }
-    .glim-field-row--short > .glim-num-wrap:has(> .glim-num-unit) > .glim-num-field { width: 10rem; }
+    :has(> .glim-field-row--short > .glim-num-wrap > .glim-num-unit) > .glim-field-row--short > .glim-num-wrap > .glim-num-field { width: 10rem; }
   }
 
   /* The unit field (UnitField) puts a quiet picker in the unit's place. It is

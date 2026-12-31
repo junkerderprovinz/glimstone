@@ -5311,7 +5311,7 @@ test.describe("FieldRow", () => {
       expect(await place(short, name, field), name).toMatchObject({ width: 352, beside: true, end: 0 });
     }
     expect(await place(short, "Keep for", ".glim-num-wrap")).toMatchObject({ width: 120, beside: true, end: 0 });
-    expect(await place(short, "Copies", ".glim-num-wrap")).toMatchObject({ width: 96, beside: true, end: 0 });
+    expect(await place(short, "Copies", ".glim-num-wrap")).toMatchObject({ width: 120, beside: true, end: 0 });
     const free = await short.locator(".glim-num-wrap", { has: page.locator(".glim-num-unit") }).evaluate((wrap) => {
       const unit = wrap.querySelector(".glim-num-unit")!.getBoundingClientRect();
       const arrows = wrap.querySelector(".glim-num-steppers")!.getBoundingClientRect();
@@ -10578,6 +10578,24 @@ test.describe("SignInSceneChoice", () => {
     await expect(page.locator(".glim-signin-opening")).toHaveCount(0, { timeout: 2500 });
     await demo(page).getByRole("button", { name: "Sign out" }).click();
     await expect(password(page)).toBeVisible();
+  });
+
+  test("[scene-bar] the window bar stands still while the app comes up under it", async ({ page }) => {
+    await open(page, "/components/sign-in-scene");
+    await painted(page);
+    const frame = demo(page).locator(".scene-demo-page");
+    await frame.evaluate((el) => {
+      const bar = document.createElement("div");
+      bar.className = "glim-window-bar";
+      el.prepend(bar);
+    });
+    await password(page).fill("letmein");
+    await signIn(page).getByRole("button", { name: "Sign in" }).click();
+    await expect(page.locator(".glim-signin-opening")).toHaveCount(1);
+    const moving = await frame.evaluate((el) =>
+      [el, ...el.children].filter((part) => part.getAnimations().some((a) => a.effect!.getTiming().duration === 800)).map((part) => part.classList[0]),
+    );
+    expect(moving).toEqual(["scene-demo-app"]);
   });
 
   for (const [calm, when] of [[false, "at motion off"], [true, "under reduced motion"]] as const) {
