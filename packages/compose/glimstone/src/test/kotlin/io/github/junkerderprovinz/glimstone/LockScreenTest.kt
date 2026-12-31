@@ -95,6 +95,14 @@ class LockScreenTest {
     }
 
     @Test
+    fun theLogoStaysOnAShortScreen() {
+        for (scene in pictures) {
+            val place = signInPlace(scene, 320f, 460f, 24f, 300f)
+            assertTrue("$scene", place.y - place.r > 0 && place.y + place.r < 300f)
+        }
+    }
+
+    @Test
     fun thePictureMovesUnlessMotionIsOff() {
         for (scene in pictures) {
             val moving = view(scene).apply { run(4f) }

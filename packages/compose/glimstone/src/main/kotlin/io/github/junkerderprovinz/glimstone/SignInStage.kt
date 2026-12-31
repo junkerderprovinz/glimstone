@@ -78,8 +78,9 @@ internal fun signInPlace(scene: GlimSignInScene, w: Float, h: Float, left: Float
         GlimSignInScene.Glass -> Triple(0.66f, 0.4f, 0.74f)
         else -> Triple(0.74f, 0.44f, 0.84f)
     }
-    return if (signInWide(w)) SignInPlace(w, h, false, w * 0.28f, h / 2, min(h * high, w * wide) / 2, min(w * 0.665f, left - w * 0.012f))
-    else SignInPlace(w, h, true, w / 2, min(h * 0.27f, top / 2), min(w * narrow, top * 0.92f) / 2, min(h * 0.625f, top - h * 0.05f))
+    if (signInWide(w)) return SignInPlace(w, h, false, w * 0.28f, h / 2, min(h * high, w * wide) / 2, min(w * 0.665f, left - w * 0.012f))
+    val y = min(h * 0.27f, top / 2)
+    return SignInPlace(w, h, true, w / 2, y, min(w * narrow / 2, y * 0.9f), min(h * 0.625f, top - h * 0.05f))
 }
 
 internal fun signInPainter(scene: GlimSignInScene, mark: GlimSignInMark): SignInPainter = when (scene) {
