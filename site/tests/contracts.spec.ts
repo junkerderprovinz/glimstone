@@ -10694,9 +10694,11 @@ test.describe("SignInSceneChoice", () => {
   test("[scene-phone] the logo makes room for the form, and a tall form scrolls", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 700 });
     await open(page, "/components/sign-in-scene", { motion: "off" });
-    await fill(page);
     const logo = () => signIn(page).locator(".glim-signin-scene-logo").boundingBox();
     const name = () => signIn(page).locator(".glim-signin-name").boundingBox();
+    const small = (await logo())!;
+    await fill(page);
+    await expect.poll(async () => (await logo())!.height).toBeGreaterThan(small.height);
     const before = (await logo())!;
     expect(before.y + before.height).toBeLessThanOrEqual((await name())!.y);
     await signIn(page).getByRole("button", { name: "Forgot password?" }).click();
