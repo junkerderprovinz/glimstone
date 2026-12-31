@@ -1411,7 +1411,12 @@ function SignInDemo() {
 function SignInSceneDemo() {
   const lang = useContext(LangContext);
   const [scene, setScene] = useState<SignInScene>("plain");
-  return <SignInSceneChoice value={scene} onChange={setScene} mark={GLIMSTONE_MARK} text={componentText(lang).signInScene} />;
+  const text = componentText(lang).signInScene;
+  return (
+    <FieldRow label={text.label}>
+      <SignInSceneChoice value={scene} onChange={setScene} mark={GLIMSTONE_MARK} text={text} />
+    </FieldRow>
+  );
 }
 
 function FieldErrorDemo() {

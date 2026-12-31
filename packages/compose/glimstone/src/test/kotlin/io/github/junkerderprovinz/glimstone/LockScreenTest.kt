@@ -15,8 +15,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -211,11 +212,23 @@ class LockScreenTest {
     }
 
     @Test
-    fun thePickerNamesEachScreenAndHandsBackTheOneTapped() {
+    fun thePickerNamesTheChosenScreenAndOpensOnItsPicture() {
+        compose.setContent { GlimStoneTheme(dark = true, words = GlimWords.of("en")) { GlimSignInSceneChoice(GlimSignInScene.Grains, {}, mark) } }
+        val field = compose.onNodeWithContentDescription("Sign-in screen")
+        field.assert(hasStateDescription("Particles"))
+        compose.onNodeWithContentDescription("Paper cut").assertDoesNotExist()
+        field.performClick()
+        compose.onNodeWithContentDescription("Paper cut").assertExists()
+        compose.onNodeWithContentDescription("Stained glass").assertExists()
+    }
+
+    @Test
+    fun anArrowOfThePickerChoosesRoundTheFourAndStaysOpen() {
         var picked by mutableStateOf(GlimSignInScene.Grains)
         compose.setContent { GlimStoneTheme(dark = true, words = GlimWords.of("en")) { GlimSignInSceneChoice(picked, { picked = it }, mark) } }
-        compose.onNodeWithText("Paper cut").performClick()
+        compose.onNodeWithContentDescription("Sign-in screen").performClick()
+        for (scene in listOf("Stained glass", "Plain", "Paper cut", "Particles", "Paper cut")) compose.onNodeWithContentDescription(scene).performClick()
         assertEquals(GlimSignInScene.Paper, picked)
-        compose.onNodeWithText("Paper cut").assertIsSelected()
+        compose.onNodeWithContentDescription("Sign-in screen").assert(hasStateDescription("Paper cut"))
     }
 }

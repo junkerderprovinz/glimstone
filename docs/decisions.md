@@ -282,6 +282,8 @@ Settings first stood its pages in the selector's column of tiles: filled when ch
 
 Found where a sticky bar, and then a bar in the flow, were both still there whenever nobody wanted them.
 
+With nothing to see, somebody looked through one settings page after another without learning that there was a search. A magnifier was drawn in three places: on the first card, at the end of the rail's "Settings" row and as the first entry of the settings navigation. The one in the rail was chosen, since it takes no room from the page.
+
 The entries for former names came when an app folded its Off-site, Retention and Cloud tabs into Storage locations.
 
 ## Every other search: a button first

@@ -2095,13 +2095,13 @@ export function SignInScenePage() {
   return (
     <>
       <p className="lead">
-        Four looks for the sign-in page and the tiles to pick one from: the plain card, and three pictures made of the
+        Four looks for the sign-in page and the field to pick one with: the plain card, and three pictures made of the
         app's own logo. The person picks one on the Look page of the settings, and the app remembers it in the browser.
       </p>
       <Head file="react/SignInSceneChoice.tsx" />
       <Demo name="SignInSceneChoiceBasic" />
       <Usage
-        code={`import { SignInCard, SignInSceneChoice } from "@glimstone/react";
+        code={`import { FieldRow, SignInCard, SignInSceneChoice } from "@glimstone/react";
 import { componentText, signInScene, storageKey, type SignInMark } from "@glimstone/core";
 import logo from "./logo.svg?raw";
 
@@ -2114,14 +2114,18 @@ export const MARK: SignInMark = {
 const KEY = storageKey("signInScene");
 const [scene, setScene] = useState(() => signInScene(localStorage.getItem(KEY)));
 
-<SignInSceneChoice
-  value={scene}
-  mark={MARK}
-  text={componentText(lang).signInScene}
-  onChange={(next) => { setScene(next); localStorage.setItem(KEY, next); }}
-/>
+const text = componentText(lang).signInScene;
 
-<SignInCard scene={scene} mark={MARK} logo="/logo.svg" appName="CashCalibur" text={text} {...handlers} />`}
+<FieldRow label={text.label}>
+  <SignInSceneChoice
+    value={scene}
+    mark={MARK}
+    text={text}
+    onChange={(next) => { setScene(next); localStorage.setItem(KEY, next); }}
+  />
+</FieldRow>
+
+<SignInCard scene={scene} mark={MARK} logo="/logo.svg" appName="CashCalibur" text={signInText} {...handlers} />`}
       />
       <H2>What an app brings</H2>
       <p>One <code>SignInMark</code>, used for the picker and the card alike. The picker stands on the Look page and the card on the sign-in page, so read the stored choice where the card is drawn as well. The card still wants its <code>logo</code>, which the plain screen shows.</p>

@@ -335,6 +335,9 @@ export async function sketchSignIn(canvas: HTMLCanvasElement, scene: SignInScene
   };
   const ground = colour("--stone-ground");
   const text = colour("--stone-text");
+  const accent = colour("--accent");
+  const surface = colour("--stone-surface");
+  canvas.style.transition = "";
   const sheet = document.createElement("canvas");
   sheet.width = w;
   sheet.height = h;
@@ -350,13 +353,13 @@ export async function sketchSignIn(canvas: HTMLCanvasElement, scene: SignInScene
   };
   const form = (x: number, y: number, width: number) => {
     bar(x, y, width, 54, css(mix(ground, text, 0.14)));
-    bar(x, y + 74, width, 54, css(colour("--accent")));
+    bar(x, y + 74, width, 54, css(accent));
     bar(x + width * 0.3, y + 154, width * 0.4, 14, css(mix(ground, text, 0.4)), 7);
   };
 
   if (scene === "plain") {
     const picture = await loadPicture(framed.src);
-    bar(430, 60, 420, 600, css(colour("--stone-surface")), 24);
+    bar(430, 60, 420, 600, css(surface), 24);
     g.drawImage(picture, 640 - 100 * framed.grow, 200 - 100 * framed.grow, 200 * framed.grow, 200 * framed.grow);
     bar(550, 340, 180, 26, css(mix(ground, text, 0.8)), 8);
     form(470, 420, 340);

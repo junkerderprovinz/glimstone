@@ -1,5 +1,5 @@
 import { createSignal, Show } from "solid-js";
-import { Button, Card, SignInCard, SignInSceneChoice } from "@glimstone/solid";
+import { Button, Card, FieldRow, SignInCard, SignInSceneChoice } from "@glimstone/solid";
 import { signInTextEn, type SignInScene } from "@glimstone/core";
 import { GLIMSTONE_MARK } from "../signInMark";
 
@@ -17,7 +17,9 @@ export default function SignInSceneChoiceBasic() {
   return (
     <div class="scene-demo">
       <Card title="Look">
-        <SignInSceneChoice value={scene()} onChange={setScene} mark={GLIMSTONE_MARK} />
+        <FieldRow label="Sign-in screen">
+          <SignInSceneChoice value={scene()} onChange={setScene} mark={GLIMSTONE_MARK} />
+        </FieldRow>
       </Card>
       <div class="scene-demo-page">
         <Show

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Card, SignInCard, SignInSceneChoice } from "@glimstone/svelte";
+  import { Button, Card, FieldRow, SignInCard, SignInSceneChoice } from "@glimstone/svelte";
   import { signInTextEn, type SignInScene } from "@glimstone/core";
   import { GLIMSTONE_MARK } from "../signInMark";
 
@@ -16,7 +16,9 @@
 
 <div class="scene-demo">
   <Card title="Look">
-    <SignInSceneChoice value={scene} onChange={(next) => (scene = next)} mark={GLIMSTONE_MARK} />
+    <FieldRow label="Sign-in screen">
+      <SignInSceneChoice value={scene} onChange={(next) => (scene = next)} mark={GLIMSTONE_MARK} />
+    </FieldRow>
   </Card>
   <div class="scene-demo-page">
     {#if inside}

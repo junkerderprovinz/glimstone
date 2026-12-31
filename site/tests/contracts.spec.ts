@@ -10542,10 +10542,23 @@ test.describe("RelayCard", () => {
 
 test.describe("SignInSceneChoice", () => {
   const demo = (page: Page) => stage(page, "SignInSceneChoiceBasic");
-  const row = (page: Page) => demo(page).getByRole("radiogroup", { name: "Sign-in screen" });
+  const SCENES = ["Plain", "Paper cut", "Particles", "Stained glass"];
+  const field = (page: Page) => demo(page).getByRole("button", { name: /^Sign-in screen: / });
+  const panel = (page: Page) => demo(page).getByRole("dialog", { name: "Sign-in screen" });
+  const shown = (page: Page) => panel(page).locator("[aria-live]");
+  const picture = (page: Page) => panel(page).locator("canvas[data-shown]");
   const signIn = (page: Page) => demo(page).locator(".glim-signin");
   const password = (page: Page) => demo(page).getByLabel("Password", { exact: true });
-  const pick = (page: Page, name: string) => row(page).getByRole("radio", { name }).click();
+  // Pressed in the page, since the app's page may lie over the field.
+  const press = (at: Locator) => at.evaluate((el: HTMLElement) => el.click());
+  const pick = async (page: Page, name: string) => {
+    await press(field(page));
+    const at = SCENES.indexOf((await shown(page).textContent())!);
+    for (let by = (SCENES.indexOf(name) - at + 4) % 4; by > 0; by--) await press(panel(page).getByRole("button").last());
+    await expect(shown(page)).toHaveText(name);
+    await page.keyboard.press("Escape");
+    await expect(panel(page)).toHaveCount(0);
+  };
   // The app's page the way an app shows it, over the whole window.
   const fill = (page: Page) =>
     page.addStyleTag({ content: ".scene-demo-page { position: fixed !important; inset: 0; z-index: 60; border-radius: 0 !important; } .scene-demo-page > * { height: 100dvh !important; }" });
@@ -10572,48 +10585,91 @@ test.describe("SignInSceneChoice", () => {
     });
   const painted = (page: Page) => expect.poll(() => signIn(page).evaluate((el) => el.querySelector<HTMLCanvasElement>(".glim-signin-scene-canvas")?.getContext("2d")!.getImageData(0, 0, 400, 400).data.some((v) => v > 0))).toBe(true);
 
-  test("[scene-radio] four screens as one radio group with the chosen one checked", async ({ page }) => {
+  test("[scene-field] the field names the chosen screen and opens on its picture", async ({ page }) => {
     await open(page, "/components/sign-in-scene");
-    await expect(row(page).getByRole("radio")).toHaveText(["Plain", "Paper cut", "Particles", "Stained glass"]);
-    await expect(row(page).getByRole("radio", { checked: true })).toHaveText("Paper cut");
-    await pick(page, "Stained glass");
-    await expect(row(page).getByRole("radio", { checked: true })).toHaveText("Stained glass");
-    await expect(signIn(page)).toHaveAttribute("data-scene", "glass");
-    await pick(page, "Plain");
+    await expect(field(page)).toHaveAccessibleName("Sign-in screen: Paper cut");
+    await expect(panel(page)).toHaveCount(0);
+    await field(page).focus();
+    await page.keyboard.press("Enter");
+    await expect(field(page)).toHaveAttribute("aria-expanded", "true");
+    await expect(shown(page)).toHaveText("Paper cut");
+    await expect(picture(page)).toHaveAttribute("data-scene", "paper");
+    await expect(panel(page).getByRole("button", { name: "Plain" })).toBeFocused();
+  });
+
+  test("[scene-page] an arrow picks the next screen and leaves the picture open", async ({ page }) => {
+    await open(page, "/components/sign-in-scene");
+    await field(page).click();
+    for (const [scene, name] of [["grains", "Particles"], ["glass", "Stained glass"]] as const) {
+      await panel(page).getByRole("button", { name }).click();
+      await expect(signIn(page)).toHaveAttribute("data-scene", scene);
+      await expect(picture(page)).toHaveAttribute("data-scene", scene);
+      await expect(shown(page)).toHaveText(name);
+    }
+    await panel(page).getByRole("button", { name: "Plain" }).click();
+    await expect(field(page)).toHaveAccessibleName("Sign-in screen: Plain");
     await expect(signIn(page)).not.toHaveAttribute("data-scene");
     await expect(signIn(page).locator(".glim-signin-scene")).toHaveCount(0);
+    await panel(page).getByRole("button", { name: "Stained glass" }).click();
+    await expect(shown(page)).toHaveText("Stained glass");
   });
 
-  test("[scene-keys] the arrow keys choose round the row", async ({ page }) => {
+  for (const dir of ["ltr", "rtl"] as const) {
+    test(`[scene-keys] the arrow keys choose round the four, ${dir}`, async ({ page }) => {
+      await open(page, "/components/sign-in-scene");
+      await page.evaluate((d) => (document.documentElement.dir = d), dir);
+      const [on, back] = dir === "ltr" ? ["ArrowRight", "ArrowLeft"] : ["ArrowLeft", "ArrowRight"];
+      await field(page).focus();
+      await page.keyboard.press("Enter");
+      for (const [key, name] of [[on, "Particles"], ["ArrowDown", "Stained glass"], [on, "Plain"], [back, "Stained glass"], ["ArrowUp", "Particles"]] as const) {
+        await page.keyboard.press(key);
+        await expect(shown(page)).toHaveText(name);
+      }
+    });
+  }
+
+  test("[scene-close] Escape, a press beside it and a second press of the field close it", async ({ page }) => {
     await open(page, "/components/sign-in-scene");
-    await row(page).getByRole("radio", { name: "Paper cut" }).focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(row(page).getByRole("radio", { name: "Particles" })).toBeFocused();
-    await expect(row(page).getByRole("radio", { checked: true })).toHaveText("Particles");
-    for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowRight");
-    await expect(row(page).getByRole("radio", { name: "Plain" })).toBeFocused();
+    await field(page).focus();
+    await page.keyboard.press("Enter");
+    await expect(panel(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(panel(page)).toHaveCount(0);
+    await expect(field(page)).toBeFocused();
+    await field(page).click();
+    await expect(panel(page)).toBeVisible();
+    await page.mouse.click(5, 5);
+    await expect(panel(page)).toHaveCount(0);
+    await field(page).click();
+    await expect(panel(page)).toBeVisible();
+    await field(page).click();
+    await expect(panel(page)).toHaveCount(0);
+    await page.waitForTimeout(100);
+    await expect(panel(page)).toHaveCount(0);
+    await expect(field(page)).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("[scene-tiles] every tile carries a picture that follows the theme", async ({ page }) => {
+  test("[scene-picture] every picture follows the theme", async ({ page }) => {
     await open(page, "/components/sign-in-scene", { theme: "dark" });
+    await field(page).click();
     const corners = () =>
-      row(page).evaluate((el) => [...el.querySelectorAll("canvas")].map((c) => (c.width === 640 ? c.getContext("2d")!.getImageData(630, 350, 1, 1).data.slice(0, 3).reduce((a, b) => a + b) : -1)));
-    await expect.poll(async () => (await corners()).every((v) => v >= 0 && v < 200)).toBe(true);
+      panel(page).evaluate((el) => [...el.querySelectorAll("canvas")].map((c) => (c.width === 640 ? c.getContext("2d")!.getImageData(630, 350, 1, 1).data.slice(0, 3).reduce((a, b) => a + b) : -1)));
+    await expect.poll(async () => (await corners()).filter((v) => v >= 0 && v < 200).length).toBe(4);
     await page.addStyleTag({ content: "* { transition: color 1s; }" });
     await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
-    await expect.poll(async () => (await corners()).every((v) => v > 600)).toBe(true);
+    await expect.poll(async () => (await corners()).filter((v) => v > 600).length).toBe(4);
   });
 
-  test("[scene-rows] the four pictures stand in one line or two by two", async ({ page }) => {
+  test("[scene-size] the picture is 320 pixels wide and fits a narrow phone", async ({ page }) => {
     await open(page, "/components/sign-in-scene");
-    const lines = (width: number) =>
-      row(page).evaluate((el, width) => {
-        el.style.width = `${width}px`;
-        const tops = [...el.children].map((tile) => Math.round(tile.getBoundingClientRect().top));
-        return [...new Set(tops)].map((top) => tops.filter((t) => t === top).length);
-      }, width);
-    for (const width of [600, 680, 900]) expect(await lines(width)).toEqual([4]);
-    for (const width of [280, 400, 560]) expect(await lines(width)).toEqual([2, 2]);
+    await field(page).click();
+    const box = () => picture(page).boundingBox();
+    expect(await box()).toMatchObject({ width: 320, height: 180 });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await expect.poll(async () => (await box())!.width).toBeLessThan(290);
+    const { x, width } = (await panel(page).boundingBox())!;
+    expect(x).toBeGreaterThanOrEqual(0);
+    expect(x + width).toBeLessThanOrEqual(320);
   });
 
   test("[scene-form] the name stays the heading and the form lies free beside the picture", async ({ page }) => {
@@ -10656,7 +10712,7 @@ test.describe("SignInSceneChoice", () => {
     for (const size of [{ width: 1280, height: 720 }, { width: 820, height: 1100 }, { width: 390, height: 844 }]) {
       await page.setViewportSize(size);
       for (const scene of ["Paper cut", "Stained glass"]) {
-        await row(page).getByRole("radio", { name: scene }).evaluate((el: HTMLElement) => el.click());
+        await pick(page, scene);
         await painted(page);
         expect(await under(page), `${scene} at ${size.width}`).toBe(false);
       }

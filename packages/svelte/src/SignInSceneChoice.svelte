@@ -14,39 +14,85 @@
 </script>
 
 <script lang="ts">
-  import { SIGN_IN_SCENE_TEXT, SIGN_IN_SCENES, hueChoiceStep, paintSceneTiles, signInScene } from "@glimstone/core";
+  import { SIGN_IN_SCENE_TEXT, SIGN_IN_SCENES, paintSceneTiles, selectRootClass, selectTriggerClass, signInScene, signInSceneBeside, signInSceneStep } from "@glimstone/core";
+  import { IconBack, IconExpand, IconForward } from "./glyphs.js";
+  import IconButton from "./IconButton.svelte";
+  import Popover from "./Popover.svelte";
 
-  // The sign-in screens as tiles to pick from ("The sign-in screens" in the
-  // design language), each a small picture made of the app's own logo.
+  // Lets somebody pick the sign-in screen ("The sign-in screens" in the design
+  // language): a dropdown field that opens on the picture of the chosen one, made
+  // of the app's own logo, with an arrow to either side. It stands in a FieldRow
+  // named by its words.
   let { value, onChange, mark, text = SIGN_IN_SCENE_TEXT, class: className }: SignInSceneChoiceProps = $props();
 
-  let row: HTMLDivElement;
-  const checked = $derived(signInScene(value));
-  $effect(() => paintSceneTiles(row, mark));
+  let field = $state<HTMLButtonElement | null>(null);
+  let picture = $state<HTMLElement | null>(null);
+  let open = $state(false);
+  // The browser closes the picture on the press, before the click that must not open it again.
+  let wasOpen = false;
+  const chosen = $derived(signInScene(value));
+  const before = $derived(signInSceneBeside(chosen, -1));
+  const after = $derived(signInSceneBeside(chosen, 1));
 
-  function step(e: KeyboardEvent & { currentTarget: HTMLButtonElement }, at: number) {
-    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
-    const next = hueChoiceStep(e.key, at, SIGN_IN_SCENES.length, rtl);
-    if (next === undefined) return;
+  $effect(() => {
+    if (picture) return paintSceneTiles(picture, mark);
+  });
+
+  function step(e: KeyboardEvent & { currentTarget: HTMLElement }) {
+    const next = signInSceneStep(e.key, chosen, e.currentTarget);
+    if (!next) return;
     e.preventDefault();
-    onChange(SIGN_IN_SCENES[next]!);
-    row.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus();
+    onChange(next);
   }
 </script>
 
-<div bind:this={row} data-glim="SignInSceneChoice" role="radiogroup" aria-label={text.label} class={["glim-scene-choice", className].filter(Boolean).join(" ")}>
-  {#each SIGN_IN_SCENES as scene, at (scene)}
+<div data-glim="SignInSceneChoice" class={[selectRootClass("steady"), className].filter(Boolean).join(" ")}>
+  <div>
     <button
+      bind:this={field}
       type="button"
-      role="radio"
-      aria-checked={scene === checked}
-      tabindex={scene === checked ? 0 : -1}
-      class="glim-scene-tile"
-      onclick={() => onChange(scene)}
-      onkeydown={(e) => step(e, at)}
+      class={selectTriggerClass("field", false)}
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      aria-label={`${text.label}: ${text[chosen]}`}
+      onpointerdown={() => (wasOpen = open)}
+      onclick={() => {
+        open = !open && !wasOpen;
+        wasOpen = false;
+      }}
     >
-      <canvas data-scene={scene} aria-hidden="true"></canvas>
-      <span>{text[scene]}</span>
+      <span class="glim-select-value">
+        {#each SIGN_IN_SCENES as scene (scene)}
+          <span class={scene === chosen ? undefined : "glim-select-ghost"}>{text[scene]}</span>
+        {/each}
+      </span>
+      <span class="glim-select-indicator" data-state={open ? "open" : "closed"}><IconExpand /></span>
     </button>
-  {/each}
+  </div>
+  <Popover {open} anchor={field} label={text.label} onClose={() => (open = false)}>
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <div class="glim-scene-pick" onkeydown={step}>
+      <div bind:this={picture} class="glim-scene-picture">
+        {#each SIGN_IN_SCENES as scene (scene)}
+          <canvas data-scene={scene} data-shown={scene === chosen || undefined} aria-hidden="true"></canvas>
+        {/each}
+      </div>
+      <div class="glim-scene-foot">
+        <IconButton tip={text[before]} onclick={() => onChange(before)}>
+          {#snippet glyph()}<IconBack />{/snippet}
+        </IconButton>
+        <span class="glim-scene-name">
+          <span aria-live="polite">{text[chosen]}</span>
+          <span class="glim-scene-marks" aria-hidden="true">
+            {#each SIGN_IN_SCENES as scene (scene)}
+              <span data-shown={scene === chosen || undefined}></span>
+            {/each}
+          </span>
+        </span>
+        <IconButton tip={text[after]} onclick={() => onChange(after)}>
+          {#snippet glyph()}<IconForward />{/snippet}
+        </IconButton>
+      </div>
+    </div>
+  </Popover>
 </div>

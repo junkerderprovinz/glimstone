@@ -1,10 +1,15 @@
-import { useEffect, useRef, type KeyboardEvent } from "react";
-import { SIGN_IN_SCENE_TEXT, SIGN_IN_SCENES, hueChoiceStep, paintSceneTiles, signInScene, type SignInMark, type SignInScene, type SignInSceneText } from "@glimstone/core";
+import { useEffect, useRef, useState } from "react";
+import { SIGN_IN_SCENE_TEXT, SIGN_IN_SCENES, paintSceneTiles, selectRootClass, selectTriggerClass, signInScene, signInSceneBeside, signInSceneStep, type SignInMark, type SignInScene, type SignInSceneText } from "@glimstone/core";
+import { IconBack, IconExpand, IconForward } from "./glyphs.tsx";
+import { IconButton } from "./IconButton.tsx";
+import { Popover } from "./Popover.tsx";
 
 export type { SignInSceneText } from "@glimstone/core";
 
-// The sign-in screens as tiles to pick from ("The sign-in screens" in the
-// design language), each a small picture made of the app's own logo.
+// Lets somebody pick the sign-in screen ("The sign-in screens" in the design
+// language): a dropdown field that opens on the picture of the chosen one, made
+// of the app's own logo, with an arrow to either side. It stands in a FieldRow
+// named by its words.
 
 export interface SignInSceneChoiceProps {
   value?: SignInScene;
@@ -16,36 +21,77 @@ export interface SignInSceneChoiceProps {
 }
 
 export function SignInSceneChoice({ value, onChange, mark, text = SIGN_IN_SCENE_TEXT, className }: SignInSceneChoiceProps) {
-  const row = useRef<HTMLDivElement>(null);
-  const checked = signInScene(value);
-  useEffect(() => paintSceneTiles(row.current!, mark), [mark.svg]);
-
-  function step(e: KeyboardEvent<HTMLButtonElement>, at: number) {
-    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
-    const next = hueChoiceStep(e.key, at, SIGN_IN_SCENES.length, rtl);
-    if (next === undefined) return;
-    e.preventDefault();
-    onChange(SIGN_IN_SCENES[next]!);
-    row.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus();
-  }
-
+  const chosen = signInScene(value);
+  const [field, setField] = useState<HTMLButtonElement | null>(null);
+  const [open, setOpen] = useState(false);
+  // The browser closes the picture on the press, before the click that must not open it again.
+  const wasOpen = useRef(false);
   return (
-    <div ref={row} data-glim="SignInSceneChoice" role="radiogroup" aria-label={text.label} className={["glim-scene-choice", className].filter(Boolean).join(" ")}>
-      {SIGN_IN_SCENES.map((scene, at) => (
+    <div data-glim="SignInSceneChoice" className={[selectRootClass("steady"), className].filter(Boolean).join(" ")}>
+      <div>
         <button
-          key={scene}
+          ref={setField}
           type="button"
-          role="radio"
-          aria-checked={scene === checked}
-          tabIndex={scene === checked ? 0 : -1}
-          className="glim-scene-tile"
-          onClick={() => onChange(scene)}
-          onKeyDown={(e) => step(e, at)}
+          className={selectTriggerClass("field", false)}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-label={`${text.label}: ${text[chosen]}`}
+          onPointerDown={() => (wasOpen.current = open)}
+          onClick={() => {
+            setOpen(!open && !wasOpen.current);
+            wasOpen.current = false;
+          }}
         >
-          <canvas data-scene={scene} aria-hidden="true" />
-          <span>{text[scene]}</span>
+          <span className="glim-select-value">
+            {SIGN_IN_SCENES.map((scene) => (
+              <span key={scene} className={scene === chosen ? undefined : "glim-select-ghost"}>
+                {text[scene]}
+              </span>
+            ))}
+          </span>
+          <span className="glim-select-indicator" data-state={open ? "open" : "closed"}>
+            <IconExpand />
+          </span>
         </button>
-      ))}
+      </div>
+      <Popover open={open} anchor={field} label={text.label} onClose={() => setOpen(false)}>
+        <ScenePicture chosen={chosen} onPick={onChange} mark={mark} text={text} />
+      </Popover>
+    </div>
+  );
+}
+
+function ScenePicture({ chosen, onPick, mark, text }: { chosen: SignInScene; onPick: (next: SignInScene) => void; mark: SignInMark; text: SignInSceneText }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => paintSceneTiles(box.current!, mark), [mark.svg]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [before, after] = [signInSceneBeside(chosen, -1), signInSceneBeside(chosen, 1)];
+  return (
+    <div
+      className="glim-scene-pick"
+      onKeyDown={(e) => {
+        const next = signInSceneStep(e.key, chosen, e.currentTarget);
+        if (!next) return;
+        e.preventDefault();
+        onPick(next);
+      }}
+    >
+      <div ref={box} className="glim-scene-picture">
+        {SIGN_IN_SCENES.map((scene) => (
+          <canvas key={scene} data-scene={scene} data-shown={scene === chosen || undefined} aria-hidden="true" />
+        ))}
+      </div>
+      <div className="glim-scene-foot">
+        <IconButton tip={text[before]} glyph={<IconBack />} onClick={() => onPick(before)} />
+        <span className="glim-scene-name">
+          <span aria-live="polite">{text[chosen]}</span>
+          <span className="glim-scene-marks" aria-hidden="true">
+            {SIGN_IN_SCENES.map((scene) => (
+              <span key={scene} data-shown={scene === chosen || undefined} />
+            ))}
+          </span>
+        </span>
+        <IconButton tip={text[after]} glyph={<IconForward />} onClick={() => onPick(after)} />
+      </div>
     </div>
   );
 }

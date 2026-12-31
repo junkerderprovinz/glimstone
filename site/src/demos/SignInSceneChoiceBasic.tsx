@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Card, SignInCard, SignInSceneChoice } from "@glimstone/react";
+import { Button, Card, FieldRow, SignInCard, SignInSceneChoice } from "@glimstone/react";
 import { signInTextEn, type SignInScene } from "@glimstone/core";
 import { GLIMSTONE_MARK } from "../signInMark";
 
@@ -17,7 +17,9 @@ export default function SignInSceneChoiceBasic() {
   return (
     <div className="scene-demo">
       <Card title="Look">
-        <SignInSceneChoice value={scene} onChange={setScene} mark={GLIMSTONE_MARK} />
+        <FieldRow label="Sign-in screen">
+          <SignInSceneChoice value={scene} onChange={setScene} mark={GLIMSTONE_MARK} />
+        </FieldRow>
       </Card>
       <div className="scene-demo-page">
         {inside ? (

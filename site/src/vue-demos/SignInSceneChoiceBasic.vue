@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Button, Card, SignInCard, SignInSceneChoice } from "@glimstone/vue";
+import { Button, Card, FieldRow, SignInCard, SignInSceneChoice } from "@glimstone/vue";
 import { signInTextEn, type SignInScene } from "@glimstone/core";
 import { GLIMSTONE_MARK } from "../signInMark";
 
@@ -18,7 +18,9 @@ async function signIn({ password }: { password: string }) {
 <template>
   <div class="scene-demo">
     <Card title="Look">
-      <SignInSceneChoice v-model="scene" :mark="GLIMSTONE_MARK" />
+      <FieldRow label="Sign-in screen">
+        <SignInSceneChoice v-model="scene" :mark="GLIMSTONE_MARK" />
+      </FieldRow>
     </Card>
     <div class="scene-demo-page">
       <div v-if="inside" class="scene-demo-app">

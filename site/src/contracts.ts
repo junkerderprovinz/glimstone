@@ -1165,12 +1165,13 @@ export const CONTRACTS: Record<string, Contract> = {
     ],
   },
   SignInSceneChoice: {
-    pattern: { name: "Radio Group", url: `${APG}radio/` },
     rows: [
-      { id: "scene-radio", when: "It shows", then: "The plain card, the paper cut, the particles and the stained glass stand as one radio group with a name, each tile named by its screen, and the chosen one is checked." },
-      { id: "scene-keys", keys: ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"], when: "A tile has the focus", then: "The arrow keys choose the next or the previous screen round the row and move the focus with it, left and right in the reading direction." },
-      { id: "scene-tiles", when: "It shows, or the theme changes", then: "Every tile carries a small picture of its screen, painted with the app's own logo in the theme that is on." },
-      { id: "scene-rows", when: "The room for the row changes", then: "The four tiles stand in one line or two by two." },
+      { id: "scene-field", keys: ["Enter", "Space"], when: "The field is pressed", then: "The field carries the name of the chosen screen. A press opens that screen's picture beside it, and the focus goes to the first arrow." },
+      { id: "scene-page", when: "An arrow beside the name is pressed", then: "The previous or the next screen is chosen at once and its picture shows, round the four. The picture stays open. Each arrow is named after the screen it leads to." },
+      { id: "scene-keys", keys: ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"], when: "The picture is open", then: "The arrow keys choose the next or the previous screen, left and right in the reading direction." },
+      { id: "scene-close", keys: ["Escape"], when: "Escape, a press beside it or a second press of the field", then: "The picture closes and the choice stays. After Escape the focus is back on the field." },
+      { id: "scene-picture", when: "It is open, or the theme changes", then: "The pictures are painted with the app's own logo in the theme that is on." },
+      { id: "scene-size", when: "It opens on a wide page, or on a phone", then: "The picture is 320 by 180 pixels, and smaller where the page has less room." },
       { id: "scene-form", when: "A SignInCard has one of the three pictures", then: "The app's name stays the page's heading and the form works as on the plain card. It lies without a card beside the picture, and the logo above the name is gone." },
       { id: "scene-phone", when: "The page is narrower than 700 pixels", then: "The form stands at the bottom, the logo above it shrinks to the room that is left, and a form taller than the page scrolls." },
       { id: "scene-clear", when: "The picture stands still", then: "Nothing of it lies under the name, the fields or the buttons." },
