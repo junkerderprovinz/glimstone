@@ -79,10 +79,11 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
 - `GlimStorageMarks` holds the storage providers' marks by the names the web
   packages use, each with the colour its tile lights in and the ink on it.
   `GlimMark` draws one in its own colours, or in the tile's ink with
-  `lit = true`, and keeps its proportions inside the box it is given. The
-  drawings ship as assets with their licences beside them, and
-  `packages/core/storage-marks/README.md` records where each came from. Every
-  mark is a trademark of its owner, shown only to name that provider.
+  `lit = true`, and keeps its proportions inside the box it is given. Where
+  nothing limits its size, it is 24dp tall. The drawings ship as assets with
+  their licences beside them, and `packages/core/storage-marks/README.md`
+  records where each came from. Every mark is a trademark of its owner, shown
+  only to name that provider.
 - `GlimReadmeButton` is a link in the shape of a README button: a brand's glyph
   and name, filled with the brand's colour under a finger. `GlimReadmeButtons`
   sets them side by side at one width. `GlimCoffeeMark` is Buy Me a Coffee's own
@@ -119,7 +120,8 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   sheet's title, so give the picker one that names the thing, such as "Time".
 - `GlimConfirmButton` asks before an action that cannot be undone: the first
   press turns its words into the question, the second does it, and it falls
-  back by itself after four seconds. It rests like the buttons around it.
+  back by itself after four seconds. It rests like the buttons around it. In
+  a row of key buttons, give it `size = GlimButtonSize.Key` as well.
 - `GlimTour` walks through a screen step by step: the screen goes dark around
   the part each step points at, marked with `Modifier.glimTourTarget`, and the
   step stands beside it as a small window with Skip, Back and Next, which wrap
