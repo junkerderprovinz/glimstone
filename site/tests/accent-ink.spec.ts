@@ -95,9 +95,19 @@ function measure(): Miss[] {
     probed.set(value, c);
     return c;
   };
+  // A mixed or fading colour computes to color() or oklch(), so a canvas reads them all as sRGB.
+  const dot = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+  const read = new Map<string, { rgb: number[]; a: number }>();
   const parse = (c: string) => {
-    const m = c.match(/[\d.]+/g)?.map(Number) ?? [];
-    return { rgb: m.slice(0, 3), a: m.length > 3 ? m[3]! : 1 };
+    const known = read.get(c);
+    if (known) return known;
+    dot.clearRect(0, 0, 1, 1);
+    dot.fillStyle = c;
+    dot.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = dot.getImageData(0, 0, 1, 1).data;
+    const colour = { rgb: [r!, g!, b!], a: a! / 255 };
+    read.set(c, colour);
+    return colour;
   };
   const lum = ([r, g, b]: number[]) => {
     const lin = (v: number) => {
@@ -153,8 +163,8 @@ function measure(): Miss[] {
       if (el.tagName === "svg") {
         const shape = [...el.querySelectorAll("path, circle, rect, polygon, ellipse, line, polyline")].find(shown) ?? el;
         const s = getComputedStyle(shape);
-        const paint = s.fill.startsWith("rgb") ? s.fill : s.stroke;
-        if (!paint.startsWith("rgb")) continue;
+        const paint = [s.fill, s.stroke].find((v) => CSS.supports("color", v));
+        if (!paint) continue;
         const r = ratio(parse(paint).rgb, fill);
         if (r < 3) out.push({ what: where(el), text: el.getAttribute("aria-label") ?? "glyph", ink: paint, fill: `rgb(${fill.join(", ")})`, ratio: r, needs: 3 });
       } else {

@@ -41,15 +41,10 @@
     handle = openColumn(column, anchor, () => onClose());
     return () => handle?.close();
   });
-
-  function pressBeside(e: MouseEvent) {
-    if (!(e.target as Element).closest("button")) handle?.leave();
-  }
 </script>
 
 {#snippet ground()}
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div class="glim-modal-backdrop" {@attach lift} {@attach leaveBehind} onmousedown={pressBeside}>
+  <div class="glim-modal-backdrop" {@attach lift} {@attach leaveBehind}>
     <div bind:this={column} data-glim="ActionColumn" class="glim-column">
       <div role="menu" aria-label={label} class="glim-column-menu">
         {#each entries as entry, i (entry.id)}

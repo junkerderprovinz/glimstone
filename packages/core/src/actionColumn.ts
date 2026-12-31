@@ -110,6 +110,7 @@ export function openColumn(column: HTMLElement, anchor: HTMLElement | null, onCl
     unstack();
     removeEventListener("resize", place);
     menu.removeEventListener("keydown", onKey);
+    page.removeEventListener("mousedown", pressBeside);
     const active = document.activeElement;
     if (!active || active === document.body || column.contains(active)) returnFocus(home ?? asker);
   };
@@ -117,10 +118,17 @@ export function openColumn(column: HTMLElement, anchor: HTMLElement | null, onCl
     release();
     onClose();
   };
+  const pressBeside = (e: MouseEvent) => {
+    if ((e.target as Element).closest("button")) return;
+    // The press would give the focus to the page after the column has handed it back.
+    e.preventDefault();
+    leave();
+  };
 
   place();
   addEventListener("resize", place);
   menu.addEventListener("keydown", onKey);
+  page.addEventListener("mousedown", pressBeside);
   const unstack = stackWindow(() => column, leave);
   menuRows(menu).at(-1)?.focus();
 

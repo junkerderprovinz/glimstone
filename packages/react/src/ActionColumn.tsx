@@ -40,13 +40,7 @@ export function ActionColumn({ label, entries, anchor, text, onClose }: ActionCo
   }, [anchor]);
 
   return createPortal(
-    <div
-      ref={leaveBehind}
-      className="glim-modal-backdrop"
-      onMouseDown={(e) => {
-        if (!(e.target as Element).closest("button")) handle.current?.leave();
-      }}
-    >
+    <div ref={leaveBehind} className="glim-modal-backdrop">
       <div ref={column} data-glim="ActionColumn" className="glim-column">
         <div role="menu" aria-label={label} className="glim-column-menu">
           {entries.map((entry, i) => (

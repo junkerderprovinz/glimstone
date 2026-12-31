@@ -30,15 +30,11 @@ onMounted(() => {
   handle = openColumn(column.value!, props.anchor, () => emit("close"));
 });
 onBeforeUnmount(() => handle?.close());
-
-function pressBeside(e: MouseEvent) {
-  if (!(e.target as Element).closest("button")) handle?.leave();
-}
 </script>
 
 <template>
   <Teleport :to="portalTarget()">
-    <div :ref="leaving" class="glim-modal-backdrop" @mousedown="pressBeside">
+    <div :ref="leaving" class="glim-modal-backdrop">
       <div ref="column" data-glim="ActionColumn" class="glim-column">
         <div role="menu" :aria-label="label" class="glim-column-menu">
           <button

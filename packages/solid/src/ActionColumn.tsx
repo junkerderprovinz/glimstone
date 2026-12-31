@@ -36,13 +36,7 @@ export function ActionColumn(props: ActionColumnProps) {
 
   return (
     <Lift onLeave={() => handle?.close()}>
-      <div
-        ref={(el) => onCleanup(leaveBehind(el))}
-        class="glim-modal-backdrop"
-        onMouseDown={(e) => {
-          if (!(e.target as Element).closest("button")) handle?.leave();
-        }}
-      >
+      <div ref={(el) => onCleanup(leaveBehind(el))} class="glim-modal-backdrop">
         <div ref={column} data-glim="ActionColumn" class="glim-column">
           <div role="menu" aria-label={props.label} class="glim-column-menu">
             <For each={props.entries}>
