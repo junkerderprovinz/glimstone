@@ -109,6 +109,14 @@ class LockScreenTest {
     }
 
     @Test
+    fun particlesOfALogoLargerThanItsBoxStayUnderTheUpperEdge() {
+        for ((w, h, top) in listOf(Triple(320f, 460f, 300f), Triple(390f, 667f, 420f), Triple(360f, 560f, 340f))) {
+            val place = signInPlace(GlimSignInScene.Grains, w, h, 24f, top, 1.25f)
+            assertTrue("$w x $h", place.y - place.r * 1.25f >= place.y * 0.05f)
+        }
+    }
+
+    @Test
     fun thePictureMovesUnlessMotionIsOff() {
         for (scene in pictures) {
             val moving = view(scene).apply { run(4f) }

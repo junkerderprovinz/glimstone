@@ -60,18 +60,19 @@ const ROOM = 0.1;
 /**
  * Where the picture stands on a page of this size. `form` is the top left
  * corner of the app's name and the fields under it, which the picture stays
- * clear of.
+ * clear of. The particles draw the logo larger than its place by `grow`.
  */
-export function scenePlace(scene: Drawn, w: number, h: number, form: { left: number; top: number }): Place {
+export function scenePlace(scene: Drawn, w: number, h: number, form: { left: number; top: number }, grow = 1): Place {
   const { high, wide, narrow } = SIZE[scene];
   if (w >= PHONE) {
     return { w, h, phone: false, at: { x: w * 0.28, y: h / 2, r: Math.min(h * high, w * wide) / 2 }, wall: Math.min(w * 0.665, form.left - w * 0.012) };
   }
+  const y = Math.min(h * 0.27, form.top / 2);
   return {
     w,
     h,
     phone: true,
-    at: { x: w / 2, y: Math.min(h * 0.27, form.top / 2), r: Math.min(w * narrow, form.top * 0.92) / 2 },
+    at: { x: w / 2, y, r: Math.min((w * narrow) / 2, (y * 0.9) / (scene === "grains" ? grow : 1)) },
     wall: Math.min(h * 0.625, form.top - h * 0.05),
   };
 }
@@ -231,7 +232,7 @@ export function stageSignIn(page: HTMLElement, flow: Pick<SignInFlow, "state" | 
 
   const place = (): Place => {
     box = page.getBoundingClientRect();
-    return scenePlace(drawn, stage.clientWidth, stage.clientHeight, { left: card.offsetLeft, top: card.offsetTop + head.offsetTop });
+    return scenePlace(drawn, stage.clientWidth, stage.clientHeight, { left: card.offsetLeft, top: card.offsetTop + head.offsetTop }, framed.grow);
   };
   const colours = (): Colours => ({ dark: darkShowing(), ground: toRgb(getComputedStyle(page).backgroundColor) });
   const onStand = ({ x, y, r }: Spot) => {
@@ -364,7 +365,7 @@ export async function sketchSignIn(canvas: HTMLCanvasElement, scene: SignInScene
     bar(550, 340, 180, 26, css(mix(ground, text, 0.8)), 8);
     form(470, 420, 340);
   } else {
-    const place = scenePlace(scene, w, h, { left: 810, top: 200 });
+    const place = scenePlace(scene, w, h, { left: 810, top: 200 }, framed.grow);
     const { x, y, r } = place.at;
     paintOnce(g, await painterOf(scene, mark, framed), place, { dark: darkShowing(), ground });
     const side = r * 2 * FILL * framed.grow;

@@ -124,7 +124,7 @@ class GlimSignInSceneView(context: Context) : View(context) {
 
     private fun measurePlace() {
         if (width == 0 || height == 0 || formTop == 0f || painter == null) return invalidate()
-        val next = signInPlace(scene, width / density, height / density, formLeft, formTop)
+        val next = signInPlace(scene, width / density, height / density, formLeft, formTop, mark?.grow ?: 1f)
         goal = next
         if (frame.still || next.w != frame.w || next.h != frame.h) {
             frame.w = next.w

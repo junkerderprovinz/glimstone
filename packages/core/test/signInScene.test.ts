@@ -47,6 +47,13 @@ test('on a narrow page the logo shrinks to the room above the form', () => {
   }
 });
 
+test('particles of a logo larger than its box stay under the upper edge of a narrow page', () => {
+  for (const [w, h, top] of [[320, 460, 300], [390, 667, 420], [360, 560, 340]] as const) {
+    const { at } = scenePlace('grains', w, h, { left: 24, top }, 1.25);
+    assert.ok(at.y - at.r * 1.25 >= at.y * 0.05, `${w}x${h} leaves the page`);
+  }
+});
+
 test('the picker speaks every language of the components', () => {
   assert.equal(componentText('de').signInScene.paper, 'Papierschnitt');
   assert.equal(componentText('en').signInScene.label, 'Sign-in screen');
