@@ -557,11 +557,13 @@ ${words.map(([code, w]) => {
   const c = w.confirmButton;
   const t = w.tour;
   const time = timePickerText(w);
+  const scene = w.signInScene;
   return `    "${code}" to GlimWords(
         "${code}",
         GlimConfirmText(${[c.delete, c.remove, c.overwrite, c.wipe, c.armed].map(kt).join(", ")}),
         GlimTourText(${[t.back, t.next, t.close, t.skip, t.progress, code].map(kt).join(", ")}),
         GlimTimeText(${[time.hour, time.minute, time.cancel, time.apply].map(kt).join(", ")}),
+        GlimSignInSceneText(${[scene.label, scene.plain, scene.paper, scene.grains, scene.glass].map(kt).join(", ")}),
     ),`;
 }).join("\n")}
 )
