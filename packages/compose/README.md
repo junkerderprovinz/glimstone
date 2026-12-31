@@ -21,7 +21,7 @@ dependencyResolutionManagement {
 and in the app's `build.gradle.kts`:
 
 ```kotlin
-implementation("com.github.junkerderprovinz:glimstone:v5.5.0")
+implementation("com.github.junkerderprovinz:glimstone:v5.5.1")
 ```
 
 To work on the library and an app side by side, the app includes a checkout
@@ -162,9 +162,9 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   stained glass, made of the app's logo. It takes every touch while `locked`,
   and once that turns false the picture opens the way for about a second.
   Without a `mark` it is a plain card.
-- `GlimSignInSceneChoice` lets somebody pick that picture in the settings: a
-  field that opens on the chosen one, with an arrow to either side. Put it in a
-  `GlimFieldRow` named by `GlimWords.signInScene.label`.
+- `GlimSignInSceneChoice` lets somebody pick that picture on the app's Look page:
+  a field that opens on the chosen one, with an arrow to either side. Put it in
+  a `GlimFieldRow` named by `GlimWords.signInScene.label`.
 - `GlimSignInMark` is the logo for both, with the same values as `SignInMark`
   on the web: the SVG with `data-sheet` on the parts that lie above the rest,
   five colours from the darkest to the brightest metal, and the middle of the

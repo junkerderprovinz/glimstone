@@ -2,6 +2,47 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.5.1 - 2026-12-31
+
+**TL;DR:** The lock screen of a phone app can stand in the same pictures as the web's sign-in page, and an Add button can open into a column of buttons. The settings search gets a magnifier, and the sign-in screen is picked in one field. Update the packages, host the lock screen in your phone app if it has one, and take out your own fixes for the window bar and for short number fields.
+
+## 🧩 Adopting apps
+
+- **A phone app with a lock puts `GlimLockScreen` over its content**, with the `SignInMark` values of its web page. In React Native, host `GlimSignInSceneView` in a native component and lay the name, the line and the button over it. The Compose README has the steps for both.
+- **Keep the picked picture on the phone** and pass it as `scene`. It has nothing to do with the choice made in the browser.
+- **Put `SignInSceneChoice` in a `FieldRow`** named by `text.label`. It is one dropdown field and no longer brings four tiles, so it can stand among the other rows of the card. In Compose the same goes for `GlimSignInSceneChoice` and `GlimFieldRow`. A phone app puts it on its Look page too, and the switch for the lock stays under Security.
+- **Give your settings search its magnifier** at the end of the rail's "Settings" row. "The settings search" has the sizes, the colours and the names.
+- **An action with several ways to do it moves to `ActionColumn`**, such as adding a folder or a file. Your own sheet or menu for it can go. Pass the entry most people want last.
+- **Take out your rules for the page under the window bar**, such as `:root:has(.glim-window-bar) .glim-shell { padding-top: 0 }` or a margin on `main`. A shell that keeps its gutter on all sides now lines the rail up with the first card.
+- **A desktop app leaves its title bar to KDE Plasma on Wayland.** KWin draws one there even over a frameless window, so people see two. "The desktop window frame" says how the shell finds out.
+- **Write your own component hints with the noun first**, such as "The engine that downloads videos." A missing full stop is added for you.
+- **Take out a width of your own for `.glim-field-row--short`.** The short numbers of one card share a width.
+- **In Compose, your own fixes for `GlimMark` in a row and for the height of `GlimConfirmButton` can go.** Give the button `size = GlimButtonSize.Key` where the ones beside it have it.
+- **Your own renaming of the ids in a logo can go.** `BrandMark` does it for every drawing.
+
+## ✨ Added
+
+- **`GlimLockScreen` for Compose** draws the particles, the cut paper and the stained glass over an app that waits for the phone's own lock. The picture follows the finger, shows a refusal, and opens the way into the app. `GlimSignInSceneView` is the same picture as a plain Android view.
+- **`ActionColumn` for React, Vue, Solid and Svelte** opens a button into a column of its choices, each a button of its own. It stands over the button, or under it in the upper half of the window, and works with the arrow keys, Escape and the phone's Back.
+
+## 🎨 Design
+
+- **The sign-in screen is picked in one dropdown field.** It opens on a large picture of the chosen screen, and an arrow to either side goes through all four while the picture stays open.
+- **A magnifier in the rail opens the settings search.** Scrolling up at the top of the page, / and Ctrl+K still do.
+- **The rail and the first card start on one line under a window bar**, as they do in the browser.
+- **The (i) on the components card says what each part is**, such as "The relay that connects your instances."
+- **At rest, a brand tile shows the logo with all the colours its owner gave it.** Only the lit tile reduces it to one.
+
+## 🐛 Fixed
+
+- **The window bar stays where it is while a sign-in opens the app.** It used to fade in with the page.
+- **Short number fields in one card have the same width**, also when only some of them have a unit.
+- **A logo with a gradient keeps it when it stands on the page twice.**
+- **Enter saves the password on the sign-in settings card**, from any of its fields, once the button is ready. In the two password windows of the backup card, Enter presses the main button too.
+- **A `GlimMark` with only a height no longer crashes a Compose app** when its row measures its children's intrinsic size.
+- **In a low window, a Compose field's list, clock or picture opens beside the field** instead of over it, so the field stays in sight on a phone held sideways.
+- **`GlimConfirmButton` in Compose takes a `size`**, so Delete can be as tall as Cancel and Save beside it.
+
 ## 5.5.0 - 2026-12-31
 
 **TL;DR:** The sign-in page can stand in a picture made of your app's own logo: loose particles, cut paper or stained glass. Windows can lead with a picture or have tabs, the giving windows go straight to the payment, and one set of recovery codes can cover everything. Update the packages and hand in your logo as a `mark`. Then go through your giving windows, your selectors, your backups card and the windows that set a password, since those lost or changed a few props.

@@ -1,3 +1,7 @@
+## 5.5.1
+
+- No changes for Flutter. The Compose package gains the lock screen with the sign-in pictures, and the web packages a button that opens into a column of choices.
+
 ## 5.5.0
 
 - No changes for Flutter. On the web, the sign-in page can stand in one of three pictures made of the app's own logo, with the particles as the default.
