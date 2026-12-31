@@ -5454,8 +5454,8 @@
     flex-direction: column;
     gap: var(--space-2);
   }
-  .glim-signin-tile-rows > .glim-field-row-group { padding-block: var(--space-4) var(--space-6); }
-  .glim-signin-tile-rows > .glim-field-row-group:last-child { padding-bottom: 0; }
+  .glim-signin-tile-rows > form { padding-block: var(--space-4) var(--space-6); }
+  .glim-signin-tile-rows > form:last-child { padding-bottom: 0; }
   /* A person's passkeys and devices often start alike, "iPhone von ...", so
      their names wrap rather than end in an ellipsis. */
   .glim-signin-tile-rows .glim-connection-name {

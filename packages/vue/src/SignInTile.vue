@@ -179,42 +179,44 @@ const fitFoot = leavingRef(watchButtonRowFit);
             data-signin-row="password"
             :actions="passwordActions"
           />
-          <FieldRowGroup v-if="card.form">
-            <FieldRow v-if="had" :label="text.password.current">
-              <PasswordField
-                autocomplete="current-password"
-                :model-value="s.draft.current"
-                :text="eye"
-                :error="err('current')"
-                data-signin-tile="current-password"
-                @update:model-value="flow.set('current', $event)"
-              />
-            </FieldRow>
-            <FieldRow :label="text.password.next">
-              <PasswordField
-                confirm
-                :model-value="s.draft.next"
-                :text="eye"
-                :error="err('next')"
-                :note="signInShortHint(text.password.shortHint, s.draft.next, s.offer?.minPassword ?? 12)"
-                data-signin-tile="new-password"
-                @update:model-value="flow.set('next', $event)"
-                @confirmed-change="flow.setConfirmed"
-              />
-            </FieldRow>
-            <div :ref="fitPasswordRow" class="glim-signin-tile-foot">
-              <Button :label="text.cancel" label-key="common.cancel" :glyph="IconCancel" @click="flow.cancelPassword()" />
-              <Button
-                :label="text.password.save"
-                :label-key="keys.savePassword"
-                tone="accent"
-                :busy="s.busy === 'save-password'"
-                :disabled="!s.confirmed || (had && s.draft.current === '')"
-                data-signin-tile="save-password"
-                @click="flow.savePassword()"
-              />
-            </div>
-          </FieldRowGroup>
+          <form v-if="card.form" @submit.prevent="flow.savePassword()">
+            <FieldRowGroup>
+              <FieldRow v-if="had" :label="text.password.current">
+                <PasswordField
+                  autocomplete="current-password"
+                  :model-value="s.draft.current"
+                  :text="eye"
+                  :error="err('current')"
+                  data-signin-tile="current-password"
+                  @update:model-value="flow.set('current', $event)"
+                />
+              </FieldRow>
+              <FieldRow :label="text.password.next">
+                <PasswordField
+                  confirm
+                  :model-value="s.draft.next"
+                  :text="eye"
+                  :error="err('next')"
+                  :note="signInShortHint(text.password.shortHint, s.draft.next, s.offer?.minPassword ?? 12)"
+                  data-signin-tile="new-password"
+                  @update:model-value="flow.set('next', $event)"
+                  @confirmed-change="flow.setConfirmed"
+                />
+              </FieldRow>
+              <div :ref="fitPasswordRow" class="glim-signin-tile-foot">
+                <Button :label="text.cancel" label-key="common.cancel" :glyph="IconCancel" @click="flow.cancelPassword()" />
+                <Button
+                  type="submit"
+                  :label="text.password.save"
+                  :label-key="keys.savePassword"
+                  tone="accent"
+                  :busy="s.busy === 'save-password'"
+                  :disabled="!s.confirmed || (had && s.draft.current === '')"
+                  data-signin-tile="save-password"
+                />
+              </div>
+            </FieldRowGroup>
+          </form>
           <ConnectionRow
             v-if="card.rows.includes('twoFactor')"
             :name="text.twoFactor.title"

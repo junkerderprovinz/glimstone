@@ -10923,7 +10923,7 @@ test.describe("SignInTile", () => {
   test("[signin-tile-password] the password's form opens under its row and closes with Cancel", async ({ page }) => {
     await open(page, "/components/sign-in-tile");
     const row = rowOf(page, "password");
-    const form = cardOf(page, "signIn").locator(".glim-signin-tile-rows > .glim-field-row-group");
+    const form = cardOf(page, "signIn").locator(".glim-signin-tile-rows > form");
     await expect(form).toHaveCount(0);
     await row.getByRole("button", { name: "Change", exact: true }).click();
     await expect(form.getByLabel("Current password", { exact: true })).toBeFocused();
@@ -10977,6 +10977,30 @@ test.describe("SignInTile", () => {
     await box.getByLabel("Confirm password", { exact: true }).fill("short");
     await box.getByRole("button", { name: "Save password" }).click();
     await expect(said(page, name)).toHaveText("Password set. Sign-in is on. A longer one would be harder to guess.");
+  });
+
+  test("[signin-tile-enter] Enter in a password field saves once both agree", async ({ page }) => {
+    await open(page, "/components/sign-in-tile");
+    const name = "SignInTileOpen";
+    await footOf(page, name).getByRole("button", { name: "Set a password" }).click();
+    const box = cardOf(page, "signIn", name);
+    const next = box.getByLabel("New password", { exact: true });
+    const again = box.getByLabel("Confirm password", { exact: true });
+    await next.fill("a longer password");
+    await next.press("Enter");
+    await again.fill("a longer pasword");
+    await again.press("Enter");
+    await expect(again).toBeFocused();
+    await expect(said(page, name)).not.toContainText("Password set");
+    await again.fill("a longer password");
+    await again.press("Enter");
+    await expect(said(page, name)).toHaveText("Password set. Sign-in is on.");
+    await rowOf(page, "password", name).getByRole("button", { name: "Change", exact: true }).click();
+    await next.fill("another long password");
+    await again.fill("another long password");
+    await box.getByLabel("Current password", { exact: true }).fill("letmein");
+    await box.getByLabel("Current password", { exact: true }).press("Enter");
+    await expect(said(page, name)).toHaveText("Password saved. Every other session has ended.");
   });
 
   test("[signin-tile-ask] the question saves on the flip", async ({ page }) => {

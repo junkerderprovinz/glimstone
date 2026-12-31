@@ -209,44 +209,51 @@
 
 {#snippet passwordForm()}
   {@const t = text.password}
-  <FieldRowGroup>
-    {#if had}
-      <FieldRow label={t.current}>
+  <form
+    onsubmit={(e) => {
+      e.preventDefault();
+      void flow.savePassword();
+    }}
+  >
+    <FieldRowGroup>
+      {#if had}
+        <FieldRow label={t.current}>
+          <PasswordField
+            autocomplete="current-password"
+            value={s.draft.current}
+            oninput={(e) => flow.set("current", e.currentTarget.value)}
+            text={eye}
+            error={err("current")}
+            data-signin-tile="current-password"
+          />
+        </FieldRow>
+      {/if}
+      <FieldRow label={t.next}>
         <PasswordField
-          autocomplete="current-password"
-          value={s.draft.current}
-          oninput={(e) => flow.set("current", e.currentTarget.value)}
+          confirm
+          value={s.draft.next}
+          oninput={(e) => flow.set("next", e.currentTarget.value)}
+          onConfirmedChange={flow.setConfirmed}
           text={eye}
-          error={err("current")}
-          data-signin-tile="current-password"
+          error={err("next")}
+          note={signInShortHint(t.shortHint, s.draft.next, s.offer?.minPassword ?? 12)}
+          data-signin-tile="new-password"
         />
       </FieldRow>
-    {/if}
-    <FieldRow label={t.next}>
-      <PasswordField
-        confirm
-        value={s.draft.next}
-        oninput={(e) => flow.set("next", e.currentTarget.value)}
-        onConfirmedChange={flow.setConfirmed}
-        text={eye}
-        error={err("next")}
-        note={signInShortHint(t.shortHint, s.draft.next, s.offer?.minPassword ?? 12)}
-        data-signin-tile="new-password"
-      />
-    </FieldRow>
-    <div {@attach watchButtonRowFit} class="glim-signin-tile-foot">
-      <Button label={text.cancel} labelKey="common.cancel" glyph={IconCancel} onClick={flow.cancelPassword} />
-      <Button
-        label={t.save}
-        labelKey={keys.savePassword}
-        tone="accent"
-        busy={s.busy === "save-password"}
-        disabled={!s.confirmed || (had && s.draft.current === "")}
-        data-signin-tile="save-password"
-        onClick={() => void flow.savePassword()}
-      />
-    </div>
-  </FieldRowGroup>
+      <div {@attach watchButtonRowFit} class="glim-signin-tile-foot">
+        <Button label={text.cancel} labelKey="common.cancel" glyph={IconCancel} onClick={flow.cancelPassword} />
+        <Button
+          type="submit"
+          label={t.save}
+          labelKey={keys.savePassword}
+          tone="accent"
+          busy={s.busy === "save-password"}
+          disabled={!s.confirmed || (had && s.draft.current === "")}
+          data-signin-tile="save-password"
+        />
+      </div>
+    </FieldRowGroup>
+  </form>
 {/snippet}
 
 {#snippet twoFactorRow()}

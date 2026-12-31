@@ -303,37 +303,44 @@ function PasswordForm(props: RowProps & { had: boolean }) {
   const { s, flow, own, keys, eye, err } = props.ctx;
   const t = () => own.text.password;
   return (
-    <FieldRowGroup>
-      <Show when={props.had}>
-        <FieldRow label={t().current}>
-          <PasswordField autocomplete="current-password" value={s().draft.current} onInput={(e) => flow.set("current", e.currentTarget.value)} text={eye()} error={err("current")} data-signin-tile="current-password" />
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        void flow.savePassword();
+      }}
+    >
+      <FieldRowGroup>
+        <Show when={props.had}>
+          <FieldRow label={t().current}>
+            <PasswordField autocomplete="current-password" value={s().draft.current} onInput={(e) => flow.set("current", e.currentTarget.value)} text={eye()} error={err("current")} data-signin-tile="current-password" />
+          </FieldRow>
+        </Show>
+        <FieldRow label={t().next}>
+          <PasswordField
+            confirm
+            data-signin-tile="new-password"
+            value={s().draft.next}
+            onInput={(e) => flow.set("next", e.currentTarget.value)}
+            onConfirmedChange={flow.setConfirmed}
+            text={eye()}
+            error={err("next")}
+            note={signInShortHint(t().shortHint, s().draft.next, s().offer?.minPassword ?? 12)}
+          />
         </FieldRow>
-      </Show>
-      <FieldRow label={t().next}>
-        <PasswordField
-          confirm
-          data-signin-tile="new-password"
-          value={s().draft.next}
-          onInput={(e) => flow.set("next", e.currentTarget.value)}
-          onConfirmedChange={flow.setConfirmed}
-          text={eye()}
-          error={err("next")}
-          note={signInShortHint(t().shortHint, s().draft.next, s().offer?.minPassword ?? 12)}
-        />
-      </FieldRow>
-      <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-signin-tile-foot">
-        <Button label={own.text.cancel} labelKey="common.cancel" glyph={<IconCancel />} onClick={flow.cancelPassword} />
-        <Button
-          label={t().save}
-          labelKey={keys().savePassword}
-          tone="accent"
-          busy={s().busy === "save-password"}
-          disabled={!s().confirmed || (props.had && s().draft.current === "")}
-          data-signin-tile="save-password"
-          onClick={() => void flow.savePassword()}
-        />
-      </div>
-    </FieldRowGroup>
+        <div ref={(el) => onMount(() => onCleanup(watchButtonRowFit(el)))} class="glim-signin-tile-foot">
+          <Button label={own.text.cancel} labelKey="common.cancel" glyph={<IconCancel />} onClick={flow.cancelPassword} />
+          <Button
+            type="submit"
+            label={t().save}
+            labelKey={keys().savePassword}
+            tone="accent"
+            busy={s().busy === "save-password"}
+            disabled={!s().confirmed || (props.had && s().draft.current === "")}
+            data-signin-tile="save-password"
+          />
+        </div>
+      </FieldRowGroup>
+    </form>
   );
 }
 
