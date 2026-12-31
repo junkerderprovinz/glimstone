@@ -2,6 +2,26 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.5.2 - 2027-01-01
+
+**TL;DR:** Pages that add entries while you watch, such as a list of running downloads, stay smooth in Chromium. Two brand logos keep their plate when they light up, and a tall app logo fits into the picture of particles on a phone. Update the packages. Your app needs no change, and a look at your own `:has()` rules can make it faster.
+
+## 🧩 Adopting apps
+
+- **Look through your own stylesheet for `:has()` rules that end in `> *` or `> :not(…)`.** Name what they style instead, such as `> :where(.my-heading, .my-list)`, and Chromium stops restyling the whole card for every new entry.
+
+## 🎨 Design
+
+- **Rapidgator and Le VPN keep their plate on a lit tile.** The plate stays in one colour and the sign is cut out of it. If you draw a logo of your own with a plate, give it a drawing for the lit tile, as "Brand tiles" in the design language describes.
+
+## ⚡ Improved
+
+- **Adding an entry to a card no longer restyles everything in it.** In a long page of 2521 elements, each new list item made Chromium work through 2194 of them. It is 14 now.
+
+## 🐛 Fixed
+
+- **A tall logo stays whole in the picture of particles** on a narrow sign-in page, on a phone's lock screen and in the small picture of its picker. The hilt of KnightLoader's sword was cut off at the top.
+
 ## 5.5.1 - 2026-12-31
 
 **TL;DR:** The lock screen of a phone app can stand in the same pictures as the web's sign-in page, and an Add button can open into a column of buttons. The settings search gets a magnifier, and the sign-in screen is picked in one field. Update the packages, host the lock screen in your phone app if it has one, and take out your own fixes for the window bar and for short number fields.

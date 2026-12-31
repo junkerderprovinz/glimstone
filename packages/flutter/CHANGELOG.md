@@ -1,3 +1,7 @@
+## 5.5.2
+
+- No changes for Flutter. The web packages keep long lists smooth in Chromium, and a tall logo fits into the Compose lock screen.
+
 ## 5.5.1
 
 - No changes for Flutter. The Compose package gains the lock screen with the sign-in pictures, and the web packages a button that opens into a column of choices.
