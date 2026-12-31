@@ -29,7 +29,7 @@ export interface Colours {
   ground: Rgb;
 }
 
-/** What a painter gets for every frame. Times are in seconds, and `NEVER` stands for "not yet". */
+/** What a painter gets for every frame. Times are in seconds. A key or a refusal that has not come yet counts as long ago. */
 export interface Frame extends Place, Colours {
   g: CanvasRenderingContext2D;
   /** Seconds since the picture came up. */
@@ -53,7 +53,7 @@ export interface Painter {
   paint(f: Frame): void;
 }
 
-export const NEVER = 99;
+export const LONG_AGO = 99;
 /** The clock of a picture that does not move, late enough for everything to have arrived. */
 const ARRIVED = 40;
 /** A page left open repaints for this long after the last touch, then stands still until the next. */
@@ -92,7 +92,7 @@ export function toRgb(colour: string): Rgb {
 
 /** Draws one resting frame, for a picture of the screen in small. */
 export function paintOnce(g: CanvasRenderingContext2D, painter: Painter, place: Place, colours: Colours): void {
-  const f: Frame = { ...place, ...colours, g, s: ARRIVED, dt: 0, pointer: null, reach: 0, still: true, struck: NEVER, bad: NEVER, away: 0 };
+  const f: Frame = { ...place, ...colours, g, s: ARRIVED, dt: 0, pointer: null, reach: 0, still: true, struck: LONG_AGO, bad: LONG_AGO, away: 0 };
   painter.lay?.(f);
   painter.paint(f);
 }
@@ -131,8 +131,8 @@ export function runLoop(canvas: HTMLCanvasElement, painter: Painter, { place, co
     pointer: null,
     reach,
     still,
-    struck: NEVER,
-    bad: NEVER,
+    struck: LONG_AGO,
+    bad: LONG_AGO,
     away: 0,
   };
   let goal: Place | undefined;
@@ -186,8 +186,8 @@ export function runLoop(canvas: HTMLCanvasElement, painter: Painter, { place, co
     last = now;
     quiet += f.dt;
     f.s += f.dt;
-    f.struck = Math.min(NEVER, f.struck + f.dt);
-    f.bad = Math.min(NEVER, f.bad + f.dt);
+    f.struck = Math.min(LONG_AGO, f.struck + f.dt);
+    f.bad = Math.min(LONG_AGO, f.bad + f.dt);
     if (leaving) f.away += f.dt;
     follow();
     paint();
