@@ -58,6 +58,7 @@ fun GlimConfirmButton(
     enabled: Boolean = true,
     busy: Boolean = false,
     tone: GlimTone = GlimTone.Neutral,
+    size: GlimButtonSize = GlimButtonSize.Normal,
 ) {
     val colors = GlimTheme.colors
     val motion = GlimTheme.motion
@@ -122,19 +123,21 @@ fun GlimConfirmButton(
         keepLabel = armed,
         cover = if (armed && motion != GlimMotion.Off) {
             Modifier.drawBehind {
-                val width = size.width * drain.value
-                val left = if (layoutDirection == LayoutDirection.Rtl) size.width - width else 0f
+                val area = this.size
+                val width = area.width * drain.value
+                val left = if (layoutDirection == LayoutDirection.Rtl) area.width - width else 0f
                 val outline = Path().apply {
-                    when (val o = shape.createOutline(size, layoutDirection, this@drawBehind)) {
+                    when (val o = shape.createOutline(area, layoutDirection, this@drawBehind)) {
                         is Outline.Rounded -> addRoundRect(o.roundRect)
                         is Outline.Rectangle -> addRect(o.rect)
                         is Outline.Generic -> addPath(o.path)
                     }
                 }
-                clipPath(outline) { drawRect(drainInk, Offset(left, 0f), Size(width, size.height)) }
+                clipPath(outline) { drawRect(drainInk, Offset(left, 0f), Size(width, area.height)) }
             }
         } else {
             Modifier
         },
+        size = size,
     )
 }

@@ -1,6 +1,7 @@
 package io.github.junkerderprovinz.glimstone
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -82,6 +83,21 @@ class ConfirmTest {
         val armed = compose.onNodeWithContentDescription("Wirklich?").getBoundsInRoot()
         assertEquals((rest.right - rest.left).value, (armed.right - armed.left).value, 1f)
         assertEquals((rest.bottom - rest.top).value, (armed.bottom - armed.top).value, 1f)
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun aKeyButtonIsAsTallAsTheKeyButtonBesideItAtRestAndAsking() {
+        show {
+            Row {
+                GlimButton("Abbrechen", {}, size = GlimButtonSize.Key)
+                GlimConfirmButton("Löschen", {}, size = GlimButtonSize.Key)
+            }
+        }
+        fun height(name: String) = compose.onNodeWithContentDescription(name).getBoundsInRoot().let { (it.bottom - it.top).value }
+        assertEquals(height("Abbrechen"), height("Löschen"), 0.5f)
+        compose.onNodeWithContentDescription("Löschen").performClick()
+        assertEquals(height("Abbrechen"), height("Wirklich löschen?"), 0.5f)
     }
 
     @Test
