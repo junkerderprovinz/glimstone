@@ -252,6 +252,16 @@ class UnitFieldTest {
     }
 
     @Test
+    fun whatFitsNeitherUnderNorOverTheFieldStandsBesideIt() {
+        val place = UnderField(4)
+        val window = IntSize(800, 360)
+        val picture = IntSize(248, 310)
+        assertEquals(IntOffset(378, 4), place.calculatePosition(IntRect(IntOffset(630, 84), IntSize(134, 32)), window, LayoutDirection.Ltr, picture))
+        assertEquals(IntOffset(378, 46), place.calculatePosition(IntRect(IntOffset(630, 220), IntSize(134, 32)), window, LayoutDirection.Ltr, picture))
+        assertEquals(IntOffset(174, 45), place.calculatePosition(IntRect(IntOffset(36, 184), IntSize(134, 32)), window, LayoutDirection.Rtl, picture))
+    }
+
+    @Test
     fun theFieldStaysLitWhileItsListIsOpen() {
         show { Box(Modifier.background(Color.Black)) { Interval() } }
         fun ground() = named("Abstand, Sekunden").captureToImage().toPixelMap()[4, 16]

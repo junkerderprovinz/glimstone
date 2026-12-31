@@ -16,8 +16,8 @@
     "brotli": 58368
   },
   "@glimstone/solid": {
-    "gzip": 91648,
-    "brotli": 72192
+    "gzip": 92672,
+    "brotli": 73216
   },
   "@glimstone/svelte": {
     "gzip": 105472,

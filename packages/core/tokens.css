@@ -5413,7 +5413,7 @@
     width: 0.375rem;
     height: 0.375rem;
     border-radius: 50%;
-    background-color: var(--stone-border);
+    background-color: color-mix(in srgb, var(--stone-text) 35%, transparent);
   }
   .glim-scene-marks > span[data-shown] { background-color: var(--accent); }
   @media (prefers-reduced-motion: no-preference) {

@@ -296,12 +296,27 @@ private fun <U> UnitList(units: List<GlimUnitChoice<U>>, unit: U, label: String,
     }
 }
 
-/** Under the field, [gap] pixels away, and ending where the field ends, or over it where the window has no room below. */
+/**
+ * Under the field, [gap] pixels away, and ending where the field ends. Over it
+ * where the window has no room below, and beside it in a window too low for both.
+ */
 internal class UnderField(private val gap: Int) : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
-        val x = if (layoutDirection == LayoutDirection.Ltr) anchorBounds.right - popupContentSize.width else anchorBounds.left
+        val ltr = layoutDirection == LayoutDirection.Ltr
         val below = anchorBounds.bottom + gap
-        val y = if (below + popupContentSize.height <= windowSize.height) below else anchorBounds.top - gap - popupContentSize.height
+        val above = anchorBounds.top - gap - popupContentSize.height
+        val fits = below + popupContentSize.height <= windowSize.height
+        val beside = if (ltr) anchorBounds.left - gap - popupContentSize.width else anchorBounds.right + gap
+        val x = when {
+            !fits && above < 0 && beside >= 0 && beside + popupContentSize.width <= windowSize.width -> beside
+            ltr -> anchorBounds.right - popupContentSize.width
+            else -> anchorBounds.left
+        }
+        val y = when {
+            fits -> below
+            above >= 0 -> above
+            else -> (anchorBounds.center.y - popupContentSize.height / 2).coerceIn(gap, (windowSize.height - popupContentSize.height - gap).coerceAtLeast(gap))
+        }
         return IntOffset(
             x.coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0)),
             y.coerceIn(0, (windowSize.height - popupContentSize.height).coerceAtLeast(0)),

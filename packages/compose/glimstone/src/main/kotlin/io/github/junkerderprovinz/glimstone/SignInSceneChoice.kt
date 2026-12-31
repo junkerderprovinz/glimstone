@@ -143,7 +143,7 @@ private fun ScenePicture(scene: GlimSignInScene, onPick: (GlimSignInScene) -> Un
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(GlimMetrics.space2)) {
                 GlimText(words.of(scene), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, step = GlimTextStep.Subline)
                 Row(horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space2)) {
-                    for (each in scenes) Box(Modifier.size(6.dp).background(if (each == scene) colors.accent else colors.stoneBorder, CircleShape))
+                    for (each in scenes) Box(Modifier.size(6.dp).background(if (each == scene) colors.accent else colors.stoneText.copy(alpha = 0.35f), CircleShape))
                 }
             }
             arrow(1)
