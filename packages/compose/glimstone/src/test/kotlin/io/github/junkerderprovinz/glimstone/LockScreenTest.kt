@@ -8,18 +8,22 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
@@ -30,6 +34,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
@@ -170,6 +175,27 @@ class LockScreenTest {
         compose.onNodeWithText("BombVault").assertDoesNotExist()
         compose.onNodeWithTag("page").performTouchInput { down(topLeft); up() }
         assertEquals("$which", 1, touched)
+    }
+
+    @Test
+    @Config(qualifiers = "w900dp-h700dp")
+    fun onAWideScreenTheFormStandsRightOfThePictureInBothReadingDirections() {
+        var direction by mutableStateOf(LayoutDirection.Ltr)
+        compose.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                GlimStoneTheme(dark = true, motion = GlimMotion.Off) {
+                    GlimLockScreen(true, "BombVault", "Unlock", {}, hint = "Locked", mark = mark, scene = GlimSignInScene.Paper)
+                }
+            }
+        }
+        for (each in LayoutDirection.entries) {
+            direction = each
+            compose.waitForIdle()
+            val button = compose.onNodeWithContentDescription("Unlock").getUnclippedBoundsInRoot()
+            val name = compose.onNodeWithText("BombVault").getUnclippedBoundsInRoot()
+            assertTrue("$each: ${button.left}", button.left > 500.dp && button.right < 900.dp)
+            assertEquals("$each", button.left.value, name.left.value, 1f)
+        }
     }
 
     @Test

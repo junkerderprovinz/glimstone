@@ -4652,7 +4652,7 @@
   .glim-column, .glim-column-menu {
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: var(--space-5);
   }
   .glim-column {
     position: absolute;
@@ -4671,7 +4671,7 @@
     display: flex;
     flex: none;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--space-5);
     max-width: 100%;
     min-height: 3rem;
     padding: var(--space-4) var(--space-8);
@@ -4707,8 +4707,8 @@
   @media (max-height: 30rem) {
     .glim-column-menu {
       overflow-y: auto;
-      margin: -0.75rem;
-      padding: 0.75rem;
+      margin: calc(-1 * var(--space-6));
+      padding: var(--space-6);
     }
   }
 }

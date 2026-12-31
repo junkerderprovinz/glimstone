@@ -42,6 +42,7 @@ const COMPONENTS = {
   EntryCard: "react/EntryCards.tsx",
   Window: "react/Window.tsx",
   WindowTabs: "react/WindowTabs.tsx",
+  ActionColumn: "react/ActionColumn.tsx",
   ContextMenu: "react/ContextMenu.tsx",
   MenuBar: "react/MenuBar.tsx",
   Checkbox: "react/Checkbox.tsx",
