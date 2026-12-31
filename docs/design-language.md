@@ -931,7 +931,7 @@ A phone app that waits for the phone's own lock (fingerprint, face or PIN) shows
 - **The finger takes the pointer's place.** Picture and logo react while it is down, and the picture settles once it lifts. A press of the button sends the small wave that a key sends on the web.
 - **The picture shows a refusal only when the phone turned somebody away**, such as a finger the phone does not know. Closing the phone's window changes nothing.
 - **The lock lies over the app and comes before its first frame.** No content shows for a moment and then disappears. Once it opens, the app under it takes touches at once.
-- **The choice stands in the app's settings** beside the switch for the lock, as `GlimSignInSceneChoice`, and is kept on the phone. It is the same field, and its picture stands upright like the screen it shows. `grains` is the default here too.
+- **The choice stands on the Look page here too**, as `GlimSignInSceneChoice`, and is kept on the phone. Security has the switch for the lock, and the picture belongs to how the app looks. It is the same field, and its picture stands upright like the screen it shows. `grains` is the default here too.
 - **The same `SignInMark` values serve both**: the logo with its sheets, its middle and the five colours come from the app's web page.
 
 ## The sign-in tile
