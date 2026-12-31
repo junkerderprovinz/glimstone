@@ -1,3 +1,7 @@
+## 5.4.11
+
+- No changes for Flutter. On the web, the sign-in page can stand in one of three pictures made of the app's own logo.
+
 ## 5.4.10
 
 - No changes for Flutter. On the web, windows can have tabs and `FieldRow` has a narrow field for short numbers.
