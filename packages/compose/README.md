@@ -188,6 +188,9 @@ succeeds. Start `refusals` at 0 and add one in `onAuthenticationFailed`: the
 particles fall and come back, and the paper and the glass turn red for about a
 second, while the name, the line and the button shake.
 
+Ask for permissions, such as the one for notifications, only once the app is
+open. Android's question closes the `BiometricPrompt`, and the app stays locked.
+
 ## The picture without Compose
 
 `GlimSignInSceneView` is a plain Android view, so a React Native app can host it
@@ -222,6 +225,11 @@ The view never takes a touch itself. While the app is locked, your own layer
 over it catches them all and passes them to `point`. Every place is in the
 view's own pixels, not in dp. For `GlimSignInScene.Plain` the view draws only
 the background, so the app brings its own card.
+
+Set the name in Bree Serif (`bree_serif.ttf` in this library's `res/font`) at a
+size of 43, in a row 45 high. React Native cuts off the bottom of a "p" or a "g"
+when `lineHeight` is under 1.36 times the size. So give the name a `lineHeight`
+of 59 there, and a `marginBottom` of -14 brings its row back to 45.
 
 The colours are written from the DTCG source in `packages/core/tokens` by
 `scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the
