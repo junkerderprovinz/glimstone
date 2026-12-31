@@ -5306,7 +5306,8 @@
      screen with its name under it, two to a row on a narrow card. */
   .glim-scene-choice {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100% / 2 - var(--space-6)), 1fr));
+    /* Four tiles to a line from 36rem on and two below that, never three and one. */
+    grid-template-columns: repeat(auto-fit, minmax(clamp(25% - var(--space-6), (36rem - 100%) * 999, 50% - var(--space-6)), 1fr));
     gap: var(--space-6);
   }
   .glim-scene-tile {

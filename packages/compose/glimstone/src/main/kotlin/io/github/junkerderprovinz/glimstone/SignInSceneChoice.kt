@@ -43,7 +43,8 @@ import kotlinx.coroutines.withContext
 @Composable
 fun GlimSignInSceneChoice(value: GlimSignInScene, onChange: (GlimSignInScene) -> Unit, mark: GlimSignInMark, modifier: Modifier = Modifier) {
     val words = GlimTheme.words.signInScene
-    GlimChoiceGrid(modifier.selectableGroup().semantics { contentDescription = words.label }, minWidth = 120.dp) {
+    // Four tiles to a line or two, never three and one.
+    ChoiceColumns({ if (it < 560.dp) 2 else 4 }, modifier.selectableGroup().semantics { contentDescription = words.label }) {
         for (scene in GlimSignInScene.entries) SceneTile(scene, words.of(scene), scene == value, mark) { onChange(scene) }
     }
 }

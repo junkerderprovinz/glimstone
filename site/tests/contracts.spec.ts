@@ -10470,8 +10470,21 @@ test.describe("SignInSceneChoice", () => {
     const corners = () =>
       row(page).evaluate((el) => [...el.querySelectorAll("canvas")].map((c) => (c.width === 640 ? c.getContext("2d")!.getImageData(630, 350, 1, 1).data.slice(0, 3).reduce((a, b) => a + b) : -1)));
     await expect.poll(async () => (await corners()).every((v) => v >= 0 && v < 200)).toBe(true);
+    await page.addStyleTag({ content: "* { transition: color 1s; }" });
     await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
     await expect.poll(async () => (await corners()).every((v) => v > 600)).toBe(true);
+  });
+
+  test("[scene-rows] the four pictures stand in one line or two by two", async ({ page }) => {
+    await open(page, "/components/sign-in-scene");
+    const lines = (width: number) =>
+      row(page).evaluate((el, width) => {
+        el.style.width = `${width}px`;
+        const tops = [...el.children].map((tile) => Math.round(tile.getBoundingClientRect().top));
+        return [...new Set(tops)].map((top) => tops.filter((t) => t === top).length);
+      }, width);
+    for (const width of [600, 680, 900]) expect(await lines(width)).toEqual([4]);
+    for (const width of [280, 400, 560]) expect(await lines(width)).toEqual([2, 2]);
   });
 
   test("[scene-form] the name stays the heading and the form lies free beside the picture", async ({ page }) => {

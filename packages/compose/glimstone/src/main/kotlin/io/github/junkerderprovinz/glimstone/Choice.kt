@@ -172,12 +172,15 @@ fun GlimChoiceGrid(
     minWidth: Dp = 144.dp,
     gap: Dp = GlimMetrics.space6,
     content: @Composable () -> Unit,
-) {
+) = ChoiceColumns({ width -> ((width + gap) / (minWidth + gap)).toInt() }, modifier, gap, content)
+
+/** [GlimChoiceGrid] with the tiles to a line worked out from its width by [fit]. */
+@Composable
+internal fun ChoiceColumns(fit: (Dp) -> Int, modifier: Modifier = Modifier, gap: Dp = GlimMetrics.space6, content: @Composable () -> Unit) {
     Layout(content, modifier) { items, constraints ->
         val gapPx = gap.roundToPx()
         val width = constraints.maxWidth
-        val fit = ((width + gapPx) / (minWidth.roundToPx() + gapPx)).coerceAtLeast(1)
-        val columns = fit.coerceAtMost(items.size.coerceAtLeast(1))
+        val columns = fit(width.toDp()).coerceIn(1, items.size.coerceAtLeast(1))
         val cell = (width - gapPx * (columns - 1)) / columns
         val rows = items.chunked(columns)
         val heights = rows.map { row -> row.maxOf { it.maxIntrinsicHeight(cell) } }

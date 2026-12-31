@@ -3,6 +3,7 @@ package io.github.junkerderprovinz.glimstone
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.tween
@@ -112,14 +113,7 @@ internal fun FieldBox(
     )
     val shake = remember { Animatable(0f) }
     LaunchedEffect(error) {
-        if (error == null || motion == GlimMotion.Off) return@LaunchedEffect
-        shake.animateTo(0f, keyframes {
-            durationMillis = motion.shakeDur
-            -4f at motion.shakeDur / 5 using SHAKE
-            4f at motion.shakeDur * 2 / 5 using SHAKE
-            -2f at motion.shakeDur * 3 / 5 using SHAKE
-            2f at motion.shakeDur * 4 / 5 using SHAKE
-        })
+        if (error != null) shake.shake(motion)
     }
     val style = if (mono) {
         glimType(GlimMetrics.textSubline, 0f, color = colors.stoneText).copy(fontFamily = FontFamily.Monospace, lineHeight = 20.sp)
@@ -190,3 +184,15 @@ internal fun FieldErrorLine(error: String?, modifier: Modifier = Modifier) {
 }
 
 private val SHAKE = CubicBezierEasing(0.36f, 0.07f, 0.19f, 0.97f)
+
+/** Runs through the places in dp of something that refuses, and ends where it began. */
+internal suspend fun Animatable<Float, AnimationVector1D>.shake(motion: GlimMotion) {
+    if (motion == GlimMotion.Off) return
+    animateTo(0f, keyframes {
+        durationMillis = motion.shakeDur
+        -4f at motion.shakeDur / 5 using SHAKE
+        4f at motion.shakeDur * 2 / 5 using SHAKE
+        -2f at motion.shakeDur * 3 / 5 using SHAKE
+        2f at motion.shakeDur * 4 / 5 using SHAKE
+    })
+}

@@ -1155,6 +1155,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "scene-radio", when: "It shows", then: "The plain card, the paper cut, the particles and the stained glass stand as one radio group with a name, each tile named by its screen, and the chosen one is checked." },
       { id: "scene-keys", keys: ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"], when: "A tile has the focus", then: "The arrow keys choose the next or the previous screen round the row and move the focus with it, left and right in the reading direction." },
       { id: "scene-tiles", when: "It shows, or the theme changes", then: "Every tile carries a small picture of its screen, painted with the app's own logo in the theme that is on." },
+      { id: "scene-rows", when: "The room for the row changes", then: "The four tiles stand in one line or two by two." },
       { id: "scene-form", when: "A SignInCard has one of the three pictures", then: "The app's name stays the page's heading and the form works as on the plain card. It lies without a card beside the picture, and the logo above the name is gone." },
       { id: "scene-phone", when: "The page is narrower than 700 pixels", then: "The form stands at the bottom, the logo above it shrinks to the room that is left, and a form taller than the page scrolls." },
       { id: "scene-clear", when: "The picture stands still", then: "Nothing of it lies under the name, the fields or the buttons." },

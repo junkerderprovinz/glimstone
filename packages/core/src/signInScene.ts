@@ -318,7 +318,9 @@ const SKETCH = { w: 1280, h: 720 };
 export async function sketchSignIn(canvas: HTMLCanvasElement, scene: SignInScene, mark: SignInMark): Promise<void> {
   const { w, h } = SKETCH;
   const framed = frameMark(mark);
-  // As text the tokens still hold light-dark(), which no canvas reads. As a colour they are resolved.
+  // As text the tokens still hold light-dark(), which no canvas reads. As a colour they are resolved,
+  // and an app's transition on colours would hand back the one it starts from.
+  canvas.style.transition = "none";
   const colour = (name: string) => {
     canvas.style.color = `var(${name})`;
     const found = toRgb(getComputedStyle(canvas).color);

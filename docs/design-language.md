@@ -901,7 +901,7 @@ The sign-in page has four screens. In three of them the app's logo stands large 
 - **`--motion-signin-reach` says how far the picture answers the pointer**, 1 at subtle and more above it. At off and under reduced motion the picture stands still from the first frame, and the app appears without the opening.
 - **The picture rests after three minutes** without a key or a movement of the pointer, and goes on with the next one. A login page stays open for days on some screens.
 - **`grains` is the default** once the app hands in a `mark`. An app without one shows `plain`. The choice stands on the Look page and is kept in the browser with the other settings of the look, because the sign-in page has no account to ask yet.
-- **The picker shows each screen in small, made of the app's own logo**, in the page's own theme and accent. It is one tab stop, and the arrow keys move the choice.
+- **The picker shows each screen in small, made of the app's own logo**, in the page's own theme and accent. It is one tab stop, and the arrow keys move the choice. The four stand in one line or two by two, never three and one.
 
 What an app brings is one `SignInMark`: the logo as SVG with its paper sheets marked (`data-sheet`), the middle of its body, and five of its colours from the darkest to its brightest metal. The picture is hidden from assistive technology, and the app's name stays the page's heading.
 
@@ -916,6 +916,17 @@ What an app brings is one `SignInMark`: the logo as SVG with its paper sheets ma
 - [ ] A wrong password shows in the picture and shakes the form, and the reason stands above Sign in.
 - [ ] A sign-in opens the way into the app, and the app takes a click at once.
 - [ ] A still picture at motion off and under reduced motion.
+
+### The lock screen of a phone app
+
+A phone app that waits for the phone's own lock (fingerprint, face or PIN) shows the same four screens. `GlimLockScreen` in the Compose package draws them, and a React Native app hosts the picture alone as `GlimSignInSceneView`. Everything above holds here too, with these differences:
+
+- **The form is the app's name, one line and one button.** The line says that the app is locked, and the button asks for the phone's lock again after somebody has closed its window. The phone draws the fingerprint window itself, so the app has no field and no reason text.
+- **The finger takes the pointer's place.** Picture and logo react while it is down, and the picture settles once it lifts. A press of the button sends the small wave that a key sends on the web.
+- **The picture shows a refusal only when the phone turned somebody away**, such as a finger the phone does not know. Closing the phone's window changes nothing.
+- **The lock lies over the app and comes before its first frame.** No content shows for a moment and then disappears. Once it opens, the app under it takes touches at once.
+- **The choice stands in the app's settings** beside the switch for the lock, as `GlimSignInSceneChoice`, and is kept on the phone. `grains` is the default here too.
+- **The same `SignInMark` values serve both**: the logo with its sheets, its middle and the five colours come from the app's web page.
 
 ## The sign-in tile
 

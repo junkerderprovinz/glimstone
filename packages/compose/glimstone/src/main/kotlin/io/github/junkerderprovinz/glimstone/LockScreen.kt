@@ -109,11 +109,17 @@ private fun PictureLock(
     modifier: Modifier,
 ) {
     val colors = GlimTheme.colors
-    val reach = GlimTheme.motion.signinReach
+    val motion = GlimTheme.motion
+    val reach = motion.signinReach
     val context = LocalContext.current
     val picture = remember { GlimSignInSceneView(context) }
     LaunchedEffect(locked) { if (!locked) picture.leave(onGone) }
-    LaunchedEffect(refusals) { if (refusals > 0) picture.refuse() }
+    val shake = remember { Animatable(0f) }
+    LaunchedEffect(refusals) {
+        if (refusals == 0) return@LaunchedEffect
+        picture.refuse()
+        shake.shake(motion)
+    }
     val form by animateFloatAsState(if (locked) 1f else 0f, tween(if (reach == 0f) 0 else 300, easing = Go), label = "form")
 
     val touches = if (!locked) Modifier else Modifier.pointerInput(picture) {
@@ -138,6 +144,7 @@ private fun PictureLock(
         Column(
             place.safeDrawingPadding().padding(vertical = GlimMetrics.space10).graphicsLayer {
                 alpha = form
+                translationX = shake.value.dp.toPx()
                 translationY = (1 - form) * 14.dp.toPx()
             },
             verticalArrangement = Arrangement.spacedBy(GlimMetrics.space9, if (wide) Alignment.CenterVertically else Alignment.Bottom),

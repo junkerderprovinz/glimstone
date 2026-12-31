@@ -155,6 +155,70 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   list while anything is picked, with a cross that clears the picks, their
   count and the actions that work on them.
 
+- `GlimLockScreen` lies over an app that waits for the phone's own lock, in one
+  of the pictures of the web's sign-in page: loose particles, cut paper or
+  stained glass, made of the app's logo. It takes every touch while `locked`,
+  and once that turns false the picture opens the way for about a second.
+  Without a `mark` it is a plain card.
+- `GlimSignInSceneChoice` lets somebody pick that picture in the settings.
+- `GlimSignInMark` is the logo for both, with the same values as `SignInMark`
+  on the web: the SVG with `data-sheet` on the parts that lie above the rest,
+  five colours from the darkest to the brightest metal, and the middle of the
+  logo's body. The app's name on the lock screen is set in Bree Serif, which
+  ships with the library (`OFL.txt`).
+
+```kotlin
+Box {
+    App()
+    GlimLockScreen(
+        locked = locked,
+        name = "BombVault",
+        unlock = stringResource(R.string.unlock),
+        onUnlock = ::askForThePhonesLock,
+        hint = stringResource(R.string.locked),
+        mark = mark,
+        scene = GlimSignInScene.of(settings.lockScene),
+        refusals = refusals,
+    )
+}
+```
+
+`askForThePhonesLock` opens the `BiometricPrompt`. Set `locked` to false when it
+succeeds. Start `refusals` at 0 and add one in `onAuthenticationFailed`: the
+particles fall and come back, and the paper and the glass turn red for about a
+second, while the name, the line and the button shake.
+
+## The picture without Compose
+
+`GlimSignInSceneView` is a plain Android view, so a React Native app can host it
+in a native component. It draws the picture and the ground. The app's name, the
+line and the button are the app's own and lie over it.
+
+1. Put the view over the whole screen, edge to edge, with the app behind it.
+   Nothing between it and the app may have a background, or the app stays hidden
+   when the picture opens.
+2. Call `show(scene, mark, page, reach)` with a `GlimSignInScene`, a
+   `GlimSignInMark` and `GlimSignInPage(dark, ground)`, the ground as an ARGB
+   number. `reach` is 1 for motion `subtle`, 1.25 for `wild` and 1.7 for
+   `storm`. Pass 0 for motion `off` and when the system has animations off, and
+   the picture stands still. Call it again when any of the four changes.
+3. Call `form(left, top)` with the top left corner of the app's name, and again
+   whenever it moves, such as after a turn of the phone. An upright picture ends
+   above `top`, and one on a wide screen ends before `left`.
+4. Pass on what happens: `point(x, y)` while a finger is down and `lift()` when
+   it leaves, `strike()` for a press of the button, and `refuse()` for a finger
+   the phone does not know.
+5. Once the phone's lock is open, do three things at once: fade the name, the
+   line and the button out over 300 ms, stop them from taking touches, and call
+   `leave { }`. The block you hand to `leave` runs after about a second, and
+   there you take the view and the rest away. At `reach` 0 it runs right away,
+   so nothing fades.
+
+The view never takes a touch itself. While the app is locked, your own layer over
+it catches them all and passes them to `point`. Every place is in the view's own
+pixels, not in dp. For `GlimSignInScene.Plain`
+the view draws only the ground, so the app brings its own card.
+
 The colours are written from the DTCG source in `packages/core/tokens` by
 `scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the
 stone ramp, the type and the glyphs from the same source through
