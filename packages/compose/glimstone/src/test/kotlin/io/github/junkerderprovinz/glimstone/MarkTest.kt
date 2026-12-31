@@ -1,9 +1,16 @@
 package io.github.junkerderprovinz.glimstone
 
 import android.content.Context
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -127,5 +134,32 @@ class MarkTest {
         val bounds = compose.onNodeWithContentDescription("Citrix").getBoundsInRoot()
         assertEquals(28f, (bounds.bottom - bounds.top).value, 0.5f)
         assertTrue((bounds.right - bounds.left).value < 28f)
+    }
+
+    @Test
+    fun aMarkWithOnlyAHeightStandsInARowAsTallAsItsTallestChild() {
+        compose.setContent {
+            GlimStoneTheme(dark = true, motion = GlimMotion.Off) {
+                Row(Modifier.height(IntrinsicSize.Max)) {
+                    GlimMark(GlimStorageMarks.citrix, Modifier.height(26.dp).widthIn(max = 112.dp), contentDescription = "Citrix")
+                    Box(Modifier.size(40.dp))
+                }
+            }
+        }
+        val bounds = compose.onNodeWithContentDescription("Citrix").getBoundsInRoot()
+        assertEquals(26f, (bounds.bottom - bounds.top).value, 0.5f)
+    }
+
+    @Test
+    fun aMarkWithNoSizeAndNoLimitIsAsTallAsAnIcon() {
+        compose.setContent {
+            GlimStoneTheme(dark = true, motion = GlimMotion.Off) {
+                Box(Modifier.horizontalScroll(rememberScrollState()).verticalScroll(rememberScrollState())) {
+                    GlimMark(GlimStorageMarks.citrix, contentDescription = "Citrix")
+                }
+            }
+        }
+        val bounds = compose.onNodeWithContentDescription("Citrix").getBoundsInRoot()
+        assertEquals(24f, (bounds.bottom - bounds.top).value, 0.5f)
     }
 }

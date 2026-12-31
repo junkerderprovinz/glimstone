@@ -15,6 +15,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
+import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
@@ -84,11 +85,17 @@ internal fun markPaint(svg: String, dark: Boolean, lit: GlimBrandMark?): String 
     return calls(settled, "light-dark") { if (dark) it[1] else it[0] }
 }
 
-/** The largest size of [ratio] that fits the space offered, as an image with object-fit contain. */
+/**
+ * The largest size of [ratio] that fits the space offered, as an image with
+ * object-fit contain. Without a limit on either side it is as tall as an icon,
+ * since each drawing has a scale of its own. A row that asks for its children's
+ * intrinsic size offers such a space.
+ */
 private fun Modifier.fitRatio(ratio: Float) = layout { measurable, constraints ->
     val byWidth = constraints.hasBoundedWidth && (!constraints.hasBoundedHeight || constraints.maxWidth / ratio <= constraints.maxHeight)
-    val width = if (byWidth) constraints.maxWidth else (constraints.maxHeight * ratio).roundToInt()
-    val height = if (byWidth) (constraints.maxWidth / ratio).roundToInt() else constraints.maxHeight
+    val tallest = if (constraints.hasBoundedHeight) constraints.maxHeight else 24.dp.roundToPx()
+    val width = if (byWidth) constraints.maxWidth else (tallest * ratio).roundToInt()
+    val height = if (byWidth) (constraints.maxWidth / ratio).roundToInt() else tallest
     val placeable = measurable.measure(Constraints.fixed(width, height))
     layout(constraints.constrainWidth(width), constraints.constrainHeight(height)) {
         placeable.place((constraints.constrainWidth(width) - width) / 2, (constraints.constrainHeight(height) - height) / 2)
