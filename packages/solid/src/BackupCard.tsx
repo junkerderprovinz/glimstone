@@ -175,17 +175,26 @@ export function BackupCard(props: BackupCardProps) {
           </Show>
           <Show when={!sealed()}>
             <p class="glim-modal-text">{merged.text.exportHint}</p>
-            <FieldRow label={merged.text.password}>
-              <PasswordField
-                value={password()}
-                autocomplete="new-password"
-                text={merged.text.passwordField}
-                confirm
-                optional
-                onConfirmedChange={setConfirmed}
-                onInput={(e) => setPassword(e.currentTarget.value)}
-              />
-            </FieldRow>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                runExport(password(), false);
+                setExporting(false);
+              }}
+            >
+              <button type="submit" hidden disabled={!confirmed()} />
+              <FieldRow label={merged.text.password}>
+                <PasswordField
+                  value={password()}
+                  autocomplete="new-password"
+                  text={merged.text.passwordField}
+                  confirm
+                  optional
+                  onConfirmedChange={setConfirmed}
+                  onInput={(e) => setPassword(e.currentTarget.value)}
+                />
+              </FieldRow>
+            </form>
           </Show>
         </Window>
       </Show>
@@ -216,19 +225,28 @@ export function BackupCard(props: BackupCardProps) {
               fallback={
                 <Show when={now().secret}>
                   {(secret) => (
-                    <FieldRow label={secret().label}>
-                      <PasswordField
-                        value={password()}
-                        autocomplete="current-password"
-                        text={merged.text.passwordField}
-                        note={secret().note}
-                        error={now().wrong ? secret().wrong : undefined}
-                        onInput={(e) => {
-                          setPassword(e.currentTarget.value);
-                          if (now().wrong) setAsked({ ...now(), wrong: false });
-                        }}
-                      />
-                    </FieldRow>
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        run(now().file, secret(), password(), undefined);
+                        ask(null);
+                      }}
+                    >
+                      <button type="submit" hidden disabled={password() === ""} />
+                      <FieldRow label={secret().label}>
+                        <PasswordField
+                          value={password()}
+                          autocomplete="current-password"
+                          text={merged.text.passwordField}
+                          note={secret().note}
+                          error={now().wrong ? secret().wrong : undefined}
+                          onInput={(e) => {
+                            setPassword(e.currentTarget.value);
+                            if (now().wrong) setAsked({ ...now(), wrong: false });
+                          }}
+                        />
+                      </FieldRow>
+                    </form>
                   )}
                 </Show>
               }

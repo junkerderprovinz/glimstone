@@ -1308,6 +1308,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "backup-card-export-password", when: "A password is typed in either field", then: "Export settings waits until both agree. onExport hears the password." },
       { id: "backup-card-import-confirm", when: "A file is picked", then: "A window names the file and asks whether to replace every setting with it. Cancel leaves everything as it was, and Import settings hands the file to onImport." },
       { id: "backup-card-import-locked", when: "The file picked has a password", then: "The window asks for it and waits until one is typed. A password that does not open the file brings the window back with a line saying so." },
+      { id: "backup-card-enter", keys: ["Enter"], when: "Enter is pressed in a password field of either window", then: "It does what the window's own button does, and nothing while that button waits." },
       { id: "backup-card-failed", when: "The export or the import fails", then: "Its message stands under the buttons as an alert." },
       { id: "backup-card-seal", when: "The app passes sealable and the seal switch is turned on", then: "The password field and its hint go, the switch's bubble says why no password is needed, and onExport hears an empty password with sealed. The file is saved with the ending .sealed." },
       { id: "backup-card-archive", when: "A zip or a sealed file is picked", then: "Import offers it where accept allows, and the app gets the file itself as data beside its name." },

@@ -187,17 +187,26 @@ export function BackupCard({
           {!sealed && (
             <>
               <p className="glim-modal-text">{text.exportHint}</p>
-              <FieldRow label={text.password}>
-                <PasswordField
-                  value={password}
-                  autoComplete="new-password"
-                  text={text.passwordField}
-                  confirm
-                  optional
-                  onConfirmedChange={setConfirmed}
-                  onChange={(e) => setPassword(e.currentTarget.value)}
-                />
-              </FieldRow>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  runExport(password, false);
+                  setExporting(false);
+                }}
+              >
+                <button type="submit" hidden disabled={!confirmed} />
+                <FieldRow label={text.password}>
+                  <PasswordField
+                    value={password}
+                    autoComplete="new-password"
+                    text={text.passwordField}
+                    confirm
+                    optional
+                    onConfirmedChange={setConfirmed}
+                    onChange={(e) => setPassword(e.currentTarget.value)}
+                  />
+                </FieldRow>
+              </form>
             </>
           )}
         </Window>
@@ -228,19 +237,28 @@ export function BackupCard({
               ))}
             </ul>
           ) : asked.secret && (
-            <FieldRow label={asked.secret.label}>
-              <PasswordField
-                value={password}
-                autoComplete="current-password"
-                text={text.passwordField}
-                note={asked.secret.note}
-                error={asked.wrong ? asked.secret.wrong : undefined}
-                onChange={(e) => {
-                  setPassword(e.currentTarget.value);
-                  if (asked.wrong) setAsked({ ...asked, wrong: false });
-                }}
-              />
-            </FieldRow>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                run(asked.file, asked.secret, password, undefined);
+                ask(null);
+              }}
+            >
+              <button type="submit" hidden disabled={password === ""} />
+              <FieldRow label={asked.secret.label}>
+                <PasswordField
+                  value={password}
+                  autoComplete="current-password"
+                  text={text.passwordField}
+                  note={asked.secret.note}
+                  error={asked.wrong ? asked.secret.wrong : undefined}
+                  onChange={(e) => {
+                    setPassword(e.currentTarget.value);
+                    if (asked.wrong) setAsked({ ...asked, wrong: false });
+                  }}
+                />
+              </FieldRow>
+            </form>
           )}
         </Window>
       )}

@@ -9998,6 +9998,29 @@ test.describe("BackupCard", () => {
     await expect(said(page)).toHaveText("Imported bravo-locked.json.");
   });
 
+  test("[backup-card-enter] Enter in a password field presses the window's own button", async ({ page }) => {
+    await open(page, "/components/backup-card");
+    const field = dialog(page).locator('input[type="password"]');
+    await exportButton(page).click();
+    await field.first().fill("castle-keep");
+    await field.first().press("Enter");
+    await expect(dialog(page)).toBeVisible();
+    await expect(said(page)).toHaveText("Nothing yet.");
+    await field.nth(1).fill("castle-keep");
+    const download = page.waitForEvent("download");
+    await field.nth(1).press("Enter");
+    await download;
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("Exported with a password.");
+    await pick(page, "bravo-locked.json", LOCKED);
+    await field.press("Enter");
+    await expect(dialog(page)).toBeVisible();
+    await field.fill("castle-keep");
+    await field.press("Enter");
+    await expect(dialog(page)).toHaveCount(0);
+    await expect(said(page)).toHaveText("Imported bravo-locked.json.");
+  });
+
   test("[backup-card-failed] a refused import says why under the buttons", async ({ page }) => {
     await open(page, "/components/backup-card");
     await pick(page, "notes.txt", "shopping list");

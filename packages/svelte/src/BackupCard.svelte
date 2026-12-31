@@ -174,9 +174,19 @@
       {/if}
       {#if !sealed}
         <p class="glim-modal-text">{text.exportHint}</p>
-        <FieldRow label={text.password}>
-          <PasswordField bind:value={password} autocomplete="new-password" text={text.passwordField} confirm optional onConfirmedChange={(c) => (confirmed = c)} />
-        </FieldRow>
+        <form
+          onsubmit={(e) => {
+            e.preventDefault();
+            runExport(password, false);
+            exporting = false;
+          }}
+        >
+          <!-- svelte-ignore a11y_consider_explicit_label -->
+          <button type="submit" hidden disabled={!confirmed}></button>
+          <FieldRow label={text.password}>
+            <PasswordField bind:value={password} autocomplete="new-password" text={text.passwordField} confirm optional onConfirmedChange={(c) => (confirmed = c)} />
+          </FieldRow>
+        </form>
       {/if}
     </Window>
   {/if}
@@ -210,18 +220,28 @@
           {/each}
         </ul>
       {:else if now.secret}
-        <FieldRow label={now.secret.label}>
-          <PasswordField
-            bind:value={password}
-            autocomplete="current-password"
-            text={text.passwordField}
-            note={now.secret.note}
-            error={now.wrong ? now.secret.wrong : undefined}
-            oninput={() => {
-              if (now.wrong) asked = { ...now, wrong: false };
-            }}
-          />
-        </FieldRow>
+        <form
+          onsubmit={(e) => {
+            e.preventDefault();
+            run(now.file, now.secret, password, undefined);
+            ask(null);
+          }}
+        >
+          <!-- svelte-ignore a11y_consider_explicit_label -->
+          <button type="submit" hidden disabled={password === ""}></button>
+          <FieldRow label={now.secret.label}>
+            <PasswordField
+              bind:value={password}
+              autocomplete="current-password"
+              text={text.passwordField}
+              note={now.secret.note}
+              error={now.wrong ? now.secret.wrong : undefined}
+              oninput={() => {
+                if (now.wrong) asked = { ...now, wrong: false };
+              }}
+            />
+          </FieldRow>
+        </form>
       {/if}
     </Window>
   {/if}

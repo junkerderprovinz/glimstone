@@ -122,6 +122,16 @@ function picked(e: Event) {
   });
 }
 
+function submitExport() {
+  runExport(password.value, false);
+  exporting.value = false;
+}
+
+function submitImport({ file, secret }: BackupAsked) {
+  run(file, secret, password.value, undefined);
+  ask(null);
+}
+
 const question = computed(() => asked.value && backupImportQuestion(asked.value, props.text, props.check !== undefined));
 
 function typed(value: string) {
@@ -166,9 +176,12 @@ const fitRow = leavingRef(watchButtonRowFit);
       </FieldRow>
       <template v-if="!sealed">
         <p class="glim-modal-text">{{ text.exportHint }}</p>
-        <FieldRow :label="text.password">
-          <PasswordField v-model="password" :text="text.passwordField" confirm optional @confirmed-change="confirmed = $event" />
-        </FieldRow>
+        <form @submit.prevent="submitExport">
+          <button type="submit" hidden :disabled="!confirmed" />
+          <FieldRow :label="text.password">
+            <PasswordField v-model="password" :text="text.passwordField" confirm optional @confirmed-change="confirmed = $event" />
+          </FieldRow>
+        </form>
       </template>
     </Window>
 
@@ -193,15 +206,18 @@ const fitRow = leavingRef(watchButtonRowFit);
       <ul v-if="asked.report" class="glim-backup-report">
         <li v-for="(line, i) in asked.report" :key="i">{{ line }}</li>
       </ul>
-      <FieldRow v-else-if="asked.secret" :label="asked.secret.label">
-        <PasswordField
-          :model-value="password"
-          :text="text.passwordField"
-          :note="asked.secret.note"
-          :error="asked.wrong ? asked.secret.wrong : undefined"
-          @update:model-value="typed"
-        />
-      </FieldRow>
+      <form v-else-if="asked.secret" @submit.prevent="submitImport(asked)">
+        <button type="submit" hidden :disabled="password === ''" />
+        <FieldRow :label="asked.secret.label">
+          <PasswordField
+            :model-value="password"
+            :text="text.passwordField"
+            :note="asked.secret.note"
+            :error="asked.wrong ? asked.secret.wrong : undefined"
+            @update:model-value="typed"
+          />
+        </FieldRow>
+      </form>
     </Window>
   </Card>
 </template>
