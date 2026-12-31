@@ -199,6 +199,18 @@ class LockScreenTest {
     }
 
     @Test
+    @Config(qualifiers = "w360dp-h800dp", fontScale = 2f)
+    fun aLongNameStaysOnOneLineInLargeText() {
+        compose.setContent {
+            GlimStoneTheme(dark = true, motion = GlimMotion.Off) {
+                GlimLockScreen(true, "KnightLoader", "Unlock", {}, hint = "Locked", mark = mark, scene = GlimSignInScene.Paper)
+            }
+        }
+        val name = compose.onNodeWithText("KnightLoader").getUnclippedBoundsInRoot()
+        assertTrue("${name.bottom - name.top}", name.bottom - name.top < 90.dp)
+    }
+
+    @Test
     fun thePickerNamesEachScreenAndHandsBackTheOneTapped() {
         var picked by mutableStateOf(GlimSignInScene.Grains)
         compose.setContent { GlimStoneTheme(dark = true, words = GlimWords.of("en")) { GlimSignInSceneChoice(picked, { picked = it }, mark) } }

@@ -10,17 +10,23 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -137,14 +143,16 @@ private fun PictureLock(
             it.show(scene, mark, GlimSignInPage(!colors.isLight, colors.stoneGround.toArgb()), reach)
         })
         val wide = signInWide(maxWidth.value)
-        // The picture stands on the left in every language, so the form keeps to the right.
+        // The picture stands on the left in every language, so the form keeps to the right. It is
+        // further from the side than a camera reaches, so only the bars above and below count.
         val place = if (wide) {
             Modifier.align(AbsoluteAlignment.CenterRight).fillMaxHeight().absoluteOffset(x = maxWidth * -0.09f).width((maxWidth * 0.28f).coerceIn(272.dp, 368.dp))
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical))
         } else {
-            Modifier.align(Alignment.BottomCenter).fillMaxHeight().widthIn(max = 468.dp).fillMaxWidth().padding(horizontal = GlimMetrics.space10)
+            Modifier.align(Alignment.BottomCenter).fillMaxHeight().widthIn(max = 468.dp).fillMaxWidth().safeDrawingPadding().padding(horizontal = GlimMetrics.space10)
         }
         Column(
-            place.safeDrawingPadding().padding(vertical = GlimMetrics.space10).graphicsLayer {
+            place.padding(vertical = GlimMetrics.space10).graphicsLayer {
                 alpha = form
                 translationX = shake.value.dp.toPx()
                 translationY = (1 - form) * 14.dp.toPx()
@@ -153,12 +161,14 @@ private fun PictureLock(
             horizontalAlignment = if (wide) Alignment.Start else Alignment.CenterHorizontally,
         ) {
             val align = if (wide) TextAlign.Start else TextAlign.Center
-            Text(
+            BasicText(
                 name,
                 Modifier.rise(0, reach).fillMaxWidth().semantics { heading() }.onGloballyPositioned {
                     val at = screen?.localPositionOf(it) ?: return@onGloballyPositioned
                     picture.form(at.x, at.y)
                 },
+                maxLines = 1,
+                autoSize = TextAutoSize.StepBased(20.sp, 43.sp, 1.sp),
                 style = TextStyle(fontFamily = GlimBreeSerif, fontSize = 43.sp, lineHeight = 1.05.em, color = colors.stoneText, textAlign = align),
             )
             if (hint != null) GlimText(hint, Modifier.rise(1, reach), color = colors.stoneTextSub, textAlign = align)
