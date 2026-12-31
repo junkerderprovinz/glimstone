@@ -20,7 +20,7 @@ export default function DragArmedTiles() {
   const move = (e: PointerEvent<HTMLDivElement>) => {
     if (held !== null) setShift({ x: e.clientX - start.current.x, y: e.clientY - start.current.y });
   };
-  const drop = () => {
+  const drop = (e: PointerEvent<HTMLDivElement>) => {
     if (held === null) return;
     // Offsets leave out the lift's scale and translate, so each box is a tile's place.
     const boxes = [...list.current!.children].map((t) => {
@@ -29,7 +29,8 @@ export default function DragArmedTiles() {
     });
     const at = order.indexOf(held);
     const from = boxes[at];
-    const moved = { ...from, left: from.left + (shift?.x ?? 0), top: from.top + (shift?.y ?? 0) };
+    // The release knows where the pointer is, while the last move may not have rendered yet.
+    const moved = { ...from, left: from.left + e.clientX - start.current.x, top: from.top + e.clientY - start.current.y };
     const next = order.filter((n) => n !== held);
     next.splice(dropIndex(moved, from, boxes.filter((_, i) => i !== at), { axis: "grid" }), 0, held);
     setOrder(next);

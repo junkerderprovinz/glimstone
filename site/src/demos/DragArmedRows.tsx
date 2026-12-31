@@ -24,7 +24,7 @@ export default function DragArmedRows() {
     setHeld(null);
     setShift(0);
   };
-  const drop = () => {
+  const drop = (e: PointerEvent<HTMLDivElement>) => {
     if (held === null) return;
     const boxes = [...list.current!.children].map((r) => {
       const row = r as HTMLElement;
@@ -32,8 +32,10 @@ export default function DragArmedRows() {
     });
     const at = order.indexOf(held);
     const from = boxes[at];
+    // The release knows where the pointer is, while the last move may not have rendered yet.
+    const moved = { ...from, top: from.top + e.clientY - start.current };
     const next = order.filter((n) => n !== held);
-    next.splice(dropIndex({ ...from, top: from.top + shift }, from, boxes.filter((_, i) => i !== at)), 0, held);
+    next.splice(dropIndex(moved, from, boxes.filter((_, i) => i !== at)), 0, held);
     setOrder(next);
     cancel();
   };
