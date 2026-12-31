@@ -312,14 +312,14 @@ test.describe("The download catalog in a PickerWindow", () => {
 
 test.describe("A logo with a plate of its own", () => {
   /** What the lit mark paints at a point of its drawing: a colour, or null where the tile shows through. */
-  const paintAt = (tile: Locator, x: number, y: number) =>
+  const paintAt = (tile: Locator, point: readonly [number, number]) =>
     tile.locator("svg:visible").evaluate((svg: SVGSVGElement, [x, y]) => {
       const onScreen = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM()!);
       const top = [...svg.querySelectorAll<SVGGeometryElement>("path, circle, ellipse, rect")]
         .reverse()
         .find((shape) => shape.isPointInFill(onScreen.matrixTransform(shape.getScreenCTM()!.inverse())));
       return top ? getComputedStyle(top).fill : null;
-    }, [x, y] as const);
+    }, point);
 
   for (const { name, show, plate, sign } of [
     { name: "Rapidgator", show: showDownload, plate: [288, 160], sign: [78, 120] },
@@ -331,8 +331,8 @@ test.describe("A logo with a plate of its own", () => {
       await tile.scrollIntoViewIfNeeded();
       await tile.hover();
       const lit = await tile.evaluate((b) => getComputedStyle(b).backgroundColor);
-      expect(await paintAt(tile, ...plate)).toBe("rgb(255, 255, 255)");
-      expect([null, lit]).toContain(await paintAt(tile, ...sign));
+      expect(await paintAt(tile, plate)).toBe("rgb(255, 255, 255)");
+      expect([null, lit]).toContain(await paintAt(tile, sign));
     });
   }
 });
