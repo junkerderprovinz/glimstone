@@ -191,33 +191,37 @@ second, while the name, the line and the button shake.
 ## The picture without Compose
 
 `GlimSignInSceneView` is a plain Android view, so a React Native app can host it
-in a native component. It draws the picture and the ground. The app's name, the
-line and the button are the app's own and lie over it.
+in a native component. It draws the picture and the page's background. The app's
+name, the line and the button are the app's own and lie over it.
 
 1. Put the view over the whole screen, edge to edge, with the app behind it.
    Nothing between it and the app may have a background, or the app stays hidden
    when the picture opens.
 2. Call `show(scene, mark, page, reach)` with a `GlimSignInScene`, a
-   `GlimSignInMark` and `GlimSignInPage(dark, ground)`, the ground as an ARGB
-   number. `reach` is 1 for motion `subtle`, 1.25 for `wild` and 1.7 for
-   `storm`. Pass 0 for motion `off` and when the system has animations off, and
-   the picture stands still. Call it again when any of the four changes.
-3. Call `form(left, top)` with the top left corner of the app's name, and again
-   whenever it moves, such as after a turn of the phone. An upright picture ends
-   above `top`, and one on a wide screen ends before `left`.
+   `GlimSignInMark` and `GlimSignInPage(dark, ground)`, where `ground` is the
+   background as an ARGB number. `reach` is 1 for motion `subtle`, 1.25 for
+   `wild` and 1.7 for `storm`. Pass 0 for motion `off` and when the system has
+   animations off, and the picture stands still. Call it again when any of the
+   four changes.
+3. Call `form(left, top)` with the left edge of the column that holds the name,
+   the line and the button, and the top edge of the name. Call it again whenever
+   they move, such as after a turn of the phone. On a screen less than 700dp
+   wide the column stands under the picture, which ends above `top`. On a wider
+   one it stands to the right of the picture, which ends before `left`, in
+   Arabic and Hebrew too.
 4. Pass on what happens: `point(x, y)` while a finger is down and `lift()` when
    it leaves, `strike()` for a press of the button, and `refuse()` for a finger
-   the phone does not know.
+   the phone does not know. Somebody closing the phone's window is no refusal.
 5. Once the phone's lock is open, do three things at once: fade the name, the
    line and the button out over 300 ms, stop them from taking touches, and call
    `leave { }`. The block you hand to `leave` runs after about a second, and
-   there you take the view and the rest away. At `reach` 0 it runs right away,
-   so nothing fades.
+   there you take away the view, the name, the line and the button. At `reach` 0
+   it runs right away, so nothing fades.
 
-The view never takes a touch itself. While the app is locked, your own layer over
-it catches them all and passes them to `point`. Every place is in the view's own
-pixels, not in dp. For `GlimSignInScene.Plain`
-the view draws only the ground, so the app brings its own card.
+The view never takes a touch itself. While the app is locked, your own layer
+over it catches them all and passes them to `point`. Every place is in the
+view's own pixels, not in dp. For `GlimSignInScene.Plain` the view draws only
+the background, so the app brings its own card.
 
 The colours are written from the DTCG source in `packages/core/tokens` by
 `scripts/build-tokens.mjs`. `scripts/gen-compose.mjs` writes the engines, the
