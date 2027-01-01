@@ -18,7 +18,7 @@ export const lt: ComponentWords = {
   steps: { back: "Atgal", next: "Toliau", finish: "Baigti" },
   splitter: { resize: "Keisti dydį" },
   fileUpload: {
-    drop: "Numeskite failus čia arba juos pasirinkite",
+    drop: "Numesk failus čia arba juos pasirink",
     remove: "Pašalinti {name}",
     refused: {
       TOO_MANY_FILES: "{name}: vienu failu per daug",
@@ -62,7 +62,7 @@ export const lt: ComponentWords = {
   tour: { back: "Atgal", next: "Toliau", close: "Uždaryti", skip: "Praleisti", progress: "{step} iš {steps}" },
   floatingPanel: { minimize: "Sumažinti", maximize: "Padidinti", restore: "Atkurti", close: "Uždaryti" },
   signaturePad: { area: "Parašas", clear: "Išvalyti" },
-  passwordField: { show: "Rodyti", hide: "Slėpti", confirm: "Patvirtinkite slaptažodį", mismatch: "Slaptažodžiai nesutampa", again: "Dar kartą" },
+  passwordField: { show: "Rodyti", hide: "Slėpti", confirm: "Patvirtink slaptažodį", mismatch: "Slaptažodžiai nesutampa", again: "Dar kartą" },
   timePicker: { hour: "Valandos", minute: "Minutės", start: "Pradžia", end: "Pabaiga", to: "iki" },
   autoBackupCard: {
     title: "Automatinės atsarginės kopijos",
@@ -276,7 +276,7 @@ export const lt: ComponentWords = {
   listGroup: {
     fold: "Suskleisti {group}",
     unfold: "Išskleisti {group}",
-    empty: "Čia dar nieko nėra. Nuvilkite ką nors po šia antrašte.",
+    empty: "Čia dar nieko nėra. Nuvilk ką nors po šia antrašte.",
     running: "Vykdoma, tvarkoje {fine} iš {total}",
     failed: "Ne viskas tvarkoje: {fine} iš {total}",
     fine: "Tvarkoje {fine} iš {total}",
@@ -284,7 +284,7 @@ export const lt: ComponentWords = {
   hueChoice: {
     none: "Be spalvos",
     own: "Sava spalva",
-    ownHint: "Sumaišykite savo spalvą",
+    ownHint: "Sumaišyk savo spalvą",
     red: "Raudona",
     orange: "Oranžinė",
     sunflower: "Saulėgrąžų",
@@ -305,7 +305,7 @@ export const lt: ComponentWords = {
   accentChoice: { system: "Sistemos spalva" },
   toneChoice: { follow: "Kaip akcentas" },
   lineColorChoice: { default: "Numatytoji spalva" },
-  colorChoice: { pick: "Pasirinkite spalvą", reset: "Atstatyti spalvą" },
+  colorChoice: { pick: "Pasirink spalvą", reset: "Atstatyti spalvą" },
   notice: { dismiss: "Slėpti pranešimą", restore: "Vėl rodyti paslėptus pranešimus" },
   confirmButton: { delete: "Tikrai ištrinti?", remove: "Tikrai pašalinti?", overwrite: "Tikrai perrašyti?", wipe: "Tikrai viską ištrinti?", armed: "Paspausk dar kartą, kad patvirtintum." },
   roleToggle: { off: "Išjungta", question: "Tikrai išjungti?", armed: "Paspausk dar kartą, kad išjungtum." },
@@ -325,7 +325,7 @@ export const lt: ComponentWords = {
     neutral: "Neutralus",
     soft: "Švelnus",
     strong: "Ryškus",
-    hint: "Pagrindinis atspalvis suteikia kiekvienam paviršiui spalvos atspalvį. Jis seka akcento spalvą, kol pasirinksite jam savo spalvą, o stiprumas lemia, kiek jo matyti.",
+    hint: "Pagrindinis atspalvis suteikia kiekvienam paviršiui spalvos atspalvį. Jis seka akcento spalvą, kol pasirinksi jam savo spalvą, o stiprumas lemia, kiek jo matyti.",
   },
   region: {
     label: "Regionas",

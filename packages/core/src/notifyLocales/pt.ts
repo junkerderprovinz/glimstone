@@ -28,7 +28,7 @@ export const pt: NotifyCardText = {
   kindHints: {
     unraid: "Enviar para o sistema de notificações do próprio Unraid (que pode encaminhar para Pushover, e-mail, Discord, …).",
     ntfy: "O endereço termina no teu tópico, por exemplo https://ntfy.sh/my-topic. Só precisas de um token para um tópico protegido.",
-    gotify: "Crie uma aplicação no Gotify e cole aqui o token dela. As prioridades vão de 0 a 10, e a app Android do Gotify trata 8 ou mais como alta.",
+    gotify: "Cria uma aplicação no Gotify e cola aqui o token dela. As prioridades vão de 0 a 10, e a app Android do Gotify trata 8 ou mais como alta.",
     apprise: "Aponta para o endpoint /notify/<key> do teu container Apprise API para distribuir pelos seus mais de 100 serviços (Telegram, Pushover, Signal, …). As etiquetas atingem um subconjunto dos destinos dessa chave. Deixa em branco para todos.",
     healthchecks: "Um serviço como o Healthchecks.io dá o alarme quando o {app} deixa de dar sinal."
   },
@@ -60,8 +60,8 @@ export const pt: NotifyCardText = {
   events: "O que envia",
   eventsHint: "Marca sobre o que este canal te deve avisar. Com todas as caixas marcadas, também recebe o que a {app} acrescentar mais tarde.",
   checksHint: "Cada campo abaixo dá a um evento uma verificação própria. Se ficar vazio, o evento faz ping a este URL.",
-  secretKept: "Guardado. Deixe o campo vazio para o manter.",
-  secretAgain: "O novo endereço é guardado assim que introduzir isto de novo.",
+  secretKept: "Guardado. Deixa o campo vazio para o manter.",
+  secretAgain: "O novo endereço é guardado assim que introduzires isto de novo.",
   tlsNone: "Nenhuma",
   bodyHint: "É enviado exatamente como o escreves. Estes marcadores preenchem-se sozinhos: {list}. Deixa-o vazio para não enviar corpo.",
   fields: {

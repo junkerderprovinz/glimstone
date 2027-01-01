@@ -18,7 +18,7 @@ export const sk: ComponentWords = {
   steps: { back: "Späť", next: "Ďalej", finish: "Dokončiť" },
   splitter: { resize: "Zmeniť veľkosť" },
   fileUpload: {
-    drop: "Pretiahnite sem súbory alebo ich vyberte",
+    drop: "Pretiahni sem súbory alebo ich vyber",
     remove: "Odstrániť {name}",
     refused: {
       TOO_MANY_FILES: "{name} je o jeden súbor navyše",
@@ -272,7 +272,7 @@ export const sk: ComponentWords = {
   listGroup: {
     fold: "Zbaliť {group}",
     unfold: "Rozbaliť {group}",
-    empty: "Zatiaľ tu nič nie je. Presuňte niečo pod tento nadpis.",
+    empty: "Zatiaľ tu nič nie je. Presuň niečo pod tento nadpis.",
     running: "Beží, {fine} z {total} v poriadku",
     failed: "Nie všetko je v poriadku: {fine} z {total}",
     fine: "{fine} z {total} v poriadku",

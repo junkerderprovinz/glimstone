@@ -2,12 +2,12 @@ import type { NotifyCardText } from "../notifyCard.ts";
 
 export const hr: NotifyCardText = {
   title: "Obavijesti",
-  hint: "Svaki kanal šalje jednoj usluzi. Dodajte ih koliko želite i testirajte svaki zasebno.",
+  hint: "Svaki kanal šalje jednoj usluzi. Dodaj ih koliko želiš i testiraj svaki zasebno.",
   empty: "Još nema kanala",
   add: "Dodaj kanal",
   search: "Traži kanale",
   noMatch: "Nijedan kanal ne odgovara. „Webhook“ doseže gotovo svaku uslugu.",
-  clear: "Očistite pretragu",
+  clear: "Očisti pretragu",
   groups: {
     service: "Usluge",
     standard: "E-pošta i webhookovi"
@@ -27,9 +27,9 @@ export const hr: NotifyCardText = {
   },
   kindHints: {
     unraid: "Šalje vlastitom sustavu obavijesti Unraida (koji može proslijediti na Pushover, e-poštu, Discord, …).",
-    ntfy: "Adresa završava vašom temom, npr. https://ntfy.sh/my-topic. Token trebate samo za zaštićenu temu.",
+    ntfy: "Adresa završava tvojom temom, npr. https://ntfy.sh/my-topic. Token trebaš samo za zaštićenu temu.",
     gotify: "U Gotifyju napravi aplikaciju i ovdje zalijepi njezin token. Prioriteti idu od 0 do 10, a Gotifyjeva aplikacija za Android 8 i više smatra visokim.",
-    apprise: "Usmjerite na /notify/<key> krajnju točku svog Apprise API kontejnera kako biste distribuirali na više od 100 njegovih usluga (Telegram, Pushover, Signal, …). Oznake usmjeravaju na podskup ciljeva tog ključa. Ostavite prazno za sve.",
+    apprise: "Usmjeri na /notify/<key> krajnju točku svog Apprise API kontejnera za distribuciju na više od 100 njegovih usluga (Telegram, Pushover, Signal, …). Oznake usmjeravaju na podskup ciljeva tog ključa. Ostavi prazno za sve.",
     healthchecks: "Usluga poput Healthchecks.io diže uzbunu kad se {app} prestane javljati."
   },
   on: "Obavijesti",
@@ -53,7 +53,7 @@ export const hr: NotifyCardText = {
   save: "Spremi",
   saved: "Postavke spremljene",
   failed: "Greška pri spremanju",
-  notLoaded: "Trenutnu konfiguraciju nije bilo moguće učitati, pa se ništa ne sprema. Ponovno učitajte stranicu i pokušajte ponovno.",
+  notLoaded: "Trenutnu konfiguraciju nije bilo moguće učitati, pa se ništa ne sprema. Ponovno učitaj stranicu i pokušaj ponovno.",
   show: "Prikaži",
   hide: "Sakrij",
   name: "Naziv",
@@ -63,7 +63,7 @@ export const hr: NotifyCardText = {
   secretKept: "Spremljeno. Ostavi polje prazno da ga zadržiš.",
   secretAgain: "Nova adresa sprema se čim ovo ponovno uneseš.",
   tlsNone: "Bez",
-  bodyHint: "Šalje se točno onako kako ga napišete. Ova se rezervirana mjesta sama popunjavaju: {list}. Ostavite prazno da se tijelo ne šalje.",
+  bodyHint: "Šalje se točno onako kako ga napišeš. Ova se rezervirana mjesta sama popunjavaju: {list}. Ostavi prazno da se tijelo ne šalje.",
   fields: {
     webhookUrl: "Webhook URL",
     method: "Metoda",
@@ -97,7 +97,7 @@ export const hr: NotifyCardText = {
   },
   problems: {
     missingField: "Ovo polje još treba ispuniti.",
-    badUrl: "Koristite adresu koja počinje s http:// ili https://.",
+    badUrl: "Koristi adresu koja počinje s http:// ili https://.",
     badTemplate: "Jedno rezervirano mjesto %% nije zatvoreno.",
     badHeader: "Svako zaglavlje treba naziv.",
     badPriority: "Prioritet ide od 0 do 10.",
@@ -106,16 +106,16 @@ export const hr: NotifyCardText = {
   },
   results: {
     reach: "{app} nije uspio doći do te adrese.",
-    tls: "Sigurna veza nije uspjela. Provjerite adresu i enkripciju.",
+    tls: "Sigurna veza nije uspjela. Provjeri adresu i enkripciju.",
     timeout: "Odgovor nije stigao na vrijeme.",
     auth: "Usluga je odbila token ili lozinku.",
-    notFound: "Na toj putanji ništa ne odgovara. Provjerite URL.",
-    redirect: "Adresa vodi drugamo, a {app} onamo neće odnijeti vaše podatke za prijavu.",
+    notFound: "Na toj putanji ništa ne odgovara. Provjeri URL.",
+    redirect: "Adresa vodi drugamo, a {app} onamo neće odnijeti tvoje podatke za prijavu.",
     rejected: "Usluga je odbila poruku.",
-    rateLimited: "Usluga traži predah. Pokušajte ponovno za minutu.",
-    server: "Usluga ima vlastiti problem. Pokušajte ponovno kasnije.",
+    rateLimited: "Usluga traži predah. Pokušaj ponovno za minutu.",
+    server: "Usluga ima vlastiti problem. Pokušaj ponovno kasnije.",
     script: "Unraidova skripta za obavijesti nije uspjela.",
-    noStarttls: "Poslužitelj ne nudi STARTTLS. Odaberite TLS ili None pod Enkripcija.",
+    noStarttls: "Poslužitelj ne nudi STARTTLS. Odaberi TLS ili None pod Enkripcija.",
     invalid: "Kanal još nije potpun.",
     canceled: "Test je stao prije nego što je završio."
   }

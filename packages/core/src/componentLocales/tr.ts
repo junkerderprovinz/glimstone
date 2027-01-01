@@ -13,7 +13,7 @@ export const tr: ComponentWords = {
   steps: { back: "Geri", next: "İleri", finish: "Bitir" },
   splitter: { resize: "Yeniden boyutlandır" },
   fileUpload: {
-    drop: "Dosyaları buraya bırakın ya da seçin",
+    drop: "Dosyaları buraya bırak ya da seç",
     remove: "{name} kaldır",
     refused: {
       TOO_MANY_FILES: "{name} bir dosya fazla",
@@ -29,7 +29,7 @@ export const tr: ComponentWords = {
     calendar: "Takvim",
     previous: { day: "Önceki ay", month: "Önceki yıl", year: "Önceki yıllar" },
     next: { day: "Sonraki ay", month: "Sonraki yıl", year: "Sonraki yıllar" },
-    zoomOut: "Ay ya da yıl seçin",
+    zoomOut: "Ay ya da yıl seç",
   },
   rating: { star: { one: "{count} yıldızdan {value}", other: "{count} yıldızdan {value}" } },
   timer: {
@@ -260,15 +260,15 @@ export const tr: ComponentWords = {
   listGroup: {
     fold: "{group} grubunu daralt",
     unfold: "{group} grubunu aç",
-    empty: "Burada henüz bir şey yok. Bu başlığın altına bir şey sürükleyin.",
+    empty: "Burada henüz bir şey yok. Bu başlığın altına bir şey sürükle.",
     running: "Çalışıyor, {total} işten {fine} tanesi sorunsuz",
     failed: "Hepsi sorunsuz değil: {total} işten {fine} tanesi",
     fine: "{total} işten {fine} tanesi sorunsuz",
   },
   hueChoice: {
     none: "Renk yok",
-    own: "Kendi renginiz",
-    ownHint: "Kendi renginizi karıştırın",
+    own: "Kendi rengin",
+    ownHint: "Kendi rengini karıştır",
     red: "Kırmızı",
     orange: "Turuncu",
     sunflower: "Ayçiçeği",
@@ -289,7 +289,7 @@ export const tr: ComponentWords = {
   accentChoice: { system: "Sistem rengi" },
   toneChoice: { follow: "Vurgu rengi gibi" },
   lineColorChoice: { default: "Varsayılan renk" },
-  colorChoice: { pick: "Bir renk seçin", reset: "Rengi sıfırla" },
+  colorChoice: { pick: "Bir renk seç", reset: "Rengi sıfırla" },
   notice: { dismiss: "Bildirimi gizle", restore: "Gizlenen bildirimleri yeniden göster" },
   confirmButton: { delete: "Gerçekten silinsin mi?", remove: "Gerçekten kaldırılsın mı?", overwrite: "Gerçekten üzerine yazılsın mı?", wipe: "Gerçekten her şey silinsin mi?", armed: "Onaylamak için yeniden bas." },
   roleToggle: { off: "Kapalı", question: "Gerçekten kapatılsın mı?", armed: "Kapatmak için yeniden bas." },
@@ -309,7 +309,7 @@ export const tr: ComponentWords = {
     neutral: "Nötr",
     soft: "Hafif",
     strong: "Güçlü",
-    hint: "Zemin tonu her yüzeye hafif bir renk katar. Siz ona kendi rengini seçene kadar vurgu rengini izler, yoğunluk da ne kadar görüneceğini belirler.",
+    hint: "Zemin tonu her yüzeye hafif bir renk katar. Sen ona kendi rengini seçene kadar vurgu rengini izler, yoğunluk da ne kadar görüneceğini belirler.",
   },
   region: {
     label: "Bölge",

@@ -251,10 +251,10 @@ export const id: ComponentWords = {
     guide: "Cara memperbarui",
     plugins: "Perbarui di tab Plugins",
     store: "Pembaruan datang lewat {store}.",
-    anyStore: "Pembaruan datang lewat toko tempat kamu mendapatkan aplikasi ini.",
+    anyStore: "Pembaruan datang lewat toko tempat Anda mendapatkan aplikasi ini.",
     direct: "Versi baru tersedia untuk diunduh di halaman rilis.",
     auto: "Perbarui otomatis",
-    autoHint: "Sekali sehari {app} mencari versi baru dan mengunduhnya di latar belakang. Versi itu mulai saat kamu membukanya lagi, jadi pekerjaan yang berjalan tidak terganggu.",
+    autoHint: "Sekali sehari {app} mencari versi baru dan mengunduhnya di latar belakang. Versi itu mulai saat Anda membukanya lagi, jadi pekerjaan yang berjalan tidak terganggu.",
     unreleased: "{version}, bukan versi yang dirilis",
   },
   componentsCard: {
@@ -319,7 +319,7 @@ export const id: ComponentWords = {
     neutral: "Netral",
     soft: "Lembut",
     strong: "Kuat",
-    hint: "Nada dasar memberi setiap permukaan sentuhan warna. Nada ini mengikuti warna aksen sampai kamu memilih warna sendiri, dan kekuatan menentukan seberapa terlihat.",
+    hint: "Nada dasar memberi setiap permukaan sentuhan warna. Nada ini mengikuti warna aksen sampai Anda memilih warna sendiri, dan kekuatan menentukan seberapa terlihat.",
   },
   region: {
     label: "Wilayah",

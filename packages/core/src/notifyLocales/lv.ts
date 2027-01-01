@@ -2,7 +2,7 @@ import type { NotifyCardText } from "../notifyCard.ts";
 
 export const lv: NotifyCardText = {
   title: "Paziņojumi",
-  hint: "Katrs kanāls sūta uz vienu pakalpojumu. Pievienojiet, cik vēlaties, un pārbaudiet katru atsevišķi.",
+  hint: "Katrs kanāls sūta uz vienu pakalpojumu. Pievieno, cik vēlies, un pārbaudi katru atsevišķi.",
   empty: "Kanāla vēl nav",
   add: "Pievienot kanālu",
   search: "Meklēt kanālus",
@@ -27,9 +27,9 @@ export const lv: NotifyCardText = {
   },
   kindHints: {
     unraid: "Sūta uz Unraid pašas paziņojumu sistēmu (kas var pārsūtīt uz Pushover, e-pastu, Discord, …).",
-    ntfy: "Adrese beidzas ar jūsu tēmu, piemēram, https://ntfy.sh/my-topic. Marķieris vajadzīgs tikai aizsargātai tēmai.",
+    ntfy: "Adrese beidzas ar tavu tēmu, piemēram, https://ntfy.sh/my-topic. Marķieris vajadzīgs tikai aizsargātai tēmai.",
     gotify: "Izveido Gotify lietotni un ielīmē šeit tās marķieri. Prioritātes ir no 0 līdz 10, un Gotify Android lietotne 8 un vairāk uzskata par augstu.",
-    apprise: "Norādiet uz sava Apprise API konteinera /notify/<key> galapunktu, lai izplatītu uz vairāk nekā 100 tā pakalpojumiem (Telegram, Pushover, Signal, …). Birkas novirza uz šīs atslēgas mērķu apakškopu. Atstājiet tukšu visiem.",
+    apprise: "Norādi uz sava Apprise API konteinera /notify/<key> galapunktu, lai izplatītu uz vairāk nekā 100 tā pakalpojumiem (Telegram, Pushover, Signal, …). Birkas novirza uz šīs atslēgas mērķu apakškopu. Atstāj tukšu visiem.",
     healthchecks: "Tāds pakalpojums kā Healthchecks.io ceļ trauksmi, kad {app} pārstāj atsaukties."
   },
   on: "Paziņot",
@@ -53,7 +53,7 @@ export const lv: NotifyCardText = {
   save: "Saglabāt",
   saved: "Iestatījumi saglabāti",
   failed: "Kļūda saglabājot",
-  notLoaded: "Neizdevās ielādēt pašreizējo konfigurāciju, tāpēc nekas netiek saglabāts. Ielādējiet lapu no jauna un mēģiniet vēlreiz.",
+  notLoaded: "Neizdevās ielādēt pašreizējo konfigurāciju, tāpēc nekas netiek saglabāts. Ielādē lapu no jauna un mēģini vēlreiz.",
   show: "Rādīt",
   hide: "Slēpt",
   name: "Nosaukums",
@@ -63,7 +63,7 @@ export const lv: NotifyCardText = {
   secretKept: "Saglabāts. Atstāj lauku tukšu, lai to paturētu.",
   secretAgain: "Jaunā adrese tiek saglabāta, tiklīdz to ievadi vēlreiz.",
   tlsNone: "Nav",
-  bodyHint: "Tiek sūtīts tieši tā, kā to uzrakstāt. Šie vietturi aizpildās paši: {list}. Atstājiet tukšu, lai saturu nesūtītu.",
+  bodyHint: "Tiek sūtīts tieši tā, kā to uzraksti. Šie vietturi aizpildās paši: {list}. Atstāj tukšu, lai saturu nesūtītu.",
   fields: {
     webhookUrl: "Webhook URL",
     method: "Metode",
@@ -97,7 +97,7 @@ export const lv: NotifyCardText = {
   },
   problems: {
     missingField: "Šis lauks vēl jāaizpilda.",
-    badUrl: "Izmantojiet adresi, kas sākas ar http:// vai https://.",
+    badUrl: "Izmanto adresi, kas sākas ar http:// vai https://.",
     badTemplate: "Viens %% vietturis nav aizvērts.",
     badHeader: "Katrai galvenei vajag nosaukumu.",
     badPriority: "Prioritāte ir no 0 līdz 10.",
@@ -106,16 +106,16 @@ export const lv: NotifyCardText = {
   },
   results: {
     reach: "{app} nevarēja sasniegt šo adresi.",
-    tls: "Drošais savienojums neizdevās. Pārbaudiet adresi un šifrēšanu.",
+    tls: "Drošais savienojums neizdevās. Pārbaudi adresi un šifrēšanu.",
     timeout: "Atbilde laikā nepienāca.",
     auth: "Pakalpojums noraidīja marķieri vai paroli.",
-    notFound: "Šajā ceļā nekas neatbild. Pārbaudiet URL.",
-    redirect: "Adrese ved citur, un {app} jūsu pieteikšanās datus uz turieni neaiznesīs.",
+    notFound: "Šajā ceļā nekas neatbild. Pārbaudi URL.",
+    redirect: "Adrese ved citur, un {app} tavus pieteikšanās datus uz turieni neaiznesīs.",
     rejected: "Pakalpojums noraidīja ziņu.",
-    rateLimited: "Pakalpojums lūdz pauzi. Mēģiniet vēlreiz pēc minūtes.",
-    server: "Pakalpojumam ir sava problēma. Mēģiniet vēlāk.",
+    rateLimited: "Pakalpojums lūdz pauzi. Mēģini vēlreiz pēc minūtes.",
+    server: "Pakalpojumam ir sava problēma. Mēģini vēlāk.",
     script: "Unraid paziņojumu skripts neizdevās.",
-    noStarttls: "Serveris nepiedāvā STARTTLS. Sadaļā Šifrēšana izvēlieties TLS vai None.",
+    noStarttls: "Serveris nepiedāvā STARTTLS. Sadaļā Šifrēšana izvēlies TLS vai None.",
     invalid: "Kanāls vēl nav pabeigts.",
     canceled: "Tests apstājās pirms beigām."
   }

@@ -13,7 +13,7 @@ export const sl: ComponentWords = {
   steps: { back: "Nazaj", next: "Naprej", finish: "Dokončaj" },
   splitter: { resize: "Spremeni velikost" },
   fileUpload: {
-    drop: "Spustite datoteke sem ali jih izberite",
+    drop: "Spusti datoteke sem ali jih izberi",
     remove: "Odstrani {name}",
     refused: {
       TOO_MANY_FILES: "{name} je ena datoteka preveč",
@@ -29,7 +29,7 @@ export const sl: ComponentWords = {
     calendar: "Koledar",
     previous: { day: "Prejšnji mesec", month: "Prejšnje leto", year: "Prejšnja leta" },
     next: { day: "Naslednji mesec", month: "Naslednje leto", year: "Naslednja leta" },
-    zoomOut: "Izberite mesec ali leto",
+    zoomOut: "Izberi mesec ali leto",
   },
   rating: {
     star: {
@@ -272,7 +272,7 @@ export const sl: ComponentWords = {
   listGroup: {
     fold: "Skrči {group}",
     unfold: "Razširi {group}",
-    empty: "Tu še ni ničesar. Povlecite kaj pod ta naslov.",
+    empty: "Tu še ni ničesar. Povleci kaj pod ta naslov.",
     running: "Teče, {fine} od {total} v redu",
     failed: "Ni vse v redu: {fine} od {total}",
     fine: "{fine} od {total} v redu",

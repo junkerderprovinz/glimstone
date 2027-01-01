@@ -18,7 +18,7 @@ export const hu: ComponentWords = {
   steps: { back: "Vissza", next: "Tovább", finish: "Befejezés" },
   splitter: { resize: "Átméretezés" },
   fileUpload: {
-    drop: "Húzza ide a fájlokat, vagy válassza ki őket",
+    drop: "Húzd ide a fájlokat, vagy válaszd ki őket",
     remove: "{name} eltávolítása",
     refused: {
       TOO_MANY_FILES: "{name} eggyel több fájl a megengedettnél",

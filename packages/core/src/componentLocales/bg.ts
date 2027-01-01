@@ -18,7 +18,7 @@ export const bg: ComponentWords = {
   steps: { back: "Назад", next: "Напред", finish: "Готово" },
   splitter: { resize: "Промяна на размера" },
   fileUpload: {
-    drop: "Пуснете файлове тук или ги изберете",
+    drop: "Пусни файлове тук или ги избери",
     remove: "Премахване на {name}",
     refused: {
       TOO_MANY_FILES: "{name} е един файл в повече",
@@ -34,7 +34,7 @@ export const bg: ComponentWords = {
     calendar: "Календар",
     previous: { day: "Предишен месец", month: "Предишна година", year: "Предишни години" },
     next: { day: "Следващ месец", month: "Следваща година", year: "Следващи години" },
-    zoomOut: "Изберете месец или година",
+    zoomOut: "Избери месец или година",
   },
   rating: { star: { one: "{value} от {count} звезда", other: "{value} от {count} звезди" } },
   timer: {
@@ -265,7 +265,7 @@ export const bg: ComponentWords = {
   listGroup: {
     fold: "Свий {group}",
     unfold: "Разгъни {group}",
-    empty: "Все още няма нищо. Плъзнете нещо под това заглавие.",
+    empty: "Все още няма нищо. Плъзни нещо под това заглавие.",
     running: "Върви, {fine} от {total} са наред",
     failed: "Не всичко е наред: {fine} от {total}",
     fine: "{fine} от {total} са наред",

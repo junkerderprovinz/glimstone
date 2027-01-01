@@ -13,7 +13,7 @@ export const lv: ComponentWords = {
   steps: { back: "Atpakaļ", next: "Tālāk", finish: "Pabeigt" },
   splitter: { resize: "Mainīt izmēru" },
   fileUpload: {
-    drop: "Nometiet failus šeit vai izvēlieties tos",
+    drop: "Nomet failus šeit vai izvēlies tos",
     remove: "Noņemt {name}",
     refused: {
       TOO_MANY_FILES: "{name} ir viens fails par daudz",
@@ -57,7 +57,7 @@ export const lv: ComponentWords = {
   tour: { back: "Atpakaļ", next: "Tālāk", close: "Aizvērt", skip: "Izlaist", progress: "{step} no {steps}" },
   floatingPanel: { minimize: "Minimizēt", maximize: "Maksimizēt", restore: "Atjaunot", close: "Aizvērt" },
   signaturePad: { area: "Paraksts", clear: "Notīrīt" },
-  passwordField: { show: "Rādīt", hide: "Slēpt", confirm: "Apstipriniet paroli", mismatch: "Paroles nesakrīt", again: "Vēlreiz" },
+  passwordField: { show: "Rādīt", hide: "Slēpt", confirm: "Apstiprini paroli", mismatch: "Paroles nesakrīt", again: "Vēlreiz" },
   timePicker: { hour: "Stundas", minute: "Minūtes", start: "Sākums", end: "Beigas", to: "līdz" },
   autoBackupCard: {
     title: "Automātiskie dublējumi",
@@ -271,7 +271,7 @@ export const lv: ComponentWords = {
   listGroup: {
     fold: "Sakļaut {group}",
     unfold: "Atvērt {group}",
-    empty: "Šeit vēl nekā nav. Velciet kaut ko zem šī virsraksta.",
+    empty: "Šeit vēl nekā nav. Velc kaut ko zem šī virsraksta.",
     running: "Darbojas, kārtībā {fine} no {total}",
     failed: "Ne viss kārtībā: {fine} no {total}",
     fine: "Kārtībā {fine} no {total}",
@@ -279,7 +279,7 @@ export const lv: ComponentWords = {
   hueChoice: {
     none: "Bez krāsas",
     own: "Sava krāsa",
-    ownHint: "Sajauciet savu krāsu",
+    ownHint: "Sajauc savu krāsu",
     red: "Sarkana",
     orange: "Oranža",
     sunflower: "Saulespuķu",
@@ -300,7 +300,7 @@ export const lv: ComponentWords = {
   accentChoice: { system: "Sistēmas krāsa" },
   toneChoice: { follow: "Kā akcents" },
   lineColorChoice: { default: "Noklusējuma krāsa" },
-  colorChoice: { pick: "Izvēlieties krāsu", reset: "Atiestatīt krāsu" },
+  colorChoice: { pick: "Izvēlies krāsu", reset: "Atiestatīt krāsu" },
   notice: { dismiss: "Paslēpt paziņojumu", restore: "Atkal rādīt paslēptos paziņojumus" },
   confirmButton: { delete: "Tiešām dzēst?", remove: "Tiešām noņemt?", overwrite: "Tiešām pārrakstīt?", wipe: "Tiešām dzēst visu?", armed: "Nospied vēlreiz, lai apstiprinātu." },
   roleToggle: { off: "Izslēgts", question: "Tiešām izslēgt?", armed: "Nospied vēlreiz, lai izslēgtu." },
@@ -320,7 +320,7 @@ export const lv: ComponentWords = {
     neutral: "Neitrāls",
     soft: "Maigs",
     strong: "Spēcīgs",
-    hint: "Pamattonis katrai virsmai piešķir vieglu krāsas nokrāsu. Tas seko akcenta krāsai, līdz izvēlaties tam savu krāsu, un stiprums nosaka, cik daudz tas redzams.",
+    hint: "Pamattonis katrai virsmai piešķir vieglu krāsas nokrāsu. Tas seko akcenta krāsai, līdz izvēlies tam savu krāsu, un stiprums nosaka, cik daudz tas redzams.",
   },
   region: {
     label: "Reģions",

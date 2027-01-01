@@ -14,11 +14,11 @@ export const cs: ComponentWords = {
     selected: "{tag} vybráno. Backspace nebo Delete ho odebere",
     removed: "{tag} odebráno",
   },
-  multiSelect: { remove: "Odebrat {item}", empty: "Nic neodpovídá.", toggle: "Zobrazit všechny možnosti", search: "Pište pro hledání" },
+  multiSelect: { remove: "Odebrat {item}", empty: "Nic neodpovídá.", toggle: "Zobrazit všechny možnosti", search: "Piš pro hledání" },
   steps: { back: "Zpět", next: "Další", finish: "Dokončit" },
   splitter: { resize: "Změnit velikost" },
   fileUpload: {
-    drop: "Přetáhněte sem soubory nebo je vyberte",
+    drop: "Přetáhni sem soubory nebo je vyber",
     remove: "Odebrat {name}",
     refused: {
       TOO_MANY_FILES: "{name} je o jeden soubor navíc",
@@ -267,7 +267,7 @@ export const cs: ComponentWords = {
   listGroup: {
     fold: "Sbalit {group}",
     unfold: "Rozbalit {group}",
-    empty: "Zatím tu nic není. Přetáhněte něco pod tento nadpis.",
+    empty: "Zatím tu nic není. Přetáhni něco pod tento nadpis.",
     running: "Běží, {fine} z {total} v pořádku",
     failed: "Ne vše je v pořádku: {fine} z {total}",
     fine: "{fine} z {total} v pořádku",

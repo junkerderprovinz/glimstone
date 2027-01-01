@@ -61,7 +61,7 @@ export const id: NotifyCardText = {
   eventsHint: "Centang hal yang perlu dikabarkan saluran ini. Jika semua kotak dicentang, saluran ini juga menerima apa yang ditambahkan {app} nanti.",
   checksHint: "Setiap kolom di bawah memberi satu peristiwa pemeriksaan sendiri. Jika dibiarkan kosong, peristiwa itu melakukan ping ke URL ini.",
   secretKept: "Tersimpan. Biarkan kolom kosong untuk mempertahankannya.",
-  secretAgain: "Alamat baru tersimpan begitu kamu memasukkan ini lagi.",
+  secretAgain: "Alamat baru tersimpan begitu Anda memasukkan ini lagi.",
   tlsNone: "Tidak ada",
   bodyHint: "Dikirim persis seperti yang Anda tulis. Placeholder ini terisi sendiri: {list}. Biarkan kosong agar tidak ada isi yang dikirim.",
   fields: {

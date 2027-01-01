@@ -18,7 +18,7 @@ export const pt: ComponentWords = {
   steps: { back: "Voltar", next: "Seguinte", finish: "Concluir" },
   splitter: { resize: "Redimensionar" },
   fileUpload: {
-    drop: "Largue aqui os ficheiros ou escolha-os",
+    drop: "Larga aqui os ficheiros ou escolhe-os",
     remove: "Remover {name}",
     refused: {
       TOO_MANY_FILES: "{name} é um ficheiro a mais",
@@ -276,7 +276,7 @@ export const pt: ComponentWords = {
   listGroup: {
     fold: "Recolher {group}",
     unfold: "Expandir {group}",
-    empty: "Ainda não há nada aqui. Arraste algo para baixo deste título.",
+    empty: "Ainda não há nada aqui. Arrasta algo para baixo deste título.",
     running: "Em execução, {fine} de {total} bem",
     failed: "Nem tudo está bem: {fine} de {total}",
     fine: "{fine} de {total} bem",
@@ -284,7 +284,7 @@ export const pt: ComponentWords = {
   hueChoice: {
     none: "Sem cor",
     own: "Cor própria",
-    ownHint: "Misture uma cor própria",
+    ownHint: "Mistura uma cor própria",
     red: "Vermelho",
     orange: "Laranja",
     sunflower: "Girassol",
@@ -305,7 +305,7 @@ export const pt: ComponentWords = {
   accentChoice: { system: "Cor do sistema" },
   toneChoice: { follow: "Como o destaque" },
   lineColorChoice: { default: "Cor predefinida" },
-  colorChoice: { pick: "Escolha uma cor", reset: "Repor a cor" },
+  colorChoice: { pick: "Escolhe uma cor", reset: "Repor a cor" },
   notice: { dismiss: "Ocultar o aviso", restore: "Mostrar de novo os avisos ocultos" },
   confirmButton: { delete: "Apagar mesmo?", remove: "Remover mesmo?", overwrite: "Substituir mesmo?", wipe: "Apagar mesmo tudo?", armed: "Prime outra vez para confirmar." },
   roleToggle: { off: "Desligado", question: "Desligar mesmo?", armed: "Prime outra vez para desligar." },
@@ -325,7 +325,7 @@ export const pt: ComponentWords = {
     neutral: "Neutra",
     soft: "Suave",
     strong: "Forte",
-    hint: "O tom de fundo dá a cada superfície um toque de cor. Segue a cor de destaque até escolher uma cor própria para ele, e a intensidade define quanto se vê.",
+    hint: "O tom de fundo dá a cada superfície um toque de cor. Segue a cor de destaque até escolheres uma cor própria para ele, e a intensidade define quanto se vê.",
   },
   region: {
     label: "Região",

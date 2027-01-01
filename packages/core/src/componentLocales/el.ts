@@ -18,7 +18,7 @@ export const el: ComponentWords = {
   steps: { back: "Πίσω", next: "Επόμενο", finish: "Ολοκλήρωση" },
   splitter: { resize: "Αλλαγή μεγέθους" },
   fileUpload: {
-    drop: "Αφήστε εδώ τα αρχεία ή επιλέξτε τα",
+    drop: "Άφησε εδώ τα αρχεία ή επίλεξέ τα",
     remove: "Αφαίρεση {name}",
     refused: {
       TOO_MANY_FILES: "{name}: ένα αρχείο παραπάνω",
@@ -270,7 +270,7 @@ export const el: ComponentWords = {
   listGroup: {
     fold: "Σύμπτυξη {group}",
     unfold: "Ανάπτυξη {group}",
-    empty: "Δεν υπάρχει τίποτα ακόμα. Σύρετε κάτι κάτω από αυτή την επικεφαλίδα.",
+    empty: "Δεν υπάρχει τίποτα ακόμα. Σύρε κάτι κάτω από αυτή την επικεφαλίδα.",
     running: "Εκτελείται, {fine} από {total} εντάξει",
     failed: "Δεν είναι όλα εντάξει: {fine} από {total}",
     fine: "{fine} από {total} εντάξει",

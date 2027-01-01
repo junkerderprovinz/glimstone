@@ -18,7 +18,7 @@ export const sr: ComponentWords = {
   steps: { back: "Назад", next: "Даље", finish: "Заврши" },
   splitter: { resize: "Промени величину" },
   fileUpload: {
-    drop: "Превуците датотеке овде или их изаберите",
+    drop: "Превуци датотеке овде или их изабери",
     remove: "Уклони {name}",
     refused: {
       TOO_MANY_FILES: "{name} је једна датотека вишка",
@@ -34,7 +34,7 @@ export const sr: ComponentWords = {
     calendar: "Календар",
     previous: { day: "Претходни месец", month: "Претходна година", year: "Претходне године" },
     next: { day: "Следећи месец", month: "Следећа година", year: "Следеће године" },
-    zoomOut: "Изаберите месец или годину",
+    zoomOut: "Изабери месец или годину",
   },
   rating: {
     star: {
@@ -271,7 +271,7 @@ export const sr: ComponentWords = {
   listGroup: {
     fold: "Скупи {group}",
     unfold: "Прошири {group}",
-    empty: "Овде још нема ничега. Превуците нешто испод овог наслова.",
+    empty: "Овде још нема ничега. Превуци нешто испод овог наслова.",
     running: "Извршава се, {fine} од {total} у реду",
     failed: "Није све у реду: {fine} од {total}",
     fine: "{fine} од {total} у реду",

@@ -58,7 +58,7 @@ export const fr: NotifyCardText = {
   hide: "Masquer",
   name: "Nom",
   events: "Ce qu'il envoie",
-  eventsHint: "Coche ce dont ce canal doit te prévenir. Avec toutes les cases cochées, il reçoit aussi ce que {app} ajoutera plus tard.",
+  eventsHint: "Cochez ce dont ce canal doit vous prévenir. Avec toutes les cases cochées, il reçoit aussi ce que {app} ajoutera plus tard.",
   checksHint: "Chaque champ ci-dessous donne à un événement son propre contrôle. S'il reste vide, l'événement envoie un ping à cette URL.",
   secretKept: "Enregistré. Laissez le champ vide pour le conserver.",
   secretAgain: "La nouvelle adresse est enregistrée dès que vous saisissez ceci à nouveau.",

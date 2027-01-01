@@ -13,7 +13,7 @@ export const fa: ComponentWords = {
   steps: { back: "قبلی", next: "بعدی", finish: "پایان" },
   splitter: { resize: "تغییر اندازه" },
   fileUpload: {
-    drop: "پرونده‌ها را اینجا رها کنید یا انتخابشان کنید",
+    drop: "پرونده‌ها را اینجا رها کن یا انتخابشان کن",
     remove: "حذف {name}",
     refused: {
       TOO_MANY_FILES: "{name} یک پرونده بیش از حد است",
@@ -260,7 +260,7 @@ export const fa: ComponentWords = {
   listGroup: {
     fold: "بستن {group}",
     unfold: "باز کردن {group}",
-    empty: "هنوز چیزی اینجا نیست. چیزی را به زیر این عنوان بکشید.",
+    empty: "هنوز چیزی اینجا نیست. چیزی را به زیر این عنوان بکش.",
     running: "در حال اجرا، {fine} از {total} سالم",
     failed: "همه سالم نیستند: {fine} از {total}",
     fine: "{fine} از {total} سالم",
@@ -268,7 +268,7 @@ export const fa: ComponentWords = {
   hueChoice: {
     none: "بدون رنگ",
     own: "رنگ دلخواه",
-    ownHint: "یک رنگ دلخواه بسازید",
+    ownHint: "یک رنگ دلخواه بساز",
     red: "قرمز",
     orange: "نارنجی",
     sunflower: "آفتاب‌گردانی",
@@ -289,7 +289,7 @@ export const fa: ComponentWords = {
   accentChoice: { system: "رنگ سیستم" },
   toneChoice: { follow: "مانند رنگ تأکیدی" },
   lineColorChoice: { default: "رنگ پیش‌فرض" },
-  colorChoice: { pick: "یک رنگ انتخاب کنید", reset: "بازنشانی رنگ" },
+  colorChoice: { pick: "یک رنگ انتخاب کن", reset: "بازنشانی رنگ" },
   notice: { dismiss: "پنهان کردن پیام", restore: "نمایش دوبارهٔ پیام‌های پنهان" },
   confirmButton: { delete: "واقعاً حذف شود؟", remove: "واقعاً برداشته شود؟", overwrite: "واقعاً بازنویسی شود؟", wipe: "واقعاً همه پاک شود؟", armed: "برای تأیید دوباره بزن." },
   roleToggle: { off: "خاموش", question: "واقعاً خاموش شود؟", armed: "برای خاموش کردن دوباره بزن." },
@@ -309,7 +309,7 @@ export const fa: ComponentWords = {
     neutral: "خنثی",
     soft: "ملایم",
     strong: "پررنگ",
-    hint: "رنگ پایه به هر سطح ته‌رنگی از رنگ می‌دهد. تا وقتی رنگی جداگانه برایش انتخاب نکنید از رنگ تأکیدی پیروی می‌کند، و شدت تعیین می‌کند چقدر دیده شود.",
+    hint: "رنگ پایه به هر سطح ته‌رنگی از رنگ می‌دهد. تا وقتی رنگی جداگانه برایش انتخاب نکنی از رنگ تأکیدی پیروی می‌کند، و شدت تعیین می‌کند چقدر دیده شود.",
   },
   region: {
     label: "منطقه",
