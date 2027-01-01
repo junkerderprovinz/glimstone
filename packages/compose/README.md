@@ -230,6 +230,23 @@ over it catches them all and passes them to `point`. Every place is in the
 view's own pixels, not in dp. For `GlimSignInScene.Plain` the view draws only
 the background, so the app brings its own card.
 
+On that card the logo turns red when the phone refuses a finger. Show the logo in
+a native `ImageView` and give it a colour filter:
+
+```kotlin
+val cover = Color.argb((red * 0.8f * 255).roundToInt(), 226, 44, 46)
+logo.colorFilter = PorterDuffColorFilter(cover, PorterDuff.Mode.SRC_ATOP)
+```
+
+`red` is how far the logo has turned red. It rises evenly from 0 to 1 in 90 ms,
+stays at 1 until 500 ms and falls evenly back to 0 by 900 ms. Even at 1, a fifth
+of the logo's own colour shows through, so its shapes stay visible.
+
+React Native's `tintColor` can't do this, because it replaces the logo's colours
+instead of mixing red into them. A red copy laid over the logo doesn't work
+either: along the logo's edge, where its pixels are half transparent, the logo's
+own colour shows through as a thin rim.
+
 Set the name in Bree Serif (`bree_serif.ttf` in this library's `res/font`) at a
 size of 43, in a row 45 high. React Native cuts off the bottom of a "p" or a "g"
 when `lineHeight` is under 1.36 times the size. So give the name a `lineHeight`
