@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button, Card, FieldRow, SignInCard, SignInSceneChoice } from "@glimstone/react";
 import { signInTextEn, type SignInScene } from "@glimstone/core";
 import { GLIMSTONE_MARK } from "../signInMark";
+import logo from "../../../.github/assets/logo.svg?url";
 
 // "letmein" signs in, and anything else is refused.
 export default function SignInSceneChoiceBasic() {
@@ -27,7 +28,7 @@ export default function SignInSceneChoiceBasic() {
             <Button label="Sign out" labelKey="signOut" onClick={() => setInside(false)} />
           </div>
         ) : (
-          <SignInCard scene={scene} mark={GLIMSTONE_MARK} appName="GlimStone" text={signInTextEn} reset autoFocus={false} onSignIn={signIn} onAskCode={async () => ({ ok: true })} />
+          <SignInCard scene={scene} mark={GLIMSTONE_MARK} logo={logo} appName="GlimStone" text={signInTextEn} reset autoFocus={false} onSignIn={signIn} onAskCode={async () => ({ ok: true })} />
         )}
       </div>
     </div>

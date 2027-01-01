@@ -3,6 +3,7 @@ package io.github.junkerderprovinz.glimstone
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -36,6 +37,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
@@ -56,12 +60,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import kotlinx.coroutines.launch
 
 /** The typeface of the house's banners, for the app's name on a sign-in screen. */
 val GlimBreeSerif = FontFamily(Font(R.font.bree_serif))
 
 private val Rise = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
 private val Go = CubicBezierEasing(0.6f, 0f, 0.9f, 0.3f)
+
+// The plain card's logo turns REFUSED on a refusal: milliseconds until it is red, starts to fade and
+// has its colours back. A second refusal meanwhile starts over from the red of that moment.
+private const val RED_FULL = 90
+private const val RED_UNTIL = 500
+private const val RED_GONE = 900
+
+/** How much red covers the logo. The rest lets its edges show. */
+private const val RED_SHARE = 0.8f
 
 /**
  * The screen over an app that waits for the phone's own lock, in the picture
@@ -71,8 +85,9 @@ private val Go = CubicBezierEasing(0.6f, 0f, 0.9f, 0.3f)
  * and [onGone] says when nothing is left of it.
  *
  * [hint] is the line under the app's [name], [unlock] the button that asks for
- * the phone's lock again. Each step up of [refusals] shows a refusal in the
- * picture. Without a [mark], or with [GlimSignInScene.Plain], it is a plain card.
+ * the phone's lock again. Each step up of [refusals] shows a refusal: the
+ * picture turns red for about a second and the form shakes. Without a [mark], or
+ * with [GlimSignInScene.Plain], it is a plain card, whose logo does the same.
  */
 @Composable
 fun GlimLockScreen(
@@ -96,7 +111,7 @@ fun GlimLockScreen(
     }
     if (mark == null || scene == GlimSignInScene.Plain) {
         LaunchedEffect(locked) { if (!locked) gone() }
-        PlainLock(name, unlock, onUnlock, hint, mark, modifier)
+        PlainLock(name, unlock, onUnlock, hint, mark, refusals, modifier)
     } else {
         PictureLock(locked, name, unlock, onUnlock, hint, mark, scene, refusals, gone, modifier)
     }
@@ -198,16 +213,29 @@ private fun Modifier.rise(order: Int, reach: Float): Modifier {
 }
 
 @Composable
-private fun PlainLock(name: String, unlock: String, onUnlock: () -> Unit, hint: String?, mark: GlimSignInMark?, modifier: Modifier) {
+private fun PlainLock(name: String, unlock: String, onUnlock: () -> Unit, hint: String?, mark: GlimSignInMark?, refusals: Int, modifier: Modifier) {
     val colors = GlimTheme.colors
+    val motion = GlimTheme.motion
+    val shake = remember { Animatable(0f) }
+    val red = remember { Animatable(0f) }
+    LaunchedEffect(refusals) {
+        if (refusals == 0 || motion == GlimMotion.Off) return@LaunchedEffect
+        launch { shake.shake(motion) }
+        red.animateTo(0f, keyframes {
+            durationMillis = RED_GONE
+            1f at RED_FULL
+            1f at RED_UNTIL
+        })
+    }
     // Touches that miss the card end here instead of reaching the app under it.
     Box(modifier.fillMaxSize().background(colors.stoneGround).pointerInput(Unit) {}.safeDrawingPadding().padding(GlimMetrics.space10), contentAlignment = Alignment.Center) {
         GlimCard(Modifier.widthIn(max = 384.dp).fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(GlimMetrics.space8), Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxWidth().graphicsLayer { translationX = shake.value.dp.toPx() }, Arrangement.spacedBy(GlimMetrics.space8), Alignment.CenterHorizontally) {
                 if (mark != null) {
                     val size = 96.dp * mark.grow
                     val pixels = with(LocalDensity.current) { size.roundToPx() }
-                    Image(remember(mark, pixels) { mark.picture(pixels).asImageBitmap() }, null, Modifier.size(size))
+                    Image(remember(mark, pixels) { mark.picture(pixels).asImageBitmap() }, null, Modifier.size(size),
+                        colorFilter = ColorFilter.tint(Color(REFUSED).copy(alpha = red.value * RED_SHARE), BlendMode.SrcAtop))
                 }
                 GlimText(name, Modifier.semantics { heading() }, step = GlimTextStep.Status, weight = GlimType.strong, textAlign = TextAlign.Center)
                 if (hint != null) GlimText(hint, color = colors.stoneTextSub, textAlign = TextAlign.Center)

@@ -1,6 +1,6 @@
 ## 5.5.2
 
-- No changes for Flutter. The web packages keep long lists smooth in Chromium, and a tall logo fits into the Compose lock screen.
+- No changes for Flutter. The web packages keep long lists smooth in Chromium, the sign-in screens turn red on a wrong password or finger, and a tall logo fits into the Compose lock screen.
 
 ## 5.5.1
 

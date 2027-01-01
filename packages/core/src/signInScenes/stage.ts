@@ -210,11 +210,14 @@ export function runLoop(canvas: HTMLCanvasElement, painter: Painter, { place, co
       f.pointer = at;
       wake();
     },
+    // A still picture is drawn again when the page changes and would show a wave or a refusal for good.
     strike() {
+      if (still) return;
       f.struck = 0;
       wake();
     },
     refuse() {
+      if (still) return;
       f.bad = 0;
       wake();
     },

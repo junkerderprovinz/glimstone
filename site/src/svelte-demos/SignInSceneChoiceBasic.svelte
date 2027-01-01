@@ -2,6 +2,7 @@
   import { Button, Card, FieldRow, SignInCard, SignInSceneChoice } from "@glimstone/svelte";
   import { signInTextEn, type SignInScene } from "@glimstone/core";
   import { GLIMSTONE_MARK } from "../signInMark";
+  import logo from "../../../.github/assets/logo.svg?url";
 
   // "letmein" signs in, and anything else is refused.
   let scene = $state<SignInScene>("paper");
@@ -26,7 +27,7 @@
         <Button label="Sign out" labelKey="signOut" onClick={() => (inside = false)} />
       </div>
     {:else}
-      <SignInCard {scene} mark={GLIMSTONE_MARK} appName="GlimStone" text={signInTextEn} reset autoFocus={false} onSignIn={signIn} onAskCode={async () => ({ ok: true })} />
+      <SignInCard {scene} mark={GLIMSTONE_MARK} {logo} appName="GlimStone" text={signInTextEn} reset autoFocus={false} onSignIn={signIn} onAskCode={async () => ({ ok: true })} />
     {/if}
   </div>
 </div>

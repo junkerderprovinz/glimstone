@@ -13,9 +13,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -37,6 +39,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import kotlin.math.abs
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -128,6 +131,69 @@ class LockScreenTest {
             assertTrue("$scene", still.shot().all().contentEquals(still.shot().all()))
             assertNotEquals("$scene", dark.ground, still.shot().getPixel(195, 216))
         }
+    }
+
+    /** How much redder than green and blue the pixels are, on average. */
+    private fun IntArray.red() = sumOf { maxOf(0.0, Color.red(it) - 1.6 * maxOf(Color.green(it), Color.blue(it))) } / size
+
+    @Test
+    fun aRefusalTurnsThePictureRedAndItsColoursComeBack() {
+        for (scene in pictures) {
+            val view = view(scene).apply { run(4f) }
+            val before = view.shot().all().red()
+            view.refuse()
+            view.run(0.3f)
+            val refused = view.shot().all().red()
+            view.run(4f)
+            assertTrue("$scene: $before, $refused", refused > before + 2)
+            assertEquals("$scene", before, view.shot().all().red(), 0.5)
+        }
+    }
+
+    @Test
+    fun aStillPictureKeepsItsColoursOnARefusal() {
+        for (scene in pictures) {
+            val view = view(scene, reach = 0f)
+            val before = view.shot().all()
+            view.refuse()
+            assertTrue("$scene", before.contentEquals(view.shot().all()))
+        }
+    }
+
+    @Test
+    fun aRefusalReddensTheLogoOfThePlainCardAndShakesItUnlessMotionIsOff() {
+        var refusals by mutableStateOf(0)
+        var motion by mutableStateOf(GlimMotion.Wild)
+        compose.setContent {
+            GlimStoneTheme(dark = true, motion = motion) {
+                Box(Modifier.size(390.dp, 700.dp).testTag("page")) {
+                    GlimLockScreen(true, "BombVault", "Unlock", {}, mark = mark, scene = GlimSignInScene.Plain, refusals = refusals)
+                }
+            }
+        }
+        fun left() = compose.onNodeWithText("BombVault").getUnclippedBoundsInRoot().left.value
+        fun red() = compose.onNodeWithTag("page").captureToImage().asAndroidBitmap().all().red()
+        compose.waitForIdle()
+        val rest = left()
+        val before = red()
+
+        compose.mainClock.autoAdvance = false
+        refusals = 1
+        val places = List(12) {
+            compose.mainClock.advanceTimeBy(32)
+            left()
+        }
+        assertTrue("$places", places.any { abs(it - rest) > 1 })
+        assertTrue("$before, ${red()}", red() > before + 2)
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(rest, left(), 0.1f)
+        assertEquals(before, red(), 0.1)
+
+        motion = GlimMotion.Off
+        refusals = 2
+        compose.mainClock.advanceTimeBy(200)
+        assertEquals(rest, left(), 0.1f)
+        assertEquals(before, red(), 0.1)
     }
 
     @Test

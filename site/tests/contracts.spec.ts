@@ -10749,6 +10749,100 @@ test.describe("SignInSceneChoice", () => {
     });
   }
 
+  for (const scene of SCENES.slice(1)) {
+    test(`[scene-red] ${scene} turns red on a refusal and gets its colours back`, async ({ page }) => {
+      await open(page, "/components/sign-in-scene", { motion: "wild" });
+      await pick(page, scene);
+      await painted(page);
+      await page.waitForTimeout(2500);
+      await password(page).fill("wrong");
+      // Read in the page after each frame, so a slow machine cannot miss the second it lasts.
+      const { before, most, after } = await signIn(page).evaluate(async (el) => {
+        const canvas = el.querySelector<HTMLCanvasElement>(".glim-signin-scene-canvas")!;
+        const red = () => {
+          const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
+          let sum = 0;
+          for (let i = 0; i < data.length; i += 4) if (data[i + 3]! > 128) sum += Math.max(0, data[i]! - 1.6 * Math.max(data[i + 1]!, data[i + 2]!));
+          return sum / (data.length / 4);
+        };
+        const frame = () => new Promise(requestAnimationFrame);
+        const before = red();
+        el.querySelector<HTMLButtonElement>('[data-signin="submit"]')!.click();
+        let most = 0;
+        for (const until = performance.now() + 1000; performance.now() < until; await frame()) most = Math.max(most, red());
+        for (const until = performance.now() + 4000; performance.now() < until && red() > before + 0.5; await frame());
+        return { before, most, after: red() };
+      });
+      expect(most).toBeGreaterThan(before + 2);
+      expect(after).toBeLessThanOrEqual(before + 0.5);
+    });
+  }
+
+  test("[scene-red] the plain card's logo turns red on a refusal and gets its colours back", async ({ page }) => {
+    await open(page, "/components/sign-in-scene", { motion: "wild" });
+    await pick(page, "Plain");
+    const logo = signIn(page).locator(".glim-signin-logo");
+    const shades = async () => {
+      const shot = (await logo.screenshot()).toString("base64");
+      return page.evaluate(async (png) => {
+        const picture = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
+        const g = new OffscreenCanvas(picture.width, picture.height).getContext("2d")!;
+        g.drawImage(picture, 0, 0);
+        const { data } = g.getImageData(0, 0, picture.width, picture.height);
+        let red = 0;
+        for (let i = 0; i < data.length; i += 4) if (data[i]! > 90 && data[i]! > 1.6 * Math.max(data[i + 1]!, data[i + 2]!)) red++;
+        return red / (data.length / 4);
+      }, shot);
+    };
+    expect(await shades()).toBeLessThan(0.05);
+    await password(page).fill("wrong");
+    // Held in the middle, so the picture of it is taken in time.
+    await signIn(page).evaluate(async (el) => {
+      el.querySelector<HTMLButtonElement>('[data-signin="submit"]')!.click();
+      const logo = el.querySelector(".glim-signin-logo")!;
+      while (!logo.getAnimations().length) await new Promise(requestAnimationFrame);
+      for (const a of logo.getAnimations()) {
+        a.pause();
+        a.currentTime = 300;
+      }
+    });
+    expect(await shades()).toBeGreaterThan(0.25);
+    await logo.evaluate((el) => el.getAnimations().forEach((a) => a.finish()));
+    expect(await shades()).toBeLessThan(0.05);
+  });
+
+  for (const scene of SCENES.slice(1)) {
+    test(`[scene-red] at motion off ${scene} keeps its colours`, async ({ page }) => {
+      await open(page, "/components/sign-in-scene", { motion: "off" });
+      await pick(page, scene);
+      await painted(page);
+      const red = () =>
+        signIn(page).evaluate((el) => {
+          const canvas = el.querySelector<HTMLCanvasElement>(".glim-signin-scene-canvas")!;
+          const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
+          let sum = 0;
+          for (let i = 0; i < data.length; i += 4) if (data[i + 3]! > 128) sum += Math.max(0, data[i]! - 1.6 * Math.max(data[i + 1]!, data[i + 2]!));
+          return sum / (data.length / 4);
+        });
+      const before = await red();
+      await password(page).fill("wrong");
+      await signIn(page).getByRole("button", { name: "Sign in" }).click();
+      await expect(signIn(page).getByRole("alert")).toBeVisible();
+      // The reason above the button makes the form taller, and the picture is drawn again for it.
+      await page.waitForTimeout(300);
+      expect(await red()).toBeLessThanOrEqual(before + 0.5);
+    });
+  }
+
+  test("[scene-red] at motion off the plain logo keeps its colours", async ({ page }) => {
+    await open(page, "/components/sign-in-scene", { motion: "off" });
+    await pick(page, "Plain");
+    await password(page).fill("wrong");
+    await signIn(page).getByRole("button", { name: "Sign in" }).click();
+    await expect(signIn(page).getByRole("alert")).toBeVisible();
+    expect(await signIn(page).locator(".glim-signin-logo").evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  });
+
   test("[scene-open] the picture opens over the app, lets presses through and goes", async ({ page }) => {
     await open(page, "/components/sign-in-scene");
     await painted(page);

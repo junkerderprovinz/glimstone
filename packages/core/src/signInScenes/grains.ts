@@ -1,4 +1,4 @@
-import { css, rand, smooth, type Frame, type Painter, type Rgb } from "./stage.ts";
+import { css, mix, rand, smooth, type Frame, type Painter, type Rgb } from "./stage.ts";
 
 interface Grain {
   x: number;
@@ -8,6 +8,8 @@ interface Grain {
   /** Where the grain belongs in the logo, from the logo's middle, as shares of its size. */
   u: number;
   v: number;
+  rgb: Rgb;
+  /** `rgb` as the canvas takes it. */
   colour: string;
   /** The grain's own number between 0 and 1. */
   own: number;
@@ -16,6 +18,8 @@ interface Grain {
 
 /** How many of a hundred grains never settle. */
 const LOOSE = 0.075;
+/** What the grains turn on a refusal. */
+const RED: Rgb = [226, 44, 46];
 
 /** The logo out of thousands of loose grains. The pointer blows them apart, and every key sends a wave through them. */
 export function grains(colours: readonly Rgb[], picture: HTMLImageElement, grow: number): Painter {
@@ -41,8 +45,9 @@ export function grains(colours: readonly Rgb[], picture: HTMLImageElement, grow:
           const own = rand(i);
           const from = phone ? { x: rand(i + 1) * w, y: -40 - rand(i + 2) * h * 0.7 } : { x: -60 - rand(i + 1) * w * 0.6, y: h * rand(i + 2) };
           // Few shades, so that most grains share the colour of the one before them.
-          const colour = css([pixels[i]! & 0xf8, pixels[i + 1]! & 0xf8, pixels[i + 2]! & 0xf8]);
-          for (const loose of own < LOOSE ? [false, true] : [false]) all.push({ ...from, vx: 0, vy: 0, u: x / n - 0.5, v: y / n - 0.5, colour, own, loose });
+          const rgb: Rgb = [pixels[i]! & 0xf8, pixels[i + 1]! & 0xf8, pixels[i + 2]! & 0xf8];
+          const colour = css(rgb);
+          for (const loose of own < LOOSE ? [false, true] : [false]) all.push({ ...from, vx: 0, vy: 0, u: x / n - 0.5, v: y / n - 0.5, rgb, colour, own, loose });
         }
       }
       all.sort((a, b) => (a.colour < b.colour ? -1 : 1));
@@ -50,9 +55,10 @@ export function grains(colours: readonly Rgb[], picture: HTMLImageElement, grow:
 
     paint(f: Frame) {
       const { g, w, h, s, dt, dark, at, pointer, reach, struck, bad, away, phone, still, wall } = f;
+      const red = 0.85 * (1 - smooth(0.7, 1.4, bad));
       const glow = g.createRadialGradient(at.x, at.y, 0, at.x, at.y, at.r * 2.4);
-      glow.addColorStop(0, css(dark ? c2 : c3, (dark ? 0.34 : 0.26) * (1 - smooth(0.4, 1, away))));
-      glow.addColorStop(1, css(c2, 0));
+      glow.addColorStop(0, css(mix(dark ? c2 : c3, RED, red), (dark ? 0.34 : 0.26) * (1 - smooth(0.4, 1, away))));
+      glow.addColorStop(1, css(mix(c2, RED, red), 0));
       g.fillStyle = glow;
       g.fillRect(0, 0, w, h);
 
@@ -114,7 +120,10 @@ export function grains(colours: readonly Rgb[], picture: HTMLImageElement, grow:
           q.y = h - 4;
           q.vy = 0;
         }
-        if (q.colour !== ink) g.fillStyle = ink = q.colour;
+        if (q.colour !== ink) {
+          ink = q.colour;
+          g.fillStyle = red ? css(mix(q.rgb, RED, red)) : ink;
+        }
         g.globalAlpha = (q.loose ? 1 - t : 1) * (away ? 1 - smooth(0.35 + q.own * 0.3, 1.1, away) : 1);
         // A grain is a little larger than its cell, so the logo shows no grid.
         const side = (size / rows) * (q.loose ? 1.05 - t * 0.6 : 1.3);

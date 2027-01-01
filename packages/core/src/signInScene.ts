@@ -147,6 +147,14 @@ const SHAKE: Keyframe[] = [
   { offset: 0.9, transform: "translateX(-3px)" },
 ];
 
+/** Turns a logo of any colours red and keeps its light and dark. */
+const RED = "grayscale(1) contrast(.6) brightness(.6) sepia(1) hue-rotate(-50deg) saturate(8)";
+
+const REDDEN: Keyframe[] = [
+  { offset: 0.1, filter: RED },
+  { offset: 0.55, filter: RED },
+];
+
 /** The sheets of the logo slip apart on a refusal, each from the middle one its own way. */
 function slip(off: number, reach: number): Keyframe[] {
   const by = off * reach;
@@ -154,6 +162,29 @@ function slip(off: number, reach: number): Keyframe[] {
     { offset: 0.3, transform: `rotate(${by * 4}deg) translateX(${by * 4}%)` },
     { offset: 0.6, transform: `rotate(${by * -2.4}deg)` },
   ];
+}
+
+/** How far the page's motion level lets things move, 0 where nothing may. */
+const reachOf = (page: HTMLElement) => parseFloat(getComputedStyle(page).getPropertyValue("--motion-signin-reach")) || 0;
+
+function onRefusal(flow: Pick<SignInFlow, "state" | "subscribe">, refuse: () => void): () => void {
+  let seen = flow.state().refusal?.count;
+  return flow.subscribe(() => {
+    const count = flow.state().refusal?.count;
+    if (count !== undefined && count !== seen) refuse();
+    seen = count;
+  });
+}
+
+const shakeForm = (page: HTMLElement) => page.querySelector(".glim-signin-form")?.animate(SHAKE, 420);
+
+/** A refusal on the plain card, whose logo stands on the card itself. */
+function refusePlain(page: HTMLElement): void {
+  if (!reachOf(page)) return;
+  shakeForm(page);
+  const logo = page.querySelector(".glim-signin-logo");
+  logo?.animate(SHAKE, 420);
+  logo?.animate(REDDEN, 900);
 }
 
 /** Whether the flow has just let the person in, or is about to. */
@@ -207,11 +238,12 @@ function openWay(page: HTMLElement, stage: HTMLElement, box: DOMRect, scene: Dra
 /**
  * Draws the scene behind the card on `page`, the card's outermost element, and
  * returns the function that takes it away. Call that one while the card goes:
- * where the flow has let the person in, the way into the app opens.
+ * where the flow has let the person in, the way into the app opens. The plain
+ * card has no scene and only answers a refusal.
  */
 export function stageSignIn(page: HTMLElement, flow: Pick<SignInFlow, "state" | "subscribe">, scene: SignInScene | undefined, mark: SignInMark | undefined): () => void {
   const drawn = drawnScene(scene, mark);
-  if (!drawn) return () => {};
+  if (!drawn) return onRefusal(flow, () => refusePlain(page));
   const framed = frameMark(mark!);
   const canvas = element("canvas", "glim-signin-scene-canvas");
   const logo = logoOf(drawn, framed);
@@ -238,17 +270,16 @@ export function stageSignIn(page: HTMLElement, flow: Pick<SignInFlow, "state" | 
   const onStand = ({ x, y, r }: Spot) => {
     Object.assign(logo.style, { left: `${x - r}px`, top: `${y - r}px`, width: `${r * 2}px`, height: `${r * 2}px` });
   };
-  const reachNow = () => parseFloat(getComputedStyle(page).getPropertyValue("--motion-signin-reach")) || 0;
 
   function start() {
     loop?.stop();
-    reach = reachNow();
+    reach = reachOf(page);
     loop = runLoop(canvas, painter!, { place, colours, reach, onStand });
   }
   /** The theme, the ground tone and the motion level all live on the root element. */
   function refresh() {
     if (!painter) return;
-    if (reachNow() === reach) loop!.relay();
+    if (reachOf(page) === reach) loop!.relay();
     else start();
   }
 
@@ -279,9 +310,9 @@ export function stageSignIn(page: HTMLElement, flow: Pick<SignInFlow, "state" | 
 
   let was = flow.state();
   let inside = false;
+  const unwatchRefusals = onRefusal(flow, refuse);
   const unsubscribe = flow.subscribe(() => {
     const now = flow.state();
-    if (now.refusal && now.refusal.count !== was.refusal?.count) refuse();
     if (now.busy !== was.busy) inside = entering(was, now);
     was = now;
   });
@@ -289,13 +320,14 @@ export function stageSignIn(page: HTMLElement, flow: Pick<SignInFlow, "state" | 
   function refuse() {
     loop?.refuse();
     if (!reach) return;
-    page.querySelector(".glim-signin-form")?.animate(SHAKE, 420);
+    shakeForm(page);
     const sheets = [...logo.querySelectorAll(".glim-signin-scene-sheet")];
     sheets.forEach((sheet, n) => sheet.animate(slip(n - (sheets.length - 1) / 2, reach), { duration: 500, delay: n * 35, easing: "ease-out" }));
   }
 
   return () => {
     gone = true;
+    unwatchRefusals();
     unsubscribe();
     on.abort();
     resized.disconnect();

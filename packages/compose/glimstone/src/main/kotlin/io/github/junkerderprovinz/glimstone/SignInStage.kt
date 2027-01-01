@@ -114,4 +114,7 @@ internal fun mix(a: Int, b: Int, t: Float): Int {
     return Color.rgb(part(Color.red(a), Color.red(b)), part(Color.green(a), Color.green(b)), part(Color.blue(a), Color.blue(b)))
 }
 
+/** What the particles and the plain card's logo turn on a refusal. */
+internal val REFUSED = Color.rgb(226, 44, 46)
+
 internal fun Int.fade(alpha: Float): Int = (this and 0xFFFFFF) or ((unit(alpha) * 255).roundToInt() shl 24)

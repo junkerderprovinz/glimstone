@@ -900,7 +900,7 @@ The sign-in page has four screens. In three of them the app's logo stands large 
 - **The logo stands on the left and the form on the right in every language**, since the picture is not a reading order. From 700 pixels down the form stands at the bottom, under the logo.
 - **The app's name is set in Bree Serif**, the typeface of the house's banners, large above the fields. It starts at the fields' edge on a wide page and is centred on a narrow one. An app that does not load Bree Serif gets the house font.
 - **The ground stays the page's own** in light, dark and OLED. In the paper cut the outermost sheet is that ground, and the form stands on it.
-- **Every key sends a small wave through the picture, and a refusal shakes the form**, along with the button that shakes in every sign-in card. For about a second the paper and the glass turn red, the sheets of the logo slip apart, and the particles fall and come back.
+- **Every key sends a small wave through the picture, and a refusal shakes the form**, along with the button that shakes in every sign-in card. For about a second the picture turns red. The sheets of the logo slip apart, and the particles fall red and get their colours back as they return. The plain card has no picture, so its logo turns red and shakes with the form. At motion off nothing of this shows, and the reason above the button says enough.
 - **A sign-in opens the way into the app.** The picture stays over the app for about a second and gives it free: the hole in the paper grows, the particles blow away, the glass flies past. Nothing waits for it, because the app is already there and takes clicks and keys. An app does nothing for this but take the card out of the page once the person is in. A window bar stays where it is and only the page under it comes up.
 - **`--motion-signin-reach` says how far the picture answers the pointer**, 1 at subtle and more above it. At off and under reduced motion the picture stands still from the first frame, and the app appears without the opening.
 - **The picture rests after three minutes** without a key or a movement of the pointer, and goes on with the next one. A login page stays open for days on some screens.
@@ -919,7 +919,7 @@ What an app brings is one `SignInMark`: the logo as SVG with its paper sheets ma
 - [ ] The logo still under the pointer in all three pictures, with the layers around it moving.
 - [ ] Nothing of the picture over the fields at 1920, 1280, 760 and 390 pixels, in the code step and in the reset form.
 - [ ] Light, dark and OLED, each with the page's own ground.
-- [ ] A wrong password shows in the picture and shakes the form, and the reason stands above Sign in.
+- [ ] A wrong password turns the picture red, or the logo on the plain card, and shakes the form, and the reason stands above Sign in.
 - [ ] A sign-in opens the way into the app, and the app takes a click at once.
 - [ ] A still picture at motion off and under reduced motion.
 
@@ -929,7 +929,7 @@ A phone app that waits for the phone's own lock (fingerprint, face or PIN) shows
 
 - **The form is the app's name, one line and one button.** The line says that the app is locked, and the button asks for the phone's lock again after somebody has closed its window. The phone draws the fingerprint window itself, so the app has no field and no reason text.
 - **The finger takes the pointer's place.** Picture and logo react while it is down, and the picture settles once it lifts. A press of the button sends the small wave that a key sends on the web.
-- **The picture shows a refusal only when the phone turned somebody away**, such as a finger the phone does not know. Closing the phone's window changes nothing.
+- **The picture, or the plain card, shows a refusal only when the phone turned somebody away**, such as a finger the phone does not know. Closing the phone's window changes nothing.
 - **The lock lies over the app and comes before its first frame.** No content shows for a moment and then disappears. Once it opens, the app under it takes touches at once.
 - **The choice stands on the Look page here too**, as `GlimSignInSceneChoice`, and is kept on the phone. Security has the switch for the lock, and the picture belongs to how the app looks. It is the same field, and its picture stands upright like the screen it shows. `grains` is the default here too.
 - **The same `SignInMark` values serve both**: the logo with its sheets, its middle and the five colours come from the app's web page.

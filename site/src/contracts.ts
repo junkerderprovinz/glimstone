@@ -1176,6 +1176,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "scene-phone", when: "The page is narrower than 700 pixels", then: "The form stands at the bottom, the logo above it shrinks to the room that is left, and a form taller than the page scrolls." },
       { id: "scene-clear", when: "The picture stands still", then: "Nothing of it lies under the name, the fields or the buttons." },
       { id: "scene-refused", when: "The app refuses a password", then: "The form shakes once with the picture. At motion off nothing moves." },
+      { id: "scene-red", when: "The app refuses a password", then: "For about a second the picture turns red, and on the plain card the logo does. Then the colours come back. At motion off they stay as they are." },
       { id: "scene-open", when: "The app lets the person in and takes the card away", then: "The picture opens over the app, lets every press through and is gone within two seconds. The copy of the form in it holds no password." },
       { id: "scene-bar", when: "The app has a window bar beside its page", then: "The bar stands still, and only the page under it comes up." },
       { id: "scene-still", when: "Motion is off, or the system asks for reduced motion", then: "The picture is there at once and never changes, and the app replaces it without a way in between." },

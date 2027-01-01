@@ -91,11 +91,14 @@ class GlimSignInSceneView(context: Context) : View(context) {
 
     /** Sends a small wave through the picture, for a key or a press of the button. */
     fun strike() {
+        // A still picture is drawn again when its place changes and would show the wave for good.
+        if (frame.still) return
         frame.struck = 0f
         wake()
     }
 
     fun refuse() {
+        if (frame.still) return
         frame.bad = 0f
         wake()
     }

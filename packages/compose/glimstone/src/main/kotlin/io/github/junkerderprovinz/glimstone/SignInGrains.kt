@@ -62,9 +62,11 @@ internal class GrainsPainter(private val mark: GlimSignInMark) : SignInPainter {
     }
 
     override fun paint(canvas: Canvas, f: SignInFrame) {
+        val red = 0.85f * (1 - smooth(0.7f, 1.4f, f.bad))
         val wideGlow = f.r * 2.4f
-        val middle = if (f.dark) mark.colours[2].fade(0.34f) else mark.colours[3].fade(0.26f)
-        glow.shader = RadialGradient(f.x, f.y, wideGlow, middle, mark.colours[2].fade(0f), Shader.TileMode.CLAMP)
+        val edge = mix(mark.colours[2], REFUSED, red)
+        val middle = if (f.dark) edge.fade(0.34f) else mix(mark.colours[3], REFUSED, red).fade(0.26f)
+        glow.shader = RadialGradient(f.x, f.y, wideGlow, middle, edge.fade(0f), Shader.TileMode.CLAMP)
         glow.alpha = ((1 - smooth(0.4f, 1f, f.away)) * 255).roundToInt()
         canvas.drawRect(0f, 0f, f.w, f.h, glow)
 
@@ -73,20 +75,20 @@ internal class GrainsPainter(private val mark: GlimSignInMark) : SignInPainter {
         val side = f.r * 2 * mark.grow / rows
         // A grain is a little larger than its cell, so the logo shows no grid.
         ink.strokeWidth = side * 1.3f
-        if (f.away == 0f) drawSettled(canvas, side * 0.65f)
+        if (f.away == 0f) drawSettled(canvas, side * 0.65f, red)
         for (i in (if (f.away == 0f) settled else 0) until count) {
             val t = if (i < settled) 0f else stream(i, f)
             val width = if (i < settled) side * 1.3f else side * (1.05f - t * 0.6f)
             val left = if (f.away == 0f) 1f else 1 - smooth(0.35f + own[i] * 0.3f, 1.1f, f.away)
             if (left <= 0f) continue
-            ink.color = colour[i].fade((1 - t) * left)
+            ink.color = mix(colour[i], REFUSED, red).fade((1 - t) * left)
             ink.strokeWidth = width
             canvas.drawPoint(x[i] + width / 2, y[i] + width / 2, ink)
         }
     }
 
     /** Draws the grains at rest with one call for each colour. */
-    private fun drawSettled(canvas: Canvas, half: Float) {
+    private fun drawSettled(canvas: Canvas, half: Float, red: Float) {
         var from = 0
         while (from < settled) {
             var to = from
@@ -95,7 +97,7 @@ internal class GrainsPainter(private val mark: GlimSignInMark) : SignInPainter {
                 points[to * 2 + 1] = y[to] + half
                 to++
             }
-            ink.color = colour[from]
+            ink.color = mix(colour[from], REFUSED, red)
             canvas.drawPoints(points, from * 2, (to - from) * 2, ink)
             from = to
         }

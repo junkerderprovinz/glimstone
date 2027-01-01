@@ -3,6 +3,7 @@ import { ref } from "vue";
 import { Button, Card, FieldRow, SignInCard, SignInSceneChoice } from "@glimstone/vue";
 import { signInTextEn, type SignInScene } from "@glimstone/core";
 import { GLIMSTONE_MARK } from "../signInMark";
+import logo from "../../../.github/assets/logo.svg?url";
 
 // "letmein" signs in, and anything else is refused.
 const scene = ref<SignInScene>("paper");
@@ -26,7 +27,7 @@ async function signIn({ password }: { password: string }) {
       <div v-if="inside" class="scene-demo-app">
         <Button label="Sign out" label-key="signOut" @click="inside = false" />
       </div>
-      <SignInCard v-else :scene="scene" :mark="GLIMSTONE_MARK" app-name="GlimStone" :text="signInTextEn" reset :auto-focus="false" :on-sign-in="signIn" :on-ask-code="async () => ({ ok: true })" />
+      <SignInCard v-else :scene="scene" :mark="GLIMSTONE_MARK" :logo="logo" app-name="GlimStone" :text="signInTextEn" reset :auto-focus="false" :on-sign-in="signIn" :on-ask-code="async () => ({ ok: true })" />
     </div>
   </div>
 </template>
