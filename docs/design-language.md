@@ -1913,8 +1913,13 @@ A fortress is every app of one household joined with the same twelve words, the 
 
 ## A phone app's settings
 
-A phone app opens its settings from the gear at the end of every main page's head ("The head of a page"). The page has the same cards in the same order, each in its own rainbow position: Language, This device, Appearance, Motion, the forms of the product this app is not, Problems?, About, and the Danger zone.
+A phone app opens its settings from the gear at the end of every main page's head ("The head of a page"). The first screen is titled "Settings" and lists the pages and nothing else, one tile each in a column across the width. A tap on a tile opens its page with the cards. On a tablet or a phone held sideways, where both fit, the column stays beside the page.
 
+- **A tile looks like one of `SettingsNav` with cards** ("The settings navigation"). It has a card's surface, is at least 48px high, and holds a 20px glyph, the name on up to two lines and a chevron at its end. In the browser the glyph is muted, because the coloured glyphs of the sidebar stand next to it. A phone has no sidebar, so the glyph takes the accent, or its rainbow position in rainbow mode.
+- **The name stands alone.** No line under it explains the page. What waits on a page shows between the name and the chevron: a badge such as "Open" for something that still has to be set up, a dot for something new.
+- **The tiles keep the web's order and names, with no headings between them.** A page that makes sense only in the browser is left out. Pages that only the phone app has, such as the place its own backups go to, come before them.
+- **A page is titled with the name of its tile**, and the arrow before the title leads back to the tiles, scrolled to where they were.
+- **A card stands on the page where the web keeps the same thing.** Each card has its own rainbow position.
 - **Language is a row, not a picker.** The row shows the flag and the name of the language in use. A tap opens a page that lists every language as a card with its flag, and a check marks the one in use. A phone has no room for a dropdown of forty languages.
 - **This device names the phone.** One field, with the phone's model as its placeholder, saved when it loses focus. The Instances page of every instance in the group shows this name, and the app announces itself again when it changes.
 - **Appearance follows an instance until it is set here.** A switch at the top says whether the app takes its look from an instance, such as the default one or the first server in the list. A line under the switch says which is the case. While the app follows, the options below are dimmed but still pressable, and a press makes the look the phone's own and turns the switch off. The switch shelves and restores the phone's own look as "A switch that puts something away" describes. Motion, disco and the language belong to the phone and never follow.
@@ -1922,7 +1927,7 @@ A phone app opens its settings from the gear at the end of every main page's hea
 - **The other forms of the product** are README buttons ("The App tab"), and only the forms that exist and that this app is not.
 - **Problems? holds a report** with the app's version, the platform, the language and the look. It never contains an address, a name or a secret. Its Copy report button reads Report copied for a moment after a press.
 - **About is the About card**, titled About this app, showing the app's own version with a link to the app's privacy policy under it. Coffee, PayPal and crypto each open a sheet in the app ("The coffee and PayPal windows").
-- **The Danger zone comes last, with one button.** It is quiet, with a glyph and no red, because the question it asks is the warning. It removes every server or every connection, and leaving a group alone is on the pairing page.
+- **The Danger zone comes last on its page, with one button.** It is quiet, with a glyph and no red, because the question it asks is the warning. It removes every server or every connection, and leaving a group alone is on the pairing page.
 - **A touch screen answers every press.** Nothing hovers under a finger, so a control dims while it is held, and a README button lights in its brand colour until the finger lifts. Nothing stays lit at rest. A long press on a button counts as a slow tap and opens no link menu.
 
 ## Reordering by dragging

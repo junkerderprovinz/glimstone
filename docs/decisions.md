@@ -1033,3 +1033,9 @@ The sign-in page was the plain card in every app. CashCalibur tried several pict
 The phone apps' lock screens carry the same pictures. The web's pictures need a browser, and a web view over an app that is still starting would show an empty page first. So the Compose package draws them on Android's own canvas, in a plain view that the React Native apps can host as well. One drawing for both keeps the three phone apps alike. A draft had the choice of the picture on the phone's security page, and Junker moved it to the settings of the look: „passt so aber das gehölrt zum aussehen nicht zur sisherheit“ (2026-12-31).
 
 In the first drafts the logo itself leaned towards the pointer, the sheets had thin outlines and a paper grain, and shards drifted over the fields. All of that went: the logo rests, the layers around it move, and the form stays clear. The name of the motion token has `signin` in it because `--motion-scene-dur` and `--motion-scene-hop` already belong to the pictures in the cards.
+
+## A phone app's settings: a column of plain tiles
+
+The rule asked for one long page with every card on it. BombVault's phone app was drawn anew with a list of pages, and Junker wanted to see ArrowLoop in the old and the new design side by side before it became a rule. That comparison went through ten rounds and was approved on 2026-12-27. Asked whether the new design should go into the apps, Junker had said yes and added „auch in GS oder?“ (2026-12-21).
+
+KnightLoader put group headings over its six tiles for a while, and Junker turned them down: „wieso sind in der app die einstellungen wiedergruppiert? was soll das?“ (2026-12-22). In the browser the column of tiles has none either. The accent on the glyphs comes from a note on the third round of the comparison.
