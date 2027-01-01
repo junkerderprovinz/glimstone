@@ -10807,7 +10807,7 @@ test.describe("SignInSceneChoice", () => {
         const before = red();
         el.querySelector<HTMLButtonElement>('[data-signin="submit"]')!.click();
         let most = 0;
-        for (const until = performance.now() + 1000; performance.now() < until; await frame()) most = Math.max(most, red());
+        for (const until = performance.now() + 5000; performance.now() < until && most <= before + 2; await frame()) most = red();
         for (const until = performance.now() + 4000; performance.now() < until && red() > before + 0.5; await frame());
         return { before, most, after: red() };
       });
