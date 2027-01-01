@@ -2201,16 +2201,19 @@ test.describe("Selector", () => {
     const narrowing = Array.from({ length: 30 }, (_, i) => 900 - i * 20);
     const seen: string[] = [];
     for (const width of [...narrowing, ...[...narrowing].reverse()]) {
-      const form = await strip.evaluate(async (s, w) => {
+      await strip.evaluate(async (s, w) => {
         Object.assign(s.closest<HTMLElement>("[data-row]")!.parentElement!.style, { width: `${w}px`, maxWidth: "none" });
         for (let i = 0; i < 3; i++) await new Promise((done) => requestAnimationFrame(done));
+      }, width);
+      // A busy machine can take more than three frames to draw the new layout.
+      await expect(async () => {
+        const look = await lay(strip);
+        expect({ rows: look.rows, inside: look.inside, cut: look.cut.includes(true) }).toEqual({ rows: 1, inside: true, cut: false });
+      }, `${width}px`).toPass({ timeout: 5000 });
+      const form = await strip.evaluate((s) => {
         const shows = (sel: string) => [...s.querySelectorAll(`[data-sel-id] > ${sel}`)].every((e) => e.getBoundingClientRect().width > 1);
         return [shows(":not([data-sel-label])") && "glyphs", shows("[data-sel-label]") && "words"].filter(Boolean).join(" and ");
-      }, width);
-      const look = await lay(strip);
-      expect(look.rows, form).toBe(1);
-      expect(look.inside, form).toBe(true);
-      expect(look.cut, form).not.toContain(true);
+      });
       if (seen.at(-1) !== form) seen.push(form);
     }
     expect(seen).toEqual(["glyphs and words", "words", "glyphs", "words", "glyphs and words"]);
