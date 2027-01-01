@@ -26,7 +26,7 @@ export const lt: NotifyCardText = {
     healthchecks: "Healthchecks"
   },
   kindHints: {
-    unraid: "Siunčia į pačios Unraid pranešimų sistemą (kuri gali persiųsti į Pushover, el.",
+    unraid: "Siunčia į pačios Unraid pranešimų sistemą (kuri gali persiųsti į Pushover, el. paštą, Discord, …).",
     ntfy: "Adresas baigiasi tavo tema, pavyzdžiui, https://ntfy.sh/my-topic. Raktas reikalingas tik apsaugotai temai.",
     gotify: "Sukurk programą Gotify ir įklijuok čia jos raktą. Prioritetai yra nuo 0 iki 10, o Gotify Android programa 8 ir daugiau laiko aukštu.",
     apprise: "Nukreipk į savo Apprise API konteinerio /notify/<key> galinį tašką, kad paskleistum į daugiau nei 100 jo paslaugų (Telegram, Pushover, Signal, …). Žymos nukreipia į to rakto tikslų poaibį. Palik tuščią visiems.",

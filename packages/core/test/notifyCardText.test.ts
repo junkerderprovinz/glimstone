@@ -38,6 +38,12 @@ for (const lang of languages) {
     for (const [key, value] of source) assert.deepEqual(placeholders(t.get(key)!), placeholders(value), `${lang}.${key}`);
   });
 
+  test(`${lang}: every bracket closes`, async () => {
+    for (const [key, value] of strings(await table(lang))) {
+      assert.equal([...value.matchAll(/[(（]/g)].length, [...value.matchAll(/[)）]/g)].length, `${lang}.${key}: ${value}`);
+    }
+  });
+
   test(`${lang}: no long dash between words, and no app's name`, async () => {
     const all = JSON.stringify(await table(lang));
     assert.ok(![...all].some((c) => DASHES.includes(c.codePointAt(0)!)));
