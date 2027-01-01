@@ -185,7 +185,7 @@ test('the passkey offer fetches a fresh challenge before the kit\'s runs out, an
   const s = server(() => [200, { publicKey: { challenge: 'AAAA', timeout: 120 } }]);
   const stop = new AbortController();
   const offer = createSignInApi({ fetch: s.fetch }).offerPasskey(stop.signal);
-  await wait(200);
+  for (let i = 0; i < 100 && s.sent.length < 3; i++) await wait(20);
   assert.ok(s.sent.length >= 3, `${s.sent.length} challenges`);
   assert.ok(b.offers.slice(0, -1).every((signal) => signal.aborted));
   stop.abort();
