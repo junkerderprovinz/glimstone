@@ -22,6 +22,8 @@ const pages = [...readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8
 test("[twins-markup] every demo draws the same markup in React, Vue, Solid and Svelte", async ({ page }, info) => {
   test.skip(info.project.metadata.fw !== "react", "The React runs compare all four");
   test.setTimeout(pages.length * 6_000);
+  // A demo with the time of day would differ where the minute turns between two twins.
+  await page.clock.setFixedTime(new Date("2026-12-18T10:30:00"));
   const differ: string[] = [];
   for (const path of pages) {
     await page.goto(`/#${path}`);
