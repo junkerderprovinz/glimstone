@@ -39,6 +39,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowSystemClock
+import java.time.Duration
 import kotlin.math.abs
 
 @RunWith(RobolectricTestRunner::class)
@@ -137,6 +139,24 @@ class LockScreenTest {
             val still = view(scene, reach = 0f)
             assertTrue("$scene", still.shot().all().contentEquals(still.shot().all()))
             assertNotEquals("$scene", dark.ground, still.shot().getPixel(195, 216))
+        }
+    }
+
+    @Test
+    fun thePictureMovesOnUnderADraggedFinger() {
+        for (scene in pictures) {
+            val view = view(scene).apply { run(4f) }
+            val canvas = Canvas(Bitmap.createBitmap(390, 800, Bitmap.Config.ARGB_8888))
+            // Android hands over the finger's moves right before it draws the frame.
+            fun frame() {
+                ShadowSystemClock.advanceBy(Duration.ofMillis(16))
+                view.point(120f, 216f)
+                view.draw(canvas)
+            }
+            frame()
+            val before = view.shot().all()
+            repeat(20) { frame() }
+            assertFalse("$scene", before.contentEquals(view.shot().all()))
         }
     }
 
