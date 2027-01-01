@@ -10749,6 +10749,44 @@ test.describe("SignInSceneChoice", () => {
     });
   }
 
+  test("[scene-steady] the button stays in sight from the press to the refusal", async ({ page }) => {
+    await open(page, "/components/sign-in-scene", { motion: "wild" });
+    await painted(page);
+    // The form has come in by then.
+    await page.waitForTimeout(2000);
+    await password(page).fill("wrong");
+    // Read in the page after each frame, so a slow machine cannot miss the moment.
+    const faintest = await signIn(page).evaluate(async (el) => {
+      const button = () => el.querySelector<HTMLElement>('[data-signin="submit"]')!;
+      const shown = () => {
+        let part = 1;
+        for (let at = button(); at !== el; at = at.parentElement!) part *= Number(getComputedStyle(at).opacity);
+        return part;
+      };
+      button().click();
+      let least = 1;
+      for (const until = performance.now() + 1200; performance.now() < until; ) {
+        await new Promise(requestAnimationFrame);
+        least = Math.min(least, shown());
+      }
+      return least;
+    });
+    await expect(signIn(page).getByRole("alert")).toBeVisible();
+    expect(faintest).toBe(1);
+  });
+
+  test("[scene-steady] a new step of the form still comes in", async ({ page }) => {
+    await open(page, "/components/sign-in-scene", { motion: "wild" });
+    await painted(page);
+    await page.waitForTimeout(2000);
+    const rises = await signIn(page).evaluate(async (el) => {
+      el.querySelector<HTMLElement>('[data-signin="forgot"]')!.click();
+      while (!el.querySelector('[data-signin="set-password"]')) await new Promise(requestAnimationFrame);
+      return el.querySelector(".glim-signin-form")!.getAnimations({ subtree: true }).some((a) => "animationName" in a && a.animationName === "glim-signin-rise");
+    });
+    expect(rises).toBe(true);
+  });
+
   for (const scene of SCENES.slice(1)) {
     test(`[scene-red] ${scene} turns red on a refusal and gets its colours back`, async ({ page }) => {
       await open(page, "/components/sign-in-scene", { motion: "wild" });

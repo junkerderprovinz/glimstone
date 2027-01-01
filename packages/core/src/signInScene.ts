@@ -3,7 +3,7 @@
 // `stageSignIn`, which draws the picture, answers the pointer and every key, and
 // opens the way into the app once the card goes.
 
-import type { SignInFlow, SignInState } from "./signIn.ts";
+import { signInStage, type SignInFlow, type SignInState } from "./signIn.ts";
 import { glass } from "./signInScenes/glass.ts";
 import { grains } from "./signInScenes/grains.ts";
 import { frameMark, loadPicture, MARK_SIZE, type FramedMark, type SignInMark } from "./signInScenes/mark.ts";
@@ -187,6 +187,15 @@ function refusePlain(page: HTMLElement): void {
   logo?.animate(REDDEN, 900);
 }
 
+/**
+ * Lets a part that joined the form stand at once. A button is a new element
+ * each time the box for its tip comes or goes, and would fade in again.
+ */
+function settle(part: Node): void {
+  if (!(part instanceof Element)) return;
+  for (const a of part.getAnimations()) if (a instanceof CSSAnimation && a.animationName === "glim-signin-rise") a.cancel();
+}
+
 /** Whether the flow has just let the person in, or is about to. */
 function entering(was: SignInState, now: SignInState): boolean {
   const works = (s: SignInState) => s.busy === "signIn" || s.busy === "passkey" || s.busy === "setPassword";
@@ -291,7 +300,13 @@ export function stageSignIn(page: HTMLElement, flow: Pick<SignInFlow, "state" | 
 
   const resized = new ResizeObserver(() => loop?.relay());
   resized.observe(stage);
-  const reshaped = new MutationObserver(() => loop?.relay());
+  let step = signInStage(flow.state());
+  const reshaped = new MutationObserver((changes) => {
+    const now = signInStage(flow.state());
+    if (now === step) changes.forEach(({ addedNodes }) => addedNodes.forEach(settle));
+    step = now;
+    loop?.relay();
+  });
   reshaped.observe(card, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   const styled = new MutationObserver(refresh);
   styled.observe(document.documentElement, { attributes: true });

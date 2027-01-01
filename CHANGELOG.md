@@ -24,6 +24,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 - **A tall logo stays whole in the picture of particles** on a narrow sign-in page, on a phone's lock screen and in the small picture of its picker. The hilt of KnightLoader's sword was cut off at the top.
 - **With motion off, the stained glass stayed red after a wrong password.** It keeps its colours now.
+- **The sign-in button no longer vanishes when you press it.** On the three screens with a picture it faded in anew on the press, and once more when the answer came.
 
 ## 5.5.1 - 2026-12-31
 
