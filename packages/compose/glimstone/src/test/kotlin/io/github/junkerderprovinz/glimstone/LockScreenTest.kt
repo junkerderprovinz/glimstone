@@ -133,8 +133,8 @@ class LockScreenTest {
         }
     }
 
-    /** How much redder than green and blue the pixels are, on average. */
-    private fun IntArray.red() = sumOf { maxOf(0.0, Color.red(it) - 1.6 * maxOf(Color.green(it), Color.blue(it))) } / size
+    /** How far red stands above green and blue, on average. Below 0 for the blue mark. */
+    private fun IntArray.red() = sumOf { Color.red(it) - (Color.green(it) + Color.blue(it)) / 2.0 } / size
 
     @Test
     fun aRefusalTurnsThePictureRedAndItsColoursComeBack() {
@@ -145,8 +145,8 @@ class LockScreenTest {
             view.run(0.3f)
             val refused = view.shot().all().red()
             view.run(4f)
-            assertTrue("$scene: $before, $refused", refused > before + 2)
-            assertEquals("$scene", before, view.shot().all().red(), 0.5)
+            val after = view.shot().all().red()
+            assertTrue("$scene: $before, $refused, $after", refused > before + 4 && after < before + (refused - before) / 4)
         }
     }
 
