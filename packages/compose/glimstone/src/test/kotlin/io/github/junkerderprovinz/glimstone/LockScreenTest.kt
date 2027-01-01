@@ -61,7 +61,14 @@ class LockScreenTest {
         form(24f, 560f)
     }
 
-    private fun GlimSignInSceneView.run(seconds: Float) = repeat((seconds * 60).toInt()) { tick(1 / 60f) }
+    /** Draws every frame, since the grains move on as they are painted. */
+    private fun GlimSignInSceneView.run(seconds: Float) {
+        val canvas = Canvas(Bitmap.createBitmap(390, 800, Bitmap.Config.ARGB_8888))
+        repeat((seconds * 60).toInt()) {
+            tick(1 / 60f)
+            paint(canvas)
+        }
+    }
 
     private fun GlimSignInSceneView.shot() = Bitmap.createBitmap(390, 800, Bitmap.Config.ARGB_8888).also { paint(Canvas(it)) }
 
