@@ -1,3 +1,7 @@
+## 5.5.3
+
+- No changes for Flutter. The web packages keep to one form of address in each language, and the sign-in picture follows a dragged finger.
+
 ## 5.5.2
 
 - No changes for Flutter. The web packages keep long lists smooth in Chromium, the sign-in screens turn red on a wrong password or finger, and a tall logo fits into the Compose lock screen.
