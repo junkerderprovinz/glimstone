@@ -894,6 +894,7 @@ The sign-in page has four screens. In three of them the app's logo stands large 
 
 - **Only the look changes.** The fields, the code step, the reset form, the focus and every refusal work as in the plain card, and the same slots hold the app's own parts. The card's fill, edge and shadow go, and the plain card's centred logo gives way to the one in the picture.
 - **The logo never moves under the pointer.** The sheets, the shards and the particles around it do, each by itself and by enough to see, and what moves runs past the edge of the picture. A logo that dodges the pointer reads as a mistake.
+- **The picture answers a finger as it answers the pointer, from the touch until the finger lifts.** Dragging on the picture never scrolls the page. Where the form is taller than the page, dragging on the form scrolls it. Two fingers zoom the page as they do everywhere.
 - **The logo stands with the middle of its body in the middle of the picture.** The body is the round or shield-shaped part. A sword tip that sticks out of it does not count, so the app says where the middle lies (`middle`).
 - **Nothing of the picture lies over the form.** Sheets, shards and particles end before the fields begin, at every width and in every step of the form.
 - **No outlines and no paper grain.** Shadows and shades alone tell one sheet from the next.

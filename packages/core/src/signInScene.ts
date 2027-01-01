@@ -316,7 +316,9 @@ export function stageSignIn(page: HTMLElement, flow: Pick<SignInFlow, "state" | 
 
   const on = new AbortController();
   const { signal } = on;
-  page.addEventListener("pointermove", (e) => loop?.point({ x: e.clientX - box.left, y: e.clientY - box.top }), { signal });
+  for (const type of ["pointerdown", "pointermove"] as const) {
+    page.addEventListener(type, (e) => loop?.point({ x: e.clientX - box.left, y: e.clientY - box.top }), { signal });
+  }
   page.addEventListener("pointerleave", () => loop?.point(null), { signal });
   page.addEventListener("input", () => loop?.strike(), { signal });
 

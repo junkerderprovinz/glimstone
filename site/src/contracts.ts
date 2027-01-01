@@ -1174,6 +1174,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "scene-size", when: "It opens on a wide page, or on a phone", then: "The picture is 320 by 180 pixels, and smaller where the page has less room." },
       { id: "scene-form", when: "A SignInCard has one of the three pictures", then: "The app's name stays the page's heading and the form works as on the plain card. It lies without a card beside the picture, and the logo above the name is gone." },
       { id: "scene-phone", when: "The page is narrower than 700 pixels", then: "The form stands at the bottom, the logo above it shrinks to the room that is left, and a form taller than the page scrolls." },
+      { id: "scene-finger", when: "A finger is dragged across the picture", then: "The picture follows the finger all the way, up and down as well as across, and the page does not scroll. A form taller than the page still scrolls with a finger on the form." },
       { id: "scene-clear", when: "The picture stands still", then: "Nothing of it lies under the name, the fields or the buttons." },
       { id: "scene-refused", when: "The app refuses a password", then: "The form shakes once with the picture. At motion off nothing moves." },
       { id: "scene-red", when: "The app refuses a password", then: "For about a second the picture turns red, and on the plain card the logo does. Then the colours come back. At motion off they stay as they are." },

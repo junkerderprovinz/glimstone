@@ -10712,6 +10712,43 @@ test.describe("SignInSceneChoice", () => {
     await expect(signIn(page).locator(".glim-signin-name")).toBeInViewport();
   });
 
+  test("[scene-finger] the picture follows a dragged finger, and the page stays", async ({ browser, browserName }) => {
+    test.skip(browserName === "firefox", "Firefox has no touch emulation");
+    const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    await open(page, "/components/sign-in-scene", { motion: "off" });
+    await painted(page);
+    await fill(page);
+    const card = signIn(page);
+    await card.evaluate((el) => {
+      const seen: string[] = [];
+      Object.assign(window, { seen });
+      for (const type of ["pointermove", "pointercancel"]) el.addEventListener(type, () => seen.push(type));
+    });
+    const touch = await context.newCDPSession(page);
+    const drag = async (x: number, y: number, dx: number, dy: number) => {
+      await page.evaluate(() => ((window as typeof window & { seen: string[] }).seen.length = 0));
+      await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+      for (let i = 1; i <= 12; i++) {
+        await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + dx * i, y: y + dy * i }] });
+        await page.waitForTimeout(16);
+      }
+      await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      return page.evaluate(() => (window as typeof window & { seen: string[] }).seen);
+    };
+    for (const [dx, dy] of [[14, 0], [0, 14]] as const) {
+      const seen = await drag(60, 120, dx, dy);
+      expect(seen).not.toContain("pointercancel");
+      expect(seen.length).toBeGreaterThan(6);
+    }
+    await card.getByRole("button", { name: "Forgot password?" }).click();
+    await page.setViewportSize({ width: 390, height: 360 });
+    await card.evaluate((el) => (el.scrollTop = 0));
+    await drag(195, 200, 0, -8);
+    await expect.poll(() => card.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+    await context.close();
+  });
+
   test("[scene-clear] nothing of a still picture lies under the form", async ({ page }) => {
     await open(page, "/components/sign-in-scene", { motion: "off" });
     await fill(page);
@@ -10935,17 +10972,19 @@ test.describe("SignInSceneChoice", () => {
     await password(page).fill("letmein");
     const copy = page.evaluate(
       () =>
-        new Promise<{ typed: string[]; pointer: string }>((done) => {
+        new Promise<{ typed: string[]; pointers: string[] }>((done) => {
           new MutationObserver((_, watch) => {
             const over = document.querySelector<HTMLElement>(".glim-signin-opening");
             if (!over) return;
             watch.disconnect();
-            done({ typed: [...over.querySelectorAll("input")].map((i) => i.value), pointer: getComputedStyle(over).pointerEvents });
+            done({ typed: [...over.querySelectorAll("input")].map((i) => i.value), pointers: [over, ...over.querySelectorAll("input, button")].map((el) => getComputedStyle(el).pointerEvents) });
           }).observe(document.body, { childList: true });
         }),
     );
     await signIn(page).getByRole("button", { name: "Sign in" }).click();
-    expect(await copy).toEqual({ typed: ["•••••••"], pointer: "none" });
+    const { typed, pointers } = await copy;
+    expect(typed).toEqual(["•••••••"]);
+    expect([...new Set(pointers)]).toEqual(["none"]);
     await expect(page.locator(".glim-signin-opening")).toHaveCount(0, { timeout: 2500 });
     await demo(page).getByRole("button", { name: "Sign out" }).click();
     await expect(password(page)).toBeVisible();
