@@ -10816,6 +10816,54 @@ test.describe("SignInSceneChoice", () => {
     });
   }
 
+  test("[scene-burst] the particles fly apart to every side on a refusal and stay clear of the form", async ({ page }) => {
+    await open(page, "/components/sign-in-scene", { motion: "wild" });
+    await fill(page);
+    await pick(page, "Particles");
+    await painted(page);
+    await page.waitForTimeout(3000);
+    await password(page).fill("wrong");
+    const { before, most, after, covered } = await signIn(page).evaluate(async (el) => {
+      const canvas = el.querySelector<HTMLCanvasElement>(".glim-signin-scene-canvas")!;
+      const logo = el.querySelector<HTMLElement>(".glim-signin-scene-logo")!;
+      const form = el.querySelector<HTMLElement>(".glim-signin-card")!;
+      const scale = canvas.width / canvas.clientWidth;
+      // How many painted pixels lie further out than the logo, to each side, and how many under the form.
+      const look = () => {
+        const { data, width } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
+        const r = (logo.offsetWidth / 2) * scale;
+        const x0 = logo.offsetLeft * scale + r;
+        const y0 = logo.offsetTop * scale + r;
+        const out = [0, 0, 0, 0];
+        let under = 0;
+        for (let i = 3; i < data.length; i += 4) {
+          if (data[i]! < 200) continue;
+          const at = (i - 3) / 4;
+          const dx = (at % width) - x0;
+          const dy = Math.floor(at / width) - y0;
+          if (dx + x0 > form.offsetLeft * scale) under++;
+          if (Math.hypot(dx, dy) > r) out[Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 0 : 1) : dy > 0 ? 2 : 3]!++;
+        }
+        return { out, under };
+      };
+      const frame = () => new Promise(requestAnimationFrame);
+      const before = look().out;
+      el.querySelector<HTMLButtonElement>('[data-signin="submit"]')!.click();
+      const most = [0, 0, 0, 0];
+      let covered = 0;
+      for (const until = performance.now() + 1200; performance.now() < until; await frame()) {
+        const { out, under } = look();
+        out.forEach((n, side) => (most[side] = Math.max(most[side]!, n)));
+        covered = Math.max(covered, under);
+      }
+      await new Promise((done) => setTimeout(done, 2500));
+      return { before, most, after: look().out, covered };
+    });
+    most.forEach((n, side) => expect(n, `side ${side}`).toBeGreaterThan(before[side]! + 500));
+    after.forEach((n, side) => expect(n, `side ${side}`).toBeLessThan(before[side]! + 500));
+    expect(covered).toBe(0);
+  });
+
   test("[scene-red] the plain card's logo turns red on a refusal and gets its colours back", async ({ page }) => {
     await open(page, "/components/sign-in-scene", { motion: "wild" });
     await pick(page, "Plain");

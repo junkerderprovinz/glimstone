@@ -13,7 +13,7 @@ All notable changes to the GlimStone design language are documented here. Versio
 
 ## 🎨 Design
 
-- **All four sign-in screens react to a wrong password or finger.** The particles turn red, fall and get their colours back as they return to the logo. On the plain card the logo turns red for just under a second and shakes with the form. Paper cut and stained glass already turned red. With motion off, everything stays still.
+- **All four sign-in screens react to a wrong password or finger.** The particles turn red, fly apart from the middle like a small explosion and get their colours back as they return to the logo. They stop short of the form. On the plain card the logo turns red for just under a second and shakes with the form. Paper cut and stained glass already turned red. With motion off, everything stays still.
 - **Rapidgator and Le VPN keep their plate on a lit tile.** The plate stays in one colour and the sign is cut out of it. If you draw a logo of your own with a plate, give it a drawing for the lit tile, as "Brand tiles" in the design language describes.
 
 ## ⚡ Improved

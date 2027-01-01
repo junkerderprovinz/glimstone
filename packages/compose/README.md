@@ -189,8 +189,8 @@ Box {
 
 `askForThePhonesLock` opens the `BiometricPrompt`. Set `locked` to false when it
 succeeds. Start `refusals` at 0 and add one in `onAuthenticationFailed`: the
-picture turns red for about a second, the particles fall and come back, and the
-name, the line and the button shake. On the plain card the logo turns red.
+picture turns red for about a second, the particles fly apart and come back, and
+the name, the line and the button shake. On the plain card the logo turns red.
 
 Ask for permissions, such as the one for notifications, only once the app is
 open. Android's question closes the `BiometricPrompt`, and the app stays locked.

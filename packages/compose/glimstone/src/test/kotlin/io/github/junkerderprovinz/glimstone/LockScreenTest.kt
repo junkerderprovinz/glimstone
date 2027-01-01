@@ -151,6 +151,21 @@ class LockScreenTest {
     }
 
     @Test
+    fun aRefusalDrivesTheParticlesToEverySideButNotOverTheForm() {
+        val view = view(GlimSignInScene.Grains).apply { run(4f) }
+        view.refuse()
+        view.run(0.4f)
+        val shot = view.shot()
+        fun grains(xs: IntRange, ys: IntRange) = ys.sumOf { y -> xs.count { x -> Color.red(shot.getPixel(x, y)) > 150 } }
+        // The logo fills 31 to 359 across and 52 to 380 down.
+        assertTrue("above", grains(0..389, 0..40) > 50)
+        assertTrue("below", grains(0..389, 392..560) > 50)
+        assertTrue("left", grains(0..20, 100..330) > 50)
+        assertTrue("right", grains(369..389, 100..330) > 50)
+        assertEquals(0, grains(0..389, 562..799))
+    }
+
+    @Test
     fun aStillPictureKeepsItsColoursOnARefusal() {
         for (scene in pictures) {
             val view = view(scene, reach = 0f)

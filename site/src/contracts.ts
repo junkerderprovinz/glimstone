@@ -1177,6 +1177,7 @@ export const CONTRACTS: Record<string, Contract> = {
       { id: "scene-clear", when: "The picture stands still", then: "Nothing of it lies under the name, the fields or the buttons." },
       { id: "scene-refused", when: "The app refuses a password", then: "The form shakes once with the picture. At motion off nothing moves." },
       { id: "scene-red", when: "The app refuses a password", then: "For about a second the picture turns red, and on the plain card the logo does. Then the colours come back. At motion off they stay as they are." },
+      { id: "scene-burst", when: "The app refuses a password beside the particles", then: "They fly apart from the middle of the logo to every side, like a small explosion, and come back into the logo. None of them lands under the form." },
       { id: "scene-steady", when: "The button is pressed and the app refuses", then: "The button stays in sight all the while. Only the fields and buttons of a new step come in from below." },
       { id: "scene-open", when: "The app lets the person in and takes the card away", then: "The picture opens over the app, lets every press through and is gone within two seconds. The copy of the form in it holds no password." },
       { id: "scene-bar", when: "The app has a window bar beside its page", then: "The bar stands still, and only the page under it comes up." },
