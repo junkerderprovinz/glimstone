@@ -127,6 +127,13 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   press turns its words into the question, the second does it, and it falls
   back by itself after four seconds. It rests like the buttons around it. In
   a row of key buttons, give it `size = GlimButtonSize.Key` as well.
+- `GlimAskRow` goes around a row of your own that moves a button when it grows,
+  such as one that puts its buttons under a long name. The question of a
+  `GlimConfirmButton` in it lies over the row and the button keeps its place, so
+  a second press on the same spot confirms. The row hears whether a button asks,
+  so it can hide a badge the question would cover by half. Leave the badge's
+  room free, or the button moves after all. `GlimListRow` does all this for the
+  buttons in its `end`.
 - `GlimTour` walks through a screen step by step: the screen goes dark around
   the part each step points at, marked with `Modifier.glimTourTarget`, and the
   step stands beside it as a small window with Skip, Back and Next. A step

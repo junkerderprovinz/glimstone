@@ -35,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.onFocusChanged
@@ -247,6 +248,8 @@ fun GlimListRow(
     var within by remember { mutableStateOf(false) }
     val focused by source.collectIsFocusedAsState()
     val lit = hovered || within
+    val room = rememberAskRoom()
+    val aside = Modifier.alpha(if (room.asking) 0f else 1f)
     val fade = tween<Color>(motion.controlDur, easing = motion.ease)
     val ground by animateColorAsState(colors.listRowFill(selected, lit), fade, label = "ground")
     val ink by animateColorAsState(colors.listRowInk(selected), fade, label = "ink")
@@ -270,10 +273,10 @@ fun GlimListRow(
                     if (meta != null) Text(meta, Yielding, style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = sub))
                 }
             }
-            CompositionLocalProvider(LocalSnugButtons provides true) {
+            CompositionLocalProvider(LocalSnugButtons provides true, LocalAskRoom provides room) {
                 Row(horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space5), verticalAlignment = Alignment.CenterVertically) {
                     if (status != null) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space3), verticalAlignment = Alignment.CenterVertically) {
+                        Row(aside, horizontalArrangement = Arrangement.spacedBy(GlimMetrics.space3), verticalAlignment = Alignment.CenterVertically) {
                             GlimStatusDot(status.tone)
                             Text(status.label, maxLines = 1, style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = sub))
                         }
@@ -281,7 +284,7 @@ fun GlimListRow(
                     if (value != null) {
                         Text(
                             value,
-                            Modifier.width(with(LocalDensity.current) { LIST_VALUE.toDp() }),
+                            aside.width(with(LocalDensity.current) { LIST_VALUE.toDp() }),
                             maxLines = 1,
                             textAlign = TextAlign.End,
                             style = glimType(GlimMetrics.textSubline, GlimType.TRACKING_SUBLINE, color = ink).copy(fontFeatureSettings = "tnum, lnum"),
@@ -299,7 +302,8 @@ fun GlimListRow(
             .glimSurface(ground, shape)
             .then(press)
             .then(if (selected || onLongClick != null) Modifier.semantics { this.selected = selected } else Modifier)
-            .padding(horizontal = GlimMetrics.space4, vertical = if (meta != null) GlimMetrics.space3 else 0.dp),
+            .padding(horizontal = GlimMetrics.space4, vertical = if (meta != null) GlimMetrics.space3 else 0.dp)
+            .then(room.here),
     ) { (words, rest), c ->
         val need = rest.maxIntrinsicWidth(Constraints.Infinity)
         val gap = if (need > 0) GlimMetrics.space5.roundToPx() else 0

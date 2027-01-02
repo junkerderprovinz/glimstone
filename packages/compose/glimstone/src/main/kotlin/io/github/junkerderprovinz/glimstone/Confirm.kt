@@ -5,6 +5,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,9 +33,11 @@ import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.zIndex
 import kotlinx.coroutines.delay
 
 /** Which question an armed [GlimConfirmButton] asks. */
@@ -92,6 +95,14 @@ fun GlimConfirmButton(
     var focused by remember { mutableStateOf(false) }
     var resting by remember { mutableStateOf(IntSize.Zero) }
     val drain = remember { Animatable(1f) }
+    val view = LocalView.current
+    val room = LocalAskRoom.current?.takeIf { it.view === view }
+    if (armed && room != null) {
+        DisposableEffect(room) {
+            room.asking = true
+            onDispose { room.asking = false }
+        }
+    }
     LaunchedEffect(armed) {
         if (!armed) return@LaunchedEffect
         drain.snapTo(1f)
@@ -119,7 +130,14 @@ fun GlimConfirmButton(
             null
         },
         modifier = modifier
-            .then(if (armed && LocalSteadyButtons.current) KeepsWidth(resting.width) else Modifier)
+            .then(
+                when {
+                    !armed -> Modifier
+                    room != null -> Modifier.zIndex(1f).then(LiesOverRow(resting, room))
+                    LocalSteadyButtons.current -> KeepsWidth(resting.width)
+                    else -> Modifier
+                },
+            )
             .onSizeChanged { if (!armed) resting = it }
             .then(if (armed) with(LocalDensity.current) { Modifier.sizeIn(resting.width.toDp(), resting.height.toDp()) } else Modifier)
             .onFocusChanged {
