@@ -1,3 +1,7 @@
+## 5.5.4
+
+- No changes for Flutter. The web and Compose packages let the buttons under a card fill a phone's width, and a question in a narrow Compose list row stays under the finger.
+
 ## 5.5.3
 
 - No changes for Flutter. The web packages keep to one form of address in each language, and the sign-in picture follows a dragged finger.
