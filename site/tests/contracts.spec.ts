@@ -6389,6 +6389,23 @@ test.describe("ListRow", () => {
     await expect(narrow.locator(".glim-list-row-status")).toContainText("Away");
   });
 
+  test("[list-row-wrap] more badges than a narrow row has room for wrap inside it", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await open(page, "/components/list-row");
+    const over = await stage(page, "ListRowStates").getByRole("group", { name: "camera-roll", exact: true }).evaluate((row) => {
+      const pill = row.querySelector(".glim-list-row-badges > *")!;
+      for (const words of ["Reads and writes", "Ends in 30 days", "Used yesterday"]) {
+        const next = pill.cloneNode() as HTMLElement;
+        next.textContent = words;
+        pill.parentElement!.append(next);
+      }
+      const edge = row.getBoundingClientRect().right;
+      return [...pill.parentElement!.children].map((b) => b.getBoundingClientRect().right - edge);
+    });
+    expect(over).toHaveLength(4);
+    for (const past of over) expect(past).toBeLessThanOrEqual(0);
+  });
+
   test("[list-row-states] a running row's dot sends out rings in the accent, a resting row's dot is quiet and says why", async ({ page }) => {
     await open(page, "/components/list-row");
     const states = stage(page, "ListRowStates");

@@ -9797,7 +9797,7 @@
       padding-block-end: var(--space-3);
     }
     .glim-list-row-tile ~ .glim-list-row-facts { padding-inline-start: calc(var(--list-tile-w) + var(--row-gap)); }
-    .glim-list-row-facts > .glim-list-row-badges { justify-content: flex-start; }
+    .glim-list-row-facts > .glim-list-row-badges { flex-shrink: 1; justify-content: flex-start; }
     /* The buttons drop, the switch stays beside its name. */
     .glim-list-row--steady > .glim-list-row-text { flex-basis: calc(100% - var(--list-tile-w) - var(--row-gap)); }
     .glim-list-row--steady > .glim-list-row-text > .glim-list-row-name { padding-inline-end: var(--row-h); }
