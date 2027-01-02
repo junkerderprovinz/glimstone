@@ -145,6 +145,7 @@ test.describe("SkeletonRow", () => {
     await open(page, "/components/skeleton-row");
     await stage(page, "SkeletonRowList").getByRole("button", { name: "Load again" }).click();
     expect(await visibility(rows(page).first())).toBe("hidden");
-    await expect.poll(() => visibility(rows(page).first()), { timeout: 1000 }).toBe("visible");
+    expect(await rows(page).first().evaluate((e) => getComputedStyle(e).animationDelay)).toBe(`${BUSY_DELAY / 1000}s`);
+    await expect.poll(() => visibility(rows(page).first()), { timeout: 5000 }).toBe("visible");
   });
 });
