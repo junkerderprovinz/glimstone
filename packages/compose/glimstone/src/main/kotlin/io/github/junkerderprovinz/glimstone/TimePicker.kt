@@ -62,7 +62,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
@@ -119,7 +118,7 @@ fun GlimTimePicker(
     var open by remember { mutableStateOf(false) }
     var opened by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
-    val phone = with(density) { LocalWindowInfo.current.containerSize.width.toDp() } < PHONE
+    val phone = onPhone()
     val ground by animateColorAsState(
         when {
             open || focused -> if (colors.isLight) colors.accentSoft else colors.fieldFocus
@@ -411,8 +410,6 @@ private fun BoxScope.Mark(face: ClockFace, value: Int, chosen: Boolean) {
     }
 }
 
-// Under this a window is a phone's, as the web's Sheet has it.
-private val PHONE = 600.dp
 private const val ROWS = 5
 private val ROW = 48.dp
 private val ROW_LINE = 32.sp

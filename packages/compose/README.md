@@ -65,6 +65,11 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
 - `GlimButton` follows the same contract as the web packages: the label stays
   the accessible name when the mode shows only the glyph, busy keeps the width,
   and a surface button takes the accent under the pointer and the keys.
+- `GlimButtonRow` holds the buttons under a card's content, the main one last.
+  On a phone two of them share a line, and one left over takes a line whole. In
+  a window from 600dp on they stand at the end at their own width. Leave
+  `GlimMetrics.space8` above it. `GlimSheet`, `GlimTour` and `GlimEmptyState`
+  set their own buttons this way.
 - `GlimPictures` holds the house pictures of `packages/core/art`, and
   `GlimArt` draws one in the theme's colours. Its parts arrive in their layer
   order as on the web: from their own depth, then popping, turning, drawing
@@ -124,9 +129,8 @@ GlimStoneTheme(accent = picked, light = GlimLight.Glow) {
   a row of key buttons, give it `size = GlimButtonSize.Key` as well.
 - `GlimTour` walks through a screen step by step: the screen goes dark around
   the part each step points at, marked with `Modifier.glimTourTarget`, and the
-  step stands beside it as a small window with Skip, Back and Next, which wrap
-  where a phone is too narrow for them. A step can bring its own button, such
-  as Open, which a press on its part does too.
+  step stands beside it as a small window with Skip, Back and Next. A step
+  can bring its own button, such as Open, which a press on its part does too.
 - `GlimWords` holds the words the components say themselves, such as the
   confirm button's questions and the time picker's halves, in every language of
   the web packages. `GlimStoneTheme` picks them from the system's language

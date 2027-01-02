@@ -392,7 +392,7 @@ test.describe("Tour", () => {
     }
   });
 
-  test("[tour-foot] the dots stand over Skip at the start, with Back and Next side by side at the end", async ({ page }) => {
+  test("[tour-foot] on a phone the dots stand over two lines of two, Skip first and Next last", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await begin(page);
     await step(page).getByRole("button", { name: "Next" }).click();
@@ -411,7 +411,10 @@ test.describe("Tour", () => {
     });
     expect(dots.bottom).toBeLessThan(skip.top);
     expect(dots.left).toBeCloseTo(skip.left, 0);
+    expect(back.top).toBeGreaterThanOrEqual(skip.bottom);
+    expect(back.left).toBeCloseTo(skip.left, 0);
     expect(next.top).toBeCloseTo(back.top, 0);
+    expect(next.width).toBeCloseTo(back.width, 0);
     expect(next.right).toBeCloseTo(text.right, 0);
   });
 });

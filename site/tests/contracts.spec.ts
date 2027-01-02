@@ -47,6 +47,27 @@ function lit(row: Locator) {
     };
   });
 }
+// The widths of a row's buttons, line by line, each as a share of the row less its gaps.
+function shares(row: Locator) {
+  return row.evaluate((el) => {
+    const { columnGap, paddingLeft, paddingRight } = getComputedStyle(el);
+    const room = el.getBoundingClientRect().width - parseFloat(paddingLeft) - parseFloat(paddingRight);
+    const lines = new Map<number, number[]>();
+    for (const b of el.querySelectorAll(".glim-btn")) {
+      const { top, width } = b.getBoundingClientRect();
+      lines.set(Math.round(top), [...(lines.get(Math.round(top)) ?? []), width]);
+    }
+    return [...lines.values()].map((line) => line.map((w) => Math.round((w / (room - (parseFloat(columnGap) || 0) * (line.length - 1))) * 100)));
+  });
+}
+
+// Gives a row's buttons other words, as a translation does.
+function reword(row: Locator, words: string[]) {
+  return row.evaluate((el, words) => {
+    el.querySelectorAll(".glim-btn-label").forEach((l, i) => ((l.firstChild as Text).data = words[i]!));
+  }, words);
+}
+
 const LIT = { fill: true, ink: true, marks: true };
 
 // A scroll puts a bubble away, and the scroll event of scrollIntoView arrives a
@@ -207,6 +228,63 @@ test.describe("Button", () => {
       return count.left >= box.left && count.right <= box.right;
     });
     expect(inside).toBe(true);
+  });
+
+  test.describe("in a row on a phone", () => {
+    const pair = (page: Page) => stage(page, "ListCardBasic").locator(".glim-empty-foot").last();
+    const three = (page: Page) => stage(page, "SignInTileOpen").locator(".glim-empty-foot").first();
+
+    test("[button-phone-pair] two that fit side by side share the line in equal halves", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await open(page, "/components/list-card");
+      await expect.poll(() => shares(pair(page))).toEqual([[50, 50]]);
+    });
+
+    test("[button-phone-last] of three the last takes the whole line", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await open(page, "/components/sign-in-tile");
+      await reword(three(page), ["Paste", "Scan", "Pair"]);
+      await expect.poll(() => shares(three(page))).toEqual([[50, 50], [100]]);
+      await reword(three(page), ["Zwei-Faktor einrichten", "Passkey hinzufügen", "Pair"]);
+      await expect.poll(() => shares(three(page))).toEqual([[100], [100], [100]]);
+    });
+
+    test("[button-phone-long] words longer than the line run onto a second one", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await open(page, "/components/list-card");
+      await reword(pair(page), ["Die Einstellungen aus einer Datei übernehmen", "Add"]);
+      await expect.poll(() => shares(pair(page))).toEqual([[100], [100]]);
+      const long = pair(page).getByRole("button").first();
+      expect(await long.locator(".glim-btn-label").evaluate((l) => l.scrollWidth <= l.clientWidth)).toBe(true);
+      expect((await long.boundingBox())!.height).toBeGreaterThan(40);
+    });
+
+    test("[button-phone-glyph] buttons that show their glyph alone keep their size", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await open(page, "/components/list-card", { labels: "glyph" });
+      for (const button of await pair(page).getByRole("button").all()) expect((await button.boundingBox())!.width).toBeLessThan(60);
+    });
+
+    for (const [where, slug, demo, above, first] of [
+      ["an empty state", "empty-state", "EmptyStateBasic", ".glim-empty-hint", ".glim-empty > .glim-btn"],
+      ["a signature", "signature-pad", "SignaturePadHandover", ".glim-signature-pad", ".glim-signature-foot"],
+    ] as const) {
+      test(`[button-phone-gap] the buttons of ${where} stand 16px clear of what is over them`, async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await open(page, `/components/${slug}`);
+        const over = (await stage(page, demo).locator(above).first().boundingBox())!;
+        const row = (await stage(page, demo).locator(first).first().boundingBox())!;
+        expect(row.y - over.y - over.height).toBeGreaterThanOrEqual(15.5);
+      });
+    }
+
+    test("[button-phone-wide] on a wider window they keep their own width at the row's end", async ({ page }) => {
+      await page.setViewportSize({ width: 768, height: 844 });
+      await open(page, "/components/list-card");
+      const [line] = await shares(pair(page));
+      expect(line).toHaveLength(2);
+      expect(line![0]! + line![1]!).toBeLessThan(60);
+    });
   });
 
   test("[button-key] the key height", async ({ page }) => {
@@ -3460,6 +3538,14 @@ test.describe("SettingsNav", () => {
 });
 
 test.describe("EmptyState", () => {
+  test("[empty-phone] its button spans the room on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/components/empty-state");
+    const button = stage(page, "EmptyStateBasic").getByRole("button", { name: "Add a backup" });
+    const room = await stage(page, "EmptyStateBasic").locator(".glim-empty").first().evaluate((e) => e.clientWidth - 2 * parseFloat(getComputedStyle(e).paddingLeft));
+    expect((await button.boundingBox())!.width).toBeCloseTo(room, 0);
+  });
+
   test("[empty-text] the picture is hidden, the words are read", async ({ page }) => {
     await open(page, "/components/empty-state");
     const first = stage(page, "EmptyStateBasic").locator(".glim-empty").first();
@@ -4038,11 +4124,14 @@ test.describe("Window", () => {
 
   const settled = (dialog: Locator) => dialog.evaluate((d) => Promise.all(d.getAnimations({ subtree: true }).map((a) => a.finished)));
 
-  // Gives the foot's buttons other words, as a translation does.
-  const reword = (dialog: Locator, words: string[]) =>
-    dialog.evaluate((d, words) => {
-      d.querySelectorAll(".glim-window-actions .glim-btn-label").forEach((l, i) => ((l.firstChild as Text).data = words[i]!));
-    }, words);
+  const actions = (dialog: Locator) => dialog.locator(".glim-window-actions");
+
+  // Narrows an open window to a phone's width on a screen that is none.
+  const narrow = (dialog: Locator, px = 358) =>
+    dialog.evaluate((d, px) => {
+      d.style.maxWidth = `${px}px`;
+      return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    }, px);
 
   async function openThree(page: Page, words: string[], look?: Record<string, unknown>) {
     await open(page, "/components/window", look);
@@ -4050,28 +4139,46 @@ test.describe("Window", () => {
     const dialog = page.getByRole("dialog", { name: "Columns" });
     await expect(dialog).toBeVisible();
     await settled(dialog);
-    await reword(dialog, words);
+    await reword(actions(dialog), words);
     return dialog;
   }
 
-  test("[window-foot-row] on a phone three short words stand in one row at their normal size", async ({ page }) => {
+  test("[window-foot-phone] on a phone two buttons share a line and the main one takes the last", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     const dialog = await openThree(page, ["Cancel", "Reset", "Apply"]);
+    await expect.poll(() => shares(actions(dialog))).toEqual([[50, 50], [100]]);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect.poll(() => footRow(dialog)).toMatchObject({ lines: 1 });
+  });
+
+  test("[window-foot-phone] a start text stands over them on a line of its own", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await openMove(page);
+    const at = await move(page).evaluate((d) => {
+      const [start, row] = [d.querySelector(".glim-window-start")!, d.querySelector(".glim-window-actions")!].map((e) => e.getBoundingClientRect());
+      return { above: start!.bottom <= row!.top, width: start!.width - row!.width };
+    });
+    expect(at).toEqual({ above: true, width: 0 });
+  });
+
+  test("[window-foot-row] three short words stand in one row at their normal size", async ({ page }) => {
+    const dialog = await openThree(page, ["Cancel", "Reset", "Apply"]);
+    await narrow(dialog);
     expect(await footRow(dialog)).toMatchObject({ fit: "", lines: 1, glyphs: 3, whole: true, height: 32 });
   });
 
   test("[window-foot-tight] longer words move closer together before a glyph goes", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 800 });
     const dialog = await openThree(page, ["Abbrechen", "Löschen", "Speichern"]);
+    await narrow(dialog);
     await expect.poll(() => footRow(dialog)).toMatchObject({ fit: "tight", lines: 1, inside: true, glyphs: 3, whole: true, height: 32 });
-    await page.setViewportSize({ width: 1280, height: 800 });
+    await narrow(dialog, 700);
     await expect.poll(() => footRow(dialog)).toMatchObject({ fit: "", lines: 1, glyphs: 3 });
   });
 
   test("[window-foot-words] a row that is still too long drops its glyphs and keeps its words", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 800 });
     const dialog = await openLocation(page);
-    expect(await footRow(dialog)).toMatchObject({ fit: "words", lines: 1, inside: true, glyphs: 0, whole: true, words: ["Cancel", "Delete", "Empty", "Save"], height: 32 });
+    await narrow(dialog);
+    await expect.poll(() => footRow(dialog)).toMatchObject({ fit: "words", lines: 1, inside: true, glyphs: 0, whole: true, words: ["Cancel", "Delete", "Empty", "Save"], height: 32 });
   });
 
   test("[window-foot-words] a glyph that stands without its word stays", async ({ page }) => {
@@ -4090,15 +4197,12 @@ test.describe("Window", () => {
     expect((await footRow(dialog)).lines).toBeGreaterThan(1);
   });
 
-  for (const [width, dir] of [[390, "ltr"], [390, "rtl"], [360, "ltr"], [1280, "ltr"]] as const) {
-    test(`[window-ask-still] the question opens where the button stood at ${width}, ${dir}`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 800 });
+  for (const [width, dir] of [[358, "ltr"], [358, "rtl"], [328, "ltr"], [720, "ltr"]] as const) {
+    test(`[window-ask-still] the question opens where the button stood in a window ${width} wide, ${dir}`, async ({ page }) => {
       const dialog = await openLocation(page);
       await settled(dialog);
-      await dialog.evaluate((d, dir) => {
-        document.documentElement.dir = dir;
-        if (innerWidth > 640) d.style.maxWidth = "45rem";
-      }, dir);
+      await page.evaluate((dir) => (document.documentElement.dir = dir), dir);
+      await narrow(dialog, width);
       const at = () =>
         dialog.evaluate((d) => {
           const foot = d.querySelector<HTMLElement>(".glim-modal-foot")!.getBoundingClientRect();
@@ -4112,7 +4216,7 @@ test.describe("Window", () => {
       const question = dialog.getByRole("button", { name: "Really delete the location?" });
       await expect(question).toBeVisible();
       const others = dialog.locator(".glim-window-actions").getByRole("button", { name: /^(Cancel|Empty|Save)$/ });
-      if (width < 641) {
+      if (width < 400) {
         expect(await at()).toEqual(rest);
         await expect(others).toHaveCount(0);
         const over = (await question.boundingBox())!;
@@ -4129,10 +4233,10 @@ test.describe("Window", () => {
   }
 
   test("[window-ask-lines] in a foot that wraps the question lies over its own line", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 800 });
     const dialog = await openLocation(page);
     await settled(dialog);
-    await reword(dialog, ["Änderungen verwerfen", "Standort löschen", "Leeren", "Änderungen speichern"]);
+    await narrow(dialog);
+    await reword(actions(dialog), ["Änderungen verwerfen", "Standort löschen", "Leeren", "Änderungen speichern"]);
     await expect.poll(async () => (await footRow(dialog)).lines).toBe(3);
     const height = () => dialog.evaluate((d) => d.querySelector(".glim-window-actions")!.getBoundingClientRect().height);
     const rest = await height();
@@ -4144,6 +4248,22 @@ test.describe("Window", () => {
     await expect(dialog.getByRole("button", { name: "Leeren" })).toHaveCount(0);
     await expect(dialog.getByRole("button", { name: "Änderungen verwerfen" })).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Änderungen speichern" })).toBeVisible();
+  });
+
+  test("[window-ask-lines] on a phone it lies over the pair its button stands in", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    const dialog = await openLocation(page);
+    await settled(dialog);
+    await expect.poll(() => shares(actions(dialog))).toEqual([[50, 50], [50, 50]]);
+    const rest = (await actions(dialog).boundingBox())!;
+    await dialog.getByRole("button", { name: "Delete", exact: true }).click();
+    const question = dialog.getByRole("button", { name: "Really delete the location?" });
+    await expect(question).toBeVisible();
+    expect((await question.boundingBox())!.width).toBeCloseTo(rest.width, 0);
+    expect(await actions(dialog).boundingBox()).toEqual(rest);
+    await expect(dialog.getByRole("button", { name: "Cancel" })).toHaveCount(0);
+    await expect(dialog.getByRole("button", { name: "Empty" })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Save" })).toBeVisible();
   });
 
   test("[window-ask-rest] once the question ends, the row stands as before", async ({ page }) => {
@@ -13731,7 +13851,7 @@ test.describe("ListCard", () => {
     await expect(folders.getByRole("button", { name: "Add folder" })).toBeVisible();
   });
 
-  test("[list-card-foot] the buttons of an empty card stand at its end, and in the middle on a phone", async ({ page }) => {
+  test("[list-card-foot] the buttons of an empty card stand at its end, and across it on a phone", async ({ page }) => {
     const at = async () => {
       await open(page, "/components/list-card");
       const [outer, first, last] = [await box(card(page, "Services")), await box(card(page, "Services").getByRole("button").first()), await box(card(page, "Services").getByRole("button").last())];

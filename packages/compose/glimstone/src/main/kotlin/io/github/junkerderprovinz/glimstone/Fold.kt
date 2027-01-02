@@ -181,7 +181,10 @@ fun GlimEmptyState(
                     style = GlimTextStep.Subline.style(color = colors.stoneTextMuted).copy(lineHeight = 20.sp),
                 )
             }
-            action?.invoke()
+            if (action != null) {
+                if (onPhone()) GlimButtonRow(Modifier.padding(top = GlimMetrics.space8 - if (nested) GlimMetrics.space3 else GlimMetrics.space6)) { action() }
+                else action()
+            }
         }
     }
     if (nested) Box(modifier) { body() } else GlimCard(modifier, PaddingValues(GlimMetrics.space10)) { body() }

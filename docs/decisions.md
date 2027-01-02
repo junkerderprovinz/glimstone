@@ -1039,3 +1039,9 @@ In the first drafts the logo itself leaned towards the pointer, the sheets had t
 The rule asked for one long page with every card on it. BombVault's phone app was drawn anew with a list of pages, and Junker wanted to see ArrowLoop in the old and the new design side by side before it became a rule. That comparison went through ten rounds and was approved on 2026-12-27. Asked whether the new design should go into the apps, Junker had said yes and added „auch in GS oder?“ (2026-12-21).
 
 KnightLoader put group headings over its six tiles for a while, and Junker turned them down: „wieso sind in der app die einstellungen wiedergruppiert? was soll das?“ (2026-12-22). In the browser the column of tiles has none either. The accent on the glyphs comes from a note on the third round of the comparison.
+
+## Buttons on a phone: across the whole width
+
+Every button was as wide as its words, on a phone as well, so a card with three of them ended in two short lines at its right edge. Junker asked whether they could take the whole width, saw the pairing page, an empty page and a window both ways, and chose the wide ones on 2027-01-02. Two that fit share a line, which keeps a window's Cancel and its main button side by side. Three in a line would leave each too narrow for its words in most languages, so the third, the main one, goes under them.
+
+The pictures showed the buttons close under the twelve fields of the phrase, and Junker added: „aber zb. unter der phrase ist der abstand zwischen phrasenfeld und buttons zu klein“. The 16px come from that. The column over the floating button stays as wide as its words, as decided on 2026-12-23.

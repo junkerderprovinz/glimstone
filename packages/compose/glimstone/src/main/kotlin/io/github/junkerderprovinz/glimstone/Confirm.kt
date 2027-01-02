@@ -24,8 +24,15 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.IntrinsicMeasurable
+import androidx.compose.ui.layout.IntrinsicMeasureScope
+import androidx.compose.ui.layout.LayoutModifier
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import kotlinx.coroutines.delay
@@ -35,6 +42,18 @@ enum class GlimConfirmVerb { Delete, Remove, Overwrite, Wipe }
 
 /** How long an armed button waits for its second press, as `CONFIRM_ARMED_MS` in the core. */
 const val GLIM_CONFIRM_ARMED_MS = 4000L
+
+// Asked by a row how wide it stands, the button answers with its width at rest, so the question wraps in its place.
+private data class KeepsWidth(val width: Int) : LayoutModifier {
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
+        val placeable = measurable.measure(constraints)
+        return layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
+
+    override fun IntrinsicMeasureScope.minIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int) = width
+
+    override fun IntrinsicMeasureScope.maxIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int) = width
+}
 
 /**
  * A button for an action that cannot be undone, as `ConfirmButton` on the
@@ -100,6 +119,7 @@ fun GlimConfirmButton(
             null
         },
         modifier = modifier
+            .then(if (armed && LocalSteadyButtons.current) KeepsWidth(resting.width) else Modifier)
             .onSizeChanged { if (!armed) resting = it }
             .then(if (armed) with(LocalDensity.current) { Modifier.sizeIn(resting.width.toDp(), resting.height.toDp()) } else Modifier)
             .onFocusChanged {

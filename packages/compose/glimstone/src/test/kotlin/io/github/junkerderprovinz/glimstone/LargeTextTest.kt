@@ -94,7 +94,18 @@ class LargeTextTest {
     }
 
     @Test
-    fun theButtonsOfAWindowStandAsWideAsTheirWords() {
+    fun theTwoButtonsOfAWindowShareItsFootOnAPhone() {
+        show { GlimSheet(true, "Sicherung", {}, actions = listOf(GlimSheetAction("Sichern", { true })), cancelLabel = "Abbrechen", closeLabel = "Schließen") {} }
+        val close = compose.onNodeWithContentDescription("Schließen").getBoundsInRoot()
+        val save = compose.onNodeWithContentDescription("Sichern").getBoundsInRoot()
+        assertEquals(close.top.value, save.top.value, 0.5f)
+        assertEquals((close.right - close.left).value, (save.right - save.left).value, 0.5f)
+        assertEquals(20f, close.left.value, 0.5f)
+    }
+
+    @Test
+    @Config(qualifiers = "de-w800dp-h1000dp")
+    fun theButtonsOfAWiderWindowStandAsWideAsTheirWords() {
         show { GlimSheet(true, "Sicherung", {}, actions = listOf(GlimSheetAction("Einstellungen", { true })), cancelLabel = "Abbrechen", closeLabel = "Schließen") {} }
         val close = compose.onNodeWithContentDescription("Schließen").getBoundsInRoot()
         val settings = compose.onNodeWithContentDescription("Einstellungen").getBoundsInRoot()

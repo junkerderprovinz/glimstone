@@ -222,14 +222,23 @@ private fun StepWindow(step: GlimTourStep, at: Int, count: Int, words: GlimTourT
             }
             Spacer(Modifier.height(GlimMetrics.space6))
             CompositionLocalProvider(LocalSnugButtons provides true) {
-                FootRow(Modifier.fillMaxWidth()) {
-                    // Takes the room that is left, so the other buttons end the line they share with Skip.
-                    if (at < count - 1) Box(Modifier.weight(1f)) { GlimButton(words.skip, onClose, tone = GlimTone.Subtle) }
-                    FootRow {
-                        step.action?.let { GlimButton(it.label, it.onClick, tone = GlimTone.Subtle) }
-                        GlimButton(words.back, if (at > 0) onBack else null, glyph = GlimGlyphs.back)
-                        if (at == count - 1) GlimButton(words.close, onClose, glyph = GlimGlyphs.check, tone = GlimTone.Accent)
-                        else GlimButton(words.next, onNext, glyph = GlimGlyphs.forward, tone = GlimTone.Accent)
+                val skip = @Composable { GlimButton(words.skip, onClose, tone = GlimTone.Subtle) }
+                val onward = @Composable {
+                    step.action?.let { GlimButton(it.label, it.onClick, tone = GlimTone.Subtle) }
+                    GlimButton(words.back, if (at > 0) onBack else null, glyph = GlimGlyphs.back)
+                    if (at == count - 1) GlimButton(words.close, onClose, glyph = GlimGlyphs.check, tone = GlimTone.Accent)
+                    else GlimButton(words.next, onNext, glyph = GlimGlyphs.forward, tone = GlimTone.Accent)
+                }
+                if (onPhone()) {
+                    GlimButtonRow {
+                        if (at < count - 1) skip()
+                        onward()
+                    }
+                } else {
+                    FootRow(Modifier.fillMaxWidth()) {
+                        // Takes the room that is left, so the other buttons end the line they share with Skip.
+                        if (at < count - 1) Box(Modifier.weight(1f)) { skip() }
+                        FootRow { onward() }
                     }
                 }
             }

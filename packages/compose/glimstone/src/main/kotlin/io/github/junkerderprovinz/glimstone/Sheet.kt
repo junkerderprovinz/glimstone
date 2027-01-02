@@ -248,29 +248,37 @@ fun GlimSheet(
                     val way = if (actions.any { it.primary }) cancelLabel else closeLabel
                     val addsWayOut = (actions.isNotEmpty() || hasStart) && actions.none { it.wayOut }
                     if (actions.isNotEmpty() || hasStart) {
-                        CompositionLocalProvider(LocalSnugButtons provides true) {
-                            FlowRow(
-                                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                if (startLine != null) {
-                                    Text(
-                                        startLine,
-                                        Modifier.weight(1f).align(Alignment.CenterVertically),
-                                        style = glimType(GlimMetrics.textMeta, GlimType.TRACKING_META, color = colors.stoneTextMuted),
-                                    )
-                                }
-                                if (addsWayOut) GlimButton(way, onClose, glyph = GlimGlyphs.close)
-                                for (action in actions) {
-                                    val run = action.onClick
-                                    GlimButton(
-                                        action.label,
-                                        run?.let { { if (it()) onClose() } },
-                                        glyph = action.glyph,
-                                        tone = action.tone ?: if (action.primary) GlimTone.Accent else GlimTone.Neutral,
-                                        busy = action.busy,
-                                    )
+                        val startText = @Composable { at: Modifier ->
+                            if (startLine != null) Text(startLine, at, style = glimType(GlimMetrics.textMeta, GlimType.TRACKING_META, color = colors.stoneTextMuted))
+                        }
+                        val buttons = @Composable {
+                            if (addsWayOut) GlimButton(way, onClose, glyph = GlimGlyphs.close)
+                            for (action in actions) {
+                                val run = action.onClick
+                                GlimButton(
+                                    action.label,
+                                    run?.let { { if (it()) onClose() } },
+                                    glyph = action.glyph,
+                                    tone = action.tone ?: if (action.primary) GlimTone.Accent else GlimTone.Neutral,
+                                    busy = action.busy,
+                                )
+                            }
+                        }
+                        val foot = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp)
+                        if (onPhone()) {
+                            Column(foot, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                startText(Modifier)
+                                GlimButtonRow { buttons() }
+                            }
+                        } else {
+                            CompositionLocalProvider(LocalSnugButtons provides true) {
+                                FlowRow(
+                                    foot,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
+                                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                                ) {
+                                    startText(Modifier.weight(1f).align(Alignment.CenterVertically))
+                                    buttons()
                                 }
                             }
                         }
