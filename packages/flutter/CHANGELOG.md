@@ -1,3 +1,7 @@
+## 5.5.5
+
+- No changes for Flutter. The web packages wrap the badges of a narrow list row.
+
 ## 5.5.4
 
 - No changes for Flutter. The web and Compose packages let the buttons under a card fill a phone's width, and a question in a narrow Compose list row stays under the finger.

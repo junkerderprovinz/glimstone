@@ -2,6 +2,18 @@
 
 All notable changes to the GlimStone design language are documented here. Versioned independently of any app that adopts it.
 
+## 5.5.5 - 2027-01-02
+
+**TL;DR:** In a narrow list row, badges that don't fit beside each other wrap onto the next line. They used to run past the edge of the card. Update the packages, there is nothing to change in your code.
+
+## 🧩 Adopting apps
+
+- **Take out your own rule if your app already makes these badges wrap.** It is no longer needed.
+
+## 🐛 Fixed
+
+- **The badges of a list row stay inside it on a phone.** When a row had more badges than fit, the last one ran past the edge of the card, by up to 62px in one app.
+
 ## 5.5.4 - 2027-01-02
 
 **TL;DR:** On a phone, the buttons under a card, at the bottom of a window and on an empty page fill the whole width, so a thumb hits them more easily. Two that fit share a line, and of three the main one gets a line to itself. Tablets and desktops look the same as before. Update the packages and take out your own button rows.
